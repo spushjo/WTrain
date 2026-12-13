@@ -54,7 +54,7 @@ Each is one Playwright spec file under `frontend/e2e/`, started against a fresh 
 | --- | --- | --- |
 | `smoke.spec.ts` | The binary serves the shell at the base path; `/healthz` is 200; a path outside the base path is 404 | desktop (M0) |
 | `first-run.spec.ts` | Log in with generated credentials → forced password change → choose time zone and units → dashboard shows the first-run checklist | desktop |
-| `import.spec.ts` | Upload `training_data.xlsx` → preview shows 24 rows, 3 suggested exercises, W-05 → confirm aliases → commit → history shows 24 workouts → importing again reports 24 duplicates and creates nothing | desktop |
+| `import.spec.ts` | Upload `training_data.xlsx` → preview shows 24 rows, 3 suggested exercises, W-05 → confirm aliases → commit → the Result section shows 24 workouts created and the batch page lists 24 rows → importing again reports 24 duplicates and creates nothing | desktop |
 | `log-session.spec.ts` | On Pixel 7, with the snapshot imported: start the suggested exercise from the Today hero (the name and `per_set` come from `analytics.next_session` in `reference.json`: Bar dip, 9 · 9 · 9 · 9 · 8) → the stepper for set 1 shows `per_set[0]` → "Log set 1 · 9 reps" saves it in one tap and the row shows "Saved" → the rest timer starts → log the remaining sets with the prefilled values → "Finish bar dip" → the workout summary shows 44 reps, "+1 vs last time" and "New best" (M-10) | mobile |
 | `log-offline.spec.ts` | On Pixel 7: during a workout, go offline (`context.setOffline(true)`) → log two sets → banner shows "Offline — 2 sets waiting" → go online → banner clears, server has both sets exactly once (F-031). F-032 adds a second test: the same two offline sets → reload while still offline → the shell and the workout load from the cache with both sets "Waiting to sync" → go online → both sync once | mobile |
 | `progress.spec.ts` | Open Pull-up from the exercise list → chart has 9 points and PR markers → trend sentence matches the generated copy → long-gap note present | desktop |
@@ -91,7 +91,7 @@ Each invariant in 01-domain-model.md has at least one service test, named after 
 | I-11 | `TestImportService_Commit/one_workout_per_row` |
 | I-12 | `TestImportService_Reinterpret/raw_cells_unchanged` |
 | I-13 | `TestSchema/exercise_with_history_cannot_be_deleted` (a raw `DELETE` of an exercise referenced by a `workout_exercise` fails on the RESTRICT foreign key; no API deletes exercises, only merge, which moves the history first) |
-| I-14 | `TestAuthenticate/revoked_and_expired_tokens_and_sessions_fail` |
+| I-14 | `TestAuthenticate/expired_and_deleted_sessions_fail` (F-008) and `TestAuthenticate/revoked_and_expired_tokens_fail` (F-010) |
 | I-15 | `TestPutIdempotency/<resource>/{create,repeat,replace,other_user}` |
 
 ## Performance checks

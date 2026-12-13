@@ -94,4 +94,4 @@ The repository is the source of truth. Follow this routine exactly.
 
 ## Notes for whoever starts the sessions
 
-The first session takes F-001. Before F-001 passes there is no Makefile; the routine says what to run instead. Each session ends with an open pull request; merge it (squash) after review with REVIEW.md before starting a session whose feature depends on it, otherwise that session will stop as BLOCKED by design. Several sessions can run in parallel only on features whose `depends_on` are all merged and which touch different areas.
+Before the first session, merge the specification branch into `main` (fast-forward): the routine starts from `main` and runs `tools/speccheck/speccheck.py`, which exists only after that merge. The first session takes F-001. Before F-001 passes there is no Makefile; the routine says what to run instead. Each session ends with an open pull request; merge it (squash) after review with REVIEW.md before starting a session whose feature depends on it, otherwise that session will stop as BLOCKED by design. Several sessions can run in parallel only on features whose `depends_on` are all merged and which touch different areas.

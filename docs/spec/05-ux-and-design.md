@@ -241,7 +241,7 @@ The flow of "Import the spreadsheet" above as a single page with three sections 
 
 "How to read the file" shows the options as plain questions, each with the current answer and the effect spelled out with numbers from the file: "Result is the total of all sets (a row with 5 sets and Result 18 means 18 reps in all)" versus "Result is reps in each set (5 × 18 = 90 reps)" versus "Result is the best set"; "For one-sided exercises, Result counts one side (default) / both sides together"; "Times in the file are in {zone}" with a select. Changing any answer re-runs the preview.
 
-"Exercise names" lists each distinct raw name with its row count and its resolution: an existing exercise, a suggested new exercise (editable name, laterality, measure), or "Same as…" another name. The three aliases in the snapshot (02-import-export.md, "Aliases") appear here as suggestions the owner confirms.
+"Exercise names" lists each distinct raw name with its row count and its resolution: an existing exercise, or a suggested new exercise (editable name, laterality, measure). Giving two raw names the same new name records them as one exercise (02-import-export.md, R-04). The three aliases in the snapshot (02-import-export.md, "Aliases") appear here as suggestions the owner confirms.
 
 "Rows" is a `data-table` with Row, Date and time, Exercise, Sets, Result and Status (New, Already imported, Error with the message, Excluded), with a checkbox per row for `exclude_rows`; warnings show their W-code message under the row. Totals above the table: "{new} new workouts, {dup} already imported, {err} with errors". The primary button "Import {new} workouts" is disabled while any name is unresolved (E-07) and reads "Nothing new to import" when `new` is 0.
 

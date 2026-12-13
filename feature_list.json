@@ -328,7 +328,7 @@
           "then": "the response is 200 with the embedded OpenAPI 3.1 document listing every registry route with its scope; the registry already records scope `read` for it, and F-008 adds the middleware that enforces scopes"
         },
         {
-          "given": "a route added to Gin but not to the registry, or a row in 04-api.md's endpoint tables with no registry entry",
+          "given": "a route added to Gin but not to the registry, a registry route with no row in 04-api.md's endpoint tables, or a row whose Feature has `passes: true` with no registry entry",
           "when": "`go test ./internal/web/` runs",
           "then": "`TestRouteRegistryContract` fails and names the method and path"
         },
@@ -506,7 +506,7 @@
         {
           "layer": "go-service",
           "file": "internal/service/authsvc/authsvc_test.go",
-          "name": "TestAuthenticate/revoked_and_expired_tokens_and_sessions_fail"
+          "name": "TestAuthenticate/expired_and_deleted_sessions_fail"
         }
       ],
       "spec_refs": [
@@ -642,6 +642,11 @@
           "layer": "go-handler",
           "file": "internal/web/middleware/scope_test.go",
           "name": "TestRequireScope/read_token_cannot_write"
+        },
+        {
+          "layer": "go-service",
+          "file": "internal/service/authsvc/authsvc_test.go",
+          "name": "TestAuthenticate/revoked_and_expired_tokens_fail"
         },
         {
           "layer": "go-handler",
@@ -1107,6 +1112,11 @@
           "then": "the response is 400 with field error E-07 on `options.alias_map`"
         },
         {
+          "given": "two raw names whose `alias_map.create` entries have names with the same `name_key`",
+          "when": "the commit runs",
+          "then": "one exercise is created, both raw names become `source = import` aliases where they differ from its `name_key`, and the same entries with different laterality, measure or load mode are 400 E-07 instead (R-04)"
+        },
+        {
           "given": "an injected failure while writing the 20th workout",
           "when": "the commit runs",
           "then": "no row of any table was written"
@@ -1137,6 +1147,11 @@
           "layer": "go-service",
           "file": "internal/service/importsvc/commit_test.go",
           "name": "TestImportService_Commit/one_workout_per_row"
+        },
+        {
+          "layer": "go-service",
+          "file": "internal/service/importsvc/commit_test.go",
+          "name": "TestImportService_Commit/same_create_name_makes_one_exercise"
         },
         {
           "layer": "go-service",
@@ -1199,7 +1214,7 @@
         {
           "given": "the e2e journey `import.spec.ts`",
           "when": "it runs on the desktop project",
-          "then": "it passes: 24 rows, 3 suggestions, W-05 shown, commit, 24 workouts in History, re-import reports 24 duplicates"
+          "then": "it passes: 24 rows, 3 suggestions, W-05 shown, commit, the Result section shows 24 workouts created (`import.counts.workouts`) and the batch page lists 24 rows, re-import reports 24 duplicates"
         }
       ],
       "tests_first": [
@@ -1861,7 +1876,7 @@
         {
           "given": "the Workout screen",
           "when": "the owner confirms \"Delete this workout? Its sets are deleted too. This can't be undone.\"",
-          "then": "the client sends `DELETE /api/v1/workouts/{id}` and History no longer lists it"
+          "then": "the client sends `DELETE /api/v1/workouts/{id}`, Today opens, and `GET /api/v1/workouts/{id}` then answers 404"
         },
         {
           "given": "an imported workout",
@@ -2341,6 +2356,11 @@
           "given": "the History screen",
           "when": "it opens",
           "then": "workouts are grouped under sticky month headings with each exercise's total, and \"Load more\" fetches the next page"
+        },
+        {
+          "given": "the snapshot imported",
+          "when": "History opens and \"Load more\" is pressed until it disappears",
+          "then": "it lists 24 workouts, `import.counts.workouts` in `reference.json`, under the months October to December 2026"
         },
         {
           "given": "no workouts",

@@ -122,3 +122,39 @@ Fixing the second gap added a `speccheck` rule: a feature that uses an endpoint 
 | R3-30 | F-042 | Calendar dates (`YYYY-MM-DD`) formatted "in the profile time zone" would shift west of UTC. | Add `formatLocalDate(ymd)` to `format.ts`, which formats a calendar date without a zone conversion. |
 | R3-31 | F-042 | The reference fixture's ids (`"bar-dip"`) and generated Zod schemas. | Response ids are plain strings in the generated schemas; the UUID format is checked on request shapes only. |
 | R3-32 | F-042 | Small markup and copy points. | "Show as table" is a `<button class="panel__link">`; `today.target_unit` uses `{sets}`; `today.days_since_meta` is pluralised; F-042 updates F-009's `first-run.spec.ts` checklist assertions. |
+
+### Round 4 (features F-001, F-008, F-023, F-021, F-032)
+
+Round 4 confirmed the round 3 fixes and found four blocking gaps. Three are fixed in the spec: F-008's token test moved to F-010; F-023 and F-019 no longer assert on History, which F-046 builds and now tests against `import.counts.workouts`; and `alias_map.create` entries sharing a `name_key` make one exercise (R-04, F-022), replacing the "Same as…" control. The fourth is operational: `main` holds only the initial commit, so the specification branch must be merged into `main` before session one (docs/agent/SESSION_PROMPT.md, "Notes for whoever starts the sessions").
+
+| Item | Feature | Gap | Default to follow |
+| --- | --- | --- | --- |
+| R4-1 | F-001 | `.github/pull_request_template.md` is needed from the first pull request. | F-001 commits it with the text of 08-git-and-ci.md, "Pull requests". |
+| R4-2 | F-001 | `make verify` before the frontend exists. | F-001's `verify` is `reference-check spec-check lint-go format-check test-go build`, `deps` is `go mod download`, and `build` is `dist-stub` plus `go build`; F-002 and F-004 extend them. |
+| R4-3 | F-001 | `dist-stub` and the embedded `index.html`. | `dist-stub` also writes a placeholder `index.html` with `<base href="/">` when none exists; embed with `//go:embed all:dist`; SPA tests use `fstest.MapFS`. |
+| R4-4 | F-001 | Local tools older than the pinned versions. | `toolchain go1.27.5` in `go.mod`; the Makefile runs golangci-lint and gofumpt through `go run` at their pinned versions. |
+| R4-5 | F-001 | Migration test without real migrations. | `Migrate(db, []Migration)` takes the list; the test registers two test migrations and asserts version 2; an empty list means version 0. |
+| R4-6 | F-001 | The CSP nonce mentioned in 06. | F-001 only substitutes `<base href>`; F-054 adds the nonce. |
+| R4-7 | F-001 | `wtrain version` output. | `wtrain <version> (commit <commit>, schema <n>)`, a leading `v` stripped, commit `unknown` when unset. |
+| R4-8 | F-001 | 404s. | Outside `{base}`: bare 404; under `{base}api/`: the `not_found` envelope; other GETs under `{base}`: `index.html`. |
+| R4-9 | F-001 | `WTRAIN_LISTEN=127.0.0.1:0` in tests. | `net.Listen` first and log the bound address. |
+| R4-10 | F-008 | `wtrain admin init` belongs to F-053. | F-008 implements owner creation in `authsvc` and the `admin init` command it needs; F-053 adds the remaining admin commands and their tests. |
+| R4-11 | F-008 | The first migration and test helpers. | Migration `0001_init.go` creates `user` and `auth_session`; F-008 creates `dbtest.InitDB` and `dbtest.CreateUser`. |
+| R4-12 | F-008 | CSRF on public routes. | CSRF applies only to requests authenticated by a valid session; `login` is exempt. |
+| R4-13 | F-008 | Sliding expiry. | When `last_seen_at` is updated (at most once a minute), `expires_at` moves to now + 30 days and the cookie is re-issued. |
+| R4-14 | F-008 | Throttle details. | Failures per username and per client IP in a sliding 15-minute window, checked before the password, cleared by a successful login; `Retry-After` in whole seconds. |
+| R4-15 | F-008 | Test package for `auth_test.go` and `scope_test.go`. | External test package `middleware_test` for both, distinct top-level test names per file. |
+| R4-16 | F-008 | Login screen block and browser proof. | Block `login` (`__panel`, `__brand`) added to 05 under F-008; keys `login.show_password`, `login.hide_password`; `frontend/e2e/login.spec.ts` covers redirect, wrong credentials and return to `next` (in-app paths only). |
+| R4-17 | F-008 | Frontend plumbing. | F-008 creates `src/api/client.ts` (CSRF header from `Me`), the TanStack Query setup and the router guard. |
+| R4-18 | F-021 | `measure` and `load_mode` of the built-in suggestions. | `reps` and `bodyweight`; laterality as in A-13. |
+| R4-19 | F-021 | Suggestions when a canonical exercise already exists, and Levenshtein ties. | Propose the existing exercise's id; ties go to the smaller distance, then `name_key`; "create as written" uses the trimmed raw name, bilateral, reps, bodyweight. |
+| R4-20 | F-021 | An `alias_map.exercise_id` that is unknown or another user's. | Treated as unchosen: `suggested` in the preview, E-07 at commit. |
+| R4-21 | F-021 | Order of `ignored_cells`. | Sheet order (G1, G2); tests compare with `reference.json` as a set. |
+| R4-22 | F-023 | Who creates the Data screen. | F-023 creates `DataView` with the import entry and the batch list; F-026 and F-050 add to it. |
+| R4-23 | F-023 | The worked effects ("5 × 18 = 90 reps"). | A pure `src/lib/importEffect.ts` from `rows[0]`, asserted with `import.rows[0]` of `reference.json`; the best-set answer reads "Result is the best set (the best of 5 sets had 18 reps)". |
+| R4-24 | F-023 | Row error values and batch types. | `value` from `raw_cells[header_map[field]].v`; `ImportRow.raw_cells` is the stored string; the rows cursor is base64url of `{"n": row_number}`; batch copy keys `import_batch.*`. |
+| R4-25 | F-023 | Blocks it introduces. | `DataTable.vue` and the blocks `file-drop`, `option-question`, `alias-resolver`, added to 05's table in the same pull request; E- and W-codes through typed maps (R3-28). |
+| R4-26 | F-032 | The exercise definition on an offline Log screen. | If `LogView` reads `GET /api/v1/exercises/{id}`, add it to ADR-0007's cached list in F-032's pull request. |
+| R4-27 | F-032 | TanStack Query pauses offline queries by default. | `networkMode: 'offlineFirst'`; a network error renders `common.offline_uncached`. |
+| R4-28 | F-032 | MIME type of the manifest. | The SPA handler serves `.webmanifest` as `application/manifest+json`. |
+| R4-29 | tooling | `speccheck` matches endpoints only, so a criterion can still name a screen its dependencies lack. | Reviewers check screen names against 05's route table and its feature column. |
