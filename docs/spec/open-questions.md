@@ -33,3 +33,22 @@ These five were prepared as one batch, in this order, for the owner to answer. U
 Leftovers from the fresh-context reviewer runs are listed here with the round they came from. None of them blocks a feature; each names the default an implementing agent should follow.
 
 <!-- reviewer leftovers are appended below this line -->
+
+### Round 1 (features F-017, F-042, F-022)
+
+| Item | Feature | Gap | Default to follow |
+| --- | --- | --- | --- |
+| R1-2 | F-017 | Which `completed_at` a correction of an already logged set sends. | Resend the original `completed_at`, so rest times stay stable and an unchanged correction is a true 200 no-op. |
+| R1-3 | F-017 | Shape and file of the 5 000-workout fixture for `TestPutSetLatency`. | Reuse F-040's synthetic generator (3 exercises, one workout exercise each, 5 sets per workout exercise); the benchmarks live in `internal/web/controller/sets_latency_test.go`. |
+| R1-4 | F-017 | The stepper's `aria-valuetext` key and its upper bound. | Key `log.stepper_valuetext`, plural `1 rep \| {n} reps`; End jumps to 1000, the mockup's `aria-valuemax`. |
+| R1-5 | F-017 | Which set is current after an earlier one is corrected. | The first unlogged set; the remaining targets stay as prefilled. |
+| R1-7 | F-042 | Copy without a listed key: the "next" badge, "today/day/days", "Done/To do", the weekly table headers, "Week of {date}", the consistency detail line and bar titles. | Name them `today.<element>` as 05-ux-and-design.md does for the screen, pluralise with vue-i18n's `\|` form, and add them in the commit that uses them. |
+| R1-8 | F-042 | Which fields a `weekly` entry carries. | The generated `Dashboard` type from F-041 (`week`, `monday`, `workouts`, `complete`); "Week of Dec 7" formats `monday`. |
+| R1-9 | F-042 | Order of since-list rows with equal `days`. | NS-1's tie-break order, as 04-api.md's `Dashboard` row states. |
+| R1-11 | F-022 | The E-07 error envelope. | `validation_failed` with `fields[0] = {field: "options.alias_map", code: "E-07", params: {name: <raw name as first written>}}`. |
+| R1-12 | F-022 | How the test makes the 20th workout insert fail. | A SQLite trigger created in the test database that raises on the 20th `workout` insert; no production hook. |
+| R1-14 | F-022 | The second commit of the same file. | It uses a fresh preview's `plan_sha256`; `alias_map` entries for names that now resolve through stored aliases are ignored (R-04 order). |
+| R1-15 | F-022 | `import_row.message_code` holds one code, but a row can carry both W-03 and W-06. | Store the first in the warning table's order. |
+| R1-17 | F-022 | The file for `TestImportLatency`. | `internal/service/importsvc/commit_test.go`. |
+
+Round 1's other findings were fixed in the spec: the migration order (09-implementation-plan.md, "The walking skeleton"), the field error codes (04-api.md), `last_value` and the insight shapes (04, 03, 05), the in-memory outbox in F-015 (ADR-0007), 12 weekly bars and `raw_cells` in `reference.json`, `set_count` on `PUT`, E-02 versus 413, and the `UTC` default for `user.time_zone`.

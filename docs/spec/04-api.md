@@ -72,6 +72,22 @@ Every 4xx and 5xx response has this body, and nothing else:
 | 500 | `internal` | Anything unexpected; details only in the server log |
 | 503 | `unavailable` | Database not reachable (health only) |
 
+Field error codes. Every `fields[]` entry uses one of these codes; the frontend renders `api.field.<code>` with `params` (keys added to `en-US.json` by F-006, F-017 and F-021, each with the codes it first emits).
+
+| `code` | `params` | en-US copy (`api.field.<code>`) | Emitted for |
+| --- | --- | --- | --- |
+| `required` | none | This is required. | A missing or null value that the dictionary or an invariant requires: `reps` on a manual reps exercise (I-08), `duration_ms` on a time exercise (I-09), `load_g` on an external-load exercise (I-10) |
+| `must_be_null` | none | Leave this empty for this exercise. | A value that must be null: `reps` on a time exercise (I-09), `duration_ms` on a reps exercise |
+| `side_mismatch` | `laterality` | Choose a side that matches how this exercise is done. | `side`: `none` on a unilateral exercise or anything but `none` on a bilateral one (I-06) |
+| `out_of_range` | `min`, `max` | Enter a value from {min} to {max}. | Numbers outside the dictionary range |
+| `too_long` | `max` | Use at most {max} characters. | Strings over their length limit |
+| `invalid_format` | none | This value isn't valid. | Malformed UUIDs, instants, local dates, IANA zone names, enum values |
+| `unknown_field` | none | This field isn't recognised. | A request field that the shape does not have |
+| `not_unique` | none | This is already in use. | Name, alias or token name collisions reported with 409 `conflict` |
+| `E-01` to `E-10` | as in 02-import-export.md | the 02-import-export.md message | Import errors (`fields[0]` of 422 `import_invalid`, and E-07 on `options.alias_map` with `params.name`) |
+
+The `field` is the JSON path of the request field (`reps`, `options.alias_map`). One request may carry several entries; they are ordered by field name.
+
 ## Pagination
 
 List endpoints that can grow without bound use keyset pagination: `?limit=` (1–200, default 50) and `?cursor=` (opaque). The response is `{"items": [...], "next_cursor": "..." | null}`. The cursor is base64url of the sort key of the last item (for workouts `{"t": started_at_ms, "id": id}`), so pages stay stable while new workouts are added. An invalid cursor is `400 bad_request`. Small collections (exercises, tokens, sessions, import batches) return `{"items": [...]}` without paging.
@@ -156,7 +172,7 @@ Workouts, workout exercises and sets are created and replaced with `PUT /…/{id
 | PUT | `/api/v1/sets/{id}` | write | `SetPut` | `201` or `200 SetEntry` | 400 (I-06 to I-10 as field errors), 401, 403, 404 |
 | DELETE | `/api/v1/sets/{id}` | write | none | `204` | 401, 403, 404 |
 
-A `SetPut` for a workout with `source = import` is accepted (the owner may correct history), but `set_count` must be 1 for new rows (I-07).
+A `SetPut` for a workout with `source = import` is accepted (the owner may correct history). `SetPut` has no `set_count` field (sending one is `unknown_field`): a set created through the API always has `set_count = 1`, and a `PUT` that replaces an imported aggregate row keeps its stored `set_count` (I-07).
 
 ### Analytics
 
@@ -220,7 +236,9 @@ Each shape is a Go struct in `internal/web/apitypes` with `json` and `example` t
 | `SetEntry` | `SetPut` fields plus `id`, `set_count`, `created_at`, `updated_at` |
 | `WorkoutSummaryReport` | `workout_id`, `items` (array of `{exercise_id, name, value, previous_value, delta, previous_best, is_pr}`) |
 | `NextSession` | `exercise_id`, `name`, `days_since_last`, `last_value`, `target_total`, `per_set` (int array), `reason_key` (`ns.reason.last_plus_one`, `ns.reason.best_of_last3`, `ns.reason.reentry`), `not_trained_yet` (array of `{exercise_id, name}`) |
-| `Dashboard` | `as_of`, `local_date`, `next_session` (`NextSession` or null), `insights` (array of `{kind, priority, message_key, params, link}`), `days_since` (array of `{exercise_id, name, days, last_local_date}`), `consistency` (M-06 fields), `weekly` (last 12 ISO weeks of M-05, oldest first, each with `complete` bool), `first_run` (`{has_exercises, has_workouts, has_import}`) |
+| `Dashboard` | `as_of`, `local_date`, `next_session` (`NextSession` or null; it is insight card 1 and is not repeated in `insights`), `insights` (`Insight[]`, cards 2 to 5 of 03-analytics.md, "Insight cards", in priority order), `days_since` (array of `{exercise_id, name, days, last_local_date, last_value}`, `last_value` being the M-01 value of the last session or null, sorted by `days` descending with NS-1's tie-break), `consistency` (`{last4_per_week, prev4_per_week, longest_gap_days, longest_gap_from, longest_gap_to}`, M-06; null fields when the minimum data is not met), `weekly` (array of 12 `{week, monday, workouts, complete}` for the ISO weeks ending with the as-of week, oldest first, zero-filled; the snapshot's values are `analytics.dashboard_weekly` in `reference.json`), `first_run` (`{has_exercises, has_workouts, has_import}`) |
+| `Insight` | `kind` (`long_break`, `new_pr`, `plateau`, `consistency`), `priority` (2 to 5), `headline_key`, `detail_key` (or null), `params` (`InsightParams`), `link` (`{route, params}`: a route name of 05-ux-and-design.md, "Information architecture", and its path parameters as strings) |
+| `InsightParams` | every field present, null when the kind does not use it: `exercise_id`, `exercise` (name), `days`, `last_value`, `count`, `items` (array of `{exercise_id, exercise, value, local_date}`), `last4_per_week`, `prev4_per_week`, `longest_gap_days`, `longest_gap_from`, `longest_gap_to` |
 | `ExerciseAnalytics` | `exercise` (`Exercise`), `series` (array of `{workout_id, local_date, value, is_pr}`), `skipped_sessions`, `prs` (M-02), `trend` (M-03: `shown`, `reliability`, `sessions`, `span_days`, `slope_per_week`, `p25_per_week`, `p75_per_week`, `relative_pct_per_week`), `plateau` (`status`, `since_local_date`), `gaps` (M-08 events and `aggregate` or null), `weekly` (M-05 for this exercise), `days_since`, `next_target` (`NextSession`) |
 | `ImportOptions` | `time_zone`, `result_basis`, `unilateral_counting`, `alias_map`, `exclude_rows` (02-import-export.md, "Options") |
 | `ImportPreview` | `plan_sha256`, `report` (`ImportReport`), `aliases` (array of `{raw, alias_key, rows, resolution: {kind: "existing" \| "suggested" \| "unresolved", exercise_id, suggestion}}`), `rows` (array of `{row_number, local_time, started_at, exercise_raw, sets, result, status: "new" \| "duplicate" \| "error" \| "excluded", codes}`) |

@@ -128,7 +128,7 @@ def progress_chart(key: str, width: int, height: int, variant: str) -> str:
 
 
 def week_bars(width: int, height: int, variant: str) -> str:
-    weeks = list(ANA["weeks"].items())[-10:]
+    weeks = [(w["week"], w) for w in ANA["dashboard_weekly"]]  # Dashboard.weekly: 12 ISO weeks
     ml, mr, mt, mb = 26, 8, 10, 26
     pw, ph = width - ml - mr, height - mt - mb
     hi = max(v["workouts"] for _, v in weeks) + 1
@@ -142,8 +142,12 @@ def week_bars(width: int, height: int, variant: str) -> str:
         out.append(f'<line class="week-bars__grid" x1="{ml}" x2="{ml + pw}" y1="{Y(t):.1f}" y2="{Y(t):.1f}"/>')
         out.append(f'<text class="week-bars__axis" x="{ml - 8}" y="{Y(t) + 4:.1f}" text-anchor="end">{t}</text>')
     for i, (k, v) in enumerate(weeks):
-        complete = dt.date.fromisoformat(v["monday"]) + dt.timedelta(days=7) <= AS_OF
+        complete = v["complete"]
         cx = ml + slot * (i + 0.5)
+        if v["workouts"] == 0:
+            if i % 2 == len(weeks) % 2:
+                out.append(f'<text class="week-bars__axis" x="{cx:.1f}" y="{height - 6}" text-anchor="middle">{short(v["monday"])}</text>')
+            continue
         x, y, h = cx - bw / 2, Y(v["workouts"]), Y(0) - Y(v["workouts"])
         r = min(4, h)
         path = (f"M{x:.1f},{Y(0):.1f} V{y + r:.1f} Q{x:.1f},{y:.1f} {x + r:.1f},{y:.1f} H{x + bw - r:.1f} "
@@ -151,7 +155,7 @@ def week_bars(width: int, height: int, variant: str) -> str:
         cls = "week-bars__bar" + ("" if complete else " week-bars__bar--incomplete")
         out.append(f'<path class="{cls}" d="{path}"><title>Week of {short(v["monday"])}: {v["workouts"]} workouts'
                    f'{"" if complete else " so far"}</title></path>')
-        if i % 2 == len(weeks) % 2 or variant == "wide":
+        if i % 2 == len(weeks) % 2:
             out.append(f'<text class="week-bars__axis" x="{cx:.1f}" y="{height - 6}" text-anchor="middle">{short(v["monday"])}</text>')
     out.append("</svg>")
     return "".join(out)

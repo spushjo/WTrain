@@ -147,9 +147,9 @@ The reason line comes from `next_session.reason_key`:
 | `ns.reason.best_of_last3` | Last time {last}. Matches your best of the last 3 sessions. | `ns.reason.best_of_last3` |
 | `ns.reason.reentry` | Last time {last}. It has been a while, so repeat it. | `ns.reason.reentry` |
 
-"Since last trained" lists `days_since` sorted by days descending: the name, a `badge--neutral` "next" on the suggested exercise, "Last: {short date}, {value} reps" and the days as a large number with the unit "days" ("day" for 1, "today" for 0). "All exercises" links to `exercises`. Exercises listed in `next_session.not_trained_yet` appear at the end with "Not trained yet" instead of a number.
+"Since last trained" lists `days_since` in the order the API returns (days descending): the name, a `badge--neutral` "next" on the suggested exercise, "Last: {short date}, {value} reps" (from `last_local_date` and `last_value`) and the days as a large number with the unit "days" ("day" for 1, "today" for 0). "All exercises" links to `exercises`. Exercises listed in `next_session.not_trained_yet` appear at the end with "Not trained yet" instead of a number.
 
-"What changed" renders `insights` with priority 2 to 5 (priority 1 is the hero), in priority order, as `insight-list` items with an icon, a headline and a detail line, each linking to its evidence (`link`). The copy patterns are those of 03-analytics.md, "Insight cards"; the consistency card's detail line is "Longest break: {days} days ({from} – {to})." from M-06. When no card qualifies, the panel is not rendered.
+"What changed" renders `insights` (cards 2 to 5; card 1 is the hero) in the order returned, as `insight-list` items with an icon, a headline and a detail line, each a link built from `link.route` and `link.params`. Keys, parameters and copy per `kind` are in 03-analytics.md, "Insight cards". When no card qualifies, the panel is not rendered.
 
 "Workouts per week" is a bar chart of `weekly` (12 ISO weeks, oldest first): one bar per week, the current incomplete week drawn as an outlined bar, a hairline grid, the y axis in whole workouts, x labels on every other week. The note below the chart reads "This week so far: {n}. The outlined bar is a week that isn't over yet." "Show as table" toggles a `data-table` with Week (`Week of Dec 7`) and Workouts.
 

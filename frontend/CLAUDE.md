@@ -27,7 +27,7 @@ Vue 3.5 + TypeScript 6.0 (strict) + Vite 8, one single-page app built into `../i
 - A new block is a new file `src/styles/blocks/<block>.css` beginning `@layer components {`, every selector starting with `.<block>`, composed with `@apply` from token utilities, imported in `app.css` in alphabetical order. If a token is missing, add it to `tokens.css` and to the table in 05 in the same commit; never use an arbitrary value (`p-[13px]`) or a colour outside `tokens.css`.
 - Server data only through TanStack Query; invalidate the affected keys after a mutation. Never copy server data into Pinia.
 - Every API response is parsed with its generated Zod schema in `client.ts`; a mismatch is a bug. Forms validate with the same generated schemas through `useForm` (ADR-0013); show server `fields[]` errors on the matching fields.
-- Workout, workout-exercise and set writes go through `src/lib/outbox.ts` with ids from `src/lib/uuidv7.ts`, never directly through `client.ts` (ADR-0007, ADR-0008).
+- Workout, workout-exercise and set writes go through `src/lib/outbox.ts` with ids from `src/lib/uuidv7.ts`, never directly through `client.ts` (ADR-0007, ADR-0008). Until F-031, `outbox.ts` is the in-memory, send-in-order version created by F-015; F-031 makes it durable behind the same interface.
 - Every user-visible string is a `t()` key in `internal/i18n/translation/en-US.json`; interpolation uses `{name}`; plurals use vue-i18n's `|` form. Dates and numbers go through `src/lib/format.ts` in the profile time zone.
 - The base path is never hard-coded: use `basePath` from `src/lib/basePath.ts` for the router, the API prefix and the service worker scope.
 - Quantities arrive as integers (`load_g`, `duration_ms`, `rest_target_s`); convert only in `src/lib/units.ts`.

@@ -19,7 +19,7 @@ Online-only with retry buttons was rejected for the gym use case. Background Syn
 
 ## Consequences
 
-F-031 and F-032 implement this; if open question 2 is answered "online-only is fine", both are dropped and nothing else changes. The e2e journey `log-offline.spec.ts` proves it.
+F-015 creates `src/lib/outbox.ts` with its final interface (`enqueue(method, path, body)` returning a promise, plus a reactive status of pending and failed entries) as an in-memory queue that sends immediately and strictly in order; F-015, F-017 and F-019 use only that interface. F-031 makes the same module durable in IndexedDB and offline-aware, so no caller changes. F-031 and F-032 implement the rest; if open question 2 is answered "online-only is fine", both are dropped and nothing else changes. The e2e journey `log-offline.spec.ts` proves it.
 
 ## Sources checked
 

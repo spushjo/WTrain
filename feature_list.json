@@ -1078,7 +1078,7 @@
         {
           "given": "that import",
           "when": "the workouts are read back",
-          "then": "each workout's `started_at_ms` and each `import_row.fingerprint` equal `import.rows[*]` in `reference.json`, and `raw_cells` equals the original cells byte for byte"
+          "then": "each workout's `started_at_ms` and each `import_row.fingerprint` equal `import.rows[*]` in `reference.json`, and each `import_row.raw_cells` equals `import.rows[*].raw_cells` there byte for byte (02-import-export.md, R-02)"
         },
         {
           "given": "the same file committed again",
@@ -1532,7 +1532,8 @@
       "milestone": "M3",
       "depends_on": [
         "F-012",
-        "F-011"
+        "F-011",
+        "F-022"
       ],
       "user_story": "As the owner, I want to start a workout with one tap and come back to it if I close the app, so that a phone lock or a reload never loses my session.",
       "acceptance": [
@@ -1565,6 +1566,11 @@
           "given": "a `PUT /api/v1/workout-exercises/{id}` naming an exercise of another user",
           "when": "it is sent",
           "then": "the response is 404 (I-02)"
+        },
+        {
+          "given": "three writes enqueued while the first is still in flight",
+          "when": "`src/lib/outbox.ts` sends them",
+          "then": "they go out one at a time in enqueue order through `client.ts`, each promise resolves with its response, and a failed write stays listed in the outbox status with its error (the in-memory interface of ADR-0007 that F-031 makes durable)"
         }
       ],
       "tests_first": [
@@ -1572,6 +1578,11 @@
           "layer": "go-service",
           "file": "internal/service/workoutsvc/put_test.go",
           "name": "TestPutIdempotency/workout/{create,repeat,replace,other_user}"
+        },
+        {
+          "layer": "vue-unit",
+          "file": "frontend/src/lib/outbox.test.ts",
+          "name": "sends queued writes one at a time in order"
         },
         {
           "layer": "go-service",
@@ -2041,7 +2052,7 @@
         {
           "given": "the snapshot",
           "when": "the client sends `GET /api/v1/analytics/dashboard?as_of=2026-12-13T09:00:00.000Z`",
-          "then": "the response is 200 `Dashboard` with `next_session` as in F-044, `insights` in the order and with the parameters of 03-analytics.md's generated insight cards, `days_since` 7, 5, 3, `consistency` 2.0 vs 3.0, 12 `weekly` entries with the last one `complete: false`, and `first_run.has_workouts = true`"
+          "then": "the response is 200 `Dashboard` with `next_session` as in F-044, `insights` in the order and with the parameters of 03-analytics.md's generated insight cards, `days_since` 7, 5, 3 days for Bar dip, Pistol squat and Pull-up with `last_value` 43, 13 and 30, `consistency` 2.0 vs 3.0, `weekly` equal to `analytics.dashboard_weekly` in `reference.json` (12 weeks, the last one `complete: false`), and `first_run.has_workouts = true`"
         },
         {
           "given": "the snapshot",

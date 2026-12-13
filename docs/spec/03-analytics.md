@@ -334,6 +334,17 @@ The dashboard shows insight cards in this fixed priority order, at most five, ea
 | 4 | Plateau | an exercise's current M-07 status is plateau | "{exercise}: no new best in the last 3 sessions." |
 | 5 | Consistency change | M-06 comparison available and changed by ≥ 0.5 | "{last4} workouts a week over the last 4 weeks, {up or down} from {prev4}." |
 
+Each card except the first reaches the client as an `Insight` (04-api.md, "Shapes"); card 1 is `Dashboard.next_session`. The translation keys and parameters per kind are fixed here; the keys are added to `en-US.json` by F-042, which first renders them (F-041 only returns the key names).
+
+| `kind` | `headline_key` (en-US) | `detail_key` (en-US) | `params` used | `link` |
+| --- | --- | --- | --- | --- |
+| `long_break` (one card per exercise, longest break first) | `insight.long_break.headline`: "{days} days since {exercise}." | `insight.long_break.detail`: "Start with your last total, {last_value}." | `exercise_id`, `exercise`, `days`, `last_value` | `{route: "exercise", params: {id}}` |
+| `new_pr` (one card) | `insight.new_pr.headline`: "1 new best in the last 14 days \| {count} new bests in the last 14 days" | `insight.new_pr.detail`: the `items` rendered each as `insight.new_pr.item` "{exercise} {value} ({date})" with the short date, joined with ", " | `count`, `items` (newest first) | `{route: "exercises", params: {}}` |
+| `plateau` (one card per exercise) | `insight.plateau.headline`: "{exercise}: no new best in the last 3 sessions." | null | `exercise_id`, `exercise` | `{route: "exercise", params: {id}}` |
+| `consistency` | `insight.consistency.headline_down`: "{last4} workouts a week over the last 4 weeks, down from {prev4}." or `insight.consistency.headline_up` with "up from" | `insight.consistency.detail`: "Longest break: {days} days ({from} – {to})." | `last4_per_week`, `prev4_per_week` (one decimal), `longest_gap_days`, `longest_gap_from`, `longest_gap_to` | `{route: "history", params: {}}` |
+
+At most five cards are returned in total, counting card 1; extra cards of a kind are dropped from the end.
+
 The cards for the snapshot as of 2026-12-13:
 
 <!-- BEGIN GENERATED: insight-cards -->

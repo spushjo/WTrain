@@ -125,7 +125,7 @@ Type names are the SQL types used in migrations: `TEXT`, `INTEGER` (32-bit range
 | `username` | TEXT | no | UNIQUE, 3–64 chars, `[a-z0-9._-]` | n/a | `owner-7k2q` | F-008 |
 | `password_hash` | TEXT | no | argon2id PHC string (ADR-0010) | n/a | `$argon2id$v=19$m=65536,t=3,p=2$...` | F-008, F-009 |
 | `password_changed_at_ms` | BIGINT | yes | NULL until the generated password is changed | ms since epoch, UTC | `1797150000000` | F-009 |
-| `time_zone` | TEXT | no | valid IANA name per Go `time.LoadLocation` | n/a | `Europe/Istanbul` | F-009, F-015, F-040 |
+| `time_zone` | TEXT | no | valid IANA name per Go `time.LoadLocation`; `UTC` when the owner is created, set by the first-run setup | n/a | `Europe/Istanbul` | F-009, F-015, F-040 |
 | `unit_system` | TEXT | no | `metric` or `imperial`, default `metric` | n/a | `metric` | F-009, F-027 |
 | `locale` | TEXT | no | a locale with a translation file, default `en-US` | n/a | `en-US` | F-007, F-009 |
 | `theme` | TEXT | no | `system`, `light` or `dark`, default `system` | n/a | `system` | F-011 |

@@ -149,9 +149,19 @@ def build():
         fp = hashlib.sha256((canon + "\x1f" + str(occurrences[canon])).encode("utf-8")).hexdigest()
         local = serial_to_local(raw["A"]).replace(tzinfo=tz)
         alias = normalize_alias(raw["B"])
+        # R-02: every non-empty cell of the row, columns in sheet order, keys in the order t, v, f.
+        row_cells = sorted((k for k in cells if re.sub(r"[A-Z]+", "", k) == str(n)), key=lambda k: (len(k), k))
+        raw_cells = {}
+        for k in row_cells:
+            col = re.sub(r"\d+", "", k)
+            cell = {"t": cells[k][0], "v": cells[k][1]}
+            if k in formulas:
+                cell["f"] = formulas[k]
+            raw_cells[col] = cell
         rows.append({
             "row": n,
             "raw": raw,
+            "raw_cells": json.dumps(raw_cells, separators=(",", ":"), ensure_ascii=False),
             "fingerprint": fp,
             "local": local.strftime("%Y-%m-%d %H:%M:%S.") + f"{local.microsecond // 1000:03d}",
             "local_date": local.date().isoformat(),
@@ -312,6 +322,16 @@ def build():
         wk["sets"] += row["sets"]
         wk["reps"][row["exercise"]] += row["result"]
     ana["weeks"] = weeks
+    # Dashboard.weekly (04-api.md): the 12 ISO weeks ending with the as-of week, oldest first, zero-filled.
+    dash = []
+    for i in range(11, -1, -1):
+        monday = as_of_monday - dt.timedelta(days=7 * i)
+        iso = monday.isocalendar()
+        key = f"{iso[0]}-W{iso[1]:02d}"
+        dash.append({"week": key, "monday": monday.isoformat(),
+                     "workouts": weeks[key]["workouts"] if key in weeks else 0,
+                     "complete": monday + dt.timedelta(days=7) <= as_of.date()})
+    ana["dashboard_weekly"] = dash
     complete = [k for k, v in weeks.items() if dt.date.fromisoformat(v["monday"]) + dt.timedelta(days=7) <= as_of.date()]
     last4 = complete[-CONSISTENCY_WEEKS:]
     prev4 = complete[-2 * CONSISTENCY_WEEKS:-CONSISTENCY_WEEKS]
