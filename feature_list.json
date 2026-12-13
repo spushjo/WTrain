@@ -762,91 +762,13 @@
       "passes": false
     },
     {
-      "id": "F-020",
-      "title": "Workbook and CSV readers and name normalization",
-      "milestone": "M2",
-      "depends_on": [
-        "F-003"
-      ],
-      "user_story": "As the owner, I want my spreadsheet read exactly as it is, cell by cell, so that nothing in my history is silently changed or lost.",
-      "acceptance": [
-        {
-          "given": "`testdata/import/training_data.xlsx`",
-          "when": "`importer.ReadWorkbook` reads it",
-          "then": "it picks the sheet and header of 02-import-export.md, \"The workbook as found\", returns 24 data rows whose raw cells equal `import.rows[*].raw` in `reference.json`, and reports the 2 ignored cells G1 and G2"
-        },
-        {
-          "given": "the raw serial `46302.768599537034` from row 2",
-          "when": "`importer.SerialToLocal` converts it with the 1900 date system",
-          "then": "the local time is `2026-10-07 18:26:47` with milliseconds rounded half-up as rule R-06 says, and with zone `Europe/Istanbul` `started_at_ms` is `1791386807000`"
-        },
-        {
-          "given": "the raw names `Pistol squads`, `  PISTOL   squads `, `Pull-up (Standart)`",
-          "when": "`textkey.Normalize` runs",
-          "then": "it returns the alias keys listed in 02-import-export.md, \"Aliases\" (NFKC, case-folded, whitespace collapsed)"
-        },
-        {
-          "given": "a CSV in the format of 02-import-export.md, \"CSV import format\", with a UTF-8 BOM",
-          "when": "`importer.ReadCSV` reads it",
-          "then": "the rows equal the equivalent workbook rows"
-        },
-        {
-          "given": "a file that is neither a ZIP with `xl/workbook.xml` nor UTF-8 text",
-          "when": "a reader opens it",
-          "then": "it returns E-01 or E-09 as rule R-01 says, without panicking"
-        },
-        {
-          "given": "random bytes",
-          "when": "the fuzz targets `FuzzParseXLSX`, `FuzzParseCSV`, `FuzzSerialToLocal`, `FuzzNormalizeKey` run for 20 s each",
-          "then": "no panic, hang or allocation above 256 MiB occurs"
-        }
-      ],
-      "tests_first": [
-        {
-          "layer": "golden",
-          "file": "internal/importer/workbook_test.go",
-          "name": "TestReadWorkbook/snapshot_rows_equal_reference"
-        },
-        {
-          "layer": "go-unit",
-          "file": "internal/importer/serial_test.go",
-          "name": "TestSerialToLocal/row_2_of_snapshot"
-        },
-        {
-          "layer": "go-unit",
-          "file": "internal/textkey/textkey_test.go",
-          "name": "TestNormalize/snapshot_aliases"
-        },
-        {
-          "layer": "go-unit",
-          "file": "internal/importer/csv_test.go",
-          "name": "TestReadCSV/bom_and_crlf"
-        },
-        {
-          "layer": "fuzz",
-          "file": "internal/importer/fuzz_test.go",
-          "name": "FuzzParseXLSX"
-        }
-      ],
-      "spec_refs": [
-        "docs/spec/02-import-export.md#the-workbook-as-found",
-        "docs/spec/02-import-export.md#mapping-rules",
-        "docs/spec/02-import-export.md#csv-import-format",
-        "docs/spec/02-import-export.md#errors-and-warnings",
-        "docs/spec/07-testing-strategy.md#fixtures",
-        "docs/spec/01-domain-model.md#exercise"
-      ],
-      "passes": false
-    },
-    {
       "id": "F-012",
-      "title": "Exercise catalogue: list, create, view, edit and archive",
+      "title": "Exercise catalogue: list, create, view, edit, rename and archive",
       "milestone": "M2",
       "depends_on": [
-        "F-011",
-        "F-020"
+        "F-011"
       ],
-      "user_story": "As the owner, I want to define my exercises with how they are counted, so that every set I log or import means the right thing.",
+      "user_story": "As the owner, I want to define my exercises with how they are counted, so that every set I log means the right thing.",
       "acceptance": [
         {
           "given": "no exercises",
@@ -854,9 +776,19 @@
           "then": "the response is 201 `Exercise` with `default_sets = 5`, `default_rest_s = 120`, `session_count = 0` and `last_trained_local_date = null`, the stored row has `name_key = \"pull-up\"`, and `GET /api/v1/exercises` lists it"
         },
         {
+          "given": "the names `Pull-up`, `  pull-UP ` and `PULL‑UP` with a non-breaking hyphen",
+          "when": "`textkey.Normalize` runs",
+          "then": "the first two give `pull-up` (NFKC, case folding, white space collapsed and trimmed as 01-domain-model.md, \"Conventions\" says), and `FuzzNormalizeKey` holds `Normalize(Normalize(x)) == Normalize(x)` for 20 s without a panic"
+        },
+        {
           "given": "an exercise `Pull-up`",
           "when": "a second `POST /api/v1/exercises` names `  pull-UP `",
-          "then": "the response is 409 `conflict` (same `name_key`)"
+          "then": "the response is 409 `conflict` (same `name_key`, I-04)"
+        },
+        {
+          "given": "exercises `Pull-up` and `Bar dip`",
+          "when": "the client sends `PATCH /api/v1/exercises/{id}` renaming `Bar dip` to `pull-up`",
+          "then": "the response is 409 `conflict` (I-04); renaming it to `Ring dip` is 200 with `name_key = \"ring dip\"`"
         },
         {
           "given": "an exercise",
@@ -871,7 +803,7 @@
         {
           "given": "the Exercises screen with no exercises",
           "when": "it opens",
-          "then": "the empty state \"No exercises yet.\" offers \"New exercise\" (F-023 adds \"Import a spreadsheet\" once its route exists)"
+          "then": "the empty state \"No exercises yet.\" offers \"New exercise\""
         },
         {
           "given": "the exercise form",
@@ -881,9 +813,24 @@
       ],
       "tests_first": [
         {
+          "layer": "go-unit",
+          "file": "internal/textkey/textkey_test.go",
+          "name": "TestNormalize/case_width_and_space"
+        },
+        {
+          "layer": "fuzz",
+          "file": "internal/textkey/fuzz_test.go",
+          "name": "FuzzNormalizeKey"
+        },
+        {
           "layer": "go-service",
           "file": "internal/service/exercisesvc/exercisesvc_test.go",
           "name": "TestCreateExercise/name_key_is_unique_per_user"
+        },
+        {
+          "layer": "go-service",
+          "file": "internal/service/exercisesvc/exercisesvc_test.go",
+          "name": "TestPatchExercise/rename_onto_existing_name_conflicts"
         },
         {
           "layer": "go-service",
@@ -903,6 +850,7 @@
       ],
       "spec_refs": [
         "docs/spec/01-domain-model.md#exercise",
+        "docs/spec/01-domain-model.md#conventions",
         "docs/spec/04-api.md#exercises",
         "docs/spec/05-ux-and-design.md#exercises",
         "docs/spec/05-ux-and-design.md#exercise-form",
@@ -912,572 +860,43 @@
       "passes": false
     },
     {
-      "id": "F-013",
-      "title": "Rename exercises and manage aliases",
-      "milestone": "M2",
-      "depends_on": [
-        "F-012"
-      ],
-      "user_story": "As the owner, I want to rename an exercise and give it other spellings, so that old names in my spreadsheet keep mapping to it.",
-      "acceptance": [
-        {
-          "given": "`Pistol squat`",
-          "when": "the client sends `POST /api/v1/exercises/{id}/aliases` with display `Pistol squads`",
-          "then": "the response is 201 with `alias_key = \"pistol squads\"` and the exercise's `aliases` include it"
-        },
-        {
-          "given": "an alias whose key equals another exercise's `name_key`",
-          "when": "it is created",
-          "then": "the response is 409 `conflict` (I-05)"
-        },
-        {
-          "given": "an alias",
-          "when": "the client sends `DELETE /api/v1/exercises/{id}/aliases/{alias_id}`",
-          "then": "the response is 204 and the alias is gone"
-        },
-        {
-          "given": "`Pistol squat` with alias `pistol squads`",
-          "when": "the owner renames it with `PATCH /api/v1/exercises/{id}` to `Pistol squads`",
-          "then": "the response is 409, because the new name equals an alias of the same user (I-04)"
-        },
-        {
-          "given": "the edit form",
-          "when": "the owner adds \"Other names\"",
-          "then": "each alias shows with a remove button and the list updates without a reload"
-        }
-      ],
-      "tests_first": [
-        {
-          "layer": "go-service",
-          "file": "internal/service/exercisesvc/alias_test.go",
-          "name": "TestAliasService/alias_equal_to_a_name_conflicts"
-        },
-        {
-          "layer": "go-service",
-          "file": "internal/service/exercisesvc/exercisesvc_test.go",
-          "name": "TestExerciseService/rename_onto_existing_name_or_alias_conflicts"
-        },
-        {
-          "layer": "vue-component",
-          "file": "frontend/src/components/AliasList.test.ts",
-          "name": "adds and removes an alias"
-        }
-      ],
-      "spec_refs": [
-        "docs/spec/01-domain-model.md#exercise_alias",
-        "docs/spec/04-api.md#exercises",
-        "docs/spec/05-ux-and-design.md#exercise-form",
-        "docs/spec/01-domain-model.md#invariants"
-      ],
-      "passes": false
-    },
-    {
-      "id": "F-021",
-      "title": "Import preview: mapping plan, alias suggestions and row statuses",
-      "milestone": "M2",
-      "depends_on": [
-        "F-020",
-        "F-012"
-      ],
-      "user_story": "As the owner, I want to see exactly what an import will create before anything is written, so that I can fix names and choices first.",
-      "acceptance": [
-        {
-          "given": "no exercises and the snapshot workbook",
-          "when": "the client sends `POST /api/v1/imports/preview` with default options",
-          "then": "the response is 200 `ImportPreview`: 24 rows with status `new`, 3 alias groups resolved as `suggested` with the canonical names of assumption A-13, warning W-05 once, and a `plan_sha256`; the database is unchanged"
-        },
-        {
-          "given": "options with `exclude_rows: [2]`",
-          "when": "the preview runs",
-          "then": "row 2 has status `excluded` and the counts show 23 new"
-        },
-        {
-          "given": "a 6 MiB upload",
-          "when": "it is previewed",
-          "then": "the response is 413 `payload_too_large`"
-        },
-        {
-          "given": "a workbook without the four headers",
-          "when": "it is previewed",
-          "then": "the response is 422 `import_invalid` with `fields[0].code = E-03` and the missing headers in the message"
-        },
-        {
-          "given": "the same file and options twice",
-          "when": "the preview runs twice",
-          "then": "both `plan_sha256` values are equal; changing any option changes it"
-        }
-      ],
-      "tests_first": [
-        {
-          "layer": "go-service",
-          "file": "internal/service/importsvc/preview_test.go",
-          "name": "TestImportService_Preview/snapshot_suggests_three_exercises"
-        },
-        {
-          "layer": "go-service",
-          "file": "internal/service/importsvc/preview_test.go",
-          "name": "TestImportService_Preview/writes_nothing"
-        },
-        {
-          "layer": "go-unit",
-          "file": "internal/importer/plan_test.go",
-          "name": "TestPlan/sha_is_stable_and_option_sensitive"
-        },
-        {
-          "layer": "go-handler",
-          "file": "internal/web/controller/imports_test.go",
-          "name": "TestPreview/upload_over_5MiB_is_413"
-        }
-      ],
-      "spec_refs": [
-        "docs/spec/02-import-export.md#pipeline",
-        "docs/spec/02-import-export.md#options",
-        "docs/spec/02-import-export.md#mapping-rules",
-        "docs/spec/02-import-export.md#errors-and-warnings",
-        "docs/spec/04-api.md#imports",
-        "docs/spec/01-domain-model.md#exercise_alias"
-      ],
-      "passes": false
-    },
-    {
-      "id": "F-022",
-      "title": "Import commit: lossless, idempotent, one transaction",
-      "milestone": "M2",
-      "depends_on": [
-        "F-021"
-      ],
-      "user_story": "As the owner, I want my whole spreadsheet imported in one step with every original cell kept, so that WTrain holds my full history and I can re-import safely.",
-      "acceptance": [
-        {
-          "given": "an empty database and the snapshot workbook with default options and the aliases confirmed",
-          "when": "the client sends `POST /api/v1/imports` with the preview's `plan_sha256`",
-          "then": "the response is 201 `ImportResult` whose `created` counts equal `import.counts` in `reference.json` (24 import rows, 24 workouts, 24 workout exercises, 24 set entries, 3 exercises, 3 aliases), all written in one transaction"
-        },
-        {
-          "given": "that import",
-          "when": "the workouts are read back",
-          "then": "each workout's `started_at_ms` and each `import_row.fingerprint` equal `import.rows[*]` in `reference.json`, and each `import_row.raw_cells` equals `import.rows[*].raw_cells` there byte for byte (02-import-export.md, R-02)"
-        },
-        {
-          "given": "the workbook committed",
-          "when": "the client sends `POST /api/v1/imports/preview` with the same file and options",
-          "then": "all 24 rows have status `duplicate` (R-12), because from this feature on the preview reads `import_row` fingerprints"
-        },
-        {
-          "given": "the same file committed again",
-          "when": "the commit runs",
-          "then": "the response is 200 with `batch_id: null`, 24 duplicates, and no row is created"
-        },
-        {
-          "given": "that import",
-          "when": "the client sends `GET /api/v1/exercises` and then `PATCH /api/v1/exercises/{id}` changing Pull-up's `laterality`",
-          "then": "Pull-up has `session_count` and `last_trained_local_date` equal to `analytics.exercises[\"pull-up\"].sessions` and `.last.date` in `reference.json` (9 and 2026-12-10), and the `PATCH` is 409 `conflict` because the exercise has sets (04-api.md, Exercises)"
-        },
-        {
-          "given": "a stale `plan_sha256`",
-          "when": "the commit runs",
-          "then": "the response is 409 `import_plan_changed` and nothing is written"
-        },
-        {
-          "given": "an `alias_map` missing one raw name",
-          "when": "the commit runs",
-          "then": "the response is 400 with field error E-07 on `options.alias_map`"
-        },
-        {
-          "given": "two raw names whose `alias_map.create` entries have names with the same `name_key`",
-          "when": "the commit runs",
-          "then": "one exercise is created, both raw names become `source = import` aliases where they differ from its `name_key`, and the same entries with different laterality, measure or load mode are 400 E-07 instead (R-04)"
-        },
-        {
-          "given": "an injected failure while writing the 20th workout",
-          "when": "the commit runs",
-          "then": "no row of any table was written"
-        },
-        {
-          "given": "the commit of 24 rows",
-          "when": "`TestImportLatency` runs",
-          "then": "it completes in under 2 s"
-        }
-      ],
-      "tests_first": [
-        {
-          "layer": "golden",
-          "file": "internal/service/importsvc/commit_test.go",
-          "name": "TestImportService_Commit/snapshot_workbook"
-        },
-        {
-          "layer": "go-service",
-          "file": "internal/service/importsvc/commit_test.go",
-          "name": "TestImportService_Commit/reimport_is_idempotent"
-        },
-        {
-          "layer": "go-service",
-          "file": "internal/service/importsvc/commit_test.go",
-          "name": "TestImportService_Commit/preview_after_commit_is_all_duplicate"
-        },
-        {
-          "layer": "go-service",
-          "file": "internal/service/importsvc/commit_test.go",
-          "name": "TestImportService_Commit/one_workout_per_row"
-        },
-        {
-          "layer": "go-service",
-          "file": "internal/service/importsvc/commit_test.go",
-          "name": "TestImportService_Commit/same_create_name_makes_one_exercise"
-        },
-        {
-          "layer": "go-service",
-          "file": "internal/service/exercisesvc/exercisesvc_test.go",
-          "name": "TestPatchExercise/laterality_locked_with_history"
-        },
-        {
-          "layer": "go-service",
-          "file": "internal/service/exercisesvc/exercisesvc_test.go",
-          "name": "TestListExercises/session_count_after_import"
-        },
-        {
-          "layer": "go-service",
-          "file": "internal/service/importsvc/commit_test.go",
-          "name": "TestImportService_Commit/failure_rolls_back_everything"
-        },
-        {
-          "layer": "go-handler",
-          "file": "internal/web/controller/imports_test.go",
-          "name": "TestCommit/stale_plan_is_409"
-        }
-      ],
-      "spec_refs": [
-        "docs/spec/02-import-export.md#mapping-rules",
-        "docs/spec/02-import-export.md#the-24-rows-mapped",
-        "docs/spec/02-import-export.md#pipeline",
-        "docs/spec/01-domain-model.md#import_batch",
-        "docs/spec/01-domain-model.md#import_row",
-        "docs/spec/04-api.md#imports",
-        "docs/spec/03-analytics.md#golden-test-contract",
-        "docs/adr/0011-result-interpretation-in-the-import-mapping.md"
-      ],
-      "passes": false
-    },
-    {
-      "id": "F-014",
-      "title": "Merge two exercises",
-      "milestone": "M2",
-      "depends_on": [
-        "F-013",
-        "F-022"
-      ],
-      "user_story": "As the owner, I want to merge an exercise that was created twice into the right one, so that its history is in one place and future imports map to it.",
-      "acceptance": [
-        {
-          "given": "`Pull-up` with 9 sessions and `Pullup` with 2 sessions, both bilateral reps",
-          "when": "the client sends `POST /api/v1/exercises/{id}/merge` on `Pullup` with `into_exercise_id` of `Pull-up`",
-          "then": "the response is 200 `MergeResult` with `moved_sessions = 2`; `Pull-up` has 11 sessions and aliases `pullup` (source `merge`); `Pullup` no longer exists; all in one transaction"
-        },
-        {
-          "given": "two exercises with different `measure` or `laterality`",
-          "when": "they are merged",
-          "then": "the response is 409 `conflict` and nothing changes"
-        },
-        {
-          "given": "the merge dialog",
-          "when": "it opens for `Pullup`",
-          "then": "it states \"2 workouts and 0 other names move to Pull-up. Pullup is removed.\" before confirming"
-        }
-      ],
-      "tests_first": [
-        {
-          "layer": "go-service",
-          "file": "internal/service/exercisesvc/merge_test.go",
-          "name": "TestMerge/moves_sessions_and_names_in_one_transaction"
-        },
-        {
-          "layer": "go-service",
-          "file": "internal/service/exercisesvc/merge_test.go",
-          "name": "TestMerge/rejects_different_measure"
-        },
-        {
-          "layer": "vue-component",
-          "file": "frontend/src/components/MergeDialog.test.ts",
-          "name": "states what moves before confirming"
-        }
-      ],
-      "spec_refs": [
-        "docs/spec/04-api.md#exercises",
-        "docs/spec/01-domain-model.md#exercise_alias",
-        "docs/spec/05-ux-and-design.md#exercise-form"
-      ],
-      "passes": false
-    },
-    {
-      "id": "F-023",
-      "title": "Import screens: upload, review, result and batch history",
-      "milestone": "M2",
-      "depends_on": [
-        "F-022",
-        "F-011"
-      ],
-      "user_story": "As the owner, I want a guided import that explains each choice with my own numbers, so that I can import my spreadsheet without reading documentation.",
-      "acceptance": [
-        {
-          "given": "the Import screen",
-          "when": "the owner chooses `training_data.xlsx`",
-          "then": "the Review section shows \"How to read the file\" with the three Result answers, each with its worked effect from the file's first row, \"Exercise names\" with 3 suggestions, and \"Rows\" with 24 rows and the totals \"24 new workouts, 0 already imported, 0 with errors\""
-        },
-        {
-          "given": "an unresolved name",
-          "when": "the review renders",
-          "then": "\"Import 24 workouts\" is disabled until the name is resolved"
-        },
-        {
-          "given": "a changed answer",
-          "when": "the owner selects \"Result is reps in each set\"",
-          "then": "the preview re-runs and the Rows table updates"
-        },
-        {
-          "given": "the Exercises screen with no exercises",
-          "when": "it opens",
-          "then": "its empty state also offers \"Import a spreadsheet\", linking to the `import` route"
-        },
-        {
-          "given": "the commit succeeded",
-          "when": "the Result section shows",
-          "then": "it lists the created counts with a link to the batch and \"Go to Today\""
-        },
-        {
-          "given": "the Data screen",
-          "when": "it opens",
-          "then": "the client sends `GET /api/v1/imports` and lists the batch; its page loads `GET /api/v1/imports/{id}` and `GET /api/v1/imports/{id}/rows` with paging"
-        },
-        {
-          "given": "the e2e journey `import.spec.ts`",
-          "when": "it runs on the desktop project",
-          "then": "it passes: 24 rows, 3 suggestions, W-05 shown, commit, the Result section shows 24 workouts created (`import.counts.workouts`) and the batch page lists 24 rows, re-import reports 24 duplicates"
-        }
-      ],
-      "tests_first": [
-        {
-          "layer": "e2e",
-          "file": "frontend/e2e/import.spec.ts",
-          "name": "imports the snapshot and re-import creates nothing"
-        },
-        {
-          "layer": "vue-component",
-          "file": "frontend/src/pages/ImportView.test.ts",
-          "name": "disables commit while a name is unresolved"
-        },
-        {
-          "layer": "vue-component",
-          "file": "frontend/src/components/OptionQuestion.test.ts",
-          "name": "shows the worked effect from the first row"
-        },
-        {
-          "layer": "go-handler",
-          "file": "internal/web/controller/imports_test.go",
-          "name": "TestImportRows/pages_by_row_number"
-        }
-      ],
-      "spec_refs": [
-        "docs/spec/05-ux-and-design.md#import",
-        "docs/spec/05-ux-and-design.md#import-batch",
-        "docs/spec/05-ux-and-design.md#import-the-spreadsheet",
-        "docs/spec/04-api.md#imports",
-        "docs/spec/02-import-export.md#errors-and-warnings",
-        "docs/spec/01-domain-model.md#import_batch"
-      ],
-      "passes": false
-    },
-    {
-      "id": "F-024",
-      "title": "Reinterpret an imported batch",
-      "milestone": "M2",
-      "depends_on": [
-        "F-022",
-        "F-023"
-      ],
-      "user_story": "As the owner, I want to change how my spreadsheet's Result column is read without uploading it again, so that a wrong first guess costs nothing.",
-      "acceptance": [
-        {
-          "given": "the snapshot imported with `result_basis = total`",
-          "when": "the client sends `POST /api/v1/imports/{id}/reinterpret` with `result_basis = per_set`",
-          "then": "the response is 200 `ReinterpretResult` with `set_entries_deleted = 24` and `set_entries_created = 120`; every `import_row.raw_cells` is unchanged (I-12)"
-        },
-        {
-          "given": "that reinterpretation",
-          "when": "the batch's Pull-up `set_entry` rows are read back from the database",
-          "then": "each workout's M-01 session value (the sum of `reps` × `set_count`) equals 5 × its `total` in `reference.json`"
-        },
-        {
-          "given": "a set added by hand to an imported workout",
-          "when": "the batch is reinterpreted",
-          "then": "it is replaced with the batch's other sets (02-import-export.md, \"Reinterpretation\"), as the confirmation dialog warned"
-        },
-        {
-          "given": "the batch page",
-          "when": "the owner submits \"Change how this file is read\"",
-          "then": "\"Updated 24 workouts\" is shown"
-        }
-      ],
-      "tests_first": [
-        {
-          "layer": "go-service",
-          "file": "internal/service/importsvc/reinterpret_test.go",
-          "name": "TestImportService_Reinterpret/raw_cells_unchanged"
-        },
-        {
-          "layer": "go-service",
-          "file": "internal/service/importsvc/reinterpret_test.go",
-          "name": "TestImportService_Reinterpret/per_set_creates_120_sets"
-        },
-        {
-          "layer": "go-service",
-          "file": "internal/service/importsvc/reinterpret_test.go",
-          "name": "TestImportService_Reinterpret/replaces_every_set_of_the_batch"
-        }
-      ],
-      "spec_refs": [
-        "docs/spec/02-import-export.md#reinterpretation",
-        "docs/spec/02-import-export.md#options",
-        "docs/spec/04-api.md#imports",
-        "docs/spec/assumptions.md",
-        "docs/spec/01-domain-model.md#import_row"
-      ],
-      "passes": false
-    },
-    {
-      "id": "F-025",
-      "title": "Delete an imported batch",
-      "milestone": "M2",
-      "depends_on": [
-        "F-022",
-        "F-023"
-      ],
-      "user_story": "As the owner, I want to undo an import completely, so that I can re-import with a different time zone or fix a mistake.",
-      "acceptance": [
-        {
-          "given": "the snapshot imported",
-          "when": "the client sends `DELETE /api/v1/imports/{id}`",
-          "then": "the response is 204; the batch, its 24 import rows and their 24 workouts are deleted; exercises and aliases stay; workouts logged by hand are untouched"
-        },
-        {
-          "given": "the deleted batch",
-          "when": "the same file is imported again",
-          "then": "24 new workouts are created (fingerprints are free again)"
-        },
-        {
-          "given": "a workout of the batch deleted earlier (in the test through the service, as F-019's endpoint will later do)",
-          "when": "the file is imported again",
-          "then": "that row is a duplicate and is not recreated"
-        },
-        {
-          "given": "the batch page",
-          "when": "the owner presses \"Delete this import\"",
-          "then": "the dialog says \"Delete this import? 24 workouts from training_data.xlsx are deleted. Workouts you logged yourself are not affected.\""
-        }
-      ],
-      "tests_first": [
-        {
-          "layer": "go-service",
-          "file": "internal/service/importsvc/delete_test.go",
-          "name": "TestDeleteBatch/removes_rows_and_workouts_only"
-        },
-        {
-          "layer": "go-service",
-          "file": "internal/service/importsvc/delete_test.go",
-          "name": "TestDeleteBatch/reimport_after_delete_creates_again"
-        }
-      ],
-      "spec_refs": [
-        "docs/spec/02-import-export.md#deleting-a-batch",
-        "docs/spec/04-api.md#imports",
-        "docs/spec/01-domain-model.md#import_row",
-        "docs/spec/05-ux-and-design.md#import-batch"
-      ],
-      "passes": false
-    },
-    {
-      "id": "F-026",
-      "title": "Export all sets as CSV and everything as JSON",
-      "milestone": "M2",
-      "depends_on": [
-        "F-022",
-        "F-023"
-      ],
-      "user_story": "As the owner, I want to download my data in open formats at any time, so that I am never locked in.",
-      "acceptance": [
-        {
-          "given": "the snapshot imported",
-          "when": "the client sends `GET /api/v1/export/sets.csv`",
-          "then": "the response is `text/csv` with the attachment name `wtrain-sets-<yyyymmdd>.csv`, the columns of 02-import-export.md, \"Export\", and 24 data lines"
-        },
-        {
-          "given": "the same data",
-          "when": "the client sends `GET /api/v1/export/full.json`",
-          "then": "the response validates against the `FullExport` schema and contains every import row's `raw_cells` verbatim"
-        },
-        {
-          "given": "that CSV",
-          "when": "it is parsed with the header of 02-import-export.md, \"Export\"",
-          "then": "for each workout the sum of `reps` × `set_count` equals its `result` in `import.rows[*]` of `reference.json`"
-        },
-        {
-          "given": "the Data screen",
-          "when": "the owner presses \"Download all sets (CSV)\"",
-          "then": "the browser downloads the file; `export.spec.ts` passes"
-        }
-      ],
-      "tests_first": [
-        {
-          "layer": "go-service",
-          "file": "internal/service/exportsvc/exportsvc_test.go",
-          "name": "TestExportCSV/snapshot_has_24_lines"
-        },
-        {
-          "layer": "go-service",
-          "file": "internal/service/exportsvc/exportsvc_test.go",
-          "name": "TestExportCSV/reps_match_reference"
-        },
-        {
-          "layer": "e2e",
-          "file": "frontend/e2e/export.spec.ts",
-          "name": "downloads both exports"
-        }
-      ],
-      "spec_refs": [
-        "docs/spec/02-import-export.md#export",
-        "docs/spec/04-api.md#export-and-backup",
-        "docs/spec/05-ux-and-design.md#settings-security-data",
-        "docs/spec/01-domain-model.md#import_row"
-      ],
-      "passes": false
-    },
-    {
       "id": "F-040",
       "title": "Analytics engine: metrics M-01 to M-10 against the reference",
       "milestone": "M2",
       "depends_on": [
-        "F-022"
+        "F-001"
       ],
       "user_story": "As the owner, I want every number about my progress computed exactly as defined, so that I can trust what the app tells me.",
       "acceptance": [
         {
-          "given": "the series built from the imported snapshot, as of 2026-12-13 12:00 Europe/Istanbul",
+          "given": "the series built from `testdata/history/history.json`, as of 2026-12-13 12:00 Europe/Istanbul",
           "when": "each function of `internal/analytics` runs",
-          "then": "every value equals `analytics.exercises` and the global metrics of `reference.json` (session values, PRs, trend slope and quartiles to 0.0005, plateau timeline, gaps, weekly counts, consistency, rotation adherence)"
+          "then": "every value equals `analytics.exercises` and the global metrics of `reference.json` (session values, PRs, trend slope and quartiles to 0.0005, plateau timeline, gaps, weekly counts and load volume, consistency, rotation adherence)"
+        },
+        {
+          "given": "the fixture's pull-up session of 2026-11-30, which starts with a 5-rep warm-up set",
+          "when": "M-01 runs",
+          "then": "the value is 37, the work sets only, as in 03-analytics.md, \"M-01\""
+        },
+        {
+          "given": "the fixture's pistol-squat session of 2026-12-09 with left sets 8, 7, 7 and right sets 8, 8, 7",
+          "when": "M-01 runs",
+          "then": "the value is 22, the weaker side"
+        },
+        {
+          "given": "the fixture's workout started 2026-10-30 22:30 in Europe/Lisbon",
+          "when": "the series is built",
+          "then": "its local date is 2026-10-30 in its own zone, although it is 2026-10-31 in Europe/Istanbul"
         },
         {
           "given": "Pull-up",
           "when": "`analytics.Trend` runs",
-          "then": "slope is 1.4 reps a week (to 0.0005 of the reference value), P25 and P75 equal the reference, reliability is `tentative`"
+          "then": "slope is 1.151 reps a week (to 0.0005), P25 and P75 equal the reference, reliability is `established`"
         },
         {
-          "given": "an exercise with 3 sessions",
+          "given": "Bar dip",
           "when": "`analytics.Plateau` runs",
-          "then": "the status is `insufficient`"
-        },
-        {
-          "given": "warm-up sets and sets with `reps = null`",
-          "when": "the series is built",
-          "then": "warm-ups are excluded and null-rep sessions are skipped and counted in `skipped_sessions`"
+          "then": "the status is `plateau` since its best of 51 on 2026-11-06; an exercise with 3 sessions is `insufficient`"
         },
         {
           "given": "5 000 synthetic workouts from the generator in `internal/analytics/synthetic.go`",
@@ -1499,12 +918,17 @@
         {
           "layer": "golden",
           "file": "internal/analytics/golden_test.go",
+          "name": "TestSessionValue/pistol-squat"
+        },
+        {
+          "layer": "golden",
+          "file": "internal/analytics/golden_test.go",
           "name": "TestTrend/pull-up"
         },
         {
           "layer": "golden",
           "file": "internal/analytics/golden_test.go",
-          "name": "TestPlateau/pistol-squat"
+          "name": "TestPlateau/bar-dip"
         },
         {
           "layer": "golden",
@@ -1514,7 +938,7 @@
         {
           "layer": "golden",
           "file": "internal/analytics/golden_test.go",
-          "name": "TestConsistency/snapshot"
+          "name": "TestConsistency/fixture"
         },
         {
           "layer": "go-unit",
@@ -1532,23 +956,34 @@
         "docs/spec/03-analytics.md#m-08-gaps-and-their-effect",
         "docs/spec/03-analytics.md#golden-test-contract",
         "docs/spec/07-testing-strategy.md#analytics-golden-tests",
+        "docs/spec/07-testing-strategy.md#fixtures",
         "docs/adr/0012-analytics-computed-on-read-with-a-reference-oracle.md"
       ],
       "passes": false
     },
     {
       "id": "F-044",
-      "title": "Next-session suggestion: which exercise and what target",
+      "title": "Next-session rules: which exercise and what target",
       "milestone": "M2",
       "depends_on": [
         "F-040"
       ],
-      "user_story": "As the owner, I want WTrain to tell me which exercise is due and how many reps to aim for in each set, so that I progress without planning.",
+      "user_story": "As the owner, I want WTrain to work out which exercise is due and how many reps to aim for in each set, so that I progress without planning.",
       "acceptance": [
         {
-          "given": "the snapshot, as of 2026-12-13 12:00 Europe/Istanbul",
-          "when": "the client sends `GET /api/v1/suggestions/next?as_of=...`",
-          "then": "the suggestion equals `analytics.next_session` of `reference.json`: Bar dip, 7 days since, last value 43, target total 44, `per_set` [9, 9, 9, 9, 8], `reason_key = ns.reason.last_plus_one`"
+          "given": "the fixture, as of 2026-12-13 12:00 Europe/Istanbul",
+          "when": "`analytics.NextSession` runs",
+          "then": "the result equals `analytics.next_session` of `reference.json`: Pull-up, 9 days since, last value 39, target total 40, `per_set` [8, 8, 8, 8, 8], `reason_key = ns.reason.last_plus_one`"
+        },
+        {
+          "given": "pistol squat and plank, both 4 days since and last trained in the same workout",
+          "when": "NS-1 breaks the tie",
+          "then": "pistol squat ranks before plank by `name_key`, as `analytics.next_session.ranking` in `reference.json` lists"
+        },
+        {
+          "given": "Plank, a timed exercise with last value 160 s and `default_sets = 3`",
+          "when": "NS-2 runs",
+          "then": "the target is 165 s split as [55, 55, 55] (+5 s, not +1)"
         },
         {
           "given": "an exercise last trained 14 or more days ago",
@@ -1561,26 +996,21 @@
           "then": "the target is that best with `reason_key = ns.reason.best_of_last3`"
         },
         {
-          "given": "a target of 44 over 5 sets",
+          "given": "a target of 23 over 3 sets",
           "when": "`analytics.SplitTarget` runs",
-          "then": "it returns [9, 9, 9, 9, 8] (extra reps go to the first sets)"
+          "then": "it returns [8, 8, 7] (extra reps go to the first sets)"
         },
         {
           "given": "exercises with no sessions",
           "when": "NS-1 runs",
           "then": "they are listed in `not_trained_yet` and never chosen as the suggestion"
-        },
-        {
-          "given": "5 000 synthetic workouts written to a temp database",
-          "when": "`TestAnalyticsLatency/suggestion` runs",
-          "then": "`GET /api/v1/suggestions/next` answers in under 200 ms"
         }
       ],
       "tests_first": [
         {
           "layer": "golden",
           "file": "internal/analytics/golden_test.go",
-          "name": "TestNextSession/snapshot"
+          "name": "TestNextSession/fixture"
         },
         {
           "layer": "go-unit",
@@ -1590,18 +1020,17 @@
         {
           "layer": "go-unit",
           "file": "internal/analytics/next_test.go",
-          "name": "TestSplitTarget/extra_reps_go_first"
+          "name": "TestNextTarget/time_step_is_five_seconds"
         },
         {
-          "layer": "go-handler",
-          "file": "internal/web/controller/analytics_latency_test.go",
-          "name": "TestAnalyticsLatency/suggestion"
+          "layer": "go-unit",
+          "file": "internal/analytics/next_test.go",
+          "name": "TestSplitTarget/extra_reps_go_first"
         }
       ],
       "spec_refs": [
         "docs/spec/03-analytics.md#ns-1-which-exercise-next",
         "docs/spec/03-analytics.md#ns-2-target-for-the-next-session",
-        "docs/spec/04-api.md#analytics",
         "docs/spec/01-domain-model.md#exercise",
         "docs/spec/assumptions.md"
       ],
@@ -1613,8 +1042,7 @@
       "milestone": "M3",
       "depends_on": [
         "F-012",
-        "F-011",
-        "F-022"
+        "F-011"
       ],
       "user_story": "As the owner, I want to start a workout with one tap and come back to it if I close the app, so that a phone lock or a reload never loses my session.",
       "acceptance": [
@@ -1626,7 +1054,7 @@
         {
           "given": "the same two requests repeated with identical bodies",
           "when": "they are sent again",
-          "then": "both return 200 and nothing changes (I-15)"
+          "then": "both return 200 and nothing changes (I-11)"
         },
         {
           "given": "a workout started 2 hours ago without `ended_at`",
@@ -1641,12 +1069,17 @@
         {
           "given": "a workout exercise added by mistake",
           "when": "the client sends `DELETE /api/v1/workout-exercises/{id}`",
-          "then": "the response is 204 and its sets are deleted with it"
+          "then": "the response is 204"
         },
         {
           "given": "a `PUT /api/v1/workout-exercises/{id}` naming an exercise of another user",
           "when": "it is sent",
           "then": "the response is 404 (I-02)"
+        },
+        {
+          "given": "an exercise referenced by a workout exercise",
+          "when": "a raw SQL `DELETE` of the exercise runs",
+          "then": "it fails on the RESTRICT foreign key (I-09)"
         },
         {
           "given": "three writes enqueued while the first is still in flight",
@@ -1673,7 +1106,7 @@
         {
           "layer": "go-service",
           "file": "internal/service/workoutsvc/active_test.go",
-          "name": "TestActiveWorkout/only_manual_unfinished_within_12h"
+          "name": "TestActiveWorkout/only_unfinished_within_12h"
         },
         {
           "layer": "go-service",
@@ -1698,79 +1131,23 @@
       "passes": false
     },
     {
-      "id": "F-016",
-      "title": "Prefill the next sets from the target or the last session",
-      "milestone": "M3",
-      "depends_on": [
-        "F-015",
-        "F-044"
-      ],
-      "user_story": "As the owner, I want each set prefilled with what I should do, so that logging a normal set takes one tap.",
-      "acceptance": [
-        {
-          "given": "the snapshot imported, as of 2026-12-13 12:00 Europe/Istanbul",
-          "when": "the client sends `GET /api/v1/exercises/{id}/prefill?as_of=...` for Bar dip",
-          "then": "the response has `source = target`, `sets[*].reps` equal to `analytics.next_session.per_set` of `reference.json` (9, 9, 9, 9, 8), `rest_target_s = 120` and `last` naming the Dec 6 workout"
-        },
-        {
-          "given": "an exercise with no sessions",
-          "when": "prefill is requested",
-          "then": "`source = defaults`, five sets with `reps = null`, `target = null`"
-        },
-        {
-          "given": "an exercise whose last session was logged set by set (manual)",
-          "when": "prefill is requested and the target equals the last total",
-          "then": "`source = last_session` and the sets repeat the last session's sets"
-        },
-        {
-          "given": "the Log screen for Bar dip",
-          "when": "it opens",
-          "then": "the set list shows targets 9, 9, 9, 9, 8 and the stepper shows 9 for set 1"
-        }
-      ],
-      "tests_first": [
-        {
-          "layer": "go-service",
-          "file": "internal/service/workoutsvc/prefill_test.go",
-          "name": "TestPrefill/snapshot_bar_dip_uses_target"
-        },
-        {
-          "layer": "go-service",
-          "file": "internal/service/workoutsvc/prefill_test.go",
-          "name": "TestPrefill/no_history_uses_defaults"
-        },
-        {
-          "layer": "vue-unit",
-          "file": "frontend/src/lib/prefill.test.ts",
-          "name": "maps Prefill to the set list"
-        }
-      ],
-      "spec_refs": [
-        "docs/spec/04-api.md#exercises",
-        "docs/spec/04-api.md#shapes",
-        "docs/spec/03-analytics.md#ns-2-target-for-the-next-session",
-        "docs/spec/05-ux-and-design.md#log-session"
-      ],
-      "passes": false
-    },
-    {
       "id": "F-017",
       "title": "Log sets with the stepper in one tap",
       "milestone": "M3",
       "depends_on": [
-        "F-016"
+        "F-015"
       ],
       "user_story": "As the owner, I want to log each set in one tap and correct it if I mistyped, so that logging never interrupts my training.",
       "acceptance": [
         {
-          "given": "the Log screen with set 1 prefilled to 9",
-          "when": "the owner presses \"Log set 1 · 9 reps\"",
-          "then": "the client sends `PUT /api/v1/sets/{id}` with `position 0`, `kind work`, `reps 9`, `side none`, `rir null`, `completed_at` now; it returns 201; the row shows the check icon with the text \"Saved\"; set 2 becomes current"
+          "given": "the Log screen with the stepper at 8",
+          "when": "the owner presses \"Log set 1 · 8 reps\"",
+          "then": "the client sends `PUT /api/v1/sets/{id}` with `position 0`, `kind work`, `reps 8`, `side none`, `rir null`, `completed_at` now; it returns 201; the row shows the check icon with the text \"Saved\"; set 2 becomes current with the stepper at 8, the value just logged (0 for the first set until F-016 prefills it)"
         },
         {
-          "given": "a stepper value of 9",
+          "given": "a stepper value of 8",
           "when": "the owner presses minus twice and logs",
-          "then": "the set is saved with 7 reps (three interactions in total)"
+          "then": "the set is saved with 6 reps (three interactions in total)"
         },
         {
           "given": "a logged set",
@@ -1783,9 +1160,29 @@
           "then": "the response is 204"
         },
         {
-          "given": "a set with `side = none` for a unilateral exercise, or `reps = null` on a manual reps exercise",
+          "given": "a workout exercise with sets",
+          "when": "the client sends `DELETE /api/v1/workout-exercises/{id}`",
+          "then": "its sets are deleted with it"
+        },
+        {
+          "given": "a set with `side = none` for a unilateral exercise, or `reps = null` on a reps exercise",
           "when": "`PUT /api/v1/sets/{id}` is sent",
-          "then": "the response is 400 with the field errors of I-06 or I-08"
+          "then": "the response is 400 with the field errors of I-05 or I-06"
+        },
+        {
+          "given": "an exercise with sets",
+          "when": "`PATCH /api/v1/exercises/{id}` changes its `laterality`",
+          "then": "the response is 409 `conflict` (04-api.md, Exercises)"
+        },
+        {
+          "given": "an empty database and `testdata/history/history.json`",
+          "when": "`servicetest.SeedHistory` runs",
+          "then": "the exercises, workouts, workout exercises and sets it writes number `fixture.counts` of `reference.json` (4, 27, 53, 254), all written through the services"
+        },
+        {
+          "given": "a fresh binary",
+          "when": "`seedHistory` from `frontend/e2e/support/seed.ts` runs",
+          "then": "it writes the fixture through the API, and `GET /api/v1/workouts/{id}` of the fixture's last pull-up workout returns its five sets"
         },
         {
           "given": "200 sequential set PUTs against the 5 000-workout fixture",
@@ -1807,17 +1204,32 @@
         {
           "layer": "go-service",
           "file": "internal/service/workoutsvc/put_test.go",
-          "name": "TestPutSet/reps_required_on_manual_reps_exercise"
-        },
-        {
-          "layer": "go-service",
-          "file": "internal/service/workoutsvc/put_test.go",
-          "name": "TestPutSet/set_count_above_one_only_from_import"
+          "name": "TestPutSet/reps_required_on_reps_exercise"
         },
         {
           "layer": "go-service",
           "file": "internal/service/workoutsvc/put_test.go",
           "name": "TestPutIdempotency/set/{create,repeat,replace,other_user}"
+        },
+        {
+          "layer": "go-service",
+          "file": "internal/service/workoutsvc/delete_test.go",
+          "name": "TestDeleteWorkoutExercise/cascades_to_sets"
+        },
+        {
+          "layer": "go-service",
+          "file": "internal/service/exercisesvc/exercisesvc_test.go",
+          "name": "TestPatchExercise/laterality_locked_with_history"
+        },
+        {
+          "layer": "go-service",
+          "file": "internal/service/servicetest/history_test.go",
+          "name": "TestSeedHistory/writes_the_whole_fixture"
+        },
+        {
+          "layer": "e2e",
+          "file": "frontend/e2e/seed.spec.ts",
+          "name": "seeds the history fixture through the API"
         },
         {
           "layer": "vue-component",
@@ -1827,7 +1239,7 @@
         {
           "layer": "vue-component",
           "file": "frontend/src/pages/LogView.test.ts",
-          "name": "logs the prefilled set in one tap"
+          "name": "logs the current set in one tap"
         }
       ],
       "spec_refs": [
@@ -1835,8 +1247,75 @@
         "docs/spec/01-domain-model.md#set_entry",
         "docs/spec/01-domain-model.md#invariants",
         "docs/spec/05-ux-and-design.md#log-session",
+        "docs/spec/07-testing-strategy.md#fixtures",
         "docs/spec/07-testing-strategy.md#performance-checks",
         "docs/spec/07-testing-strategy.md#invariant-tests"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-016",
+      "title": "Prefill the next sets from the target or the last session",
+      "milestone": "M3",
+      "depends_on": [
+        "F-017",
+        "F-044"
+      ],
+      "user_story": "As the owner, I want each set prefilled with what I should do, so that logging a normal set takes one tap.",
+      "acceptance": [
+        {
+          "given": "the history fixture seeded, as of 2026-12-13 12:00 Europe/Istanbul",
+          "when": "the client sends `GET /api/v1/exercises/{id}/prefill?as_of=...` for Pull-up",
+          "then": "the response has `source = target`, `sets[*].reps` equal to `analytics.next_session.per_set` of `reference.json` (8, 8, 8, 8, 8), `rest_target_s = 120` and `last` naming the Dec 4 workout"
+        },
+        {
+          "given": "the same fixture",
+          "when": "prefill is requested for Pistol squat",
+          "then": "the three sets have `side = each` with reps equal to `analytics.exercises[\"pistol-squat\"].next_target.per_set` (8, 8, 7)"
+        },
+        {
+          "given": "an exercise with no sessions",
+          "when": "prefill is requested",
+          "then": "`source = defaults`, `default_sets` sets with `reps = null`, `target = null`"
+        },
+        {
+          "given": "an exercise whose last session was 14 or more days ago",
+          "when": "prefill is requested",
+          "then": "`source = last_session` and the sets repeat the last session's work sets"
+        },
+        {
+          "given": "the Log screen for Pull-up",
+          "when": "it opens",
+          "then": "the set list shows targets 8, 8, 8, 8, 8 and the stepper shows 8 for set 1"
+        }
+      ],
+      "tests_first": [
+        {
+          "layer": "go-service",
+          "file": "internal/service/workoutsvc/prefill_test.go",
+          "name": "TestPrefill/fixture_pull_up_uses_target"
+        },
+        {
+          "layer": "go-service",
+          "file": "internal/service/workoutsvc/prefill_test.go",
+          "name": "TestPrefill/no_history_uses_defaults"
+        },
+        {
+          "layer": "go-service",
+          "file": "internal/service/workoutsvc/prefill_test.go",
+          "name": "TestPrefill/reentry_repeats_last_session"
+        },
+        {
+          "layer": "vue-unit",
+          "file": "frontend/src/lib/prefill.test.ts",
+          "name": "maps Prefill to the set list"
+        }
+      ],
+      "spec_refs": [
+        "docs/spec/04-api.md#exercises",
+        "docs/spec/04-api.md#shapes",
+        "docs/spec/03-analytics.md#ns-2-target-for-the-next-session",
+        "docs/spec/05-ux-and-design.md#log-session"
       ],
       "passes": false
     },
@@ -1900,7 +1379,7 @@
       "acceptance": [
         {
           "given": "the last planned set logged",
-          "when": "the owner presses \"Finish bar dip\"",
+          "when": "the owner presses \"Finish pull-up\"",
           "then": "the client sends `PATCH /api/v1/workouts/{id}` with `ended_at`, the response is 200 and the Workout screen opens"
         },
         {
@@ -1914,14 +1393,19 @@
           "then": "`PATCH` stores `notes` and `bodyweight_g = 78500`"
         },
         {
+          "given": "a finished workout",
+          "when": "the owner adds a set in Edit",
+          "then": "`PUT /api/v1/sets/{id}` is sent with `completed_at = null` and the set appears in position order"
+        },
+        {
+          "given": "the fixture's workout of 2026-10-30 22:30 Europe/Lisbon and a profile in Europe/Istanbul",
+          "when": "the Workout screen opens",
+          "then": "it shows \"Friday, October 30\", \"10:30 PM\" and \"Europe/Lisbon\", because the workout's zone differs from the profile's"
+        },
+        {
           "given": "the Workout screen",
           "when": "the owner confirms \"Delete this workout? Its sets are deleted too. This can't be undone.\"",
           "then": "the client sends `DELETE /api/v1/workouts/{id}`, Today opens, and `GET /api/v1/workouts/{id}` then answers 404"
-        },
-        {
-          "given": "an imported workout",
-          "when": "it opens",
-          "then": "`GET /api/v1/workouts/{id}` returns `import_origin` with the batch's `file_name` and the row's `row_number` (`import.rows[*].row` in `reference.json`), and the screen shows \"Imported from training_data.xlsx, row {n}\" and the aggregate as \"5 sets · {total} reps in total\""
         }
       ],
       "tests_first": [
@@ -1933,11 +1417,12 @@
         {
           "layer": "vue-component",
           "file": "frontend/src/pages/WorkoutView.test.ts",
-          "name": "shows the import origin for imported workouts"
+          "name": "shows the workout's own time zone when it differs"
         }
       ],
       "spec_refs": [
         "docs/spec/04-api.md#workouts",
+        "docs/spec/04-api.md#sets",
         "docs/spec/01-domain-model.md#workout",
         "docs/spec/05-ux-and-design.md#workout",
         "docs/spec/01-domain-model.md#invariants"
@@ -1951,17 +1436,22 @@
       "depends_on": [
         "F-017"
       ],
-      "user_story": "As the owner, I want to log planks in seconds, weighted pull-ups with added load and pistols per leg, so that every kind of exercise I do fits.",
+      "user_story": "As the owner, I want to log planks in seconds, dips with added load and pistols per leg, so that every kind of exercise I do fits.",
       "acceptance": [
         {
           "given": "a `time` exercise",
           "when": "the owner logs a set of 45 s",
-          "then": "`PUT /api/v1/sets/{id}` stores `duration_ms = 45000`, `reps = null` (I-09); the stepper moves in 5 s steps and shows `0:45`"
+          "then": "`PUT /api/v1/sets/{id}` stores `duration_ms = 45000`, `reps = null` (I-07); the stepper moves in 5 s steps and shows `0:45`"
+        },
+        {
+          "given": "a session value of 160 s",
+          "when": "`formatValue` from `src/lib/units.ts` formats it for a timed exercise",
+          "then": "it reads `2:40`, and the `_time` copy keys of 05-ux-and-design.md, \"Screens\", are used instead of the reps ones"
         },
         {
           "given": "an `external` exercise",
           "when": "a set is sent without `load_g`",
-          "then": "the response is 400 (I-10)"
+          "then": "the response is 400 (I-08)"
         },
         {
           "given": "a bodyweight exercise and units Imperial",
@@ -1971,7 +1461,7 @@
         {
           "given": "a unilateral exercise",
           "when": "the Log screen opens",
-          "then": "the side control shows \"Each side · Left · Right\" with Each side selected and sends `side = each`"
+          "then": "the side control shows \"Each side · Left · Right\" with Each side selected and sends `side = each`; choosing Left then Right logs two rows"
         },
         {
           "given": "the profile `unit_system`",
@@ -1994,6 +1484,11 @@
           "layer": "vue-unit",
           "file": "frontend/src/lib/units.test.ts",
           "name": "converts grams to kg and lb and back"
+        },
+        {
+          "layer": "vue-unit",
+          "file": "frontend/src/lib/units.test.ts",
+          "name": "formats a timed value as minutes and seconds"
         }
       ],
       "spec_refs": [
@@ -2001,6 +1496,7 @@
         "docs/spec/01-domain-model.md#enumerations",
         "docs/spec/01-domain-model.md#user",
         "docs/spec/04-api.md#conventions",
+        "docs/spec/05-ux-and-design.md#screens",
         "docs/spec/05-ux-and-design.md#log-session"
       ],
       "passes": false
@@ -2037,7 +1533,7 @@
         {
           "given": "a replay whose first attempt reached the server but whose response was lost",
           "when": "it is replayed",
-          "then": "the server answers 200 and nothing is duplicated (I-15)"
+          "then": "the server answers 200 and nothing is duplicated (I-11)"
         },
         {
           "given": "`log-offline.spec.ts` on Pixel 7",
@@ -2132,27 +1628,33 @@
     },
     {
       "id": "F-041",
-      "title": "Analytics endpoints for the dashboard and an exercise",
+      "title": "Analytics endpoints: dashboard, exercise and next-session suggestion",
       "milestone": "M4",
       "depends_on": [
         "F-040",
-        "F-044"
+        "F-044",
+        "F-017"
       ],
-      "user_story": "As an API client, I want the dashboard and per-exercise analytics as JSON, so that the screens and my scripts read the same numbers.",
+      "user_story": "As an API client, I want the dashboard, per-exercise analytics and the suggestion as JSON, so that the screens and my scripts read the same numbers.",
       "acceptance": [
         {
-          "given": "the snapshot",
+          "given": "the history fixture seeded",
           "when": "the client sends `GET /api/v1/analytics/dashboard?as_of=2026-12-13T09:00:00.000Z`",
-          "then": "the response is 200 and equals `analytics.dashboard` in `reference.json` once each exercise id is replaced by its exercise key (03-analytics.md, \"Golden-test contract\"): `next_session` Bar dip 44, a `new_pr` and a `consistency` insight, `days_since` 7, 5, 3 with `last_value` 43, 13, 30, and 12 `weekly` entries"
+          "then": "the response is 200 and equals `analytics.dashboard` in `reference.json` once each exercise id is replaced by its exercise key (03-analytics.md, \"Golden-test contract\"): `next_session` Pull-up 40, `new_pr`, `plateau` and `consistency` insights, `days_since` 9, 4, 4, 2 with `last_value` 39, 22, 160, 49, and 12 `weekly` entries"
         },
         {
-          "given": "the snapshot",
+          "given": "the history fixture seeded",
           "when": "the client sends `GET /api/v1/analytics/exercises/{id}` for Pull-up with the same `as_of`",
-          "then": "the response has 9 `series` points with `is_pr` matching the reference PR events, the trend of F-040, `plateau.status = progressing`, one gap event of 17 days and `next_target.target_total = 31`"
+          "then": "the response has 13 `series` points with `is_pr` true on the 8 dates of `analytics.exercises[\"pull-up\"].pr_events` that are not the first session, the trend of F-040, `plateau.status = progressing`, one gap event of 17 days and `next_target.target_total = 40`"
+        },
+        {
+          "given": "the history fixture seeded",
+          "when": "the client sends `GET /api/v1/suggestions/next?as_of=2026-12-13T09:00:00.000Z`",
+          "then": "`suggestion` equals `analytics.next_session` of `reference.json` with ids replaced by keys"
         },
         {
           "given": "an `as_of` that is not RFC 3339",
-          "when": "either endpoint is called",
+          "when": "any of the three endpoints is called",
           "then": "the response is 400 `bad_request`"
         },
         {
@@ -2162,20 +1664,25 @@
         },
         {
           "given": "5 000 synthetic workouts written to a temp database",
-          "when": "`TestAnalyticsLatency/dashboard` runs",
-          "then": "`GET /api/v1/analytics/dashboard` answers in under 200 ms"
+          "when": "`TestAnalyticsLatency` runs",
+          "then": "`GET /api/v1/analytics/dashboard` and `GET /api/v1/suggestions/next` each answer in under 200 ms"
         }
       ],
       "tests_first": [
         {
           "layer": "go-handler",
           "file": "internal/web/controller/analytics_test.go",
-          "name": "TestDashboard/snapshot_matches_reference"
+          "name": "TestDashboard/fixture_matches_reference"
         },
         {
           "layer": "go-handler",
           "file": "internal/web/controller/analytics_test.go",
           "name": "TestExerciseAnalytics/pull_up_matches_reference"
+        },
+        {
+          "layer": "go-handler",
+          "file": "internal/web/controller/analytics_test.go",
+          "name": "TestSuggestion/fixture_matches_reference"
         },
         {
           "layer": "go-service",
@@ -2186,13 +1693,20 @@
           "layer": "go-handler",
           "file": "internal/web/controller/analytics_latency_test.go",
           "name": "TestAnalyticsLatency/dashboard"
+        },
+        {
+          "layer": "go-handler",
+          "file": "internal/web/controller/analytics_latency_test.go",
+          "name": "TestAnalyticsLatency/suggestion"
         }
       ],
       "spec_refs": [
         "docs/spec/04-api.md#analytics",
         "docs/spec/04-api.md#shapes",
         "docs/spec/03-analytics.md#insight-cards",
-        "docs/spec/03-analytics.md#exercise-summary"
+        "docs/spec/03-analytics.md#exercise-summary",
+        "docs/spec/03-analytics.md#golden-test-contract",
+        "docs/spec/07-testing-strategy.md#performance-checks"
       ],
       "passes": false
     },
@@ -2202,24 +1716,25 @@
       "milestone": "M4",
       "depends_on": [
         "F-041",
-        "F-015"
+        "F-015",
+        "F-027"
       ],
       "user_story": "As the owner, I want one screen that tells me what to train now and what changed, so that I start every workout in seconds.",
       "acceptance": [
         {
-          "given": "the snapshot imported, as of 2026-12-13",
+          "given": "the dashboard of the fixture, as of 2026-12-13",
           "when": "Today opens",
-          "then": "with the MSW handler answering `analytics.dashboard` from `reference.json`, the hero shows \"Next: Bar dip\", \"7 days since last time\", 44 \"reps in 5 sets\", \"Last time 43. One more rep than that.\" and targets 9 · 9 · 9 · 9 · 8, matching `docs/mockups/dashboard.html`"
+          "then": "with the MSW handler answering `analytics.dashboard` from `reference.json`, the hero shows \"Next: Pull-up\", \"9 days since last time\", 40 \"reps in 5 sets\", \"Last time 39. One more rep than that.\" and targets 8 · 8 · 8 · 8 · 8, matching `docs/mockups/dashboard.html`"
         },
         {
           "given": "the same data",
           "when": "the panels render",
-          "then": "\"Since last trained\" lists Bar dip 7, Pistol squat 5, Pull-up 3 days; \"What changed\" shows \"3 new bests in the last 14 days\" and the consistency card; \"Workouts per week\" has 12 bars with the last outlined"
+          "then": "\"Since last trained\" lists Pull-up 9, Pistol squat 4, Plank 4 and Bar dip 2 days, with Plank's last value as \"2:40\"; \"What changed\" shows \"3 new bests in the last 14 days\", the Bar dip plateau and the consistency card; \"Workouts per week\" has 12 bars with the last outlined"
         },
         {
           "given": "an installation with no workouts",
           "when": "Today opens",
-          "then": "the \"Get started\" checklist replaces the panels, with the import and exercise rows linked"
+          "then": "the \"Get started\" checklist replaces the panels, with \"Add an exercise\" linked and \"Log your first workout\" disabled until an exercise exists"
         },
         {
           "given": "the weekly chart",
@@ -2251,7 +1766,7 @@
         {
           "layer": "story",
           "file": "frontend/src/components/WeekBars.stories.ts",
-          "name": "Snapshot, Empty, AllComplete"
+          "name": "Fixture, Empty, AllComplete"
         }
       ],
       "spec_refs": [
@@ -2272,14 +1787,14 @@
       "user_story": "As the owner, I want to see each exercise's history, trend, bests and breaks on one screen, so that I can tell whether my training works.",
       "acceptance": [
         {
-          "given": "the snapshot and Pull-up",
+          "given": "the fixture and Pull-up",
           "when": "Exercise progress opens",
-          "then": "the stats show Best session 30 (Dec 10), Last session 30 \"+1 vs previous\", Days since 3, Typical change +1.4 a week \"Tentative\", matching `docs/mockups/exercise-progress.html`"
+          "then": "the stats show Best session 39 (Dec 4), Last session 39 \"+2 vs previous\", Days since 9, Typical change +1.2 a week \"Established\", matching `docs/mockups/exercise-progress.html`"
         },
         {
           "given": "the chart",
           "when": "it renders",
-          "then": "it has 9 points, hollow PR markers on the reference PR dates, one shaded 17-day gap band, an end label 30, and the SVG `<title>` states the range in words"
+          "then": "it has 13 points, hollow PR markers on the 8 `pr_events` dates after the first session, one shaded 17-day gap band, an end label 39, and the SVG `<title>` states the range in words"
         },
         {
           "given": "the trend note",
@@ -2298,7 +1813,7 @@
         },
         {
           "given": "`progress.spec.ts`",
-          "when": "it runs on the desktop project",
+          "when": "it runs on the desktop project with the history seeded",
           "then": "it passes, and the next-session card on Today was visible within 1 s"
         }
       ],
@@ -2316,7 +1831,7 @@
         {
           "layer": "e2e",
           "file": "frontend/e2e/progress.spec.ts",
-          "name": "Pull-up shows 9 points, PRs and the trend sentence"
+          "name": "Pull-up shows 13 points, PRs and the trend sentence"
         }
       ],
       "spec_refs": [
@@ -2324,7 +1839,8 @@
         "docs/spec/03-analytics.md#m-02-personal-records",
         "docs/spec/03-analytics.md#m-03-trend-and-rate-of-progression",
         "docs/spec/03-analytics.md#m-08-gaps-and-their-effect",
-        "docs/spec/05-ux-and-design.md#accessibility"
+        "docs/spec/05-ux-and-design.md#accessibility",
+        "docs/spec/07-testing-strategy.md#critical-end-to-end-journeys"
       ],
       "passes": false
     },
@@ -2336,31 +1852,37 @@
         "F-040",
         "F-019",
         "F-042",
-        "F-018"
+        "F-018",
+        "F-016"
       ],
       "user_story": "As the owner, I want to see how today compared with last time right after finishing, so that I leave the gym knowing whether I progressed.",
       "acceptance": [
         {
-          "given": "the snapshot and a finished Bar dip workout of 9, 9, 9, 9, 8",
+          "given": "the history fixture seeded and a finished Pull-up workout of 8, 8, 8, 8, 8",
           "when": "the client sends `GET /api/v1/workouts/{id}/summary`",
-          "then": "the item has `value 44`, `previous_value 43`, `delta 1`, `previous_best 43`, `is_pr true`"
+          "then": "the item has `value 40`, `previous_value 39`, `delta 1`, `previous_best 39`, `is_pr true`"
         },
         {
           "given": "that summary",
           "when": "the Workout screen renders it",
-          "then": "it reads \"44 reps, +1 vs last time\" with a \"New best\" badge"
+          "then": "it reads \"40 reps, +1 vs last time\" with a \"New best\" badge"
         },
         {
           "given": "the first session of an exercise",
           "when": "the summary is requested",
           "then": "`previous_value` is null and the copy reads \"First session\""
+        },
+        {
+          "given": "`log-session.spec.ts` on Pixel 7 with the history seeded",
+          "when": "it runs",
+          "then": "it passes as 07-testing-strategy.md describes"
         }
       ],
       "tests_first": [
         {
           "layer": "go-service",
           "file": "internal/service/analyticssvc/summary_test.go",
-          "name": "TestWorkoutSummary/bar_dip_44_after_43"
+          "name": "TestWorkoutSummary/pull_up_40_after_39"
         },
         {
           "layer": "e2e",
@@ -2381,15 +1903,14 @@
       "title": "History list with filters",
       "milestone": "M4",
       "depends_on": [
-        "F-019",
-        "F-023"
+        "F-019"
       ],
       "user_story": "As the owner, I want to browse all my workouts by month and filter by exercise, so that I can find any past session.",
       "acceptance": [
         {
-          "given": "the snapshot imported",
+          "given": "the history fixture seeded",
           "when": "the client sends `GET /api/v1/workouts?limit=30`",
-          "then": "it returns the 24 workouts newest first with `next_cursor = null`"
+          "then": "it returns the 27 workouts (`fixture.counts.workouts` in `reference.json`) newest first with `next_cursor = null`"
         },
         {
           "given": "31 workouts",
@@ -2397,9 +1918,9 @@
           "then": "`next_cursor` is set and the second page returns the 31st, stable even if a workout is added in between"
         },
         {
-          "given": "`exercise_id` of Pull-up and `from=2026-11-01&to=2026-11-30`",
+          "given": "the fixture, `exercise_id` of Pull-up and `from=2026-11-01&to=2026-11-30`",
           "when": "the list is requested",
-          "then": "only Pull-up workouts with a local date in November are returned"
+          "then": "only the 4 Pull-up workouts with a local date in November are returned (Nov 4, 9, 13 and 30, from `analytics.exercises[\"pull-up\"].dates`)"
         },
         {
           "given": "the History screen",
@@ -2407,14 +1928,14 @@
           "then": "workouts are grouped under sticky month headings with each exercise's total, and \"Load more\" fetches the next page"
         },
         {
-          "given": "the snapshot imported",
-          "when": "History opens and \"Load more\" is pressed until it disappears",
-          "then": "it lists 24 workouts, `import.counts.workouts` in `reference.json`, under the months October to December 2026"
+          "given": "the history fixture seeded",
+          "when": "History opens",
+          "then": "it lists 27 workouts under the months September to December 2026 (`fixture.months`)"
         },
         {
           "given": "no workouts",
           "when": "History opens",
-          "then": "\"No workouts yet. Your logged and imported workouts appear here.\" shows with links to Import and Today"
+          "then": "\"No workouts yet. Workouts you log appear here.\" shows with a link to Today"
         }
       ],
       "tests_first": [
@@ -2422,6 +1943,11 @@
           "layer": "go-service",
           "file": "internal/service/workoutsvc/list_test.go",
           "name": "TestListWorkouts/keyset_cursor_is_stable"
+        },
+        {
+          "layer": "go-service",
+          "file": "internal/service/workoutsvc/list_test.go",
+          "name": "TestListWorkouts/fixture_filter_by_exercise_and_month"
         },
         {
           "layer": "go-handler",
@@ -2442,13 +1968,78 @@
       "passes": false
     },
     {
+      "id": "F-026",
+      "title": "Export all sets as CSV and everything as JSON",
+      "milestone": "M5",
+      "depends_on": [
+        "F-019",
+        "F-011"
+      ],
+      "user_story": "As the owner, I want to download my data in open formats at any time, so that I am never locked in.",
+      "acceptance": [
+        {
+          "given": "the history fixture seeded",
+          "when": "the client sends `GET /api/v1/export/sets.csv`",
+          "then": "the response is `text/csv` with the attachment name `wtrain-sets-<yyyymmdd>.csv`, the columns of 02-export.md, \"Export\", and 254 data lines (`fixture.counts.set_entries`)"
+        },
+        {
+          "given": "that CSV",
+          "when": "it is parsed with the header of 02-export.md",
+          "then": "for each Pull-up workout the sum of `reps` over its `work` rows equals the matching value of `analytics.exercises[\"pull-up\"].values` in `reference.json`, and the warm-up row of 2026-11-30 is present with `kind = warmup`"
+        },
+        {
+          "given": "a workout note starting with `=`",
+          "when": "the CSV is written",
+          "then": "the cell starts with a single quote, so a spreadsheet program does not run it"
+        },
+        {
+          "given": "the same data",
+          "when": "the client sends `GET /api/v1/export/full.json`",
+          "then": "the response validates against the `FullExport` schema and holds every exercise, workout, workout exercise and set"
+        },
+        {
+          "given": "the Data screen",
+          "when": "the owner presses \"Download all sets (CSV)\"",
+          "then": "the browser downloads the file; `export.spec.ts` passes"
+        }
+      ],
+      "tests_first": [
+        {
+          "layer": "go-service",
+          "file": "internal/service/exportsvc/exportsvc_test.go",
+          "name": "TestExportCSV/fixture_has_254_lines"
+        },
+        {
+          "layer": "go-service",
+          "file": "internal/service/exportsvc/exportsvc_test.go",
+          "name": "TestExportCSV/pull_up_totals_match_reference"
+        },
+        {
+          "layer": "go-service",
+          "file": "internal/service/exportsvc/exportsvc_test.go",
+          "name": "TestExportCSV/formula_cells_are_quoted"
+        },
+        {
+          "layer": "e2e",
+          "file": "frontend/e2e/export.spec.ts",
+          "name": "downloads both exports"
+        }
+      ],
+      "spec_refs": [
+        "docs/spec/02-export.md#export",
+        "docs/spec/04-api.md#export-and-backup",
+        "docs/spec/05-ux-and-design.md#settings-security-data"
+      ],
+      "passes": false
+    },
+    {
       "id": "F-050",
       "title": "Backups and restore",
       "milestone": "M5",
       "depends_on": [
         "F-003",
         "F-010",
-        "F-023"
+        "F-026"
       ],
       "user_story": "As the owner, I want daily backups, a backup download and a safe restore command, so that a broken disk or a bad edit is recoverable.",
       "acceptance": [
@@ -2719,11 +2310,7 @@
         "F-046",
         "F-032",
         "F-026",
-        "F-023",
-        "F-014",
         "F-018",
-        "F-024",
-        "F-025",
         "F-027"
       ],
       "user_story": "As the owner, I want a 1.0 release I can rely on, so that I can retire the spreadsheet.",
@@ -2731,12 +2318,12 @@
         {
           "given": "`main` with every earlier feature passing",
           "when": "`make verify` and the nightly jobs run",
-          "then": "all pass, and mutation survivors in `internal/analytics` and `internal/importer` are reviewed and either killed by a test or explained in the PR"
+          "then": "all pass, and mutation survivors in `internal/analytics` and `internal/service/workoutsvc` are reviewed and either killed by a test or explained in the PR"
         },
         {
           "given": "the release PR",
           "when": "the manual accessibility checks of 05-ux-and-design.md run",
-          "then": "VoiceOver logs a session, NVDA completes an import, keyboard-only completes first run, import and logging, and the results are recorded in the PR"
+          "then": "VoiceOver logs a session, NVDA creates an exercise and reads the Exercise progress table, keyboard-only completes first run, creating an exercise and logging, and the results are recorded in the PR"
         },
         {
           "given": "`testdata/migrations/v1.db` made by `make fixture-db VERSION=1`",
@@ -2774,7 +2361,7 @@
       "user_story": "As the owner, I want to run WTrain against a PostgreSQL server I already operate, so that it fits my existing backups and hosting.",
       "acceptance": [
         {
-          "given": "open question 11 answered yes, and the new settings `WTRAIN_DB_TYPE=postgres` and `WTRAIN_DB_DSN=postgres://...` (added to 06-architecture.md, \"Configuration\", by this feature)",
+          "given": "open question 9 answered yes, and the new settings `WTRAIN_DB_TYPE=postgres` and `WTRAIN_DB_DSN=postgres://...` (added to 06-architecture.md, \"Configuration\", by this feature)",
           "when": "`wtrain run` starts",
           "then": "it connects with the GORM postgres driver, applies the PostgreSQL migrations and serves the same API"
         },
@@ -2813,7 +2400,7 @@
       "user_story": "As the owner, I want to move my existing data into PostgreSQL with one command, so that switching stores loses nothing.",
       "acceptance": [
         {
-          "given": "a SQLite database with the imported snapshot",
+          "given": "a SQLite database with the history fixture seeded",
           "when": "`wtrain copy --to postgres://...` runs",
           "then": "every table's rows are copied in one transaction and the row counts match"
         },

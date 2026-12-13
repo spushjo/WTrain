@@ -13,7 +13,7 @@ Units. Quantities are stored in SI base units scaled to integers: mass in grams 
 
 Ownership. Every owned row carries `user_id`, and every query in a service is scoped by it (invariant I-01). This is the one cheap decision that keeps households and coach accounts open (assumptions A-03).
 
-Text normalization. A "key" column (`name_key`, `alias_key`) holds the normalized form of a name: Unicode NFKC, then Unicode case folding, then every run of white space collapsed to one ASCII space, then trimmed. The Go function is `textkey.Normalize`; the reference implementation is `normalize_alias` in `tools/reference/reference.py`.
+Text normalization. `exercise.name_key` holds the normalized form of the name: Unicode NFKC, then Unicode case folding, then every run of white space collapsed to one ASCII space, then trimmed. It makes `Pull-up` and `  pull-UP ` the same name. The Go function is `textkey.Normalize` (F-012); the reference implementation is `name_key` in `tools/reference/reference.py`.
 
 Deletion. Rows are hard-deleted. There is no soft delete except `exercise.archived_at_ms`, which hides an exercise from pickers while keeping its history.
 
@@ -25,13 +25,12 @@ Deletion. Rows are hard-deleted. There is no soft delete except `exercise.archiv
 | `user` | The owner account and its preferences. | First start (F-008) |
 | `auth_session` | A browser login session. | Login (F-008) |
 | `api_token` | A scoped, optionally expiring token for the REST API. | Owner (F-010) |
-| `exercise` | A catalog entry: how an exercise is measured and counted. | Owner (F-012), import (F-022) |
-| `exercise_alias` | Another spelling that resolves to an exercise. | Owner (F-013), import (F-022), merge (F-014) |
-| `workout` | One training session: when, where (time zone), notes, bodyweight. | Owner (F-015), import (F-022) |
-| `workout_exercise` | One exercise performed inside a workout, in order. | Owner (F-015), import (F-022) |
-| `set_entry` | One performed set (or, for imported aggregates only, several sets summarized as one row). | Owner (F-017), import (F-022) |
-| `import_batch` | One uploaded file, the options it was interpreted with, and its report. | Import (F-022) |
-| `import_row` | One original spreadsheet or CSV row that was imported, preserved verbatim. | Import (F-022) |
+| `exercise` | A catalog entry: how an exercise is measured and counted. | Owner (F-012) |
+| `workout` | One training session: when, where (time zone), notes, bodyweight. | Owner (F-015) |
+| `workout_exercise` | One exercise performed inside a workout, in order. | Owner (F-015) |
+| `set_entry` | One performed set. | Owner (F-017) |
+
+There is no import. Every workout is logged in WTrain set by set, so every stored set is one real set (assumptions A-01).
 
 ## Entity relationship diagram
 
@@ -41,13 +40,9 @@ erDiagram
   user ||--o{ api_token : "owns"
   user ||--o{ exercise : "owns"
   user ||--o{ workout : "owns"
-  user ||--o{ import_batch : "uploads"
-  exercise ||--o{ exercise_alias : "is also called"
   exercise ||--o{ workout_exercise : "is performed as"
   workout ||--|{ workout_exercise : "contains"
   workout_exercise ||--o{ set_entry : "consists of"
-  import_batch ||--o{ import_row : "preserves"
-  import_row |o--o| workout : "produced"
 
   user {
     text id PK
@@ -70,8 +65,7 @@ erDiagram
     text user_id FK
     bigint started_at_ms
     text time_zone
-    text source
-    text import_row_id FK
+    bigint ended_at_ms
   }
   workout_exercise {
     text id PK
@@ -83,24 +77,11 @@ erDiagram
     text id PK
     text workout_exercise_id FK
     int position
-    int set_count
+    text kind
     int reps
     bigint duration_ms
     bigint load_g
     text side
-  }
-  import_batch {
-    text id PK
-    text file_sha256
-    text options
-    text report
-  }
-  import_row {
-    text id PK
-    text batch_id FK
-    int row_number
-    text raw_cells
-    text fingerprint UK
   }
 ```
 
@@ -167,28 +148,16 @@ Type names are the SQL types used in migrations: `TEXT`, `INTEGER` (32-bit range
 | --- | --- | --- | --- | --- | --- | --- |
 | `id` | TEXT | no | PK, UUIDv7 | n/a | | F-012 |
 | `user_id` | TEXT | no | FK user.id ON DELETE CASCADE | n/a | | F-012 |
-| `name` | TEXT | no | 1–80 chars after trim | n/a | `Pistol squat` | F-012, F-013 |
-| `name_key` | TEXT | no | normalized `name`; UNIQUE (user_id, name_key) | n/a | `pistol squat` | F-012, F-020 |
+| `name` | TEXT | no | 1–80 chars after trim | n/a | `Pistol squat` | F-012 |
+| `name_key` | TEXT | no | normalized `name`; UNIQUE (user_id, name_key) | n/a | `pistol squat` | F-012 |
 | `laterality` | TEXT | no | `bilateral` or `unilateral` | n/a | `unilateral` | F-012, F-027, F-040 |
 | `measure` | TEXT | no | `reps` or `time` | n/a | `reps` | F-012, F-027 |
 | `load_mode` | TEXT | no | `bodyweight` (load is optional added weight) or `external` (load required) | n/a | `bodyweight` | F-012, F-027 |
 | `default_sets` | INTEGER | no | 1–20, default 5 | sets | `5` | F-017, F-044 |
 | `default_rest_s` | INTEGER | no | 0–900, default 120 | s | `120` | F-018 |
-| `archived_at_ms` | BIGINT | yes | NULL means active | ms since epoch, UTC | | F-013 |
+| `archived_at_ms` | BIGINT | yes | NULL means active | ms since epoch, UTC | | F-012 |
 | `created_at_ms` | BIGINT | no | | ms since epoch, UTC | | F-012 |
-| `updated_at_ms` | BIGINT | no | | ms since epoch, UTC | | F-013 |
-
-### exercise_alias
-
-| Field | Type | Null | Constraints | Units | Example | Used by |
-| --- | --- | --- | --- | --- | --- | --- |
-| `id` | TEXT | no | PK, UUIDv7 | n/a | | F-013 |
-| `user_id` | TEXT | no | FK user.id ON DELETE CASCADE | n/a | | F-013 |
-| `exercise_id` | TEXT | no | FK exercise.id ON DELETE CASCADE | n/a | | F-013, F-014 |
-| `alias_key` | TEXT | no | normalized; UNIQUE (user_id, alias_key); must not equal the `name_key` of any exercise of the same user (I-05) | n/a | `pistol squads` | F-013, F-020, F-021 |
-| `display` | TEXT | no | the alias as first written, ≤ 80 chars | n/a | `Pistol Squads` | F-013 |
-| `source` | TEXT | no | `manual`, `import` or `merge` | n/a | `import` | F-013, F-014, F-022 |
-| `created_at_ms` | BIGINT | no | | ms since epoch, UTC | | F-013 |
+| `updated_at_ms` | BIGINT | no | | ms since epoch, UTC | | F-012 |
 
 ### workout
 
@@ -196,13 +165,11 @@ Type names are the SQL types used in migrations: `TEXT`, `INTEGER` (32-bit range
 | --- | --- | --- | --- | --- | --- | --- |
 | `id` | TEXT | no | PK, UUIDv7, client-generated | n/a | | F-015 |
 | `user_id` | TEXT | no | FK user.id ON DELETE CASCADE | n/a | | F-015 |
-| `started_at_ms` | BIGINT | no | | ms since epoch, UTC | `1791386807000` (row 2) | F-015, F-040 |
+| `started_at_ms` | BIGINT | no | | ms since epoch, UTC | `1790609400000` | F-015, F-040 |
 | `time_zone` | TEXT | no | valid IANA name | n/a | `Europe/Istanbul` | F-015, F-040 |
-| `ended_at_ms` | BIGINT | yes | NULL while in progress and for imported workouts; ≥ `started_at_ms` | ms since epoch, UTC | | F-019 |
+| `ended_at_ms` | BIGINT | yes | NULL while in progress; ≥ `started_at_ms` | ms since epoch, UTC | | F-019 |
 | `bodyweight_g` | INTEGER | yes | 20 000–400 000 | g | `78500` | F-019 |
 | `notes` | TEXT | no | ≤ 2000 chars, default empty | n/a | `Felt strong` | F-019 |
-| `source` | TEXT | no | `manual` or `import` | n/a | `import` | F-022, F-024 |
-| `import_row_id` | TEXT | yes | FK import_row.id ON DELETE SET NULL; UNIQUE; NOT NULL iff `source = import` at creation | n/a | | F-022, F-025 |
 | `created_at_ms` | BIGINT | no | | ms since epoch, UTC | | F-015 |
 | `updated_at_ms` | BIGINT | no | | ms since epoch, UTC | | F-015 |
 
@@ -213,7 +180,7 @@ Type names are the SQL types used in migrations: `TEXT`, `INTEGER` (32-bit range
 | `id` | TEXT | no | PK, UUIDv7, client-generated | n/a | | F-015 |
 | `user_id` | TEXT | no | FK user.id ON DELETE CASCADE | n/a | | F-015 |
 | `workout_id` | TEXT | no | FK workout.id ON DELETE CASCADE | n/a | | F-015 |
-| `exercise_id` | TEXT | no | FK exercise.id ON DELETE RESTRICT | n/a | | F-015, F-014 |
+| `exercise_id` | TEXT | no | FK exercise.id ON DELETE RESTRICT | n/a | | F-015 |
 | `position` | INTEGER | no | ≥ 0; order within the workout; ties broken by `id` | n/a | `0` | F-015 |
 | `rest_target_s` | INTEGER | yes | 0–900; NULL means use `exercise.default_rest_s` | s | `90` | F-018 |
 | `notes` | TEXT | no | ≤ 1000 chars, default empty | n/a | | F-019 |
@@ -229,44 +196,14 @@ Type names are the SQL types used in migrations: `TEXT`, `INTEGER` (32-bit range
 | `workout_exercise_id` | TEXT | no | FK workout_exercise.id ON DELETE CASCADE | n/a | | F-017 |
 | `position` | INTEGER | no | ≥ 0; order within the workout exercise | n/a | `2` | F-017 |
 | `kind` | TEXT | no | `work` or `warmup`; analytics read `work` only | n/a | `work` | F-017, F-040 |
-| `set_count` | INTEGER | no | 1–20, default 1; > 1 only on imported workouts (I-07) | sets | `5` (imported row, basis `total`) | F-022, F-024, F-040 |
-| `reps` | INTEGER | yes | 0–1000; for `measure = reps` NOT NULL unless the workout is imported (I-08); with `set_count > 1` it is the total over those sets | reps | `18` | F-017, F-040 |
+| `reps` | INTEGER | yes | 0–1000; NOT NULL iff `measure = reps` (I-06, I-07) | reps | `8` | F-017, F-040 |
 | `duration_ms` | BIGINT | yes | 0–86 400 000; NOT NULL iff `measure = time` | ms | `45000` | F-027 |
 | `load_g` | BIGINT | yes | 0–1 000 000; for `load_mode = external` NOT NULL; for `bodyweight` it is added load, NULL means none | g | `10000` | F-027 |
-| `side` | TEXT | no | `none` for bilateral; `each`, `left` or `right` for unilateral (I-06) | n/a | `each` | F-027, F-040 |
+| `side` | TEXT | no | `none` for bilateral; `each`, `left` or `right` for unilateral (I-05) | n/a | `each` | F-027, F-040 |
 | `rir` | INTEGER | yes | 0–10, reps in reserve | reps | `2` | F-017 |
-| `completed_at_ms` | BIGINT | yes | set when logged live; NULL for imported sets | ms since epoch, UTC | | F-017, F-018 |
+| `completed_at_ms` | BIGINT | yes | set when the set is logged live; NULL for a set added after the workout ended | ms since epoch, UTC | | F-017, F-018 |
 | `created_at_ms` | BIGINT | no | | ms since epoch, UTC | | F-017 |
 | `updated_at_ms` | BIGINT | no | | ms since epoch, UTC | | F-017 |
-
-### import_batch
-
-| Field | Type | Null | Constraints | Units | Example | Used by |
-| --- | --- | --- | --- | --- | --- | --- |
-| `id` | TEXT | no | PK, UUIDv7 | n/a | | F-022 |
-| `user_id` | TEXT | no | FK user.id ON DELETE CASCADE | n/a | | F-022 |
-| `file_name` | TEXT | no | base name only, ≤ 255 chars | n/a | `training_data.xlsx` | F-022, F-023 |
-| `file_sha256` | TEXT | no | 64 hex chars | n/a | `3de159b8...` | F-022, F-023 |
-| `file_kind` | TEXT | no | `xlsx` or `csv` | n/a | `xlsx` | F-022 |
-| `options` | TEXT | no | JSON object, shape `ImportOptions` (04-api.md) | n/a | `{"time_zone":"Europe/Istanbul","result_basis":"total",...}` | F-022, F-024 |
-| `mapping_version` | INTEGER | no | version of the mapping rules in 02-import-export.md, currently 1 | n/a | `1` | F-022, F-024 |
-| `report` | TEXT | no | JSON object, shape `ImportReport` (04-api.md) | n/a | | F-022, F-023 |
-| `created_at_ms` | BIGINT | no | | ms since epoch, UTC | | F-022 |
-| `reinterpreted_at_ms` | BIGINT | yes | last time F-024 regenerated this batch's sets | ms since epoch, UTC | | F-024 |
-
-### import_row
-
-| Field | Type | Null | Constraints | Units | Example | Used by |
-| --- | --- | --- | --- | --- | --- | --- |
-| `id` | TEXT | no | PK, UUIDv7 | n/a | | F-022 |
-| `user_id` | TEXT | no | FK user.id ON DELETE CASCADE | n/a | | F-022 |
-| `batch_id` | TEXT | no | FK import_batch.id ON DELETE CASCADE | n/a | | F-022, F-025 |
-| `sheet_name` | TEXT | no | sheet name, or `csv` for CSV files | n/a | `Logs` | F-022 |
-| `row_number` | INTEGER | no | 1-based row in the sheet or CSV line number | n/a | `2` | F-022, F-023 |
-| `raw_cells` | TEXT | no | JSON object of the row's cells, verbatim (02-import-export.md, rule R-02) | n/a | `{"A":{"t":"n","v":"46302.768599537034"},...}` | F-022, F-024, F-026 |
-| `fingerprint` | TEXT | no | 64 hex chars; UNIQUE (user_id, fingerprint) (rule R-11) | n/a | `2d511d3a737d...` (row 2) | F-022 |
-| `message_code` | TEXT | yes | the warning code attached to this row (02-import-export.md, "Errors and warnings"), NULL when clean; rows with errors are never stored here, only in the batch report | n/a | `W-03` | F-022, F-023 |
-| `created_at_ms` | BIGINT | no | | ms since epoch, UTC | | F-022 |
 
 ## Indexes
 
@@ -276,7 +213,6 @@ Type names are the SQL types used in migrations: `TEXT`, `INTEGER` (32-bit range
 | `workout_exercise` | (exercise_id, workout_id) | last performance for prefill, per-exercise analytics |
 | `workout_exercise` | (workout_id, position) | workout detail |
 | `set_entry` | (workout_exercise_id, position) | workout detail, prefill |
-| `import_row` | (batch_id, row_number) | import report |
 | `auth_session` | (expires_at_ms) | expiry sweep |
 
 UNIQUE constraints listed in the dictionary also create indexes.
@@ -290,7 +226,6 @@ UNIQUE constraints listed in the dictionary also create indexes.
 | `load_mode` | `bodyweight`, `external` | Bodyweight: load is optional added weight (weighted pull-ups). External: load is required (barbell squat). |
 | `side` | `none`, `each`, `left`, `right` | `each` means the same count was done on each side and is logged once. |
 | `kind` | `work`, `warmup` | Warm-up sets are kept but excluded from analytics. |
-| `source` | `manual`, `import` | Where a workout came from. |
 | `scope` | `read`, `write`, `admin` | API token permissions (04-api.md). |
 
 ## Invariants
@@ -302,18 +237,14 @@ Services enforce every invariant; the database enforces those that a CHECK, UNIQ
 | I-01 | Every read and write of an owned row is scoped by the authenticated `user_id`; a row of another user is reported as `404 not_found`, never `403`. | Services |
 | I-02 | A `workout_exercise` and its `set_entry` rows have the same `user_id` as their workout, and `exercise_id` refers to an exercise of the same user. | Services |
 | I-03 | `workout.ended_at_ms` is NULL or ≥ `started_at_ms`. | DB, services |
-| I-04 | `exercise.name_key` is unique per user, and an exercise cannot be renamed onto another exercise's name or alias. | DB, services |
-| I-05 | An `alias_key` never equals the `name_key` of an exercise of the same user, and resolves to exactly one exercise. | DB (unique), services |
-| I-06 | `set_entry.side = none` iff the exercise is bilateral. | Services |
-| I-07 | `set_entry.set_count > 1` only on workouts with `source = import`. | Services |
-| I-08 | For `measure = reps`, `reps` is NOT NULL on manual workouts. On imported workouts NULL means "performed, count unknown" (basis `best_set`, 02-import-export.md). | Services |
-| I-09 | For `measure = time`, `duration_ms` is NOT NULL and `reps` is NULL. | Services |
-| I-10 | For `load_mode = external`, `load_g` is NOT NULL. | Services |
-| I-11 | An imported workout is linked to exactly one `import_row`, and an `import_row` produces at most one workout. | DB (unique), services |
-| I-12 | `import_row.raw_cells` is never modified after insert. | Services (no update path exists) |
-| I-13 | An exercise that has workout history cannot be deleted, only archived or merged. | DB (RESTRICT), services |
-| I-14 | A revoked or expired API token, or an expired session, never authenticates. | Middleware |
-| I-15 | A `PUT` with an existing ID and identical body is a no-op returning 200; with a different body it updates the row; with an ID that belongs to another user it returns `404 not_found`. | Services |
+| I-04 | `exercise.name_key` is unique per user, so an exercise cannot be created or renamed onto another exercise's name. | DB, services |
+| I-05 | `set_entry.side = none` iff the exercise is bilateral. | Services |
+| I-06 | For `measure = reps`, `reps` is NOT NULL and `duration_ms` is NULL. | Services |
+| I-07 | For `measure = time`, `duration_ms` is NOT NULL and `reps` is NULL. | Services |
+| I-08 | For `load_mode = external`, `load_g` is NOT NULL. | Services |
+| I-09 | An exercise that has workout history cannot be deleted, only archived. | DB (RESTRICT), services |
+| I-10 | A revoked or expired API token, or an expired session, never authenticates. | Middleware |
+| I-11 | A `PUT` with an existing ID and identical body is a no-op returning 200; with a different body it updates the row; with an ID that belongs to another user it returns `404 not_found`. | Services |
 
 ## Derived values (never stored)
 

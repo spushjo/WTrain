@@ -11,7 +11,7 @@ The owner asked that every number derived from data be computed by code kept in 
 
 ## Decision
 
-`internal/analytics` holds pure functions (no database, HTTP or clock; as-of is a parameter), enforced by depguard. Services load the series and call them per request; the dashboard with 5 000 workouts must answer within 200 ms (`TestAnalyticsLatency`). The reference script, standard-library Python, reads the real workbook, computes every metric with the definitions of 03-analytics.md, writes `tools/reference/expected/reference.json`, and regenerates the `GENERATED` blocks in the spec; `make reference-check` fails if they are stale. Go golden tests read their expected values only from that JSON. A definition change goes: spec, then reference script, then `make reference`, then the failing Go test, then Go.
+`internal/analytics` holds pure functions (no database, HTTP or clock; as-of is a parameter), enforced by depguard. Services load the series and call them per request; the dashboard with 5 000 workouts must answer within 200 ms (`TestAnalyticsLatency`). The reference script, standard-library Python, reads the training-history fixture `testdata/history/history.json` (written by `tools/reference/make_history.py`), computes every metric with the definitions of 03-analytics.md, writes `tools/reference/expected/reference.json`, and regenerates the `GENERATED` blocks in the spec; `make reference-check` fails if they are stale. Go golden tests read their expected values only from that JSON. A definition change goes: spec, then reference script, then `make reference`, then the failing Go test, then Go.
 
 ## Alternatives considered
 

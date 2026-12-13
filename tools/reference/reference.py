@@ -1,51 +1,34 @@
 #!/usr/bin/env python3
-"""Independent reference implementation for WTrain import and analytics.
+"""Independent reference implementation of WTrain's analytics.
 
-Standard library only. It reads the workbook with zipfile + XML (not openpyxl,
-not the Go code) and computes every data-derived number the spec quotes.
+Standard library only. It reads the training history fixture testdata/history/history.json
+(written by make_history.py) and computes every data-derived number the spec quotes,
+without sharing code with internal/.
 
     python3 tools/reference/reference.py            # write expected/reference.json + regenerate doc blocks
     python3 tools/reference/reference.py --check    # fail if reference.json or a doc block is stale
 
 The Go golden tests read tools/reference/expected/reference.json. Never edit it by hand.
-Definitions implemented here are normative in docs/spec/02-import-export.md and docs/spec/03-analytics.md.
+Definitions implemented here are normative in docs/spec/03-analytics.md.
 """
 from __future__ import annotations
 
 import datetime as dt
-import hashlib
 import json
 import math
 import re
 import sys
-import zipfile
-import xml.etree.ElementTree as ET
-from collections import OrderedDict, defaultdict
+from collections import OrderedDict
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parents[2]
-WORKBOOK = ROOT / "testdata/import/training_data.xlsx"
+HISTORY = ROOT / "testdata/history/history.json"
 EXPECTED = ROOT / "tools/reference/expected/reference.json"
-DOCS = [ROOT / "docs/spec/02-import-export.md", ROOT / "docs/spec/03-analytics.md", ROOT / "docs/spec/00-product.md"]
+DOCS = [ROOT / "docs/spec/03-analytics.md", ROOT / "docs/spec/00-product.md", ROOT / "docs/spec/07-testing-strategy.md"]
 
-# Fixed inputs of the worked examples (docs/spec/assumptions.md A-05, A-09).
-IMPORT_TZ = "Europe/Istanbul"
+# The "as of" instant of every worked example (docs/spec/assumptions.md A-06), in the profile time zone.
 AS_OF_LOCAL = dt.datetime(2026, 12, 13, 12, 0, 0)
-NS = {"m": "http://schemas.openxmlformats.org/spreadsheetml/2006/main"}
-EXCEL_EPOCH = dt.datetime(1899, 12, 30)
-
-# Alias table seeded by the import mapping (02-import-export.md, rule R-04).
-CANONICAL = OrderedDict([
-    ("pull-up", {"name": "Pull-up", "laterality": "bilateral", "load_mode": "bodyweight"}),
-    ("bar-dip", {"name": "Bar dip", "laterality": "bilateral", "load_mode": "bodyweight"}),
-    ("pistol-squat", {"name": "Pistol squat", "laterality": "unilateral", "load_mode": "bodyweight"}),
-])
-SEED_ALIASES = {
-    "standart pull ups": "pull-up", "standard pull ups": "pull-up", "pull ups": "pull-up", "pull-ups": "pull-up", "pullups": "pull-up",
-    "standart bar dips": "bar-dip", "standard bar dips": "bar-dip", "bar dips": "bar-dip", "dips": "bar-dip",
-    "pistol squads": "pistol-squat", "pistol squats": "pistol-squat", "pistols": "pistol-squat",
-}
 
 # Analytics thresholds (03-analytics.md section "Thresholds").
 MIN_SESSIONS_TREND = 6
@@ -57,50 +40,33 @@ ROTATION_MIN_ELIGIBLE = 6
 LONG_GAP_DAYS = 14
 GAP_EFFECT_MIN_EVENTS = 3
 CONSISTENCY_WEEKS = 4
+RECENT_PR_DAYS = 14
+TIME_STEP_S = 5  # NS-2: a time exercise progresses by 5 s instead of 1 rep
 
 
-def normalize_alias(text: str) -> str:
-    """R-03: NFKC is a no-op for this ASCII data; lower-case, collapse whitespace, trim."""
-    import unicodedata
-    t = unicodedata.normalize("NFKC", text).casefold()
-    t = re.sub(r"\s+", " ", t).strip()
-    return t
+def parse_utc(text: str) -> dt.datetime:
+    return dt.datetime.fromisoformat(text.replace("Z", "+00:00"))
 
 
-def read_workbook(path: Path):
-    with zipfile.ZipFile(path) as z:
-        wb = ET.fromstring(z.read("xl/workbook.xml"))
-        sheets = [(s.get("name"), s.get("state", "visible")) for s in wb.find("m:sheets", NS)]
-        sst = [si.find("m:t", NS).text for si in ET.fromstring(z.read("xl/sharedStrings.xml")).findall("m:si", NS)]
-        ws = ET.fromstring(z.read("xl/worksheets/sheet1.xml"))
-        file_sha = hashlib.sha256(path.read_bytes()).hexdigest()
-    cells = {}
-    formulas = {}
-    for row in ws.find("m:sheetData", NS):
-        for c in row:
-            ref = c.get("r")
-            v = c.find("m:v", NS)
-            f = c.find("m:f", NS)
-            raw = v.text if v is not None else None
-            if c.get("t") == "s" and raw is not None:
-                cells[ref] = ("s", sst[int(raw)])
-            else:
-                cells[ref] = ("n", raw)
-            if f is not None:
-                formulas[ref] = f.text
-    return sheets, cells, formulas, file_sha
+def name_key(name: str) -> str:
+    return re.sub(r"\s+", " ", name.casefold()).strip()
 
 
-def serial_to_local(serial_text: str) -> dt.datetime:
-    """R-06: Excel 1900 date system, serial days since 1899-12-30, rounded half-up to the millisecond."""
-    from decimal import Decimal, ROUND_HALF_UP
-    days = Decimal(serial_text)
-    ms = (days * Decimal(86_400_000)).quantize(Decimal(1), rounding=ROUND_HALF_UP)
-    return EXCEL_EPOCH + dt.timedelta(milliseconds=int(ms))
-
-
-def iso_utc(d: dt.datetime) -> str:
-    return d.astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.") + f"{d.astimezone(dt.timezone.utc).microsecond // 1000:03d}Z"
+def session_value(ex: dict, sets: list[dict]):
+    """M-01 over work sets: per side totals, `each` counting for both sides; seconds for time."""
+    work = [x for x in sets if x["kind"] == "work"]
+    if not work:
+        return None
+    field = "duration_ms" if ex["measure"] == "time" else "reps"
+    totals = {"none": 0, "left": 0, "right": 0}
+    for x in work:
+        if x[field] is None:
+            return None
+        sides = ["left", "right"] if x["side"] == "each" else [x["side"]]
+        for sd in sides:
+            totals[sd] += x[field]
+    value = min(totals["left"], totals["right"]) if ex["laterality"] == "unilateral" else totals["none"]
+    return value // 1000 if ex["measure"] == "time" else value
 
 
 def percentile_type7(sorted_vals, p):
@@ -130,101 +96,60 @@ def split_target(total: int, sets: int):
 
 
 def build():
-    sheets, cells, formulas, file_sha = read_workbook(WORKBOOK)
-    tz = ZoneInfo(IMPORT_TZ)
-    header = [cells.get(f"{c}1", (None, None))[1] for c in "ABCD"]
-    assert header == ["Date", "Exercise", "Sets", "Result"], header
+    hist = json.loads(HISTORY.read_text())
+    tz = ZoneInfo(hist["profile"]["time_zone"])
+    catalogue = OrderedDict((e["key"], e) for e in hist["exercises"])
 
-    rows = []
-    occurrences = defaultdict(int)
-    max_row = max(int(re.sub(r"[A-Z]+", "", k)) for k in cells)
-    for n in range(2, max_row + 1):
-        a, b, c_, d = (cells.get(f"{col}{n}") for col in "ABCD")
-        if not any([a, b, c_, d]):
-            continue
-        raw = {"A": a[1], "B": b[1], "C": c_[1], "D": d[1]}
-        # R-11: only the four mapped cells, in header order Date, Exercise, Sets, Result (never the sheet name or G2).
-        canon = "\x1f".join([raw["A"], raw["B"], raw["C"], raw["D"]])
-        occurrences[canon] += 1
-        fp = hashlib.sha256((canon + "\x1f" + str(occurrences[canon])).encode("utf-8")).hexdigest()
-        local = serial_to_local(raw["A"]).replace(tzinfo=tz)
-        alias = normalize_alias(raw["B"])
-        # R-02: every non-empty cell of the row, columns in sheet order, keys in the order t, v, f.
-        row_cells = sorted((k for k in cells if re.sub(r"[A-Z]+", "", k) == str(n)), key=lambda k: (len(k), k))
-        raw_cells = {}
-        for k in row_cells:
-            col = re.sub(r"\d+", "", k)
-            cell = {"t": cells[k][0], "v": cells[k][1]}
-            if k in formulas:
-                cell["f"] = formulas[k]
-            raw_cells[col] = cell
-        rows.append({
-            "row": n,
-            "raw": raw,
-            "raw_cells": json.dumps(raw_cells, separators=(",", ":"), ensure_ascii=False),
-            "fingerprint": fp,
-            "local": local.strftime("%Y-%m-%d %H:%M:%S.") + f"{local.microsecond // 1000:03d}",
-            "local_date": local.date().isoformat(),
-            "started_at_utc": iso_utc(local),
-            "started_at_ms": (local - dt.datetime(1970, 1, 1, tzinfo=dt.timezone.utc)) // dt.timedelta(milliseconds=1),
-            "alias_key": alias,
-            "exercise": SEED_ALIASES[alias],
-            "sets": int(raw["C"]),
-            "result": int(raw["D"]),
-            "_local": local,
-        })
+    workouts, sessions = [], []
+    for w in hist["workouts"]:
+        start = parse_utc(w["started_at"])
+        local = start.astimezone(ZoneInfo(w["time_zone"]))
+        workouts.append({"id": w["id"], "_local": local, "local_date": local.date().isoformat(),
+                         "started_at_ms": int(start.timestamp() * 1000), "exercises": [we["exercise"] for we in w["exercises"]]})
+        for we in w["exercises"]:
+            ex = catalogue[we["exercise"]]
+            work = [x for x in we["sets"] if x["kind"] == "work"]
+            sessions.append({"exercise": we["exercise"], "workout_id": w["id"], "position": we["position"], "id": we["id"],
+                             "_local": local, "started_at_ms": workouts[-1]["started_at_ms"],
+                             "result": session_value(ex, we["sets"]), "sets": len(work),
+                             "load_volume_g": sum((x["reps"] or 0) * x["load_g"] for x in work if x["load_g"] is not None)})
+    workouts.sort(key=lambda x: (x["started_at_ms"], x["id"]))
+    sessions.sort(key=lambda x: (x["started_at_ms"], x["position"], x["id"]))
 
-    ignored = [{"cell": k, "formula": f"={v}", "cached_value": cells[k][1]} for k, v in formulas.items()]
-    ignored += [{"cell": k, "text": v[1]} for k, v in cells.items() if k[0] not in "ABCD" and k not in formulas]
-    now_cell = serial_to_local(cells["G2"][1])
+    fixture = OrderedDict()
+    fixture["counts"] = {"exercises": len(catalogue), "workouts": len(workouts), "workout_exercises": len(sessions),
+                         "set_entries": sum(len(we["sets"]) for w in hist["workouts"] for we in w["exercises"])}
+    fixture["first_local_date"] = workouts[0]["local_date"]
+    fixture["last_local_date"] = workouts[-1]["local_date"]
+    fixture["months"] = sorted({w["local_date"][:7] for w in workouts})
 
-    imp = OrderedDict()
-    imp["file_sha256"] = file_sha
-    imp["sheets"] = [{"name": s, "state": st} for s, st in sheets]
-    imp["header"] = header
-    imp["data_rows"] = len(rows)
-    imp["first_local"] = rows[0]["local"]
-    imp["last_local"] = rows[-1]["local"]
-    imp["ignored_cells"] = ignored
-    imp["now_cell_local"] = now_cell.strftime("%Y-%m-%d %H:%M:%S")
-    imp["distinct_raw_names"] = OrderedDict()
-    for row in rows:
-        imp["distinct_raw_names"].setdefault(row["raw"]["B"], {"alias_key": row["alias_key"], "exercise": row["exercise"], "rows": 0})
-        imp["distinct_raw_names"][row["raw"]["B"]]["rows"] += 1
-    imp["sets_values"] = sorted({row["sets"] for row in rows})
-    imp["rows"] = [{k: v for k, v in row.items() if not k.startswith("_")} for row in rows]
-    imp["counts"] = {"import_rows": len(rows), "workouts": len(rows), "workout_exercises": len(rows),
-                     "set_entries (result_basis=total)": sum(1 for _ in rows),
-                     "set_entries (result_basis=per_set)": sum(x["sets"] for x in rows),
-                     "set_entries (result_basis=best_set)": sum(x["sets"] for x in rows),
-                     "exercises": len(CANONICAL), "exercise_aliases": len(imp["distinct_raw_names"]),
-                     "errors": 0, "warnings (W-05, file level)": 1 if ignored else 0, "ignored_cells": len(ignored)}
-    imp["duplicate_fingerprints"] = len(rows) - len({row["fingerprint"] for row in rows})
-
-    # ---------------- analytics ----------------
     as_of = AS_OF_LOCAL.replace(tzinfo=tz)
-    by_ex = OrderedDict((k, []) for k in CANONICAL)
-    for row in rows:
+    by_ex = OrderedDict((k, []) for k in catalogue)
+    for row in sessions:
         by_ex[row["exercise"]].append(row)
 
     ana = OrderedDict()
     ana["as_of_local"] = AS_OF_LOCAL.strftime("%Y-%m-%d %H:%M")
-    ana["time_zone"] = IMPORT_TZ
+    ana["time_zone"] = hist["profile"]["time_zone"]
     ana["thresholds"] = {"min_sessions_trend": MIN_SESSIONS_TREND, "min_span_days_trend": MIN_SPAN_DAYS_TREND,
                          "established_sessions": ESTABLISHED_SESSIONS, "plateau_window": PLATEAU_WINDOW,
                          "plateau_min_sessions": PLATEAU_MIN_SESSIONS, "long_gap_days": LONG_GAP_DAYS,
-                         "gap_effect_min_events": GAP_EFFECT_MIN_EVENTS, "consistency_weeks": CONSISTENCY_WEEKS}
+                         "gap_effect_min_events": GAP_EFFECT_MIN_EVENTS, "consistency_weeks": CONSISTENCY_WEEKS,
+                         "recent_pr_days": RECENT_PR_DAYS}
     exercises = OrderedDict()
-    all_normal_deltas = []
+    all_normal_pcts = []  # percent, so reps and seconds can be pooled across exercises
     for key, rs in by_ex.items():
+        rs = [x for x in rs if x["result"] is not None]
         dates = [x["_local"].date() for x in rs]
         vals = [x["result"] for x in rs]
         n = len(rs)
         e = OrderedDict()
-        e["name"] = CANONICAL[key]["name"]
-        e["laterality"] = CANONICAL[key]["laterality"]
+        e["name"] = catalogue[key]["name"]
+        e["laterality"] = catalogue[key]["laterality"]
+        e["measure"] = catalogue[key]["measure"]
         e["sessions"] = n
         e["values"] = vals
+        e["work_sets"] = [x["sets"] for x in rs]
         e["dates"] = [d.isoformat() for d in dates]
         e["first"] = {"date": dates[0].isoformat(), "value": vals[0]}
         e["last"] = {"date": dates[-1].isoformat(), "value": vals[-1]}
@@ -232,7 +157,7 @@ def build():
         e["last_vs_previous"] = {"previous": vals[-2], "last": vals[-1], "delta": vals[-1] - vals[-2],
                                  "last_is_pr": vals[-1] > max(vals[:-1]), "previous_pr": max(vals[:-1])}
         e["change_pct"] = r(100 * (vals[-1] - vals[0]) / vals[0], 1)
-        e["total_reps_all_time"] = sum(vals)
+        e["total_all_time"] = sum(vals)
         e["days_since_last"] = (as_of.date() - dates[-1]).days
         # personal records: strictly greater than every earlier value
         prs, best = [], None
@@ -250,12 +175,13 @@ def build():
         long_gaps, normal_deltas = [], []
         for i in range(1, n):
             delta = vals[i] - vals[i - 1]
+            pct = r(100 * delta / vals[i - 1], 1)
             if gaps[i - 1] >= LONG_GAP_DAYS:
                 long_gaps.append({"from": dates[i - 1].isoformat(), "to": dates[i].isoformat(), "days": gaps[i - 1],
-                                  "value_before": vals[i - 1], "value_after": vals[i], "delta": delta})
+                                  "value_before": vals[i - 1], "value_after": vals[i], "delta": delta, "delta_pct": pct})
             else:
                 normal_deltas.append(delta)
-        all_normal_deltas += normal_deltas
+                all_normal_pcts.append(pct)
         e["long_gaps"] = long_gaps
         e["median_delta_after_normal_gap"] = median(normal_deltas)
         # trend: Theil-Sen over local calendar-day index
@@ -287,12 +213,14 @@ def build():
         e["plateau_now"] = timeline[-1]["status"]
         # next-session target for this exercise (rule NS-2)
         last3 = vals[-3:]
+        step = TIME_STEP_S if catalogue[key]["measure"] == "time" else 1
         if e["days_since_last"] >= LONG_GAP_DAYS:
             target, why = vals[-1], "re-entry after a long gap: repeat the last total"
         else:
-            target = max(vals[-1] + 1, max(last3))
-            why = "last total + 1" if target == vals[-1] + 1 else "best of the last 3 sessions"
-        e["next_target"] = {"total": target, "sets": 5, "per_set": split_target(target, 5), "reason": why}
+            target = max(vals[-1] + step, max(last3))
+            why = "last total + 1" if target == vals[-1] + step else "best of the last 3 sessions"
+        n_sets = catalogue[key]["default_sets"]
+        e["next_target"] = {"total": target, "sets": n_sets, "per_set": split_target(target, n_sets), "reason": why}
         exercises[key] = e
     ana["exercises"] = exercises
 
@@ -302,25 +230,29 @@ def build():
         "events": events,
         "event_count": len(events),
         "aggregate_shown": len(events) >= GAP_EFFECT_MIN_EVENTS,
-        "median_delta_after_long_gap": median([g["delta"] for g in events]) if events else None,
-        "median_delta_after_normal_gap": median(all_normal_deltas),
+        "median_pct_after_long_gap": r(median([g["delta_pct"] for g in events]), 1) if events else None,
+        "median_pct_after_normal_gap": r(median(all_normal_pcts), 1),
     }
 
     # weekly volume and consistency (ISO weeks, local dates)
     weeks = OrderedDict()
-    first_monday = rows[0]["_local"].date() - dt.timedelta(days=rows[0]["_local"].weekday())
+    first_monday = workouts[0]["_local"].date() - dt.timedelta(days=workouts[0]["_local"].weekday())
     as_of_monday = as_of.date() - dt.timedelta(days=as_of.weekday())
     w = first_monday
     while w <= as_of_monday:
         iso = w.isocalendar()
-        weeks[f"{iso[0]}-W{iso[1]:02d}"] = {"monday": w.isoformat(), "workouts": 0, "sets": 0, "reps": {k: 0 for k in CANONICAL}}
+        weeks[f"{iso[0]}-W{iso[1]:02d}"] = {"monday": w.isoformat(), "workouts": 0, "sets": 0, "totals": {k: 0 for k in catalogue}, "load_volume_g": 0}
         w += dt.timedelta(days=7)
-    for row in rows:
-        iso = row["_local"].date().isocalendar()
-        wk = weeks[f"{iso[0]}-W{iso[1]:02d}"]
-        wk["workouts"] += 1
+    def week_of(local):
+        iso = local.date().isocalendar()
+        return weeks[f"{iso[0]}-W{iso[1]:02d}"]
+    for w in workouts:
+        week_of(w["_local"])["workouts"] += 1
+    for row in sessions:
+        wk = week_of(row["_local"])
         wk["sets"] += row["sets"]
-        wk["reps"][row["exercise"]] += row["result"]
+        wk["totals"][row["exercise"]] += row["result"] or 0
+        wk["load_volume_g"] += row["load_volume_g"]
     ana["weeks"] = weeks
     # Dashboard.weekly (04-api.md): the 12 ISO weeks ending with the as-of week, oldest first, zero-filled.
     dash = []
@@ -335,10 +267,10 @@ def build():
     complete = [k for k, v in weeks.items() if dt.date.fromisoformat(v["monday"]) + dt.timedelta(days=7) <= as_of.date()]
     last4 = complete[-CONSISTENCY_WEEKS:]
     prev4 = complete[-2 * CONSISTENCY_WEEKS:-CONSISTENCY_WEEKS]
-    wdates = [row["_local"].date() for row in rows]
+    wdates = [w["_local"].date() for w in workouts]
     wgaps = [(wdates[i] - wdates[i - 1]).days for i in range(1, len(wdates))]
     ana["consistency"] = {
-        "total_workouts": len(rows),
+        "total_workouts": len(workouts),
         "complete_weeks": len(complete),
         "last4_weeks": last4,
         "last4_workouts": sum(weeks[k]["workouts"] for k in last4),
@@ -353,30 +285,32 @@ def build():
     }
 
     # rotation adherence: was the workout's exercise the least recently trained one?
+    # A workout with several exercises follows the rule if any of them was the least recently trained.
     last_seen, checks = {}, []
-    for row in rows:
-        if len(last_seen) == len(CANONICAL):
-            lrt = min(last_seen, key=lambda k: (last_seen[k], k))
-            checks.append({"date": row["local_date"], "trained": row["exercise"], "least_recent": lrt, "followed": row["exercise"] == lrt})
-        last_seen[row["exercise"]] = row["_local"]
+    for w in workouts:
+        if len(last_seen) == len(catalogue):
+            lrt = min(last_seen, key=lambda k: (last_seen[k], name_key(catalogue[k]["name"])))
+            checks.append({"date": w["local_date"], "trained": " + ".join(w["exercises"]), "least_recent": lrt, "followed": lrt in w["exercises"]})
+        for k in w["exercises"]:
+            last_seen[k] = w["started_at_ms"]
     ana["rotation"] = {"shown": len(checks) >= ROTATION_MIN_ELIGIBLE, "eligible_workouts": len(checks), "followed": sum(c["followed"] for c in checks),
                        "adherence_pct": r(100 * sum(c["followed"] for c in checks) / len(checks), 1), "checks": checks}
 
     # next session suggestion (rule NS-1 + NS-2)
-    order = sorted(exercises, key=lambda k: (-exercises[k]["days_since_last"], k))
+    # NS-1 order: days since descending, then the earlier latest session, then name_key ascending.
+    order = sorted(exercises, key=lambda k: (-exercises[k]["days_since_last"], by_ex[k][-1]["started_at_ms"], name_key(exercises[k]["name"])))
     pick = order[0]
     ana["next_session"] = {"exercise": pick, "name": exercises[pick]["name"], "days_since_last": exercises[pick]["days_since_last"],
                            "last_value": exercises[pick]["last"]["value"], **exercises[pick]["next_target"],
                            "ranking": [{"exercise": k, "days_since_last": exercises[k]["days_since_last"]} for k in order]}
     ana["dashboard"] = dashboard(ana, as_of)
-    return {"generated_by": "tools/reference/reference.py", "import": imp, "analytics": ana}
+    return {"generated_by": "tools/reference/reference.py", "fixture": fixture, "analytics": ana}
 
 
 def dashboard(ana, as_of):
-    """The Dashboard response of 04-api.md for the snapshot; every `exercise_id` holds the exercise key (03, "Golden-test contract")."""
+    """The Dashboard response of 04-api.md for the fixture; every `exercise_id` holds the exercise key (03, "Golden-test contract")."""
     ex, c = ana["exercises"], ana["consistency"]
-    # NS-1 order: days since descending, then the earlier latest session, then name_key ascending.
-    order = sorted(ex, key=lambda k: (-ex[k]["days_since_last"], ex[k]["last"]["date"], ex[k]["name"].lower()))
+    order = [x["exercise"] for x in ana["next_session"]["ranking"]]
     empty = {f: None for f in ("exercise_id", "exercise", "days", "last_value", "count", "items", "last4_per_week",
                                "prev4_per_week", "longest_gap_days", "longest_gap_from", "longest_gap_to")}
 
@@ -389,7 +323,7 @@ def dashboard(ana, as_of):
         insights.append(card("long_break", 2, "insight.long_break.headline", "insight.long_break.detail",
                              {"exercise_id": k, "exercise": ex[k]["name"], "days": ex[k]["days_since_last"], "last_value": ex[k]["last"]["value"]},
                              "exercise", {"id": k}))
-    recent = [k for k in ex if (as_of.date() - dt.date.fromisoformat(ex[k]["current_pr"]["date"])).days <= 14 and len(ex[k]["pr_events"]) > 1]
+    recent = [k for k in ex if (as_of.date() - dt.date.fromisoformat(ex[k]["current_pr"]["date"])).days <= RECENT_PR_DAYS and len(ex[k]["pr_events"]) > 1]
     recent.sort(key=lambda k: ex[k]["current_pr"]["date"], reverse=True)
     if recent:
         insights.append(card("new_pr", 3, "insight.new_pr.headline", "insight.new_pr.detail",
@@ -419,7 +353,7 @@ def dashboard(ana, as_of):
         "consistency": {"last4_per_week": c["last4_per_week"], "prev4_per_week": c["prev4_per_week"], "longest_gap_days": gap["days"],
                         "longest_gap_from": gap["from"], "longest_gap_to": gap["to"]},
         "weekly": ana["dashboard_weekly"],
-        "first_run": {"has_exercises": True, "has_workouts": True, "has_import": True},
+        "first_run": {"has_exercises": True, "has_workouts": True},
     }
 
 
@@ -432,32 +366,24 @@ def md_table(header, rows):
 
 
 def blocks(ref):
-    imp, ana = ref["import"], ref["analytics"]
+    ana = ref["analytics"]
     ex = ana["exercises"]
     b = {}
-    b["import-rows"] = md_table(
-        ["Row", "A (raw serial)", "B (raw text)", "C", "D", "Local time (Europe/Istanbul)", "started_at (UTC)", "Exercise", "Fingerprint (first 12)"],
-        [[x["row"], x["raw"]["A"], x["raw"]["B"], x["raw"]["C"], x["raw"]["D"], x["local"], x["started_at_utc"], x["exercise"], x["fingerprint"][:12]] for x in imp["rows"]])
-    b["import-summary"] = md_table(["Fact", "Value"], [
-        ["File SHA-256", f"`{imp['file_sha256']}`"],
-        ["Sheets", ", ".join(f"{s['name']} ({s['state']})" for s in imp["sheets"])],
-        ["Header row", ", ".join(imp["header"])],
-        ["Data rows", imp["data_rows"]],
-        ["First / last local timestamp", f"{imp['first_local']} / {imp['last_local']}"],
-        ["Distinct values in column C (Sets)", ", ".join(map(str, imp["sets_values"]))],
-        ["Ignored cells", "; ".join(f"{c['cell']} {c.get('formula', c.get('text'))}" for c in imp["ignored_cells"])],
-        ["Cached value of G2 (=NOW()) as local time", imp["now_cell_local"]],
-        ["Duplicate fingerprints", imp["duplicate_fingerprints"]],
+    fx = ref["fixture"]
+    b["fixture-summary"] = md_table(["Fact", "Value"], [
+        ["Exercises", ", ".join(f"{e['name']} ({e['laterality']}, {e['measure']})" for e in ex.values())],
+        ["Workouts", fx["counts"]["workouts"]],
+        ["Exercise sessions (workout exercises)", fx["counts"]["workout_exercises"]],
+        ["Sets", fx["counts"]["set_entries"]],
+        ["First / last workout (local date)", f"{fx['first_local_date']} / {fx['last_local_date']}"],
+        ["Months with workouts", ", ".join(fx["months"])],
     ])
-    b["import-aliases"] = md_table(["Raw name (column B)", "Normalized alias key", "Exercise", "Rows"],
-                                   [[k, v["alias_key"], v["exercise"], v["rows"]] for k, v in imp["distinct_raw_names"].items()])
-    b["import-counts"] = md_table(["Entity created by the first import", "Count"], [[k, v] for k, v in imp["counts"].items()])
     b["exercise-summary"] = md_table(
         ["Exercise", "Sessions", "First", "Last", "Change", "Current PR", "Days since last", "Median gap (d)", "Max gap (d)", "Plateau now"],
         [[e["name"], e["sessions"], f"{e['first']['value']} ({e['first']['date']})", f"{e['last']['value']} ({e['last']['date']})",
           f"{e['change_abs']:+d} ({e['change_pct']:+.1f}%)", f"{e['current_pr']['value']} ({e['current_pr']['date']})",
           e["days_since_last"], e["median_gap_days"], e["max_gap_days"], e["plateau_now"]] for e in ex.values()])
-    b["trend"] = md_table(["Exercise", "n", "Span (d)", "Pairs", "Slope (reps/week)", "P25–P75 (reps/week)", "Relative (%/week)", "Reliability"],
+    b["trend"] = md_table(["Exercise", "n", "Span (d)", "Pairs", "Slope (per week)", "P25–P75 (per week)", "Relative (%/week)", "Reliability"],
                           [[e["name"], e["sessions"], e["span_days"], e["trend"]["pairs"], e["trend"]["slope_per_week"],
                             f"{e['trend']['slope_per_week_p25']} – {e['trend']['slope_per_week_p75']}", e["trend"]["relative_pct_per_week"],
                             e["trend"]["reliability"]] for e in ex.values()])
@@ -466,13 +392,14 @@ def blocks(ref):
     b["plateau"] = md_table(["Exercise", "Timeline (date value status)"],
                             [[e["name"], "<br>".join(f"{t['date']} {t['value']} {t['status']}" for t in e["plateau_timeline"])] for e in ex.values()])
     ge = ana["gap_effect"]
-    b["gaps"] = md_table(["Exercise", "Gap", "Days", "Before", "After", "Change"],
-                         [[g["exercise"], f"{g['from']} → {g['to']}", g["days"], g["value_before"], g["value_after"], f"{g['delta']:+d}"] for g in ge["events"]]) + \
+    b["gaps"] = md_table(["Exercise", "Gap", "Days", "Before", "After", "Change", "Change %"],
+                         [[g["exercise"], f"{g['from']} → {g['to']}", g["days"], g["value_before"], g["value_after"], f"{g['delta']:+d}", f"{g['delta_pct']:+.1f}"] for g in ge["events"]]) + \
         f"\n\nLong-gap events: {ge['event_count']}. Aggregate statement shown: {str(ge['aggregate_shown']).lower()}. " \
-        f"Median change after a normal gap, all exercises: {ge['median_delta_after_normal_gap']:+}."
+        f"Median change after a long gap: {ge['median_pct_after_long_gap']:+.1f}%; after a normal gap, all exercises: {ge['median_pct_after_normal_gap']:+.1f}%."
     wk = ana["weeks"]
-    b["weekly"] = md_table(["ISO week", "Monday", "Workouts", "Sets", "Pull-up reps", "Bar dip reps", "Pistol squat reps"],
-                           [[k, v["monday"], v["workouts"], v["sets"], v["reps"]["pull-up"], v["reps"]["bar-dip"], v["reps"]["pistol-squat"]] for k, v in wk.items()])
+    unit = {k: ("s" if e["measure"] == "time" else "reps") for k, e in ex.items()}
+    b["weekly"] = md_table(["ISO week", "Monday", "Workouts", "Sets"] + [f"{e['name']} {unit[k]}" for k, e in ex.items()] + ["Load volume (kg·reps)"],
+                           [[k, v["monday"], v["workouts"], v["sets"]] + [v["totals"][x] for x in ex] + [v["load_volume_g"] / 1000] for k, v in wk.items()])
     c = ana["consistency"]
     b["consistency"] = md_table(["Fact", "Value"], [
         ["Complete ISO weeks before as-of", c["complete_weeks"]],
@@ -511,13 +438,16 @@ def blocks(ref):
     for e in ex.values():
         t = e["trend"]
         if t["shown"]:
-            trend_lines.append(f"- {e['name']}: \"About {fmt_signed(t['slope_per_week'])} reps a week (typically {fmt_signed(t['slope_per_week_p25'])} to {fmt_signed(t['slope_per_week_p75'])}). "
+            word = "seconds" if e["measure"] == "time" else "reps"
+            trend_lines.append(f"- {e['name']}: \"About {fmt_signed(t['slope_per_week'])} {word} a week (typically {fmt_signed(t['slope_per_week_p25'])} to {fmt_signed(t['slope_per_week_p75'])}). "
                                f"{t['reliability'].capitalize()}: based on {e['sessions']} sessions.\"")
     gap_lines = []
     for g in ge["events"]:
         verb = "matched your previous total" if g["delta"] == 0 else ("beat your previous total" if g["delta"] > 0 else "dropped below your previous total")
         gap_lines.append(f"- \"After {g['days']} days off {ex[g['exercise']]['name'].lower()}s, you {verb}: {g['value_before']} \u2192 {g['value_after']}.\"")
-    if not ge["aggregate_shown"]:
+    if ge["aggregate_shown"]:
+        gap_lines.append(f"- \"After long breaks your next session is typically {fmt_signed(ge['median_pct_after_long_gap'])}% compared with {fmt_signed(ge['median_pct_after_normal_gap'])}% otherwise.\"")
+    else:
         gap_lines.append(f"- \"{ge['event_count']} long breaks so far; too few to see a pattern.\"")
     c = ana["consistency"]
     direction = "down" if c["last4_per_week"] < c["prev4_per_week"] else "up"

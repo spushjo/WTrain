@@ -2,7 +2,7 @@
 
 Status: Accepted (deferral). Date: 2026-12-13.
 
-Summary: The MVP supports only SQLite; PostgreSQL support (F-060, F-061) is planned as M6 and starts only if the owner answers open question 11 with yes.
+Summary: The MVP supports only SQLite; PostgreSQL support (F-060, F-061) is planned as M6 and starts only if the owner answers open question 9 with yes.
 Read this when: someone proposes PostgreSQL, a second store, or a setting for the database type.
 
 ## Context

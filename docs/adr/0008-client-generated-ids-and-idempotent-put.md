@@ -11,7 +11,7 @@ Offline replay (ADR-0007) and ordinary network retries both resend requests whos
 
 ## Decision
 
-Ids are UUIDv7 (time-ordered, so primary-key indexes stay append-mostly), generated in the browser with `crypto.getRandomValues` and in Go by `internal/uuidv7` (wrapping `github.com/google/uuid` v1.6.0). The first `PUT` creates and returns 201; an identical repeat returns 200 and changes nothing; a different body replaces the writable fields and returns 200; an id owned by another user returns 404 (invariant I-15, 04-api.md, "Idempotency"). Exercises, aliases, tokens and import batches are created with `POST` and server ids, because they are not created offline.
+Ids are UUIDv7 (time-ordered, so primary-key indexes stay append-mostly), generated in the browser with `crypto.getRandomValues` and in Go by `internal/uuidv7` (wrapping `github.com/google/uuid` v1.6.0). The first `PUT` creates and returns 201; an identical repeat returns 200 and changes nothing; a different body replaces the writable fields and returns 200; an id owned by another user returns 404 (invariant I-11, 04-api.md, "Idempotency"). Exercises and tokens are created with `POST` and server ids, because they are not created offline.
 
 ## Alternatives considered
 

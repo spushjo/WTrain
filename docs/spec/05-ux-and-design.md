@@ -14,7 +14,7 @@ The look is flat and plain: panels are one level deep with a hairline border and
 
 ## Information architecture
 
-The app has four top-level destinations, always visible: Today, History, Exercises and Settings. Logging a session is reached from Today (the hero "Start" button or "Resume") and is the only full-focus screen. Import is reached from the first-run checklist and from Settings, because it is used once or rarely.
+The app has four top-level destinations, always visible: Today, History, Exercises and Settings. Logging a session is reached from Today (the hero "Start" button or "Resume") and is the only full-focus screen.
 
 Every path is relative to the installation base path (06-architecture.md, "Serving the SPA under the base path"). Route names are the `name` values in `frontend/src/router/index.ts`; view components live in `frontend/src/pages/`. Every route except `login` requires a session; the router guard calls `GET /api/v1/auth/me` once per load and redirects to `login` with `?next=` on 401. Each successful answer is kept in `localStorage` under `wtrain.me`; when the call fails without a response (offline), the guard uses that copy and the app opens in its offline state, or shows the login screen's offline message when there is none. Logout and a 401 clear it. When `Me.must_change_password` or `!Me.setup_completed`, every route except `login` and `setup` redirects to `setup`; F-009 adds this redirect together with the `setup` route.
 
@@ -29,15 +29,13 @@ Every path is relative to the installation base path (06-architecture.md, "Servi
 | `/exercises` | `exercises` | `ExercisesView.vue` | `GET /api/v1/exercises` | F-011 (placeholder), F-012 |
 | `/exercises/new` | `exercise-new` | `ExerciseFormView.vue` | `POST /api/v1/exercises` | F-012 |
 | `/exercises/:id` | `exercise` | `ExerciseProgressView.vue` | `GET /api/v1/analytics/exercises/{id}` | F-043 |
-| `/exercises/:id/edit` | `exercise-edit` | `ExerciseFormView.vue` | `PATCH /api/v1/exercises/{id}`, alias and merge endpoints | F-013, F-014 |
-| `/import` | `import` | `ImportView.vue` | `POST /api/v1/imports/preview`, `POST /api/v1/imports` | F-023 |
-| `/imports/:id` | `import-batch` | `ImportBatchView.vue` | `GET /api/v1/imports/{id}`, `GET /api/v1/imports/{id}/rows`, reinterpret, delete | F-023, F-024, F-025 |
+| `/exercises/:id/edit` | `exercise-edit` | `ExerciseFormView.vue` | `PATCH /api/v1/exercises/{id}` | F-012 |
 | `/settings` | `settings` | `SettingsView.vue` | `GET`/`PATCH /api/v1/profile`, `PUT /api/v1/auth/password` | F-009, F-011 |
 | `/settings/security` | `security` | `SecurityView.vue` | sessions and tokens endpoints | F-010 |
-| `/settings/data` | `data` | `DataView.vue` | `GET /api/v1/imports`, export endpoints, `GET /api/v1/backup` | F-023, F-026, F-050 |
+| `/settings/data` | `data` | `DataView.vue` | export endpoints, `GET /api/v1/backup` | F-026, F-050 |
 | `/:pathMatch(.*)*` | `not-found` | `NotFoundView.vue` | none | F-011 |
 
-A "placeholder" in the Feature column is a view with only the `h1` and the empty state "Coming soon." (`common.coming_soon`), registered so that navigation and redirects work before the owning feature replaces it. The navigation highlights Today for `today` and `log`, History for `history` and `workout`, Exercises for the three `exercise*` routes, and Settings for `settings`, `security`, `data`, `import` and `import-batch`.
+A "placeholder" in the Feature column is a view with only the `h1` and the empty state "Coming soon." (`common.coming_soon`), registered so that navigation and redirects work before the owning feature replaces it. The navigation highlights Today for `today` and `log`, History for `history` and `workout`, Exercises for the three `exercise*` routes, and Settings for `settings`, `security` and `data`.
 
 ## User flows
 
@@ -55,10 +53,8 @@ flowchart TD
   E --> G[PATCH profile with setup_completed true]
   G --> T
   T --> H{first_run flags}
-  H -- no workouts --> I[First-run checklist: import a spreadsheet or add an exercise]
-  I -- import --> J[Import flow]
+  H -- no workouts --> I[First-run checklist: add an exercise, then log a workout]
   I -- add exercise --> K[New exercise form]
-  J --> T
   K --> T
 ```
 
@@ -82,27 +78,11 @@ flowchart TD
   O -. online again .-> P[Outbox replays PUTs in order; banner: Syncing, then gone]
 ```
 
-### Import the spreadsheet
-
-```mermaid
-flowchart TD
-  A[Settings, Data or first-run checklist: Import] --> B[Choose file]
-  B --> C[POST imports/preview with default options]
-  C --> D{File-level error E-01, E-02, E-03, E-09?}
-  D -- yes --> B
-  D -- no --> E[Review: how to read Result, sides, time zone]
-  E --> F[Names: confirm or change each exercise name]
-  F --> G[Rows: new, duplicate, error, excluded; untick rows to skip]
-  G -- option changed --> C
-  G --> H[POST imports with plan_sha256]
-  H --> I{409 plan_changed?}
-  I -- yes --> C
-  I -- no --> J[Result: counts, link to the batch, Go to Today]
-```
-
 ## Screens
 
 Every screen below lists its purpose, its layout at the two widths the mockups use (390 px phone, 1280 px desktop), its states and its exact en-US copy. Copy is stored in `internal/i18n/translation/en-US.json` (shared by Go and the frontend, which loads it through `frontend/src/i18n/index.ts`) under the keys shown in the right-hand column of each copy table; a key not listed here is named `<view>.<element>` after the view file. All dates are formatted with `Intl.DateTimeFormat('en-US')` in the profile time zone: short dates as `Dec 10`, long dates as `Sunday, December 13`, and times as `6:40 PM`. All counts use `Intl.NumberFormat('en-US')`. Rates use one decimal place.
+
+Measure. The copy below is written for a reps exercise. For a timed exercise every `{value} reps` is rendered as the duration `m:ss` without the word (160 s is `2:40`), "reps in {n} sets" becomes "seconds in {n} sets", and "Total reps" becomes "Total time"; each such key has a `_time` sibling in `en-US.json` (for example `today.since_last_time`, "Last: {date}, {value}"), and `formatValue` in `src/lib/units.ts` picks the key and the format from the exercise's `measure`. F-012 adds `formatValue` for reps, and F-027 adds the `_time` keys and the duration format.
 
 Four states apply to every data screen and are not repeated below. Loading: the layout renders with each panel's title and a `skeleton` block in place of its body; no spinner is shown for loads under 300 ms (the skeleton appears only after a 300 ms delay). Error: the panel body is replaced by the `error-state` block with the API envelope's message and a "Try again" button (`common.retry`) that refetches. Offline with cached data: TanStack Query serves the cached data and the `connection-banner` shows (see Log session). Offline without cached data: the error state with "You're offline and this hasn't been loaded before." (`common.offline_uncached`).
 
@@ -133,7 +113,7 @@ A two-step form in the focused layout (no navigation). Step 1 appears only when 
 
 ### Today
 
-Mockup: `docs/mockups/dashboard.html`. Data: `GET /api/v1/analytics/dashboard` with `as_of` omitted, and `GET /api/v1/workouts/active`.
+Mockup: `docs/mockups/dashboard.html`. Data: `GET /api/v1/analytics/dashboard` and `GET /api/v1/workouts/active`. Every analytics and prefill call from the frontend sends `as_of` as the browser's current time (`new Date().toISOString()`), so the numbers follow the device's clock and e2e specs can pin it (07-testing-strategy.md).
 
 Phone layout, top to bottom: page header (eyebrow with the long date, title "Today"); the hero panel; "Since last trained"; "What changed"; "Workouts per week". Desktop: the hero and "Since last trained" in the wide column (7 of 12), "What changed" and "Workouts per week" in the narrow column (5 of 12).
 
@@ -144,6 +124,7 @@ The reason line comes from `next_session.reason_key`:
 | `reason_key` | Copy | Key |
 | --- | --- | --- |
 | `ns.reason.last_plus_one` | Last time {last}. One more rep than that. | `ns.reason.last_plus_one` |
+| `ns.reason.last_plus_one` (timed exercise) | Last time {last}. Five seconds more than that. | `ns.reason.last_plus_one_time` |
 | `ns.reason.best_of_last3` | Last time {last}. Matches your best of the last 3 sessions. | `ns.reason.best_of_last3` |
 | `ns.reason.reentry` | Last time {last}. It has been a while, so repeat it. | `ns.reason.reentry` |
 
@@ -153,7 +134,7 @@ The reason line comes from `next_session.reason_key`:
 
 "Workouts per week" is a bar chart of `weekly` (12 ISO weeks, oldest first): one bar per week, the current incomplete week drawn as an outlined bar, a hairline grid, the y axis in whole workouts, x labels on every other week. The note below the chart reads "This week so far: {n}. The outlined bar is a week that isn't over yet." "Show as table" toggles a `data-table` with Week (`Week of Dec 7`) and Workouts.
 
-First run. When `first_run.has_workouts` is false the hero and the analytics panels are replaced by a checklist panel titled "Get started" with three rows: "Import your training spreadsheet" (to `import`; ticked when `has_import`), "Add an exercise" (to `exercise-new`; ticked when `has_exercises`), "Log your first workout" (to the exercise picker; disabled until an exercise exists). Each row is a link with a status word ("Done" or "To do"), not a coloured dot.
+First run. When `first_run.has_workouts` is false the hero and the analytics panels are replaced by a checklist panel titled "Get started" with two rows: "Add an exercise" (to `exercise-new`; ticked when `has_exercises`), "Log your first workout" (to the exercise picker; disabled until an exercise exists). Each row is a link with a status word ("Done" or "To do"), not a coloured dot.
 
 | Element | Copy | Key |
 | --- | --- | --- |
@@ -171,7 +152,7 @@ First run. When `first_run.has_workouts` is false the hero and the analytics pan
 | Changed title | What changed | `today.changed_title` |
 | Weekly title | Workouts per week | `today.weekly_title` |
 | Weekly note | This week so far: {n}. The outlined bar is a week that isn't over yet. | `today.weekly_note` |
-| Checklist | Get started · Import your training spreadsheet · Add an exercise · Log your first workout | `today.checklist_*` |
+| Checklist | Get started · Add an exercise · Log your first workout | `today.checklist_*` |
 
 ### Log session
 
@@ -209,15 +190,15 @@ Plural forms ("1 set", "{n} sets") use vue-i18n pluralization in every key that 
 
 ### Workout
 
-Shows one workout: the date and time in the workout's own time zone (with the zone name when it differs from the profile's), each exercise with its sets, the notes and the bodyweight. After finishing, it opens with the summary panel on top: for each exercise "{value} reps, {delta} vs last time" and a "New best" badge when `is_pr` (`WorkoutSummaryReport`). "Edit" switches the sets to steppers and exposes notes, bodyweight and the start time (the time zone of a workout is fixed when it is created); "Delete workout" asks for confirmation in a dialog ("Delete this workout? Its sets are deleted too. This can't be undone."). Imported workouts show "Imported from {file_name}, row {row_number}" and their aggregate rows as "{sets} sets · {total} reps in total" (no per-set detail).
+Shows one workout: the date and time in the workout's own time zone (with the zone name when it differs from the profile's), each exercise with its sets, the notes and the bodyweight. After finishing, it opens with the summary panel on top: for each exercise "{value} reps, {delta} vs last time" and a "New best" badge when `is_pr` (`WorkoutSummaryReport`). "Edit" switches the sets to steppers and exposes notes, bodyweight and the start time (the time zone of a workout is fixed when it is created); "Delete workout" asks for confirmation in a dialog ("Delete this workout? Its sets are deleted too. This can't be undone.").
 
 ### History
 
-A reverse-chronological list of workouts (`GET /api/v1/workouts`, 30 per page, "Load more" button, no infinite scroll), grouped by month with the month as a sticky subheading. Each row: the date, the exercise names, and each exercise's total. A filter row above the list has an exercise select and a date range; filters are reflected in the query string. Empty: "No workouts yet. Your logged and imported workouts appear here." with links to Import and to Today.
+A reverse-chronological list of workouts (`GET /api/v1/workouts`, 30 per page, "Load more" button, no infinite scroll), grouped by month with the month as a sticky subheading. Each row: the date, the exercise names, and each exercise's total. A filter row above the list has an exercise select and a date range; filters are reflected in the query string. Empty: "No workouts yet. Workouts you log appear here." with a link to Today.
 
 ### Exercises
 
-The catalogue: a list sorted by name with, for each exercise, the days since last trained, the session count, and the laterality and measure in words ("One side at a time · reps"). "New exercise" is the primary header action. "Show archived" toggles `include_archived`. Empty: "No exercises yet." with "New exercise" (F-012) and "Import a spreadsheet" (F-023, which creates the `import` route). `session_count` and `last_trained_local_date` are 0 and null until F-022 writes the first workouts.
+The catalogue: a list sorted by name with, for each exercise, the days since last trained, the session count, and the laterality and measure in words ("One side at a time · reps"). "New exercise" is the primary header action. "Show archived" toggles `include_archived`. Empty: "No exercises yet." with "New exercise". `session_count` and `last_trained_local_date` are 0 and null until F-015 writes the first workouts.
 
 ### Exercise progress
 
@@ -233,27 +214,11 @@ Empty: an exercise with no sessions shows the header, "No sessions yet" in place
 
 ### Exercise form
 
-Fields: Name (required, unique, 1–80 characters after trimming, 01-domain-model.md); "How is it done?" `segmented` Both sides together · One side at a time; "What do you count?" `segmented` Reps · Time; "Weight" `segmented` Bodyweight (added weight optional) · External weight; Default sets (stepper, 1–20, default 5); Rest between sets (stepper in 15-second steps, 0–15:00, default 2:00). The edit form adds "Other names" (aliases: a list with remove buttons and an "Add another name" field), "Merge into another exercise" (a dialog that names exactly what moves: "{n} workouts and {m} other names move to {target}. {source} is removed."), and "Archive". A 409 on the name shows "You already have an exercise called {name}." under the field.
-
-### Import
-
-The flow of "Import the spreadsheet" above as a single page with three sections that appear in order: File, Review, Result. File is a `file-drop` area with a "Choose file" button and the hint "Excel (.xlsx) or CSV, up to 5 MB". After the preview returns, Review shows three panels.
-
-"How to read the file" shows the options as plain questions, each with the current answer and the effect spelled out with numbers from the file: "Result is the total of all sets (a row with 5 sets and Result 18 means 18 reps in all)" versus "Result is reps in each set (5 × 18 = 90 reps)" versus "Result is the best set"; "For one-sided exercises, Result counts one side (default) / both sides together"; "Times in the file are in {zone}" with a select. Changing any answer re-runs the preview.
-
-"Exercise names" lists each distinct raw name with its row count and its resolution: an existing exercise, or a suggested new exercise (editable name, laterality, measure). Giving two raw names the same new name records them as one exercise (02-import-export.md, R-04). The three aliases in the snapshot (02-import-export.md, "Aliases") appear here as suggestions the owner confirms.
-
-"Rows" is a `data-table` with Row, Date and time, Exercise, Sets, Result and Status (New, Already imported, Error with the message, Excluded), with a checkbox per row for `exclude_rows`; warnings show their W-code message under the row. Totals above the table: "{new} new workouts, {dup} already imported, {err} with errors". The primary button "Import {new} workouts" is disabled while any name is unresolved (E-07) and reads "Nothing new to import" when `new` is 0.
-
-Result shows the created counts, a link to the batch, and "Go to Today". File-level errors (E-01, E-02, E-03, E-09) appear under the file drop with their 02 copy and keep the file section active.
-
-### Import batch
-
-The batch's file name, import time, options and report, the paginated rows with their status, and two actions: "Change how this file is read" (the same option questions; submitting calls reinterpret and shows "Updated {n} workouts") and "Delete this import" (dialog: "Delete this import? {n} workouts from {file_name} are deleted. Workouts you logged yourself are not affected.").
+Fields: Name (required, unique, 1–80 characters after trimming, 01-domain-model.md); "How is it done?" `segmented` Both sides together · One side at a time; "What do you count?" `segmented` Reps · Time; "Weight" `segmented` Bodyweight (added weight optional) · External weight; Default sets (stepper, 1–20, default 5); Rest between sets (stepper in 15-second steps, 0–15:00, default 2:00). The edit form adds "Archive" ("Unarchive" for an archived exercise); while the exercise has sets, "How is it done?" and "What do you count?" are disabled with the hint "Can't change once you have logged sets." (04-api.md, Exercises). A 409 on the name shows "You already have an exercise called {name}." under the field.
 
 ### Settings, Security, Data
 
-Settings has the profile (time zone, units, theme `segmented` System · Light · Dark, language select with the one shipped locale) and "Change password". Theme changes apply immediately by setting `data-theme` on `<html>` and are saved with `PATCH /api/v1/profile`; `system` follows `prefers-color-scheme`. Security lists sessions ("This device" first, then user agent, last seen; "Log out" each) and API tokens (name, scopes, prefix `wtr_xxxx…`, last used; "Revoke"); creating a token shows the plaintext once in a read-only field with "Copy" and the warning "Copy it now. You won't see it again." Data has "Import a spreadsheet", the list of past imports, "Download all sets (CSV)", "Download everything (JSON)" and "Download a backup (SQLite)" with one-line explanations of each.
+Settings has the profile (time zone, units, theme `segmented` System · Light · Dark, language select with the one shipped locale) and "Change password". Theme changes apply immediately by setting `data-theme` on `<html>` and are saved with `PATCH /api/v1/profile`; `system` follows `prefers-color-scheme`. Security lists sessions ("This device" first, then user agent, last seen; "Log out" each) and API tokens (name, scopes, prefix `wtr_xxxx…`, last used; "Revoke"); creating a token shows the plaintext once in a read-only field with "Copy" and the warning "Copy it now. You won't see it again." Data has "Download all sets (CSV)", "Download everything (JSON)" and "Download a backup (SQLite)" with one-line explanations of each.
 
 ### Not found
 
@@ -334,7 +299,7 @@ The first table is the blocks proven in the mockups; their CSS is copied from `d
 | `week-bars` | `__svg`, `__grid`, `__axis`, `__bar`, `__bar--incomplete`, `__value`, `__note` | `WeekBars.vue` | Today |
 | `chart` | `__legend`, `__key`, `__swatch`, `__swatch--pr`, `__swatch--gap`, `__svg`, `__svg--narrow`, `__svg--wide`, `__grid`, `__axis`, `__gap`, `__line`, `__dot`, `__dot--pr`, `__label` | `ProgressChart.vue` | Exercise progress |
 | `trend-note` | `__text`, `__meta` | `TrendNote.vue` | Exercise progress |
-| `data-table` | `__head`, `__head--numeric`, `__row`, `__row--gap`, `__cell`, `__cell--numeric`, `__cell--date` | `DataTable.vue` | Sessions, import rows, chart table views |
+| `data-table` | `__head`, `__head--numeric`, `__row`, `__row--gap`, `__cell`, `__cell--numeric`, `__cell--date` | `DataTable.vue` | Sessions, chart table views |
 | `set-list` | `__item`, `__item--current`, `__item--pending`, `__item--upcoming`, `__index`, `__value`, `__unit`, `__status`, `__icon` | `SetList.vue` | Log session |
 | `stepper` | `__label`, `__target`, `__control`, `__button`, `__value`, `__unit`, `--compact` | `NumberStepper.vue` | Log session, workout edit, exercise form |
 | `segmented` | `__legend`, `__options`, `__option`, `__option--selected` | `SegmentedControl.vue` | RIR, side, units, theme, exercise form |
@@ -356,9 +321,6 @@ The first table is the blocks proven in the mockups; their CSS is copied from `d
 | `toast` | Short confirmation after an action, `role="status"`; `--error` | `AppToast.vue` | F-011 |
 | `checklist` | First-run checklist rows with status words | `FirstRunChecklist.vue` | F-042 |
 | `exercise-picker` | Dialog list of exercises sorted by days since | `ExercisePicker.vue` | F-015 |
-| `file-drop` | File chooser with drag and drop | `FileDrop.vue` | F-023 |
-| `option-question` | One import option as a question with radio answers and the worked effect | `OptionQuestion.vue` | F-023 |
-| `alias-resolver` | One raw name with its resolution controls | `AliasResolver.vue` | F-023 |
 | `workout-list` | History rows grouped by month | `WorkoutList.vue` | F-046 |
 | `token-list` | API tokens and sessions with revoke | `TokenList.vue` | F-010 |
 
@@ -388,7 +350,7 @@ Charts. Each SVG has `role="img"` and a `<title>` that states the range and the 
 
 Screen reader copy. Icons are `aria-hidden` unless they are the only content of a button, in which case the button has an accessible name (the stepper's "One rep fewer" and "One rep more"). Live updates (set saved, sync state, rest over) go through one polite live region; errors that block a form go through an assertive one and also move focus to the form message.
 
-Manual release checks, recorded in the release PR: VoiceOver on iOS Safari logs a full session; NVDA with Firefox completes the import; keyboard only completes first-run, import and logging; 200 % zoom and 320 px width on Today and Exercise progress.
+Manual release checks, recorded in the release PR: VoiceOver on iOS Safari logs a full session; NVDA with Firefox creates an exercise and reads the Exercise progress table; keyboard only completes first-run, creating an exercise and logging; 200 % zoom and 320 px width on Today and Exercise progress.
 
 ## The mockups
 
