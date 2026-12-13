@@ -323,9 +323,9 @@
           "then": "`frontend/src/generated/types.ts`, `frontend/src/generated/zod.ts` and `internal/web/openapi/openapi.json` are written, each starting with the DO NOT EDIT header"
         },
         {
-          "given": "a session or a token with scope `read`",
+          "given": "the running server",
           "when": "the client sends `GET /api/v1/openapi.json`",
-          "then": "the response is the embedded OpenAPI 3.1 document listing every registry route with its scope"
+          "then": "the response is 200 with the embedded OpenAPI 3.1 document listing every registry route with its scope; the registry already records scope `read` for it, and F-008 adds the middleware that enforces scopes"
         },
         {
           "given": "a route added to Gin but not to the registry, or a row in 04-api.md's endpoint tables with no registry entry",
@@ -465,6 +465,11 @@
           "given": "a signed-out browser",
           "when": "it opens any route",
           "then": "the router redirects to `login?next=<route>` and, after login, back to it"
+        },
+        {
+          "given": "no session cookie and no bearer token",
+          "when": "the client sends `GET /api/v1/openapi.json`",
+          "then": "the response is 401 `unauthenticated`, while `GET /healthz` stays public"
         }
       ],
       "tests_first": [
@@ -482,6 +487,11 @@
           "layer": "go-handler",
           "file": "internal/web/middleware/csrf_test.go",
           "name": "TestCSRF/post_without_header_is_403"
+        },
+        {
+          "layer": "go-handler",
+          "file": "internal/web/middleware/auth_test.go",
+          "name": "TestRequireScope/no_credentials_is_401_and_healthz_is_public"
         },
         {
           "layer": "go-unit",
@@ -598,7 +608,7 @@
         },
         {
           "given": "that token",
-          "when": "it calls `GET /api/v1/workouts` and then `PUT /api/v1/sets/{id}`",
+          "when": "it calls `GET /api/v1/openapi.json` (scope read) and then `POST /api/v1/tokens` (scope admin)",
           "then": "the first returns 200, the second 403 `forbidden`; `last_used_at` is updated at most once a minute"
         },
         {
@@ -662,7 +672,8 @@
       "depends_on": [
         "F-005",
         "F-007",
-        "F-008"
+        "F-008",
+        "F-009"
       ],
       "user_story": "As the owner, I want the same navigation, theme and loading and error behaviour on every screen, so that the app feels predictable on my phone and my desktop.",
       "acceptance": [
@@ -1239,8 +1250,8 @@
         },
         {
           "given": "that reinterpretation",
-          "when": "`GET /api/v1/analytics/exercises/{id}` is read for Pull-up",
-          "then": "the session values equal 5 × the `total` values of `reference.json`"
+          "when": "the batch's Pull-up `set_entry` rows are read back from the database",
+          "then": "each workout's M-01 session value (the sum of `reps` × `set_count`) equals 5 × its `total` in `reference.json`"
         },
         {
           "given": "a manual set added to an imported workout",
@@ -1299,7 +1310,7 @@
           "then": "24 new workouts are created (fingerprints are free again)"
         },
         {
-          "given": "a workout of the batch deleted by hand earlier with `DELETE /api/v1/workouts/{id}`",
+          "given": "a workout of the batch deleted earlier (in the test through the service, as F-019's endpoint will later do)",
           "when": "the file is imported again",
           "then": "that row is a duplicate and is not recreated"
         },
@@ -1414,9 +1425,9 @@
           "then": "warm-ups are excluded and null-rep sessions are skipped and counted in `skipped_sessions`"
         },
         {
-          "given": "5 000 synthetic workouts",
-          "when": "`TestAnalyticsLatency` runs",
-          "then": "the dashboard and suggestion endpoints answer in under 200 ms each"
+          "given": "5 000 synthetic workouts from the generator in `internal/analytics/synthetic.go`",
+          "when": "`TestComputeLatency` runs",
+          "then": "computing every metric of 03-analytics.md for all exercises takes under 200 ms"
         },
         {
           "given": "`internal/analytics`",
@@ -1451,9 +1462,9 @@
           "name": "TestConsistency/snapshot"
         },
         {
-          "layer": "go-handler",
-          "file": "internal/web/controller/analytics_latency_test.go",
-          "name": "TestAnalyticsLatency"
+          "layer": "go-unit",
+          "file": "internal/analytics/latency_test.go",
+          "name": "TestComputeLatency"
         }
       ],
       "spec_refs": [
@@ -1503,6 +1514,11 @@
           "given": "exercises with no sessions",
           "when": "NS-1 runs",
           "then": "they are listed in `not_trained_yet` and never chosen as the suggestion"
+        },
+        {
+          "given": "5 000 synthetic workouts written to a temp database",
+          "when": "`TestAnalyticsLatency/suggestion` runs",
+          "then": "`GET /api/v1/suggestions/next` answers in under 200 ms"
         }
       ],
       "tests_first": [
@@ -1520,6 +1536,11 @@
           "layer": "go-unit",
           "file": "internal/analytics/next_test.go",
           "name": "TestSplitTarget/extra_reps_go_first"
+        },
+        {
+          "layer": "go-handler",
+          "file": "internal/web/controller/analytics_latency_test.go",
+          "name": "TestAnalyticsLatency/suggestion"
         }
       ],
       "spec_refs": [
@@ -2017,7 +2038,7 @@
         {
           "given": "the app opened once online",
           "when": "it is opened offline",
-          "then": "the shell, fonts and the last viewed workout load from the cache; API GETs other than the open workout, prefill and suggestion show the offline-uncached state"
+          "then": "the shell and fonts load from the cache, Today shows \"Resume\" for the active workout from the cached `GET /api/v1/workouts/active`, the Log screen opens from the cached workout and prefill, and API GETs outside ADR-0007's cached list show the offline-uncached state"
         },
         {
           "given": "a new release deployed",
@@ -2083,6 +2104,11 @@
           "given": "an empty database",
           "when": "the dashboard is requested",
           "then": "`next_session` is null, `insights` is empty and `first_run` is all false"
+        },
+        {
+          "given": "5 000 synthetic workouts written to a temp database",
+          "when": "`TestAnalyticsLatency/dashboard` runs",
+          "then": "`GET /api/v1/analytics/dashboard` answers in under 200 ms"
         }
       ],
       "tests_first": [
@@ -2100,6 +2126,11 @@
           "layer": "go-service",
           "file": "internal/service/analyticssvc/analyticssvc_test.go",
           "name": "TestDashboard/empty_database_first_run"
+        },
+        {
+          "layer": "go-handler",
+          "file": "internal/web/controller/analytics_latency_test.go",
+          "name": "TestAnalyticsLatency/dashboard"
         }
       ],
       "spec_refs": [

@@ -244,17 +244,37 @@ def check_feature_list() -> list[dict]:
 
 
 def check_endpoints(feats) -> None:
+    """Each endpoint row names the feature that creates it; any feature using it must be that one or depend on it."""
     lines = strip_fences((SPEC / "04-api.md").read_text())
-    text = " ".join(json.dumps(f["acceptance"]) for f in feats)
+    by_id = {f["id"]: f for f in feats}
+
+    def ancestors(fid, seen):
+        for d in by_id[fid]["depends_on"]:
+            if d in by_id and d not in seen:
+                seen.add(d)
+                ancestors(d, seen)
+        return seen
+
     count = 0
     for _, header, rows in tables(lines):
         if header[:2] != ["Method", "Path"]:
             continue
+        if header[-1] != "Feature":
+            fail("endpoints", f"endpoint table {header} has no Feature column")
+            continue
         for row in rows:
-            method, path = row[0], row[1].strip("`")
+            method, path, owner = row[0], row[1].strip("`"), row[-1]
             count += 1
-            if f"{method} {path}" not in text:
-                fail("endpoints", f"{method} {path} is not used in any feature's acceptance criteria")
+            pattern = re.compile(re.escape(f"{method} {path}") + r"(?![/\w{])")
+            users = [f["id"] for f in feats if pattern.search(json.dumps(f["acceptance"]))]
+            if owner not in by_id:
+                fail("endpoints", f"{method} {path} names unknown feature {owner!r}")
+                continue
+            if owner not in users:
+                fail("endpoints", f"{method} {path} belongs to {owner}, whose acceptance criteria never use it")
+            for u in users:
+                if u != owner and owner not in ancestors(u, set()):
+                    fail("endpoints", f"{u} uses {method} {path}, which {owner} creates, without depending on {owner}")
     if count < 40:
         fail("endpoints", f"only {count} endpoint rows parsed from 04-api.md; the table format changed?")
 

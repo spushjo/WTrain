@@ -11,7 +11,7 @@ Read this when: you add or change an endpoint or a request or response struct.
 
 ## Decision
 
-The registry is a slice of `Route{Method, Path, Scope, Handler, Request, Response, Summary}`; `server.go` builds Gin from it; `tools/openapigen` writes `frontend/src/generated/types.ts`, `frontend/src/generated/zod.ts` and `internal/web/openapi/openapi.json`; `make gen-check` fails on stale output; `TestRouteRegistryContract` compares the registry with Gin and with the endpoint tables of 04-api.md in both directions (04-api.md, "Keeping code, generated types and this document in sync").
+The registry is a slice of `Route{Method, Path, Scope, Handler, Request, Response, Summary}`; `server.go` builds Gin from it; `tools/openapigen` writes `frontend/src/generated/types.ts`, `frontend/src/generated/zod.ts` and `internal/web/openapi/openapi.json`; `make gen-check` fails on stale output; `TestRouteRegistryContract` compares the registry with Gin in both directions, requires every registry route to be a row of 04-api.md's endpoint tables, and requires every row whose Feature column names a passing feature to be in the registry (04-api.md, "Keeping code, generated types and this document in sync").
 
 ## Alternatives considered
 

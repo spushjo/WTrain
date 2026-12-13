@@ -187,7 +187,7 @@ The rest timer appears after the first logged set and counts down from `Prefill.
 
 The primary button reads "Log set {n} · {value} reps". After the last planned set it reads "Finish {name}" and a secondary button "Add another set" appears. Finishing sends `PATCH /api/v1/workouts/{id}` with `ended_at` and navigates to `workout`.
 
-Offline. When `navigator.onLine` is false or the last request failed with a network error, the `connection-banner--offline` shows under the header: "Offline — {n} sets waiting to sync. Keep logging; nothing is lost." When connectivity returns, it switches to `connection-banner--syncing` "Syncing {n} sets…" and disappears when the outbox is empty. If a replayed request fails with a 4xx, the banner becomes an error: "{n} sets couldn't be saved. Review" with a link to the workout, and the affected rows show "Not saved" with a "Retry" action (F-031).
+Offline. When `navigator.onLine` is false or the last request failed with a network error, the `connection-banner--offline` shows under the header: "Offline — {n} sets waiting to sync. Keep logging; nothing is lost." When connectivity returns, it switches to `connection-banner--syncing` "Syncing {n} sets…" and disappears when the outbox is empty. If a replayed request fails with a 4xx other than those ADR-0007 handles itself (401, 403 `csrf_failed`, 404 on a `DELETE`), the banner becomes an error: "{n} sets couldn't be saved. Review" with a link to the workout, and the affected rows show "Not saved" with a "Retry" action (F-031).
 
 | Element | Copy | Key |
 | --- | --- | --- |

@@ -100,107 +100,107 @@ Workouts, workout exercises and sets are created and replaced with `PUT /…/{id
 
 ### Health and meta
 
-| Method | Path | Scope | Request | Response | Errors |
-| --- | --- | --- | --- | --- | --- |
-| GET | `/healthz` | public | none | `200 Health` | 503 `unavailable` |
-| GET | `/api/v1/openapi.json` | read | none | `200` OpenAPI 3.1 document | 401 |
+| Method | Path | Scope | Request | Response | Errors | Feature |
+| --- | --- | --- | --- | --- | --- | --- |
+| GET | `/healthz` | public | none | `200 Health` | 503 `unavailable` | F-001 |
+| GET | `/api/v1/openapi.json` | read | none | `200` OpenAPI 3.1 document | 401 | F-006 |
 
 ### Auth
 
-| Method | Path | Scope | Request | Response | Errors |
-| --- | --- | --- | --- | --- | --- |
-| POST | `/api/v1/auth/login` | public | `LoginRequest` | `200 Me` and `Set-Cookie` | 400, 401 `invalid_credentials`, 429 |
-| POST | `/api/v1/auth/logout` | session | none | `204`, cookie cleared | 401 |
-| GET | `/api/v1/auth/me` | session | none | `200 Me` | 401 |
-| PUT | `/api/v1/auth/password` | session | `ChangePasswordRequest` | `204`; every other session of the user is deleted | 400, 401 `invalid_credentials` (wrong current password), 403 |
-| GET | `/api/v1/auth/sessions` | session | none | `200 {items: AuthSession[]}` | 401 |
-| DELETE | `/api/v1/auth/sessions/{id}` | session | none | `204` | 401, 404 |
+| Method | Path | Scope | Request | Response | Errors | Feature |
+| --- | --- | --- | --- | --- | --- | --- |
+| POST | `/api/v1/auth/login` | public | `LoginRequest` | `200 Me` and `Set-Cookie` | 400, 401 `invalid_credentials`, 429 | F-008 |
+| POST | `/api/v1/auth/logout` | session | none | `204`, cookie cleared | 401 | F-008 |
+| GET | `/api/v1/auth/me` | session | none | `200 Me` | 401 | F-008 |
+| PUT | `/api/v1/auth/password` | session | `ChangePasswordRequest` | `204`; every other session of the user is deleted | 400, 401 `invalid_credentials` (wrong current password), 403 | F-009 |
+| GET | `/api/v1/auth/sessions` | session | none | `200 {items: AuthSession[]}` | 401 | F-010 |
+| DELETE | `/api/v1/auth/sessions/{id}` | session | none | `204` | 401, 404 | F-010 |
 
 ### Profile
 
-| Method | Path | Scope | Request | Response | Errors |
-| --- | --- | --- | --- | --- | --- |
-| GET | `/api/v1/profile` | read | none | `200 Profile` | 401, 403 |
-| PATCH | `/api/v1/profile` | admin | `ProfilePatch` | `200 Profile` | 400, 401, 403 |
+| Method | Path | Scope | Request | Response | Errors | Feature |
+| --- | --- | --- | --- | --- | --- | --- |
+| GET | `/api/v1/profile` | read | none | `200 Profile` | 401, 403 | F-009 |
+| PATCH | `/api/v1/profile` | admin | `ProfilePatch` | `200 Profile` | 400, 401, 403 | F-009 |
 
 ### Tokens
 
-| Method | Path | Scope | Request | Response | Errors |
-| --- | --- | --- | --- | --- | --- |
-| GET | `/api/v1/tokens` | admin | none | `200 {items: ApiToken[]}` | 401, 403 |
-| POST | `/api/v1/tokens` | admin | `CreateTokenRequest` | `201 CreatedToken` (the plaintext token appears only in this response) | 400, 401, 403, 409 |
-| DELETE | `/api/v1/tokens/{id}` | admin | none | `204` (revokes) | 401, 403, 404 |
+| Method | Path | Scope | Request | Response | Errors | Feature |
+| --- | --- | --- | --- | --- | --- | --- |
+| GET | `/api/v1/tokens` | admin | none | `200 {items: ApiToken[]}` | 401, 403 | F-010 |
+| POST | `/api/v1/tokens` | admin | `CreateTokenRequest` | `201 CreatedToken` (the plaintext token appears only in this response) | 400, 401, 403, 409 | F-010 |
+| DELETE | `/api/v1/tokens/{id}` | admin | none | `204` (revokes) | 401, 403, 404 | F-010 |
 
 ### Exercises
 
-| Method | Path | Scope | Request | Response | Errors |
-| --- | --- | --- | --- | --- | --- |
-| GET | `/api/v1/exercises` | read | query `include_archived` (bool, default false) | `200 {items: Exercise[]}` sorted by name | 401, 403 |
-| POST | `/api/v1/exercises` | write | `ExerciseCreate` | `201 Exercise` | 400, 401, 403, 409 |
-| GET | `/api/v1/exercises/{id}` | read | none | `200 Exercise` | 401, 403, 404 |
-| PATCH | `/api/v1/exercises/{id}` | write | `ExercisePatch` | `200 Exercise` | 400, 401, 403, 404, 409 |
-| POST | `/api/v1/exercises/{id}/aliases` | write | `AliasCreate` | `201 ExerciseAlias` | 400, 401, 403, 404, 409 |
-| DELETE | `/api/v1/exercises/{id}/aliases/{alias_id}` | write | none | `204` | 401, 403, 404 |
-| POST | `/api/v1/exercises/{id}/merge` | write | `MergeRequest` | `200 MergeResult` | 400, 401, 403, 404, 409 |
-| GET | `/api/v1/exercises/{id}/prefill` | read | query `as_of` | `200 Prefill` | 401, 403, 404 |
+| Method | Path | Scope | Request | Response | Errors | Feature |
+| --- | --- | --- | --- | --- | --- | --- |
+| GET | `/api/v1/exercises` | read | query `include_archived` (bool, default false) | `200 {items: Exercise[]}` sorted by name | 401, 403 | F-012 |
+| POST | `/api/v1/exercises` | write | `ExerciseCreate` | `201 Exercise` | 400, 401, 403, 409 | F-012 |
+| GET | `/api/v1/exercises/{id}` | read | none | `200 Exercise` | 401, 403, 404 | F-012 |
+| PATCH | `/api/v1/exercises/{id}` | write | `ExercisePatch` | `200 Exercise` | 400, 401, 403, 404, 409 | F-012 |
+| POST | `/api/v1/exercises/{id}/aliases` | write | `AliasCreate` | `201 ExerciseAlias` | 400, 401, 403, 404, 409 | F-013 |
+| DELETE | `/api/v1/exercises/{id}/aliases/{alias_id}` | write | none | `204` | 401, 403, 404 | F-013 |
+| POST | `/api/v1/exercises/{id}/merge` | write | `MergeRequest` | `200 MergeResult` | 400, 401, 403, 404, 409 | F-014 |
+| GET | `/api/v1/exercises/{id}/prefill` | read | query `as_of` | `200 Prefill` | 401, 403, 404 | F-016 |
 
 `PATCH` may change `laterality` and `measure` only while the exercise has no sets (`409 conflict` otherwise, because it would change the meaning of history). Merging moves every `workout_exercise` of `{id}` to `into_exercise_id`, turns the source's name and aliases into aliases of the target (`source = merge`), and deletes the source, in one transaction; both must have the same `laterality` and `measure`.
 
 ### Workouts
 
-| Method | Path | Scope | Request | Response | Errors |
-| --- | --- | --- | --- | --- | --- |
-| GET | `/api/v1/workouts` | read | query `limit`, `cursor`, `exercise_id`, `from`, `to` (local dates, inclusive) | `200 {items: WorkoutSummary[], next_cursor}` newest first | 400, 401, 403 |
-| GET | `/api/v1/workouts/active` | read | none | `200 {workout: Workout \| null}`: the newest manual workout with `ended_at = null` started in the last 12 hours | 401, 403 |
-| PUT | `/api/v1/workouts/{id}` | write | `WorkoutPut` | `201 Workout` or `200 Workout` | 400, 401, 403, 404 |
-| GET | `/api/v1/workouts/{id}` | read | none | `200 Workout` | 401, 403, 404 |
-| PATCH | `/api/v1/workouts/{id}` | write | `WorkoutPatch` | `200 Workout` | 400, 401, 403, 404 |
-| DELETE | `/api/v1/workouts/{id}` | write | none | `204` (cascades to its exercises and sets; an imported workout's `import_row` stays, so re-import will not recreate it) | 401, 403, 404 |
-| GET | `/api/v1/workouts/{id}/summary` | read | none | `200 WorkoutSummaryReport` (M-10 per exercise) | 401, 403, 404 |
+| Method | Path | Scope | Request | Response | Errors | Feature |
+| --- | --- | --- | --- | --- | --- | --- |
+| GET | `/api/v1/workouts` | read | query `limit`, `cursor`, `exercise_id`, `from`, `to` (local dates, inclusive) | `200 {items: WorkoutSummary[], next_cursor}` newest first | 400, 401, 403 | F-046 |
+| GET | `/api/v1/workouts/active` | read | none | `200 {workout: Workout \| null}`: the newest manual workout with `ended_at = null` started in the last 12 hours | 401, 403 | F-015 |
+| PUT | `/api/v1/workouts/{id}` | write | `WorkoutPut` | `201 Workout` or `200 Workout` | 400, 401, 403, 404 | F-015 |
+| GET | `/api/v1/workouts/{id}` | read | none | `200 Workout` | 401, 403, 404 | F-015 |
+| PATCH | `/api/v1/workouts/{id}` | write | `WorkoutPatch` | `200 Workout` | 400, 401, 403, 404 | F-019 |
+| DELETE | `/api/v1/workouts/{id}` | write | none | `204` (cascades to its exercises and sets; an imported workout's `import_row` stays, so re-import will not recreate it) | 401, 403, 404 | F-019 |
+| GET | `/api/v1/workouts/{id}/summary` | read | none | `200 WorkoutSummaryReport` (M-10 per exercise) | 401, 403, 404 | F-045 |
 
 ### Workout exercises
 
-| Method | Path | Scope | Request | Response | Errors |
-| --- | --- | --- | --- | --- | --- |
-| PUT | `/api/v1/workout-exercises/{id}` | write | `WorkoutExercisePut` | `201` or `200 WorkoutExercise` | 400, 401, 403, 404 (workout or exercise not found) |
-| DELETE | `/api/v1/workout-exercises/{id}` | write | none | `204` (cascades to its sets) | 401, 403, 404 |
+| Method | Path | Scope | Request | Response | Errors | Feature |
+| --- | --- | --- | --- | --- | --- | --- |
+| PUT | `/api/v1/workout-exercises/{id}` | write | `WorkoutExercisePut` | `201` or `200 WorkoutExercise` | 400, 401, 403, 404 (workout or exercise not found) | F-015 |
+| DELETE | `/api/v1/workout-exercises/{id}` | write | none | `204` (cascades to its sets) | 401, 403, 404 | F-015 |
 
 ### Sets
 
-| Method | Path | Scope | Request | Response | Errors |
-| --- | --- | --- | --- | --- | --- |
-| PUT | `/api/v1/sets/{id}` | write | `SetPut` | `201` or `200 SetEntry` | 400 (I-06 to I-10 as field errors), 401, 403, 404 |
-| DELETE | `/api/v1/sets/{id}` | write | none | `204` | 401, 403, 404 |
+| Method | Path | Scope | Request | Response | Errors | Feature |
+| --- | --- | --- | --- | --- | --- | --- |
+| PUT | `/api/v1/sets/{id}` | write | `SetPut` | `201` or `200 SetEntry` | 400 (I-06 to I-10 as field errors), 401, 403, 404 | F-017 |
+| DELETE | `/api/v1/sets/{id}` | write | none | `204` | 401, 403, 404 | F-017 |
 
 A `SetPut` for a workout with `source = import` is accepted (the owner may correct history). `SetPut` has no `set_count` field (sending one is `unknown_field`): a set created through the API always has `set_count = 1`, and a `PUT` that replaces an imported aggregate row keeps its stored `set_count` (I-07).
 
 ### Analytics
 
-| Method | Path | Scope | Request | Response | Errors |
-| --- | --- | --- | --- | --- | --- |
-| GET | `/api/v1/analytics/dashboard` | read | query `as_of` | `200 Dashboard` | 400, 401, 403 |
-| GET | `/api/v1/analytics/exercises/{id}` | read | query `as_of` | `200 ExerciseAnalytics` | 400, 401, 403, 404 |
-| GET | `/api/v1/suggestions/next` | read | query `as_of` | `200 {suggestion: NextSession \| null}` | 400, 401, 403 |
+| Method | Path | Scope | Request | Response | Errors | Feature |
+| --- | --- | --- | --- | --- | --- | --- |
+| GET | `/api/v1/analytics/dashboard` | read | query `as_of` | `200 Dashboard` | 400, 401, 403 | F-041 |
+| GET | `/api/v1/analytics/exercises/{id}` | read | query `as_of` | `200 ExerciseAnalytics` | 400, 401, 403, 404 | F-041 |
+| GET | `/api/v1/suggestions/next` | read | query `as_of` | `200 {suggestion: NextSession \| null}` | 400, 401, 403 | F-044 |
 
 ### Imports
 
-| Method | Path | Scope | Request | Response | Errors |
-| --- | --- | --- | --- | --- | --- |
-| POST | `/api/v1/imports/preview` | write | `multipart/form-data`: `file`, `options` (JSON `ImportOptions`) | `200 ImportPreview`; nothing is written | 400, 401, 403, 413, 415, 422 `import_invalid` |
-| POST | `/api/v1/imports` | write | `multipart/form-data`: `file`, `options`, `plan_sha256` | `201 ImportResult`, or `200 ImportResult` with `batch_id: null` when nothing is new | 400 (E-07 as field error on `options.alias_map`), 401, 403, 409 `import_plan_changed`, 413, 415, 422 |
-| GET | `/api/v1/imports` | read | none | `200 {items: ImportBatch[]}` newest first | 401, 403 |
-| GET | `/api/v1/imports/{id}` | read | none | `200 ImportBatch` with `report` | 401, 403, 404 |
-| GET | `/api/v1/imports/{id}/rows` | read | query `limit`, `cursor` | `200 {items: ImportRow[], next_cursor}` by row number | 401, 403, 404 |
-| POST | `/api/v1/imports/{id}/reinterpret` | write | `ReinterpretRequest` | `200 ReinterpretResult` | 400, 401, 403, 404 |
-| DELETE | `/api/v1/imports/{id}` | write | none | `204` (deletes the batch, its rows and their workouts) | 401, 403, 404 |
+| Method | Path | Scope | Request | Response | Errors | Feature |
+| --- | --- | --- | --- | --- | --- | --- |
+| POST | `/api/v1/imports/preview` | write | `multipart/form-data`: `file`, `options` (JSON `ImportOptions`) | `200 ImportPreview`; nothing is written | 400, 401, 403, 413, 415, 422 `import_invalid` | F-021 |
+| POST | `/api/v1/imports` | write | `multipart/form-data`: `file`, `options`, `plan_sha256` | `201 ImportResult`, or `200 ImportResult` with `batch_id: null` when nothing is new | 400 (E-07 as field error on `options.alias_map`), 401, 403, 409 `import_plan_changed`, 413, 415, 422 | F-022 |
+| GET | `/api/v1/imports` | read | none | `200 {items: ImportBatch[]}` newest first | 401, 403 | F-023 |
+| GET | `/api/v1/imports/{id}` | read | none | `200 ImportBatch` with `report` | 401, 403, 404 | F-023 |
+| GET | `/api/v1/imports/{id}/rows` | read | query `limit`, `cursor` | `200 {items: ImportRow[], next_cursor}` by row number | 401, 403, 404 | F-023 |
+| POST | `/api/v1/imports/{id}/reinterpret` | write | `ReinterpretRequest` | `200 ReinterpretResult` | 400, 401, 403, 404 | F-024 |
+| DELETE | `/api/v1/imports/{id}` | write | none | `204` (deletes the batch, its rows and their workouts) | 401, 403, 404 | F-025 |
 
 ### Export and backup
 
-| Method | Path | Scope | Request | Response | Errors |
-| --- | --- | --- | --- | --- | --- |
-| GET | `/api/v1/export/sets.csv` | read | none | `200 text/csv` with `Content-Disposition: attachment; filename="wtrain-sets-<yyyymmdd>.csv"` | 401, 403 |
-| GET | `/api/v1/export/full.json` | read | none | `200 application/json` (`FullExport`), attachment `wtrain-export-<yyyymmdd>.json` | 401, 403 |
-| GET | `/api/v1/backup` | admin | none | `200 application/vnd.sqlite3`, attachment `wtrain-backup-<yyyymmddThhmmss>.db`, a consistent `VACUUM INTO` snapshot | 401, 403, 500 |
+| Method | Path | Scope | Request | Response | Errors | Feature |
+| --- | --- | --- | --- | --- | --- | --- |
+| GET | `/api/v1/export/sets.csv` | read | none | `200 text/csv` with `Content-Disposition: attachment; filename="wtrain-sets-<yyyymmdd>.csv"` | 401, 403 | F-026 |
+| GET | `/api/v1/export/full.json` | read | none | `200 application/json` (`FullExport`), attachment `wtrain-export-<yyyymmdd>.json` | 401, 403 | F-026 |
+| GET | `/api/v1/backup` | admin | none | `200 application/vnd.sqlite3`, attachment `wtrain-backup-<yyyymmddThhmmss>.db`, a consistent `VACUUM INTO` snapshot | 401, 403, 500 | F-050 |
 
 ## Shapes
 
@@ -241,7 +241,7 @@ Each shape is a Go struct in `internal/web/apitypes` with `json` and `example` t
 | `InsightParams` | every field present, null when the kind does not use it: `exercise_id`, `exercise` (name), `days`, `last_value`, `count`, `items` (array of `{exercise_id, exercise, value, local_date}`), `last4_per_week`, `prev4_per_week`, `longest_gap_days`, `longest_gap_from`, `longest_gap_to` |
 | `ExerciseAnalytics` | `exercise` (`Exercise`), `series` (array of `{workout_id, local_date, value, is_pr}`), `skipped_sessions`, `prs` (M-02), `trend` (M-03: `shown`, `reliability`, `sessions`, `span_days`, `slope_per_week`, `p25_per_week`, `p75_per_week`, `relative_pct_per_week`), `plateau` (`status`, `since_local_date`), `gaps` (M-08 events and `aggregate` or null), `weekly` (M-05 for this exercise), `days_since`, `next_target` (`NextSession`) |
 | `ImportOptions` | `time_zone`, `result_basis`, `unilateral_counting`, `alias_map`, `exclude_rows` (02-import-export.md, "Options") |
-| `ImportPreview` | `plan_sha256`, `report` (`ImportReport`), `aliases` (array of `{raw, alias_key, rows, resolution: {kind: "existing" \| "suggested" \| "unresolved", exercise_id, suggestion}}`), `rows` (array of `{row_number, local_time, started_at, exercise_raw, sets, result, status: "new" \| "duplicate" \| "error" \| "excluded", codes}`) |
+| `ImportPreview` | `plan_sha256`, `report` (`ImportReport`), `aliases` (array of `{raw, alias_key, rows, resolution: {kind: "existing" \| "create" \| "suggested", exercise_id, suggestion}}`: `existing` when the name resolves by `name_key`, by a stored alias or by `alias_map.exercise_id`, with `exercise_id` set; `create` when `alias_map.create` covers it, with `exercise_id` null; `suggested` when the owner has not chosen yet, with `exercise_id` null; `suggestion` is `{exercise_id, name, laterality, measure, load_mode}` (R-04), `exercise_id` set when it proposes an existing exercise, present for `suggested` and null otherwise), `rows` (array of `{row_number, local_time, started_at, exercise_raw, sets, result, status: "new" \| "duplicate" \| "error" \| "excluded", codes}`) |
 | `ImportReport` | `file` (`{name, sha256, kind, sheet}`), `header_map`, `counts` (`{data_rows, new, duplicates, errors, excluded, warnings}`), `errors` (array of `{row_number, code, field, raw_cells}`), `warnings` (array of `{row_number, code, params}`), `ignored_cells` (array of `{cell, kind, raw}`) |
 | `ImportResult` | `batch_id` (or null), `report` (`ImportReport`), `created` (`{exercises, aliases, workouts, workout_exercises, set_entries, import_rows}`) |
 | `ImportBatch` | `id`, `file_name`, `file_sha256`, `file_kind`, `options`, `mapping_version`, `report`, `row_count`, `created_at`, `reinterpreted_at` |
@@ -257,6 +257,6 @@ One registry. `internal/web/routes.go` declares every route once, as a slice of 
 
 Generation. `tools/openapigen` (a Go program) reads the registry and the structs in `internal/web/apitypes`, and writes `frontend/src/generated/types.ts`, `frontend/src/generated/zod.ts` and `internal/web/openapi/openapi.json` (embedded and served at `/api/v1/openapi.json`). Every generated file starts with `// Code generated by tools/openapigen. DO NOT EDIT.` A new struct used in a request or response must be reachable from a `Route`; there is no allowlist to forget, and the generator fails on any reachable type it cannot express (maps with non-string keys, interfaces). `make gen` runs it; `make gen-check` runs it and fails if `git diff` shows any change in the generated files.
 
-Contract tests. `TestRouteRegistryContract` in `internal/web/routes_contract_test.go` fails if: the Gin engine has a route that is not in the registry, or the reverse; or the endpoint tables in this document (parsed from `docs/spec/04-api.md`, every table row whose first cell is an HTTP method) list a method and path that is not in the registry with the same scope, or the reverse. So adding an endpoint means adding a registry entry, a handler and a table row here, in one commit. `TestGeneratedTypesMatchStructs` is the `gen-check` above, run in CI by the `gen-check` job.
+Contract tests. `TestRouteRegistryContract` in `internal/web/routes_contract_test.go` fails if: the Gin engine has a route that is not in the registry, or the reverse; the registry has a route that is not a row of the endpoint tables in this document (parsed from `docs/spec/04-api.md`, every table row whose first cell is an HTTP method) with the same scope; or a row whose Feature column names a feature with `passes: true` in `feature_list.json` is missing from the registry. Rows of features not yet done are the plan and are not required, so the test stays green while the API grows; a feature's own rows become required in the commit that sets its `passes`. So adding an endpoint means adding a registry entry, a handler and the table row here (already present for planned endpoints, with its Feature column), in one commit. `TestGeneratedTypesMatchStructs` is the `gen-check` above, run in CI by the `gen-check` job.
 
 Frontend. API calls go through `src/api/client.ts`, which parses every response with the generated Zod schema; a response that does not match is a bug, reported as `internal` with the Zod issues in the console. Form validation uses the same generated schemas (ADR-0013).

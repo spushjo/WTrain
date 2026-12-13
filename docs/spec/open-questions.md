@@ -81,3 +81,44 @@ Round 2 found four blocking gaps, now fixed: the outbox's failure rule (ADR-0007
 | R2-20 | F-042 | A since-list row whose `last_value` is null. | "Last: {date}" with a new key `today.since_last_date`. |
 | R2-21 | F-042 | F-015's Today hero. | F-042 switches it to `Dashboard.next_session` and keeps F-015's "shows Resume" test green. |
 | R2-22 | F-042 | Insight icons. | Inline SVG copied from `docs/mockups/dashboard.html`, `aria-hidden`. |
+
+### Round 3 (features F-021, F-031, F-032, F-041, F-042)
+
+Round 3 confirmed the round 2 fixes and found four blocking gaps, now fixed. The alias resolution kinds and the `suggestion` shape are now defined (04-api.md, `ImportPreview`; R-04). The endpoint tables now have a Feature column, and `TestRouteRegistryContract` requires only rows of passing features (04-api.md, ADR-0015). The latency tests are split between F-040, F-041 and F-044. The service worker now caches the active workout and the dashboard (ADR-0007, A-04).
+
+Fixing the second gap added a `speccheck` rule: a feature that uses an endpoint must be the feature that creates it, or depend on it. That rule found four more forward references, also fixed: F-010's scope example, F-024's analytics read, F-025's workout delete, and F-011's missing dependency on F-009. A fifth, F-006's authenticated OpenAPI read before F-008, was fixed by moving the 401 case to F-008.
+
+| Item | Feature | Gap | Default to follow |
+| --- | --- | --- | --- |
+| R3-1 | F-021 | Body limit for the multipart import routes. | `Route` gets an optional `BodyLimit`; the two import routes set 5 MiB, every other route keeps 1 MiB; 413 carries `fields: []`. |
+| R3-2 | F-021 | Input of `plan_sha256`. | SHA-256 of canonical JSON of `{file_sha256, mapping_version, options with defaults filled and exclude_rows sorted, per-name resolution, per-row status, codes and started_at_ms}`. |
+| R3-3 | F-021 | `ignored_cells[].kind` and `raw`, and W-05's params. | `kind` is `formula` or `value`, `raw` follows R-02 (no leading `=`); W-05 has `row_number: null`, `params: {count, cell}` with the first cell in sheet order. |
+| R3-4 | F-021 | The E-03 and 415 envelopes. | E-03: `fields[0] = {field: "file", code: "E-03", params: {missing: [...]}}`; 415 carries `fields[0].code = E-01`. |
+| R3-5 | F-021 | Keys it adds. | `api.field.E-01`, `E-02`, `E-03`, `E-09`, `E-10` with 02's copy, and `api.error.import_invalid`, `payload_too_large`, `unsupported_media_type` written in 02's tone. |
+| R3-6 | F-021 | `rows[]` formats and missing `options`. | `local_time` as `YYYY-MM-DD HH:MM:SS.mmm`; `sets` and `result` null on an error row; `header_map` maps field to column letter; missing `options` means every default with the profile time zone. |
+| R3-7 | F-031 | A "reactive status" in `src/lib`, which may not import Vue. | `createOutbox({dbName, fetch})` plus a default instance with `subscribe()` and `getStatus()`; a Pinia store wraps it. |
+| R3-8 | F-031 | Failure styling. | Add `connection-banner--failed`, `set-list__item--failed` (negative token) and `set-list__action` to 05's block table in the same pull request. |
+| R3-9 | F-031 | Copy for the re-login banner of ADR-0007. | Key `sync.reauth`: "Signed out — log in again to sync {n} sets. Nothing is lost.", linking to `login?next=`. |
+| R3-10 | F-031 | When "Syncing" shows. | Only while replaying after an offline period or a network error, never after an ordinary online write. |
+| R3-11 | F-031 | Tests for the lost-response criterion and the 401 pause. | `log-offline.spec.ts` uses `route.fetch()` then `route.abort()` on the first attempt and asserts one set; `outbox.test.ts` gets a case for the 401 pause. |
+| R3-12 | F-031 | A correction queued while the first `PUT` of the same id is pending. | Keep both entries in order; no coalescing. |
+| R3-13 | F-032 | Manifest theme colour without a raw colour outside `tokens.css`. | `vite.config.ts` reads the light `--wt-accent` from `tokens.css` at build time. |
+| R3-14 | F-032 | App icons. | One SVG source (accent square, "W" in Barlow Condensed) and committed 192 and 512 px PNGs. |
+| R3-15 | F-032 | Workbox packages. | Pin `workbox-precaching`, `workbox-routing`, `workbox-strategies`, `workbox-core` and `workbox-window` at one exact version and list them in 06, "Pinned versions". |
+| R3-16 | F-032 | Where `routes.test.ts` runs. | Route matching is a pure function in `src/sw/routes.ts`; add `src/sw` to the Vitest `unit` project. |
+| R3-17 | F-032 | Cache keys. | The service worker matches by path pattern; the client omits `as_of` on cached reads; the navigation fallback excludes `api/` and `healthz`. |
+| R3-18 | F-032 | Copy for the login screen's offline message. | `login.offline`: "You're offline. Connect to the internet to log in." |
+| R3-19 | F-032 | Registration and updates. | `injectRegister: null`; register from `main.ts` through `workbox-window` with `scope: basePath`; send skip-waiting only with no active workout and off the `log` route. |
+| R3-20 | F-041 | `is_pr` on an exercise's first session. | False: the baseline is never celebrated (M-02), so 7 points are PRs, as the mockup draws. |
+| R3-21 | F-041 | Inner shapes of `ExerciseAnalytics`. | Mirror `reference.json` keys: `prs {events, current}`, `gaps {events, event_count, aggregate}`, `weekly` of 12 `{week, monday, reps, sets, load_volume_g}`, `days_since` integer or null, `plateau.since_local_date` the last PR date on a plateau, `next_target` null without sessions. |
+| R3-22 | F-041 | Malformed `as_of`. | 400 `bad_request` with `fields: []`, as the criterion says. |
+| R3-23 | F-041 | Building the test data and comparing. | Import the snapshot through `importsvc` with `Europe/Istanbul` and the A-13 names; map names to keys from `analytics.exercises[*].name`; replace ids in `link.params.id` too; compare decoded JSON. |
+| R3-24 | F-041 | Is the new-PR window "≤ 14" or "< 14" days? | ≤ 14, as `reference.py` computes. |
+| R3-25 | F-042 | Zero-workout weeks in the bar chart. | 12 bar elements, zero height for empty weeks, each with a `<title>`; 05 wins over the mockup. |
+| R3-26 | F-042 | The `AllComplete` story. | A fixture whose 12 weeks are all complete, to show the no-outline branch. |
+| R3-27 | F-042 | The checklist links to the `import` route of F-023, which is not a dependency. | F-023 precedes F-042 in the list; stop BLOCKED if it is not merged. |
+| R3-28 | F-042 | Keys that arrive only as API values (`insight.*`, `ns.reason.*`) and the dead-key test. | Reference them in typed literal maps keyed by the generated enums. |
+| R3-29 | F-042 | Copy of `insight.new_pr.detail`. | `"{items}"`, with `items` built from `insight.new_pr.item` joined with ", ". |
+| R3-30 | F-042 | Calendar dates (`YYYY-MM-DD`) formatted "in the profile time zone" would shift west of UTC. | Add `formatLocalDate(ymd)` to `format.ts`, which formats a calendar date without a zone conversion. |
+| R3-31 | F-042 | The reference fixture's ids (`"bar-dip"`) and generated Zod schemas. | Response ids are plain strings in the generated schemas; the UUID format is checked on request shapes only. |
+| R3-32 | F-042 | Small markup and copy points. | "Show as table" is a `<button class="panel__link">`; `today.target_unit` uses `{sets}`; `today.days_since_meta` is pluralised; F-042 updates F-009's `first-run.spec.ts` checklist assertions. |
