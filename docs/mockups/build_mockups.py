@@ -27,6 +27,11 @@ def short(iso: str) -> str:
     return d(iso).strftime("%b %-d")
 
 
+def value(v: int, measure: str) -> str:
+    """A session value with its unit, as `formatValue` in the app renders it (05, "Measure")."""
+    return f"{v // 60}:{v % 60:02d}" if measure == "time" else f"{v} reps"
+
+
 def signed(x: float, nd: int = 1) -> str:
     return (f"+{x:.{nd}f}" if x >= 0 else f"−{abs(x):.{nd}f}") if nd else (f"+{x}" if x >= 0 else f"−{abs(x)}")
 
@@ -37,6 +42,7 @@ ICONS = {
     "exercises": '<path d="M6 8v8M3.5 10v4M18 8v8M20.5 10v4M6 12h12"/>',
     "settings": '<circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M4.2 6.2l2.1 2.1M17.7 15.7l2.1 2.1M2.5 12h3M18.5 12h3M4.2 17.8l2.1-2.1M17.7 8.3l2.1-2.1"/>',
     "trophy": '<path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8.5 20h7"/>',
+    "trend-flat": '<path d="M3 12h15"/><path d="M15 8l4 4-4 4"/>',
     "trend-down": '<path d="M3 7l6 6 4-4 8 8"/><path d="M21 12v5h-5"/>',
     "offline": '<path d="M2 8.5a15 15 0 0 1 5-3M22 8.5a15 15 0 0 0-11-4M5.5 12a10 10 0 0 1 3-1.8M18.5 12a10 10 0 0 0-5-2.4M9 15.5a5 5 0 0 1 6 0M12 19h0M3 3l18 18"/>',
     "check": '<path d="M5 12.5 10 17l9-10"/>',
@@ -114,6 +120,8 @@ def progress_chart(key: str, width: int, height: int, variant: str) -> str:
         if month > x1:
             break
         ticks.append(month)
+    if len(ticks) > 1 and (ticks[1] - ticks[0]).days < 10:
+        ticks.pop(0)  # the first session sits too close to the next month tick for both labels
     for t in ticks:
         out.append(f'<text class="chart__axis" x="{X(t):.1f}" y="{height - 6}" text-anchor="middle">{t.strftime("%b %-d")}</text>')
     pts = " ".join(f"{X(a):.1f},{Y(v):.1f}" for a, v in zip(dates, vals))
@@ -166,6 +174,7 @@ def week_bars(width: int, height: int, variant: str) -> str:
 # UI copy for the NS-2 reason codes; 05-ux-and-design.md holds the same table.
 REASON_COPY = {
     "last total + 1": "Last time {last}. One more rep than that.",
+    "last total + 5 s": "Last time {last}. Five seconds more than that.",
     "best of the last 3 sessions": "Last time {last}. Matches your best of the last 3 sessions.",
     "re-entry after a long gap: repeat the last total": "Last time {last}. It has been a while, so repeat it.",
 }
@@ -179,12 +188,13 @@ def dashboard() -> str:
     since = "".join(
         f'<li class="since-list__item{" since-list__item--next" if r["exercise"] == ns["exercise"] else ""}">'
         f'<span><span class="since-list__name">{EX[r["exercise"]]["name"]}</span>'
-        f'<span class="since-list__last">Last: {short(EX[r["exercise"]]["last"]["date"])}, {EX[r["exercise"]]["last"]["value"]} reps</span></span>'
+        f'<span class="since-list__last">Last: {short(EX[r["exercise"]]["last"]["date"])}, {value(EX[r["exercise"]]["last"]["value"], EX[r["exercise"]]["measure"])}</span></span>'
         f'<span class="since-list__days">{r["days_since_last"]}<span class="since-list__days-unit">days</span></span></li>'
         for r in ranking)
-    recent = [e for e in EX.values() if (AS_OF - d(e["current_pr"]["date"])).days <= 14 and len(e["pr_events"]) > 1]
-    recent.sort(key=lambda e: e["current_pr"]["date"], reverse=True)
-    prs = ", ".join(f'{e["name"]} {e["current_pr"]["value"]} ({short(e["current_pr"]["date"])})' for e in recent)
+    cards = {i["kind"]: i["params"] for i in ANA["dashboard"]["insights"]}
+    recent = cards["new_pr"]["items"]
+    prs = ", ".join(f'{i["exercise"]} {value(i["value"], EX[i["exercise_id"]]["measure"]).removesuffix(" reps")} ({short(i["local_date"])})' for i in recent)
+    plateau = cards.get("plateau")
     lg = c["longest_gap_between_workouts"]
     direction = "down" if c["last4_per_week"] < c["prev4_per_week"] else "up"
     weeks = list(ANA["weeks"].items())
@@ -231,6 +241,8 @@ def dashboard() -> str:
         <li class="insight-list__item insight-list__item--pr">{icon("trophy", "insight-list__icon")}
           <span class="insight-list__text"><span class="insight-list__headline">{len(recent)} new bests in the last 14 days</span>
           <span class="insight-list__detail">{prs}</span></span></li>
+        <li class="insight-list__item">{icon("trend-flat", "insight-list__icon")}
+          <span class="insight-list__text"><span class="insight-list__headline">{plateau["exercise"]}: no new best in the last 3 sessions.</span></span></li>
         <li class="insight-list__item insight-list__item--trend-down">{icon("trend-down", "insight-list__icon")}
           <span class="insight-list__text"><span class="insight-list__headline">{c["last4_per_week"]:.1f} workouts a week over the last 4 weeks, {direction} from {c["prev4_per_week"]:.1f}.</span>
           <span class="insight-list__detail">Longest break: {lg["days"]} days ({short(lg["from"])} – {short(lg["to"])}).</span></span></li>
@@ -259,7 +271,11 @@ def progress() -> str:
         verb = "matched your previous total" if g["delta"] == 0 else ("beat your previous total" if g["delta"] > 0 else "dropped below your previous total")
         gap_lines.append(f"After {g['days']} days off {e['name'].lower()}s, you {verb}: {g['value_before']} → {g['value_after']}.")
     ge = ANA["gap_effect"]
-    gap_lines.append(f"{ge['event_count']} long breaks so far; too few to see a pattern.")
+    if ge["aggregate_shown"]:
+        gap_lines.append(f"After long breaks your next session is typically {signed(ge['median_pct_after_long_gap'])}% "
+                         f"compared with {signed(ge['median_pct_after_normal_gap'])}% otherwise.")
+    else:
+        gap_lines.append(f"{ge['event_count']} long breaks so far; too few to see a pattern.")
     rows = []
     prs = {p["date"] for p in e["pr_events"] if not p["first_session"]}
     gap_to = {g["to"] for g in e["long_gaps"]}
@@ -269,7 +285,7 @@ def progress() -> str:
         if day in gap_to:
             note = (note + " · " if note else "") + f"After {e['gaps_days'][i - 1]}-day break"
         rows.append(f'<tr class="data-table__row{" data-table__row--gap" if day in gap_to else ""}">'
-                    f'<td class="data-table__cell data-table__cell--date">{short(day)}</td><td class="data-table__cell data-table__cell--numeric">5</td>'
+                    f'<td class="data-table__cell data-table__cell--date">{short(day)}</td><td class="data-table__cell data-table__cell--numeric">{e["work_sets"][i]}</td>'
                     f'<td class="data-table__cell data-table__cell--numeric">{v}</td><td class="data-table__cell data-table__cell--numeric">{change}</td>'
                     f'<td class="data-table__cell">{note}</td></tr>')
     targets = "".join(f'<li class="target-sets__set"><span class="target-sets__index">Set {i + 1}</span>'
@@ -304,7 +320,7 @@ def progress() -> str:
       </figure>
       <div class="trend-note">
         <p class="trend-note__text">About {signed(t["slope_per_week"])} reps a week (typically {signed(t["slope_per_week_p25"])} to {signed(t["slope_per_week_p75"])}).</p>
-        <p class="trend-note__meta"><span class="badge badge--tentative">{t["reliability"].capitalize()}</span>Based on {e["sessions"]} sessions. Trends stay tentative until {ANA["thresholds"]["established_sessions"]} sessions.</p>
+        <p class="trend-note__meta"><span class="badge badge--{t["reliability"]}">{t["reliability"].capitalize()}</span>Based on {e["sessions"]} sessions.{"" if t["reliability"] == "established" else f' Trends stay tentative until {ANA["thresholds"]["established_sessions"]} sessions.'}</p>
       </div>
     </section>
     <section class="panel" aria-labelledby="sessions-title" id="sessions">

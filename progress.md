@@ -17,6 +17,14 @@ Notes for the next session: <anything surprising: a flaky test, a gotcha, a tool
 
 ---
 
+## 2026-12-13 Specification revision, import removed: DONE
+
+Branch / PR: claude/admiring-cray-ae565v (spec only, no application code)
+Done: the spreadsheet import is gone from the spec, the feature list and the repository (owner's request: one-number-per-workout rows weakened per-set logging and analytics). Every number now comes from `testdata/history/history.json`, a per-set training-history fixture written by `tools/reference/make_history.py`.
+Tests: `python3 tools/reference/make_history.py --check`, `python3 tools/reference/reference.py --check` and `python3 tools/speccheck/speccheck.py --mermaid` pass.
+Spec changes: features F-013, F-014 and F-020 to F-025 removed; F-040 and F-044 are pure and proven against the fixture in M2; the suggestion endpoint moved to F-041; F-017 adds the `set_entry` table and the seed helpers; invariants and assumptions renumbered; ADR-0011 withdrawn; 02 is now export only; the gap-effect aggregate is in percent.
+Notes for the next session: merge this branch into `main` first, then start with F-001.
+
 ## 2026-12-13 Specification package: DONE
 
 Branch / PR: claude/admiring-cray-ae565v (spec only, no application code)

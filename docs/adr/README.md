@@ -15,7 +15,7 @@ Read this when: a spec document cites an ADR, or you are about to change somethi
 | [0008](0008-client-generated-ids-and-idempotent-put.md) | Client-generated UUIDv7 ids and idempotent PUT for workout data |
 | [0009](0009-eslint-and-prettier-over-oxc.md) | ESLint with eslint-plugin-vue and Prettier, not oxlint and oxfmt |
 | [0010](0010-authentication.md) | Single-owner authentication: argon2id passwords, server sessions with CSRF, scoped API tokens, a private base path |
-| [0011](0011-result-interpretation-in-the-import-mapping.md) | Interpret the spreadsheet's Result column in the import mapping, and keep the raw cells |
+| 0011 | Withdrawn before any implementation: it covered the spreadsheet import, which was dropped (assumptions A-01). The number is not reused. |
 | [0012](0012-analytics-computed-on-read-with-a-reference-oracle.md) | Compute analytics on read in pure Go, checked against an independent Python reference |
 | [0013](0013-forms-with-generated-zod-schemas.md) | Validate forms with the generated Zod schemas, without a form library |
 | [0014](0014-typescript-6-with-vue-tsc.md) | Pin TypeScript 6.0 with vue-tsc 3, not TypeScript 7 |

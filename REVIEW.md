@@ -1,6 +1,6 @@
 # Review instructions
 
-WTrain is a self-hosted training log for one owner: a Go (Gin + GORM, SQLite) binary that imports the owner's spreadsheet, records workouts from a phone that is often offline, and computes the numbers the owner trains by. It is installed by the owner on their own server and upgraded in place. Judge findings by what breaks for that owner: lost or corrupted history, wrong numbers, a session that cannot be logged, an exposed server. Not by style.
+WTrain is a self-hosted training log for one owner: a Go (Gin + GORM, SQLite) binary that records workouts set by set from a phone that is often offline, and computes the numbers the owner trains by. It is installed by the owner on their own server and upgraded in place. Judge findings by what breaks for that owner: lost or corrupted history, wrong numbers, a session that cannot be logged, an exposed server. Not by style.
 
 ## Severity
 
@@ -20,7 +20,7 @@ A CRITICAL or HIGH finding that this pull request introduced or made worse is bl
 These are HIGH or worse whenever a pull request introduces them, because each can pass local tests and still hurt the owner:
 
 - A schema or model change without a new numbered migration in `internal/database/migrations/`, an edit to a released migration, any call to GORM `AutoMigrate`, or a migration path that skips the backup or loses rows on upgrade (ADR-0004).
-- A change that mutates or drops `import_row.raw_cells`, or makes re-import of the same file create anything (02-import-export.md, rules R-02 and R-12).
+- A change to `testdata/history/history.json` or `tools/reference/expected/reference.json` that was not produced by `make reference` from a changed script, or an expected value in a Go or TS test that is not read from `reference.json` (ADR-0012).
 - A service query not scoped by `userID`, or a handler that returns 403 instead of 404 for another user's row (I-01).
 - A workout, workout-exercise or set write that is not idempotent, uses `POST`, or bypasses the outbox in the frontend (ADR-0007, ADR-0008).
 - A number shown to the owner that is computed anywhere but `internal/analytics` (or `src/lib` for pure display conversions), or a golden expectation not read from `reference.json`, or `reference.json` regenerated without the matching change to `tools/reference/reference.py` and the spec (ADR-0012).
@@ -35,7 +35,7 @@ These are HIGH or worse whenever a pull request introduces them, because each ca
 
 ## What HIGH means here
 
-The exposed surfaces are `internal/web/middleware/`, `internal/web/controller/`, `internal/service/authsvc/` and `tokensvc/`, the SPA handler (base path and CSP), and the importer, which parses files the owner uploads. The data that must survive everything is the database and the backups: migrations, `backupsvc`, restore, import commit, reinterpretation and batch deletion. The numbers that must be right are in `internal/analytics` and their copy in the frontend.
+The exposed surfaces are `internal/web/middleware/`, `internal/web/controller/`, `internal/service/authsvc/` and `tokensvc/`, and the SPA handler (base path and CSP). The data that must survive everything is the database and the backups: migrations, `backupsvc`, restore, workout and set deletion, and the outbox replay. The numbers that must be right are in `internal/analytics` and their copy in the frontend.
 
 ## Always check
 
@@ -48,7 +48,7 @@ The exposed surfaces are `internal/web/middleware/`, `internal/web/controller/`,
 
 ## Try to break it
 
-Read the change under the conditions the owner meets: an upgrade over an existing database with imported history; the phone losing connection between two writes and replaying them later; the same request arriving twice; an empty installation with no exercises or workouts; an exercise with one session, or with a 14-day gap; a spreadsheet with a hidden sheet, an empty row, a formula or a date in the future; a restart in the middle of an import commit; another time zone than the owner's. A case the code already handles is not a finding.
+Read the change under the conditions the owner meets: an upgrade over an existing database with months of history; the phone losing connection between two writes and replaying them later; the same request arriving twice; an empty installation with no exercises or workouts; an exercise with one session, or with a 14-day gap; a one-sided exercise logged with uneven sides; a timed exercise; a workout started late in the evening in another time zone than the owner's; a set edited after the workout ended. A case the code already handles is not a finding.
 
 ## Do not report
 
@@ -60,4 +60,4 @@ A claim about behaviour cites `file:line` from this repository. Keep apart what 
 
 ## When the diff is too large to read whole
 
-Read in this order: `.github/workflows/`; `internal/database/` (migrations, backup, restore); auth, middleware and controllers; `internal/importer` and `importsvc`; `internal/analytics` and its golden tests; the frontend outbox and Log screen; everything else, styles last.
+Read in this order: `.github/workflows/`; `internal/database/` (migrations, backup, restore); auth, middleware and controllers; `internal/service/workoutsvc`; `internal/analytics` and its golden tests; the frontend outbox and Log screen; everything else, styles last.

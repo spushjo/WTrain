@@ -16,7 +16,6 @@ flowchart LR
     M --> C[Controllers]
     C --> SV[Services]
     SV --> A[internal/analytics, pure]
-    SV --> I[internal/importer, pure]
     SV --> D[internal/database: GORM + modernc SQLite]
     E[embed.FS: dist, translation, openapi.json]
   end
@@ -44,12 +43,12 @@ flowchart LR
 │   ├── textkey/                 Normalize (NFKC + case fold + whitespace), leaf package
 │   ├── uuidv7/                  New(), Valid(); wraps github.com/google/uuid
 │   ├── analytics/               pure metric functions M-01..M-10, NS-1, NS-2 (03-analytics.md)
-│   ├── importer/                pure xlsx/CSV parsing and mapping into a Plan (02-import-export.md)
 │   ├── i18n/                    loads translation/*.json for Go; translation/ is shared with the frontend
 │   │   └── translation/en-US.json
 │   ├── service/                 business logic and transactions, one package per area:
 │   │   ├── authsvc/  tokensvc/  profilesvc/  exercisesvc/  workoutsvc/
-│   │   ├── importsvc/  analyticssvc/  exportsvc/  backupsvc/
+│   │   ├── analyticssvc/  exportsvc/  backupsvc/
+│   │   └── servicetest/  SeedHistory: writes testdata/history through the services
 │   └── web/
 │       ├── server.go            builds the Gin engine from the registry, TLS, graceful shutdown
 │       ├── routes.go            THE route registry (04-api.md)
@@ -65,7 +64,7 @@ flowchart LR
 │   ├── reference/               Python reference implementation + expected/reference.json
 │   └── speccheck/               scripted checks of the spec package
 ├── testdata/
-│   ├── import/                  training_data.xlsx and fuzz seeds
+│   ├── history/                 history.json, the training-history fixture (07-testing-strategy.md)
 │   └── migrations/              v<N>.db fixture per released schema version
 ├── frontend/                    Vue app (frontend/CLAUDE.md)
 │   ├── src/{api,components,composables,generated,lib,pages,router,stores,styles,i18n,sw}
@@ -81,7 +80,7 @@ Every version below was the current stable release on 2026-12-13 and is pinned e
 | Area | Pins |
 | --- | --- |
 | Runtimes | Go 1.27.5 (`toolchain go1.27.5`), Node 26.15.0 (`.nvmrc` holds `26`; CI uses `26.15.0`), Python 3.12 or later for `tools/` (standard library only; CI uses the `ubuntu-24.04` system Python) |
-| Go modules | `github.com/gin-gonic/gin` v1.12.0, `gorm.io/gorm` v1.31.2, `gorm.io/driver/sqlite` v1.6.0, `modernc.org/sqlite` v1.64.0, `github.com/xuri/excelize/v2` v2.11.1 (read with `Options{RawCellValue: true}`), `github.com/google/uuid` v1.6.0, `golang.org/x/crypto` v0.61.0 |
+| Go modules | `github.com/gin-gonic/gin` v1.12.0, `gorm.io/gorm` v1.31.2, `gorm.io/driver/sqlite` v1.6.0, `modernc.org/sqlite` v1.64.0, `github.com/google/uuid` v1.6.0, `golang.org/x/crypto` v0.61.0 |
 | Go tools | golangci-lint v2.16.0, gofumpt v0.12.0, govulncheck v1.11.0, gremlins v0.8.0, actionlint v1.7.12; shellcheck from the `ubuntu-24.04` runner image |
 | Frontend runtime | vue 3.5.47, vue-router 5.7.1, @tanstack/vue-query 5.108.7, pinia 4.1.0, zod 4.6.7, vue-i18n 11.4.29, reka-ui 2.12.0, idb 8.0.4, workbox-window 7.4.1, @fontsource/barlow-condensed 5.3.1, @fontsource/atkinson-hyperlegible-next 5.3.1 |
 | Frontend build | vite 8.4.2, @vitejs/plugin-vue 6.1.1, tailwindcss 4.3.5, @tailwindcss/vite 4.3.5, vite-plugin-pwa 2.0.0, typescript 6.0.3, vue-tsc 3.4.1 (ADR-0014) |
@@ -105,7 +104,7 @@ sequenceDiagram
   MW->>C: ctx with Principal{UserID, Scopes, Via}
   C->>C: bind JSON into apitypes.SetPut, Validate()
   C->>S: workoutsvc.PutSet(ctx, principal.UserID, id, input)
-  S->>DB: BEGIN, load workout_exercise scoped by user, check I-02 and I-06 to I-10, upsert, COMMIT
+  S->>DB: BEGIN, load workout_exercise scoped by user, check I-02 and I-05 to I-08, upsert, COMMIT
   S-->>C: model.SetEntry, created bool
   C-->>B: 201 or 200 apitypes.SetEntry
 ```
@@ -120,7 +119,7 @@ These rules are enforced where a tool can enforce them (golangci-lint `depguard`
 
 1. Controllers bind, validate, call one service method and shape the response. No GORM, no SQL, no business rules in `internal/web/controller`. (depguard: controller may not import `gorm.io/gorm` or `internal/database`.)
 2. Services own transactions and every invariant of 01-domain-model.md. Every service method takes `userID` as an explicit parameter and every query filters by it (I-01).
-3. `internal/analytics` and `internal/importer` are pure: no database, no `net/http`, no `time.Now()` (as-of and clock values are parameters). depguard forbids `internal/database`, `gorm.io/*` and `net/http` there.
+3. `internal/analytics` is pure: no database, no `net/http`, no `time.Now()` (as-of and clock values are parameters). depguard forbids `internal/database`, `gorm.io/*` and `net/http` there.
 4. `internal/textkey`, `internal/uuidv7` and `internal/config` are leaves and import nothing from `internal/`.
 5. Generated files (`frontend/src/generated/*`, `internal/web/openapi/openapi.json`, `internal/web/dist/*`) are never edited by hand.
 6. A schema change ships with its migration, its upgrade test and regenerated API types in the same commit.

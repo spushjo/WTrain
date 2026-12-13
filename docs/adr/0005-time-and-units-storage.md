@@ -7,7 +7,7 @@ Read this when: you add a time or quantity field, format a date, or compute anyt
 
 ## Context
 
-The workbook stores Excel serial dates in local time with no zone, at centisecond precision. Analytics need local calendar days (days since, ISO weeks) in the zone where the workout happened, and the owner may travel. Floating-point kilograms and seconds drift through conversions.
+Workouts are logged on a phone, sometimes while travelling. Analytics need local calendar days (days since, ISO weeks) in the zone where the workout happened, and the owner may travel. Floating-point kilograms and seconds drift through conversions.
 
 ## Decision
 
@@ -19,4 +19,4 @@ SQLite `DATETIME` text was rejected: comparisons and arithmetic in text are erro
 
 ## Consequences
 
-Every query that groups by day takes a zone. Tests pin the zone and the as-of instant. The reference script and Go agree on instants exactly (row 2 of the snapshot is `1791386807000`).
+Every query that groups by day takes a zone. Tests pin the zone and the as-of instant. The reference script and Go agree on instants exactly (the first workout of `testdata/history/history.json` starts at `1790609400000`, 18:30 in Europe/Istanbul).

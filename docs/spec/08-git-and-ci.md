@@ -5,13 +5,13 @@ Read this when: you commit, open a pull request, change the Makefile, a hook or 
 
 ## Branching
 
-Trunk-based. `main` is protected: no direct pushes, no force pushes, linear history, every required check green, branch up to date before merge. Work happens on short-lived branches named `type/short-desc` (for example `feat/log-set-prefill`, `fix/import-dst-gap`), branched from the latest `main`, merged within days, deleted after merge. Branch types are the commit types below. There are no release or develop branches; releases are tags on `main`.
+Trunk-based. `main` is protected: no direct pushes, no force pushes, linear history, every required check green, branch up to date before merge. Work happens on short-lived branches named `type/short-desc` (for example `feat/log-set-prefill`, `fix/history-dst-gap`), branched from the latest `main`, merged within days, deleted after merge. Branch types are the commit types below. There are no release or develop branches; releases are tags on `main`.
 
 Agent sessions follow the same model; a session's branch is named by the harness and treated as a `type/short-desc` branch.
 
 ## Commits
 
-Conventional Commits 1.0: `type(scope): imperative summary` of at most 72 characters, a blank line, then a body that explains why the change was needed and what it changes for the user, wrapped at 72. Types: `feat`, `fix`, `perf`, `refactor`, `test`, `docs`, `build`, `ci`, `chore`, `revert`. Scopes are the area names `api`, `auth`, `analytics`, `import`, `export`, `log`, `ui`, `db`, `install`, `release`, `spec`, `deps`. A breaking change adds `!` and a `BREAKING CHANGE:` footer. Feature commits reference the feature ID in the footer: `Refs: F-017`. The `commit-msg` hook runs commitlint with `@commitlint/config-conventional` plus the scope list.
+Conventional Commits 1.0: `type(scope): imperative summary` of at most 72 characters, a blank line, then a body that explains why the change was needed and what it changes for the user, wrapped at 72. Types: `feat`, `fix`, `perf`, `refactor`, `test`, `docs`, `build`, `ci`, `chore`, `revert`. Scopes are the area names `api`, `auth`, `analytics`, `export`, `log`, `ui`, `db`, `install`, `release`, `spec`, `deps`. A breaking change adds `!` and a `BREAKING CHANGE:` footer. Feature commits reference the feature ID in the footer: `Refs: F-017`. The `commit-msg` hook runs commitlint with `@commitlint/config-conventional` plus the scope list.
 
 Example:
 
@@ -20,8 +20,8 @@ feat(log): prefill sets from the previous session
 
 Logging the same session as last time took nine taps because every
 stepper started at zero. The log screen now asks /prefill and starts
-each set at the previous session's reps, or at the NS-2 targets when
-the previous session was imported without per-set detail.
+each set at the NS-2 per-set targets, or at the previous session's
+reps after a long break.
 
 Refs: F-017
 ```
@@ -89,8 +89,8 @@ The Makefile is the single entry point. Each CI job runs exactly one of these ta
 | `dev` | runs `go run . run` with `WTRAIN_DEV=true` and Vite on :5173 proxying `/api` | none | local |
 | `gen` | `go run ./tools/openapigen` | none | local |
 | `gen-check` | `gen`, then `git diff --exit-code` on generated files | `gen-check` | PR |
-| `reference` | `python3 tools/reference/reference.py` (regenerates JSON and doc blocks) | none | local |
-| `reference-check` | `python3 tools/reference/reference.py --check` | `reference-check` | PR |
+| `reference` | `python3 tools/reference/make_history.py` then `python3 tools/reference/reference.py` (regenerates the fixture, the JSON and the doc blocks) | none | local |
+| `reference-check` | `python3 tools/reference/make_history.py --check` and `python3 tools/reference/reference.py --check` | `reference-check` | PR |
 | `spec-check` | `python3 tools/speccheck/speccheck.py --mermaid` (feature list against its schema, anchors and links, endpoint and field coverage, the dependency graph, `reference.py --check`, token table, Mermaid rendering with mermaid-cli 12.2.0) | `spec-check` | PR |
 | `lint-go` | `golangci-lint run` (pinned v2.16.0) | `lint-go` | PR |
 | `lint-fe` | `eslint .` in `frontend/` (TS, Vue templates, a11y, no `.only`) | `lint-fe` | PR |
@@ -119,7 +119,7 @@ The Makefile is the single entry point. Each CI job runs exactly one of these ta
 | `release-artifacts` | cross-compile the release matrix, tar/zip, write `SHA256SUMS` | `release` | tag |
 | `docker` | `docker build` for the current platform | `docker` | PR when `Dockerfile` changed, tag |
 | `install-test` | `release-artifacts` for linux/amd64, then `deploy/install-test.sh`: starts a `debian:13-slim` container with systemd, serves the tarball and `SHA256SUMS` from a local HTTP server, runs `install.sh` with `WTRAIN_RELEASE_URL` pointed at it, waits for `wtrain healthcheck`, logs in with the printed credentials, then runs `install.sh --upgrade` and checks that a pre-migration backup exists; fails if the first install takes more than 120 s | `install-test` | nightly and PR when `install.sh` or `deploy/` changed |
-| `fixture-db` | `VERSION=N`: write `testdata/migrations/vN.db` from the current migrations plus the seed workbook | none | at release |
+| `fixture-db` | `VERSION=N`: write `testdata/migrations/vN.db` from the current migrations plus `testdata/history/history.json` written through the services | none | at release |
 | `clean` | removes `bin/`, `internal/web/dist/*` except `.gitkeep`, caches | none | local |
 
 ### Targets added later
@@ -168,7 +168,7 @@ jobs:
 
 The `verify` job is the single required status check on `main`. Third-party actions are pinned by full commit SHA with the version in a comment; Dependabot updates them weekly. No workflow runs pull-request code with secrets.
 
-`nightly.yml`, on `schedule: cron "17 2 * * *"` and `workflow_dispatch`: `fuzz-long`, `mutation` (matrix over `internal/analytics`, `internal/importer`, `internal/service/workoutsvc`, `internal/service/importsvc`, `internal/web/middleware`; survivors uploaded as artifacts and summarized in the job summary; informational, no threshold), `vulncheck`, `audit-fe`, `a11y`, `install-test`. A failing nightly opens or updates one issue labelled `nightly`.
+`nightly.yml`, on `schedule: cron "17 2 * * *"` and `workflow_dispatch`: `fuzz-long`, `mutation` (matrix over `internal/analytics`, `internal/textkey`, `internal/service/workoutsvc`, `internal/web/middleware`; survivors uploaded as artifacts and summarized in the job summary; informational, no threshold), `vulncheck`, `audit-fe`, `a11y`, `install-test`. A failing nightly opens or updates one issue labelled `nightly`.
 
 ## Releases
 

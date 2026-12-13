@@ -275,7 +275,7 @@ def check_endpoints(feats) -> None:
             for u in users:
                 if u != owner and owner not in ancestors(u, set()):
                     fail("endpoints", f"{u} uses {method} {path}, which {owner} creates, without depending on {owner}")
-    if count < 40:
+    if count < 30:
         fail("endpoints", f"only {count} endpoint rows parsed from 04-api.md; the table format changed?")
 
 
