@@ -1,0 +1,127 @@
+/*
+ * WTrain design tokens. The only file in the project allowed to contain raw colors (ADR-0006).
+ * Copied verbatim to frontend/src/styles/tokens.css by F-005; the table in 05-ux-and-design.md mirrors it.
+ */
+
+/* Raw theme values. Light is the default; [data-theme="dark"] is set on <html> by the theme composable. */
+:root,
+[data-theme="light"] {
+  --wt-bg: #f2f3f5;
+  --wt-surface: #fff;
+  --wt-sunken: #e8eaed;
+  --wt-ink: #14171a;
+  --wt-muted: #555d66;
+  --wt-line: #d5d9de;
+  --wt-control: #7b848d;
+  --wt-accent: #c2410c;
+  --wt-accent-strong: #9a3412;
+  --wt-accent-ink: #fff;
+  --wt-accent-wash: #fbe9e1;
+  --wt-positive: #16794a;
+  --wt-caution: #94580a;
+  --wt-negative: #b42318;
+  --wt-focus: #1f5fbf;
+  --wt-overlay: rgb(20 23 26 / 48%);
+  --wt-shadow-color: rgb(20 23 26 / 16%);
+
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --wt-bg: #0d0f11;
+  --wt-surface: #16191c;
+  --wt-sunken: #1e2226;
+  --wt-ink: #eceef0;
+  --wt-muted: #a1a9b2;
+  --wt-line: #2e343a;
+  --wt-control: #6b747d;
+  --wt-accent: #f06a2e;
+  --wt-accent-strong: #ff9a68;
+  --wt-accent-ink: #1a0b03;
+  --wt-accent-wash: #3a1d10;
+  --wt-positive: #3db27b;
+  --wt-caution: #e5a93d;
+  --wt-negative: #ff6b61;
+  --wt-focus: #7fb2ff;
+  --wt-overlay: rgb(0 0 0 / 64%);
+  --wt-shadow-color: rgb(0 0 0 / 50%);
+
+  color-scheme: dark;
+}
+
+/*
+ * Tailwind theme. Every namespace is reset first, so a utility that is not a token
+ * (bg-red-500, rounded-full, shadow-xl, font-mono) does not exist and @apply fails the build.
+ */
+@theme inline {
+  --color-*: initial;
+  --color-bg: var(--wt-bg);
+  --color-surface: var(--wt-surface);
+  --color-sunken: var(--wt-sunken);
+  --color-ink: var(--wt-ink);
+  --color-muted: var(--wt-muted);
+  --color-line: var(--wt-line);
+  --color-control: var(--wt-control);
+  --color-accent: var(--wt-accent);
+  --color-accent-strong: var(--wt-accent-strong);
+  --color-accent-ink: var(--wt-accent-ink);
+  --color-accent-wash: var(--wt-accent-wash);
+  --color-positive: var(--wt-positive);
+  --color-caution: var(--wt-caution);
+  --color-negative: var(--wt-negative);
+  --color-focus: var(--wt-focus);
+  --color-overlay: var(--wt-overlay);
+  --color-transparent: transparent;
+
+  --shadow-*: initial;
+  --shadow-overlay: 0 12px 32px -8px var(--wt-shadow-color);
+  --shadow-raised: 0 2px 6px -2px var(--wt-shadow-color);
+}
+
+@theme {
+  --font-*: initial;
+  --font-display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --font-body: "Atkinson Hyperlegible Next", "Segoe UI", system-ui, sans-serif;
+
+  --text-*: initial;
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: 1.25rem;
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.25rem;
+  --text-base: 1rem;
+  --text-base--line-height: 1.5rem;
+  --text-lg: 1.125rem;
+  --text-lg--line-height: 1.625rem;
+  --text-xl: 1.375rem;
+  --text-xl--line-height: 1.75rem;
+  --text-2xl: 1.75rem;
+  --text-2xl--line-height: 2rem;
+  --text-3xl: 2.5rem;
+  --text-3xl--line-height: 2.75rem;
+  --text-hero: 3.5rem;
+  --text-hero--line-height: 3.75rem;
+
+  --font-weight-*: initial;
+  --font-weight-regular: 400;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  --tracking-*: initial;
+  --tracking-label: 0.02em;
+
+  --radius-*: initial;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+
+  --spacing: 0.25rem;
+
+  --breakpoint-*: initial;
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 64rem;
+
+  --ease-*: initial;
+  --ease-out: cubic-bezier(0.2, 0, 0, 1);
+
+  --animate-*: initial;
+}

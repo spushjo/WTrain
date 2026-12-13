@@ -1,0 +1,17 @@
+@layer components {
+  .target-sets {
+    @apply m-0 flex list-none flex-wrap gap-2 p-0;
+  }
+
+  .target-sets__set {
+    @apply flex min-w-12 flex-col items-center rounded-md border border-line bg-bg px-3 py-1.5;
+  }
+
+  .target-sets__index {
+    @apply text-xs text-muted;
+  }
+
+  .target-sets__reps {
+    @apply text-xl font-bold text-ink tabular-nums;
+  }
+}

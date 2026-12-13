@@ -1,0 +1,17 @@
+@layer components {
+  .connection-banner {
+    @apply flex items-center gap-3 rounded-md border px-4 py-3 text-sm font-bold;
+  }
+
+  .connection-banner--offline {
+    @apply border-caution bg-surface text-ink;
+  }
+
+  .connection-banner--syncing {
+    @apply border-line bg-surface text-muted;
+  }
+
+  .connection-banner__icon {
+    @apply size-5 shrink-0 text-caution;
+  }
+}

@@ -1,0 +1,1611 @@
+{
+  "generated_by": "tools/reference/reference.py",
+  "import": {
+    "file_sha256": "3de159b823acaf3fab9eb8c57546c269ea4b0b0e93badc68ba2569bd18ce9ae2",
+    "sheets": [
+      {
+        "name": "Logs",
+        "state": "visible"
+      }
+    ],
+    "header": [
+      "Date",
+      "Exercise",
+      "Sets",
+      "Result"
+    ],
+    "data_rows": 24,
+    "first_local": "2026-10-07 18:26:47.000",
+    "last_local": "2026-12-10 13:51:18.380",
+    "ignored_cells": [
+      {
+        "cell": "G2",
+        "formula": "=NOW()",
+        "cached_value": "46366.600912731483"
+      },
+      {
+        "cell": "G1",
+        "text": "Current Date"
+      }
+    ],
+    "now_cell_local": "2026-12-10 14:25:18",
+    "distinct_raw_names": {
+      "Standart Pull Ups": {
+        "alias_key": "standart pull ups",
+        "exercise": "pull-up",
+        "rows": 9
+      },
+      "Standart Bar dips": {
+        "alias_key": "standart bar dips",
+        "exercise": "bar-dip",
+        "rows": 7
+      },
+      "Pistol Squads": {
+        "alias_key": "pistol squads",
+        "exercise": "pistol-squat",
+        "rows": 8
+      }
+    },
+    "sets_values": [
+      5
+    ],
+    "rows": [
+      {
+        "row": 2,
+        "raw": {
+          "A": "46302.768599537034",
+          "B": "Standart Pull Ups",
+          "C": "5",
+          "D": "18"
+        },
+        "raw_cells": "{\"A\":{\"t\":\"n\",\"v\":\"46302.768599537034\"},\"B\":{\"t\":\"s\",\"v\":\"Standart Pull Ups\"},\"C\":{\"t\":\"n\",\"v\":\"5\"},\"D\":{\"t\":\"n\",\"v\":\"18\"},\"G\":{\"t\":\"n\",\"v\":\"46366.600912731483\",\"f\":\"NOW()\"}}",
+        "fingerprint": "2d511d3a737da989bf664b6b5babffe9e6b27cbfb7d986e5589cf1c38e95d759",
+        "local": "2026-10-07 18:26:47.000",
+        "local_date": "2026-10-07",
+        "started_at_utc": "2026-10-07T15:26:47.000Z",
+        "started_at_ms": 1791386807000,
+        "alias_key": "standart pull ups",
+        "exercise": "pull-up",
+        "sets": 5,
+        "result": 18
+      },
+      {
+        "row": 3,
+        "raw": {
+          "A": "46304.769063657404",
+          "B": "Standart Bar dips",
+          "C": "5",
+          "D": "30"
+        },
+        "raw_cells": "{\"A\":{\"t\":\"n\",\"v\":\"46304.769063657404\"},\"B\":{\"t\":\"s\",\"v\":\"Standart Bar dips\"},\"C\":{\"t\":\"n\",\"v\":\"5\"},\"D\":{\"t\":\"n\",\"v\":\"30\"}}",
+        "fingerprint": "56c7d5d59329cdfb49430b427de8eaf3ebd7dc23324b6ea23bc3e730ad4d49c8",
+        "local": "2026-10-09 18:27:27.100",
+        "local_date": "2026-10-09",
+        "started_at_utc": "2026-10-09T15:27:27.100Z",
+        "started_at_ms": 1791559647100,
+        "alias_key": "standart bar dips",
+        "exercise": "bar-dip",
+        "sets": 5,
+        "result": 30
+      },
+      {
+        "row": 4,
+        "raw": {
+          "A": "46308.680041087966",
+          "B": "Standart Pull Ups",
+          "C": "5",
+          "D": "20"
+        },
+        "raw_cells": "{\"A\":{\"t\":\"n\",\"v\":\"46308.680041087966\"},\"B\":{\"t\":\"s\",\"v\":\"Standart Pull Ups\"},\"C\":{\"t\":\"n\",\"v\":\"5\"},\"D\":{\"t\":\"n\",\"v\":\"20\"}}",
+        "fingerprint": "1bdcc961ea1224b59aad0bb5c5dd20c979d3d1d4e349101fe643cacb4f3118fc",
+        "local": "2026-10-13 16:19:15.550",
+        "local_date": "2026-10-13",
+        "started_at_utc": "2026-10-13T13:19:15.550Z",
+        "started_at_ms": 1791897555550,
+        "alias_key": "standart pull ups",
+        "exercise": "pull-up",
+        "sets": 5,
+        "result": 20
+      },
+      {
+        "row": 5,
+        "raw": {
+          "A": "46310.757049768516",
+          "B": "Pistol Squads",
+          "C": "5",
+          "D": "10"
+        },
+        "raw_cells": "{\"A\":{\"t\":\"n\",\"v\":\"46310.757049768516\"},\"B\":{\"t\":\"s\",\"v\":\"Pistol Squads\"},\"C\":{\"t\":\"n\",\"v\":\"5\"},\"D\":{\"t\":\"n\",\"v\":\"10\"}}",
+        "fingerprint": "c9b6743a7888286d341724716df7ee09b0b29b3350e5b8e605e5e6bdeba1d188",
+        "local": "2026-10-15 18:10:09.100",
+        "local_date": "2026-10-15",
+        "started_at_utc": "2026-10-15T15:10:09.100Z",
+        "started_at_ms": 1792077009100,
+        "alias_key": "pistol squads",
+        "exercise": "pistol-squat",
+        "sets": 5,
+        "result": 10
+      },
+      {
+        "row": 6,
+        "raw": {
+          "A": "46313.631030439814",
+          "B": "Standart Bar dips",
+          "C": "5",
+          "D": "33"
+        },
+        "raw_cells": "{\"A\":{\"t\":\"n\",\"v\":\"46313.631030439814\"},\"B\":{\"t\":\"s\",\"v\":\"Standart Bar dips\"},\"C\":{\"t\":\"n\",\"v\":\"5\"},\"D\":{\"t\":\"n\",\"v\":\"33\"}}",
+        "fingerprint": "1859a1e3f910131403cb78921fb49cc78359ddd5234295ab9a55d31771e7cd34",
+        "local": "2026-10-18 15:08:41.030",
+        "local_date": "2026-10-18",
+        "started_at_utc": "2026-10-18T12:08:41.030Z",
+        "started_at_ms": 1792325321030,
+        "alias_key": "standart bar dips",
+        "exercise": "bar-dip",
+        "sets": 5,
+        "result": 33
+      },
+      {
+        "row": 7,
+        "raw": {
+          "A": "46315.443621412036",
+          "B": "Standart Pull Ups",
+          "C": "5",
+          "D": "22"
+        },
+        "raw_cells": "{\"A\":{\"t\":\"n\",\"v\":\"46315.443621412036\"},\"B\":{\"t\":\"s\",\"v\":\"Standart Pull Ups\"},\"C\":{\"t\":\"n\",\"v\":\"5\"},\"D\":{\"t\":\"n\",\"v\":\"22\"}}",
+        "fingerprint": "9dbbf86ca77072ef8b5c37d67582df7704875865f4a9c2ab2e472942effdef58",
+        "local": "2026-10-20 10:38:48.890",
+        "local_date": "2026-10-20",
+        "started_at_utc": "2026-10-20T07:38:48.890Z",
+        "started_at_ms": 1792481928890,
+        "alias_key": "standart pull ups",
+        "exercise": "pull-up",
+        "sets": 5,
+        "result": 22
+      },
+      {
+        "row": 8,
+        "raw": {
+          "A": "46317.834706828704",
+          "B": "Pistol Squads",
+          "C": "5",
+          "D": "10"
+        },
+        "raw_cells": "{\"A\":{\"t\":\"n\",\"v\":\"46317.834706828704\"},\"B\":{\"t\":\"s\",\"v\":\"Pistol Squads\"},\"C\":{\"t\":\"n\",\"v\":\"5\"},\"D\":{\"t\":\"n\",\"v\":\"10\"}}",
+        "fingerprint": "de0d47bcea18ef2b1d0808393197e729db015e95abe74ede57f4c1b568482844",
+        "local": "2026-10-22 20:01:58.670",
+        "local_date": "2026-10-22",
+        "started_at_utc": "2026-10-22T17:01:58.670Z",
+        "started_at_ms": 1792688518670,
+        "alias_key": "pistol squads",
+        "exercise": "pistol-squat",
+        "sets": 5,
+        "result": 10
+      },
+      {
+        "row": 9,
+        "raw": {
+          "A": "46320.762794907409",
+          "B": "Standart Pull Ups",
+          "C": "5",
+          "D": "25"
+        },
+        "raw_cells": "{\"A\":{\"t\":\"n\",\"v\":\"46320.762794907409\"},\"B\":{\"t\":\"s\",\"v\":\"Standart Pull Ups\"},\"C\":{\"t\":\"n\",\"v\":\"5\"},\"D\":{\"t\":\"n\",\"v\":\"25\"}}",
+        "fingerprint": "e3651d1d52a0b1f84b04532fbacadfccb3a7c84242967be2972d2e5c1ec85f5f",
+        "local": "2026-10-25 18:18:25.480",
+        "local_date": "2026-10-25",
+        "started_at_utc": "2026-10-25T15:18:25.480Z",
+        "started_at_ms": 1792941505480,
+        "alias_key": "standart pull ups",
+        "exercise": "pull-up",
+        "sets": 5,
+        "result": 25
+      },
+      {
+        "row": 10,
+        "raw": {
+          "A": "46322.710276736114",
+          "B": "Pistol Squads",
+          "C": "5",
+          "D": "10"
+        },
+        "raw_cells": "{\"A\":{\"t\":\"n\",\"v\":\"46322.710276736114\"},\"B\":{\"t\":\"s\",\"v\":\"Pistol Squads\"},\"C\":{\"t\":\"n\",\"v\":\"5\"},\"D\":{\"t\":\"n\",\"v\":\"10\"}}",
+        "fingerprint": "18320e131375538ad117984999c046c17504e46a56a78cf595f020feed1bc096",
+        "local": "2026-10-27 17:02:47.910",
+        "local_date": "2026-10-27",
+        "started_at_utc": "2026-10-27T14:02:47.910Z",
+        "started_at_ms": 1793109767910,
+        "alias_key": "pistol squads",
+        "exercise": "pistol-squat",
+        "sets": 5,
+        "result": 10
+      },
+      {
+        "row": 11,
+        "raw": {
+          "A": "46324.694095833336",
+          "B": "Standart Bar dips",
+          "C": "5",
+          "D": "35"
+        },
+        "raw_cells": "{\"A\":{\"t\":\"n\",\"v\":\"46324.694095833336\"},\"B\":{\"t\":\"s\",\"v\":\"Standart Bar dips\"},\"C\":{\"t\":\"n\",\"v\":\"5\"},\"D\":{\"t\":\"n\",\"v\":\"35\"}}",
+        "fingerprint": "b7d70715f46cbe1faa85a581287504bb375337d2ea235aca61c06ae7e61d88a2",
+        "local": "2026-10-29 16:39:29.880",
+        "local_date": "2026-10-29",
+        "started_at_utc": "2026-10-29T13:39:29.880Z",
+        "started_at_ms": 1793281169880,
+        "alias_key": "standart bar dips",
+        "exercise": "bar-dip",
+        "sets": 5,
+        "result": 35
+      },
+      {
+        "row": 12,
+        "raw": {
+          "A": "46326.727650347224",
+          "B": "Standart Pull Ups",
+          "C": "5",
+          "D": "26"
+        },
+        "raw_cells": "{\"A\":{\"t\":\"n\",\"v\":\"46326.727650347224\"},\"B\":{\"t\":\"s\",\"v\":\"Standart Pull Ups\"},\"C\":{\"t\":\"n\",\"v\":\"5\"},\"D\":{\"t\":\"n\",\"v\":\"26\"}}",
+        "fingerprint": "a0bbd20c119d3df4bd562ce7f109b7634e53d5aeb899beae636524a6ca66dcf1",
+        "local": "2026-10-31 17:27:48.990",
+        "local_date": "2026-10-31",
+        "started_at_utc": "2026-10-31T14:27:48.990Z",
+        "started_at_ms": 1793456868990,
+        "alias_key": "standart pull ups",
+        "exercise": "pull-up",
+        "sets": 5,
+        "result": 26
+      },
+      {
+        "row": 13,
+        "raw": {
+          "A": "46329.731453472225",
+          "B": "Pistol Squads",
+          "C": "5",
+          "D": "10"
+        },
+        "raw_cells": "{\"A\":{\"t\":\"n\",\"v\":\"46329.731453472225\"},\"B\":{\"t\":\"s\",\"v\":\"Pistol Squads\"},\"C\":{\"t\":\"n\",\"v\":\"5\"},\"D\":{\"t\":\"n\",\"v\":\"10\"}}",
+        "fingerprint": "3ab94ad6387b0dcc2828e38e4ed4f880d89153de78eed4f5ad58f2dcf2382837",
+        "local": "2026-11-03 17:33:17.580",
+        "local_date": "2026-11-03",
+        "started_at_utc": "2026-11-03T14:33:17.580Z",
+        "started_at_ms": 1793716397580,
+        "alias_key": "pistol squads",
+        "exercise": "pistol-squat",
+        "sets": 5,
+        "result": 10
+      },
+      {
+        "row": 14,
+        "raw": {
+          "A": "46332.734706712959",
+          "B": "Standart Bar dips",
+          "C": "5",
+          "D": "36"
+        },
+        "raw_cells": "{\"A\":{\"t\":\"n\",\"v\":\"46332.734706712959\"},\"B\":{\"t\":\"s\",\"v\":\"Standart Bar dips\"},\"C\":{\"t\":\"n\",\"v\":\"5\"},\"D\":{\"t\":\"n\",\"v\":\"36\"}}",
+        "fingerprint": "bfb11c76a482adb072c9fa92fc09da28317aa27a846cfa3ffbf4cf635e823786",
+        "local": "2026-11-06 17:37:58.660",
+        "local_date": "2026-11-06",
+        "started_at_utc": "2026-11-06T14:37:58.660Z",
+        "started_at_ms": 1793975878660,
+        "alias_key": "standart bar dips",
+        "exercise": "bar-dip",
+        "sets": 5,
+        "result": 36
+      },
+      {
+        "row": 15,
+        "raw": {
+          "A": "46334.589225578704",
+          "B": "Standart Pull Ups",
+          "C": "5",
+          "D": "27"
+        },
+        "raw_cells": "{\"A\":{\"t\":\"n\",\"v\":\"46334.589225578704\"},\"B\":{\"t\":\"s\",\"v\":\"Standart Pull Ups\"},\"C\":{\"t\":\"n\",\"v\":\"5\"},\"D\":{\"t\":\"n\",\"v\":\"27\"}}",
+        "fingerprint": "a38f06a1dfd4bcac5beb3dc1e8ae5361162733c67b0a64d9c4b0e73d9ba5ce8d",
+        "local": "2026-11-08 14:08:29.090",
+        "local_date": "2026-11-08",
+        "started_at_utc": "2026-11-08T11:08:29.090Z",
+        "started_at_ms": 1794136109090,
+        "alias_key": "standart pull ups",
+        "exercise": "pull-up",
+        "sets": 5,
+        "result": 27
+      },
+      {
+        "row": 16,
+        "raw": {
+          "A": "46336.717374768516",
+          "B": "Pistol Squads",
+          "C": "5",
+          "D": "12"
+        },
+        "raw_cells": "{\"A\":{\"t\":\"n\",\"v\":\"46336.717374768516\"},\"B\":{\"t\":\"s\",\"v\":\"Pistol Squads\"},\"C\":{\"t\":\"n\",\"v\":\"5\"},\"D\":{\"t\":\"n\",\"v\":\"12\"}}",
+        "fingerprint": "929f85700f7e40fb6e172a7d16f848f8204d5144c0f83ffa2df5c7e072a792bc",
+        "local": "2026-11-10 17:13:01.180",
+        "local_date": "2026-11-10",
+        "started_at_utc": "2026-11-10T14:13:01.180Z",
+        "started_at_ms": 1794319981180,
+        "alias_key": "pistol squads",
+        "exercise": "pistol-squat",
+        "sets": 5,
+        "result": 12
+      },
+      {
+        "row": 17,
+        "raw": {
+          "A": "46338.795492824072",
+          "B": "Standart Bar dips",
+          "C": "5",
+          "D": "40"
+        },
+        "raw_cells": "{\"A\":{\"t\":\"n\",\"v\":\"46338.795492824072\"},\"B\":{\"t\":\"s\",\"v\":\"Standart Bar dips\"},\"C\":{\"t\":\"n\",\"v\":\"5\"},\"D\":{\"t\":\"n\",\"v\":\"40\"}}",
+        "fingerprint": "10366edf2506f4fa481b5c8691dd524cc90ae3f704540c626ef4185b6513b629",
+        "local": "2026-11-12 19:05:30.580",
+        "local_date": "2026-11-12",
+        "started_at_utc": "2026-11-12T16:05:30.580Z",
+        "started_at_ms": 1794499530580,
+        "alias_key": "standart bar dips",
+        "exercise": "bar-dip",
+        "sets": 5,
+        "result": 40
+      },
+      {
+        "row": 18,
+        "raw": {
+          "A": "46340.652040393521",
+          "B": "Standart Pull Ups",
+          "C": "5",
+          "D": "29"
+        },
+        "raw_cells": "{\"A\":{\"t\":\"n\",\"v\":\"46340.652040393521\"},\"B\":{\"t\":\"s\",\"v\":\"Standart Pull Ups\"},\"C\":{\"t\":\"n\",\"v\":\"5\"},\"D\":{\"t\":\"n\",\"v\":\"29\"}}",
+        "fingerprint": "d248f2d4ba13261180c90ebae10563d3f0e82bd7f8169520d2ef71bdaf259a42",
+        "local": "2026-11-14 15:38:56.290",
+        "local_date": "2026-11-14",
+        "started_at_utc": "2026-11-14T12:38:56.290Z",
+        "started_at_ms": 1794659936290,
+        "alias_key": "standart pull ups",
+        "exercise": "pull-up",
+        "sets": 5,
+        "result": 29
+      },
+      {
+        "row": 19,
+        "raw": {
+          "A": "46347.765709375002",
+          "B": "Pistol Squads",
+          "C": "5",
+          "D": "12"
+        },
+        "raw_cells": "{\"A\":{\"t\":\"n\",\"v\":\"46347.765709375002\"},\"B\":{\"t\":\"s\",\"v\":\"Pistol Squads\"},\"C\":{\"t\":\"n\",\"v\":\"5\"},\"D\":{\"t\":\"n\",\"v\":\"12\"}}",
+        "fingerprint": "092fc1b5009913defca4f3e734198f344f03af370a81fc72155e8366a2279df0",
+        "local": "2026-11-21 18:22:37.290",
+        "local_date": "2026-11-21",
+        "started_at_utc": "2026-11-21T15:22:37.290Z",
+        "started_at_ms": 1795274557290,
+        "alias_key": "pistol squads",
+        "exercise": "pistol-squat",
+        "sets": 5,
+        "result": 12
+      },
+      {
+        "row": 20,
+        "raw": {
+          "A": "46353.756582291666",
+          "B": "Standart Bar dips",
+          "C": "5",
+          "D": "40"
+        },
+        "raw_cells": "{\"A\":{\"t\":\"n\",\"v\":\"46353.756582291666\"},\"B\":{\"t\":\"s\",\"v\":\"Standart Bar dips\"},\"C\":{\"t\":\"n\",\"v\":\"5\"},\"D\":{\"t\":\"n\",\"v\":\"40\"}}",
+        "fingerprint": "ce8b74c12d44fe190141563efc9c4f00ff2b2e9f71f327ad6f19ae8e38e0ff9b",
+        "local": "2026-11-27 18:09:28.710",
+        "local_date": "2026-11-27",
+        "started_at_utc": "2026-11-27T15:09:28.710Z",
+        "started_at_ms": 1795792168710,
+        "alias_key": "standart bar dips",
+        "exercise": "bar-dip",
+        "sets": 5,
+        "result": 40
+      },
+      {
+        "row": 21,
+        "raw": {
+          "A": "46355.820190740742",
+          "B": "Pistol Squads",
+          "C": "5",
+          "D": "12"
+        },
+        "raw_cells": "{\"A\":{\"t\":\"n\",\"v\":\"46355.820190740742\"},\"B\":{\"t\":\"s\",\"v\":\"Pistol Squads\"},\"C\":{\"t\":\"n\",\"v\":\"5\"},\"D\":{\"t\":\"n\",\"v\":\"12\"}}",
+        "fingerprint": "c6734e1c61ac7ee853f4b7dc795bdbeef5d8bb7acafd5fbf18bf4530f6705ddd",
+        "local": "2026-11-29 19:41:04.480",
+        "local_date": "2026-11-29",
+        "started_at_utc": "2026-11-29T16:41:04.480Z",
+        "started_at_ms": 1795970464480,
+        "alias_key": "pistol squads",
+        "exercise": "pistol-squat",
+        "sets": 5,
+        "result": 12
+      },
+      {
+        "row": 22,
+        "raw": {
+          "A": "46357.815611226855",
+          "B": "Standart Pull Ups",
+          "C": "5",
+          "D": "29"
+        },
+        "raw_cells": "{\"A\":{\"t\":\"n\",\"v\":\"46357.815611226855\"},\"B\":{\"t\":\"s\",\"v\":\"Standart Pull Ups\"},\"C\":{\"t\":\"n\",\"v\":\"5\"},\"D\":{\"t\":\"n\",\"v\":\"29\"}}",
+        "fingerprint": "d523ac62cf89d904f95ecceb75ff3568814817d3ba3232dcd39acb32bbc578c3",
+        "local": "2026-12-01 19:34:28.810",
+        "local_date": "2026-12-01",
+        "started_at_utc": "2026-12-01T16:34:28.810Z",
+        "started_at_ms": 1796142868810,
+        "alias_key": "standart pull ups",
+        "exercise": "pull-up",
+        "sets": 5,
+        "result": 29
+      },
+      {
+        "row": 23,
+        "raw": {
+          "A": "46362.805620023151",
+          "B": "Standart Bar dips",
+          "C": "5",
+          "D": "43"
+        },
+        "raw_cells": "{\"A\":{\"t\":\"n\",\"v\":\"46362.805620023151\"},\"B\":{\"t\":\"s\",\"v\":\"Standart Bar dips\"},\"C\":{\"t\":\"n\",\"v\":\"5\"},\"D\":{\"t\":\"n\",\"v\":\"43\"}}",
+        "fingerprint": "425ad297589a74881de29b7874fa7f9ea4b6194d8a9c51274ff8d417dee95adc",
+        "local": "2026-12-06 19:20:05.570",
+        "local_date": "2026-12-06",
+        "started_at_utc": "2026-12-06T16:20:05.570Z",
+        "started_at_ms": 1796574005570,
+        "alias_key": "standart bar dips",
+        "exercise": "bar-dip",
+        "sets": 5,
+        "result": 43
+      },
+      {
+        "row": 24,
+        "raw": {
+          "A": "46364.75614085648",
+          "B": "Pistol Squads",
+          "C": "5",
+          "D": "13"
+        },
+        "raw_cells": "{\"A\":{\"t\":\"n\",\"v\":\"46364.75614085648\"},\"B\":{\"t\":\"s\",\"v\":\"Pistol Squads\"},\"C\":{\"t\":\"n\",\"v\":\"5\"},\"D\":{\"t\":\"n\",\"v\":\"13\"}}",
+        "fingerprint": "8e40b07409ae2dbd49b119a13f628c7c0b55275fc567261f323e12440e981487",
+        "local": "2026-12-08 18:08:50.570",
+        "local_date": "2026-12-08",
+        "started_at_utc": "2026-12-08T15:08:50.570Z",
+        "started_at_ms": 1796742530570,
+        "alias_key": "pistol squads",
+        "exercise": "pistol-squat",
+        "sets": 5,
+        "result": 13
+      },
+      {
+        "row": 25,
+        "raw": {
+          "A": "46366.577296064817",
+          "B": "Standart Pull Ups",
+          "C": "5",
+          "D": "30"
+        },
+        "raw_cells": "{\"A\":{\"t\":\"n\",\"v\":\"46366.577296064817\"},\"B\":{\"t\":\"s\",\"v\":\"Standart Pull Ups\"},\"C\":{\"t\":\"n\",\"v\":\"5\"},\"D\":{\"t\":\"n\",\"v\":\"30\"}}",
+        "fingerprint": "9bd4617de9c70739e953a9bc6fe76d492e266e1647933f9ea753fe0268af3add",
+        "local": "2026-12-10 13:51:18.380",
+        "local_date": "2026-12-10",
+        "started_at_utc": "2026-12-10T10:51:18.380Z",
+        "started_at_ms": 1796899878380,
+        "alias_key": "standart pull ups",
+        "exercise": "pull-up",
+        "sets": 5,
+        "result": 30
+      }
+    ],
+    "counts": {
+      "import_rows": 24,
+      "workouts": 24,
+      "workout_exercises": 24,
+      "set_entries (result_basis=total)": 24,
+      "set_entries (result_basis=per_set)": 120,
+      "set_entries (result_basis=best_set)": 120,
+      "exercises": 3,
+      "exercise_aliases": 3,
+      "errors": 0,
+      "warnings (W-05, file level)": 1,
+      "ignored_cells": 2
+    },
+    "duplicate_fingerprints": 0
+  },
+  "analytics": {
+    "as_of_local": "2026-12-13 12:00",
+    "time_zone": "Europe/Istanbul",
+    "thresholds": {
+      "min_sessions_trend": 6,
+      "min_span_days_trend": 21,
+      "established_sessions": 10,
+      "plateau_window": 3,
+      "plateau_min_sessions": 4,
+      "long_gap_days": 14,
+      "gap_effect_min_events": 3,
+      "consistency_weeks": 4
+    },
+    "exercises": {
+      "pull-up": {
+        "name": "Pull-up",
+        "laterality": "bilateral",
+        "sessions": 9,
+        "values": [
+          18,
+          20,
+          22,
+          25,
+          26,
+          27,
+          29,
+          29,
+          30
+        ],
+        "dates": [
+          "2026-10-07",
+          "2026-10-13",
+          "2026-10-20",
+          "2026-10-25",
+          "2026-10-31",
+          "2026-11-08",
+          "2026-11-14",
+          "2026-12-01",
+          "2026-12-10"
+        ],
+        "first": {
+          "date": "2026-10-07",
+          "value": 18
+        },
+        "last": {
+          "date": "2026-12-10",
+          "value": 30
+        },
+        "change_abs": 12,
+        "last_vs_previous": {
+          "previous": 29,
+          "last": 30,
+          "delta": 1,
+          "last_is_pr": true,
+          "previous_pr": 29
+        },
+        "change_pct": 66.7,
+        "total_reps_all_time": 226,
+        "days_since_last": 3,
+        "pr_events": [
+          {
+            "date": "2026-10-07",
+            "value": 18,
+            "first_session": true
+          },
+          {
+            "date": "2026-10-13",
+            "value": 20,
+            "first_session": false
+          },
+          {
+            "date": "2026-10-20",
+            "value": 22,
+            "first_session": false
+          },
+          {
+            "date": "2026-10-25",
+            "value": 25,
+            "first_session": false
+          },
+          {
+            "date": "2026-10-31",
+            "value": 26,
+            "first_session": false
+          },
+          {
+            "date": "2026-11-08",
+            "value": 27,
+            "first_session": false
+          },
+          {
+            "date": "2026-11-14",
+            "value": 29,
+            "first_session": false
+          },
+          {
+            "date": "2026-12-10",
+            "value": 30,
+            "first_session": false
+          }
+        ],
+        "current_pr": {
+          "value": 30,
+          "date": "2026-12-10"
+        },
+        "gaps_days": [
+          6,
+          7,
+          5,
+          6,
+          8,
+          6,
+          17,
+          9
+        ],
+        "median_gap_days": 6.5,
+        "max_gap_days": 17,
+        "long_gaps": [
+          {
+            "from": "2026-11-14",
+            "to": "2026-12-01",
+            "days": 17,
+            "value_before": 29,
+            "value_after": 29,
+            "delta": 0
+          }
+        ],
+        "median_delta_after_normal_gap": 2,
+        "span_days": 64,
+        "trend": {
+          "shown": true,
+          "reliability": "tentative",
+          "pairs": 36,
+          "slope_per_week": 1.4,
+          "slope_per_week_p25": 0.851,
+          "slope_per_week_p75": 2.058,
+          "relative_pct_per_week": 5.38
+        },
+        "plateau_timeline": [
+          {
+            "date": "2026-10-07",
+            "value": 18,
+            "status": "insufficient"
+          },
+          {
+            "date": "2026-10-13",
+            "value": 20,
+            "status": "insufficient"
+          },
+          {
+            "date": "2026-10-20",
+            "value": 22,
+            "status": "insufficient"
+          },
+          {
+            "date": "2026-10-25",
+            "value": 25,
+            "status": "progressing"
+          },
+          {
+            "date": "2026-10-31",
+            "value": 26,
+            "status": "progressing"
+          },
+          {
+            "date": "2026-11-08",
+            "value": 27,
+            "status": "progressing"
+          },
+          {
+            "date": "2026-11-14",
+            "value": 29,
+            "status": "progressing"
+          },
+          {
+            "date": "2026-12-01",
+            "value": 29,
+            "status": "progressing"
+          },
+          {
+            "date": "2026-12-10",
+            "value": 30,
+            "status": "progressing"
+          }
+        ],
+        "plateau_now": "progressing",
+        "next_target": {
+          "total": 31,
+          "sets": 5,
+          "per_set": [
+            7,
+            6,
+            6,
+            6,
+            6
+          ],
+          "reason": "last total + 1"
+        }
+      },
+      "bar-dip": {
+        "name": "Bar dip",
+        "laterality": "bilateral",
+        "sessions": 7,
+        "values": [
+          30,
+          33,
+          35,
+          36,
+          40,
+          40,
+          43
+        ],
+        "dates": [
+          "2026-10-09",
+          "2026-10-18",
+          "2026-10-29",
+          "2026-11-06",
+          "2026-11-12",
+          "2026-11-27",
+          "2026-12-06"
+        ],
+        "first": {
+          "date": "2026-10-09",
+          "value": 30
+        },
+        "last": {
+          "date": "2026-12-06",
+          "value": 43
+        },
+        "change_abs": 13,
+        "last_vs_previous": {
+          "previous": 40,
+          "last": 43,
+          "delta": 3,
+          "last_is_pr": true,
+          "previous_pr": 40
+        },
+        "change_pct": 43.3,
+        "total_reps_all_time": 257,
+        "days_since_last": 7,
+        "pr_events": [
+          {
+            "date": "2026-10-09",
+            "value": 30,
+            "first_session": true
+          },
+          {
+            "date": "2026-10-18",
+            "value": 33,
+            "first_session": false
+          },
+          {
+            "date": "2026-10-29",
+            "value": 35,
+            "first_session": false
+          },
+          {
+            "date": "2026-11-06",
+            "value": 36,
+            "first_session": false
+          },
+          {
+            "date": "2026-11-12",
+            "value": 40,
+            "first_session": false
+          },
+          {
+            "date": "2026-12-06",
+            "value": 43,
+            "first_session": false
+          }
+        ],
+        "current_pr": {
+          "value": 43,
+          "date": "2026-12-06"
+        },
+        "gaps_days": [
+          9,
+          11,
+          8,
+          6,
+          15,
+          9
+        ],
+        "median_gap_days": 9.0,
+        "max_gap_days": 15,
+        "long_gaps": [
+          {
+            "from": "2026-11-12",
+            "to": "2026-11-27",
+            "days": 15,
+            "value_before": 40,
+            "value_after": 40,
+            "delta": 0
+          }
+        ],
+        "median_delta_after_normal_gap": 3,
+        "span_days": 58,
+        "trend": {
+          "shown": true,
+          "reliability": "tentative",
+          "pairs": 21,
+          "slope_per_week": 1.474,
+          "slope_per_week_p25": 1.225,
+          "slope_per_week_p75": 1.96,
+          "relative_pct_per_week": 4.09
+        },
+        "plateau_timeline": [
+          {
+            "date": "2026-10-09",
+            "value": 30,
+            "status": "insufficient"
+          },
+          {
+            "date": "2026-10-18",
+            "value": 33,
+            "status": "insufficient"
+          },
+          {
+            "date": "2026-10-29",
+            "value": 35,
+            "status": "insufficient"
+          },
+          {
+            "date": "2026-11-06",
+            "value": 36,
+            "status": "progressing"
+          },
+          {
+            "date": "2026-11-12",
+            "value": 40,
+            "status": "progressing"
+          },
+          {
+            "date": "2026-11-27",
+            "value": 40,
+            "status": "progressing"
+          },
+          {
+            "date": "2026-12-06",
+            "value": 43,
+            "status": "progressing"
+          }
+        ],
+        "plateau_now": "progressing",
+        "next_target": {
+          "total": 44,
+          "sets": 5,
+          "per_set": [
+            9,
+            9,
+            9,
+            9,
+            8
+          ],
+          "reason": "last total + 1"
+        }
+      },
+      "pistol-squat": {
+        "name": "Pistol squat",
+        "laterality": "unilateral",
+        "sessions": 8,
+        "values": [
+          10,
+          10,
+          10,
+          10,
+          12,
+          12,
+          12,
+          13
+        ],
+        "dates": [
+          "2026-10-15",
+          "2026-10-22",
+          "2026-10-27",
+          "2026-11-03",
+          "2026-11-10",
+          "2026-11-21",
+          "2026-11-29",
+          "2026-12-08"
+        ],
+        "first": {
+          "date": "2026-10-15",
+          "value": 10
+        },
+        "last": {
+          "date": "2026-12-08",
+          "value": 13
+        },
+        "change_abs": 3,
+        "last_vs_previous": {
+          "previous": 12,
+          "last": 13,
+          "delta": 1,
+          "last_is_pr": true,
+          "previous_pr": 12
+        },
+        "change_pct": 30.0,
+        "total_reps_all_time": 89,
+        "days_since_last": 5,
+        "pr_events": [
+          {
+            "date": "2026-10-15",
+            "value": 10,
+            "first_session": true
+          },
+          {
+            "date": "2026-11-10",
+            "value": 12,
+            "first_session": false
+          },
+          {
+            "date": "2026-12-08",
+            "value": 13,
+            "first_session": false
+          }
+        ],
+        "current_pr": {
+          "value": 13,
+          "date": "2026-12-08"
+        },
+        "gaps_days": [
+          7,
+          5,
+          7,
+          7,
+          11,
+          8,
+          9
+        ],
+        "median_gap_days": 7,
+        "max_gap_days": 11,
+        "long_gaps": [],
+        "median_delta_after_normal_gap": 0,
+        "span_days": 54,
+        "trend": {
+          "shown": true,
+          "reliability": "tentative",
+          "pairs": 28,
+          "slope_per_week": 0.4,
+          "slope_per_week_p25": 0.0,
+          "slope_per_week_p75": 0.544,
+          "relative_pct_per_week": 3.64
+        },
+        "plateau_timeline": [
+          {
+            "date": "2026-10-15",
+            "value": 10,
+            "status": "insufficient"
+          },
+          {
+            "date": "2026-10-22",
+            "value": 10,
+            "status": "insufficient"
+          },
+          {
+            "date": "2026-10-27",
+            "value": 10,
+            "status": "insufficient"
+          },
+          {
+            "date": "2026-11-03",
+            "value": 10,
+            "status": "plateau"
+          },
+          {
+            "date": "2026-11-10",
+            "value": 12,
+            "status": "progressing"
+          },
+          {
+            "date": "2026-11-21",
+            "value": 12,
+            "status": "progressing"
+          },
+          {
+            "date": "2026-11-29",
+            "value": 12,
+            "status": "progressing"
+          },
+          {
+            "date": "2026-12-08",
+            "value": 13,
+            "status": "progressing"
+          }
+        ],
+        "plateau_now": "progressing",
+        "next_target": {
+          "total": 14,
+          "sets": 5,
+          "per_set": [
+            3,
+            3,
+            3,
+            3,
+            2
+          ],
+          "reason": "last total + 1"
+        }
+      }
+    },
+    "gap_effect": {
+      "events": [
+        {
+          "from": "2026-11-14",
+          "to": "2026-12-01",
+          "days": 17,
+          "value_before": 29,
+          "value_after": 29,
+          "delta": 0,
+          "exercise": "pull-up"
+        },
+        {
+          "from": "2026-11-12",
+          "to": "2026-11-27",
+          "days": 15,
+          "value_before": 40,
+          "value_after": 40,
+          "delta": 0,
+          "exercise": "bar-dip"
+        }
+      ],
+      "event_count": 2,
+      "aggregate_shown": false,
+      "median_delta_after_long_gap": 0.0,
+      "median_delta_after_normal_gap": 1
+    },
+    "weeks": {
+      "2026-W41": {
+        "monday": "2026-10-05",
+        "workouts": 2,
+        "sets": 10,
+        "reps": {
+          "pull-up": 18,
+          "bar-dip": 30,
+          "pistol-squat": 0
+        }
+      },
+      "2026-W42": {
+        "monday": "2026-10-12",
+        "workouts": 3,
+        "sets": 15,
+        "reps": {
+          "pull-up": 20,
+          "bar-dip": 33,
+          "pistol-squat": 10
+        }
+      },
+      "2026-W43": {
+        "monday": "2026-10-19",
+        "workouts": 3,
+        "sets": 15,
+        "reps": {
+          "pull-up": 47,
+          "bar-dip": 0,
+          "pistol-squat": 10
+        }
+      },
+      "2026-W44": {
+        "monday": "2026-10-26",
+        "workouts": 3,
+        "sets": 15,
+        "reps": {
+          "pull-up": 26,
+          "bar-dip": 35,
+          "pistol-squat": 10
+        }
+      },
+      "2026-W45": {
+        "monday": "2026-11-02",
+        "workouts": 3,
+        "sets": 15,
+        "reps": {
+          "pull-up": 27,
+          "bar-dip": 36,
+          "pistol-squat": 10
+        }
+      },
+      "2026-W46": {
+        "monday": "2026-11-09",
+        "workouts": 3,
+        "sets": 15,
+        "reps": {
+          "pull-up": 29,
+          "bar-dip": 40,
+          "pistol-squat": 12
+        }
+      },
+      "2026-W47": {
+        "monday": "2026-11-16",
+        "workouts": 1,
+        "sets": 5,
+        "reps": {
+          "pull-up": 0,
+          "bar-dip": 0,
+          "pistol-squat": 12
+        }
+      },
+      "2026-W48": {
+        "monday": "2026-11-23",
+        "workouts": 2,
+        "sets": 10,
+        "reps": {
+          "pull-up": 0,
+          "bar-dip": 40,
+          "pistol-squat": 12
+        }
+      },
+      "2026-W49": {
+        "monday": "2026-11-30",
+        "workouts": 2,
+        "sets": 10,
+        "reps": {
+          "pull-up": 29,
+          "bar-dip": 43,
+          "pistol-squat": 0
+        }
+      },
+      "2026-W50": {
+        "monday": "2026-12-07",
+        "workouts": 2,
+        "sets": 10,
+        "reps": {
+          "pull-up": 30,
+          "bar-dip": 0,
+          "pistol-squat": 13
+        }
+      }
+    },
+    "dashboard_weekly": [
+      {
+        "week": "2026-W39",
+        "monday": "2026-09-21",
+        "workouts": 0,
+        "complete": true
+      },
+      {
+        "week": "2026-W40",
+        "monday": "2026-09-28",
+        "workouts": 0,
+        "complete": true
+      },
+      {
+        "week": "2026-W41",
+        "monday": "2026-10-05",
+        "workouts": 2,
+        "complete": true
+      },
+      {
+        "week": "2026-W42",
+        "monday": "2026-10-12",
+        "workouts": 3,
+        "complete": true
+      },
+      {
+        "week": "2026-W43",
+        "monday": "2026-10-19",
+        "workouts": 3,
+        "complete": true
+      },
+      {
+        "week": "2026-W44",
+        "monday": "2026-10-26",
+        "workouts": 3,
+        "complete": true
+      },
+      {
+        "week": "2026-W45",
+        "monday": "2026-11-02",
+        "workouts": 3,
+        "complete": true
+      },
+      {
+        "week": "2026-W46",
+        "monday": "2026-11-09",
+        "workouts": 3,
+        "complete": true
+      },
+      {
+        "week": "2026-W47",
+        "monday": "2026-11-16",
+        "workouts": 1,
+        "complete": true
+      },
+      {
+        "week": "2026-W48",
+        "monday": "2026-11-23",
+        "workouts": 2,
+        "complete": true
+      },
+      {
+        "week": "2026-W49",
+        "monday": "2026-11-30",
+        "workouts": 2,
+        "complete": true
+      },
+      {
+        "week": "2026-W50",
+        "monday": "2026-12-07",
+        "workouts": 2,
+        "complete": false
+      }
+    ],
+    "consistency": {
+      "total_workouts": 24,
+      "complete_weeks": 9,
+      "last4_weeks": [
+        "2026-W46",
+        "2026-W47",
+        "2026-W48",
+        "2026-W49"
+      ],
+      "last4_workouts": 8,
+      "last4_per_week": 2.0,
+      "prev4_weeks": [
+        "2026-W42",
+        "2026-W43",
+        "2026-W44",
+        "2026-W45"
+      ],
+      "prev4_per_week": 3.0,
+      "all_complete_weeks_per_week": 2.44,
+      "median_gap_between_workouts_days": 2,
+      "longest_gap_between_workouts": {
+        "days": 7,
+        "from": "2026-11-14",
+        "to": "2026-11-21"
+      },
+      "weeks_with_zero_workouts": []
+    },
+    "rotation": {
+      "shown": true,
+      "eligible_workouts": 20,
+      "followed": 17,
+      "adherence_pct": 85.0,
+      "checks": [
+        {
+          "date": "2026-10-18",
+          "trained": "bar-dip",
+          "least_recent": "bar-dip",
+          "followed": true
+        },
+        {
+          "date": "2026-10-20",
+          "trained": "pull-up",
+          "least_recent": "pull-up",
+          "followed": true
+        },
+        {
+          "date": "2026-10-22",
+          "trained": "pistol-squat",
+          "least_recent": "pistol-squat",
+          "followed": true
+        },
+        {
+          "date": "2026-10-25",
+          "trained": "pull-up",
+          "least_recent": "bar-dip",
+          "followed": false
+        },
+        {
+          "date": "2026-10-27",
+          "trained": "pistol-squat",
+          "least_recent": "bar-dip",
+          "followed": false
+        },
+        {
+          "date": "2026-10-29",
+          "trained": "bar-dip",
+          "least_recent": "bar-dip",
+          "followed": true
+        },
+        {
+          "date": "2026-10-31",
+          "trained": "pull-up",
+          "least_recent": "pull-up",
+          "followed": true
+        },
+        {
+          "date": "2026-11-03",
+          "trained": "pistol-squat",
+          "least_recent": "pistol-squat",
+          "followed": true
+        },
+        {
+          "date": "2026-11-06",
+          "trained": "bar-dip",
+          "least_recent": "bar-dip",
+          "followed": true
+        },
+        {
+          "date": "2026-11-08",
+          "trained": "pull-up",
+          "least_recent": "pull-up",
+          "followed": true
+        },
+        {
+          "date": "2026-11-10",
+          "trained": "pistol-squat",
+          "least_recent": "pistol-squat",
+          "followed": true
+        },
+        {
+          "date": "2026-11-12",
+          "trained": "bar-dip",
+          "least_recent": "bar-dip",
+          "followed": true
+        },
+        {
+          "date": "2026-11-14",
+          "trained": "pull-up",
+          "least_recent": "pull-up",
+          "followed": true
+        },
+        {
+          "date": "2026-11-21",
+          "trained": "pistol-squat",
+          "least_recent": "pistol-squat",
+          "followed": true
+        },
+        {
+          "date": "2026-11-27",
+          "trained": "bar-dip",
+          "least_recent": "bar-dip",
+          "followed": true
+        },
+        {
+          "date": "2026-11-29",
+          "trained": "pistol-squat",
+          "least_recent": "pull-up",
+          "followed": false
+        },
+        {
+          "date": "2026-12-01",
+          "trained": "pull-up",
+          "least_recent": "pull-up",
+          "followed": true
+        },
+        {
+          "date": "2026-12-06",
+          "trained": "bar-dip",
+          "least_recent": "bar-dip",
+          "followed": true
+        },
+        {
+          "date": "2026-12-08",
+          "trained": "pistol-squat",
+          "least_recent": "pistol-squat",
+          "followed": true
+        },
+        {
+          "date": "2026-12-10",
+          "trained": "pull-up",
+          "least_recent": "pull-up",
+          "followed": true
+        }
+      ]
+    },
+    "next_session": {
+      "exercise": "bar-dip",
+      "name": "Bar dip",
+      "days_since_last": 7,
+      "last_value": 43,
+      "total": 44,
+      "sets": 5,
+      "per_set": [
+        9,
+        9,
+        9,
+        9,
+        8
+      ],
+      "reason": "last total + 1",
+      "ranking": [
+        {
+          "exercise": "bar-dip",
+          "days_since_last": 7
+        },
+        {
+          "exercise": "pistol-squat",
+          "days_since_last": 5
+        },
+        {
+          "exercise": "pull-up",
+          "days_since_last": 3
+        }
+      ]
+    },
+    "dashboard": {
+      "as_of": "2026-12-13T09:00:00.000Z",
+      "local_date": "2026-12-13",
+      "next_session": {
+        "exercise_id": "bar-dip",
+        "name": "Bar dip",
+        "days_since_last": 7,
+        "last_value": 43,
+        "target_total": 44,
+        "per_set": [
+          9,
+          9,
+          9,
+          9,
+          8
+        ],
+        "reason_key": "ns.reason.last_plus_one",
+        "not_trained_yet": []
+      },
+      "insights": [
+        {
+          "kind": "new_pr",
+          "priority": 3,
+          "headline_key": "insight.new_pr.headline",
+          "detail_key": "insight.new_pr.detail",
+          "params": {
+            "exercise_id": null,
+            "exercise": null,
+            "days": null,
+            "last_value": null,
+            "count": 3,
+            "items": [
+              {
+                "exercise_id": "pull-up",
+                "exercise": "Pull-up",
+                "value": 30,
+                "local_date": "2026-12-10"
+              },
+              {
+                "exercise_id": "pistol-squat",
+                "exercise": "Pistol squat",
+                "value": 13,
+                "local_date": "2026-12-08"
+              },
+              {
+                "exercise_id": "bar-dip",
+                "exercise": "Bar dip",
+                "value": 43,
+                "local_date": "2026-12-06"
+              }
+            ],
+            "last4_per_week": null,
+            "prev4_per_week": null,
+            "longest_gap_days": null,
+            "longest_gap_from": null,
+            "longest_gap_to": null
+          },
+          "link": {
+            "route": "exercises",
+            "params": {}
+          }
+        },
+        {
+          "kind": "consistency",
+          "priority": 5,
+          "headline_key": "insight.consistency.headline_down",
+          "detail_key": "insight.consistency.detail",
+          "params": {
+            "exercise_id": null,
+            "exercise": null,
+            "days": null,
+            "last_value": null,
+            "count": null,
+            "items": null,
+            "last4_per_week": 2.0,
+            "prev4_per_week": 3.0,
+            "longest_gap_days": 7,
+            "longest_gap_from": "2026-11-14",
+            "longest_gap_to": "2026-11-21"
+          },
+          "link": {
+            "route": "history",
+            "params": {}
+          }
+        }
+      ],
+      "days_since": [
+        {
+          "exercise_id": "bar-dip",
+          "name": "Bar dip",
+          "days": 7,
+          "last_local_date": "2026-12-06",
+          "last_value": 43
+        },
+        {
+          "exercise_id": "pistol-squat",
+          "name": "Pistol squat",
+          "days": 5,
+          "last_local_date": "2026-12-08",
+          "last_value": 13
+        },
+        {
+          "exercise_id": "pull-up",
+          "name": "Pull-up",
+          "days": 3,
+          "last_local_date": "2026-12-10",
+          "last_value": 30
+        }
+      ],
+      "consistency": {
+        "last4_per_week": 2.0,
+        "prev4_per_week": 3.0,
+        "longest_gap_days": 7,
+        "longest_gap_from": "2026-11-14",
+        "longest_gap_to": "2026-11-21"
+      },
+      "weekly": [
+        {
+          "week": "2026-W39",
+          "monday": "2026-09-21",
+          "workouts": 0,
+          "complete": true
+        },
+        {
+          "week": "2026-W40",
+          "monday": "2026-09-28",
+          "workouts": 0,
+          "complete": true
+        },
+        {
+          "week": "2026-W41",
+          "monday": "2026-10-05",
+          "workouts": 2,
+          "complete": true
+        },
+        {
+          "week": "2026-W42",
+          "monday": "2026-10-12",
+          "workouts": 3,
+          "complete": true
+        },
+        {
+          "week": "2026-W43",
+          "monday": "2026-10-19",
+          "workouts": 3,
+          "complete": true
+        },
+        {
+          "week": "2026-W44",
+          "monday": "2026-10-26",
+          "workouts": 3,
+          "complete": true
+        },
+        {
+          "week": "2026-W45",
+          "monday": "2026-11-02",
+          "workouts": 3,
+          "complete": true
+        },
+        {
+          "week": "2026-W46",
+          "monday": "2026-11-09",
+          "workouts": 3,
+          "complete": true
+        },
+        {
+          "week": "2026-W47",
+          "monday": "2026-11-16",
+          "workouts": 1,
+          "complete": true
+        },
+        {
+          "week": "2026-W48",
+          "monday": "2026-11-23",
+          "workouts": 2,
+          "complete": true
+        },
+        {
+          "week": "2026-W49",
+          "monday": "2026-11-30",
+          "workouts": 2,
+          "complete": true
+        },
+        {
+          "week": "2026-W50",
+          "monday": "2026-12-07",
+          "workouts": 2,
+          "complete": false
+        }
+      ],
+      "first_run": {
+        "has_exercises": true,
+        "has_workouts": true,
+        "has_import": true
+      }
+    }
+  }
+}

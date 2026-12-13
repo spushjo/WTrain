@@ -1,0 +1,395 @@
+# 05 UX and design
+
+This document defines what the owner sees and does: the routes, the user flows, every screen with its states and copy, the design tokens, the component inventory with BEM blocks, the responsive rules, the themes, and the accessibility contract. The static mockups in `docs/mockups/` are built from these tokens and blocks and are the visual reference.
+
+Read this when you build or change any screen, component, block stylesheet, token or user-facing string, or when you write a component, Storybook or e2e test.
+
+## Design direction
+
+WTrain is a tool used standing up, between sets, often with sweaty hands, in a basement gym with bad signal. The design follows from that. Targets are large (at least 48 by 48 CSS pixels for anything used during a workout, 44 elsewhere). The number that matters on each screen is the biggest thing on it. Contrast is high in both themes. There is one accent colour, a burnt orange, and it marks the single primary action and the data series; everything else is ink on neutral surfaces. Status colours (positive green, caution amber, negative red) appear only with an icon or a word, never alone.
+
+Type uses two families, both self-hosted under the SIL Open Font License from `@fontsource`. Barlow Condensed SemiBold is the display face, used only for page titles, panel titles and the brand. Atkinson Hyperlegible Next is the body face for everything else, including every number, because its digits are unambiguous at a glance (the slashed zero and open 1 matter when reading "10" from arm's length). Numbers use tabular figures wherever they line up in columns.
+
+The look is flat and plain: panels are one level deep with a hairline border and no shadow; shadows exist only for overlays (dialogs, menus). The following patterns are excluded and REVIEW.md treats them as blocking: purple or multi-stop gradients, a cream or beige page background, Inter or Roboto as the only font, pill shapes on everything (the radius scale tops out at 10 px and `rounded-full` is rejected by `check-styles.mjs`), numbered section labels such as "01 / 02", monospace used for decoration, and cards nested inside cards. A coloured stripe down one side of a card is also out; the hero panel is marked by its content and its primary button, not by a border.
+
+## Information architecture
+
+The app has four top-level destinations, always visible: Today, History, Exercises and Settings. Logging a session is reached from Today (the hero "Start" button or "Resume") and is the only full-focus screen. Import is reached from the first-run checklist and from Settings, because it is used once or rarely.
+
+Every path is relative to the installation base path (06-architecture.md, "Serving the SPA under the base path"). Route names are the `name` values in `frontend/src/router/index.ts`; view components live in `frontend/src/pages/`. Every route except `login` requires a session; the router guard calls `GET /api/v1/auth/me` once per load and redirects to `login` with `?next=` on 401. Each successful answer is kept in `localStorage` under `wtrain.me`; when the call fails without a response (offline), the guard uses that copy and the app opens in its offline state, or shows the login screen's offline message when there is none. Logout and a 401 clear it. When `Me.must_change_password` or `!Me.setup_completed`, every route except `login` and `setup` redirects to `setup`; F-009 adds this redirect together with the `setup` route.
+
+| Path | Name | View component | Main endpoints | Feature |
+| --- | --- | --- | --- | --- |
+| `/login` | `login` | `LoginView.vue` | `POST /api/v1/auth/login` | F-008 |
+| `/setup` | `setup` | `SetupView.vue` | `PUT /api/v1/auth/password`, `PATCH /api/v1/profile` | F-009 |
+| `/` | `today` | `TodayView.vue` | `GET /api/v1/analytics/dashboard`, `GET /api/v1/workouts/active` | F-008 (placeholder), F-015, F-042 |
+| `/workouts/:id/log` | `log` | `LogView.vue` | `GET /api/v1/workouts/{id}`, `GET /api/v1/exercises/{id}/prefill`, `PUT /api/v1/sets/{id}` | F-015, F-016, F-017, F-018 |
+| `/workouts/:id` | `workout` | `WorkoutView.vue` | `GET /api/v1/workouts/{id}`, `GET /api/v1/workouts/{id}/summary`, `PATCH /api/v1/workouts/{id}` | F-019, F-045 |
+| `/history` | `history` | `HistoryView.vue` | `GET /api/v1/workouts` | F-011 (placeholder), F-046 |
+| `/exercises` | `exercises` | `ExercisesView.vue` | `GET /api/v1/exercises` | F-011 (placeholder), F-012 |
+| `/exercises/new` | `exercise-new` | `ExerciseFormView.vue` | `POST /api/v1/exercises` | F-012 |
+| `/exercises/:id` | `exercise` | `ExerciseProgressView.vue` | `GET /api/v1/analytics/exercises/{id}` | F-043 |
+| `/exercises/:id/edit` | `exercise-edit` | `ExerciseFormView.vue` | `PATCH /api/v1/exercises/{id}`, alias and merge endpoints | F-013, F-014 |
+| `/import` | `import` | `ImportView.vue` | `POST /api/v1/imports/preview`, `POST /api/v1/imports` | F-023 |
+| `/imports/:id` | `import-batch` | `ImportBatchView.vue` | `GET /api/v1/imports/{id}`, `GET /api/v1/imports/{id}/rows`, reinterpret, delete | F-023, F-024, F-025 |
+| `/settings` | `settings` | `SettingsView.vue` | `GET`/`PATCH /api/v1/profile`, `PUT /api/v1/auth/password` | F-009, F-011 |
+| `/settings/security` | `security` | `SecurityView.vue` | sessions and tokens endpoints | F-010 |
+| `/settings/data` | `data` | `DataView.vue` | `GET /api/v1/imports`, export endpoints, `GET /api/v1/backup` | F-023, F-026, F-050 |
+| `/:pathMatch(.*)*` | `not-found` | `NotFoundView.vue` | none | F-011 |
+
+A "placeholder" in the Feature column is a view with only the `h1` and the empty state "Coming soon." (`common.coming_soon`), registered so that navigation and redirects work before the owning feature replaces it. The navigation highlights Today for `today` and `log`, History for `history` and `workout`, Exercises for the three `exercise*` routes, and Settings for `settings`, `security`, `data`, `import` and `import-batch`.
+
+## User flows
+
+### First run
+
+```mermaid
+flowchart TD
+  A[Owner opens the URL printed by the installer] --> B[Login with owner and the generated password]
+  B --> C{must_change_password?}
+  C -- yes --> D[Setup step 1: choose a new password]
+  D --> E[Setup step 2: time zone and units]
+  C -- no --> F{setup_completed?}
+  F -- no --> E
+  F -- yes --> T[Today]
+  E --> G[PATCH profile with setup_completed true]
+  G --> T
+  T --> H{first_run flags}
+  H -- no workouts --> I[First-run checklist: import a spreadsheet or add an exercise]
+  I -- import --> J[Import flow]
+  I -- add exercise --> K[New exercise form]
+  J --> T
+  K --> T
+```
+
+### Log a session, including offline
+
+```mermaid
+flowchart TD
+  A[Today: hero shows Next exercise and per-set targets] --> B[Tap Start]
+  B --> C[Client makes UUIDv7 ids; PUT workout and workout exercise into the outbox]
+  C --> D[Log screen: stepper prefilled with the target for set 1]
+  D --> E[Adjust reps with the stepper; optional reps left in the tank]
+  E --> F[Tap Log set]
+  F --> G[PUT set into the outbox; row shows Saved or Waiting to sync]
+  G --> H[Rest timer starts from the exercise rest target]
+  H --> I{More planned sets?}
+  I -- yes --> D
+  I -- no --> J[Primary button becomes Finish; secondary Add another set]
+  J --> K[Finish: PATCH ended_at]
+  K --> L[Workout summary: change vs last time and new bests]
+  G -. offline .-> O[Banner: Offline, N sets waiting to sync]
+  O -. online again .-> P[Outbox replays PUTs in order; banner: Syncing, then gone]
+```
+
+### Import the spreadsheet
+
+```mermaid
+flowchart TD
+  A[Settings, Data or first-run checklist: Import] --> B[Choose file]
+  B --> C[POST imports/preview with default options]
+  C --> D{File-level error E-01, E-02, E-03, E-09?}
+  D -- yes --> B
+  D -- no --> E[Review: how to read Result, sides, time zone]
+  E --> F[Names: confirm or change each exercise name]
+  F --> G[Rows: new, duplicate, error, excluded; untick rows to skip]
+  G -- option changed --> C
+  G --> H[POST imports with plan_sha256]
+  H --> I{409 plan_changed?}
+  I -- yes --> C
+  I -- no --> J[Result: counts, link to the batch, Go to Today]
+```
+
+## Screens
+
+Every screen below lists its purpose, its layout at the two widths the mockups use (390 px phone, 1280 px desktop), its states and its exact en-US copy. Copy is stored in `internal/i18n/translation/en-US.json` (shared by Go and the frontend, which loads it through `frontend/src/i18n/index.ts`) under the keys shown in the right-hand column of each copy table; a key not listed here is named `<view>.<element>` after the view file. All dates are formatted with `Intl.DateTimeFormat('en-US')` in the profile time zone: short dates as `Dec 10`, long dates as `Sunday, December 13`, and times as `6:40 PM`. All counts use `Intl.NumberFormat('en-US')`. Rates use one decimal place.
+
+Four states apply to every data screen and are not repeated below. Loading: the layout renders with each panel's title and a `skeleton` block in place of its body; no spinner is shown for loads under 300 ms (the skeleton appears only after a 300 ms delay). Error: the panel body is replaced by the `error-state` block with the API envelope's message and a "Try again" button (`common.retry`) that refetches. Offline with cached data: TanStack Query serves the cached data and the `connection-banner` shows (see Log session). Offline without cached data: the error state with "You're offline and this hasn't been loaded before." (`common.offline_uncached`).
+
+### Login
+
+A single centred panel (max width 24 rem) with the WTrain wordmark, username and password fields, and a "Log in" primary button. No navigation. The password field has a "Show" toggle button. States: idle; submitting (button busy, fields disabled); invalid credentials (an inline `form-message--error` above the fields, focus moves to it); throttled (429, the message names the wait in whole seconds from `Retry-After`).
+
+| Element | Copy | Key |
+| --- | --- | --- |
+| Title | Log in to WTrain | `login.title` |
+| Fields | Username · Password | `login.username`, `login.password` |
+| Button | Log in | `login.submit` |
+| 401 | That username and password don't match. | `errors.invalid_credentials` |
+| 429 | Too many attempts. Try again in {seconds} seconds. | `errors.rate_limited` |
+
+### Setup
+
+A two-step form in the focused layout (no navigation). Step 1 appears only when `must_change_password`; step 2 always. The step indicator is text ("Step 1 of 2"), not numbered badges. Step 1 has current password, new password (at least 12 characters, shown as a live hint, not an error, until submit) and confirm. Step 2 has the time zone (a searchable select of IANA zones, preselected from `Intl.DateTimeFormat().resolvedOptions().timeZone`) and units (`segmented`: Metric, Imperial). Submitting step 2 sends `PATCH /api/v1/profile` with `time_zone`, `unit_system` and `setup_completed: true`, then navigates to Today.
+
+| Element | Copy | Key |
+| --- | --- | --- |
+| Step 1 title | Choose your own password | `setup.password_title` |
+| Step 1 hint | At least 12 characters. A short sentence works well. | `setup.password_hint` |
+| Step 2 title | Where and how you train | `setup.profile_title` |
+| Time zone help | Workouts are dated in this time zone. You can change it per workout later. | `setup.time_zone_help` |
+| Units | Metric (kg) · Imperial (lb) | `setup.units_metric`, `setup.units_imperial` |
+| Button | Continue · Start using WTrain | `setup.continue`, `setup.finish` |
+
+### Today
+
+Mockup: `docs/mockups/dashboard.html`. Data: `GET /api/v1/analytics/dashboard` with `as_of` omitted, and `GET /api/v1/workouts/active`.
+
+Phone layout, top to bottom: page header (eyebrow with the long date, title "Today"); the hero panel; "Since last trained"; "What changed"; "Workouts per week". Desktop: the hero and "Since last trained" in the wide column (7 of 12), "What changed" and "Workouts per week" in the narrow column (5 of 12).
+
+The hero panel shows `next_session`: title "Next: {name}", a meta line "{days} days since last time", the target total as the hero number with "reps in {n} sets", a reason line, the per-set targets as `target-sets`, and two buttons: "Start {name, lowercased}" (primary) and "Choose another" (secondary, opens the exercise picker dialog sorted by days since). When an active workout exists, the hero is replaced by "Workout in progress" with the exercise names, the start time and "Resume" (primary, to `log`). When `next_session` is null but exercises exist, the hero shows "Pick an exercise to start" with the picker.
+
+The reason line comes from `next_session.reason_key`:
+
+| `reason_key` | Copy | Key |
+| --- | --- | --- |
+| `ns.reason.last_plus_one` | Last time {last}. One more rep than that. | `ns.reason.last_plus_one` |
+| `ns.reason.best_of_last3` | Last time {last}. Matches your best of the last 3 sessions. | `ns.reason.best_of_last3` |
+| `ns.reason.reentry` | Last time {last}. It has been a while, so repeat it. | `ns.reason.reentry` |
+
+"Since last trained" lists `days_since` in the order the API returns (days descending): the name, a `badge--neutral` "next" on the suggested exercise, "Last: {short date}, {value} reps" (from `last_local_date` and `last_value`) and the days as a large number with the unit "days" ("day" for 1, "today" for 0). "All exercises" links to `exercises`. Exercises listed in `next_session.not_trained_yet` appear at the end with "Not trained yet" instead of a number.
+
+"What changed" renders `insights` (cards 2 to 5; card 1 is the hero) in the order returned, as `insight-list` items with an icon, a headline and a detail line, each a link built from `link.route` and `link.params`. Keys, parameters and copy per `kind` are in 03-analytics.md, "Insight cards". When no card qualifies, the panel is not rendered.
+
+"Workouts per week" is a bar chart of `weekly` (12 ISO weeks, oldest first): one bar per week, the current incomplete week drawn as an outlined bar, a hairline grid, the y axis in whole workouts, x labels on every other week. The note below the chart reads "This week so far: {n}. The outlined bar is a week that isn't over yet." "Show as table" toggles a `data-table` with Week (`Week of Dec 7`) and Workouts.
+
+First run. When `first_run.has_workouts` is false the hero and the analytics panels are replaced by a checklist panel titled "Get started" with three rows: "Import your training spreadsheet" (to `import`; ticked when `has_import`), "Add an exercise" (to `exercise-new`; ticked when `has_exercises`), "Log your first workout" (to the exercise picker; disabled until an exercise exists). Each row is a link with a status word ("Done" or "To do"), not a coloured dot.
+
+| Element | Copy | Key |
+| --- | --- | --- |
+| Hero title | Next: {name} | `today.next_title` |
+| Hero meta | {days} days since last time | `today.days_since_meta` |
+| Hero label | Target for today | `today.target_label` |
+| Hero unit | reps in {sets} sets | `today.target_unit` |
+| Buttons | Start {name} · Choose another | `today.start`, `today.choose_another` |
+| Resume title | Workout in progress | `today.active_title` |
+| Resume meta | Started {time} · {exercises} | `today.active_meta` |
+| Resume button | Resume | `today.resume` |
+| Since title | Since last trained | `today.since_title` |
+| Since row | Last: {date}, {value} reps | `today.since_last` |
+| Not trained | Not trained yet | `today.not_trained` |
+| Changed title | What changed | `today.changed_title` |
+| Weekly title | Workouts per week | `today.weekly_title` |
+| Weekly note | This week so far: {n}. The outlined bar is a week that isn't over yet. | `today.weekly_note` |
+| Checklist | Get started · Import your training spreadsheet · Add an exercise · Log your first workout | `today.checklist_*` |
+
+### Log session
+
+Mockups: `docs/mockups/log-session.html` and `docs/mockups/log-session-offline.html`. This is the focused layout: the main column is at most 36 rem wide on every screen size, and the primary action is pinned to the bottom of the viewport on phones (`action-bar`) and sits in the flow on desktop.
+
+The page header has the eyebrow "Workout · target {total} reps", the exercise name as title and a "Finish" ghost button. When the workout has more than one exercise, a `segmented` row under the header switches between them, and an "Add exercise" button in the header menu opens the exercise picker.
+
+The set list shows every planned set (`Prefill.sets`, `default_sets` rows): logged sets with their value and a check icon (accessible text "Saved"), a set still in the outbox with the word "Waiting to sync" in caution colour, the current set highlighted with the accent wash and "Now", and upcoming sets with their target in muted weight. Tapping a logged set opens it in the stepper for correction (a second `PUT` with the same id).
+
+The stepper shows the value for the current set, prefilled from `Prefill.sets[position]`; minus and plus change it by 1 (by 5 seconds for timed exercises, by 2.5 kg or 5 lb for load). It also accepts typing: focusing the value selects it and a numeric keypad opens (`inputmode="numeric"`). The label reads "Set {n} reps" with the hint "Last time {total} in total". For `load_mode = external` a second stepper "Load" follows; for unilateral exercises a `segmented` "Each side · Left · Right" precedes it, default "Each side". "Reps left in the tank (optional)" is a `segmented` with Skip, 0, 1, 2, 3, 4+ (stored as `rir` null, 0–4; "4+" stores 4); Skip is selected by default and the choice resets after each set.
+
+The rest timer appears after the first logged set and counts down from `Prefill.rest_target_s`, with "+30 s" and "Skip". At zero it switches to `rest-timer--done`, reads "Rest over", and calls `navigator.vibrate(200)` where available. The timer is advisory: logging is never blocked by it. Its time is not announced every second (`aria-live="off"`); "Rest over" is announced once through the app's polite live region.
+
+The primary button reads "Log set {n} · {value} reps". After the last planned set it reads "Finish {name}" and a secondary button "Add another set" appears. Finishing sends `PATCH /api/v1/workouts/{id}` with `ended_at` and navigates to `workout`.
+
+Offline. When `navigator.onLine` is false or the last request failed with a network error, the `connection-banner--offline` shows under the header: "Offline — {n} sets waiting to sync. Keep logging; nothing is lost." When connectivity returns, it switches to `connection-banner--syncing` "Syncing {n} sets…" and disappears when the outbox is empty. If a replayed request fails with a 4xx other than those ADR-0007 handles itself (401, 403 `csrf_failed`, 404 on a `DELETE`), the banner becomes an error: "{n} sets couldn't be saved. Review" with a link to the workout, and the affected rows show "Not saved" with a "Retry" action (F-031).
+
+| Element | Copy | Key |
+| --- | --- | --- |
+| Eyebrow | Workout · target {total} reps | `log.eyebrow` |
+| Finish | Finish | `log.finish` |
+| Set status | Saved · Waiting to sync · Now · Not saved | `log.status_saved`, `log.status_pending`, `log.status_now`, `log.status_failed` |
+| Stepper label | Set {n} reps | `log.stepper_label` |
+| Stepper hint | Last time {total} in total | `log.stepper_hint` |
+| Stepper buttons (accessible names) | One rep fewer · One rep more | `log.decrement`, `log.increment` |
+| RIR legend | Reps left in the tank (optional) | `log.rir_legend` |
+| Timer | Rest after set {n} · +30 s · Skip · Rest over | `log.rest_label`, `log.rest_add`, `log.rest_skip`, `log.rest_done` |
+| Primary | Log set {n} · {value} reps · Finish {name} | `log.log_set`, `log.finish_exercise` |
+| Secondary | Add another set | `log.add_set` |
+| Offline | Offline — {n} sets waiting to sync. Keep logging; nothing is lost. | `sync.offline` |
+| Syncing | Syncing {n} sets… | `sync.syncing` |
+| Failed | {n} sets couldn't be saved. Review | `sync.failed` |
+
+Plural forms ("1 set", "{n} sets") use vue-i18n pluralization in every key that takes `{n}`.
+
+### Workout
+
+Shows one workout: the date and time in the workout's own time zone (with the zone name when it differs from the profile's), each exercise with its sets, the notes and the bodyweight. After finishing, it opens with the summary panel on top: for each exercise "{value} reps, {delta} vs last time" and a "New best" badge when `is_pr` (`WorkoutSummaryReport`). "Edit" switches the sets to steppers and exposes notes, bodyweight and the start time (the time zone of a workout is fixed when it is created); "Delete workout" asks for confirmation in a dialog ("Delete this workout? Its sets are deleted too. This can't be undone."). Imported workouts show "Imported from {file_name}, row {row_number}" and their aggregate rows as "{sets} sets · {total} reps in total" (no per-set detail).
+
+### History
+
+A reverse-chronological list of workouts (`GET /api/v1/workouts`, 30 per page, "Load more" button, no infinite scroll), grouped by month with the month as a sticky subheading. Each row: the date, the exercise names, and each exercise's total. A filter row above the list has an exercise select and a date range; filters are reflected in the query string. Empty: "No workouts yet. Your logged and imported workouts appear here." with links to Import and to Today.
+
+### Exercises
+
+The catalogue: a list sorted by name with, for each exercise, the days since last trained, the session count, and the laterality and measure in words ("One side at a time · reps"). "New exercise" is the primary header action. "Show archived" toggles `include_archived`. Empty: "No exercises yet." with "New exercise" (F-012) and "Import a spreadsheet" (F-023, which creates the `import` route). `session_count` and `last_trained_local_date` are 0 and null until F-022 writes the first workouts.
+
+### Exercise progress
+
+Mockup: `docs/mockups/exercise-progress.html`. Data: `GET /api/v1/analytics/exercises/{id}`.
+
+The header shows the breadcrumb eyebrow "Exercises", the name, a meta line ("Both arms · counted in reps · {n} sessions since {first date}"; unilateral reads "Per side") and "Edit". Under it, `stat-grid` with four stats: Best session (value and date), Last session (value and "+{d} vs previous" in positive colour, "{d} vs previous" in negative colour when below, "Same as previous" when equal), Days since (number and last date), Typical change (`trend.slope_per_week` with sign, unit "a week", and the reliability word; when `trend.shown` is false the stat reads "Not enough data" with the detail "Needs 4 sessions over 3 weeks").
+
+The "Session totals" panel holds the chart and the trend note. The chart is a single-series line of `series` values by local date: a 2 px accent line, 8 px dots ringed in the surface colour, hollow larger dots for PRs, a shaded band for each long gap (≥ 14 days), a hairline horizontal grid at steps of 5, month ticks on the x axis, and only the last point labelled with its value. A one-line legend above explains the three marks; there is no legend box. Each dot has a hover and focus tooltip ("{date}: {value} reps (new best)"). The SVG has a `<title>` summarising the range, and "Show as table" toggles the same data as the Sessions table. Phone and desktop use two SVG viewBoxes (340 by 220 and 520 by 260), switched by CSS at the `md` breakpoint, so that axis text renders at its token size. The trend note below reads the generated copy of 03-analytics.md, "Trend", with the reliability badge and its explanation.
+
+"Sessions" is a `data-table` of every session, newest last: Date, Sets, Total reps, Change, Note ("First session", "New best", "After {n}-day break"); a row after a long gap has the sunken background. The narrow column holds "Next time" (target, reason line, per-set targets) and "Breaks" (the gap-effect lines of 03-analytics.md, "Gap effect").
+
+Empty: an exercise with no sessions shows the header, "No sessions yet" in place of the stats, and a "Log it now" button.
+
+### Exercise form
+
+Fields: Name (required, unique, 1–80 characters after trimming, 01-domain-model.md); "How is it done?" `segmented` Both sides together · One side at a time; "What do you count?" `segmented` Reps · Time; "Weight" `segmented` Bodyweight (added weight optional) · External weight; Default sets (stepper, 1–20, default 5); Rest between sets (stepper in 15-second steps, 0–15:00, default 2:00). The edit form adds "Other names" (aliases: a list with remove buttons and an "Add another name" field), "Merge into another exercise" (a dialog that names exactly what moves: "{n} workouts and {m} other names move to {target}. {source} is removed."), and "Archive". A 409 on the name shows "You already have an exercise called {name}." under the field.
+
+### Import
+
+The flow of "Import the spreadsheet" above as a single page with three sections that appear in order: File, Review, Result. File is a `file-drop` area with a "Choose file" button and the hint "Excel (.xlsx) or CSV, up to 5 MB". After the preview returns, Review shows three panels.
+
+"How to read the file" shows the options as plain questions, each with the current answer and the effect spelled out with numbers from the file: "Result is the total of all sets (a row with 5 sets and Result 18 means 18 reps in all)" versus "Result is reps in each set (5 × 18 = 90 reps)" versus "Result is the best set"; "For one-sided exercises, Result counts one side (default) / both sides together"; "Times in the file are in {zone}" with a select. Changing any answer re-runs the preview.
+
+"Exercise names" lists each distinct raw name with its row count and its resolution: an existing exercise, or a suggested new exercise (editable name, laterality, measure). Giving two raw names the same new name records them as one exercise (02-import-export.md, R-04). The three aliases in the snapshot (02-import-export.md, "Aliases") appear here as suggestions the owner confirms.
+
+"Rows" is a `data-table` with Row, Date and time, Exercise, Sets, Result and Status (New, Already imported, Error with the message, Excluded), with a checkbox per row for `exclude_rows`; warnings show their W-code message under the row. Totals above the table: "{new} new workouts, {dup} already imported, {err} with errors". The primary button "Import {new} workouts" is disabled while any name is unresolved (E-07) and reads "Nothing new to import" when `new` is 0.
+
+Result shows the created counts, a link to the batch, and "Go to Today". File-level errors (E-01, E-02, E-03, E-09) appear under the file drop with their 02 copy and keep the file section active.
+
+### Import batch
+
+The batch's file name, import time, options and report, the paginated rows with their status, and two actions: "Change how this file is read" (the same option questions; submitting calls reinterpret and shows "Updated {n} workouts") and "Delete this import" (dialog: "Delete this import? {n} workouts from {file_name} are deleted. Workouts you logged yourself are not affected.").
+
+### Settings, Security, Data
+
+Settings has the profile (time zone, units, theme `segmented` System · Light · Dark, language select with the one shipped locale) and "Change password". Theme changes apply immediately by setting `data-theme` on `<html>` and are saved with `PATCH /api/v1/profile`; `system` follows `prefers-color-scheme`. Security lists sessions ("This device" first, then user agent, last seen; "Log out" each) and API tokens (name, scopes, prefix `wtr_xxxx…`, last used; "Revoke"); creating a token shows the plaintext once in a read-only field with "Copy" and the warning "Copy it now. You won't see it again." Data has "Import a spreadsheet", the list of past imports, "Download all sets (CSV)", "Download everything (JSON)" and "Download a backup (SQLite)" with one-line explanations of each.
+
+### Not found
+
+Title "Page not found", text "There's nothing at this address.", link "Go to Today".
+
+## Design tokens
+
+`frontend/src/styles/tokens.css` is the only file that may contain raw colour values (ADR-0006). It starts as a verbatim copy of `docs/mockups/src/styles/tokens.css`. The tables below mirror it; `make spec-check` fails if a value here differs from the file.
+
+### Colour
+
+Each colour token is defined as a raw variable `--wt-<name>` per theme and exposed to Tailwind as `--color-<name>` in `@theme inline`, which makes utilities such as `bg-surface` and `text-muted` available to `@apply`. Contrast ratios were computed for every text token against `surface` and `bg` in both themes and are at least 4.5:1, except that `accent` text on `sunken` in the light theme is 4.30:1 and is therefore not used; `control` meets 3:1 against `surface` and `bg` in both themes (WCAG 1.4.11, input borders), and `focus` meets it with margin (5.5:1 light, 8.2:1 dark). `line` is decorative only (hairlines between rows that are also separated by spacing) and is never the sole boundary of a control.
+
+| Token | Light | Dark | Use |
+| --- | --- | --- | --- |
+| `--wt-bg` | `#f2f3f5` | `#0d0f11` | Page background |
+| `--wt-surface` | `#fff` | `#16191c` | Panels, nav, action bar |
+| `--wt-sunken` | `#e8eaed` | `#1e2226` | Inactive segments, target cells, gap rows and bands |
+| `--wt-ink` | `#14171a` | `#eceef0` | Body text and numbers |
+| `--wt-muted` | `#555d66` | `#a1a9b2` | Secondary text, labels, axis text |
+| `--wt-line` | `#d5d9de` | `#2e343a` | Hairlines, panel borders, chart grid |
+| `--wt-control` | `#7b848d` | `#6b747d` | Borders of inputs and secondary buttons |
+| `--wt-accent` | `#c2410c` | `#f06a2e` | Primary button fill, data series, links, active nav icon |
+| `--wt-accent-strong` | `#9a3412` | `#ff9a68` | Primary hover, "Now" status, accent text on wash |
+| `--wt-accent-ink` | `#fff` | `#1a0b03` | Text on accent fills |
+| `--wt-accent-wash` | `#fbe9e1` | `#3a1d10` | Current set highlight, "next" badge |
+| `--wt-positive` | `#16794a` | `#3db27b` | Saved check, positive change |
+| `--wt-caution` | `#94580a` | `#e5a93d` | Waiting to sync, tentative badge, offline banner |
+| `--wt-negative` | `#b42318` | `#ff6b61` | Errors, negative change |
+| `--wt-focus` | `#1f5fbf` | `#7fb2ff` | Focus ring |
+| `--wt-overlay` | `rgb(20 23 26 / 48%)` | `rgb(0 0 0 / 64%)` | Dialog backdrop |
+| `--wt-shadow-color` | `rgb(20 23 26 / 16%)` | `rgb(0 0 0 / 50%)` | Overlay shadows only |
+
+### Type, space, shape
+
+| Token | Value | Use |
+| --- | --- | --- |
+| `--font-display` | Barlow Condensed (600), fallback Arial Narrow | Page, panel and brand titles only |
+| `--font-body` | Atkinson Hyperlegible Next (400, 700), fallback Segoe UI, system-ui | Everything else, including numbers |
+| `--text-xs` | 0.8125rem / 1.25rem | Axis labels, captions |
+| `--text-sm` | 0.875rem / 1.25rem | Labels, meta lines, table cells |
+| `--text-base` | 1rem / 1.5rem | Body |
+| `--text-lg` | 1.125rem / 1.625rem | Emphasised body, list names |
+| `--text-xl` | 1.375rem / 1.75rem | Panel titles |
+| `--text-2xl` | 1.75rem / 2rem | Stat values, days in since-list |
+| `--text-3xl` | 2.5rem / 2.75rem | Page titles, stepper value |
+| `--text-hero` | 3.5rem / 3.75rem | The one hero number per screen |
+| `--font-weight-regular` / `semibold` / `bold` | 400 / 600 / 700 | |
+| `--tracking-label` | 0.02em | Uppercase-free small labels |
+| `--radius-sm` / `md` / `lg` | 4px / 6px / 10px | Badges and bars / controls / panels |
+| `--spacing` | 0.25rem | The spacing unit; `p-4` is 1rem |
+| `--breakpoint-md` | 48rem | Wide chart variant, two-up stat grid becomes four-up |
+| `--breakpoint-lg` | 64rem | Side navigation, two-column layout |
+| `--ease-out` | cubic-bezier(0.2, 0, 0, 1) | All transitions (150 ms), disabled under `prefers-reduced-motion` |
+| `--shadow-raised` / `--shadow-overlay` | see tokens.css | Menus / dialogs only |
+
+Every namespace is reset with `initial` before the tokens are declared, so a utility that is not a token (`bg-red-500`, `shadow-xl`, `font-mono`, `rounded-full` excepted as noted) fails the build with "Cannot apply unknown utility class".
+
+## Components and BEM blocks
+
+Templates use BEM class names only; each block's rules live in `frontend/src/styles/blocks/<block>.css` inside `@layer components` and compose token utilities with `@apply` (ADR-0006). A Vue component renders one block (its root element carries the block class) and may use other blocks only through their components. Modifiers are toggled with object syntax in `:class` (`{ 'button--busy': busy }`), never by concatenating strings, so `check-styles.mjs` can see every class.
+
+The first table is the blocks proven in the mockups; their CSS is copied from `docs/mockups/src/styles/blocks/` by F-005. The second table lists the blocks the app needs that the mockups do not show, with the feature that creates each.
+
+| Block | Elements and modifiers | Component | Used on |
+| --- | --- | --- | --- |
+| `app-shell` | `__main`, `__main--focused`, `__columns`, `__column--wide`, `__column--narrow` | `AppShell.vue` | Every signed-in route |
+| `nav-bar` | `__brand`, `__item`, `__item--active`, `__icon` | `NavBar.vue` | Bottom bar under `lg`, side bar from `lg` |
+| `page-header` | `__eyebrow`, `__title`, `__meta`, `__actions`, `--compact` | `PageHeader.vue` | Every screen |
+| `panel` | `__header`, `__title`, `__meta`, `__link`, `__body`, `__footer`, `--hero`, `--flush` | `AppPanel.vue` | Every grouped section |
+| `button` | `--primary`, `--secondary`, `--ghost`, `--large`, `--block`, `--busy` | `AppButton.vue` | Everywhere |
+| `badge` | `--neutral`, `--pr`, `--tentative`, `--established` | `AppBadge.vue` | "next", "New best", trend reliability |
+| `stat` | `__label`, `__value`, `__unit`, `__delta`, `__delta--positive`, `__delta--negative`, `--hero` | `StatValue.vue` | Hero target, exercise stats |
+| `stat-grid` | none | `StatGrid.vue` | Exercise progress header |
+| `target-sets` | `__set`, `__index`, `__reps` | `TargetSets.vue` | Hero, Next time |
+| `since-list` | `__item`, `__item--next`, `__name`, `__last`, `__days`, `__days-unit` | `SinceList.vue` | Today |
+| `insight-list` | `__item`, `__item--pr`, `__item--trend-down`, `__icon`, `__text`, `__headline`, `__detail` | `InsightList.vue` | Today, Breaks |
+| `week-bars` | `__svg`, `__grid`, `__axis`, `__bar`, `__bar--incomplete`, `__value`, `__note` | `WeekBars.vue` | Today |
+| `chart` | `__legend`, `__key`, `__swatch`, `__swatch--pr`, `__swatch--gap`, `__svg`, `__svg--narrow`, `__svg--wide`, `__grid`, `__axis`, `__gap`, `__line`, `__dot`, `__dot--pr`, `__label` | `ProgressChart.vue` | Exercise progress |
+| `trend-note` | `__text`, `__meta` | `TrendNote.vue` | Exercise progress |
+| `data-table` | `__head`, `__head--numeric`, `__row`, `__row--gap`, `__cell`, `__cell--numeric`, `__cell--date` | `DataTable.vue` | Sessions, import rows, chart table views |
+| `set-list` | `__item`, `__item--current`, `__item--pending`, `__item--upcoming`, `__index`, `__value`, `__unit`, `__status`, `__icon` | `SetList.vue` | Log session |
+| `stepper` | `__label`, `__target`, `__control`, `__button`, `__value`, `__unit`, `--compact` | `NumberStepper.vue` | Log session, workout edit, exercise form |
+| `segmented` | `__legend`, `__options`, `__option`, `__option--selected` | `SegmentedControl.vue` | RIR, side, units, theme, exercise form |
+| `rest-timer` | `__label`, `__time`, `__actions`, `__button`, `--done` | `RestTimer.vue` | Log session |
+| `action-bar` | `__secondary` | `ActionBar.vue` | Log session |
+| `connection-banner` | `__icon`, `--offline`, `--syncing` | `ConnectionBanner.vue` | Every signed-in route |
+| `visually-hidden` | none | used directly | Text for screen readers only |
+
+| Block | Purpose | Component | Feature |
+| --- | --- | --- | --- |
+| `form-field` | Label, control slot, hint, error message; `--invalid` | `FormField.vue` | F-008 |
+| `text-input` | Text, password and search inputs; `--invalid` | `TextInput.vue` | F-008 |
+| `select-input` | Native select styled to tokens, and the searchable time-zone combobox (Reka UI `Combobox`) | `SelectInput.vue`, `TimeZoneSelect.vue` | F-009 |
+| `form-message` | Inline form-level message; `--error`, `--success` | `FormMessage.vue` | F-008 |
+| `skeleton` | Loading placeholder lines and blocks; `--line`, `--block` | `AppSkeleton.vue` | F-011 |
+| `error-state` | Panel-body error with retry | `ErrorState.vue` | F-011 |
+| `empty-state` | Panel-body empty message with actions | `EmptyState.vue` | F-012 |
+| `dialog` | Modal dialog (Reka UI `Dialog`): `__overlay`, `__content`, `__title`, `__body`, `__actions` | `AppDialog.vue` | F-012 |
+| `toast` | Short confirmation after an action, `role="status"`; `--error` | `AppToast.vue` | F-011 |
+| `checklist` | First-run checklist rows with status words | `FirstRunChecklist.vue` | F-042 |
+| `exercise-picker` | Dialog list of exercises sorted by days since | `ExercisePicker.vue` | F-015 |
+| `file-drop` | File chooser with drag and drop | `FileDrop.vue` | F-023 |
+| `option-question` | One import option as a question with radio answers and the worked effect | `OptionQuestion.vue` | F-023 |
+| `alias-resolver` | One raw name with its resolution controls | `AliasResolver.vue` | F-023 |
+| `workout-list` | History rows grouped by month | `WorkoutList.vue` | F-046 |
+| `token-list` | API tokens and sessions with revoke | `TokenList.vue` | F-010 |
+
+Every component has a Storybook story per state (default, loading, empty, error, and each modifier), run as browser tests with the a11y addon (07-testing-strategy.md).
+
+## Responsive rules
+
+There are two breakpoints. Under `md` (48 rem) the layout is a single column with 16 px side padding, the bottom navigation bar is fixed, and `app-shell__main` has 112 px bottom padding so content clears the bar (or the action bar on the log screen, which replaces the navigation there). From `md`, the stat grid becomes four columns and the progress chart switches to its wide SVG. From `lg` (64 rem), the navigation becomes a 240 px side bar, the page uses a 12-column grid with the wide (7) and narrow (5) columns, and the action bar sits in the flow. The focused layout (Log session, Setup) is at most 36 rem wide at every size. Content never scrolls horizontally at 320 px; tables wider than the screen scroll inside their panel with the first column sticky. Text sizes do not change between breakpoints.
+
+## Themes
+
+Light is the default. `data-theme="light"` or `"dark"` on `<html>` selects the raw variables; `theme = system` sets the attribute from `matchMedia('(prefers-color-scheme: dark)')` and follows its changes. An inline script in `index.html` sets the attribute from `localStorage['wtrain.theme']` before first paint so there is no flash; the composable `useTheme` keeps `localStorage`, the attribute and the profile in step. The dark theme is its own palette, not an inversion: the accent is lighter (`#f06a2e`) so it keeps 4.5:1 on the dark surface, and the rest timer, which is an inverse element, swaps to a light surface. Charts read their colours from CSS variables, so a theme change needs no re-render.
+
+## Accessibility
+
+The target is WCAG 2.2 level AA, checked by axe in Storybook tests and in every e2e journey (`@axe-core/playwright`, zero violations allowed) and by the manual checks below before a release.
+
+Structure. Each view has one `h1` (the page title); panel titles are `h2`. Landmarks: `nav` (labelled "Main"), `main` (with `id="main"` and a "Skip to content" link as the first focusable element), and `header` per page. Route changes move focus to the `h1` and announce the new title through a polite live region in `AppShell.vue`.
+
+Keyboard. Everything is reachable and operable with the keyboard in a logical order. The stepper value is a `role="spinbutton"` with `aria-valuenow`, `aria-valuemin`, `aria-valuemax` and `aria-valuetext` ("9 reps"); Arrow Up and Down change it by one step, Page Up and Down by five, Home and End jump to the bounds, and typing digits replaces the value. `segmented` controls are radio groups (Reka UI `RadioGroup`): Tab enters the group, arrows move the selection. Dialogs trap focus, close on Escape and return focus to the control that opened them. The focus ring is a 2 px `focus` outline with a 2 px offset, visible in both themes, and never removed.
+
+Target size. At least 24 by 24 CSS pixels everywhere (WCAG 2.5.8), and 48 by 48 for the stepper buttons, set rows, segmented options and primary actions on the log screen.
+
+Colour and text. Status is never conveyed by colour alone: saved sets have an icon and text, "Waiting to sync" is a word, chart PR points are hollow and larger as well as labelled in tooltips and the table. Text resizes to 200 % without loss; the layout reflows at 320 px (WCAG 1.4.10). Motion is limited to 150 ms transitions and is removed under `prefers-reduced-motion`.
+
+Charts. Each SVG has `role="img"` and a `<title>` that states the range and the change in words. Every chart has a "Show as table" toggle with the same data. Dots are focusable only when the chart has fewer than 60 points; beyond that the table is the accessible path.
+
+Screen reader copy. Icons are `aria-hidden` unless they are the only content of a button, in which case the button has an accessible name (the stepper's "One rep fewer" and "One rep more"). Live updates (set saved, sync state, rest over) go through one polite live region; errors that block a form go through an assertive one and also move focus to the form message.
+
+Manual release checks, recorded in the release PR: VoiceOver on iOS Safari logs a full session; NVDA with Firefox completes the import; keyboard only completes first-run, import and logging; 200 % zoom and 320 px width on Today and Exercise progress.
+
+## The mockups
+
+`docs/mockups/` holds four static pages generated by `build_mockups.py` from `tools/reference/expected/reference.json`, so every number on them is computed, not typed: `dashboard.html` (Today), `exercise-progress.html` (Pull-up), `log-session.html` and `log-session-offline.html` (Bar dip, set 3 of 5). Append `?theme=dark` for the dark theme. `npm run build` in that folder regenerates the pages and `dist/app.css` with the real Tailwind build; `npm run lint:css` runs Stylelint and `check-styles.mjs`. Screenshots at 390 and 1280 px in both themes are in `docs/mockups/screenshots/` and were reviewed for layout faults and the excluded patterns listed under "Design direction". The mockups are references for layout, hierarchy and copy; where this document and a mockup disagree, this document wins and the mockup is fixed.

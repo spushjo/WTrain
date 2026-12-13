@@ -1,0 +1,31 @@
+@layer components {
+  .since-list {
+    @apply m-0 flex list-none flex-col p-0;
+  }
+
+  .since-list__item {
+    @apply flex min-h-12 items-center justify-between gap-3 border-b border-line py-2 last:border-b-0;
+  }
+
+  .since-list__name {
+    @apply font-bold text-ink;
+  }
+
+  .since-list__last {
+    @apply block text-sm text-muted;
+  }
+
+  .since-list__days {
+    @apply text-right text-xl font-bold text-ink tabular-nums;
+  }
+
+  .since-list__days-unit {
+    @apply ml-1 text-sm font-regular text-muted;
+  }
+
+  .since-list__item--next .since-list__name::after {
+    @apply ml-2 rounded-sm bg-accent-wash px-1.5 py-0.5 text-xs font-bold text-accent-strong;
+
+    content: "next";
+  }
+}
