@@ -22,11 +22,11 @@ Every path is relative to the installation base path (06-architecture.md, "Servi
 | --- | --- | --- | --- | --- |
 | `/login` | `login` | `LoginView.vue` | `POST /api/v1/auth/login` | F-008 |
 | `/setup` | `setup` | `SetupView.vue` | `PUT /api/v1/auth/password`, `PATCH /api/v1/profile` | F-009 |
-| `/` | `today` | `TodayView.vue` | `GET /api/v1/analytics/dashboard`, `GET /api/v1/workouts/active` | F-042 |
+| `/` | `today` | `TodayView.vue` | `GET /api/v1/analytics/dashboard`, `GET /api/v1/workouts/active` | F-008 (placeholder), F-015, F-042 |
 | `/workouts/:id/log` | `log` | `LogView.vue` | `GET /api/v1/workouts/{id}`, `GET /api/v1/exercises/{id}/prefill`, `PUT /api/v1/sets/{id}` | F-015, F-016, F-017, F-018 |
 | `/workouts/:id` | `workout` | `WorkoutView.vue` | `GET /api/v1/workouts/{id}`, `GET /api/v1/workouts/{id}/summary`, `PATCH /api/v1/workouts/{id}` | F-019, F-045 |
-| `/history` | `history` | `HistoryView.vue` | `GET /api/v1/workouts` | F-046 |
-| `/exercises` | `exercises` | `ExercisesView.vue` | `GET /api/v1/exercises` | F-012 |
+| `/history` | `history` | `HistoryView.vue` | `GET /api/v1/workouts` | F-011 (placeholder), F-046 |
+| `/exercises` | `exercises` | `ExercisesView.vue` | `GET /api/v1/exercises` | F-011 (placeholder), F-012 |
 | `/exercises/new` | `exercise-new` | `ExerciseFormView.vue` | `POST /api/v1/exercises` | F-012 |
 | `/exercises/:id` | `exercise` | `ExerciseProgressView.vue` | `GET /api/v1/analytics/exercises/{id}` | F-043 |
 | `/exercises/:id/edit` | `exercise-edit` | `ExerciseFormView.vue` | `PATCH /api/v1/exercises/{id}`, alias and merge endpoints | F-013, F-014 |
@@ -34,10 +34,10 @@ Every path is relative to the installation base path (06-architecture.md, "Servi
 | `/imports/:id` | `import-batch` | `ImportBatchView.vue` | `GET /api/v1/imports/{id}`, `GET /api/v1/imports/{id}/rows`, reinterpret, delete | F-023, F-024, F-025 |
 | `/settings` | `settings` | `SettingsView.vue` | `GET`/`PATCH /api/v1/profile`, `PUT /api/v1/auth/password` | F-009, F-011 |
 | `/settings/security` | `security` | `SecurityView.vue` | sessions and tokens endpoints | F-010 |
-| `/settings/data` | `data` | `DataView.vue` | `GET /api/v1/imports`, export endpoints, `GET /api/v1/backup` | F-026, F-050 |
+| `/settings/data` | `data` | `DataView.vue` | `GET /api/v1/imports`, export endpoints, `GET /api/v1/backup` | F-023, F-026, F-050 |
 | `/:pathMatch(.*)*` | `not-found` | `NotFoundView.vue` | none | F-011 |
 
-The navigation highlights Today for `today` and `log`, History for `history` and `workout`, Exercises for the three `exercise*` routes, and Settings for `settings`, `security`, `data`, `import` and `import-batch`.
+A "placeholder" in the Feature column is a view with only the `h1` and the empty state "Coming soon." (`common.coming_soon`), registered so that navigation and redirects work before the owning feature replaces it. The navigation highlights Today for `today` and `log`, History for `history` and `workout`, Exercises for the three `exercise*` routes, and Settings for `settings`, `security`, `data`, `import` and `import-batch`.
 
 ## User flows
 

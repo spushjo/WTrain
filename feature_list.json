@@ -37,6 +37,11 @@
           "given": "a built binary",
           "when": "`wtrain version` runs",
           "then": "it prints the version, the commit and the schema version on one line and exits 0"
+        },
+        {
+          "given": "a running server",
+          "when": "`wtrain healthcheck` runs with the same environment",
+          "then": "it requests `/healthz` under the base path and exits 0; with the server stopped it exits 1"
         }
       ],
       "tests_first": [
@@ -44,6 +49,11 @@
           "layer": "go-unit",
           "file": "internal/config/config_test.go",
           "name": "TestLoad/base_path_must_start_and_end_with_slash"
+        },
+        {
+          "layer": "go-unit",
+          "file": "main_test.go",
+          "name": "TestHealthcheckCommand/exit_code_follows_server"
         },
         {
           "layer": "migration",
@@ -557,7 +567,7 @@
         {
           "given": "the Settings screen after setup",
           "when": "the owner changes units to Imperial",
-          "then": "`PATCH /api/v1/profile` stores `unit_system = imperial` and loads display in lb"
+          "then": "`PATCH /api/v1/profile` stores `unit_system = imperial` and `GET /api/v1/profile` returns it"
         }
       ],
       "tests_first": [
@@ -579,7 +589,7 @@
         {
           "layer": "e2e",
           "file": "frontend/e2e/first-run.spec.ts",
-          "name": "log in, change password, choose zone and units, see the checklist"
+          "name": "log in, change password, choose zone and units, land on Today"
         }
       ],
       "spec_refs": [
@@ -956,55 +966,6 @@
       "passes": false
     },
     {
-      "id": "F-014",
-      "title": "Merge two exercises",
-      "milestone": "M2",
-      "depends_on": [
-        "F-013"
-      ],
-      "user_story": "As the owner, I want to merge an exercise that was created twice into the right one, so that its history is in one place and future imports map to it.",
-      "acceptance": [
-        {
-          "given": "`Pull-up` with 9 sessions and `Pullup` with 2 sessions, both bilateral reps",
-          "when": "the client sends `POST /api/v1/exercises/{id}/merge` on `Pullup` with `into_exercise_id` of `Pull-up`",
-          "then": "the response is 200 `MergeResult` with `moved_sessions = 2`; `Pull-up` has 11 sessions and aliases `pullup` (source `merge`); `Pullup` no longer exists; all in one transaction"
-        },
-        {
-          "given": "two exercises with different `measure` or `laterality`",
-          "when": "they are merged",
-          "then": "the response is 409 `conflict` and nothing changes"
-        },
-        {
-          "given": "the merge dialog",
-          "when": "it opens for `Pullup`",
-          "then": "it states \"2 workouts and 0 other names move to Pull-up. Pullup is removed.\" before confirming"
-        }
-      ],
-      "tests_first": [
-        {
-          "layer": "go-service",
-          "file": "internal/service/exercisesvc/merge_test.go",
-          "name": "TestMerge/moves_sessions_and_names_in_one_transaction"
-        },
-        {
-          "layer": "go-service",
-          "file": "internal/service/exercisesvc/merge_test.go",
-          "name": "TestMerge/rejects_different_measure"
-        },
-        {
-          "layer": "vue-component",
-          "file": "frontend/src/components/MergeDialog.test.ts",
-          "name": "states what moves before confirming"
-        }
-      ],
-      "spec_refs": [
-        "docs/spec/04-api.md#exercises",
-        "docs/spec/01-domain-model.md#exercise_alias",
-        "docs/spec/05-ux-and-design.md#exercise-form"
-      ],
-      "passes": false
-    },
-    {
       "id": "F-021",
       "title": "Import preview: mapping plan, alias suggestions and row statuses",
       "milestone": "M2",
@@ -1192,6 +1153,56 @@
       "passes": false
     },
     {
+      "id": "F-014",
+      "title": "Merge two exercises",
+      "milestone": "M2",
+      "depends_on": [
+        "F-013",
+        "F-022"
+      ],
+      "user_story": "As the owner, I want to merge an exercise that was created twice into the right one, so that its history is in one place and future imports map to it.",
+      "acceptance": [
+        {
+          "given": "`Pull-up` with 9 sessions and `Pullup` with 2 sessions, both bilateral reps",
+          "when": "the client sends `POST /api/v1/exercises/{id}/merge` on `Pullup` with `into_exercise_id` of `Pull-up`",
+          "then": "the response is 200 `MergeResult` with `moved_sessions = 2`; `Pull-up` has 11 sessions and aliases `pullup` (source `merge`); `Pullup` no longer exists; all in one transaction"
+        },
+        {
+          "given": "two exercises with different `measure` or `laterality`",
+          "when": "they are merged",
+          "then": "the response is 409 `conflict` and nothing changes"
+        },
+        {
+          "given": "the merge dialog",
+          "when": "it opens for `Pullup`",
+          "then": "it states \"2 workouts and 0 other names move to Pull-up. Pullup is removed.\" before confirming"
+        }
+      ],
+      "tests_first": [
+        {
+          "layer": "go-service",
+          "file": "internal/service/exercisesvc/merge_test.go",
+          "name": "TestMerge/moves_sessions_and_names_in_one_transaction"
+        },
+        {
+          "layer": "go-service",
+          "file": "internal/service/exercisesvc/merge_test.go",
+          "name": "TestMerge/rejects_different_measure"
+        },
+        {
+          "layer": "vue-component",
+          "file": "frontend/src/components/MergeDialog.test.ts",
+          "name": "states what moves before confirming"
+        }
+      ],
+      "spec_refs": [
+        "docs/spec/04-api.md#exercises",
+        "docs/spec/01-domain-model.md#exercise_alias",
+        "docs/spec/05-ux-and-design.md#exercise-form"
+      ],
+      "passes": false
+    },
+    {
       "id": "F-023",
       "title": "Import screens: upload, review, result and batch history",
       "milestone": "M2",
@@ -1274,7 +1285,8 @@
       "title": "Reinterpret an imported batch",
       "milestone": "M2",
       "depends_on": [
-        "F-022"
+        "F-022",
+        "F-023"
       ],
       "user_story": "As the owner, I want to change how my spreadsheet's Result column is read without uploading it again, so that a wrong first guess costs nothing.",
       "acceptance": [
@@ -1330,7 +1342,8 @@
       "title": "Delete an imported batch",
       "milestone": "M2",
       "depends_on": [
-        "F-022"
+        "F-022",
+        "F-023"
       ],
       "user_story": "As the owner, I want to undo an import completely, so that I can re-import with a different time zone or fix a mistake.",
       "acceptance": [
@@ -1380,7 +1393,8 @@
       "title": "Export all sets as CSV and everything as JSON",
       "milestone": "M2",
       "depends_on": [
-        "F-022"
+        "F-022",
+        "F-023"
       ],
       "user_story": "As the owner, I want to download my data in open formats at any time, so that I am never locked in.",
       "acceptance": [
@@ -1946,7 +1960,7 @@
         {
           "given": "a bodyweight exercise and units Imperial",
           "when": "the owner logs +10 lb added load",
-          "then": "`load_g = 4536` is stored and the UI shows `10 lb` again"
+          "then": "`load_g = 4536` is stored and the UI shows `10.0 lb` again"
         },
         {
           "given": "a unilateral exercise",
@@ -1956,7 +1970,7 @@
         {
           "given": "the profile `unit_system`",
           "when": "`src/lib/units.ts` converts 2.5 kg and 5 lb steps",
-          "then": "kg values round to 0.1, lb to 0.5, and grams round-trip within 1 g"
+          "then": "kg and lb display with one decimal place (01-domain-model.md, \"Units\") and grams round-trip within 1 g"
         }
       ],
       "tests_first": [
@@ -2224,6 +2238,11 @@
           "name": "shows the first-run checklist without workouts"
         },
         {
+          "layer": "e2e",
+          "file": "frontend/e2e/first-run.spec.ts",
+          "name": "first run ends on the Get started checklist"
+        },
+        {
           "layer": "story",
           "file": "frontend/src/components/WeekBars.stories.ts",
           "name": "Snapshot, Empty, AllComplete"
@@ -2241,7 +2260,8 @@
       "title": "Exercise progress screen",
       "milestone": "M4",
       "depends_on": [
-        "F-041"
+        "F-041",
+        "F-042"
       ],
       "user_story": "As the owner, I want to see each exercise's history, trend, bests and breaks on one screen, so that I can tell whether my training works.",
       "acceptance": [
@@ -2308,7 +2328,8 @@
       "milestone": "M4",
       "depends_on": [
         "F-040",
-        "F-019"
+        "F-019",
+        "F-042"
       ],
       "user_story": "As the owner, I want to see how today compared with last time right after finishing, so that I leave the gym knowing whether I progressed.",
       "acceptance": [
@@ -2353,7 +2374,8 @@
       "title": "History list with filters",
       "milestone": "M4",
       "depends_on": [
-        "F-019"
+        "F-019",
+        "F-023"
       ],
       "user_story": "As the owner, I want to browse all my workouts by month and filter by exercise, so that I can find any past session.",
       "acceptance": [
@@ -2418,7 +2440,8 @@
       "milestone": "M5",
       "depends_on": [
         "F-003",
-        "F-010"
+        "F-010",
+        "F-023"
       ],
       "user_story": "As the owner, I want daily backups, a backup download and a safe restore command, so that a broken disk or a bad edit is recoverable.",
       "acceptance": [
@@ -2592,11 +2615,6 @@
           "then": "it prints `http://<host>:8484/k3d9x2qv/`"
         },
         {
-          "given": "a running server",
-          "when": "`wtrain healthcheck` runs",
-          "then": "it exits 0; with the server stopped it exits 1"
-        },
-        {
           "given": "invalid usage such as `wtrain admin nope`",
           "when": "it runs",
           "then": "it prints usage and exits 2"
@@ -2694,7 +2712,12 @@
         "F-046",
         "F-032",
         "F-026",
-        "F-023"
+        "F-023",
+        "F-014",
+        "F-018",
+        "F-024",
+        "F-025",
+        "F-027"
       ],
       "user_story": "As the owner, I want a 1.0 release I can rely on, so that I can retire the spreadsheet.",
       "acceptance": [

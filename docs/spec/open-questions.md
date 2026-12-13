@@ -193,3 +193,14 @@ Round 5 confirmed the round 4 fixes and found four blocking gaps, all fixed:
 | R5-19 | F-046 | Browser proof and setup. | `frontend/e2e/history.spec.ts` imports the snapshot through the API with `Europe/Istanbul` and the A-13 `alias_map`. |
 | R5-20 | F-046 | Filters, copy and blocks. | The exercise select uses `include_archived=true`; two `type="date"` inputs; keys under `history.*`; `workout-list` elements added to 05. |
 | R5-21 | F-022 | Which `create` entry wins. | The exercise's name comes from the raw name first seen in the file; "the later raw name" of an E-07 is the one first seen later; a `create` whose key equals an existing exercise or alias is E-07, never a 500. |
+
+### Sweep (all 44 features, dependency and contradiction check)
+
+The five rounds kept finding the same kind of gap: a criterion that needs a table, screen, endpoint or command from a feature it does not depend on. So one more reviewer checked every feature for that kind only, plus unsourced values, colliding tests and contradictions. It found 14 items, all fixed:
+
+- Missing dependencies were added to F-014 (now ordered after F-022), F-024, F-025, F-026, F-043, F-045, F-046, F-050 and F-055. F-055 now depends, directly or transitively, on every earlier feature.
+- `wtrain healthcheck` moved from F-053 to F-001, because the Docker image, CI and the installer use it from M0.
+- `today`, `history` and `exercises` get placeholder views from F-008 and F-011 (05-ux-and-design.md, "Information architecture"), so early navigation has real routes.
+- `first-run.spec.ts` ends on Today in F-009, and F-042 extends it to the checklist.
+- F-009 no longer asserts a display in lb before `units.ts` exists.
+- F-027's rounding now follows 01's one decimal place for both kg and lb.
