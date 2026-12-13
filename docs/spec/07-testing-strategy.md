@@ -90,7 +90,7 @@ Each invariant in 01-domain-model.md has at least one service test, named after 
 | I-10 | `TestPutSet/external_load_required` |
 | I-11 | `TestImportService_Commit/one_workout_per_row` |
 | I-12 | `TestImportService_Reinterpret/raw_cells_unchanged` |
-| I-13 | `TestExerciseService/delete_with_history_is_refused` |
+| I-13 | `TestSchema/exercise_with_history_cannot_be_deleted` (a raw `DELETE` of an exercise referenced by a `workout_exercise` fails on the RESTRICT foreign key; no API deletes exercises, only merge, which moves the history first) |
 | I-14 | `TestAuthenticate/revoked_and_expired_tokens_and_sessions_fail` |
 | I-15 | `TestPutIdempotency/<resource>/{create,repeat,replace,other_user}` |
 

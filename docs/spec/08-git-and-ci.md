@@ -91,7 +91,7 @@ The Makefile is the single entry point. Each CI job runs exactly one of these ta
 | `gen-check` | `gen`, then `git diff --exit-code` on generated files | `gen-check` | PR |
 | `reference` | `python3 tools/reference/reference.py` (regenerates JSON and doc blocks) | none | local |
 | `reference-check` | `python3 tools/reference/reference.py --check` | `reference-check` | PR |
-| `spec-check` | `python3 tools/speccheck/speccheck.py` (feature list, anchors, endpoint coverage, Mermaid) | `spec-check` | PR |
+| `spec-check` | `python3 tools/speccheck/speccheck.py --mermaid` (feature list against its schema, anchors and links, endpoint and field coverage, the dependency graph, `reference.py --check`, token table, Mermaid rendering with mermaid-cli 12.2.0) | `spec-check` | PR |
 | `lint-go` | `golangci-lint run` (pinned v2.16.0) | `lint-go` | PR |
 | `lint-fe` | `eslint .` in `frontend/` (TS, Vue templates, a11y, no `.only`) | `lint-fe` | PR |
 | `lint-css` | `stylelint "src/styles/**/*.css"` and `node tools/check-styles.mjs` | `lint-css` | PR |
@@ -163,7 +163,7 @@ The `verify` job is the single required status check on `main`. Third-party acti
 
 Semantic versioning, tags `vMAJOR.MINOR.PATCH` on `main`, created by the owner (or an agent asked to) with `git tag -s` after `make verify` on that commit. `0.x` until the owner calls the MVP done.
 
-`release.yml`, on tag push: runs `make verify`; runs `make release-artifacts` (linux amd64, arm64, armv7; darwin amd64, arm64; windows amd64) with `-ldflags -X main.version=<tag>`; generates the changelog from Conventional Commits since the previous tag with `git-cliff` (pinned, config `cliff.toml`; sections Features, Fixes, Performance, Breaking changes); creates the GitHub Release with the artifacts, `SHA256SUMS` and the changelog; builds and pushes `ghcr.io/spushjo/wtrain:<version>` and `:latest` for amd64 and arm64 with `docker buildx`; smoke-tests the image by running `wtrain healthcheck` against a started container. The release job has `contents: write` and `packages: write`; nothing else does.
+`release.yml`, on tag push: runs `make verify`; runs `make release-artifacts` (linux amd64, arm64, armv7; darwin amd64, arm64; windows amd64) with `-ldflags -X main.version=<tag>`; generates the changelog from Conventional Commits since the previous tag with `npx git-cliff@2.14.2` (config `cliff.toml`; sections Features, Fixes, Performance, Breaking changes); creates the GitHub Release with the artifacts, `SHA256SUMS` and the changelog; builds and pushes `ghcr.io/spushjo/wtrain:<version>` and `:latest` for amd64 and arm64 with `docker buildx`; smoke-tests the image by running `wtrain healthcheck` against a started container. The release job has `contents: write` and `packages: write`; nothing else does.
 
 A release that increases the schema version also commits `testdata/migrations/v<N>.db` (made by `make fixture-db`) in the release preparation commit, so every later migration is tested against it.
 

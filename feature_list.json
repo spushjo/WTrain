@@ -860,11 +860,6 @@
         },
         {
           "layer": "go-service",
-          "file": "internal/service/exercisesvc/exercisesvc_test.go",
-          "name": "TestExerciseService/delete_with_history_is_refused"
-        },
-        {
-          "layer": "go-service",
           "file": "internal/service/userscope_test.go",
           "name": "TestUserScoping/exercisesvc/other_users_row_is_not_found"
         },
@@ -1587,6 +1582,11 @@
           "layer": "go-service",
           "file": "internal/service/workoutsvc/active_test.go",
           "name": "TestActiveWorkout/only_manual_unfinished_within_12h"
+        },
+        {
+          "layer": "go-service",
+          "file": "internal/database/schema_test.go",
+          "name": "TestSchema/exercise_with_history_cannot_be_deleted"
         },
         {
           "layer": "vue-component",

@@ -373,8 +373,9 @@ def check_mermaid() -> None:
         for name, src in blocks:
             inp, out = Path(tmp) / "in.mmd", Path(tmp) / "out.svg"
             inp.write_text(src)
+            env = dict(os.environ, PUPPETEER_SKIP_DOWNLOAD="1")
             r = subprocess.run([npx, "--yes", "-p", MERMAID_CLI, "mmdc", "-q", "-i", str(inp), "-o", str(out), "-p", str(cfg)],
-                               capture_output=True, text=True, timeout=180)
+                               capture_output=True, text=True, timeout=300, env=env)
             if r.returncode != 0 or not out.exists():
                 fail("mermaid", f"{name}: {(r.stderr or r.stdout).strip().splitlines()[-1:] }")
         print(f"speccheck: rendered {len(blocks)} Mermaid blocks")
