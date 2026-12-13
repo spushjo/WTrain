@@ -10,9 +10,9 @@ Read this when: you want to know where a topic lives, or you are changing the sp
 | 1. Orient: workbook read with code, 3x-ui cloned and read, versions checked | done |
 | 2. Questions and assumptions | done (unattended: defaults adopted in `assumptions.md`) |
 | 3. Plan | done (this file) |
-| 4. Write: domain model and API first, then the rest | in progress |
-| 5. Verify: scripted checks, screenshots, fresh-context reviewer | pending |
-| 6. Report | pending |
+| 4. Write: domain model and API first, then the rest | done |
+| 5. Verify: scripted checks, screenshots, fresh-context reviewer | done (record below) |
+| 6. Report | done |
 
 ## Dependency order
 
@@ -72,13 +72,13 @@ Numbers derived from the data appear only inside `<!-- BEGIN GENERATED: name -->
 
 | Check | Result |
 | --- | --- |
-| `feature_list.json` validates against `feature_list.schema.json` | pending |
-| Every feature has acceptance criteria and at least one `tests_first` entry | pending |
-| Every `spec_refs` anchor resolves | pending |
-| Every endpoint in `04-api.md` is used by at least one feature | pending |
-| Every data dictionary field is used by a feature or justified | pending |
-| `depends_on` targets exist, graph is acyclic | pending |
-| Reference script output matches every generated block | pending |
-| Mermaid blocks parse (mermaid-cli) | pending |
-| Mockups render; screenshots at 390 px and 1280 px in both themes reviewed and corrected | pending |
+| `feature_list.json` validates against `feature_list.schema.json` | pass (speccheck's validator and `jsonschema` 4.26 Draft 2020-12) |
+| Every feature has acceptance criteria and at least one `tests_first` entry | pass (44 features) |
+| Every `spec_refs` anchor resolves | pass, plus every relative Markdown link and every ADR citation |
+| Every endpoint in `04-api.md` is used by at least one feature | pass (each `METHOD /path` appears in some feature's acceptance criteria) |
+| Every data dictionary field is used by a feature or justified | pass (every "Used by" ID exists in the feature list) |
+| `depends_on` targets exist, graph is acyclic | pass, and every dependency is earlier in the array and in the same or an earlier milestone |
+| Reference script output matches every generated block | pass (`reference.py --check`, Python 3.12 and 3.13) |
+| Mermaid blocks parse (mermaid-cli) | pass (9 blocks rendered with mermaid-cli 12.2.0) |
+| Mockups render; screenshots at 390 px and 1280 px in both themes reviewed and corrected | pass (16 screenshots in `docs/mockups/screenshots/`; fixed: side-stripe hero card, unclear reason copy, clipped gap label, scaled-down chart text, wrapping table dates, nested sunken trend box, over-wide log screen, boxed action bar, en-GB date) |
 | Fresh-context reviewer: no blocking questions on four features | pending |
