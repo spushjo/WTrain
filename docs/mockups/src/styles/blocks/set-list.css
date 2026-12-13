@@ -1,0 +1,45 @@
+@layer components {
+  .set-list {
+    @apply m-0 flex list-none flex-col p-0;
+  }
+
+  .set-list__item {
+    @apply flex min-h-14 items-center gap-4 border-b border-line py-2;
+  }
+
+  .set-list__index {
+    @apply w-14 text-sm text-muted;
+  }
+
+  .set-list__value {
+    @apply flex-1 text-xl font-bold text-ink tabular-nums;
+  }
+
+  .set-list__unit {
+    @apply ml-1 text-sm font-regular text-muted;
+  }
+
+  .set-list__status {
+    @apply flex items-center text-sm text-positive;
+  }
+
+  .set-list__icon {
+    @apply size-5;
+  }
+
+  .set-list__item--pending .set-list__status {
+    @apply text-caution;
+  }
+
+  .set-list__item--upcoming .set-list__value {
+    @apply font-regular text-muted;
+  }
+
+  .set-list__item--current {
+    @apply -mx-3 rounded-md border-b-0 bg-accent-wash px-3;
+  }
+
+  .set-list__item--current .set-list__status {
+    @apply font-bold text-accent-strong;
+  }
+}

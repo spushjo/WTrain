@@ -1,0 +1,2713 @@
+{
+  "$schema": "./feature_list.schema.json",
+  "features": [
+    {
+      "id": "F-001",
+      "title": "Go binary opens the database and serves health under the base path",
+      "milestone": "M0",
+      "depends_on": [],
+      "user_story": "As the owner, I want one binary that starts with `wtrain run` and answers a health check under my base path, so that I can see the service is alive before anything else exists.",
+      "acceptance": [
+        {
+          "given": "an empty data directory, `WTRAIN_BASE_PATH=/k3d9x2qv/` and `WTRAIN_LISTEN=127.0.0.1:0`",
+          "when": "`wtrain run` starts",
+          "then": "it creates `wtrain.db` with mode 0600 and the DSN pragmas of 06-architecture.md (`journal_mode=WAL`, `foreign_keys=ON`, `busy_timeout=5000`), and the migration runner creates `schema_migration` and applies every registered migration in version order, each in its own transaction"
+        },
+        {
+          "given": "that server",
+          "when": "a client sends `GET /healthz` under the base path",
+          "then": "the response is 200 with JSON `{status: \"ok\", version, schema_version, database: \"ok\"}` where `version` is the `-X main.version` value (or `dev`) and `schema_version` is the highest applied migration"
+        },
+        {
+          "given": "the same server",
+          "when": "a client requests `/k3d9x2qv/` and `/k3d9x2qv/anything/deep`",
+          "then": "both return the embedded `index.html` with `<base href=\"/k3d9x2qv/\">` substituted, and `/other/` returns 404"
+        },
+        {
+          "given": "`WTRAIN_BASE_PATH=k3d9x2qv` (no slashes)",
+          "when": "`wtrain run` starts",
+          "then": "it exits with code 2 and prints which variable is invalid and why"
+        },
+        {
+          "given": "a running server",
+          "when": "it receives SIGTERM",
+          "then": "it stops accepting connections and exits 0 within 10 seconds"
+        },
+        {
+          "given": "a built binary",
+          "when": "`wtrain version` runs",
+          "then": "it prints the version, the commit and the schema version on one line and exits 0"
+        }
+      ],
+      "tests_first": [
+        {
+          "layer": "go-unit",
+          "file": "internal/config/config_test.go",
+          "name": "TestLoad/base_path_must_start_and_end_with_slash"
+        },
+        {
+          "layer": "migration",
+          "file": "internal/database/migrate_test.go",
+          "name": "TestMigrate/empty_database_reaches_latest"
+        },
+        {
+          "layer": "go-handler",
+          "file": "internal/web/server_test.go",
+          "name": "TestHealthz/returns_ok_with_version"
+        },
+        {
+          "layer": "go-handler",
+          "file": "internal/web/spa_test.go",
+          "name": "TestSPA/serves_index_with_base_href"
+        },
+        {
+          "layer": "go-handler",
+          "file": "internal/web/spa_test.go",
+          "name": "TestSPA/path_outside_base_is_404"
+        }
+      ],
+      "spec_refs": [
+        "docs/spec/06-architecture.md#shape-of-the-system",
+        "docs/spec/06-architecture.md#configuration",
+        "docs/spec/06-architecture.md#request-lifecycle",
+        "docs/spec/06-architecture.md#management-cli",
+        "docs/spec/06-architecture.md#data-access",
+        "docs/spec/04-api.md#health-and-meta",
+        "docs/spec/01-domain-model.md#schema_migration",
+        "docs/spec/01-domain-model.md#migration-and-versioning-policy"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-002",
+      "title": "Vue app skeleton built by Vite and embedded in the binary",
+      "milestone": "M0",
+      "depends_on": [
+        "F-001"
+      ],
+      "user_story": "As the owner, I want the binary to serve the real Vue app shell, so that the frontend and backend ship as one file from the first day.",
+      "acceptance": [
+        {
+          "given": "`make build` has run (it builds `frontend/` into `internal/web/dist/` and then the Go binary)",
+          "when": "a browser opens the base path",
+          "then": "the page title is \"WTrain\" and the text \"WTrain\" is visible, rendered by Vue (not by the placeholder)"
+        },
+        {
+          "given": "a fresh clone without a frontend build",
+          "when": "`make dist-stub && go build ./...` runs",
+          "then": "it compiles, because `go:embed` finds the placeholder"
+        },
+        {
+          "given": "the Vite build output",
+          "when": "the server serves a file under `assets/`",
+          "then": "it has `Cache-Control: public, max-age=31536000, immutable`, and `index.html` has `Cache-Control: no-cache`"
+        },
+        {
+          "given": "the e2e global setup has started `bin/wtrain` on a temp data dir",
+          "when": "`smoke.spec.ts` runs on the desktop project",
+          "then": "it passes: the shell renders at the base path, `/healthz` is 200, a path outside the base path is 404"
+        }
+      ],
+      "tests_first": [
+        {
+          "layer": "e2e",
+          "file": "frontend/e2e/smoke.spec.ts",
+          "name": "serves the shell at the base path"
+        },
+        {
+          "layer": "go-handler",
+          "file": "internal/web/spa_test.go",
+          "name": "TestSPA/hashed_assets_are_immutable"
+        }
+      ],
+      "spec_refs": [
+        "docs/spec/06-architecture.md#repository-layout",
+        "docs/spec/06-architecture.md#request-lifecycle",
+        "docs/spec/07-testing-strategy.md#critical-end-to-end-journeys",
+        "docs/spec/08-git-and-ci.md#makefile-targets"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-003",
+      "title": "Backup before migrating and schema version guards",
+      "milestone": "M0",
+      "depends_on": [
+        "F-001"
+      ],
+      "user_story": "As the owner, I want the database created and upgraded automatically with a verified backup first, so that an upgrade can never cost me my history.",
+      "acceptance": [
+        {
+          "given": "an empty data directory",
+          "when": "`wtrain migrate` runs",
+          "then": "no backup is taken (there is nothing to back up), every migration is applied, `schema_migration` has one row per migration with `binary_version`, and the command exits 0"
+        },
+        {
+          "given": "a database at schema version N-1 holding data, and a binary with migration N",
+          "when": "`wtrain migrate` runs",
+          "then": "a backup `backups/wtrain-pre-vN-<ts>.db` exists and passes `PRAGMA integrity_check`, then migration N is applied, and at most five pre-migration backups are kept"
+        },
+        {
+          "given": "the backup step fails (the backups directory is read-only)",
+          "when": "`wtrain migrate` runs",
+          "then": "no migration is applied and the process exits with code 3"
+        },
+        {
+          "given": "a database whose highest `schema_migration.version` is greater than the binary knows",
+          "when": "`wtrain run` starts",
+          "then": "it refuses to start, names both versions, and exits with code 4"
+        },
+        {
+          "given": "a running server whose database file is unreadable",
+          "when": "a client sends `GET /healthz`",
+          "then": "the response is 503 with code `unavailable`"
+        }
+      ],
+      "tests_first": [
+        {
+          "layer": "migration",
+          "file": "internal/database/migrate_test.go",
+          "name": "TestMigrate/backs_up_before_applying"
+        },
+        {
+          "layer": "migration",
+          "file": "internal/database/migrate_test.go",
+          "name": "TestMigrate/backup_failure_aborts_with_exit_3"
+        },
+        {
+          "layer": "migration",
+          "file": "internal/database/migrate_test.go",
+          "name": "TestMigrate/newer_schema_is_refused"
+        },
+        {
+          "layer": "go-handler",
+          "file": "internal/web/server_test.go",
+          "name": "TestHealthz/database_unreachable_is_503"
+        }
+      ],
+      "spec_refs": [
+        "docs/spec/01-domain-model.md#schema_migration",
+        "docs/spec/01-domain-model.md#migration-and-versioning-policy",
+        "docs/spec/06-architecture.md#data-access",
+        "docs/spec/06-architecture.md#backup-and-restore",
+        "docs/spec/07-testing-strategy.md#fixtures"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-004",
+      "title": "CI pipeline, hooks and release artefacts",
+      "milestone": "M0",
+      "depends_on": [
+        "F-002",
+        "F-003"
+      ],
+      "user_story": "As the owner, I want every change verified by the same `make verify` locally and in CI, and releases published with checksums and a changelog, so that what I install is exactly what was tested.",
+      "acceptance": [
+        {
+          "given": "a pull request",
+          "when": "CI runs `.github/workflows/ci.yml`",
+          "then": "there is one job per PR target of 08-git-and-ci.md's Makefile table, each job runs exactly `make <target>`, and the required check `verify` needs all of them"
+        },
+        {
+          "given": "a clone after `make deps`",
+          "when": "a commit is made with the message `added stuff`",
+          "then": "the `commit-msg` hook rejects it with the commitlint error; `git commit --no-verify` is not used anywhere in scripts or docs"
+        },
+        {
+          "given": "a tag `v0.1.0` pushed on a green `main`",
+          "when": "`release.yml` runs",
+          "then": "the GitHub Release has the six archives named `wtrain_0.1.0_<os>_<arch>`, a `SHA256SUMS` that verifies all of them with `sha256sum --check`, and a changelog generated by git-cliff; the image `ghcr.io/spushjo/wtrain:0.1.0` is pushed and its `wtrain healthcheck` passes in a started container"
+        },
+        {
+          "given": "the repository",
+          "when": "`actionlint` and `shellcheck` run via `make lint-sh`",
+          "then": "both pass"
+        }
+      ],
+      "tests_first": [
+        {
+          "layer": "script",
+          "file": "Makefile",
+          "name": "make verify"
+        },
+        {
+          "layer": "script",
+          "file": ".github/workflows/ci.yml",
+          "name": "make lint-sh (actionlint)"
+        }
+      ],
+      "spec_refs": [
+        "docs/spec/08-git-and-ci.md#makefile-targets",
+        "docs/spec/08-git-and-ci.md#ci-workflow-outline",
+        "docs/spec/08-git-and-ci.md#hooks",
+        "docs/spec/08-git-and-ci.md#releases",
+        "docs/spec/08-git-and-ci.md#definition-of-done",
+        "docs/spec/06-architecture.md#packaging-and-installation"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-005",
+      "title": "Design tokens, block stylesheets, Storybook and style enforcement",
+      "milestone": "M1",
+      "depends_on": [
+        "F-002"
+      ],
+      "user_story": "As the owner, I want one consistent, accessible look in both themes, so that every screen reads the same way at the gym and at home.",
+      "acceptance": [
+        {
+          "given": "`docs/mockups/src/styles/` with `tokens.css`, `base.css`, `fonts.css` and the blocks of 05-ux-and-design.md's first component table",
+          "when": "they are copied to `frontend/src/styles/` and `npm run build` runs",
+          "then": "the build succeeds and `tokens.css` is byte-identical to the mockup copy"
+        },
+        {
+          "given": "a block file that applies `bg-red-500`",
+          "when": "the frontend build runs",
+          "then": "it fails with \"Cannot apply unknown utility class\""
+        },
+        {
+          "given": "a `.vue` file with a `<style>` block, or a class in a template that no block defines, or `@apply p-[13px]`",
+          "when": "`make lint-css` runs",
+          "then": "`check-styles.mjs` reports the file and the rule and exits non-zero"
+        },
+        {
+          "given": "Storybook with one story per state of `AppButton`, `AppPanel`, `AppBadge`, `StatValue`, `NumberStepper` and `SegmentedControl`",
+          "when": "`make test-fe` runs the Storybook project",
+          "then": "every story renders in both themes with zero axe violations"
+        },
+        {
+          "given": "the light and dark palettes",
+          "when": "the contrast test computes every text token against `surface` and `bg`",
+          "then": "every pair meets the ratios stated in 05-ux-and-design.md, \"Colour\""
+        }
+      ],
+      "tests_first": [
+        {
+          "layer": "vue-unit",
+          "file": "frontend/src/styles/tokens.test.ts",
+          "name": "every text token meets 4.5:1 on surface and bg in both themes"
+        },
+        {
+          "layer": "vue-unit",
+          "file": "frontend/tools/check-styles.test.ts",
+          "name": "rejects a class no block defines"
+        },
+        {
+          "layer": "story",
+          "file": "frontend/src/components/AppButton.stories.ts",
+          "name": "Primary, Secondary, Busy, Disabled"
+        }
+      ],
+      "spec_refs": [
+        "docs/spec/05-ux-and-design.md#design-tokens",
+        "docs/spec/05-ux-and-design.md#components-and-bem-blocks",
+        "docs/spec/05-ux-and-design.md#themes",
+        "docs/adr/0006-styling-with-tailwind-apply-and-bem.md",
+        "docs/spec/05-ux-and-design.md#the-mockups"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-006",
+      "title": "Route registry, OpenAPI document and generated TypeScript and Zod",
+      "milestone": "M1",
+      "depends_on": [
+        "F-001"
+      ],
+      "user_story": "As an API client, I want an accurate OpenAPI document and the frontend to share types generated from the server, so that the API and its callers never drift.",
+      "acceptance": [
+        {
+          "given": "`internal/web/routes.go` with the health route and `GET /api/v1/openapi.json`",
+          "when": "`make gen` runs",
+          "then": "`frontend/src/generated/types.ts`, `frontend/src/generated/zod.ts` and `internal/web/openapi/openapi.json` are written, each starting with the DO NOT EDIT header"
+        },
+        {
+          "given": "a session or a token with scope `read`",
+          "when": "the client sends `GET /api/v1/openapi.json`",
+          "then": "the response is the embedded OpenAPI 3.1 document listing every registry route with its scope"
+        },
+        {
+          "given": "a route added to Gin but not to the registry, or a row in 04-api.md's endpoint tables with no registry entry",
+          "when": "`go test ./internal/web/` runs",
+          "then": "`TestRouteRegistryContract` fails and names the method and path"
+        },
+        {
+          "given": "a field added to an `apitypes` struct without running `make gen`",
+          "when": "`make gen-check` runs",
+          "then": "it fails and shows the diff of the generated files"
+        },
+        {
+          "given": "a request body with an unknown field",
+          "when": "any JSON endpoint receives it",
+          "then": "the response is 400 `validation_failed` with `fields[0].code = unknown_field`"
+        }
+      ],
+      "tests_first": [
+        {
+          "layer": "contract",
+          "file": "internal/web/routes_contract_test.go",
+          "name": "TestRouteRegistryContract"
+        },
+        {
+          "layer": "go-unit",
+          "file": "tools/openapigen/main_test.go",
+          "name": "TestGenerate/rejects_unexpressible_types"
+        },
+        {
+          "layer": "go-handler",
+          "file": "internal/web/controller/meta_test.go",
+          "name": "TestOpenAPI/requires_read_scope"
+        }
+      ],
+      "spec_refs": [
+        "docs/spec/04-api.md#keeping-code-generated-types-and-this-document-in-sync",
+        "docs/spec/04-api.md#conventions",
+        "docs/spec/04-api.md#error-envelope",
+        "docs/spec/04-api.md#health-and-meta",
+        "docs/adr/0015-one-route-registry.md"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-007",
+      "title": "Shared translation catalogue and formatting",
+      "milestone": "M1",
+      "depends_on": [
+        "F-002"
+      ],
+      "user_story": "As the owner, I want every label, message and number formatted consistently in my language, so that nothing appears as a raw key or a badly formatted number.",
+      "acceptance": [
+        {
+          "given": "`internal/i18n/translation/en-US.json`",
+          "when": "the frontend starts",
+          "then": "vue-i18n loads it as the `en-US` messages and every view renders text through `t()` keys"
+        },
+        {
+          "given": "a key used in a `.vue` or `.ts` file but missing from the JSON, or a key in the JSON used nowhere and not under `api.`",
+          "when": "`make test-fe` runs",
+          "then": "the dead-and-missing-key test fails and lists the keys"
+        },
+        {
+          "given": "an `api.error.*` key referenced by the Go `apierr` code table",
+          "when": "`go test ./internal/i18n/` runs",
+          "then": "every code in the table has its key in the JSON"
+        },
+        {
+          "given": "the profile time zone `Europe/Istanbul` and the instant `2026-12-10T15:13:37Z`",
+          "when": "`formatShortDate`, `formatLongDate` and `formatTime` from `src/lib/format.ts` run",
+          "then": "they return `Dec 10`, `Thursday, December 10` and `6:13 PM`"
+        }
+      ],
+      "tests_first": [
+        {
+          "layer": "vue-unit",
+          "file": "frontend/src/i18n/keys.test.ts",
+          "name": "every used key exists and every key is used"
+        },
+        {
+          "layer": "vue-unit",
+          "file": "frontend/src/lib/format.test.ts",
+          "name": "formats dates in the profile time zone"
+        },
+        {
+          "layer": "go-unit",
+          "file": "internal/i18n/i18n_test.go",
+          "name": "TestErrorKeysExist"
+        }
+      ],
+      "spec_refs": [
+        "docs/spec/05-ux-and-design.md#screens",
+        "docs/spec/01-domain-model.md#user",
+        "docs/spec/assumptions.md",
+        "docs/spec/04-api.md#error-envelope"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-008",
+      "title": "Login, logout, sessions with CSRF and login throttling",
+      "milestone": "M1",
+      "depends_on": [
+        "F-003",
+        "F-006",
+        "F-007",
+        "F-005"
+      ],
+      "user_story": "As the owner, I want to log in with my username and password and stay logged in on my phone, so that only I can see and change my training data.",
+      "acceptance": [
+        {
+          "given": "the owner created by `wtrain admin init`",
+          "when": "the client sends `POST /api/v1/auth/login` with the printed credentials",
+          "then": "the response is 200 `Me` and sets `wtrain_session` with HttpOnly, SameSite=Strict, `Path={base}` and 30-day expiry; an `auth_session` row stores only the SHA-256 of the cookie value"
+        },
+        {
+          "given": "a session",
+          "when": "the client sends `GET /api/v1/auth/me`",
+          "then": "the response is 200 `Me` with `csrf_token`; a `POST` without `X-CSRF-Token` gets 403 `csrf_failed`"
+        },
+        {
+          "given": "a session",
+          "when": "the client sends `POST /api/v1/auth/logout`",
+          "then": "the response is 204, the cookie is cleared and the session row is deleted"
+        },
+        {
+          "given": "5 failed logins for `owner` within 15 minutes",
+          "when": "a 6th attempt arrives, even with the right password",
+          "then": "the response is 429 `rate_limited` with `Retry-After`"
+        },
+        {
+          "given": "the login page",
+          "when": "the owner submits wrong credentials",
+          "then": "the message \"That username and password don't match.\" appears above the fields and receives focus"
+        },
+        {
+          "given": "a signed-out browser",
+          "when": "it opens any route",
+          "then": "the router redirects to `login?next=<route>` and, after login, back to it"
+        }
+      ],
+      "tests_first": [
+        {
+          "layer": "go-service",
+          "file": "internal/service/authsvc/authsvc_test.go",
+          "name": "TestLogin/stores_only_session_hash"
+        },
+        {
+          "layer": "go-handler",
+          "file": "internal/web/controller/auth_test.go",
+          "name": "TestLogin/cookie_flags"
+        },
+        {
+          "layer": "go-handler",
+          "file": "internal/web/middleware/csrf_test.go",
+          "name": "TestCSRF/post_without_header_is_403"
+        },
+        {
+          "layer": "go-unit",
+          "file": "internal/web/middleware/throttle_test.go",
+          "name": "TestLoginThrottle/sixth_attempt_is_429"
+        },
+        {
+          "layer": "vue-component",
+          "file": "frontend/src/pages/LoginView.test.ts",
+          "name": "shows the invalid credentials message and focuses it"
+        },
+        {
+          "layer": "go-service",
+          "file": "internal/service/authsvc/authsvc_test.go",
+          "name": "TestAuthenticate/revoked_and_expired_tokens_and_sessions_fail"
+        }
+      ],
+      "spec_refs": [
+        "docs/spec/04-api.md#authentication-and-scopes",
+        "docs/spec/04-api.md#auth",
+        "docs/spec/01-domain-model.md#auth_session",
+        "docs/spec/01-domain-model.md#user",
+        "docs/spec/06-architecture.md#authentication-and-security",
+        "docs/spec/05-ux-and-design.md#login",
+        "docs/adr/0010-authentication.md"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-009",
+      "title": "First-run setup: forced password change, time zone and units",
+      "milestone": "M1",
+      "depends_on": [
+        "F-008"
+      ],
+      "user_story": "As the owner, I want to replace the generated password and set my time zone and units on first login, so that my account is mine and my workouts are dated correctly.",
+      "acceptance": [
+        {
+          "given": "an owner whose `password_changed_at` is null",
+          "when": "they log in",
+          "then": "every route except `login` and `setup` redirects to `setup`, which shows step 1 \"Choose your own password\""
+        },
+        {
+          "given": "step 1",
+          "when": "the client sends `PUT /api/v1/auth/password` with the current password and a 12-character new one",
+          "then": "the response is 204, `password_changed_at` is set, every other session of the owner is deleted, and step 2 shows"
+        },
+        {
+          "given": "a new password of 11 characters or equal to the current one",
+          "when": "the client sends `PUT /api/v1/auth/password`",
+          "then": "the response is 400 `validation_failed` naming `new_password`"
+        },
+        {
+          "given": "step 2 with the time zone preselected from the browser",
+          "when": "the owner picks `Europe/Istanbul` and Metric and presses \"Start using WTrain\"",
+          "then": "the client sends `PATCH /api/v1/profile` with `time_zone`, `unit_system` and `setup_completed: true`; `GET /api/v1/profile` then returns them with `setup_completed_at` set, and Today opens"
+        },
+        {
+          "given": "an API token",
+          "when": "it calls `PUT /api/v1/auth/password`",
+          "then": "the response is 403 `session_required`"
+        },
+        {
+          "given": "the Settings screen after setup",
+          "when": "the owner changes units to Imperial",
+          "then": "`PATCH /api/v1/profile` stores `unit_system = imperial` and loads display in lb"
+        }
+      ],
+      "tests_first": [
+        {
+          "layer": "go-service",
+          "file": "internal/service/authsvc/authsvc_test.go",
+          "name": "TestChangePassword/deletes_other_sessions"
+        },
+        {
+          "layer": "go-service",
+          "file": "internal/service/profilesvc/profilesvc_test.go",
+          "name": "TestPatchProfile/setup_completed_only_true_once"
+        },
+        {
+          "layer": "go-handler",
+          "file": "internal/web/controller/profile_test.go",
+          "name": "TestPatchProfile/rejects_unknown_time_zone"
+        },
+        {
+          "layer": "e2e",
+          "file": "frontend/e2e/first-run.spec.ts",
+          "name": "log in, change password, choose zone and units, see the checklist"
+        }
+      ],
+      "spec_refs": [
+        "docs/spec/05-ux-and-design.md#setup",
+        "docs/spec/05-ux-and-design.md#first-run",
+        "docs/spec/04-api.md#profile",
+        "docs/spec/04-api.md#auth",
+        "docs/spec/01-domain-model.md#user",
+        "docs/spec/06-architecture.md#authentication-and-security"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-010",
+      "title": "API tokens and session management",
+      "milestone": "M1",
+      "depends_on": [
+        "F-008"
+      ],
+      "user_story": "As the owner, I want to create scoped API tokens and see and revoke my sessions, so that I can script against my data without sharing my password and cut off a lost phone.",
+      "acceptance": [
+        {
+          "given": "a session",
+          "when": "the client sends `POST /api/v1/tokens` with name `export-script` and scopes `[\"read\"]`",
+          "then": "the response is 201 `CreatedToken` with a `wtr_` token shown once; only its SHA-256 and the first 8 characters are stored"
+        },
+        {
+          "given": "that token",
+          "when": "it calls `GET /api/v1/workouts` and then `PUT /api/v1/sets/{id}`",
+          "then": "the first returns 200, the second 403 `forbidden`; `last_used_at` is updated at most once a minute"
+        },
+        {
+          "given": "a session",
+          "when": "the client sends `GET /api/v1/tokens` and `DELETE /api/v1/tokens/{id}`",
+          "then": "the list shows prefix, scopes and last use, and after the delete the token gets 401"
+        },
+        {
+          "given": "two sessions of the owner",
+          "when": "the client sends `GET /api/v1/auth/sessions` and `DELETE /api/v1/auth/sessions/{id}` for the other one",
+          "then": "the list marks the current session, shows each `user_agent`, and the revoked session's next request gets 401"
+        },
+        {
+          "given": "the shell",
+          "when": "`wtrain token create --name ci --scopes read` runs",
+          "then": "it prints the token once and exits 0"
+        },
+        {
+          "given": "the Security screen",
+          "when": "the owner creates a token",
+          "then": "the plaintext appears in a read-only field with \"Copy\" and the warning \"Copy it now. You won't see it again.\""
+        }
+      ],
+      "tests_first": [
+        {
+          "layer": "go-service",
+          "file": "internal/service/tokensvc/tokensvc_test.go",
+          "name": "TestCreateToken/stores_hash_and_prefix_only"
+        },
+        {
+          "layer": "go-handler",
+          "file": "internal/web/middleware/scope_test.go",
+          "name": "TestRequireScope/read_token_cannot_write"
+        },
+        {
+          "layer": "go-handler",
+          "file": "internal/web/controller/auth_test.go",
+          "name": "TestSessions/revoke_other_session"
+        },
+        {
+          "layer": "vue-component",
+          "file": "frontend/src/pages/SecurityView.test.ts",
+          "name": "shows a created token once"
+        }
+      ],
+      "spec_refs": [
+        "docs/spec/04-api.md#tokens",
+        "docs/spec/04-api.md#auth",
+        "docs/spec/04-api.md#authentication-and-scopes",
+        "docs/spec/01-domain-model.md#api_token",
+        "docs/spec/01-domain-model.md#auth_session",
+        "docs/spec/05-ux-and-design.md#settings-security-data",
+        "docs/spec/06-architecture.md#management-cli"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-011",
+      "title": "App shell, navigation, theme and common states",
+      "milestone": "M1",
+      "depends_on": [
+        "F-005",
+        "F-007",
+        "F-008"
+      ],
+      "user_story": "As the owner, I want the same navigation, theme and loading and error behaviour on every screen, so that the app feels predictable on my phone and my desktop.",
+      "acceptance": [
+        {
+          "given": "a signed-in owner at 390 px width",
+          "when": "any top-level route opens",
+          "then": "the bottom `nav-bar` shows Today, History, Exercises, Settings with the current one marked `aria-current=page`; at 1280 px it is a side bar"
+        },
+        {
+          "given": "theme `system` and a dark OS preference",
+          "when": "the app loads",
+          "then": "`data-theme=dark` is set on `<html>` before first paint (no flash) and a change of the OS preference switches it live"
+        },
+        {
+          "given": "Settings",
+          "when": "the owner picks Light",
+          "then": "`PATCH /api/v1/profile` stores `theme = light` and the page switches immediately"
+        },
+        {
+          "given": "a route change",
+          "when": "navigation completes",
+          "then": "focus moves to the `h1` and the new title is announced in the polite live region"
+        },
+        {
+          "given": "a query that is slower than 300 ms, or fails",
+          "when": "the panel renders",
+          "then": "a `skeleton` shows after 300 ms; on failure the `error-state` shows the API message and \"Try again\" refetches"
+        },
+        {
+          "given": "an unknown path under the base path",
+          "when": "it opens",
+          "then": "\"Page not found\" shows with a link \"Go to Today\""
+        }
+      ],
+      "tests_first": [
+        {
+          "layer": "vue-component",
+          "file": "frontend/src/components/AppShell.test.ts",
+          "name": "moves focus to the h1 on route change"
+        },
+        {
+          "layer": "vue-unit",
+          "file": "frontend/src/composables/useTheme.test.ts",
+          "name": "system theme follows prefers-color-scheme"
+        },
+        {
+          "layer": "story",
+          "file": "frontend/src/components/NavBar.stories.ts",
+          "name": "Phone, Desktop, each active item"
+        },
+        {
+          "layer": "a11y",
+          "file": "frontend/e2e/a11y.spec.ts",
+          "name": "every route in both themes at 390 and 1280"
+        }
+      ],
+      "spec_refs": [
+        "docs/spec/05-ux-and-design.md#information-architecture",
+        "docs/spec/05-ux-and-design.md#themes",
+        "docs/spec/05-ux-and-design.md#responsive-rules",
+        "docs/spec/05-ux-and-design.md#accessibility",
+        "docs/spec/05-ux-and-design.md#not-found",
+        "docs/spec/01-domain-model.md#user"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-020",
+      "title": "Workbook and CSV readers and name normalization",
+      "milestone": "M2",
+      "depends_on": [
+        "F-003"
+      ],
+      "user_story": "As the owner, I want my spreadsheet read exactly as it is, cell by cell, so that nothing in my history is silently changed or lost.",
+      "acceptance": [
+        {
+          "given": "`testdata/import/training_data.xlsx`",
+          "when": "`importer.ReadWorkbook` reads it",
+          "then": "it picks the sheet and header of 02-import-export.md, \"The workbook as found\", returns 24 data rows whose raw cells equal `import.rows[*].raw` in `reference.json`, and reports the 2 ignored cells G1 and G2"
+        },
+        {
+          "given": "the raw serial `46302.768599537034` from row 2",
+          "when": "`importer.SerialToLocal` converts it with the 1900 date system",
+          "then": "the local time is `2026-10-07 18:26:47` with milliseconds rounded half-up as rule R-06 says, and with zone `Europe/Istanbul` `started_at_ms` is `1791386807000`"
+        },
+        {
+          "given": "the raw names `Pistol squads`, `  PISTOL   squads `, `Pull-up (Standart)`",
+          "when": "`textkey.Normalize` runs",
+          "then": "it returns the alias keys listed in 02-import-export.md, \"Aliases\" (NFKC, case-folded, whitespace collapsed)"
+        },
+        {
+          "given": "a CSV in the format of 02-import-export.md, \"CSV import format\", with a UTF-8 BOM",
+          "when": "`importer.ReadCSV` reads it",
+          "then": "the rows equal the equivalent workbook rows"
+        },
+        {
+          "given": "a file that is neither a ZIP with `xl/workbook.xml` nor UTF-8 text",
+          "when": "a reader opens it",
+          "then": "it returns E-01 or E-09 as rule R-01 says, without panicking"
+        },
+        {
+          "given": "random bytes",
+          "when": "the fuzz targets `FuzzParseXLSX`, `FuzzParseCSV`, `FuzzSerialToLocal`, `FuzzNormalizeKey` run for 20 s each",
+          "then": "no panic, hang or allocation above 256 MiB occurs"
+        }
+      ],
+      "tests_first": [
+        {
+          "layer": "golden",
+          "file": "internal/importer/workbook_test.go",
+          "name": "TestReadWorkbook/snapshot_rows_equal_reference"
+        },
+        {
+          "layer": "go-unit",
+          "file": "internal/importer/serial_test.go",
+          "name": "TestSerialToLocal/row_2_of_snapshot"
+        },
+        {
+          "layer": "go-unit",
+          "file": "internal/textkey/textkey_test.go",
+          "name": "TestNormalize/snapshot_aliases"
+        },
+        {
+          "layer": "go-unit",
+          "file": "internal/importer/csv_test.go",
+          "name": "TestReadCSV/bom_and_crlf"
+        },
+        {
+          "layer": "fuzz",
+          "file": "internal/importer/fuzz_test.go",
+          "name": "FuzzParseXLSX"
+        }
+      ],
+      "spec_refs": [
+        "docs/spec/02-import-export.md#the-workbook-as-found",
+        "docs/spec/02-import-export.md#mapping-rules",
+        "docs/spec/02-import-export.md#csv-import-format",
+        "docs/spec/02-import-export.md#errors-and-warnings",
+        "docs/spec/07-testing-strategy.md#fixtures",
+        "docs/spec/01-domain-model.md#exercise"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-012",
+      "title": "Exercise catalogue: list, create, view, edit and archive",
+      "milestone": "M2",
+      "depends_on": [
+        "F-011",
+        "F-020"
+      ],
+      "user_story": "As the owner, I want to define my exercises with how they are counted, so that every set I log or import means the right thing.",
+      "acceptance": [
+        {
+          "given": "no exercises",
+          "when": "the client sends `POST /api/v1/exercises` with name `Pull-up`, `bilateral`, `reps`, `bodyweight`",
+          "then": "the response is 201 `Exercise` with `default_sets = 5`, `default_rest_s = 120`, `name_key = \"pull-up\"`, and `GET /api/v1/exercises` lists it"
+        },
+        {
+          "given": "an exercise `Pull-up`",
+          "when": "a second `POST /api/v1/exercises` names `  pull-UP `",
+          "then": "the response is 409 `conflict` (same `name_key`)"
+        },
+        {
+          "given": "an exercise with sets",
+          "when": "the client sends `PATCH /api/v1/exercises/{id}` changing `laterality`",
+          "then": "the response is 409 `conflict`; changing `default_rest_s` succeeds"
+        },
+        {
+          "given": "an exercise",
+          "when": "the client sends `GET /api/v1/exercises/{id}` and then `PATCH` with `archived: true`",
+          "then": "the exercise is returned, then hidden from `GET /api/v1/exercises` unless `include_archived=true`"
+        },
+        {
+          "given": "the Exercises screen with no exercises",
+          "when": "it opens",
+          "then": "the empty state \"No exercises yet.\" offers \"New exercise\" and \"Import a spreadsheet\""
+        },
+        {
+          "given": "the exercise form",
+          "when": "the owner submits a name that exists",
+          "then": "\"You already have an exercise called {name}.\" appears under the field"
+        }
+      ],
+      "tests_first": [
+        {
+          "layer": "go-service",
+          "file": "internal/service/exercisesvc/exercisesvc_test.go",
+          "name": "TestCreateExercise/name_key_is_unique_per_user"
+        },
+        {
+          "layer": "go-service",
+          "file": "internal/service/exercisesvc/exercisesvc_test.go",
+          "name": "TestPatchExercise/laterality_locked_with_history"
+        },
+        {
+          "layer": "go-service",
+          "file": "internal/service/exercisesvc/exercisesvc_test.go",
+          "name": "TestExerciseService/delete_with_history_is_refused"
+        },
+        {
+          "layer": "go-service",
+          "file": "internal/service/userscope_test.go",
+          "name": "TestUserScoping/exercisesvc/other_users_row_is_not_found"
+        },
+        {
+          "layer": "vue-component",
+          "file": "frontend/src/pages/ExerciseFormView.test.ts",
+          "name": "shows the duplicate-name error under the field"
+        }
+      ],
+      "spec_refs": [
+        "docs/spec/01-domain-model.md#exercise",
+        "docs/spec/04-api.md#exercises",
+        "docs/spec/05-ux-and-design.md#exercises",
+        "docs/spec/05-ux-and-design.md#exercise-form",
+        "docs/spec/01-domain-model.md#invariants",
+        "docs/spec/01-domain-model.md#enumerations"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-013",
+      "title": "Rename exercises and manage aliases",
+      "milestone": "M2",
+      "depends_on": [
+        "F-012"
+      ],
+      "user_story": "As the owner, I want to rename an exercise and give it other spellings, so that old names in my spreadsheet keep mapping to it.",
+      "acceptance": [
+        {
+          "given": "`Pistol squat`",
+          "when": "the client sends `POST /api/v1/exercises/{id}/aliases` with display `Pistol squads`",
+          "then": "the response is 201 with `alias_key = \"pistol squads\"` and the exercise's `aliases` include it"
+        },
+        {
+          "given": "an alias whose key equals another exercise's `name_key`",
+          "when": "it is created",
+          "then": "the response is 409 `conflict` (I-05)"
+        },
+        {
+          "given": "an alias",
+          "when": "the client sends `DELETE /api/v1/exercises/{id}/aliases/{alias_id}`",
+          "then": "the response is 204 and the alias is gone"
+        },
+        {
+          "given": "`Pistol squat` with alias `pistol squads`",
+          "when": "the owner renames it with `PATCH /api/v1/exercises/{id}` to `Pistol squads`",
+          "then": "the response is 409, because the new name equals an alias of the same user (I-04)"
+        },
+        {
+          "given": "the edit form",
+          "when": "the owner adds \"Other names\"",
+          "then": "each alias shows with a remove button and the list updates without a reload"
+        }
+      ],
+      "tests_first": [
+        {
+          "layer": "go-service",
+          "file": "internal/service/exercisesvc/alias_test.go",
+          "name": "TestAliasService/alias_equal_to_a_name_conflicts"
+        },
+        {
+          "layer": "go-service",
+          "file": "internal/service/exercisesvc/exercisesvc_test.go",
+          "name": "TestExerciseService/rename_onto_existing_name_or_alias_conflicts"
+        },
+        {
+          "layer": "vue-component",
+          "file": "frontend/src/components/AliasList.test.ts",
+          "name": "adds and removes an alias"
+        }
+      ],
+      "spec_refs": [
+        "docs/spec/01-domain-model.md#exercise_alias",
+        "docs/spec/04-api.md#exercises",
+        "docs/spec/05-ux-and-design.md#exercise-form",
+        "docs/spec/01-domain-model.md#invariants"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-014",
+      "title": "Merge two exercises",
+      "milestone": "M2",
+      "depends_on": [
+        "F-013"
+      ],
+      "user_story": "As the owner, I want to merge an exercise that was created twice into the right one, so that its history is in one place and future imports map to it.",
+      "acceptance": [
+        {
+          "given": "`Pull-up` with 9 sessions and `Pullup` with 2 sessions, both bilateral reps",
+          "when": "the client sends `POST /api/v1/exercises/{id}/merge` on `Pullup` with `into_exercise_id` of `Pull-up`",
+          "then": "the response is 200 `MergeResult` with `moved_sessions = 2`; `Pull-up` has 11 sessions and aliases `pullup` (source `merge`); `Pullup` no longer exists; all in one transaction"
+        },
+        {
+          "given": "two exercises with different `measure` or `laterality`",
+          "when": "they are merged",
+          "then": "the response is 409 `conflict` and nothing changes"
+        },
+        {
+          "given": "the merge dialog",
+          "when": "it opens for `Pullup`",
+          "then": "it states \"2 workouts and 0 other names move to Pull-up. Pullup is removed.\" before confirming"
+        }
+      ],
+      "tests_first": [
+        {
+          "layer": "go-service",
+          "file": "internal/service/exercisesvc/merge_test.go",
+          "name": "TestMerge/moves_sessions_and_names_in_one_transaction"
+        },
+        {
+          "layer": "go-service",
+          "file": "internal/service/exercisesvc/merge_test.go",
+          "name": "TestMerge/rejects_different_measure"
+        },
+        {
+          "layer": "vue-component",
+          "file": "frontend/src/components/MergeDialog.test.ts",
+          "name": "states what moves before confirming"
+        }
+      ],
+      "spec_refs": [
+        "docs/spec/04-api.md#exercises",
+        "docs/spec/01-domain-model.md#exercise_alias",
+        "docs/spec/05-ux-and-design.md#exercise-form"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-021",
+      "title": "Import preview: mapping plan, alias suggestions and row statuses",
+      "milestone": "M2",
+      "depends_on": [
+        "F-020",
+        "F-012"
+      ],
+      "user_story": "As the owner, I want to see exactly what an import will create before anything is written, so that I can fix names and choices first.",
+      "acceptance": [
+        {
+          "given": "no exercises and the snapshot workbook",
+          "when": "the client sends `POST /api/v1/imports/preview` with default options",
+          "then": "the response is 200 `ImportPreview`: 24 rows with status `new`, 3 alias groups resolved as `suggested` with the canonical names of assumption A-13, warning W-05 once, and a `plan_sha256`; the database is unchanged"
+        },
+        {
+          "given": "the same request after the workbook was committed",
+          "when": "the preview runs again",
+          "then": "all 24 rows have status `duplicate`"
+        },
+        {
+          "given": "options with `exclude_rows: [2]`",
+          "when": "the preview runs",
+          "then": "row 2 has status `excluded` and the counts show 23 new"
+        },
+        {
+          "given": "a 6 MiB upload",
+          "when": "it is previewed",
+          "then": "the response is 413 `payload_too_large`"
+        },
+        {
+          "given": "a workbook without the four headers",
+          "when": "it is previewed",
+          "then": "the response is 422 `import_invalid` with `fields[0].code = E-03` and the missing headers in the message"
+        },
+        {
+          "given": "the same file and options twice",
+          "when": "the preview runs twice",
+          "then": "both `plan_sha256` values are equal; changing any option changes it"
+        }
+      ],
+      "tests_first": [
+        {
+          "layer": "go-service",
+          "file": "internal/service/importsvc/preview_test.go",
+          "name": "TestImportService_Preview/snapshot_suggests_three_exercises"
+        },
+        {
+          "layer": "go-service",
+          "file": "internal/service/importsvc/preview_test.go",
+          "name": "TestImportService_Preview/writes_nothing"
+        },
+        {
+          "layer": "go-unit",
+          "file": "internal/importer/plan_test.go",
+          "name": "TestPlan/sha_is_stable_and_option_sensitive"
+        },
+        {
+          "layer": "go-handler",
+          "file": "internal/web/controller/imports_test.go",
+          "name": "TestPreview/upload_over_5MiB_is_413"
+        }
+      ],
+      "spec_refs": [
+        "docs/spec/02-import-export.md#pipeline",
+        "docs/spec/02-import-export.md#options",
+        "docs/spec/02-import-export.md#mapping-rules",
+        "docs/spec/02-import-export.md#errors-and-warnings",
+        "docs/spec/04-api.md#imports",
+        "docs/spec/01-domain-model.md#exercise_alias"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-022",
+      "title": "Import commit: lossless, idempotent, one transaction",
+      "milestone": "M2",
+      "depends_on": [
+        "F-021"
+      ],
+      "user_story": "As the owner, I want my whole spreadsheet imported in one step with every original cell kept, so that WTrain holds my full history and I can re-import safely.",
+      "acceptance": [
+        {
+          "given": "an empty database and the snapshot workbook with default options and the aliases confirmed",
+          "when": "the client sends `POST /api/v1/imports` with the preview's `plan_sha256`",
+          "then": "the response is 201 `ImportResult` whose `created` counts equal `import.counts` in `reference.json` (24 import rows, 24 workouts, 24 workout exercises, 24 set entries, 3 exercises, 3 aliases), all written in one transaction"
+        },
+        {
+          "given": "that import",
+          "when": "the workouts are read back",
+          "then": "each workout's `started_at_ms` and each `import_row.fingerprint` equal `import.rows[*]` in `reference.json`, and `raw_cells` equals the original cells byte for byte"
+        },
+        {
+          "given": "the same file committed again",
+          "when": "the commit runs",
+          "then": "the response is 200 with `batch_id: null`, 24 duplicates, and no row is created"
+        },
+        {
+          "given": "a stale `plan_sha256`",
+          "when": "the commit runs",
+          "then": "the response is 409 `import_plan_changed` and nothing is written"
+        },
+        {
+          "given": "an `alias_map` missing one raw name",
+          "when": "the commit runs",
+          "then": "the response is 400 with field error E-07 on `options.alias_map`"
+        },
+        {
+          "given": "an injected failure while writing the 20th workout",
+          "when": "the commit runs",
+          "then": "no row of any table was written"
+        },
+        {
+          "given": "the commit of 24 rows",
+          "when": "`TestImportLatency` runs",
+          "then": "it completes in under 2 s"
+        }
+      ],
+      "tests_first": [
+        {
+          "layer": "golden",
+          "file": "internal/service/importsvc/commit_test.go",
+          "name": "TestImportService_Commit/snapshot_workbook"
+        },
+        {
+          "layer": "go-service",
+          "file": "internal/service/importsvc/commit_test.go",
+          "name": "TestImportService_Commit/reimport_is_idempotent"
+        },
+        {
+          "layer": "go-service",
+          "file": "internal/service/importsvc/commit_test.go",
+          "name": "TestImportService_Commit/one_workout_per_row"
+        },
+        {
+          "layer": "go-service",
+          "file": "internal/service/importsvc/commit_test.go",
+          "name": "TestImportService_Commit/failure_rolls_back_everything"
+        },
+        {
+          "layer": "go-handler",
+          "file": "internal/web/controller/imports_test.go",
+          "name": "TestCommit/stale_plan_is_409"
+        }
+      ],
+      "spec_refs": [
+        "docs/spec/02-import-export.md#mapping-rules",
+        "docs/spec/02-import-export.md#the-24-rows-mapped",
+        "docs/spec/02-import-export.md#pipeline",
+        "docs/spec/01-domain-model.md#import_batch",
+        "docs/spec/01-domain-model.md#import_row",
+        "docs/spec/04-api.md#imports",
+        "docs/spec/03-analytics.md#golden-test-contract",
+        "docs/adr/0011-result-interpretation-in-the-import-mapping.md"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-023",
+      "title": "Import screens: upload, review, result and batch history",
+      "milestone": "M2",
+      "depends_on": [
+        "F-022",
+        "F-011"
+      ],
+      "user_story": "As the owner, I want a guided import that explains each choice with my own numbers, so that I can import my spreadsheet without reading documentation.",
+      "acceptance": [
+        {
+          "given": "the Import screen",
+          "when": "the owner chooses `training_data.xlsx`",
+          "then": "the Review section shows \"How to read the file\" with the three Result answers, each with its worked effect from the file's first row, \"Exercise names\" with 3 suggestions, and \"Rows\" with 24 rows and the totals \"24 new workouts, 0 already imported, 0 with errors\""
+        },
+        {
+          "given": "an unresolved name",
+          "when": "the review renders",
+          "then": "\"Import 24 workouts\" is disabled until the name is resolved"
+        },
+        {
+          "given": "a changed answer",
+          "when": "the owner selects \"Result is reps in each set\"",
+          "then": "the preview re-runs and the Rows table updates"
+        },
+        {
+          "given": "the commit succeeded",
+          "when": "the Result section shows",
+          "then": "it lists the created counts with a link to the batch and \"Go to Today\""
+        },
+        {
+          "given": "the Data screen",
+          "when": "it opens",
+          "then": "the client sends `GET /api/v1/imports` and lists the batch; its page loads `GET /api/v1/imports/{id}` and `GET /api/v1/imports/{id}/rows` with paging"
+        },
+        {
+          "given": "the e2e journey `import.spec.ts`",
+          "when": "it runs on the desktop project",
+          "then": "it passes: 24 rows, 3 suggestions, W-05 shown, commit, 24 workouts in History, re-import reports 24 duplicates"
+        }
+      ],
+      "tests_first": [
+        {
+          "layer": "e2e",
+          "file": "frontend/e2e/import.spec.ts",
+          "name": "imports the snapshot and re-import creates nothing"
+        },
+        {
+          "layer": "vue-component",
+          "file": "frontend/src/pages/ImportView.test.ts",
+          "name": "disables commit while a name is unresolved"
+        },
+        {
+          "layer": "vue-component",
+          "file": "frontend/src/components/OptionQuestion.test.ts",
+          "name": "shows the worked effect from the first row"
+        },
+        {
+          "layer": "go-handler",
+          "file": "internal/web/controller/imports_test.go",
+          "name": "TestImportRows/pages_by_row_number"
+        }
+      ],
+      "spec_refs": [
+        "docs/spec/05-ux-and-design.md#import",
+        "docs/spec/05-ux-and-design.md#import-batch",
+        "docs/spec/05-ux-and-design.md#import-the-spreadsheet",
+        "docs/spec/04-api.md#imports",
+        "docs/spec/02-import-export.md#errors-and-warnings",
+        "docs/spec/01-domain-model.md#import_batch"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-024",
+      "title": "Reinterpret an imported batch",
+      "milestone": "M2",
+      "depends_on": [
+        "F-022"
+      ],
+      "user_story": "As the owner, I want to change how my spreadsheet's Result column is read without uploading it again, so that a wrong first guess costs nothing.",
+      "acceptance": [
+        {
+          "given": "the snapshot imported with `result_basis = total`",
+          "when": "the client sends `POST /api/v1/imports/{id}/reinterpret` with `result_basis = per_set`",
+          "then": "the response is 200 `ReinterpretResult` with `set_entries_deleted = 24` and `set_entries_created = 120`; every `import_row.raw_cells` is unchanged (I-12)"
+        },
+        {
+          "given": "that reinterpretation",
+          "when": "`GET /api/v1/analytics/exercises/{id}` is read for Pull-up",
+          "then": "the session values equal 5 × the `total` values of `reference.json`"
+        },
+        {
+          "given": "a manual set added to an imported workout",
+          "when": "the batch is reinterpreted",
+          "then": "the manual set is kept"
+        },
+        {
+          "given": "the batch page",
+          "when": "the owner submits \"Change how this file is read\"",
+          "then": "\"Updated 24 workouts\" is shown"
+        }
+      ],
+      "tests_first": [
+        {
+          "layer": "go-service",
+          "file": "internal/service/importsvc/reinterpret_test.go",
+          "name": "TestImportService_Reinterpret/raw_cells_unchanged"
+        },
+        {
+          "layer": "go-service",
+          "file": "internal/service/importsvc/reinterpret_test.go",
+          "name": "TestImportService_Reinterpret/per_set_creates_120_sets"
+        },
+        {
+          "layer": "go-service",
+          "file": "internal/service/importsvc/reinterpret_test.go",
+          "name": "TestImportService_Reinterpret/keeps_manual_sets"
+        }
+      ],
+      "spec_refs": [
+        "docs/spec/02-import-export.md#reinterpretation",
+        "docs/spec/02-import-export.md#options",
+        "docs/spec/04-api.md#imports",
+        "docs/spec/assumptions.md",
+        "docs/spec/01-domain-model.md#import_row"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-025",
+      "title": "Delete an imported batch",
+      "milestone": "M2",
+      "depends_on": [
+        "F-022"
+      ],
+      "user_story": "As the owner, I want to undo an import completely, so that I can re-import with a different time zone or fix a mistake.",
+      "acceptance": [
+        {
+          "given": "the snapshot imported",
+          "when": "the client sends `DELETE /api/v1/imports/{id}`",
+          "then": "the response is 204; the batch, its 24 import rows and their 24 workouts are deleted; exercises and aliases stay; workouts logged by hand are untouched"
+        },
+        {
+          "given": "the deleted batch",
+          "when": "the same file is imported again",
+          "then": "24 new workouts are created (fingerprints are free again)"
+        },
+        {
+          "given": "a workout of the batch deleted by hand earlier with `DELETE /api/v1/workouts/{id}`",
+          "when": "the file is imported again",
+          "then": "that row is a duplicate and is not recreated"
+        },
+        {
+          "given": "the batch page",
+          "when": "the owner presses \"Delete this import\"",
+          "then": "the dialog says \"Delete this import? 24 workouts from training_data.xlsx are deleted. Workouts you logged yourself are not affected.\""
+        }
+      ],
+      "tests_first": [
+        {
+          "layer": "go-service",
+          "file": "internal/service/importsvc/delete_test.go",
+          "name": "TestDeleteBatch/removes_rows_and_workouts_only"
+        },
+        {
+          "layer": "go-service",
+          "file": "internal/service/importsvc/delete_test.go",
+          "name": "TestDeleteBatch/reimport_after_delete_creates_again"
+        }
+      ],
+      "spec_refs": [
+        "docs/spec/02-import-export.md#deleting-a-batch",
+        "docs/spec/04-api.md#imports",
+        "docs/spec/01-domain-model.md#import_row",
+        "docs/spec/05-ux-and-design.md#import-batch"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-026",
+      "title": "Export all sets as CSV and everything as JSON",
+      "milestone": "M2",
+      "depends_on": [
+        "F-022"
+      ],
+      "user_story": "As the owner, I want to download my data in open formats at any time, so that I am never locked in.",
+      "acceptance": [
+        {
+          "given": "the snapshot imported",
+          "when": "the client sends `GET /api/v1/export/sets.csv`",
+          "then": "the response is `text/csv` with the attachment name `wtrain-sets-<yyyymmdd>.csv`, the columns of 02-import-export.md, \"Export\", and 24 data lines"
+        },
+        {
+          "given": "the same data",
+          "when": "the client sends `GET /api/v1/export/full.json`",
+          "then": "the response validates against the `FullExport` schema and contains every import row's `raw_cells` verbatim"
+        },
+        {
+          "given": "a CSV exported from WTrain",
+          "when": "it is imported into an empty installation",
+          "then": "the workouts and set values are equal"
+        },
+        {
+          "given": "the Data screen",
+          "when": "the owner presses \"Download all sets (CSV)\"",
+          "then": "the browser downloads the file; `export.spec.ts` passes"
+        }
+      ],
+      "tests_first": [
+        {
+          "layer": "go-service",
+          "file": "internal/service/exportsvc/exportsvc_test.go",
+          "name": "TestExportCSV/snapshot_has_24_lines"
+        },
+        {
+          "layer": "go-service",
+          "file": "internal/service/exportsvc/exportsvc_test.go",
+          "name": "TestExportCSV/round_trips_through_import"
+        },
+        {
+          "layer": "e2e",
+          "file": "frontend/e2e/export.spec.ts",
+          "name": "downloads both exports"
+        }
+      ],
+      "spec_refs": [
+        "docs/spec/02-import-export.md#export",
+        "docs/spec/04-api.md#export-and-backup",
+        "docs/spec/05-ux-and-design.md#settings-security-data",
+        "docs/spec/01-domain-model.md#import_row"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-040",
+      "title": "Analytics engine: metrics M-01 to M-10 against the reference",
+      "milestone": "M2",
+      "depends_on": [
+        "F-022"
+      ],
+      "user_story": "As the owner, I want every number about my progress computed exactly as defined, so that I can trust what the app tells me.",
+      "acceptance": [
+        {
+          "given": "the series built from the imported snapshot, as of 2026-12-13 12:00 Europe/Istanbul",
+          "when": "each function of `internal/analytics` runs",
+          "then": "every value equals `analytics.exercises` and the global metrics of `reference.json` (session values, PRs, trend slope and quartiles to 0.0005, plateau timeline, gaps, weekly counts, consistency, rotation adherence)"
+        },
+        {
+          "given": "Pull-up",
+          "when": "`analytics.Trend` runs",
+          "then": "slope is 1.4 reps a week (to 0.0005 of the reference value), P25 and P75 equal the reference, reliability is `tentative`"
+        },
+        {
+          "given": "an exercise with 3 sessions",
+          "when": "`analytics.Plateau` runs",
+          "then": "the status is `insufficient`"
+        },
+        {
+          "given": "warm-up sets and sets with `reps = null`",
+          "when": "the series is built",
+          "then": "warm-ups are excluded and null-rep sessions are skipped and counted in `skipped_sessions`"
+        },
+        {
+          "given": "5 000 synthetic workouts",
+          "when": "`TestAnalyticsLatency` runs",
+          "then": "the dashboard and suggestion endpoints answer in under 200 ms each"
+        },
+        {
+          "given": "`internal/analytics`",
+          "when": "golangci-lint depguard runs",
+          "then": "the package imports no database, GORM or net/http package and never calls `time.Now()`"
+        }
+      ],
+      "tests_first": [
+        {
+          "layer": "golden",
+          "file": "internal/analytics/golden_test.go",
+          "name": "TestSessionValue/pull-up"
+        },
+        {
+          "layer": "golden",
+          "file": "internal/analytics/golden_test.go",
+          "name": "TestTrend/pull-up"
+        },
+        {
+          "layer": "golden",
+          "file": "internal/analytics/golden_test.go",
+          "name": "TestPlateau/pistol-squat"
+        },
+        {
+          "layer": "golden",
+          "file": "internal/analytics/golden_test.go",
+          "name": "TestGaps/all"
+        },
+        {
+          "layer": "golden",
+          "file": "internal/analytics/golden_test.go",
+          "name": "TestConsistency/snapshot"
+        },
+        {
+          "layer": "go-handler",
+          "file": "internal/web/controller/analytics_latency_test.go",
+          "name": "TestAnalyticsLatency"
+        }
+      ],
+      "spec_refs": [
+        "docs/spec/03-analytics.md#principles",
+        "docs/spec/03-analytics.md#thresholds",
+        "docs/spec/03-analytics.md#the-series-every-metric-reads",
+        "docs/spec/03-analytics.md#m-01-session-value",
+        "docs/spec/03-analytics.md#m-03-trend-and-rate-of-progression",
+        "docs/spec/03-analytics.md#m-07-plateau",
+        "docs/spec/03-analytics.md#m-08-gaps-and-their-effect",
+        "docs/spec/03-analytics.md#golden-test-contract",
+        "docs/spec/07-testing-strategy.md#analytics-golden-tests",
+        "docs/adr/0012-analytics-computed-on-read-with-a-reference-oracle.md"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-044",
+      "title": "Next-session suggestion: which exercise and what target",
+      "milestone": "M2",
+      "depends_on": [
+        "F-040"
+      ],
+      "user_story": "As the owner, I want WTrain to tell me which exercise is due and how many reps to aim for in each set, so that I progress without planning.",
+      "acceptance": [
+        {
+          "given": "the snapshot, as of 2026-12-13 12:00 Europe/Istanbul",
+          "when": "the client sends `GET /api/v1/suggestions/next?as_of=...`",
+          "then": "the suggestion equals `analytics.next_session` of `reference.json`: Bar dip, 7 days since, last value 43, target total 44, `per_set` [9, 9, 9, 9, 8], `reason_key = ns.reason.last_plus_one`"
+        },
+        {
+          "given": "an exercise last trained 14 or more days ago",
+          "when": "NS-2 runs",
+          "then": "the target equals the last total and `reason_key = ns.reason.reentry`"
+        },
+        {
+          "given": "a best of the last 3 sessions above last total + 1",
+          "when": "NS-2 runs",
+          "then": "the target is that best with `reason_key = ns.reason.best_of_last3`"
+        },
+        {
+          "given": "a target of 44 over 5 sets",
+          "when": "`analytics.SplitTarget` runs",
+          "then": "it returns [9, 9, 9, 9, 8] (extra reps go to the first sets)"
+        },
+        {
+          "given": "exercises with no sessions",
+          "when": "NS-1 runs",
+          "then": "they are listed in `not_trained_yet` and never chosen as the suggestion"
+        }
+      ],
+      "tests_first": [
+        {
+          "layer": "golden",
+          "file": "internal/analytics/golden_test.go",
+          "name": "TestNextSession/snapshot"
+        },
+        {
+          "layer": "go-unit",
+          "file": "internal/analytics/next_test.go",
+          "name": "TestNextTarget/reentry_after_long_gap"
+        },
+        {
+          "layer": "go-unit",
+          "file": "internal/analytics/next_test.go",
+          "name": "TestSplitTarget/extra_reps_go_first"
+        }
+      ],
+      "spec_refs": [
+        "docs/spec/03-analytics.md#ns-1-which-exercise-next",
+        "docs/spec/03-analytics.md#ns-2-target-for-the-next-session",
+        "docs/spec/04-api.md#analytics",
+        "docs/spec/01-domain-model.md#exercise",
+        "docs/spec/assumptions.md"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-015",
+      "title": "Start and resume a workout",
+      "milestone": "M3",
+      "depends_on": [
+        "F-012",
+        "F-011"
+      ],
+      "user_story": "As the owner, I want to start a workout with one tap and come back to it if I close the app, so that a phone lock or a reload never loses my session.",
+      "acceptance": [
+        {
+          "given": "an exercise and no active workout",
+          "when": "the owner presses \"Start {name}\" on Today",
+          "then": "the client generates two UUIDv7 ids and sends `PUT /api/v1/workouts/{id}` with `started_at` and the profile `time_zone`, then `PUT /api/v1/workout-exercises/{id}` with position 0; both return 201 and the Log screen opens"
+        },
+        {
+          "given": "the same two requests repeated with identical bodies",
+          "when": "they are sent again",
+          "then": "both return 200 and nothing changes (I-15)"
+        },
+        {
+          "given": "a workout started 2 hours ago without `ended_at`",
+          "when": "the client sends `GET /api/v1/workouts/active`",
+          "then": "it returns that workout, and Today shows \"Workout in progress\" with \"Resume\""
+        },
+        {
+          "given": "a workout",
+          "when": "the client sends `GET /api/v1/workouts/{id}`",
+          "then": "it returns the workout with `local_date` computed in its own time zone and its exercises in position order"
+        },
+        {
+          "given": "a workout exercise added by mistake",
+          "when": "the client sends `DELETE /api/v1/workout-exercises/{id}`",
+          "then": "the response is 204 and its sets are deleted with it"
+        },
+        {
+          "given": "a `PUT /api/v1/workout-exercises/{id}` naming an exercise of another user",
+          "when": "it is sent",
+          "then": "the response is 404 (I-02)"
+        }
+      ],
+      "tests_first": [
+        {
+          "layer": "go-service",
+          "file": "internal/service/workoutsvc/put_test.go",
+          "name": "TestPutIdempotency/workout/{create,repeat,replace,other_user}"
+        },
+        {
+          "layer": "go-service",
+          "file": "internal/service/workoutsvc/put_test.go",
+          "name": "TestPutWorkoutExercise/rejects_exercise_of_another_user"
+        },
+        {
+          "layer": "go-service",
+          "file": "internal/service/workoutsvc/active_test.go",
+          "name": "TestActiveWorkout/only_manual_unfinished_within_12h"
+        },
+        {
+          "layer": "vue-component",
+          "file": "frontend/src/pages/TodayView.test.ts",
+          "name": "shows Resume for an active workout"
+        }
+      ],
+      "spec_refs": [
+        "docs/spec/04-api.md#workouts",
+        "docs/spec/04-api.md#workout-exercises",
+        "docs/spec/04-api.md#idempotency",
+        "docs/spec/01-domain-model.md#workout",
+        "docs/spec/01-domain-model.md#workout_exercise",
+        "docs/spec/05-ux-and-design.md#log-a-session-including-offline",
+        "docs/adr/0008-client-generated-ids-and-idempotent-put.md"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-016",
+      "title": "Prefill the next sets from the target or the last session",
+      "milestone": "M3",
+      "depends_on": [
+        "F-015",
+        "F-044"
+      ],
+      "user_story": "As the owner, I want each set prefilled with what I should do, so that logging a normal set takes one tap.",
+      "acceptance": [
+        {
+          "given": "the snapshot imported, as of 2026-12-13 12:00 Europe/Istanbul",
+          "when": "the client sends `GET /api/v1/exercises/{id}/prefill?as_of=...` for Bar dip",
+          "then": "the response has `source = target`, `sets[*].reps` equal to `analytics.next_session.per_set` of `reference.json` (9, 9, 9, 9, 8), `rest_target_s = 120` and `last` naming the Dec 6 workout"
+        },
+        {
+          "given": "an exercise with no sessions",
+          "when": "prefill is requested",
+          "then": "`source = defaults`, five sets with `reps = null`, `target = null`"
+        },
+        {
+          "given": "an exercise whose last session was logged set by set (manual)",
+          "when": "prefill is requested and the target equals the last total",
+          "then": "`source = last_session` and the sets repeat the last session's sets"
+        },
+        {
+          "given": "the Log screen for Bar dip",
+          "when": "it opens",
+          "then": "the set list shows targets 9, 9, 9, 9, 8 and the stepper shows 9 for set 1"
+        }
+      ],
+      "tests_first": [
+        {
+          "layer": "go-service",
+          "file": "internal/service/workoutsvc/prefill_test.go",
+          "name": "TestPrefill/snapshot_bar_dip_uses_target"
+        },
+        {
+          "layer": "go-service",
+          "file": "internal/service/workoutsvc/prefill_test.go",
+          "name": "TestPrefill/no_history_uses_defaults"
+        },
+        {
+          "layer": "vue-unit",
+          "file": "frontend/src/lib/prefill.test.ts",
+          "name": "maps Prefill to the set list"
+        }
+      ],
+      "spec_refs": [
+        "docs/spec/04-api.md#exercises",
+        "docs/spec/04-api.md#shapes",
+        "docs/spec/03-analytics.md#ns-2-target-for-the-next-session",
+        "docs/spec/05-ux-and-design.md#log-session"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-017",
+      "title": "Log sets with the stepper in one tap",
+      "milestone": "M3",
+      "depends_on": [
+        "F-016"
+      ],
+      "user_story": "As the owner, I want to log each set in one tap and correct it if I mistyped, so that logging never interrupts my training.",
+      "acceptance": [
+        {
+          "given": "the Log screen with set 1 prefilled to 9",
+          "when": "the owner presses \"Log set 1 · 9 reps\"",
+          "then": "the client sends `PUT /api/v1/sets/{id}` with `position 0`, `kind work`, `reps 9`, `side none`, `rir null`, `completed_at` now; it returns 201; the row shows the check icon with the text \"Saved\"; set 2 becomes current"
+        },
+        {
+          "given": "a stepper value of 9",
+          "when": "the owner presses minus twice and logs",
+          "then": "the set is saved with 7 reps (three interactions in total)"
+        },
+        {
+          "given": "a logged set",
+          "when": "the owner taps it, changes the value and logs again",
+          "then": "the same set id is sent with `PUT` and the response is 200"
+        },
+        {
+          "given": "a logged set",
+          "when": "the client sends `DELETE /api/v1/sets/{id}`",
+          "then": "the response is 204"
+        },
+        {
+          "given": "a set with `side = none` for a unilateral exercise, or `reps = null` on a manual reps exercise",
+          "when": "`PUT /api/v1/sets/{id}` is sent",
+          "then": "the response is 400 with the field errors of I-06 or I-08"
+        },
+        {
+          "given": "200 sequential set PUTs against the 5 000-workout fixture",
+          "when": "`TestPutSetLatency` runs",
+          "then": "p95 is under 50 ms"
+        },
+        {
+          "given": "the stepper focused",
+          "when": "the owner presses Arrow Up, Page Down, Home",
+          "then": "the value changes by +1, −5 and to 0, and `aria-valuetext` reads \"{n} reps\""
+        }
+      ],
+      "tests_first": [
+        {
+          "layer": "go-service",
+          "file": "internal/service/workoutsvc/put_test.go",
+          "name": "TestPutSet/side_must_match_laterality"
+        },
+        {
+          "layer": "go-service",
+          "file": "internal/service/workoutsvc/put_test.go",
+          "name": "TestPutSet/reps_required_on_manual_reps_exercise"
+        },
+        {
+          "layer": "go-service",
+          "file": "internal/service/workoutsvc/put_test.go",
+          "name": "TestPutSet/set_count_above_one_only_from_import"
+        },
+        {
+          "layer": "go-service",
+          "file": "internal/service/workoutsvc/put_test.go",
+          "name": "TestPutIdempotency/set/{create,repeat,replace,other_user}"
+        },
+        {
+          "layer": "vue-component",
+          "file": "frontend/src/components/NumberStepper.test.ts",
+          "name": "supports arrow, page and home keys"
+        },
+        {
+          "layer": "vue-component",
+          "file": "frontend/src/pages/LogView.test.ts",
+          "name": "logs the prefilled set in one tap"
+        }
+      ],
+      "spec_refs": [
+        "docs/spec/04-api.md#sets",
+        "docs/spec/01-domain-model.md#set_entry",
+        "docs/spec/01-domain-model.md#invariants",
+        "docs/spec/05-ux-and-design.md#log-session",
+        "docs/spec/07-testing-strategy.md#performance-checks",
+        "docs/spec/07-testing-strategy.md#invariant-tests"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-018",
+      "title": "Rest timer",
+      "milestone": "M3",
+      "depends_on": [
+        "F-017"
+      ],
+      "user_story": "As the owner, I want a rest timer to start when I log a set, so that I rest the planned time without watching the clock.",
+      "acceptance": [
+        {
+          "given": "an exercise with `default_rest_s = 120` and a workout exercise with `rest_target_s = null`",
+          "when": "set 1 is logged",
+          "then": "the rest timer counts down from 2:00"
+        },
+        {
+          "given": "a running timer",
+          "when": "the owner presses \"+30 s\" and then \"Skip\"",
+          "then": "the remaining time grows by 30 s, then the timer closes"
+        },
+        {
+          "given": "a timer reaching zero",
+          "when": "it ends",
+          "then": "it shows \"Rest over\", announces it once in the polite live region and calls `navigator.vibrate(200)` when available"
+        },
+        {
+          "given": "a running timer",
+          "when": "the owner logs the next set early",
+          "then": "the set is saved and the timer restarts from the rest target"
+        }
+      ],
+      "tests_first": [
+        {
+          "layer": "vue-unit",
+          "file": "frontend/src/composables/useRestTimer.test.ts",
+          "name": "counts down with fake timers and adds 30 s"
+        },
+        {
+          "layer": "story",
+          "file": "frontend/src/components/RestTimer.stories.ts",
+          "name": "Running, Done"
+        }
+      ],
+      "spec_refs": [
+        "docs/spec/05-ux-and-design.md#log-session",
+        "docs/spec/01-domain-model.md#workout_exercise",
+        "docs/spec/01-domain-model.md#exercise"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-019",
+      "title": "Finish, view, edit and delete a workout",
+      "milestone": "M3",
+      "depends_on": [
+        "F-017"
+      ],
+      "user_story": "As the owner, I want to finish a workout, add notes or bodyweight and fix mistakes later, so that my history is accurate.",
+      "acceptance": [
+        {
+          "given": "the last planned set logged",
+          "when": "the owner presses \"Finish bar dip\"",
+          "then": "the client sends `PATCH /api/v1/workouts/{id}` with `ended_at`, the response is 200 and the Workout screen opens"
+        },
+        {
+          "given": "a workout",
+          "when": "`PATCH /api/v1/workouts/{id}` sets `ended_at` before `started_at`",
+          "then": "the response is 400 (I-03)"
+        },
+        {
+          "given": "the Workout screen",
+          "when": "the owner edits notes to `Felt strong` and bodyweight to 78.5 kg",
+          "then": "`PATCH` stores `notes` and `bodyweight_g = 78500`"
+        },
+        {
+          "given": "the Workout screen",
+          "when": "the owner confirms \"Delete this workout? Its sets are deleted too. This can't be undone.\"",
+          "then": "the client sends `DELETE /api/v1/workouts/{id}` and History no longer lists it"
+        },
+        {
+          "given": "an imported workout",
+          "when": "it opens",
+          "then": "it shows \"Imported from training_data.xlsx, row {n}\" and the aggregate as \"5 sets · {total} reps in total\""
+        }
+      ],
+      "tests_first": [
+        {
+          "layer": "go-service",
+          "file": "internal/service/workoutsvc/patch_test.go",
+          "name": "TestPatchWorkout/rejects_end_before_start"
+        },
+        {
+          "layer": "vue-component",
+          "file": "frontend/src/pages/WorkoutView.test.ts",
+          "name": "shows the import origin for imported workouts"
+        }
+      ],
+      "spec_refs": [
+        "docs/spec/04-api.md#workouts",
+        "docs/spec/01-domain-model.md#workout",
+        "docs/spec/05-ux-and-design.md#workout",
+        "docs/spec/01-domain-model.md#invariants"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-027",
+      "title": "Timed, loaded and one-sided exercises",
+      "milestone": "M3",
+      "depends_on": [
+        "F-017"
+      ],
+      "user_story": "As the owner, I want to log planks in seconds, weighted pull-ups with added load and pistols per leg, so that every kind of exercise I do fits.",
+      "acceptance": [
+        {
+          "given": "a `time` exercise",
+          "when": "the owner logs a set of 45 s",
+          "then": "`PUT /api/v1/sets/{id}` stores `duration_ms = 45000`, `reps = null` (I-09); the stepper moves in 5 s steps and shows `0:45`"
+        },
+        {
+          "given": "an `external` exercise",
+          "when": "a set is sent without `load_g`",
+          "then": "the response is 400 (I-10)"
+        },
+        {
+          "given": "a bodyweight exercise and units Imperial",
+          "when": "the owner logs +10 lb added load",
+          "then": "`load_g = 4536` is stored and the UI shows `10 lb` again"
+        },
+        {
+          "given": "a unilateral exercise",
+          "when": "the Log screen opens",
+          "then": "the side control shows \"Each side · Left · Right\" with Each side selected and sends `side = each`"
+        },
+        {
+          "given": "the profile `unit_system`",
+          "when": "`src/lib/units.ts` converts 2.5 kg and 5 lb steps",
+          "then": "kg values round to 0.1, lb to 0.5, and grams round-trip within 1 g"
+        }
+      ],
+      "tests_first": [
+        {
+          "layer": "go-service",
+          "file": "internal/service/workoutsvc/put_test.go",
+          "name": "TestPutSet/time_exercise_requires_duration_and_no_reps"
+        },
+        {
+          "layer": "go-service",
+          "file": "internal/service/workoutsvc/put_test.go",
+          "name": "TestPutSet/external_load_required"
+        },
+        {
+          "layer": "vue-unit",
+          "file": "frontend/src/lib/units.test.ts",
+          "name": "converts grams to kg and lb and back"
+        }
+      ],
+      "spec_refs": [
+        "docs/spec/01-domain-model.md#set_entry",
+        "docs/spec/01-domain-model.md#enumerations",
+        "docs/spec/01-domain-model.md#user",
+        "docs/spec/04-api.md#conventions",
+        "docs/spec/05-ux-and-design.md#log-session"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-031",
+      "title": "Offline outbox for workout writes",
+      "milestone": "M3",
+      "depends_on": [
+        "F-017"
+      ],
+      "user_story": "As the owner, I want to keep logging when the gym has no signal, so that no set is ever lost.",
+      "acceptance": [
+        {
+          "given": "an open workout and the network offline",
+          "when": "the owner logs two sets",
+          "then": "both `PUT` requests are stored in the IndexedDB outbox in order, the rows show \"Waiting to sync\", and the banner reads \"Offline — 2 sets waiting to sync. Keep logging; nothing is lost.\""
+        },
+        {
+          "given": "queued writes",
+          "when": "the page is reloaded while offline",
+          "then": "the queued sets are still shown from the outbox"
+        },
+        {
+          "given": "the network returns",
+          "when": "the outbox replays",
+          "then": "the requests are sent in their original order, the banner shows \"Syncing 2 sets…\" and disappears, and the server holds each set exactly once"
+        },
+        {
+          "given": "a replay answered with 400",
+          "when": "the outbox processes it",
+          "then": "that write is kept as failed, the row shows \"Not saved\" with \"Retry\", and later writes still replay"
+        },
+        {
+          "given": "a replay whose first attempt reached the server but whose response was lost",
+          "when": "it is replayed",
+          "then": "the server answers 200 and nothing is duplicated (I-15)"
+        },
+        {
+          "given": "`log-offline.spec.ts` on Pixel 7",
+          "when": "it runs",
+          "then": "it passes"
+        }
+      ],
+      "tests_first": [
+        {
+          "layer": "vue-unit",
+          "file": "frontend/src/lib/outbox.test.ts",
+          "name": "replays in order and keeps failed writes"
+        },
+        {
+          "layer": "vue-component",
+          "file": "frontend/src/components/ConnectionBanner.test.ts",
+          "name": "shows offline, syncing and failed states"
+        },
+        {
+          "layer": "e2e",
+          "file": "frontend/e2e/log-offline.spec.ts",
+          "name": "logs two sets offline and syncs them once"
+        }
+      ],
+      "spec_refs": [
+        "docs/spec/05-ux-and-design.md#log-session",
+        "docs/spec/05-ux-and-design.md#log-a-session-including-offline",
+        "docs/spec/04-api.md#idempotency",
+        "docs/adr/0007-offline-outbox-and-pwa.md",
+        "docs/spec/assumptions.md"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-032",
+      "title": "Installable app with an offline shell",
+      "milestone": "M3",
+      "depends_on": [
+        "F-031"
+      ],
+      "user_story": "As the owner, I want to add WTrain to my home screen and open it without signal, so that it behaves like an app at the gym.",
+      "acceptance": [
+        {
+          "given": "the production build",
+          "when": "the browser loads the app",
+          "then": "a web manifest (name WTrain, theme colour from `--wt-accent`, icons 192 and 512) is served and a service worker is registered with `scope` equal to the base path"
+        },
+        {
+          "given": "the app opened once online",
+          "when": "it is opened offline",
+          "then": "the shell, fonts and the last viewed workout load from the cache; API GETs other than the open workout, prefill and suggestion show the offline-uncached state"
+        },
+        {
+          "given": "a new release deployed",
+          "when": "the app is next opened",
+          "then": "the new service worker takes over after the open workout is finished or on next launch, never in the middle of logging"
+        },
+        {
+          "given": "the service worker",
+          "when": "it intercepts `/api/` writes",
+          "then": "it does not cache them; writes go only through the outbox"
+        }
+      ],
+      "tests_first": [
+        {
+          "layer": "vue-unit",
+          "file": "frontend/src/sw/routes.test.ts",
+          "name": "never caches API writes"
+        },
+        {
+          "layer": "e2e",
+          "file": "frontend/e2e/log-offline.spec.ts",
+          "name": "reload while offline shows the shell"
+        }
+      ],
+      "spec_refs": [
+        "docs/adr/0007-offline-outbox-and-pwa.md",
+        "docs/spec/06-architecture.md#request-lifecycle",
+        "docs/spec/05-ux-and-design.md#screens"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-041",
+      "title": "Analytics endpoints for the dashboard and an exercise",
+      "milestone": "M4",
+      "depends_on": [
+        "F-040",
+        "F-044"
+      ],
+      "user_story": "As an API client, I want the dashboard and per-exercise analytics as JSON, so that the screens and my scripts read the same numbers.",
+      "acceptance": [
+        {
+          "given": "the snapshot",
+          "when": "the client sends `GET /api/v1/analytics/dashboard?as_of=2026-12-13T09:00:00.000Z`",
+          "then": "the response is 200 `Dashboard` with `next_session` as in F-044, `insights` in the order and with the parameters of 03-analytics.md's generated insight cards, `days_since` 7, 5, 3, `consistency` 2.0 vs 3.0, 12 `weekly` entries with the last one `complete: false`, and `first_run.has_workouts = true`"
+        },
+        {
+          "given": "the snapshot",
+          "when": "the client sends `GET /api/v1/analytics/exercises/{id}` for Pull-up with the same `as_of`",
+          "then": "the response has 9 `series` points with `is_pr` matching the reference PR events, the trend of F-040, `plateau.status = progressing`, one gap event of 17 days and `next_target.target_total = 31`"
+        },
+        {
+          "given": "an `as_of` that is not RFC 3339",
+          "when": "either endpoint is called",
+          "then": "the response is 400 `bad_request`"
+        },
+        {
+          "given": "an empty database",
+          "when": "the dashboard is requested",
+          "then": "`next_session` is null, `insights` is empty and `first_run` is all false"
+        }
+      ],
+      "tests_first": [
+        {
+          "layer": "go-handler",
+          "file": "internal/web/controller/analytics_test.go",
+          "name": "TestDashboard/snapshot_matches_reference"
+        },
+        {
+          "layer": "go-handler",
+          "file": "internal/web/controller/analytics_test.go",
+          "name": "TestExerciseAnalytics/pull_up_matches_reference"
+        },
+        {
+          "layer": "go-service",
+          "file": "internal/service/analyticssvc/analyticssvc_test.go",
+          "name": "TestDashboard/empty_database_first_run"
+        }
+      ],
+      "spec_refs": [
+        "docs/spec/04-api.md#analytics",
+        "docs/spec/04-api.md#shapes",
+        "docs/spec/03-analytics.md#insight-cards",
+        "docs/spec/03-analytics.md#exercise-summary"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-042",
+      "title": "Today screen",
+      "milestone": "M4",
+      "depends_on": [
+        "F-041",
+        "F-015"
+      ],
+      "user_story": "As the owner, I want one screen that tells me what to train now and what changed, so that I start every workout in seconds.",
+      "acceptance": [
+        {
+          "given": "the snapshot imported, as of 2026-12-13",
+          "when": "Today opens",
+          "then": "the hero shows \"Next: Bar dip\", \"7 days since last time\", 44 \"reps in 5 sets\", \"Last time 43. One more rep than that.\" and targets 9 · 9 · 9 · 9 · 8, matching `docs/mockups/dashboard.html`"
+        },
+        {
+          "given": "the same data",
+          "when": "the panels render",
+          "then": "\"Since last trained\" lists Bar dip 7, Pistol squat 5, Pull-up 3 days; \"What changed\" shows \"3 new bests in the last 14 days\" and the consistency card; \"Workouts per week\" has 12 bars with the last outlined"
+        },
+        {
+          "given": "an installation with no workouts",
+          "when": "Today opens",
+          "then": "the \"Get started\" checklist replaces the panels, with the import and exercise rows linked"
+        },
+        {
+          "given": "the weekly chart",
+          "when": "\"Show as table\" is pressed",
+          "then": "a table of week and workouts replaces the chart"
+        },
+        {
+          "given": "Today at 390 and 1280 px in both themes",
+          "when": "the a11y sweep runs",
+          "then": "there are no axe violations"
+        }
+      ],
+      "tests_first": [
+        {
+          "layer": "vue-component",
+          "file": "frontend/src/pages/TodayView.test.ts",
+          "name": "renders the reference dashboard copy"
+        },
+        {
+          "layer": "vue-component",
+          "file": "frontend/src/pages/TodayView.test.ts",
+          "name": "shows the first-run checklist without workouts"
+        },
+        {
+          "layer": "story",
+          "file": "frontend/src/components/WeekBars.stories.ts",
+          "name": "Snapshot, Empty, AllComplete"
+        }
+      ],
+      "spec_refs": [
+        "docs/spec/05-ux-and-design.md#today",
+        "docs/spec/03-analytics.md#insight-cards",
+        "docs/spec/05-ux-and-design.md#the-mockups"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-043",
+      "title": "Exercise progress screen",
+      "milestone": "M4",
+      "depends_on": [
+        "F-041"
+      ],
+      "user_story": "As the owner, I want to see each exercise's history, trend, bests and breaks on one screen, so that I can tell whether my training works.",
+      "acceptance": [
+        {
+          "given": "the snapshot and Pull-up",
+          "when": "Exercise progress opens",
+          "then": "the stats show Best session 30 (Dec 10), Last session 30 \"+1 vs previous\", Days since 3, Typical change +1.4 a week \"Tentative\", matching `docs/mockups/exercise-progress.html`"
+        },
+        {
+          "given": "the chart",
+          "when": "it renders",
+          "then": "it has 9 points, hollow PR markers on the reference PR dates, one shaded 17-day gap band, an end label 30, and the SVG `<title>` states the range in words"
+        },
+        {
+          "given": "the trend note",
+          "when": "it renders",
+          "then": "its sentence equals the generated `copy-trend` line for Pull-up in 03-analytics.md"
+        },
+        {
+          "given": "\"Show as table\"",
+          "when": "it is pressed",
+          "then": "the Sessions table is focused and the chart hidden"
+        },
+        {
+          "given": "an exercise with no sessions",
+          "when": "the screen opens",
+          "then": "\"No sessions yet\" and \"Log it now\" replace the stats and chart"
+        },
+        {
+          "given": "`progress.spec.ts`",
+          "when": "it runs on the desktop project",
+          "then": "it passes, and the next-session card on Today was visible within 1 s"
+        }
+      ],
+      "tests_first": [
+        {
+          "layer": "vue-component",
+          "file": "frontend/src/components/ProgressChart.test.ts",
+          "name": "draws PR markers and gap bands from the series"
+        },
+        {
+          "layer": "vue-component",
+          "file": "frontend/src/pages/ExerciseProgressView.test.ts",
+          "name": "renders the generated trend copy"
+        },
+        {
+          "layer": "e2e",
+          "file": "frontend/e2e/progress.spec.ts",
+          "name": "Pull-up shows 9 points, PRs and the trend sentence"
+        }
+      ],
+      "spec_refs": [
+        "docs/spec/05-ux-and-design.md#exercise-progress",
+        "docs/spec/03-analytics.md#m-02-personal-records",
+        "docs/spec/03-analytics.md#m-03-trend-and-rate-of-progression",
+        "docs/spec/03-analytics.md#m-08-gaps-and-their-effect",
+        "docs/spec/05-ux-and-design.md#accessibility"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-045",
+      "title": "Workout summary after finishing",
+      "milestone": "M4",
+      "depends_on": [
+        "F-040",
+        "F-019"
+      ],
+      "user_story": "As the owner, I want to see how today compared with last time right after finishing, so that I leave the gym knowing whether I progressed.",
+      "acceptance": [
+        {
+          "given": "the snapshot and a finished Bar dip workout of 9, 9, 9, 9, 8",
+          "when": "the client sends `GET /api/v1/workouts/{id}/summary`",
+          "then": "the item has `value 44`, `previous_value 43`, `delta 1`, `previous_best 43`, `is_pr true`"
+        },
+        {
+          "given": "that summary",
+          "when": "the Workout screen renders it",
+          "then": "it reads \"44 reps, +1 vs last time\" with a \"New best\" badge"
+        },
+        {
+          "given": "the first session of an exercise",
+          "when": "the summary is requested",
+          "then": "`previous_value` is null and the copy reads \"First session\""
+        }
+      ],
+      "tests_first": [
+        {
+          "layer": "go-service",
+          "file": "internal/service/analyticssvc/summary_test.go",
+          "name": "TestWorkoutSummary/bar_dip_44_after_43"
+        },
+        {
+          "layer": "e2e",
+          "file": "frontend/e2e/log-session.spec.ts",
+          "name": "logs the suggested session and sees the summary"
+        }
+      ],
+      "spec_refs": [
+        "docs/spec/03-analytics.md#m-10-session-versus-last-time",
+        "docs/spec/04-api.md#workouts",
+        "docs/spec/05-ux-and-design.md#workout",
+        "docs/spec/07-testing-strategy.md#critical-end-to-end-journeys"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-046",
+      "title": "History list with filters",
+      "milestone": "M4",
+      "depends_on": [
+        "F-019"
+      ],
+      "user_story": "As the owner, I want to browse all my workouts by month and filter by exercise, so that I can find any past session.",
+      "acceptance": [
+        {
+          "given": "the snapshot imported",
+          "when": "the client sends `GET /api/v1/workouts?limit=30`",
+          "then": "it returns the 24 workouts newest first with `next_cursor = null`"
+        },
+        {
+          "given": "31 workouts",
+          "when": "the first page is requested with `limit=30`",
+          "then": "`next_cursor` is set and the second page returns the 31st, stable even if a workout is added in between"
+        },
+        {
+          "given": "`exercise_id` of Pull-up and `from=2026-11-01&to=2026-11-30`",
+          "when": "the list is requested",
+          "then": "only Pull-up workouts with a local date in November are returned"
+        },
+        {
+          "given": "the History screen",
+          "when": "it opens",
+          "then": "workouts are grouped under sticky month headings with each exercise's total, and \"Load more\" fetches the next page"
+        },
+        {
+          "given": "no workouts",
+          "when": "History opens",
+          "then": "\"No workouts yet. Your logged and imported workouts appear here.\" shows with links to Import and Today"
+        }
+      ],
+      "tests_first": [
+        {
+          "layer": "go-service",
+          "file": "internal/service/workoutsvc/list_test.go",
+          "name": "TestListWorkouts/keyset_cursor_is_stable"
+        },
+        {
+          "layer": "go-handler",
+          "file": "internal/web/controller/workouts_test.go",
+          "name": "TestListWorkouts/invalid_cursor_is_400"
+        },
+        {
+          "layer": "vue-component",
+          "file": "frontend/src/pages/HistoryView.test.ts",
+          "name": "groups by month and loads more"
+        }
+      ],
+      "spec_refs": [
+        "docs/spec/04-api.md#workouts",
+        "docs/spec/04-api.md#pagination",
+        "docs/spec/05-ux-and-design.md#history"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-050",
+      "title": "Backups and restore",
+      "milestone": "M5",
+      "depends_on": [
+        "F-003",
+        "F-010"
+      ],
+      "user_story": "As the owner, I want daily backups, a backup download and a safe restore command, so that a broken disk or a bad edit is recoverable.",
+      "acceptance": [
+        {
+          "given": "a session",
+          "when": "the client sends `GET /api/v1/backup`",
+          "then": "the response is `application/vnd.sqlite3` with the attachment name `wtrain-backup-<yyyymmddThhmmss>.db`, a `VACUUM INTO` copy that passes `PRAGMA integrity_check` and holds every workout"
+        },
+        {
+          "given": "a `read` or `write` token",
+          "when": "it calls `GET /api/v1/backup`",
+          "then": "the response is 403 `forbidden`"
+        },
+        {
+          "given": "the shell",
+          "when": "`wtrain backup --dir <data>/backups --keep 14` runs for the 15th time",
+          "then": "the oldest backup is removed and 14 remain"
+        },
+        {
+          "given": "a stopped service and a backup file",
+          "when": "`wtrain restore FILE` runs",
+          "then": "it checks integrity, refuses a newer schema with exit 4, moves the current database to `backups/wtrain-before-restore-<ts>.db`, copies the file with mode 0600, runs pending migrations and exits 0"
+        },
+        {
+          "given": "a running server",
+          "when": "`wtrain restore FILE` runs",
+          "then": "it refuses because the database is locked and exits 1"
+        },
+        {
+          "given": "the Data screen",
+          "when": "the owner presses \"Download a backup (SQLite)\"",
+          "then": "the file downloads"
+        }
+      ],
+      "tests_first": [
+        {
+          "layer": "go-service",
+          "file": "internal/service/backupsvc/backupsvc_test.go",
+          "name": "TestBackup/vacuum_into_is_consistent"
+        },
+        {
+          "layer": "go-service",
+          "file": "internal/service/backupsvc/backupsvc_test.go",
+          "name": "TestRestore/refuses_newer_schema"
+        },
+        {
+          "layer": "go-handler",
+          "file": "internal/web/controller/backup_test.go",
+          "name": "TestBackup/requires_admin_scope"
+        }
+      ],
+      "spec_refs": [
+        "docs/spec/06-architecture.md#backup-and-restore",
+        "docs/spec/04-api.md#export-and-backup",
+        "docs/spec/06-architecture.md#management-cli",
+        "docs/spec/05-ux-and-design.md#settings-security-data"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-051",
+      "title": "Installer script with checksum verification",
+      "milestone": "M5",
+      "depends_on": [
+        "F-004",
+        "F-050"
+      ],
+      "user_story": "As the owner, I want to install or upgrade WTrain on my Linux server with one command, so that it runs as a service with a private URL and verified files.",
+      "acceptance": [
+        {
+          "given": "a fresh Debian container with systemd",
+          "when": "`install.sh` runs as root against the release files",
+          "then": "it verifies `SHA256SUMS`, installs `/usr/local/bin/wtrain`, creates the `wtrain` user and `/var/lib/wtrain` (0700), writes `/etc/default/wtrain` with a random port and base path, enables `wtrain.service` and `wtrain-backup.timer`, and prints the URL and credentials, all within 120 s"
+        },
+        {
+          "given": "a tampered tarball",
+          "when": "`install.sh` runs",
+          "then": "it aborts before installing anything and names the checksum failure"
+        },
+        {
+          "given": "an installed version",
+          "when": "`install.sh --upgrade` runs with a newer release",
+          "then": "it keeps `/etc/default/wtrain`, replaces the binary, restarts, and a pre-migration backup exists when the schema changed"
+        },
+        {
+          "given": "`install.sh`",
+          "when": "`make lint-sh` runs",
+          "then": "`shellcheck --severity=style` passes; the script is POSIX sh"
+        },
+        {
+          "given": "the CI nightly",
+          "when": "`make install-test` runs",
+          "then": "it passes"
+        }
+      ],
+      "tests_first": [
+        {
+          "layer": "script",
+          "file": "deploy/install-test.sh",
+          "name": "make install-test"
+        }
+      ],
+      "spec_refs": [
+        "docs/spec/06-architecture.md#packaging-and-installation",
+        "docs/spec/08-git-and-ci.md#makefile-targets",
+        "docs/spec/08-git-and-ci.md#releases"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-052",
+      "title": "Docker image",
+      "milestone": "M5",
+      "depends_on": [
+        "F-004"
+      ],
+      "user_story": "As the owner, I want an official container image, so that I can run WTrain with Docker instead of systemd.",
+      "acceptance": [
+        {
+          "given": "the Dockerfile",
+          "when": "`make docker` runs",
+          "then": "the final stage is `gcr.io/distroless/static-debian12:nonroot` with only the binary, `WTRAIN_DATA_DIR=/data`, `VOLUME /data`, `EXPOSE 8484` and a `HEALTHCHECK` using `wtrain healthcheck`"
+        },
+        {
+          "given": "`docker-compose.yml` from the repository",
+          "when": "`docker compose up` runs",
+          "then": "the service becomes healthy and `./data/wtrain.db` is created on the host"
+        },
+        {
+          "given": "the image",
+          "when": "it is inspected",
+          "then": "it runs as a non-root user and its size is under 30 MB"
+        }
+      ],
+      "tests_first": [
+        {
+          "layer": "script",
+          "file": "Makefile",
+          "name": "make docker"
+        }
+      ],
+      "spec_refs": [
+        "docs/spec/06-architecture.md#packaging-and-installation",
+        "docs/spec/08-git-and-ci.md#releases"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-053",
+      "title": "Admin commands",
+      "milestone": "M5",
+      "depends_on": [
+        "F-008",
+        "F-003"
+      ],
+      "user_story": "As the owner, I want shell commands to recover access and see my URL, so that a forgotten password never locks me out.",
+      "acceptance": [
+        {
+          "given": "an installed server",
+          "when": "`wtrain admin reset-password` runs",
+          "then": "it prints a new 20-character password, sets `password_changed_at` to null and deletes every session"
+        },
+        {
+          "given": "an existing owner",
+          "when": "`wtrain admin init` runs",
+          "then": "it exits 1 and changes nothing"
+        },
+        {
+          "given": "`WTRAIN_LISTEN=:8484` and `WTRAIN_BASE_PATH=/k3d9x2qv/`",
+          "when": "`wtrain admin url` runs",
+          "then": "it prints `http://<host>:8484/k3d9x2qv/`"
+        },
+        {
+          "given": "a running server",
+          "when": "`wtrain healthcheck` runs",
+          "then": "it exits 0; with the server stopped it exits 1"
+        },
+        {
+          "given": "invalid usage such as `wtrain admin nope`",
+          "when": "it runs",
+          "then": "it prints usage and exits 2"
+        }
+      ],
+      "tests_first": [
+        {
+          "layer": "go-unit",
+          "file": "main_test.go",
+          "name": "TestCLI/admin_reset_password_deletes_sessions"
+        },
+        {
+          "layer": "go-unit",
+          "file": "main_test.go",
+          "name": "TestCLI/unknown_command_exits_2"
+        }
+      ],
+      "spec_refs": [
+        "docs/spec/06-architecture.md#management-cli",
+        "docs/spec/06-architecture.md#authentication-and-security"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-054",
+      "title": "Security headers, logging and request limits",
+      "milestone": "M5",
+      "depends_on": [
+        "F-008"
+      ],
+      "user_story": "As the owner, I want WTrain hardened by default, so that exposing it to the internet behind my base path is safe.",
+      "acceptance": [
+        {
+          "given": "any response",
+          "when": "its headers are read",
+          "then": "it has the CSP of 06-architecture.md with a per-request nonce, `X-Content-Type-Options: nosniff`, `Referrer-Policy: no-referrer`, `X-Frame-Options: DENY`, and `Strict-Transport-Security` when served over TLS"
+        },
+        {
+          "given": "a JSON body over 1 MiB",
+          "when": "it is sent",
+          "then": "the response is 413 `payload_too_large`"
+        },
+        {
+          "given": "any request",
+          "when": "the access log line is written",
+          "then": "it has `route` as the registry template (never raw IDs), `status`, `duration_ms`, `request_id` and `principal`, and never a password, cookie or token"
+        },
+        {
+          "given": "a panic in a handler",
+          "when": "the request runs",
+          "then": "the response is 500 `internal` with the request id, and the log has the stack"
+        },
+        {
+          "given": "the nightly",
+          "when": "`make vulncheck` and `make audit-fe` run",
+          "then": "both pass"
+        }
+      ],
+      "tests_first": [
+        {
+          "layer": "go-handler",
+          "file": "internal/web/middleware/headers_test.go",
+          "name": "TestSecurityHeaders/csp_has_nonce"
+        },
+        {
+          "layer": "go-handler",
+          "file": "internal/web/middleware/log_test.go",
+          "name": "TestAccessLog/never_logs_secrets"
+        },
+        {
+          "layer": "go-handler",
+          "file": "internal/web/middleware/recover_test.go",
+          "name": "TestRecover/panic_is_500_with_request_id"
+        }
+      ],
+      "spec_refs": [
+        "docs/spec/06-architecture.md#authentication-and-security",
+        "docs/spec/06-architecture.md#observability",
+        "docs/spec/04-api.md#error-envelope"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-055",
+      "title": "Release 1.0 readiness",
+      "milestone": "M5",
+      "depends_on": [
+        "F-051",
+        "F-052",
+        "F-053",
+        "F-054",
+        "F-042",
+        "F-043",
+        "F-045",
+        "F-046",
+        "F-032",
+        "F-026",
+        "F-023"
+      ],
+      "user_story": "As the owner, I want a 1.0 release I can rely on, so that I can retire the spreadsheet.",
+      "acceptance": [
+        {
+          "given": "`main` with every earlier feature passing",
+          "when": "`make verify` and the nightly jobs run",
+          "then": "all pass, and mutation survivors in `internal/analytics` and `internal/importer` are reviewed and either killed by a test or explained in the PR"
+        },
+        {
+          "given": "the release PR",
+          "when": "the manual accessibility checks of 05-ux-and-design.md run",
+          "then": "VoiceOver logs a session, NVDA completes an import, keyboard-only completes first run, import and logging, and the results are recorded in the PR"
+        },
+        {
+          "given": "`testdata/migrations/v1.db` made by `make fixture-db VERSION=1`",
+          "when": "it is committed",
+          "then": "the migration upgrade test starts from it"
+        },
+        {
+          "given": "tag `v1.0.0`",
+          "when": "the release workflow runs",
+          "then": "the release is published as in F-004 and `install.sh` installs it"
+        }
+      ],
+      "tests_first": [
+        {
+          "layer": "migration",
+          "file": "internal/database/migrate_test.go",
+          "name": "TestMigrate/upgrades_every_fixture"
+        }
+      ],
+      "spec_refs": [
+        "docs/spec/08-git-and-ci.md#releases",
+        "docs/spec/08-git-and-ci.md#definition-of-done",
+        "docs/spec/05-ux-and-design.md#accessibility",
+        "docs/spec/07-testing-strategy.md#fixtures"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-060",
+      "title": "PostgreSQL as an alternative store",
+      "milestone": "M6",
+      "depends_on": [
+        "F-055"
+      ],
+      "user_story": "As the owner, I want to run WTrain against a PostgreSQL server I already operate, so that it fits my existing backups and hosting.",
+      "acceptance": [
+        {
+          "given": "open question 11 answered yes, and the new settings `WTRAIN_DB_TYPE=postgres` and `WTRAIN_DB_DSN=postgres://...` (added to 06-architecture.md, \"Configuration\", by this feature)",
+          "when": "`wtrain run` starts",
+          "then": "it connects with the GORM postgres driver, applies the PostgreSQL migrations and serves the same API"
+        },
+        {
+          "given": "the service test suite",
+          "when": "it runs with `WTRAIN_TEST_POSTGRES` pointing at a PostgreSQL 18 container",
+          "then": "every service and golden test passes on both stores"
+        },
+        {
+          "given": "`WTRAIN_DB_TYPE` unset",
+          "when": "the server starts",
+          "then": "it uses SQLite exactly as before"
+        }
+      ],
+      "tests_first": [
+        {
+          "layer": "go-service",
+          "file": "internal/database/dialect_test.go",
+          "name": "TestDialects/services_pass_on_postgres"
+        }
+      ],
+      "spec_refs": [
+        "docs/adr/0016-postgresql-deferred.md",
+        "docs/spec/open-questions.md#further-questions-ranked-by-cost",
+        "docs/spec/06-architecture.md#data-access"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-061",
+      "title": "Copy data from SQLite to PostgreSQL",
+      "milestone": "M6",
+      "depends_on": [
+        "F-060"
+      ],
+      "user_story": "As the owner, I want to move my existing data into PostgreSQL with one command, so that switching stores loses nothing.",
+      "acceptance": [
+        {
+          "given": "a SQLite database with the imported snapshot",
+          "when": "`wtrain copy --to postgres://...` runs",
+          "then": "every table's rows are copied in one transaction and the row counts match"
+        },
+        {
+          "given": "a non-empty target database",
+          "when": "the copy runs",
+          "then": "it refuses and exits 1"
+        }
+      ],
+      "tests_first": [
+        {
+          "layer": "go-service",
+          "file": "internal/database/copy_test.go",
+          "name": "TestCopy/row_counts_match"
+        }
+      ],
+      "spec_refs": [
+        "docs/adr/0016-postgresql-deferred.md",
+        "docs/spec/06-architecture.md#management-cli"
+      ],
+      "passes": false
+    }
+  ]
+}

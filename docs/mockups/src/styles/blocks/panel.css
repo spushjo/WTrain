@@ -1,0 +1,37 @@
+@layer components {
+  .panel {
+    @apply flex flex-col gap-4 rounded-lg border border-line bg-surface p-5;
+  }
+
+  .panel__header {
+    @apply flex items-baseline justify-between gap-3;
+  }
+
+  .panel__title {
+    @apply text-xl text-ink;
+  }
+
+  .panel__link {
+    @apply text-sm font-bold text-accent underline-offset-4 hover:underline;
+  }
+
+  .panel__meta {
+    @apply text-sm text-muted;
+  }
+
+  .panel__body {
+    @apply flex flex-col gap-3;
+  }
+
+  .panel__footer {
+    @apply flex flex-wrap gap-3;
+  }
+
+  .panel--hero {
+    @apply gap-5;
+  }
+
+  .panel--flush {
+    @apply border-0 bg-transparent p-0;
+  }
+}

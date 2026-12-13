@@ -1,0 +1,44 @@
+@layer components {
+  .app-shell {
+    @apply flex min-h-dvh flex-col;
+  }
+
+  .app-shell__main {
+    @apply mx-auto flex w-full max-w-6xl flex-1 flex-col gap-6 px-4 pt-4 pb-28;
+  }
+
+  .app-shell__main--focused {
+    @apply max-w-xl;
+  }
+
+  .app-shell__columns {
+    @apply grid gap-6;
+  }
+
+  @media (width >= 64rem) {
+    .app-shell {
+      @apply flex-row;
+    }
+
+    .app-shell__main {
+      @apply px-10 pt-8 pb-10;
+    }
+
+    .app-shell__columns {
+      @apply grid-cols-12 items-start;
+    }
+
+    .app-shell__column--wide {
+      @apply col-span-7 flex flex-col gap-6;
+    }
+
+    .app-shell__column--narrow {
+      @apply col-span-5 flex flex-col gap-6;
+    }
+  }
+
+  .app-shell__column--wide,
+  .app-shell__column--narrow {
+    @apply flex flex-col gap-6;
+  }
+}

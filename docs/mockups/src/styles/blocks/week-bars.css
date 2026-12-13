@@ -1,0 +1,38 @@
+@layer components {
+  .week-bars {
+    @apply flex flex-col gap-2;
+  }
+
+  .week-bars__svg {
+    @apply block h-auto w-full overflow-visible;
+  }
+
+  .week-bars__grid {
+    @apply stroke-line;
+
+    stroke-width: 1;
+  }
+
+  .week-bars__bar {
+    @apply fill-accent;
+  }
+
+  .week-bars__bar--incomplete {
+    @apply fill-accent-wash stroke-accent;
+
+    stroke-width: 1.5;
+    stroke-dasharray: 3 2;
+  }
+
+  .week-bars__value {
+    @apply fill-ink text-xs font-bold;
+  }
+
+  .week-bars__axis {
+    @apply fill-muted text-xs;
+  }
+
+  .week-bars__note {
+    @apply text-sm text-muted;
+  }
+}

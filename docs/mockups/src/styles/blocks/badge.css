@@ -1,0 +1,21 @@
+@layer components {
+  .badge {
+    @apply inline-flex items-center gap-1 rounded-sm border px-2 py-0.5 text-xs font-bold whitespace-nowrap;
+  }
+
+  .badge--tentative {
+    @apply border-caution text-caution;
+  }
+
+  .badge--established {
+    @apply border-positive text-positive;
+  }
+
+  .badge--pr {
+    @apply border-accent bg-accent-wash text-accent-strong;
+  }
+
+  .badge--neutral {
+    @apply border-line text-muted;
+  }
+}

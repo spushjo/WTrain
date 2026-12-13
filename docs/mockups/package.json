@@ -1,0 +1,18 @@
+{
+  "name": "wtrain-mockups",
+  "private": true,
+  "description": "Static mockups built with the real tokens and BEM blocks; proves the styling convention (ADR-0006).",
+  "type": "module",
+  "scripts": {
+    "build": "python3 build_mockups.py && tailwindcss -i src/styles/app.css -o dist/app.css",
+    "lint:css": "stylelint \"src/styles/**/*.css\" && node check-styles.mjs"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "4.3.5",
+    "postcss": "8.5.35",
+    "stylelint": "18.2.0",
+    "stylelint-config-standard": "41.1.0",
+    "stylelint-declaration-strict-value": "1.13.0",
+    "tailwindcss": "4.3.5"
+  }
+}
