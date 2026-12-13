@@ -279,6 +279,19 @@ def check_endpoints(feats) -> None:
         fail("endpoints", f"only {count} endpoint rows parsed from 04-api.md; the table format changed?")
 
 
+def check_go_test_names(feats) -> None:
+    """Two files of one Go package cannot declare the same top-level test function."""
+    seen: dict[tuple[str, str], set[str]] = {}
+    for f in feats:
+        for t in f["tests_first"]:
+            if t["file"].endswith("_test.go"):
+                key = (str(Path(t["file"]).parent), t["name"].split("/")[0])
+                seen.setdefault(key, set()).add(t["file"])
+    for (pkg, name), files in sorted(seen.items()):
+        if len(files) > 1:
+            fail("tests_first", f"{name} is declared in {len(files)} files of {pkg}: {', '.join(sorted(files))}")
+
+
 def check_fields(feats) -> None:
     ids = {f["id"] for f in feats}
     text = (SPEC / "01-domain-model.md").read_text()
@@ -407,6 +420,7 @@ def main() -> int:
     args = ap.parse_args()
     feats = check_feature_list()
     check_endpoints(feats)
+    check_go_test_names(feats)
     check_fields(feats)
     check_feature_mentions(feats)
     check_links()

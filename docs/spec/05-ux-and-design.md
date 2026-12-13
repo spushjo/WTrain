@@ -217,7 +217,7 @@ A reverse-chronological list of workouts (`GET /api/v1/workouts`, 30 per page, "
 
 ### Exercises
 
-The catalogue: a list sorted by name with, for each exercise, the days since last trained, the session count, and the laterality and measure in words ("One side at a time · reps"). "New exercise" is the primary header action. "Show archived" toggles `include_archived`. Empty: "No exercises yet." with "New exercise" and "Import a spreadsheet".
+The catalogue: a list sorted by name with, for each exercise, the days since last trained, the session count, and the laterality and measure in words ("One side at a time · reps"). "New exercise" is the primary header action. "Show archived" toggles `include_archived`. Empty: "No exercises yet." with "New exercise" (F-012) and "Import a spreadsheet" (F-023, which creates the `import` route). `session_count` and `last_trained_local_date` are 0 and null until F-022 writes the first workouts.
 
 ### Exercise progress
 
@@ -233,7 +233,7 @@ Empty: an exercise with no sessions shows the header, "No sessions yet" in place
 
 ### Exercise form
 
-Fields: Name (required, unique, 1–100 characters); "How is it done?" `segmented` Both sides together · One side at a time; "What do you count?" `segmented` Reps · Time; "Weight" `segmented` Bodyweight (added weight optional) · External weight; Default sets (stepper, 1–20, default 5); Rest between sets (stepper in 15-second steps, 0–15:00, default 2:00). The edit form adds "Other names" (aliases: a list with remove buttons and an "Add another name" field), "Merge into another exercise" (a dialog that names exactly what moves: "{n} workouts and {m} other names move to {target}. {source} is removed."), and "Archive". A 409 on the name shows "You already have an exercise called {name}." under the field.
+Fields: Name (required, unique, 1–80 characters after trimming, 01-domain-model.md); "How is it done?" `segmented` Both sides together · One side at a time; "What do you count?" `segmented` Reps · Time; "Weight" `segmented` Bodyweight (added weight optional) · External weight; Default sets (stepper, 1–20, default 5); Rest between sets (stepper in 15-second steps, 0–15:00, default 2:00). The edit form adds "Other names" (aliases: a list with remove buttons and an "Add another name" field), "Merge into another exercise" (a dialog that names exactly what moves: "{n} workouts and {m} other names move to {target}. {source} is removed."), and "Archive". A 409 on the name shows "You already have an exercise called {name}." under the field.
 
 ### Import
 

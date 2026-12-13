@@ -228,7 +228,7 @@ Each shape is a Go struct in `internal/web/apitypes` with `json` and `example` t
 | `Prefill` | `source` (`last_session`, `target` or `defaults`), `last` (`{workout_id, started_at, sets: SetEntry[]}` or null), `sets` (array of `{position, reps, duration_ms, load_g, side}` to prefill), `rest_target_s`, `target` (`NextSession` for this exercise or null) |
 | `WorkoutPut` | `started_at`, `time_zone`, optional `ended_at`, `bodyweight_g`, `notes` |
 | `WorkoutPatch` | optional `started_at`, `ended_at`, `bodyweight_g`, `notes` |
-| `Workout` | `id`, `started_at`, `time_zone`, `local_date`, `ended_at`, `bodyweight_g`, `notes`, `source`, `import_row_id`, `exercises` (`WorkoutExercise[]` in position order), `created_at`, `updated_at` |
+| `Workout` | `id`, `started_at`, `time_zone`, `local_date`, `ended_at`, `bodyweight_g`, `notes`, `source`, `import_row_id`, `import_origin` (`{batch_id, file_name, row_number}` from `import_row` and `import_batch`, or null for a manual workout; F-019), `exercises` (`WorkoutExercise[]` in position order), `created_at`, `updated_at` |
 | `WorkoutSummary` | `id`, `started_at`, `time_zone`, `local_date`, `ended_at`, `source`, `exercises` (array of `{exercise_id, name, session_value, set_count}`) |
 | `WorkoutExercisePut` | `workout_id`, `exercise_id`, `position`, optional `rest_target_s`, `notes` |
 | `WorkoutExercise` | `id`, `workout_id`, `exercise_id`, `exercise_name`, `position`, `rest_target_s`, `notes`, `sets` (`SetEntry[]` in position order), `session_value` (M-01, or null) |

@@ -491,7 +491,7 @@
         {
           "layer": "go-handler",
           "file": "internal/web/middleware/auth_test.go",
-          "name": "TestRequireScope/no_credentials_is_401_and_healthz_is_public"
+          "name": "TestAuthMiddleware/no_credentials_is_401_and_healthz_is_public"
         },
         {
           "layer": "go-unit",
@@ -835,7 +835,7 @@
         {
           "given": "no exercises",
           "when": "the client sends `POST /api/v1/exercises` with name `Pull-up`, `bilateral`, `reps`, `bodyweight`",
-          "then": "the response is 201 `Exercise` with `default_sets = 5`, `default_rest_s = 120`, `name_key = \"pull-up\"`, and `GET /api/v1/exercises` lists it"
+          "then": "the response is 201 `Exercise` with `default_sets = 5`, `default_rest_s = 120`, `session_count = 0` and `last_trained_local_date = null`, the stored row has `name_key = \"pull-up\"`, and `GET /api/v1/exercises` lists it"
         },
         {
           "given": "an exercise `Pull-up`",
@@ -843,9 +843,9 @@
           "then": "the response is 409 `conflict` (same `name_key`)"
         },
         {
-          "given": "an exercise with sets",
-          "when": "the client sends `PATCH /api/v1/exercises/{id}` changing `laterality`",
-          "then": "the response is 409 `conflict`; changing `default_rest_s` succeeds"
+          "given": "an exercise",
+          "when": "the client sends `PATCH /api/v1/exercises/{id}` changing `default_rest_s` to 90",
+          "then": "the response is 200 with the new value"
         },
         {
           "given": "an exercise",
@@ -855,7 +855,7 @@
         {
           "given": "the Exercises screen with no exercises",
           "when": "it opens",
-          "then": "the empty state \"No exercises yet.\" offers \"New exercise\" and \"Import a spreadsheet\""
+          "then": "the empty state \"No exercises yet.\" offers \"New exercise\" (F-023 adds \"Import a spreadsheet\" once its route exists)"
         },
         {
           "given": "the exercise form",
@@ -872,7 +872,7 @@
         {
           "layer": "go-service",
           "file": "internal/service/exercisesvc/exercisesvc_test.go",
-          "name": "TestPatchExercise/laterality_locked_with_history"
+          "name": "TestPatchExercise/default_rest_changes"
         },
         {
           "layer": "go-service",
@@ -1102,6 +1102,11 @@
           "then": "the response is 200 with `batch_id: null`, 24 duplicates, and no row is created"
         },
         {
+          "given": "that import",
+          "when": "the client sends `GET /api/v1/exercises` and then `PATCH /api/v1/exercises/{id}` changing Pull-up's `laterality`",
+          "then": "Pull-up has `session_count` and `last_trained_local_date` equal to `analytics.exercises[\"pull-up\"].sessions` and `.last.date` in `reference.json` (9 and 2026-12-10), and the `PATCH` is 409 `conflict` because the exercise has sets (04-api.md, Exercises)"
+        },
+        {
           "given": "a stale `plan_sha256`",
           "when": "the commit runs",
           "then": "the response is 409 `import_plan_changed` and nothing is written"
@@ -1155,6 +1160,16 @@
         },
         {
           "layer": "go-service",
+          "file": "internal/service/exercisesvc/exercisesvc_test.go",
+          "name": "TestPatchExercise/laterality_locked_with_history"
+        },
+        {
+          "layer": "go-service",
+          "file": "internal/service/exercisesvc/exercisesvc_test.go",
+          "name": "TestListExercises/session_count_after_import"
+        },
+        {
+          "layer": "go-service",
           "file": "internal/service/importsvc/commit_test.go",
           "name": "TestImportService_Commit/failure_rolls_back_everything"
         },
@@ -1200,6 +1215,11 @@
           "given": "a changed answer",
           "when": "the owner selects \"Result is reps in each set\"",
           "then": "the preview re-runs and the Rows table updates"
+        },
+        {
+          "given": "the Exercises screen with no exercises",
+          "when": "it opens",
+          "then": "its empty state also offers \"Import a spreadsheet\", linking to the `import` route"
         },
         {
           "given": "the commit succeeded",
@@ -1881,7 +1901,7 @@
         {
           "given": "an imported workout",
           "when": "it opens",
-          "then": "it shows \"Imported from training_data.xlsx, row {n}\" and the aggregate as \"5 sets · {total} reps in total\""
+          "then": "`GET /api/v1/workouts/{id}` returns `import_origin` with the batch's `file_name` and the row's `row_number` (`import.rows[*].row` in `reference.json`), and the screen shows \"Imported from training_data.xlsx, row {n}\" and the aggregate as \"5 sets · {total} reps in total\""
         }
       ],
       "tests_first": [

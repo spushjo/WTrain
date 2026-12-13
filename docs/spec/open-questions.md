@@ -158,3 +158,38 @@ Round 4 confirmed the round 3 fixes and found four blocking gaps. Three are fixe
 | R4-27 | F-032 | TanStack Query pauses offline queries by default. | `networkMode: 'offlineFirst'`; a network error renders `common.offline_uncached`. |
 | R4-28 | F-032 | MIME type of the manifest. | The SPA handler serves `.webmanifest` as `application/manifest+json`. |
 | R4-29 | tooling | `speccheck` matches endpoints only, so a criterion can still name a screen its dependencies lack. | Reviewers check screen names against 05's route table and its feature column. |
+
+### Round 5 (features F-010, F-012, F-019, F-046, F-022)
+
+Round 5 confirmed the round 4 fixes and found four blocking gaps, all fixed:
+
+- The laterality lock and the exercise session counts moved from F-012 to F-022, the first feature that writes sets.
+- The Exercises empty state's import link moved to F-023, which creates the `import` route.
+- `Workout` gained `import_origin` for F-019's "Imported from … row {n}".
+- F-008's middleware test was renamed `TestAuthMiddleware` so that it no longer clashes with F-010's `TestRequireScope`.
+
+`speccheck` now fails when two files of one Go package declare the same top-level test.
+
+| Item | Feature | Gap | Default to follow |
+| --- | --- | --- | --- |
+| R5-1 | F-010 | Token hash input and prefix. | `token_sha256` is the lowercase hex SHA-256 of the whole `wtr_…` string; `token_prefix` is the 8 characters after `wtr_`. |
+| R5-2 | F-010 | Revoked tokens and names. | `GET /tokens` lists revoked tokens newest first, shown "Revoked"; a repeated `DELETE` is 204 and keeps `revoked_at`; the migration enforces `UNIQUE (user_id, name)`. |
+| R5-3 | F-010 | Scope implication. | None: a request needs the endpoint's scope in the token's set; `admin` does not imply `read`. |
+| R5-4 | F-010, F-019 | No field code for "must be later" (`expires_at`, I-03). | Add `too_early` (params `{min}`) with key `api.field.too_early` to 04's field error table in F-010; F-019 uses it on `ended_at`. |
+| R5-5 | F-010, F-012 | Field-error keys. | Each feature adds the `api.field.*` keys it first renders (R2-12). |
+| R5-6 | F-010 | Testing "at most once a minute". | `authsvc` takes `now func() time.Time`; 59 s later writes nothing, 61 s later updates `last_used_at`. |
+| R5-7 | F-010 | `wtrain token create`. | Prints only the token and a newline; exit 1 with no owner or a taken name, 2 for a bad flag or scope; `--expires YYYY-MM-DD` is 00:00 UTC; test `TestTokenCreate/prints_token_once` in `main_test.go`. |
+| R5-8 | F-010 | The Security screen's controls. | Revoke without a dialog; "Copy" turns into "Copied"; a new `checkbox-group` block for scopes, added to 05; no expiry control; keys under `security.*`; "This device" logs out through `POST /auth/logout`. |
+| R5-9 | F-010 | I-01 cases and browser proof. | Add `TestUserScoping/tokensvc/…` and `/authsvc/…` in `internal/service/userscope_test.go`; add `frontend/e2e/security.spec.ts`. |
+| R5-10 | F-012 | Name length differed between 05 and 01. | 1–80 characters after trimming (01); 05 now says so. |
+| R5-11 | F-012 | Duplicate-name 409 details. | `conflict` with `fields: [{field: "name", code: "not_unique"}]`, shown as `exercise_form.name_taken`; a name equal to an alias key is the same 409. |
+| R5-12 | F-012 | List order, `load_mode` and navigation. | Sorted by `name_key` then `id`; `load_mode` may change with history; rows link nowhere until F-013 or F-043; after create go to `exercises`; keys under `exercises.*` and `exercise_form.*`. |
+| R5-13 | F-012 | `AppDialog`. | Created with its stories in F-012, as 05's block table says. |
+| R5-14 | F-019 | Edit controls. | Bodyweight is a decimal text input in profile units through `units.ts`; notes use a new `text-input--multiline`; the start time is a `datetime-local` read in the workout's zone; set edits go through the outbox. |
+| R5-15 | F-019 | Keys and browser proof. | `workout.imported_from`, `workout.aggregate` (plural), `workout.delete_confirm`, `workout.edit`, `workout.delete`; `frontend/e2e/workout.spec.ts`. |
+| R5-16 | F-046 | Summary values and month headings. | `set_count` is the sum over work rows; a null `session_value` shows "—"; in-progress workouts are listed; months from `local_date` through a zone-free `formatMonth(ymd)`. |
+| R5-17 | F-046 | Query errors. | Bad cursor: 400 `bad_request`; `limit` outside 1–200: `out_of_range`; malformed filter values: `invalid_format`; another user's `exercise_id` or `from > to`: an empty list. |
+| R5-18 | F-046 | Filtering by local date without a stored local date. | Query a `started_at_ms` window widened by 14 h on each side, filter on the derived `local_date`, and read on until `limit + 1` rows match. |
+| R5-19 | F-046 | Browser proof and setup. | `frontend/e2e/history.spec.ts` imports the snapshot through the API with `Europe/Istanbul` and the A-13 `alias_map`. |
+| R5-20 | F-046 | Filters, copy and blocks. | The exercise select uses `include_archived=true`; two `type="date"` inputs; keys under `history.*`; `workout-list` elements added to 05. |
+| R5-21 | F-022 | Which `create` entry wins. | The exercise's name comes from the raw name first seen in the file; "the later raw name" of an E-07 is the one first seen later; a `create` whose key equals an existing exercise or alias is E-07, never a 500. |
