@@ -1004,11 +1004,6 @@
           "then": "the response is 200 `ImportPreview`: 24 rows with status `new`, 3 alias groups resolved as `suggested` with the canonical names of assumption A-13, warning W-05 once, and a `plan_sha256`; the database is unchanged"
         },
         {
-          "given": "the same request after the workbook was committed",
-          "when": "the preview runs again",
-          "then": "all 24 rows have status `duplicate`"
-        },
-        {
           "given": "options with `exclude_rows: [2]`",
           "when": "the preview runs",
           "then": "row 2 has status `excluded` and the counts show 23 new"
@@ -1081,6 +1076,11 @@
           "then": "each workout's `started_at_ms` and each `import_row.fingerprint` equal `import.rows[*]` in `reference.json`, and each `import_row.raw_cells` equals `import.rows[*].raw_cells` there byte for byte (02-import-export.md, R-02)"
         },
         {
+          "given": "the workbook committed",
+          "when": "the client sends `POST /api/v1/imports/preview` with the same file and options",
+          "then": "all 24 rows have status `duplicate` (R-12), because from this feature on the preview reads `import_row` fingerprints"
+        },
+        {
           "given": "the same file committed again",
           "when": "the commit runs",
           "then": "the response is 200 with `batch_id: null`, 24 duplicates, and no row is created"
@@ -1116,6 +1116,11 @@
           "layer": "go-service",
           "file": "internal/service/importsvc/commit_test.go",
           "name": "TestImportService_Commit/reimport_is_idempotent"
+        },
+        {
+          "layer": "go-service",
+          "file": "internal/service/importsvc/commit_test.go",
+          "name": "TestImportService_Commit/preview_after_commit_is_all_duplicate"
         },
         {
           "layer": "go-service",
@@ -1939,9 +1944,9 @@
           "then": "both `PUT` requests are stored in the IndexedDB outbox in order, the rows show \"Waiting to sync\", and the banner reads \"Offline — 2 sets waiting to sync. Keep logging; nothing is lost.\""
         },
         {
-          "given": "queued writes",
-          "when": "the page is reloaded while offline",
-          "then": "the queued sets are still shown from the outbox"
+          "given": "three queued writes",
+          "when": "a new outbox instance is created over the same IndexedDB database, as a page reload does",
+          "then": "the three entries are still pending in their original order and replay when the network returns"
         },
         {
           "given": "the network returns",
@@ -1951,7 +1956,7 @@
         {
           "given": "a replay answered with 400",
           "when": "the outbox processes it",
-          "then": "that write is kept as failed, the row shows \"Not saved\" with \"Retry\", and later writes still replay"
+          "then": "only that entry is kept as failed, the row shows \"Not saved\" with \"Retry\", and every later entry still replays, whatever its workout (ADR-0007)"
         },
         {
           "given": "a replay whose first attempt reached the server but whose response was lost",
@@ -1969,6 +1974,11 @@
           "layer": "vue-unit",
           "file": "frontend/src/lib/outbox.test.ts",
           "name": "replays in order and keeps failed writes"
+        },
+        {
+          "layer": "vue-unit",
+          "file": "frontend/src/lib/outbox.test.ts",
+          "name": "keeps queued writes across a new outbox instance"
         },
         {
           "layer": "vue-component",
@@ -2015,6 +2025,11 @@
           "then": "the new service worker takes over after the open workout is finished or on next launch, never in the middle of logging"
         },
         {
+          "given": "an open workout with two sets queued offline",
+          "when": "the page is reloaded while still offline",
+          "then": "the shell loads from the cache, the router guard falls back to the last `Me` kept in `localStorage` (05-ux-and-design.md, \"Information architecture\"), and the Log screen shows the workout from the cache with both sets \"Waiting to sync\""
+        },
+        {
           "given": "the service worker",
           "when": "it intercepts `/api/` writes",
           "then": "it does not cache them; writes go only through the outbox"
@@ -2052,7 +2067,7 @@
         {
           "given": "the snapshot",
           "when": "the client sends `GET /api/v1/analytics/dashboard?as_of=2026-12-13T09:00:00.000Z`",
-          "then": "the response is 200 `Dashboard` with `next_session` as in F-044, `insights` in the order and with the parameters of 03-analytics.md's generated insight cards, `days_since` 7, 5, 3 days for Bar dip, Pistol squat and Pull-up with `last_value` 43, 13 and 30, `consistency` 2.0 vs 3.0, `weekly` equal to `analytics.dashboard_weekly` in `reference.json` (12 weeks, the last one `complete: false`), and `first_run.has_workouts = true`"
+          "then": "the response is 200 and equals `analytics.dashboard` in `reference.json` once each exercise id is replaced by its exercise key (03-analytics.md, \"Golden-test contract\"): `next_session` Bar dip 44, a `new_pr` and a `consistency` insight, `days_since` 7, 5, 3 with `last_value` 43, 13, 30, and 12 `weekly` entries"
         },
         {
           "given": "the snapshot",
@@ -2108,7 +2123,7 @@
         {
           "given": "the snapshot imported, as of 2026-12-13",
           "when": "Today opens",
-          "then": "the hero shows \"Next: Bar dip\", \"7 days since last time\", 44 \"reps in 5 sets\", \"Last time 43. One more rep than that.\" and targets 9 · 9 · 9 · 9 · 8, matching `docs/mockups/dashboard.html`"
+          "then": "with the MSW handler answering `analytics.dashboard` from `reference.json`, the hero shows \"Next: Bar dip\", \"7 days since last time\", 44 \"reps in 5 sets\", \"Last time 43. One more rep than that.\" and targets 9 · 9 · 9 · 9 · 8, matching `docs/mockups/dashboard.html`"
         },
         {
           "given": "the same data",

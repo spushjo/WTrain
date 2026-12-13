@@ -368,7 +368,59 @@ def build():
     ana["next_session"] = {"exercise": pick, "name": exercises[pick]["name"], "days_since_last": exercises[pick]["days_since_last"],
                            "last_value": exercises[pick]["last"]["value"], **exercises[pick]["next_target"],
                            "ranking": [{"exercise": k, "days_since_last": exercises[k]["days_since_last"]} for k in order]}
+    ana["dashboard"] = dashboard(ana, as_of)
     return {"generated_by": "tools/reference/reference.py", "import": imp, "analytics": ana}
+
+
+def dashboard(ana, as_of):
+    """The Dashboard response of 04-api.md for the snapshot; every `exercise_id` holds the exercise key (03, "Golden-test contract")."""
+    ex, c = ana["exercises"], ana["consistency"]
+    # NS-1 order: days since descending, then the earlier latest session, then name_key ascending.
+    order = sorted(ex, key=lambda k: (-ex[k]["days_since_last"], ex[k]["last"]["date"], ex[k]["name"].lower()))
+    empty = {f: None for f in ("exercise_id", "exercise", "days", "last_value", "count", "items", "last4_per_week",
+                               "prev4_per_week", "longest_gap_days", "longest_gap_from", "longest_gap_to")}
+
+    def card(kind, priority, headline, detail, params, route, route_params):
+        return {"kind": kind, "priority": priority, "headline_key": headline, "detail_key": detail,
+                "params": {**empty, **params}, "link": {"route": route, "params": route_params}}
+
+    insights = []
+    for k in sorted((k for k in order if ex[k]["days_since_last"] >= LONG_GAP_DAYS), key=lambda k: -ex[k]["days_since_last"]):
+        insights.append(card("long_break", 2, "insight.long_break.headline", "insight.long_break.detail",
+                             {"exercise_id": k, "exercise": ex[k]["name"], "days": ex[k]["days_since_last"], "last_value": ex[k]["last"]["value"]},
+                             "exercise", {"id": k}))
+    recent = [k for k in ex if (as_of.date() - dt.date.fromisoformat(ex[k]["current_pr"]["date"])).days <= 14 and len(ex[k]["pr_events"]) > 1]
+    recent.sort(key=lambda k: ex[k]["current_pr"]["date"], reverse=True)
+    if recent:
+        insights.append(card("new_pr", 3, "insight.new_pr.headline", "insight.new_pr.detail",
+                             {"count": len(recent), "items": [{"exercise_id": k, "exercise": ex[k]["name"], "value": ex[k]["current_pr"]["value"],
+                                                               "local_date": ex[k]["current_pr"]["date"]} for k in recent]},
+                             "exercises", {}))
+    for k in order:
+        if ex[k]["plateau_now"] == "plateau":
+            insights.append(card("plateau", 4, "insight.plateau.headline", None, {"exercise_id": k, "exercise": ex[k]["name"]}, "exercise", {"id": k}))
+    gap = c["longest_gap_between_workouts"]
+    if abs(c["last4_per_week"] - c["prev4_per_week"]) >= 0.5:
+        insights.append(card("consistency", 5, "insight.consistency.headline_" + ("down" if c["last4_per_week"] < c["prev4_per_week"] else "up"),
+                             "insight.consistency.detail",
+                             {"last4_per_week": c["last4_per_week"], "prev4_per_week": c["prev4_per_week"], "longest_gap_days": gap["days"],
+                              "longest_gap_from": gap["from"], "longest_gap_to": gap["to"]}, "history", {}))
+    ns = ana["next_session"]
+    reason_key = {"last total + 1": "ns.reason.last_plus_one", "best of the last 3 sessions": "ns.reason.best_of_last3"}.get(ns["reason"], "ns.reason.reentry")
+    as_of_utc = as_of.astimezone(dt.timezone.utc)
+    return {
+        "as_of": as_of_utc.strftime("%Y-%m-%dT%H:%M:%S.") + f"{as_of_utc.microsecond // 1000:03d}Z",
+        "local_date": as_of.date().isoformat(),
+        "next_session": {"exercise_id": ns["exercise"], "name": ns["name"], "days_since_last": ns["days_since_last"], "last_value": ns["last_value"],
+                         "target_total": ns["total"], "per_set": ns["per_set"], "reason_key": reason_key, "not_trained_yet": []},
+        "insights": insights[:4],
+        "days_since": [{"exercise_id": k, "name": ex[k]["name"], "days": ex[k]["days_since_last"], "last_local_date": ex[k]["last"]["date"],
+                        "last_value": ex[k]["last"]["value"]} for k in order],
+        "consistency": {"last4_per_week": c["last4_per_week"], "prev4_per_week": c["prev4_per_week"], "longest_gap_days": gap["days"],
+                        "longest_gap_from": gap["from"], "longest_gap_to": gap["to"]},
+        "weekly": ana["dashboard_weekly"],
+        "first_run": {"has_exercises": True, "has_workouts": True, "has_import": True},
+    }
 
 
 # ---------------- generated doc blocks ----------------

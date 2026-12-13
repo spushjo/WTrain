@@ -1410,6 +1410,202 @@
           "days_since_last": 3
         }
       ]
+    },
+    "dashboard": {
+      "as_of": "2026-12-13T09:00:00.000Z",
+      "local_date": "2026-12-13",
+      "next_session": {
+        "exercise_id": "bar-dip",
+        "name": "Bar dip",
+        "days_since_last": 7,
+        "last_value": 43,
+        "target_total": 44,
+        "per_set": [
+          9,
+          9,
+          9,
+          9,
+          8
+        ],
+        "reason_key": "ns.reason.last_plus_one",
+        "not_trained_yet": []
+      },
+      "insights": [
+        {
+          "kind": "new_pr",
+          "priority": 3,
+          "headline_key": "insight.new_pr.headline",
+          "detail_key": "insight.new_pr.detail",
+          "params": {
+            "exercise_id": null,
+            "exercise": null,
+            "days": null,
+            "last_value": null,
+            "count": 3,
+            "items": [
+              {
+                "exercise_id": "pull-up",
+                "exercise": "Pull-up",
+                "value": 30,
+                "local_date": "2026-12-10"
+              },
+              {
+                "exercise_id": "pistol-squat",
+                "exercise": "Pistol squat",
+                "value": 13,
+                "local_date": "2026-12-08"
+              },
+              {
+                "exercise_id": "bar-dip",
+                "exercise": "Bar dip",
+                "value": 43,
+                "local_date": "2026-12-06"
+              }
+            ],
+            "last4_per_week": null,
+            "prev4_per_week": null,
+            "longest_gap_days": null,
+            "longest_gap_from": null,
+            "longest_gap_to": null
+          },
+          "link": {
+            "route": "exercises",
+            "params": {}
+          }
+        },
+        {
+          "kind": "consistency",
+          "priority": 5,
+          "headline_key": "insight.consistency.headline_down",
+          "detail_key": "insight.consistency.detail",
+          "params": {
+            "exercise_id": null,
+            "exercise": null,
+            "days": null,
+            "last_value": null,
+            "count": null,
+            "items": null,
+            "last4_per_week": 2.0,
+            "prev4_per_week": 3.0,
+            "longest_gap_days": 7,
+            "longest_gap_from": "2026-11-14",
+            "longest_gap_to": "2026-11-21"
+          },
+          "link": {
+            "route": "history",
+            "params": {}
+          }
+        }
+      ],
+      "days_since": [
+        {
+          "exercise_id": "bar-dip",
+          "name": "Bar dip",
+          "days": 7,
+          "last_local_date": "2026-12-06",
+          "last_value": 43
+        },
+        {
+          "exercise_id": "pistol-squat",
+          "name": "Pistol squat",
+          "days": 5,
+          "last_local_date": "2026-12-08",
+          "last_value": 13
+        },
+        {
+          "exercise_id": "pull-up",
+          "name": "Pull-up",
+          "days": 3,
+          "last_local_date": "2026-12-10",
+          "last_value": 30
+        }
+      ],
+      "consistency": {
+        "last4_per_week": 2.0,
+        "prev4_per_week": 3.0,
+        "longest_gap_days": 7,
+        "longest_gap_from": "2026-11-14",
+        "longest_gap_to": "2026-11-21"
+      },
+      "weekly": [
+        {
+          "week": "2026-W39",
+          "monday": "2026-09-21",
+          "workouts": 0,
+          "complete": true
+        },
+        {
+          "week": "2026-W40",
+          "monday": "2026-09-28",
+          "workouts": 0,
+          "complete": true
+        },
+        {
+          "week": "2026-W41",
+          "monday": "2026-10-05",
+          "workouts": 2,
+          "complete": true
+        },
+        {
+          "week": "2026-W42",
+          "monday": "2026-10-12",
+          "workouts": 3,
+          "complete": true
+        },
+        {
+          "week": "2026-W43",
+          "monday": "2026-10-19",
+          "workouts": 3,
+          "complete": true
+        },
+        {
+          "week": "2026-W44",
+          "monday": "2026-10-26",
+          "workouts": 3,
+          "complete": true
+        },
+        {
+          "week": "2026-W45",
+          "monday": "2026-11-02",
+          "workouts": 3,
+          "complete": true
+        },
+        {
+          "week": "2026-W46",
+          "monday": "2026-11-09",
+          "workouts": 3,
+          "complete": true
+        },
+        {
+          "week": "2026-W47",
+          "monday": "2026-11-16",
+          "workouts": 1,
+          "complete": true
+        },
+        {
+          "week": "2026-W48",
+          "monday": "2026-11-23",
+          "workouts": 2,
+          "complete": true
+        },
+        {
+          "week": "2026-W49",
+          "monday": "2026-11-30",
+          "workouts": 2,
+          "complete": true
+        },
+        {
+          "week": "2026-W50",
+          "monday": "2026-12-07",
+          "workouts": 2,
+          "complete": false
+        }
+      ],
+      "first_run": {
+        "has_exercises": true,
+        "has_workouts": true,
+        "has_import": true
+      }
     }
   }
 }
