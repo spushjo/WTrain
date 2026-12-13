@@ -204,3 +204,14 @@ The five rounds kept finding the same kind of gap: a criterion that needs a tabl
 - `first-run.spec.ts` ends on Today in F-009, and F-042 extends it to the checklist.
 - F-009 no longer asserts a display in lb before `units.ts` exists.
 - F-027's rounding now follows 01's one decimal place for both kg and lb.
+
+### Confirmation sweep (all 44 features)
+
+The confirmation sweep found that every fix of the first sweep holds, and six more items, all fixed:
+
+- F-004 creates CI jobs only for targets whose tooling exists after M0's first three features. The later targets are listed in 08-git-and-ci.md, "Targets added later".
+- The token check on `PUT /api/v1/auth/password` moved from F-009 to F-010, which now depends on F-009.
+- Reinterpretation replaces every set of the batch's workouts, as 02 already said; ADR-0011 and F-024 now agree.
+- F-026 checks the exported CSV against `reference.json` instead of an impossible re-import.
+- F-045 depends on F-018 for the rest timer in its journey.
+- e2e spec files each get their own owner, and F-009 adds the setup redirect and the `completeSetup` helper. So F-008's login journey survives F-009.

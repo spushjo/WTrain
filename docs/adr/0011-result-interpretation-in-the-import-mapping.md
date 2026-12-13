@@ -11,7 +11,7 @@ The meaning of "Result" is not certain (open question 1): total reps over the se
 
 ## Decision
 
-`import_batch.options` stores `result_basis` (`total` default, `per_set`, `best_set`), `unilateral_counting` (`per_side` default, `both_sides_total`) and the time zone; `import_row.raw_cells` stores every cell of the row verbatim with its type. The importer derives `set_entry` rows from these (02-import-export.md, rule R-08). `POST /api/v1/imports/{id}/reinterpret` deletes and regenerates only the derived sets of that batch's workouts in one transaction (I-12). Analytics read `set_entry` and know nothing of the options.
+`import_batch.options` stores `result_basis` (`total` default, `per_set`, `best_set`), `unilateral_counting` (`per_side` default, `both_sides_total`) and the time zone; `import_row.raw_cells` stores every cell of the row verbatim with its type. The importer derives `set_entry` rows from these (02-import-export.md, rule R-08). `POST /api/v1/imports/{id}/reinterpret` deletes every set of that batch's workouts, including sets edited or added by hand, and regenerates them from `raw_cells` in one transaction (I-12); the confirmation dialog says so. Analytics read `set_entry` and know nothing of the options.
 
 ## Alternatives considered
 

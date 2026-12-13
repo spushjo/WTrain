@@ -48,7 +48,7 @@ Mutation testing (nightly) is the objective check that tests can fail: a survivi
 
 ## Critical end-to-end journeys
 
-Each is one Playwright spec file under `frontend/e2e/`, started against a fresh binary and data directory by a global setup that runs `bin/wtrain admin init` and reads the printed credentials.
+Each is one Playwright spec file under `frontend/e2e/`, and each file starts against a fresh binary and data directory whose fixture runs `bin/wtrain admin init` and reads the printed credentials. Every spec except `first-run.spec.ts` then completes setup through the API with the `completeSetup` helper in `e2e/support/setup.ts`, which F-009 adds together with the setup redirect; F-009 also updates `login.spec.ts` (F-008) to call it.
 
 | Spec | Journey | Project |
 | --- | --- | --- |

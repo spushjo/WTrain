@@ -217,7 +217,7 @@
         {
           "given": "a pull request",
           "when": "CI runs `.github/workflows/ci.yml`",
-          "then": "there is one job per PR target of 08-git-and-ci.md's Makefile table, each job runs exactly `make <target>`, and the required check `verify` needs all of them"
+          "then": "there is one job for each PR target of 08-git-and-ci.md's Makefile table whose tooling exists after F-001 to F-003, each job runs exactly `make <target>`, and the required check `verify` needs all of them; the features that add the other targets' tooling add their jobs (08-git-and-ci.md, \"Targets added later\")"
         },
         {
           "given": "a clone after `make deps`",
@@ -472,7 +472,7 @@
           "then": "the message \"That username and password don't match.\" appears above the fields and receives focus"
         },
         {
-          "given": "a signed-out browser",
+          "given": "a signed-out browser and an owner whose setup is complete",
           "when": "it opens any route",
           "then": "the router redirects to `login?next=<route>` and, after login, back to it"
         },
@@ -560,11 +560,6 @@
           "then": "the client sends `PATCH /api/v1/profile` with `time_zone`, `unit_system` and `setup_completed: true`; `GET /api/v1/profile` then returns them with `setup_completed_at` set, and Today opens"
         },
         {
-          "given": "an API token",
-          "when": "it calls `PUT /api/v1/auth/password`",
-          "then": "the response is 403 `session_required`"
-        },
-        {
           "given": "the Settings screen after setup",
           "when": "the owner changes units to Imperial",
           "then": "`PATCH /api/v1/profile` stores `unit_system = imperial` and `GET /api/v1/profile` returns it"
@@ -607,7 +602,8 @@
       "title": "API tokens and session management",
       "milestone": "M1",
       "depends_on": [
-        "F-008"
+        "F-008",
+        "F-009"
       ],
       "user_story": "As the owner, I want to create scoped API tokens and see and revoke my sessions, so that I can script against my data without sharing my password and cut off a lost phone.",
       "acceptance": [
@@ -620,6 +616,11 @@
           "given": "that token",
           "when": "it calls `GET /api/v1/openapi.json` (scope read) and then `POST /api/v1/tokens` (scope admin)",
           "then": "the first returns 200, the second 403 `forbidden`; `last_used_at` is updated at most once a minute"
+        },
+        {
+          "given": "an API token with every scope",
+          "when": "it calls `PUT /api/v1/auth/password`",
+          "then": "the response is 403 `session_required`"
         },
         {
           "given": "a session",
@@ -652,6 +653,11 @@
           "layer": "go-handler",
           "file": "internal/web/middleware/scope_test.go",
           "name": "TestRequireScope/read_token_cannot_write"
+        },
+        {
+          "layer": "go-handler",
+          "file": "internal/web/middleware/scope_test.go",
+          "name": "TestRequireScope/token_on_session_endpoint_is_403_session_required"
         },
         {
           "layer": "go-service",
@@ -1301,9 +1307,9 @@
           "then": "each workout's M-01 session value (the sum of `reps` × `set_count`) equals 5 × its `total` in `reference.json`"
         },
         {
-          "given": "a manual set added to an imported workout",
+          "given": "a set added by hand to an imported workout",
           "when": "the batch is reinterpreted",
-          "then": "the manual set is kept"
+          "then": "it is replaced with the batch's other sets (02-import-export.md, \"Reinterpretation\"), as the confirmation dialog warned"
         },
         {
           "given": "the batch page",
@@ -1325,7 +1331,7 @@
         {
           "layer": "go-service",
           "file": "internal/service/importsvc/reinterpret_test.go",
-          "name": "TestImportService_Reinterpret/keeps_manual_sets"
+          "name": "TestImportService_Reinterpret/replaces_every_set_of_the_batch"
         }
       ],
       "spec_refs": [
@@ -1409,9 +1415,9 @@
           "then": "the response validates against the `FullExport` schema and contains every import row's `raw_cells` verbatim"
         },
         {
-          "given": "a CSV exported from WTrain",
-          "when": "it is imported into an empty installation",
-          "then": "the workouts and set values are equal"
+          "given": "that CSV",
+          "when": "it is parsed with the header of 02-import-export.md, \"Export\"",
+          "then": "for each workout the sum of `reps` × `set_count` equals its `result` in `import.rows[*]` of `reference.json`"
         },
         {
           "given": "the Data screen",
@@ -1428,7 +1434,7 @@
         {
           "layer": "go-service",
           "file": "internal/service/exportsvc/exportsvc_test.go",
-          "name": "TestExportCSV/round_trips_through_import"
+          "name": "TestExportCSV/reps_match_reference"
         },
         {
           "layer": "e2e",
@@ -2329,7 +2335,8 @@
       "depends_on": [
         "F-040",
         "F-019",
-        "F-042"
+        "F-042",
+        "F-018"
       ],
       "user_story": "As the owner, I want to see how today compared with last time right after finishing, so that I leave the gym knowing whether I progressed.",
       "acceptance": [

@@ -23,4 +23,5 @@ Branch / PR: claude/admiring-cray-ae565v (spec only, no application code)
 Done: the specification package, feature list, mockups and agent files exist; no feature passes yet.
 Tests: `python3 tools/speccheck/speccheck.py --mermaid` and `python3 tools/reference/reference.py --check` pass.
 Spec changes: all documents created.
-Notes for the next session: start with F-001. There is no Makefile yet; the session prompt says what to run instead of `make verify`.
+Review: five fresh-context implementer rounds and two dependency sweeps; every blocking finding fixed, defaults recorded in docs/spec/open-questions.md.
+Notes for the next session: merge this branch into `main` first (the routine starts from `main`), then start with F-001. There is no Makefile yet; the session prompt says what to run instead of `make verify`.

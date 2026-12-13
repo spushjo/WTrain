@@ -122,6 +122,17 @@ The Makefile is the single entry point. Each CI job runs exactly one of these ta
 | `fixture-db` | `VERSION=N`: write `testdata/migrations/vN.db` from the current migrations plus the seed workbook | none | at release |
 | `clean` | removes `bin/`, `internal/web/dist/*` except `.gitkeep`, caches | none | local |
 
+### Targets added later
+
+F-004 creates the CI jobs and the `verify` entries for the targets whose tooling exists after F-001 to F-003. A feature that brings a target's tooling adds that target's CI job and its place in `verify` in the same pull request:
+
+| Target | Added by |
+| --- | --- |
+| `lint-css`, `build-storybook` | F-005 |
+| `gen-check` | F-006 |
+| `a11y` | F-011 |
+| `install-test` | F-051 |
+
 `make verify` is the local gate and must pass before every push that is meant for review. Its run time budget on a developer laptop is 6 minutes.
 
 ## CI workflow outline
