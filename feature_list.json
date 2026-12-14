@@ -148,7 +148,7 @@
         "docs/spec/07-testing-strategy.md#critical-end-to-end-journeys",
         "docs/spec/08-git-and-ci.md#makefile-targets"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "F-003",

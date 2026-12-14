@@ -189,3 +189,15 @@ The confirmation sweep found that every fix of the first sweep holds, and six mo
 | I1-1 | F-001 | 06-architecture.md says `WTRAIN_DEV=true` serves the SPA "from `frontend/dist` on disk when it exists", but Vite builds into `internal/web/dist/` and `make dev` serves the frontend from Vite on :5173, so that directory never exists. | F-001 parses `WTRAIN_DEV` and applies its data-directory and log-format defaults only. A feature that needs assets from disk serves `internal/web/dist/` and corrects 06. |
 | I1-2 | F-001 | `WTRAIN_TRUSTED_PROXIES` is parsed and validated, but nothing reads the client address yet, and Gin trusts every proxy until `SetTrustedProxies` is called. | The first feature that reads the client address (F-008's login throttling) calls `engine.SetTrustedProxies(cfg.TrustedProxies)` with a test that a spoofed `X-Forwarded-For` from an untrusted peer is ignored. |
 | I1-3 | F-001 | 06-architecture.md, "Data access", hands the `*sql.DB` to GORM, but F-001 has no model. | `database.Open` returns the `*sql.DB`; F-008, which adds the first model, wraps it with `sqlite.New(sqlite.Config{Conn: db})` and adds the GORM modules at their pinned versions. |
+
+### Implementation (F-002)
+
+| Item | Feature | Gap | Default to follow |
+| --- | --- | --- | --- |
+| I2-1 | F-002 | `make verify` before the CSS, Storybook and generator tooling exists. | F-002's `verify` is `reference-check spec-check lint-go lint-fe format-check typecheck test-go build e2e`; `deps` adds `npm ci`, `build` runs `build-fe` (no stub), `format-check` adds Prettier. `test-fe` and its Vitest config arrive with the first Vitest test (F-005), and the `lint` and `test` aggregates with `lint-css` and `test-fe`. |
+| I2-2 | F-002 | 08's `e2e` target names desktop and Pixel 7 projects, but `smoke.spec.ts` is desktop only and no mobile journey exists before F-031. | `playwright.config.ts` has only the `desktop` project (1280×800); F-031, the first mobile journey, adds `mobile` (Pixel 7), and each project's `testMatch` then lists its specs. |
+| I2-3 | F-002 | Windows cannot start `bin/wtrain` because the file has no `.exe`. | `make build` writes `bin/wtrain$(go env GOEXE)`, which is `bin/wtrain` on Linux and macOS. The e2e global setup starts `bin/wtrain.exe` on Windows. |
+| I2-4 | F-002 | The npm package `flatted` ships a `.go` file, so `./...` matched `frontend/node_modules`. | `go.mod` has `ignore ./frontend/node_modules` (Go 1.25 and later). |
+| I2-5 | F-002 | No Prettier options are specified. | Prettier's defaults, with no config file; they match the mockups' `check-styles.mjs`, which F-005 copies into `frontend/tools/`. |
+| I2-6 | F-002 | The shell shows "WTrain" before vue-i18n exists. | `App.vue` renders a literal `<h1>WTrain</h1>` in `<main>`; F-007 moves it to a `t()` key. |
+| I2-7 | F-002 | Steiger cannot see an import of a `.vue` file. | ESLint's `no-restricted-imports` forbids `@/…/*.vue` (ADR-0019, "Enforcement"). |

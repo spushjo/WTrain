@@ -17,6 +17,14 @@ Notes for the next session: <anything surprising: a flaky test, a gotcha, a tool
 
 ---
 
+## 2026-12-14 F-002 Vue app skeleton built by Vite and embedded in the binary: DONE
+
+Branch / PR: feat/F-002-vue-skeleton-embedded / https://github.com/spushjo/WTrain/compare/main...feat/F-002-vue-skeleton-embedded
+Done: `make build` builds `frontend/` with Vite into `internal/web/dist/` and then the binary, which serves the Vue shell at the base path. Hashed `assets/*` are cached as immutable; `index.html` and other files are `no-cache`. `make lint-fe` runs ESLint and Steiger. `make typecheck`, the Prettier half of `format-check` and `make e2e` (Playwright against `bin/wtrain`) are part of `verify`.
+Tests: go-handler `TestSPA/hashed_assets_are_immutable`, `TestSPA/other_dist_files_are_no_cache`, `TestSPA/self_closing_base_tag_is_substituted`; e2e `smoke.spec.ts` (`serves the shell at the base path`, health, 404 outside the base); script: `npm run lint` fails with `fsd/forbidden-imports` on a `shared` module importing `@/app/main`; red seen: yes for all; e2e: 3 passed on desktop; `make verify` recipes green (run by hand, see Notes).
+Spec changes: 06-architecture.md: the `<base href="/"` match (Prettier writes `<base href="/" />`) and the `@types/node` pin. ADR-0019: Steiger cannot resolve `.vue` imports, so ESLint forbids `@/…/*.vue`. open-questions.md, "Implementation (F-002)": I2-1 to I2-7.
+Notes for the next session: this machine has no `make`, `gh`, WSL or winget, and Go lives in `~/sdk/go1.27.5/bin` (not on PATH). The owner chose to run each `verify` recipe by hand in Git Bash, in Makefile order; CI (F-004) is the first real `make verify`. The system gitconfig sets `core.autocrlf=true`, so every Go file was checked out with CRLF and gofumpt flagged all of them; this clone now has `core.autocrlf=false` locally. `pip install --user tzdata` was needed again. Node cannot start an extensionless file on Windows, hence `bin/wtrain.exe` there (I2-3). `npx playwright install chromium` was run once. The next feature is F-003 (F-006 is also eligible now); F-005 and F-007 become eligible once this PR merges.
+
 ## 2026-12-14 F-001 Go binary opens the database and serves health under the base path: DONE
 
 Branch / PR: feat/F-001-go-binary-health-base-path / https://github.com/spushjo/WTrain/compare/main...feat/F-001-go-binary-health-base-path
