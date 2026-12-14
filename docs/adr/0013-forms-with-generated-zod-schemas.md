@@ -11,7 +11,7 @@ The API's request shapes are already generated as Zod schemas (ADR-0015). The ap
 
 ## Decision
 
-`frontend/src/composables/useForm.ts` takes a generated schema and initial values, exposes reactive values, per-field errors from `schema.safeParse`, submit state, and maps the server's `fields[]` errors onto the same fields. Messages come from `api.field.<code>` translation keys, so client and server errors read the same.
+`frontend/src/shared/lib/useForm.ts` takes a generated schema and initial values, exposes reactive values, per-field errors from `schema.safeParse`, submit state, and maps the server's `fields[]` errors onto the same fields. Messages come from `api.field.<code>` translation keys, so client and server errors read the same.
 
 ## Alternatives considered
 

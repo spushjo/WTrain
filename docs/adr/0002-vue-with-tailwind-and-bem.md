@@ -11,7 +11,7 @@ The owner specified Vue with Tailwind and BEM. The app is small (about fifteen r
 
 ## Decision
 
-Vue 3.5 with `<script setup lang="ts">` and the Composition API; Vite 8 builds it into `internal/web/dist/`. Vue Router 5 in history mode under the runtime base path (06-architecture.md, "Serving the SPA under the base path"). TanStack Query 5 (`@tanstack/vue-query`) owns all server state, including caching and refetching; Pinia 4 holds only client state that is not server data (the outbox status and the active rest timer). Reka UI 2 supplies unstyled, accessible primitives (Dialog, RadioGroup, Combobox, DropdownMenu, Tooltip), which our BEM blocks style. vue-i18n 11 renders every string from the shared translation file. uPlot is not used: the two charts are small hand-written SVG components, which keeps them themeable through CSS variables and testable as markup. Styling follows ADR-0006.
+Vue 3.5 with `<script setup lang="ts">` and the Composition API; Vite 8 builds it into `internal/web/dist/`. Vue Router 5 in history mode under the runtime base path (06-architecture.md, "Serving the SPA under the base path"). TanStack Query 5 (`@tanstack/vue-query`) owns all server state, including caching and refetching; Pinia 4 holds only client state that is not server data (the outbox status and the active rest timer). Reka UI 2 supplies unstyled, accessible primitives (Dialog, RadioGroup, Combobox, DropdownMenu, Tooltip), which our BEM blocks style. vue-i18n 11 renders every string from the shared translation file. uPlot is not used: the two charts are small hand-written SVG components, which keeps them themeable through CSS variables and testable as markup. Styling follows ADR-0020 (which superseded ADR-0006); the file layout follows ADR-0019.
 
 ## Alternatives considered
 
@@ -19,7 +19,7 @@ A component kit with its own styles (Vuetify, PrimeVue, Element Plus) was reject
 
 ## Consequences
 
-The dependency list stays short and pinned (frontend/CLAUDE.md). Components are thin: data comes from query composables in `src/api/`, presentation from blocks. A new primitive need is met by Reka UI before writing one by hand.
+The dependency list stays short and pinned (frontend/CLAUDE.md). Components are thin: data comes from query composables in the `api` segments of entity and page slices (ADR-0019), presentation from each component's own scoped styles. A new primitive need is met by Reka UI before writing one by hand.
 
 ## Sources checked
 

@@ -22,10 +22,4 @@
   .since-list__days-unit {
     @apply ml-1 text-sm font-regular text-muted;
   }
-
-  .since-list__item--next .since-list__name::after {
-    @apply ml-2 rounded-sm bg-accent-wash px-1.5 py-0.5 text-xs font-bold text-accent-strong;
-
-    content: "next";
-  }
 }

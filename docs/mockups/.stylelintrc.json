@@ -9,19 +9,19 @@
     "selector-class-pattern": [
       "^[a-z][a-z0-9]*(-[a-z0-9]+)*(__[a-z0-9]+(-[a-z0-9]+)*)?(--[a-z0-9]+(-[a-z0-9]+)*)?$",
       {
-        "message": "Class \"%s\" is not BEM (block__element--modifier, kebab-case). See ADR-0006."
+        "message": "Class \"%s\" is not BEM (block__element--modifier, kebab-case). See ADR-0020."
       }
     ],
     "color-no-hex": [
       true,
       {
-        "message": "Raw hex color. Use a token from tokens.css (ADR-0006)."
+        "message": "Raw hex color. Use a token from tokens.css (ADR-0020)."
       }
     ],
     "color-named": [
       "never",
       {
-        "message": "Named color. Use a token from tokens.css (ADR-0006)."
+        "message": "Named color. Use a token from tokens.css (ADR-0020)."
       }
     ],
     "function-disallowed-list": [
@@ -38,7 +38,7 @@
         "color"
       ],
       {
-        "message": "Color function outside tokens.css (ADR-0006)."
+        "message": "Color function outside tokens.css (ADR-0020)."
       }
     ],
     "declaration-no-important": true,
@@ -88,7 +88,7 @@
           "unset",
           "auto"
         ],
-        "message": "\"${property}\" must use a token via @apply or var(--\u2026), not \"${value}\" (ADR-0006)."
+        "message": "\"${property}\" must use a token via @apply or var(--\u2026), not \"${value}\" (ADR-0020)."
       }
     ],
     "at-rule-prelude-no-invalid": [
@@ -140,7 +140,7 @@
         "selector-max-type": [
           0,
           {
-            "message": "Element selectors belong in base.css; blocks style classes only (ADR-0006)."
+            "message": "Element selectors belong in base.css; blocks style classes only (ADR-0020)."
           }
         ]
       }

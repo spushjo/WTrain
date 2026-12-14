@@ -1,7 +1,7 @@
 {
   "name": "wtrain-mockups",
   "private": true,
-  "description": "Static mockups built with the real tokens and BEM blocks; proves the styling convention (ADR-0006).",
+  "description": "Static mockups built with the real tokens and BEM blocks; each block file is the starting point for its component's <style scoped> (ADR-0020).",
   "type": "module",
   "scripts": {
     "build": "python3 build_mockups.py && tailwindcss -i src/styles/app.css -o dist/app.css",

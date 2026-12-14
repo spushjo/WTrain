@@ -1,7 +1,7 @@
 # 06 Architecture
 
 Summary: how WTrain is built and run: the repository layout, the path of a request through the layers and the rules that keep each layer honest, configuration from environment variables, authentication and security, backup and restore, packaging and installation as one binary, the management CLI, and observability.
-Read this when: you create a package or file and need to know where it belongs, add configuration, touch auth, the database layer, the binary's startup, packaging, or logging.
+Read this when: you create a package or file and need to know where it belongs (frontend: "Frontend slices"), add configuration, touch auth, the database layer, the binary's startup, packaging, or logging.
 
 ## Shape of the system
 
@@ -67,15 +67,16 @@ flowchart LR
 │   ├── history/                 history.json, the training-history fixture (07-testing-strategy.md)
 │   └── migrations/              v<N>.db fixture per released schema version
 ├── frontend/                    Vue app (frontend/CLAUDE.md)
-│   ├── src/{api,components,composables,generated,lib,pages,router,stores,styles,i18n,sw}
+│   ├── src/{app,pages,widgets,features,entities,shared}   Feature-Sliced Design layers ("Frontend slices", ADR-0019)
 │   ├── e2e/                     Playwright specs, run against the built binary
-│   └── tools/check-styles.mjs   BEM and token enforcement (ADR-0006)
+│   ├── steiger.config.ts        FSD structure and import rules (ADR-0019)
+│   └── tools/check-styles.mjs   component-style enforcement (ADR-0020)
 └── docs/                        spec, ADRs, mockups, agent prompt
 ```
 
 ## Pinned versions
 
-Every version below was the current stable release on 2026-12-13 and is pinned exactly (no `^` or `~` in `package.json`, exact versions in `go.mod`, a fixed `@vX` in tool installs). Upgrades are their own `chore(deps)` pull requests with a green `make verify`.
+Every version below was the current stable release on 2026-12-13 (the Stylelint Vue support and Steiger pins on 2026-12-14) and is pinned exactly (no `^` or `~` in `package.json`, exact versions in `go.mod`, a fixed `@vX` in tool installs). Upgrades are their own `chore(deps)` pull requests with a green `make verify`.
 
 | Area | Pins |
 | --- | --- |
@@ -85,7 +86,7 @@ Every version below was the current stable release on 2026-12-13 and is pinned e
 | Frontend runtime | vue 3.5.47, vue-router 5.7.1, @tanstack/vue-query 5.108.7, pinia 4.1.0, zod 4.6.7, vue-i18n 11.4.29, reka-ui 2.12.0, idb 8.0.4, workbox-window 7.4.1, @fontsource/barlow-condensed 5.3.1, @fontsource/atkinson-hyperlegible-next 5.3.1 |
 | Frontend build | vite 8.4.2, @vitejs/plugin-vue 6.1.1, tailwindcss 4.3.5, @tailwindcss/vite 4.3.5, vite-plugin-pwa 2.0.0, typescript 6.0.3, vue-tsc 3.4.1 (ADR-0014) |
 | Frontend tests | vitest 5.1.2, @vitest/browser-playwright 5.1.2, @testing-library/vue 8.1.0, @testing-library/user-event 14.6.15, @testing-library/jest-dom 8.0.0, jsdom 31.3.0, msw 3.0.10, @playwright/test 1.66.0, @axe-core/playwright 4.14.1, storybook 11.0.5 with @storybook/vue3-vite, @storybook/addon-vitest, @storybook/addon-a11y and @storybook/addon-docs 11.0.5 |
-| Frontend lint and hooks | eslint 10.17.0, eslint-plugin-vue 10.13.0, vue-eslint-parser 10.5.1, typescript-eslint 8.75.0, eslint-plugin-vuejs-accessibility 2.6.3, eslint-config-prettier 10.2.0, prettier 3.10.2, stylelint 18.2.0, stylelint-config-standard 41.1.0, stylelint-declaration-strict-value 1.13.0, husky 9.1.7, lint-staged 17.7.0, @commitlint/cli and @commitlint/config-conventional 21.3.0 |
+| Frontend lint and hooks | eslint 10.17.0, eslint-plugin-vue 10.13.0, vue-eslint-parser 10.5.1, typescript-eslint 8.75.0, eslint-plugin-vuejs-accessibility 2.6.3, eslint-config-prettier 10.2.0, prettier 3.10.2, stylelint 18.2.0, stylelint-config-standard 41.1.0, stylelint-config-recommended-vue 2.0.0, postcss-html 2.0.1, stylelint-declaration-strict-value 1.13.0, steiger 0.10.0, @feature-sliced/steiger-plugin 0.8.2, husky 9.1.7, lint-staged 17.7.0, @commitlint/cli and @commitlint/config-conventional 21.3.0 |
 | Release and docs tooling | git-cliff 2.14.2 (npm package, run with `npx git-cliff@2.14.2`), @mermaid-js/mermaid-cli 12.2.0 (spec check only) |
 | Images | `node:26.15.0-alpine`, `golang:1.27.5-alpine`, `gcr.io/distroless/static-debian12:nonroot` |
 
@@ -111,7 +112,7 @@ sequenceDiagram
 
 Errors travel as typed Go errors (`apierr.NotFound`, `apierr.Validation{Fields}`, `apierr.Conflict{Code}`) from services to controllers; one function `apierr.Write(c, err)` maps them to the envelope (04-api.md). Any other error is logged with the request id and answered as `500 internal`.
 
-Serving the SPA under the base path. Vite builds with `base: './'`, so every asset URL in `index.html` is relative. `internal/web/spa.go` serves `dist/` under `{base}` with `Cache-Control: public, max-age=31536000, immutable` for `assets/*` and `no-cache` for everything else. Any `GET` under `{base}` that is not a file, not under `{base}api/` and not `{base}healthz` returns `index.html` (history-mode fallback). Before sending `index.html` the server replaces the literal `<base href="/">` with `<base href="{base}">` and sets the CSP nonce. The frontend never hard-codes the base: `src/lib/basePath.ts` exports `basePath = new URL(document.baseURI).pathname`, the router uses `createWebHistory(basePath)`, the API client prefixes `basePath + 'api/v1'`, and the service worker is registered with `scope: basePath`. Vite's dev server serves at `/` with `<base href="/">` unchanged and proxies `/api` and `/healthz` to `http://127.0.0.1:8484`.
+Serving the SPA under the base path. Vite builds with `base: './'`, so every asset URL in `index.html` is relative. `internal/web/spa.go` serves `dist/` under `{base}` with `Cache-Control: public, max-age=31536000, immutable` for `assets/*` and `no-cache` for everything else. Any `GET` under `{base}` that is not a file, not under `{base}api/` and not `{base}healthz` returns `index.html` (history-mode fallback). Before sending `index.html` the server replaces the literal `<base href="/">` with `<base href="{base}">` and sets the CSP nonce. The frontend never hard-codes the base: `src/shared/lib/basePath.ts` exports `basePath = new URL(document.baseURI).pathname`, the router uses `createWebHistory(basePath)`, the API client prefixes `basePath + 'api/v1'`, and the service worker is registered with `scope: basePath`. Vite's dev server serves at `/` with `<base href="/">` unchanged and proxies `/api` and `/healthz` to `http://127.0.0.1:8484`.
 
 ## Layering rules
 
@@ -121,9 +122,48 @@ These rules are enforced where a tool can enforce them (golangci-lint `depguard`
 2. Services own transactions and every invariant of 01-domain-model.md. Every service method takes `userID` as an explicit parameter and every query filters by it (I-01).
 3. `internal/analytics` is pure: no database, no `net/http`, no `time.Now()` (as-of and clock values are parameters). depguard forbids `internal/database`, `gorm.io/*` and `net/http` there.
 4. `internal/textkey`, `internal/uuidv7` and `internal/config` are leaves and import nothing from `internal/`.
-5. Generated files (`frontend/src/generated/*`, `internal/web/openapi/openapi.json`, `internal/web/dist/*`) are never edited by hand.
+5. Generated files (`frontend/src/shared/api/generated/*`, `internal/web/openapi/openapi.json`, `internal/web/dist/*`) are never edited by hand.
 6. A schema change ships with its migration, its upgrade test and regenerated API types in the same commit.
 7. Only `internal/database` opens the database or runs raw SQL; services use GORM through the `*gorm.DB` they are given. Raw SQL inside services is allowed only through `database.Raw` helpers that are covered by a test on SQLite (and, from M6, PostgreSQL).
+8. In `frontend/src/`, a module imports only from Feature-Sliced Design layers below its own, never from another slice on its own layer, and from another slice only through its `index.ts` (ADR-0019; Steiger in `make lint-fe`). Slices live where "Frontend slices" puts them.
+
+## Frontend slices
+
+The frontend follows Feature-Sliced Design (ADR-0019). This table is the slice map: every slice the backlog needs, where it lives and which backlog feature creates it. Later features add to a slice without moving it. A slice that is not listed is added here in the pull request that creates it. Placement is "pages first": code used by one page stays in that page's slice, which is why most components below sit under `pages`. Components are named after their BEM block. Their blocks, elements and states are in 05-ux-and-design.md, "Components and BEM blocks".
+
+| Slice | Segments and contents | Created by | Used by |
+| --- | --- | --- | --- |
+| `app` | `main.ts`, `App.vue`; `router/` (route table, session and setup guards); `providers/` (TanStack Query, Pinia, vue-i18n); `styles/` (`index.css`, `fonts.css`, `base.css`); `sw/` (service worker, `routes.ts`) | F-002 (F-005 styles, F-008 providers and guard, F-032 `sw/`) | |
+| `pages/login` | `ui/LoginPage.vue` with its form | F-008 | router |
+| `pages/setup` | `ui/SetupPage.vue` | F-009 | router |
+| `pages/today` | `ui/TodayPage.vue`, `SinceList`, `WeekBars`, `FirstRunChecklist`, the hero panel; `api/` dashboard and active-workout queries | F-008 placeholder, F-015, F-042 | router |
+| `pages/log` | `ui/LogPage.vue`, `SetList`, `RestTimer`, the set form (steppers, side, RIR); `model/` `prefill.ts`, `useRestTimer.ts` and its Pinia store | F-015 (F-016 prefill, F-017 set form, F-018 timer, F-027 timed, loaded and one-sided) | router |
+| `pages/workout` | `ui/WorkoutPage.vue`, the summary panel, the edit mode | F-019 (F-045 summary) | router |
+| `pages/history` | `ui/HistoryPage.vue`, `WorkoutList` | F-011 placeholder, F-046 | router |
+| `pages/exercises` | `ui/ExercisesPage.vue` | F-011 placeholder, F-012 | router |
+| `pages/exercise-form` | `ui/ExerciseFormPage.vue` (new and edit) | F-012 | router |
+| `pages/exercise-progress` | `ui/ExerciseProgressPage.vue`, `ProgressChart`, `TrendNote` | F-043 | router |
+| `pages/settings` | `ui/SettingsPage.vue` | F-011 (F-009 profile fields) | router |
+| `pages/security` | `ui/SecurityPage.vue`, `TokenList` | F-010 | router |
+| `pages/data` | `ui/DataPage.vue` | F-026 (F-050 backup download) | router |
+| `pages/not-found` | `ui/NotFoundPage.vue` | F-011 | router |
+| `widgets/app-shell` | `ui/AppShell.vue`, `NavBar`, `ConnectionBanner` | F-011 (F-031 banner states) | `app` |
+| `features/edit-profile` | `ui/ProfileFields.vue` (time zone, units), `TimeZoneSelect` | F-009 | setup, settings |
+| `features/change-password` | `ui/ChangePasswordForm.vue` | F-009 | setup, settings |
+| `features/switch-theme` | `model/useTheme.ts`, `ui/ThemeSwitch.vue` | F-011 | `app`, settings |
+| `features/pick-exercise` | `ui/ExercisePicker.vue` (dialog sorted by days since) | F-015 | today, log |
+| `features/start-workout` | `model/useStartWorkout.ts` (creates the workout and its first exercise through the outbox, then opens `log`), `ui/StartWorkoutButton.vue` | F-015 | today, exercise-progress |
+| `entities/owner` | `api/` `useMeQuery` (with the `wtrain.me` copy), profile query and mutation | F-008 (F-009 profile) | `app`, pages, features |
+| `entities/exercise` | `api/` exercise queries and mutations; `lib/` laterality and measure words | F-012 | pages, features |
+| `entities/workout` | `api/` workout list, detail, active and summary queries; workout and workout-exercise writes through the outbox | F-015 (F-019, F-045, F-046 queries) | pages, features |
+| `entities/set` | `api/` set writes and deletes through the outbox | F-017 | log, workout |
+| `entities/analytics` | `api/` dashboard, exercise analytics and next-session queries (all send `as_of`); `ui/TargetSets.vue`, `InsightList.vue` | F-041 (F-042, F-043 components) | today, exercise-progress |
+| `shared/api` | `client.ts`, `queryKeys.ts`, `outbox.ts` and its Pinia status store, `generated/` | F-006 `generated/`, F-008 `client.ts` and `queryKeys.ts`, F-015 `outbox.ts`, F-031 the durable outbox | all |
+| `shared/lib` | `basePath.ts`, `units.ts`, `format.ts`, `uuidv7.ts`, `useForm.ts`, `useOnline.ts`, `useAnnouncer.ts` | each file by the first feature that needs it: F-002 `basePath.ts`, F-007 `format.ts`, F-008 `useForm.ts`, F-011 `useAnnouncer.ts`, F-015 `uuidv7.ts`, F-017 `units.ts` (F-027 conversions), F-031 `useOnline.ts` | all |
+| `shared/ui` | `tokens.css`, `tailwind.css`; one folder per kit component: `AppButton`, `AppPanel`, `AppBadge`, `PageHeader`, `StatValue`, `StatGrid`, `DataTable`, `NumberStepper`, `SegmentedControl`, `ActionBar`, `VisuallyHidden`, then the form, state and dialog components of 05's second table | F-005 (the rest with the feature 05 names) | all |
+| `shared/i18n` | `index.ts`, `keys.test.ts` | F-007 | all |
+
+Components are not used across pages unless they sit below `pages`. When a second page needs a page's component, it moves to `entities/<noun>/ui` if it shows one business noun, `features/<action>/ui` if it performs an action, `widgets` if it composes several, and `shared/ui` if it has no business meaning. The move is a refactor commit, and this table changes in the same pull request.
 
 ## Configuration
 

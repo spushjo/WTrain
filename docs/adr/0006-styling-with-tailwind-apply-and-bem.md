@@ -1,9 +1,11 @@
 # ADR-0006: Style with BEM blocks composed from Tailwind token utilities, enforced by tools
 
-Status: Accepted. Date: 2026-12-13.
+Status: Superseded by ADR-0020 on 2026-12-14. Date: 2026-12-13.
+
+Do not follow this record: component styles now live in each component's `<style scoped>` block (ADR-0020), and the file layout follows ADR-0019. It is kept for history.
 
 Summary: Templates use BEM class names only; each block has one CSS file in `src/styles/blocks/` that composes token-only Tailwind utilities with `@apply` inside `@layer components`; the token namespaces are reset so a non-token utility fails the build; Stylelint and `check-styles.mjs` reject everything else.
-Read this when: you write or change a component's markup or styles, add a token, or see a lint error that cites ADR-0006.
+Read this when: you need the history behind ADR-0020.
 
 ## Context
 

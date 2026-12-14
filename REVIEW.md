@@ -23,10 +23,10 @@ These are HIGH or worse whenever a pull request introduces them, because each ca
 - A change to `testdata/history/history.json` or `tools/reference/expected/reference.json` that was not produced by `make reference` from a changed script, or an expected value in a Go or TS test that is not read from `reference.json` (ADR-0012).
 - A service query not scoped by `userID`, or a handler that returns 403 instead of 404 for another user's row (I-01).
 - A workout, workout-exercise or set write that is not idempotent, uses `POST`, or bypasses the outbox in the frontend (ADR-0007, ADR-0008).
-- A number shown to the owner that is computed anywhere but `internal/analytics` (or `src/lib` for pure display conversions), or a golden expectation not read from `reference.json`, or `reference.json` regenerated without the matching change to `tools/reference/reference.py` and the spec (ADR-0012).
+- A number shown to the owner that is computed anywhere but `internal/analytics` (or `src/shared/lib` for pure display conversions), or a golden expectation not read from `reference.json`, or `reference.json` regenerated without the matching change to `tools/reference/reference.py` and the spec (ADR-0012).
 - An endpoint added or changed without its registry entry, its row in `docs/spec/04-api.md` and regenerated output, or a hand edit to a generated file (ADR-0015).
 - Authentication weakened: a password or token stored or logged in plaintext, a session-scoped endpoint reachable with a token, a state-changing request without the CSRF check, a cookie flag dropped, a new public route (ADR-0010).
-- A component with a `<style>` block, utility classes or string-built class names in a template, a raw colour outside `tokens.css`, or an arbitrary Tailwind value (ADR-0006). CI catches most of these; a way around the checker is the finding.
+- A component whose styles live outside its own `<style scoped>` block (a new `.css` file, an unscoped `<style>`, `:deep()` or `:global()` reaching into another component), utility classes or string-built class names in a template, a raw colour outside `tokens.css`, or an arbitrary Tailwind value (ADR-0020). CI catches most of these; a way around the checker is the finding.
 - Any of the excluded visual patterns of ADR-0018: purple or multi-stop gradients, cream or beige backgrounds, Inter or Roboto as the only font, pill shapes, numbered "01/02" labels, decorative monospace, nested cards, coloured side stripes.
 - An accessibility regression on the Log screen: a control without an accessible name, a target under 48 px, a status shown by colour alone, a keyboard trap.
 - A skipped, disabled or weakened test, a hook bypassed (`--no-verify`), or `passes` set to `true` in `feature_list.json` without the evidence the session prompt requires, or any other edit to that file.
@@ -42,7 +42,8 @@ The exposed surfaces are `internal/web/middleware/`, `internal/web/controller/`,
 - Each acceptance criterion the PR claims has a test that would fail without the change, and the PR shows it red then green. A test that cannot tell broken from fixed is itself the finding.
 - The PR changes no more than its feature needs. A new setting, option, abstraction or dependency not required by the spec is a finding (simplest-system principle).
 - The spec and the code agree. If the code deliberately differs, the spec changed in the same PR with the reason.
-- No second copy of existing logic: unit conversion lives in `src/lib/units.ts`, date formatting in `src/lib/format.ts`, name normalization in `internal/textkey`, error mapping in `apierr`. Grep for the behaviour, not the name.
+- No second copy of existing logic: unit conversion lives in `src/shared/lib/units.ts`, date formatting in `src/shared/lib/format.ts`, name normalization in `internal/textkey`, error mapping in `apierr`. Grep for the behaviour, not the name.
+- Frontend placement: new code sits in the slice 06-architecture.md, "Frontend slices", gives it, and a slice below `pages` that the map does not list is added to the map in the same PR (ADR-0019). Steiger catches wrong imports, not a component parked in `shared/ui` or a feature slice that only one page uses.
 - Time handling: instants in UTC milliseconds, local dates derived with the workout's zone, no `time.Now()` in pure packages, no local-time arithmetic across DST.
 - New user-visible text is in `en-US.json` and reads like the copy in 05-ux-and-design.md.
 
@@ -52,7 +53,7 @@ Read the change under the conditions the owner meets: an upgrade over an existin
 
 ## Do not report
 
-Anything CI already enforces (golangci-lint, gofumpt, ESLint, Prettier, Stylelint, `check-styles.mjs`, typecheck, the dead-key test, govulncheck, `npm audit`); the content of generated files and lock files (staleness is reportable); missing tests for getters or constants; wording preferences in translations.
+Anything CI already enforces (golangci-lint, gofumpt, ESLint, Prettier, Stylelint, `check-styles.mjs`, Steiger, typecheck, the dead-key test, govulncheck, `npm audit`); the content of generated files and lock files (staleness is reportable); missing tests for getters or constants; wording preferences in translations.
 
 ## Verification bar
 

@@ -71,7 +71,7 @@ Installed by `npm install` in `frontend/` through husky (`"prepare": "cd .. && h
 
 | Hook | Runs | Budget |
 | --- | --- | --- |
-| `pre-commit` | lint-staged: Prettier and ESLint `--fix` on staged `*.{ts,vue}`, Stylelint on staged `*.css`, `gofumpt -l` and `go vet` on the packages of staged `*.go` | under 10 s |
+| `pre-commit` | lint-staged: Prettier and ESLint `--fix` on staged `*.{ts,vue}`, Stylelint on staged `*.{css,vue}`, `gofumpt -l` and `go vet` on the packages of staged `*.go` | under 10 s |
 | `commit-msg` | commitlint | under 1 s |
 | `pre-push` | `make test-go test-fe` | under 2 min |
 
@@ -93,8 +93,8 @@ The Makefile is the single entry point. Each CI job runs exactly one of these ta
 | `reference-check` | `python3 tools/reference/make_history.py --check` and `python3 tools/reference/reference.py --check` | `reference-check` | PR |
 | `spec-check` | `python3 tools/speccheck/speccheck.py --mermaid` (feature list against its schema, anchors and links, endpoint and field coverage, the dependency graph, `reference.py --check`, token table, Mermaid rendering with mermaid-cli 12.2.0) | `spec-check` | PR |
 | `lint-go` | `golangci-lint run` (pinned v2.16.0) | `lint-go` | PR |
-| `lint-fe` | `eslint .` in `frontend/` (TS, Vue templates, a11y, no `.only`) | `lint-fe` | PR |
-| `lint-css` | `stylelint "src/styles/**/*.css"` and `node tools/check-styles.mjs` | `lint-css` | PR |
+| `lint-fe` | `eslint .` in `frontend/` (TS, Vue templates, a11y, no `.only`), then `npx steiger ./src` (Feature-Sliced Design structure and imports, ADR-0019) | `lint-fe` | PR |
+| `lint-css` | `stylelint "src/**/*.{css,vue}"` and `node tools/check-styles.mjs` (component styles, ADR-0020) | `lint-css` | PR |
 | `lint-sh` | `shellcheck --severity=style install.sh deploy/**/*.sh` and `actionlint` | `lint-sh` | PR |
 | `lint` | `lint-go lint-fe lint-css lint-sh` | none (aggregate) | local |
 | `format` | `gofumpt -w`, `prettier --write` | none | local |

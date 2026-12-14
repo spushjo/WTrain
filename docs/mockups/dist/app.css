@@ -1072,19 +1072,6 @@
     font-weight: var(--font-weight-regular);
     color: var(--wt-muted);
   }
-  .since-list__item--next .since-list__name::after {
-    margin-left: calc(var(--spacing) * 2);
-    border-radius: var(--radius-sm);
-    background-color: var(--wt-accent-wash);
-    padding-inline: calc(var(--spacing) * 1.5);
-    padding-block: calc(var(--spacing) * 0.5);
-    font-size: var(--text-xs);
-    line-height: var(--tw-leading, var(--text-xs--line-height));
-    --tw-font-weight: var(--font-weight-bold);
-    font-weight: var(--font-weight-bold);
-    color: var(--wt-accent-strong);
-    content: "next";
-  }
   .stat {
     display: flex;
     flex-direction: column;

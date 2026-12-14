@@ -75,7 +75,7 @@ Fixing the second gap added a `speccheck` rule: a feature that uses an endpoint 
 
 | Item | Feature | Gap | Default to follow |
 | --- | --- | --- | --- |
-| R3-7 | F-031 | A "reactive status" in `src/lib`, which may not import Vue. | `createOutbox({dbName, fetch})` plus a default instance with `subscribe()` and `getStatus()`; a Pinia store wraps it. |
+| R3-7 | F-031 | A "reactive status" in `src/shared/api/outbox.ts`, which may not import Vue. | `createOutbox({dbName, fetch})` plus a default instance with `subscribe()` and `getStatus()`; a Pinia store wraps it. |
 | R3-8 | F-031 | Failure styling. | Add `connection-banner--failed`, `set-list__item--failed` (negative token) and `set-list__action` to 05's block table in the same pull request. |
 | R3-9 | F-031 | Copy for the re-login banner of ADR-0007. | Key `sync.reauth`: "Signed out — log in again to sync {n} sets. Nothing is lost.", linking to `login?next=`. |
 | R3-10 | F-031 | When "Syncing" shows. | Only while replaying after an offline period or a network error, never after an ordinary online write. |
@@ -84,7 +84,7 @@ Fixing the second gap added a `speccheck` rule: a feature that uses an endpoint 
 | R3-13 | F-032 | Manifest theme colour without a raw colour outside `tokens.css`. | `vite.config.ts` reads the light `--wt-accent` from `tokens.css` at build time. |
 | R3-14 | F-032 | App icons. | One SVG source (accent square, "W" in Barlow Condensed) and committed 192 and 512 px PNGs. |
 | R3-15 | F-032 | Workbox packages. | Pin `workbox-precaching`, `workbox-routing`, `workbox-strategies`, `workbox-core` and `workbox-window` at one exact version and list them in 06, "Pinned versions". |
-| R3-16 | F-032 | Where `routes.test.ts` runs. | Route matching is a pure function in `src/sw/routes.ts`; add `src/sw` to the Vitest `unit` project. |
+| R3-16 | F-032 | Where `routes.test.ts` runs. | Route matching is a pure function in `src/app/sw/routes.ts`; `app/sw` is in the Vitest `unit` project (07-testing-strategy.md). |
 | R3-17 | F-032 | Cache keys. | The service worker matches by path pattern; the client omits `as_of` on cached reads; the navigation fallback excludes `api/` and `healthz`. |
 | R3-18 | F-032 | Copy for the login screen's offline message. | `login.offline`: "You're offline. Connect to the internet to log in." |
 | R3-19 | F-032 | Registration and updates. | `injectRegister: null`; register from `main.ts` through `workbox-window` with `scope: basePath`; send skip-waiting only with no active workout and off the `log` route. |
@@ -123,8 +123,8 @@ Round 4 confirmed the round 3 fixes and found blocking gaps. Those in the spec a
 | R4-14 | F-008 | Throttle details. | Failures per username and per client IP in a sliding 15-minute window, checked before the password, cleared by a successful login; `Retry-After` in whole seconds. |
 | R4-15 | F-008 | Test package for `auth_test.go` and `scope_test.go`. | External test package `middleware_test` for both, distinct top-level test names per file. |
 | R4-16 | F-008 | Login screen block and browser proof. | Block `login` (`__panel`, `__brand`) added to 05 under F-008; keys `login.show_password`, `login.hide_password`; `frontend/e2e/login.spec.ts` covers redirect, wrong credentials and return to `next` (in-app paths only). |
-| R4-17 | F-008 | Frontend plumbing. | F-008 creates `src/api/client.ts` (CSRF header from `Me`), the TanStack Query setup and the router guard. |
-| R4-26 | F-032 | The exercise definition on an offline Log screen. | If `LogView` reads `GET /api/v1/exercises/{id}`, add it to ADR-0007's cached list in F-032's pull request. |
+| R4-17 | F-008 | Frontend plumbing. | F-008 creates `src/shared/api/client.ts` (CSRF header from `Me`), the TanStack Query setup and the router guard. |
+| R4-26 | F-032 | The exercise definition on an offline Log screen. | If `LogPage` reads `GET /api/v1/exercises/{id}`, add it to ADR-0007's cached list in F-032's pull request. |
 | R4-27 | F-032 | TanStack Query pauses offline queries by default. | `networkMode: 'offlineFirst'`; a network error renders `common.offline_uncached`. |
 | R4-28 | F-032 | MIME type of the manifest. | The SPA handler serves `.webmanifest` as `application/manifest+json`. |
 | R4-29 | tooling | `speccheck` matches endpoints only, so a criterion can still name a screen its dependencies lack. | Reviewers check screen names against 05's route table and its feature column. |
