@@ -9,9 +9,17 @@ import (
 	"github.com/spushjo/wtrain/internal/web/apitypes"
 )
 
-// Error is an API error with its HTTP status and envelope code.
+// Statuses is the code→status table of 04-api.md, "Error envelope". Each code also
+// needs its api.error.<code> key in en-US.json (i18n.TestErrorKeysExist).
+var Statuses = map[string]int{
+	"bad_request":       http.StatusBadRequest,
+	"validation_failed": http.StatusBadRequest,
+	"not_found":         http.StatusNotFound,
+	"unavailable":       http.StatusServiceUnavailable,
+}
+
+// Error is an API error; its HTTP status comes from Statuses.
 type Error struct {
-	Status  int
 	Code    string
 	Message string
 	Fields  []apitypes.FieldError
@@ -20,18 +28,18 @@ type Error struct {
 func (e *Error) Error() string { return e.Code + ": " + e.Message }
 
 var (
-	NotFound    = &Error{Status: http.StatusNotFound, Code: "not_found", Message: "No such route or resource."}
-	Unavailable = &Error{Status: http.StatusServiceUnavailable, Code: "unavailable", Message: "The database is not reachable."}
+	NotFound    = &Error{Code: "not_found", Message: "No such route or resource."}
+	Unavailable = &Error{Code: "unavailable", Message: "The database is not reachable."}
 )
 
 // BadRequest is a body or parameter that cannot be read at all.
 func BadRequest(message string) *Error {
-	return &Error{Status: http.StatusBadRequest, Code: "bad_request", Message: message}
+	return &Error{Code: "bad_request", Message: message}
 }
 
 // Validation names the request fields that break the shape or its constraints.
 func Validation(fields ...apitypes.FieldError) *Error {
-	return &Error{Status: http.StatusBadRequest, Code: "validation_failed", Message: "Some request fields are invalid.", Fields: fields}
+	return &Error{Code: "validation_failed", Message: "Some request fields are invalid.", Fields: fields}
 }
 
 type envelope struct {
@@ -52,7 +60,7 @@ func Write(c *gin.Context, e *Error) {
 	if fields == nil {
 		fields = []apitypes.FieldError{}
 	}
-	c.AbortWithStatusJSON(e.Status, envelope{body{
+	c.AbortWithStatusJSON(Statuses[e.Code], envelope{body{
 		Code:       e.Code,
 		Message:    e.Message,
 		MessageKey: "api.error." + e.Code,

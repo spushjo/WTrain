@@ -7,7 +7,7 @@ test("serves the shell at the base path", async ({ page }) => {
   await expect(page).toHaveTitle("WTrain");
   await expect(
     page.getByRole("heading", { level: 1, name: "WTrain" }),
-    "the Vue app did not render its heading: the binary serves the placeholder or the assets failed to load",
+    "the Vue app did not render its translated heading: the binary serves the placeholder, the assets failed to load or en-US.json was not loaded",
   ).toBeVisible();
   await checkA11y(page);
 });

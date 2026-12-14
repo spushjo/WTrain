@@ -17,6 +17,10 @@ export default defineConfig([
   {
     files: ["**/*.vue"],
     languageOptions: { parserOptions: { parser: tseslint.parser } },
+    rules: {
+      // Every user-visible string is a t() key in en-US.json (F-007); the stepper's minus sign is a glyph.
+      "vue/no-bare-strings-in-template": ["error", { allowlist: ["−", "+"] }],
+    },
   },
   {
     rules: {

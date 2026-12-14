@@ -18,6 +18,7 @@ export default mergeConfig(
             include: [
               "src/**/{lib,model,api}/**/*.test.ts",
               "src/app/sw/**/*.test.ts",
+              "src/shared/i18n/*.test.ts",
               "src/shared/ui/*.test.ts",
               "tools/**/*.test.ts",
             ],

@@ -456,7 +456,7 @@
         "docs/spec/04-api.md#error-envelope",
         "docs/spec/06-architecture.md#frontend-slices"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "F-008",
