@@ -7,11 +7,23 @@ VERSION ?= dev
 COMMIT ?= $(shell git rev-parse --short HEAD 2>/dev/null)
 GOLANGCI_LINT := go run github.com/golangci/golangci-lint/v2/cmd/golangci-lint@v2.16.0
 GOFUMPT := go run mvdan.cc/gofumpt@v0.12.0
+ACTIONLINT := go run github.com/rhysd/actionlint/cmd/actionlint@v1.7.12
+GOVULNCHECK := go run golang.org/x/vuln/cmd/govulncheck@v1.11.0
+GO_BUILD_FLAGS = -trimpath -ldflags "-s -w -X main.version=$(VERSION) -X main.commit=$(COMMIT)"
 DIST := internal/web/dist
 # bin/wtrain.exe on Windows, where a file without .exe cannot be started.
-BIN := bin/wtrain$(shell go env GOEXE)
+BIN = bin/wtrain$(shell go env GOEXE)
+SH_FILES := $(shell git ls-files 'install.sh' 'deploy/*.sh' 'frontend/.husky/*')
+RELEASE_PLATFORMS := linux/amd64 linux/arm64 linux/armv7 darwin/amd64 darwin/arm64 windows/amd64
 
-.PHONY: help deps dist-stub dev build-fe build test-go migration-test lint-go lint-fe format format-check typecheck e2e reference-check spec-check verify
+# Runs every Fuzz* target of every package for $(1).
+fuzz-all = for pkg in $$(go list ./...); do \
+		for fn in $$(go test -list '^Fuzz' $$pkg | grep '^Fuzz'); do \
+			go test -run '^$$' -fuzz "^$$fn$$" -fuzztime $(1) $$pkg || exit 1; \
+		done; \
+	done
+
+.PHONY: help deps dist-stub dev build-fe build test-go race fuzz-smoke fuzz-long migration-test lint-go lint-fe lint-sh format format-check typecheck e2e reference-check spec-check verify vulncheck audit-fe release-artifacts docker
 
 help: ## List the targets
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*## "} {printf "  %-16s %s\n", $$1, $$2}'
@@ -34,10 +46,19 @@ build-fe: ## Vite build of frontend/ into internal/web/dist
 	cd frontend && npm run build
 
 build: build-fe ## Build the frontend, then bin/wtrain with CGO_ENABLED=0
-	CGO_ENABLED=0 go build -trimpath -ldflags "-s -w -X main.version=$(VERSION) -X main.commit=$(COMMIT)" -o $(BIN) .
+	CGO_ENABLED=0 go build $(GO_BUILD_FLAGS) -o $(BIN) .
 
 test-go: dist-stub ## Go tests in random order
 	go test -shuffle=on -count=1 ./...
+
+race: dist-stub ## Go tests with the race detector (needs gcc)
+	CGO_ENABLED=1 go test -race -shuffle=on -count=1 ./...
+
+fuzz-smoke: dist-stub ## Each Fuzz* target for 20 s
+	@$(call fuzz-all,20s)
+
+fuzz-long: dist-stub ## Each Fuzz* target for 10 min
+	@$(call fuzz-all,10m)
 
 migration-test: dist-stub ## Migration upgrade tests from an empty database and every testdata/migrations/v*.db
 	go test -count=1 -run TestUpgrade ./internal/database/migrations/
@@ -47,6 +68,10 @@ lint-go: dist-stub ## golangci-lint v2.16.0
 
 lint-fe: ## ESLint, then Steiger (Feature-Sliced Design, ADR-0019)
 	cd frontend && npm run lint
+
+lint-sh: ## shellcheck over the shell scripts and hooks, then actionlint over the workflows
+	shellcheck --severity=style $(SH_FILES)
+	$(ACTIONLINT)
 
 format: ## Rewrite Go with gofumpt and the frontend with Prettier
 	$(GOFUMPT) -w .
@@ -69,4 +94,31 @@ reference-check: ## The fixture and reference.json match their scripts
 spec-check: ## Scripted checks of the spec package, Mermaid included
 	$(PYTHON) tools/speccheck/speccheck.py --mermaid
 
-verify: reference-check spec-check lint-go lint-fe format-check typecheck test-go build e2e ## The gate before every push meant for review
+verify: reference-check spec-check lint-go lint-fe lint-sh format-check typecheck test-go build e2e ## The gate before every push meant for review
+
+vulncheck: dist-stub ## govulncheck v1.11.0 over the Go code
+	$(GOVULNCHECK) ./...
+
+audit-fe: ## npm audit of the frontend's runtime packages
+	cd frontend && npm audit --omit=dev --audit-level=high
+
+release-artifacts: build-fe ## Release archives and SHA256SUMS in bin/release (VERSION=v1.2.3)
+	rm -rf bin/release
+	@set -e; for p in $(RELEASE_PLATFORMS); do \
+		os=$${p%/*}; arch=$${p#*/}; goarch=$$arch; goarm=; exe=wtrain; \
+		if [ "$$arch" = armv7 ]; then goarch=arm; goarm=7; fi; \
+		if [ "$$os" = windows ]; then exe=wtrain.exe; fi; \
+		name=wtrain_$(VERSION:v%=%)_$${os}_$$arch; \
+		echo "$$name"; \
+		CGO_ENABLED=0 GOOS=$$os GOARCH=$$goarch GOARM=$$goarm go build $(GO_BUILD_FLAGS) -o bin/release/$$name/$$exe .; \
+		if [ "$$os" = windows ]; then \
+			(cd bin/release/$$name && $(PYTHON) -m zipfile -c ../$$name.zip $$exe); \
+		else \
+			tar -czf bin/release/$$name.tar.gz -C bin/release/$$name $$exe; \
+		fi; \
+		rm bin/release/$$name/$$exe; rmdir bin/release/$$name; \
+	done
+	cd bin/release && sha256sum *.tar.gz *.zip > SHA256SUMS
+
+docker: ## docker build for the current platform
+	docker build --build-arg VERSION=$(VERSION) --build-arg COMMIT=$(COMMIT) -t wtrain:$(VERSION) .
