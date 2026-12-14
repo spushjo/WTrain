@@ -402,6 +402,13 @@ def check_mermaid() -> None:
         conf = {"args": ["--no-sandbox"]}
         if exe:
             conf["executablePath"] = exe
+        else:
+            # Rendering skips Puppeteer's download, so fetch its browser here; a cached one makes this a no-op.
+            r = subprocess.run([npx, "--yes", "-p", MERMAID_CLI, "puppeteer", "browsers", "install", "chrome-headless-shell"],
+                               capture_output=True, text=True, timeout=600)
+            if r.returncode != 0:
+                fail("mermaid", f"cannot install Puppeteer's chrome-headless-shell: {(r.stderr or r.stdout).strip().splitlines()[-1:]}")
+                return
         cfg.write_text(json.dumps(conf))
         for name, src in blocks:
             inp, out = Path(tmp) / "in.mmd", Path(tmp) / "out.svg"
