@@ -195,3 +195,69 @@ func TestChangePassword(t *testing.T) {
 		}
 	})
 }
+
+func TestSessions(t *testing.T) {
+	t.Run("revoke_other_session", func(t *testing.T) {
+		s := webtest.New(t)
+		login := func(userAgent string) *http.Cookie {
+			req := loginRequest(s.Password)
+			req.Header.Set("User-Agent", userAgent)
+			rec := s.Do(req)
+			for _, c := range rec.Result().Cookies() {
+				if c.Name == "wtrain_session" {
+					return c
+				}
+			}
+			t.Fatalf("login as %s set no cookie: %d %s", userAgent, rec.Code, rec.Body)
+			return nil
+		}
+		phone := login("Mozilla/5.0 (iPhone)")
+		s.Clock.Advance(time.Hour)
+		laptopReq := loginRequest(s.Password)
+		laptopReq.Header.Set("User-Agent", "Mozilla/5.0 (X11; Linux)")
+		laptopRec := s.Do(laptopReq)
+		laptop := laptopRec.Result().Cookies()[0]
+		csrf := webtest.CSRFToken(t, laptopRec)
+
+		req := webtest.Request(http.MethodGet, "api/v1/auth/sessions", "")
+		req.AddCookie(laptop)
+		rec := s.Do(req)
+		var list struct {
+			Items []struct {
+				ID         string `json:"id"`
+				UserAgent  string `json:"user_agent"`
+				Current    bool   `json:"current"`
+				LastSeenAt string `json:"last_seen_at"`
+			}
+		}
+		if err := json.Unmarshal(rec.Body.Bytes(), &list); rec.Code != http.StatusOK || err != nil || len(list.Items) != 2 {
+			t.Fatalf("GET sessions answered %d (err %v): %s, want both sessions", rec.Code, err, rec.Body)
+		}
+		got := list.Items
+		if got[0].UserAgent != "Mozilla/5.0 (X11; Linux)" || !got[0].Current || got[0].LastSeenAt != "2026-12-13T09:20:00.000Z" ||
+			got[1].UserAgent != "Mozilla/5.0 (iPhone)" || got[1].Current {
+			t.Fatalf("sessions are %+v, want the laptop marked current, then the phone", got)
+		}
+
+		if rec := s.As(laptop, csrf, webtest.Request(http.MethodDelete, "api/v1/auth/sessions/"+got[1].ID, "")); rec.Code != http.StatusNoContent {
+			t.Fatalf("DELETE the phone's session answered %d %s, want 204", rec.Code, webtest.ErrorCode(rec))
+		}
+		for name, cookie := range map[string]*http.Cookie{"revoked phone": phone, "laptop": laptop} {
+			req := webtest.Request(http.MethodGet, "api/v1/auth/me", "")
+			req.AddCookie(cookie)
+			want := map[string]int{"revoked phone": http.StatusUnauthorized, "laptop": http.StatusOK}[name]
+			if rec := s.Do(req); rec.Code != want {
+				t.Errorf("the %s session got %d from GET me, want %d", name, rec.Code, want)
+			}
+		}
+	})
+
+	t.Run("unknown_session_is_404", func(t *testing.T) {
+		s := webtest.New(t)
+		cookie, csrf := s.Login(t)
+		rec := s.As(cookie, csrf, webtest.Request(http.MethodDelete, "api/v1/auth/sessions/019a0f3d-0000-7000-8000-00000000ffff", ""))
+		if rec.Code != http.StatusNotFound || webtest.ErrorCode(rec) != "not_found" {
+			t.Errorf("DELETE of an unknown session answered %d %s, want 404 not_found", rec.Code, webtest.ErrorCode(rec))
+		}
+	})
+}

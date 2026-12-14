@@ -65,6 +65,37 @@ func ChangePassword(auth *authsvc.Service) gin.HandlerFunc {
 	}
 }
 
+// ListSessions answers GET /api/v1/auth/sessions, marking the session that asks.
+func ListSessions(auth *authsvc.Service) gin.HandlerFunc {
+	return func(c *gin.Context) {
+		session := middleware.SessionOf(c)
+		list, err := auth.ListSessions(c.Request.Context(), session.UserID)
+		if err != nil {
+			apierr.Write(c, err)
+			return
+		}
+		items := make([]apitypes.AuthSession, 0, len(list))
+		for _, s := range list {
+			items = append(items, apitypes.AuthSession{
+				ID: s.ID, CreatedAt: apitypes.Instant(s.CreatedAtMs), LastSeenAt: apitypes.Instant(s.LastSeenAtMs),
+				ExpiresAt: apitypes.Instant(s.ExpiresAtMs), UserAgent: s.UserAgent, Current: s.ID == session.ID,
+			})
+		}
+		c.JSON(http.StatusOK, apitypes.AuthSessionList{Items: items})
+	}
+}
+
+// RevokeSession answers DELETE /api/v1/auth/sessions/{id}: that session's next request gets 401.
+func RevokeSession(auth *authsvc.Service) gin.HandlerFunc {
+	return func(c *gin.Context) {
+		if err := auth.RevokeSession(c.Request.Context(), middleware.SessionOf(c).UserID, c.Param("id")); err != nil {
+			apierr.Write(c, err)
+			return
+		}
+		c.Status(http.StatusNoContent)
+	}
+}
+
 func meBody(me authsvc.Me) apitypes.Me {
 	return apitypes.Me{
 		User:               profileBody(me.User),

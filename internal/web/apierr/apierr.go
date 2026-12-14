@@ -18,8 +18,11 @@ var Statuses = map[string]int{
 	"validation_failed":   http.StatusBadRequest,
 	"unauthenticated":     http.StatusUnauthorized,
 	"invalid_credentials": http.StatusUnauthorized,
+	"forbidden":           http.StatusForbidden,
 	"csrf_failed":         http.StatusForbidden,
+	"session_required":    http.StatusForbidden,
 	"not_found":           http.StatusNotFound,
+	"conflict":            http.StatusConflict,
 	"rate_limited":        http.StatusTooManyRequests,
 	"internal":            http.StatusInternalServerError,
 	"unavailable":         http.StatusServiceUnavailable,
@@ -37,7 +40,9 @@ func (e *Error) Error() string { return e.Code + ": " + e.Message }
 var (
 	Unauthenticated    = &Error{Code: "unauthenticated", Message: "No valid session or token."}
 	InvalidCredentials = &Error{Code: "invalid_credentials", Message: "That username and password don't match."}
+	Forbidden          = &Error{Code: "forbidden", Message: "The API token lacks the scope this endpoint requires."}
 	CSRFFailed         = &Error{Code: "csrf_failed", Message: "The X-CSRF-Token header is missing or does not match the session."}
+	SessionRequired    = &Error{Code: "session_required", Message: "This endpoint needs a browser session; API tokens are refused."}
 	NotFound           = &Error{Code: "not_found", Message: "No such route or resource."}
 	RateLimited        = &Error{Code: "rate_limited", Message: "Too many failed logins; wait before trying again."}
 	Internal           = &Error{Code: "internal", Message: "Something went wrong; the server log has the details."}
@@ -52,6 +57,11 @@ func BadRequest(message string) *Error {
 // Validation names the request fields that break the shape or its constraints.
 func Validation(fields ...apitypes.FieldError) *Error {
 	return &Error{Code: "validation_failed", Message: "Some request fields are invalid.", Fields: fields}
+}
+
+// Conflict names the request fields that clash with a uniqueness or state rule.
+func Conflict(fields ...apitypes.FieldError) *Error {
+	return &Error{Code: "conflict", Message: "The request clashes with existing data.", Fields: fields}
 }
 
 // Write answers the request with err's status and envelope and stops the handler chain.

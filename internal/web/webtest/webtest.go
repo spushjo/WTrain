@@ -17,6 +17,7 @@ import (
 	"github.com/spushjo/wtrain/internal/database/dbtest"
 	"github.com/spushjo/wtrain/internal/service/authsvc"
 	"github.com/spushjo/wtrain/internal/service/profilesvc"
+	"github.com/spushjo/wtrain/internal/service/tokensvc"
 	"github.com/spushjo/wtrain/internal/web"
 	"github.com/spushjo/wtrain/internal/web/middleware"
 )
@@ -69,6 +70,7 @@ func New(t *testing.T, configure ...func(*web.Options)) *Server {
 		SchemaVersion: func(context.Context) (int, error) { return 1, nil },
 		Auth:          auth,
 		Profiles:      profilesvc.New(db, clock.Now),
+		Tokens:        tokensvc.New(db, clock.Now),
 		Throttle:      middleware.NewLoginThrottle(clock.Now),
 		CookieSecure:  "auto",
 	}
@@ -167,4 +169,24 @@ func ErrorCode(rec *httptest.ResponseRecorder) string {
 		return "(no envelope: " + rec.Body.String() + ")"
 	}
 	return env.Error.Code
+}
+
+// Token creates an API token through the API with the session and returns its plaintext.
+func (s *Server) Token(t *testing.T, cookie *http.Cookie, csrf, name string, scopes ...string) string {
+	t.Helper()
+	body, _ := json.Marshal(map[string]any{"name": name, "scopes": scopes, "expires_at": nil})
+	rec := s.As(cookie, csrf, Request(http.MethodPost, "api/v1/tokens", string(body)))
+	var created struct {
+		Token string `json:"token"`
+	}
+	if err := json.Unmarshal(rec.Body.Bytes(), &created); rec.Code != http.StatusCreated || err != nil || created.Token == "" {
+		t.Fatalf("creating token %s answered %d: %s", name, rec.Code, rec.Body)
+	}
+	return created.Token
+}
+
+// Bearer sends req with an API token and no cookie.
+func (s *Server) Bearer(token string, req *http.Request) *httptest.ResponseRecorder {
+	req.Header.Set("Authorization", "Bearer "+token)
+	return s.Do(req)
 }

@@ -12,6 +12,8 @@ import (
 
 	"github.com/spushjo/wtrain/internal/database"
 	"github.com/spushjo/wtrain/internal/database/migrations"
+	"github.com/spushjo/wtrain/internal/database/model"
+	"github.com/spushjo/wtrain/internal/uuidv7"
 )
 
 var template = sync.OnceValues(func() ([]byte, error) {
@@ -56,4 +58,18 @@ func InitDB(t *testing.T) *gorm.DB {
 		t.Fatalf("wrap the test database in GORM: %v", err)
 	}
 	return gdb
+}
+
+// CreateUser adds a user with an unusable password, for tests that need another owner's rows (I-01).
+func CreateUser(t *testing.T, db *gorm.DB, username string) string {
+	t.Helper()
+	id := uuidv7.New()
+	err := db.Create(&model.User{
+		ID: id, Username: username, PasswordHash: "$argon2id$unused", TimeZone: "UTC", UnitSystem: "metric",
+		Locale: "en-US", Theme: "system", CreatedAtMs: 1, UpdatedAtMs: 1,
+	}).Error
+	if err != nil {
+		t.Fatalf("create user %s: %v", username, err)
+	}
+	return id
 }

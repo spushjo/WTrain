@@ -4,6 +4,7 @@ import (
 	"crypto/subtle"
 	"net"
 	"net/http"
+	"strings"
 	"time"
 
 	"github.com/gin-gonic/gin"
@@ -15,7 +16,7 @@ import (
 const (
 	// SessionCookie is the browser session's cookie (04-api.md, "Authentication and scopes").
 	SessionCookie = "wtrain_session"
-	sessionKey    = "wtrain.session"
+	principalKey  = "wtrain.principal"
 )
 
 // Cookies sets and clears the session cookie under the base path.
@@ -78,38 +79,66 @@ func (k Cookies) secure(r *http.Request) bool {
 	return false
 }
 
-// Authenticate admits a request with a live session cookie and slides its expiry.
-// API tokens arrive with F-010; until then a bearer token, which outranks the cookie, is refused.
+// Authenticate admits a request with a live API token or session cookie; a bearer token outranks the cookie
+// (04-api.md, "Authentication and scopes"). A session's use slides its expiry.
 func Authenticate(auth *authsvc.Service, cookies Cookies) gin.HandlerFunc {
 	return func(c *gin.Context) {
-		token, err := c.Cookie(SessionCookie)
-		if c.GetHeader("Authorization") != "" || err != nil {
+		if header := c.GetHeader("Authorization"); header != "" {
+			bearer, ok := strings.CutPrefix(header, "Bearer ")
+			if !ok {
+				apierr.Write(c, apierr.Unauthenticated)
+				return
+			}
+			token, err := auth.AuthenticateToken(c.Request.Context(), bearer)
+			if err != nil {
+				apierr.Write(c, err)
+				return
+			}
+			c.Set(principalKey, Principal{UserID: token.UserID, Scopes: token.Scopes})
+			return
+		}
+		cookie, err := c.Cookie(SessionCookie)
+		if err != nil {
 			apierr.Write(c, apierr.Unauthenticated)
 			return
 		}
-		session, err := auth.Authenticate(c.Request.Context(), token)
+		session, err := auth.Authenticate(c.Request.Context(), cookie)
 		if err != nil {
 			apierr.Write(c, err)
 			return
 		}
 		if session.Renewed {
-			cookies.Set(c, token, session.ExpiresAt)
+			cookies.Set(c, cookie, session.ExpiresAt)
 		}
-		c.Set(sessionKey, session)
+		c.Set(principalKey, Principal{UserID: session.UserID, Session: &session})
 	}
 }
 
-// SessionOf is the session Authenticate admitted.
+// Principal is who a request acts for: a browser session, which has every scope, or an API token's scopes.
+type Principal struct {
+	UserID  string
+	Session *authsvc.Session
+	Scopes  []string
+}
+
+// PrincipalOf is the principal Authenticate admitted.
+func PrincipalOf(c *gin.Context) Principal {
+	return c.MustGet(principalKey).(Principal)
+}
+
+// SessionOf is the browser session of a route that RequireScope("session") guards.
 func SessionOf(c *gin.Context) authsvc.Session {
-	return c.MustGet(sessionKey).(authsvc.Session)
+	return *PrincipalOf(c).Session
 }
 
 // CSRF refuses a session request that may change state unless X-CSRF-Token matches the session's token.
+// A bearer token is not sent by the browser on its own, so it needs no CSRF header.
 func CSRF(c *gin.Context) {
-	if c.Request.Method == http.MethodGet || c.Request.Method == http.MethodHead {
+	session := PrincipalOf(c).Session
+	if session == nil || c.Request.Method == http.MethodGet || c.Request.Method == http.MethodHead {
 		return
 	}
-	want := SessionOf(c).CSRFToken
+	want := session.CSRFToken
 	if subtle.ConstantTimeCompare([]byte(c.GetHeader("X-CSRF-Token")), []byte(want)) != 1 {
 		apierr.Write(c, apierr.CSRFFailed)
 	}

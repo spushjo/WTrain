@@ -52,10 +52,49 @@ export interface ChangePasswordRequest {
   new_password: string;
 }
 
+export interface AuthSession {
+  id: string;
+  created_at: string;
+  last_seen_at: string;
+  expires_at: string;
+  user_agent: string;
+  current: boolean;
+}
+
+export interface AuthSessionList {
+  items: AuthSession[];
+}
+
 export interface ProfilePatch {
   time_zone?: string;
   unit_system?: string;
   locale?: string;
   theme?: string;
   setup_completed?: boolean;
+}
+
+export interface ApiToken {
+  id: string;
+  name: string;
+  token_prefix: string;
+  scopes: string[];
+  expires_at: string | null;
+  last_used_at: string | null;
+  created_at: string;
+  revoked_at: string | null;
+}
+
+export interface ApiTokenList {
+  items: ApiToken[];
+}
+
+export interface CreateTokenRequest {
+  name: string;
+  scopes: string[];
+  expires_at: string | null;
+}
+
+export interface CreatedToken {
+  api_token: ApiToken;
+  token: string;
 }

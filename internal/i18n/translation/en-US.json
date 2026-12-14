@@ -2,18 +2,24 @@
   "api": {
     "error": {
       "bad_request": "The server couldn't read that request.",
+      "conflict": "This clashes with something you already have.",
       "csrf_failed": "This page is out of date. Reload it and try again.",
+      "forbidden": "This API token isn't allowed to do that.",
       "internal": "Something went wrong on the server.",
       "invalid_credentials": "That username and password don't match.",
       "not_found": "This doesn't exist or has been removed.",
       "rate_limited": "Too many attempts. Wait a while and try again.",
+      "session_required": "Only a signed-in browser can do that, not an API token.",
       "unauthenticated": "Your session has ended. Log in again.",
       "unavailable": "The server can't reach its database right now.",
       "validation_failed": "Some fields need attention."
     },
     "field": {
       "invalid_format": "This value isn't valid.",
+      "not_unique": "This is already in use.",
+      "required": "This is required.",
       "same_as_current": "Choose a password different from your current one.",
+      "too_early": "Choose a time after {min}.",
       "too_long": "Use at most {max} characters.",
       "too_short": "Use at least {min} characters.",
       "unknown_field": "This field isn't recognised."

@@ -9,11 +9,13 @@ import (
 	"encoding/hex"
 	"errors"
 	"fmt"
+	"strings"
 	"time"
 
 	"gorm.io/gorm"
 
 	"github.com/spushjo/wtrain/internal/database/model"
+	"github.com/spushjo/wtrain/internal/service/tokensvc"
 	"github.com/spushjo/wtrain/internal/uuidv7"
 	"github.com/spushjo/wtrain/internal/web/apierr"
 	"github.com/spushjo/wtrain/internal/web/apitypes"
@@ -196,4 +198,48 @@ func (s *Service) ChangePassword(ctx context.Context, userID, sessionID, current
 		}
 		return tx.Where("user_id = ? AND id <> ?", userID, sessionID).Delete(&model.AuthSession{}).Error
 	})
+}
+
+// Token is an authenticated API token with the scopes it was created with.
+type Token struct {
+	ID, UserID string
+	Scopes     []string
+}
+
+// AuthenticateToken finds the live API token of a bearer value and records its use at most once a minute (R5-6).
+func (s *Service) AuthenticateToken(ctx context.Context, token string) (Token, error) {
+	var row model.APIToken
+	now := s.now().UnixMilli()
+	err := s.db.WithContext(ctx).
+		Where("token_sha256 = ? AND revoked_at_ms IS NULL AND (expires_at_ms IS NULL OR expires_at_ms > ?)", tokensvc.Hash(token), now).
+		Take(&row).Error
+	switch {
+	case errors.Is(err, gorm.ErrRecordNotFound):
+		return Token{}, apierr.Unauthenticated
+	case err != nil:
+		return Token{}, err
+	}
+	if row.LastUsedAtMs == nil || time.Duration(now-*row.LastUsedAtMs)*time.Millisecond > renewAfter {
+		if err := s.db.WithContext(ctx).Model(&row).Update("last_used_at_ms", now).Error; err != nil {
+			return Token{}, fmt.Errorf("record token use: %w", err)
+		}
+	}
+	return Token{ID: row.ID, UserID: row.UserID, Scopes: strings.Split(row.Scopes, ",")}, nil
+}
+
+// ListSessions is every live session of the user, most recently seen first.
+func (s *Service) ListSessions(ctx context.Context, userID string) ([]model.AuthSession, error) {
+	sessions := []model.AuthSession{}
+	err := s.db.WithContext(ctx).Where("user_id = ? AND expires_at_ms > ?", userID, s.now().UnixMilli()).
+		Order("last_seen_at_ms DESC, id DESC").Find(&sessions).Error
+	return sessions, err
+}
+
+// RevokeSession ends one session of the user.
+func (s *Service) RevokeSession(ctx context.Context, userID, id string) error {
+	res := s.db.WithContext(ctx).Where("user_id = ? AND id = ?", userID, id).Delete(&model.AuthSession{})
+	if res.Error == nil && res.RowsAffected == 0 {
+		return apierr.NotFound
+	}
+	return res.Error
 }

@@ -69,14 +69,15 @@ Every 4xx and 5xx response has this body, and nothing else:
 | 500 | `internal` | Anything unexpected; details only in the server log |
 | 503 | `unavailable` | Database not reachable (health only) |
 
-Field error codes. Every `fields[]` entry uses one of these codes; the frontend renders `api.field.<code>` with `params` (keys added to `en-US.json` by F-006, F-009 and F-017, each with the codes it first emits).
+Field error codes. Every `fields[]` entry uses one of these codes; the frontend renders `api.field.<code>` with `params` (keys added to `en-US.json` by F-006, F-009, F-010 and F-017, each with the codes it first emits).
 
 | `code` | `params` | en-US copy (`api.field.<code>`) | Emitted for |
 | --- | --- | --- | --- |
-| `required` | none | This is required. | A missing or null value that the dictionary or an invariant requires: `reps` on a reps exercise (I-06), `duration_ms` on a time exercise (I-07), `load_g` on an external-load exercise (I-08) |
+| `required` | none | This is required. | A missing, null or empty value that the dictionary or an invariant requires: `reps` on a reps exercise (I-06), `duration_ms` on a time exercise (I-07), `load_g` on an external-load exercise (I-08), a token's `name` and `scopes` (F-010) |
 | `must_be_null` | none | Leave this empty for this exercise. | A value that must be null: `reps` on a time exercise (I-07), `duration_ms` on a reps exercise (I-06) |
 | `side_mismatch` | `laterality` | Choose a side that matches how this exercise is done. | `side`: `none` on a unilateral exercise or anything but `none` on a bilateral one (I-05) |
 | `out_of_range` | `min`, `max` | Enter a value from {min} to {max}. | Numbers outside the dictionary range |
+| `too_early` | `min` | Choose a time after {min}. | An instant that must be later than `min`: a token's `expires_at` must be after now (F-010); `ended_at` before `started_at` (I-03, F-019) |
 | `too_short` | `min` | Use at least {min} characters. | Strings under their length minimum: `new_password` (F-009) |
 | `too_long` | `max` | Use at most {max} characters. | Strings over their length limit |
 | `same_as_current` | none | Choose a password different from your current one. | `new_password` equal to `current_password` (F-009) |
@@ -201,6 +202,7 @@ Each shape is a Go struct in `internal/web/apitypes` with `json` and `example` t
 | `ApiToken` | `id`, `name`, `token_prefix`, `scopes` (array), `expires_at`, `last_used_at`, `created_at`, `revoked_at` |
 | `CreateTokenRequest` | `name`, `scopes` (non-empty array), `expires_at` (instant or null) |
 | `CreatedToken` | `api_token` (`ApiToken`), `token` (plaintext, `wtr_…`) |
+| `ApiTokenList`, `AuthSessionList` | `items` (`ApiToken[]`, `AuthSession[]`) |
 | `Exercise` | `id`, `name`, `laterality`, `measure`, `load_mode`, `default_sets`, `default_rest_s`, `archived` (bool), `session_count`, `last_trained_local_date` (or null), `created_at`, `updated_at` |
 | `ExerciseCreate` | `name`, `laterality`, `measure`, `load_mode`, optional `default_sets`, `default_rest_s` |
 | `ExercisePatch` | optional `name`, `laterality`, `measure`, `load_mode`, `default_sets`, `default_rest_s`, `archived` |
