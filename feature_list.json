@@ -214,7 +214,7 @@
         "docs/spec/06-architecture.md#backup-and-restore",
         "docs/spec/07-testing-strategy.md#fixtures"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "F-004",
