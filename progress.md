@@ -19,7 +19,7 @@ Notes for the next session: <anything surprising: a flaky test, a gotcha, a tool
 
 ## 2026-12-14 Fix: speccheck baseline red on main: DONE
 
-Branch / PR: fix/speccheck-baseline / PR_LINK
+Branch / PR: fix/speccheck-baseline / https://github.com/spushjo/WTrain/compare/main...fix/speccheck-baseline
 Done: `python3 tools/speccheck/speccheck.py` passes on `main` again, so F-001 can start from a green baseline. F-001 was not started this session, because the routine forbids starting a feature on a red main.
 Tests: speccheck is the failing check: red seen on `main` (feature-mentions and adr-refs: this file named four removed feature ids and the withdrawn import ADR; `reference.py` crashing on `strftime('%-d')` on Windows), green after the fix; e2e: not applicable (no application code).
 Spec changes: none. The previous entry no longer names the removed feature ids or the withdrawn ADR number, and `tools/reference/reference.py` formats PR dates portably (its generated blocks are unchanged).
