@@ -231,7 +231,6 @@ func TestMigrate(t *testing.T) {
 				if err := os.Mkdir(backups, 0o500); err != nil {
 					t.Fatal(err)
 				}
-				t.Cleanup(func() { os.Chmod(backups, 0o700) })
 			}
 		}
 		for name, setUp := range unwritable {
