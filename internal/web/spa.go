@@ -28,9 +28,33 @@ func spaFallback(dist fs.FS, basePath string) (gin.HandlerFunc, error) {
 		case strings.HasPrefix(path, basePath+"api/"):
 			apierr.Write(c, apierr.NotFound)
 		case c.Request.Method == http.MethodGet || c.Request.Method == http.MethodHead:
+			if name := strings.TrimPrefix(path, basePath); isDistFile(dist, name) {
+				serveDistFile(c, dist, name)
+				return
+			}
+			c.Header("Cache-Control", "no-cache")
 			c.Data(http.StatusOK, "text/html; charset=utf-8", index)
 		default:
 			apierr.Write(c, apierr.NotFound)
 		}
 	}, nil
+}
+
+// isDistFile excludes index.html, which is only ever sent with the base path substituted.
+func isDistFile(dist fs.FS, name string) bool {
+	if name == "index.html" || !fs.ValidPath(name) {
+		return false
+	}
+	info, err := fs.Stat(dist, name)
+	return err == nil && info.Mode().IsRegular()
+}
+
+// serveDistFile caches Vite's content-hashed assets/ forever and revalidates the rest (06, "Request lifecycle").
+func serveDistFile(c *gin.Context, dist fs.FS, name string) {
+	if strings.HasPrefix(name, "assets/") {
+		c.Header("Cache-Control", "public, max-age=31536000, immutable")
+	} else {
+		c.Header("Cache-Control", "no-cache")
+	}
+	http.ServeFileFS(c.Writer, c.Request, dist, name)
 }

@@ -25,7 +25,7 @@ func spaHandler(t *testing.T) http.Handler {
 func TestSPA(t *testing.T) {
 	t.Run("serves_index_with_base_href", func(t *testing.T) {
 		h := spaHandler(t)
-		for _, path := range []string{testBase, testBase + "anything/deep"} {
+		for _, path := range []string{testBase, testBase + "anything/deep", testBase + "index.html"} {
 			rec := get(t, h, path)
 			body := rec.Body.String()
 			if rec.Code != http.StatusOK {
@@ -37,6 +37,35 @@ func TestSPA(t *testing.T) {
 			if ct := rec.Header().Get("Content-Type"); !strings.HasPrefix(ct, "text/html") {
 				t.Errorf("GET %s: Content-Type %q, want text/html", path, ct)
 			}
+		}
+	})
+
+	t.Run("hashed_assets_are_immutable", func(t *testing.T) {
+		h := spaHandler(t)
+		rec := get(t, h, testBase+"assets/index-B4x9Qz1a.js")
+		if rec.Code != http.StatusOK || rec.Body.String() != `console.log("wtrain")` {
+			t.Fatalf("GET the hashed script = %d %q, want 200 with the file from dist", rec.Code, rec.Body.String())
+		}
+		if cc := rec.Header().Get("Cache-Control"); cc != "public, max-age=31536000, immutable" {
+			t.Errorf("hashed asset Cache-Control = %q, want it cached for a year as immutable", cc)
+		}
+		if ct := rec.Header().Get("Content-Type"); !strings.HasPrefix(ct, "text/javascript") {
+			t.Errorf("hashed script Content-Type = %q, want text/javascript", ct)
+		}
+		for _, path := range []string{testBase, testBase + "index.html", testBase + "anything/deep"} {
+			if cc := get(t, h, path).Header().Get("Cache-Control"); cc != "no-cache" {
+				t.Errorf("GET %s: index.html Cache-Control = %q, want no-cache so a new release is picked up", path, cc)
+			}
+		}
+	})
+
+	t.Run("other_dist_files_are_no_cache", func(t *testing.T) {
+		rec := get(t, spaHandler(t), testBase+"favicon.svg")
+		if rec.Code != http.StatusOK || rec.Body.String() != `<svg xmlns="http://www.w3.org/2000/svg"/>` {
+			t.Fatalf("GET favicon.svg = %d %q, want 200 with the file from dist, not index.html", rec.Code, rec.Body.String())
+		}
+		if cc := rec.Header().Get("Cache-Control"); cc != "no-cache" {
+			t.Errorf("unhashed file Cache-Control = %q, want no-cache", cc)
 		}
 	})
 

@@ -16,7 +16,9 @@ import (
 const testBase = "/k3d9x2qv/"
 
 var testDist = fstest.MapFS{
-	"index.html": {Data: []byte(`<!doctype html><html><head><base href="/"><title>WTrain</title></head><body></body></html>`)},
+	"index.html":               {Data: []byte(`<!doctype html><html><head><base href="/"><title>WTrain</title></head><body></body></html>`)},
+	"assets/index-B4x9Qz1a.js": {Data: []byte(`console.log("wtrain")`)},
+	"favicon.svg":              {Data: []byte(`<svg xmlns="http://www.w3.org/2000/svg"/>`)},
 }
 
 // migratedDB is a real temp database at schema version 2.
