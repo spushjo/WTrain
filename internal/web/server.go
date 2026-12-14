@@ -33,7 +33,7 @@ func New(o Options) (http.Handler, error) {
 	gin.SetMode(gin.ReleaseMode)
 	engine := gin.New()
 	base := engine.Group(strings.TrimSuffix(o.BasePath, "/"))
-	for _, r := range routes(o) {
+	for _, r := range Routes(o) {
 		base.Handle(r.Method, r.Path, r.Handler)
 	}
 	engine.NoRoute(fallback)

@@ -14,6 +14,7 @@ DIST := internal/web/dist
 # bin/wtrain.exe on Windows, where a file without .exe cannot be started.
 BIN = bin/wtrain$(shell go env GOEXE)
 SH_FILES := $(shell git ls-files 'install.sh' 'deploy/*.sh' 'frontend/.husky/*')
+GENERATED := internal/web/openapi/openapi.json frontend/src/shared/api/generated/types.ts frontend/src/shared/api/generated/zod.ts
 RELEASE_PLATFORMS := linux/amd64 linux/arm64 linux/armv7 darwin/amd64 darwin/arm64 windows/amd64
 
 # Runs every Fuzz* target of every package for $(1).
@@ -23,7 +24,7 @@ fuzz-all = for pkg in $$(go list ./...); do \
 		done; \
 	done
 
-.PHONY: help deps dist-stub dev build-fe build build-storybook test test-go test-fe race fuzz-smoke fuzz-long migration-test lint lint-go lint-fe lint-css lint-sh format format-check typecheck e2e reference-check spec-check verify vulncheck audit-fe release-artifacts docker
+.PHONY: help deps dist-stub gen gen-check dev build-fe build build-storybook test test-go test-fe race fuzz-smoke fuzz-long migration-test lint lint-go lint-fe lint-css lint-sh format format-check typecheck e2e reference-check spec-check verify vulncheck audit-fe release-artifacts docker
 
 help: ## List the targets
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*## "} {printf "  %-16s %s\n", $$1, $$2}'
@@ -38,6 +39,13 @@ dist-stub: ## Placeholder frontend so go:embed compiles without a frontend build
 	@test -f $(DIST)/index.html || printf '%s\n' '<!doctype html>' '<html lang="en">' \
 		'<head><meta charset="utf-8"><base href="/"><title>WTrain</title></head>' \
 		'<body><p>WTrain: the frontend is not built yet (make build).</p></body>' '</html>' > $(DIST)/index.html
+
+gen: dist-stub ## OpenAPI document, TypeScript types and Zod schemas from the route registry (ADR-0015)
+	go run ./tools/openapigen
+
+gen-check: gen ## Fail with the diff if make gen changed or added a generated file
+	@git ls-files --error-unmatch $(GENERATED) > /dev/null
+	git diff --exit-code -- $(GENERATED)
 
 dev: dist-stub ## Go server on :8484 with WTRAIN_DEV=true and Vite on :5173 proxying /api and /healthz
 	trap 'kill 0' EXIT; WTRAIN_DEV=true go run . run & cd frontend && npm run dev
@@ -107,7 +115,7 @@ reference-check: ## The fixture and reference.json match their scripts
 spec-check: ## Scripted checks of the spec package, Mermaid included
 	$(PYTHON) tools/speccheck/speccheck.py --mermaid
 
-verify: reference-check spec-check lint format-check typecheck test build build-storybook e2e ## The gate before every push meant for review
+verify: gen-check reference-check spec-check lint format-check typecheck test build build-storybook e2e ## The gate before every push meant for review
 
 vulncheck: dist-stub ## govulncheck v1.11.0 over the Go code
 	$(GOVULNCHECK) ./...

@@ -167,7 +167,7 @@ func TestRouteRegistryContract(t *testing.T) {
 		if err != nil {
 			t.Fatal(err)
 		}
-		for _, v := range contractViolations(h.(*gin.Engine).Routes(), routes(o), endpointRows(string(api)), passingFeatures(t, features)) {
+		for _, v := range contractViolations(h.(*gin.Engine).Routes(), Routes(o), endpointRows(string(api)), passingFeatures(t, features)) {
 			t.Error(v)
 		}
 	})
