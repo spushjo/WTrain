@@ -267,7 +267,7 @@
         "docs/spec/08-git-and-ci.md#definition-of-done",
         "docs/spec/06-architecture.md#packaging-and-installation"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "F-005",
