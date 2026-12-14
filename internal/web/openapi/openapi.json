@@ -28,6 +28,16 @@
         "responses": {
           "200": {
             "description": "OK"
+          },
+          "default": {
+            "description": "Error envelope",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
           }
         }
       }
@@ -46,6 +56,16 @@
                 }
               }
             }
+          },
+          "default": {
+            "description": "Error envelope",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
           }
         }
       }
@@ -53,6 +73,87 @@
   },
   "components": {
     "schemas": {
+      "ErrorBody": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "examples": [
+              "validation_failed"
+            ]
+          },
+          "fields": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/FieldError"
+            }
+          },
+          "message": {
+            "type": "string",
+            "examples": [
+              "Some request fields are invalid."
+            ]
+          },
+          "message_key": {
+            "type": "string",
+            "examples": [
+              "api.error.validation_failed"
+            ]
+          },
+          "request_id": {
+            "type": "string",
+            "examples": [
+              "019a1b2c-3d4e-7f50-8a6b-7c8d9e0f1a2b"
+            ]
+          }
+        },
+        "required": [
+          "code",
+          "message",
+          "message_key",
+          "fields",
+          "request_id"
+        ]
+      },
+      "ErrorEnvelope": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "$ref": "#/components/schemas/ErrorBody"
+          }
+        },
+        "required": [
+          "error"
+        ]
+      },
+      "FieldError": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "examples": [
+              "out_of_range"
+            ]
+          },
+          "field": {
+            "type": "string",
+            "examples": [
+              "reps"
+            ]
+          },
+          "params": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "field",
+          "code",
+          "params"
+        ]
+      },
       "Health": {
         "type": "object",
         "properties": {

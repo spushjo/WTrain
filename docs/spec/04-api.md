@@ -44,14 +44,14 @@ Every 4xx and 5xx response has this body, and nothing else:
     "message": "Reps must be between 0 and 1000.",
     "message_key": "api.error.validation_failed",
     "fields": [
-      { "field": "reps", "code": "out_of_range", "params": { "min": 0, "max": 1000 } }
+      { "field": "reps", "code": "out_of_range", "params": { "min": "0", "max": "1000" } }
     ],
     "request_id": "019a1b2c-3d4e-7f50-8a6b-7c8d9e0f1a2b"
   }
 }
 ```
 
-`fields` is `[]` unless the error is about specific request fields. `message` is English for logs and API users; the frontend renders `message_key` and each `fields[].code` through vue-i18n (keys `api.error.*` and `api.field.*` in the shared translation file). `request_id` equals the `X-Request-ID` response header and appears in the server log line of that request.
+`fields` is `[]` unless the error is about specific request fields. `params` maps each parameter of the field code's copy to its value as a string (`{}` when the code has none), so the envelope is a generated shape like every other (`ErrorEnvelope`, `ErrorBody`, `FieldError`). `message` is English for logs and API users; the frontend renders `message_key` and each `fields[].code` through vue-i18n (keys `api.error.*` and `api.field.*` in the shared translation file). `request_id` equals the `X-Request-ID` response header and appears in the server log line of that request.
 
 | HTTP | `code` | When |
 | --- | --- | --- |
@@ -218,7 +218,9 @@ Each shape is a Go struct in `internal/web/apitypes` with `json` and `example` t
 | `InsightParams` | every field present, null when the kind does not use it: `exercise_id`, `exercise` (name), `days`, `last_value`, `count`, `items` (array of `{exercise_id, exercise, value, local_date}`), `last4_per_week`, `prev4_per_week`, `longest_gap_days`, `longest_gap_from`, `longest_gap_to` |
 | `ExerciseAnalytics` | `exercise` (`Exercise`), `series` (array of `{workout_id, local_date, value, is_pr}`), `skipped_sessions`, `prs` (M-02), `trend` (M-03: `shown`, `reliability`, `sessions`, `span_days`, `slope_per_week`, `p25_per_week`, `p75_per_week`, `relative_pct_per_week`), `plateau` (`status`, `since_local_date`), `gaps` (M-08 events and `aggregate` or null), `weekly` (M-05 for this exercise), `days_since`, `next_target` (`NextSession`) |
 | `FullExport` | see 02-export.md, "Export" |
-| `FieldError` | `field`, `code`, `params` |
+| `ErrorEnvelope` | `error` (`ErrorBody`) |
+| `ErrorBody` | `code`, `message`, `message_key`, `fields` (`FieldError[]`), `request_id` (see "Error envelope") |
+| `FieldError` | `field`, `code`, `params` (object of strings) |
 
 ## Keeping code, generated types and this document in sync
 

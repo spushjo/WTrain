@@ -42,25 +42,13 @@ func Validation(fields ...apitypes.FieldError) *Error {
 	return &Error{Code: "validation_failed", Message: "Some request fields are invalid.", Fields: fields}
 }
 
-type envelope struct {
-	Error body `json:"error"`
-}
-
-type body struct {
-	Code       string                `json:"code"`
-	Message    string                `json:"message"`
-	MessageKey string                `json:"message_key"`
-	Fields     []apitypes.FieldError `json:"fields"`
-	RequestID  string                `json:"request_id"`
-}
-
 // Write answers the request with e's status and envelope and stops the handler chain.
 func Write(c *gin.Context, e *Error) {
 	fields := e.Fields
 	if fields == nil {
 		fields = []apitypes.FieldError{}
 	}
-	c.AbortWithStatusJSON(Statuses[e.Code], envelope{body{
+	c.AbortWithStatusJSON(Statuses[e.Code], apitypes.ErrorEnvelope{Error: apitypes.ErrorBody{
 		Code:       e.Code,
 		Message:    e.Message,
 		MessageKey: "api.error." + e.Code,

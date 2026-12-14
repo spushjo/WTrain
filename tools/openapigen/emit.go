@@ -2,12 +2,16 @@ package main
 
 import (
 	"bytes"
+	"cmp"
 	"encoding/json"
 	"fmt"
+	"net/http"
 	"reflect"
+	"strconv"
 	"strings"
 
 	"github.com/spushjo/wtrain/internal/web"
+	"github.com/spushjo/wtrain/internal/web/apitypes"
 )
 
 type document struct {
@@ -82,6 +86,8 @@ func security(r web.Route) ([]map[string][]string, error) {
 		return []map[string][]string{}, nil
 	case web.ScopeRead:
 		return []map[string][]string{{"session": {}}, {"bearer": {string(r.Scope)}}}, nil
+	case web.ScopeSession:
+		return []map[string][]string{{"session": {}}}, nil
 	default:
 		return nil, fmt.Errorf("%s %s: scope %q has no OpenAPI security requirement", r.Method, r.Path, r.Scope)
 	}
@@ -108,12 +114,17 @@ func openAPI(routes []web.Route, shapes []shape) ([]byte, error) {
 		if err != nil {
 			return nil, err
 		}
-		op := operation{Summary: r.Summary, Security: sec, Responses: map[string]response{"200": {Description: "OK"}}}
+		status := cmp.Or(r.Status, http.StatusOK)
+		success := response{Description: http.StatusText(status)}
+		if r.Response != nil {
+			success.Content = jsonContent(r.Response)
+		}
+		op := operation{Summary: r.Summary, Security: sec, Responses: map[string]response{
+			strconv.Itoa(status): success,
+			"default":            {Description: "Error envelope", Content: jsonContent(apitypes.ErrorEnvelope{})},
+		}}
 		if r.Request != nil {
 			op.RequestBody = &body{Required: true, Content: jsonContent(r.Request)}
-		}
-		if r.Response != nil {
-			op.Responses["200"] = response{Description: "OK", Content: jsonContent(r.Response)}
 		}
 		if doc.Paths[r.Path] == nil {
 			doc.Paths[r.Path] = map[string]operation{}

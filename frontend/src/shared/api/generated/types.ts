@@ -6,3 +6,21 @@ export interface Health {
   schema_version: number;
   database: string;
 }
+
+export interface FieldError {
+  field: string;
+  code: string;
+  params: Record<string, string>;
+}
+
+export interface ErrorBody {
+  code: string;
+  message: string;
+  message_key: string;
+  fields: FieldError[];
+  request_id: string;
+}
+
+export interface ErrorEnvelope {
+  error: ErrorBody;
+}

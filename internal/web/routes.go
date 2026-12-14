@@ -13,11 +13,13 @@ import (
 type Scope string
 
 const (
-	ScopePublic Scope = "public"
-	ScopeRead   Scope = "read"
+	ScopePublic  Scope = "public"
+	ScopeRead    Scope = "read"
+	ScopeSession Scope = "session"
 )
 
 // Route is one entry of THE route registry (ADR-0015); Path is relative to the base path.
+// Status is the success status, 200 when zero.
 type Route struct {
 	Method   string
 	Path     string
@@ -25,6 +27,7 @@ type Route struct {
 	Handler  gin.HandlerFunc
 	Request  any
 	Response any
+	Status   int
 	Summary  string
 }
 

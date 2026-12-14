@@ -8,3 +8,21 @@ export const HealthSchema = z.object({
   schema_version: z.int(),
   database: z.string(),
 });
+
+export const FieldErrorSchema = z.object({
+  field: z.string(),
+  code: z.string(),
+  params: z.record(z.string(), z.string()),
+});
+
+export const ErrorBodySchema = z.object({
+  code: z.string(),
+  message: z.string(),
+  message_key: z.string(),
+  fields: z.array(FieldErrorSchema),
+  request_id: z.string(),
+});
+
+export const ErrorEnvelopeSchema = z.object({
+  error: ErrorBodySchema,
+});

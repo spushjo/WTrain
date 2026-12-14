@@ -89,6 +89,7 @@ func TestGenerate(t *testing.T) {
 	files, err := Generate([]web.Route{
 		route(web.ScopeRead, Sample{}, Inner{}),
 		{Method: http.MethodGet, Path: "/healthz", Scope: web.ScopePublic, Summary: "Health"},
+		{Method: http.MethodPost, Path: "/api/v1/auth/logout", Scope: web.ScopeSession, Status: http.StatusNoContent, Summary: "Log out"},
 	})
 	if err != nil {
 		t.Fatalf("generating from expressible types failed: %v", err)
@@ -170,6 +171,7 @@ export const SampleSchema = z.object({
 		for _, tc := range []struct{ path, method, want string }{
 			{"/api/v1/sample", "post", `[{"session":[]},{"bearer":["read"]}]`},
 			{"/healthz", "get", `[]`},
+			{"/api/v1/auth/logout", "post", `[{"session":[]}]`},
 		} {
 			var op struct{ Security json.RawMessage }
 			if err := json.Unmarshal(doc.Paths[tc.path][tc.method], &op); err != nil {
@@ -203,6 +205,59 @@ export const SampleSchema = z.object({
 		wantRequired := []string{"id", "reps", "load_g", "ratio", "archived", "tags", "inner", "last", "items", "params", "extra"}
 		if !reflect.DeepEqual(sample.Required, wantRequired) {
 			t.Errorf("Sample requires %v; every field is always present, so want %v", sample.Required, wantRequired)
+		}
+	})
+}
+
+func TestGenerateResponses(t *testing.T) {
+	files, err := Generate([]web.Route{
+		route(web.ScopeRead, nil, Inner{}),
+		{Method: http.MethodPost, Path: "/api/v1/auth/logout", Scope: web.ScopeSession, Status: http.StatusNoContent, Summary: "Log out"},
+	})
+	if err != nil {
+		t.Fatalf("generating failed: %v", err)
+	}
+	var doc struct {
+		Paths map[string]map[string]struct {
+			Responses map[string]json.RawMessage
+		}
+	}
+	if err := json.Unmarshal(files.OpenAPI, &doc); err != nil {
+		t.Fatalf("openapi.json is not JSON: %v", err)
+	}
+	envelope := `{"description":"Error envelope","content":{"application/json":{"schema":{"$ref":"#/components/schemas/ErrorEnvelope"}}}}`
+
+	t.Run("openapi_answers_with_each_route_status", func(t *testing.T) {
+		for _, tc := range []struct {
+			path, method string
+			want         map[string]string
+		}{
+			{"/api/v1/sample", "post", map[string]string{
+				"200":     `{"description":"OK","content":{"application/json":{"schema":{"$ref":"#/components/schemas/Inner"}}}}`,
+				"default": envelope,
+			}},
+			{"/api/v1/auth/logout", "post", map[string]string{"204": `{"description":"No Content"}`, "default": envelope}},
+		} {
+			got := map[string]string{}
+			for code, raw := range doc.Paths[tc.path][tc.method].Responses {
+				got[code] = compact(t, raw)
+			}
+			for code, raw := range tc.want {
+				tc.want[code] = compact(t, json.RawMessage(raw))
+			}
+			if !reflect.DeepEqual(got, tc.want) {
+				t.Errorf("%s %s responses are %v, want %v", tc.method, tc.path, got, tc.want)
+			}
+		}
+	})
+
+	t.Run("the_error_envelope_is_a_generated_shape", func(t *testing.T) {
+		want := `export const ErrorEnvelopeSchema = z.object({
+  error: ErrorBodySchema,
+});
+`
+		if !strings.Contains(string(files.Zod), want) || !strings.Contains(string(files.Zod), "export const FieldErrorSchema") {
+			t.Errorf("zod.ts lacks the envelope the client parses errors with\n%s", files.Zod)
 		}
 	})
 }
