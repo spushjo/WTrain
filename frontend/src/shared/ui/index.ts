@@ -1,6 +1,8 @@
 export { default as ActionBar } from "./action-bar/ActionBar.vue";
 export { default as AppBadge } from "./badge/AppBadge.vue";
 export { default as AppButton } from "./button/AppButton.vue";
+export { default as CheckboxGroup } from "./checkbox-group/CheckboxGroup.vue";
+export type { CheckboxOption } from "./checkbox-group/CheckboxGroup.vue";
 export { default as DataTable } from "./data-table/DataTable.vue";
 export type { DataTableColumn, DataTableRow } from "./data-table/DataTable.vue";
 export { default as PageHeader } from "./page-header/PageHeader.vue";
