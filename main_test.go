@@ -154,6 +154,27 @@ func TestRunCommand(t *testing.T) {
 		}
 	})
 
+	t.Run("healthz_is_503_when_the_database_file_is_unreadable", func(t *testing.T) {
+		env, dataDir := serverEnv(t)
+		s := startServer(t, env)
+		garbage := bytes.Repeat([]byte{0xAB}, 8192)
+		for _, name := range []string{"wtrain.db", "wtrain.db-wal"} {
+			if err := os.WriteFile(filepath.Join(dataDir, name), garbage, 0o600); err != nil {
+				t.Fatalf("damage %s under the running server: %v", name, err)
+			}
+		}
+		resp, err := http.Get("http://" + s.addr + testBase + "healthz")
+		if err != nil {
+			t.Fatalf("GET healthz: %v", err)
+		}
+		resp.Body.Close()
+		if resp.StatusCode != http.StatusServiceUnavailable {
+			t.Errorf("healthz with an unreadable database file = %d, want 503", resp.StatusCode)
+		}
+		s.stop()
+		<-s.done
+	})
+
 	t.Run("newer_schema_exits_4", func(t *testing.T) {
 		env, dataDir := serverEnv(t)
 		db, err := database.Open(dataDir)

@@ -154,7 +154,7 @@ func serve(ctx context.Context, cfg config.Config, db *sql.DB, log *slog.Logger)
 		BasePath:      cfg.BasePath,
 		Version:       buildVersion(),
 		Dist:          web.Dist(),
-		SchemaVersion: func(ctx context.Context) (int, error) { return database.SchemaVersion(ctx, db) },
+		SchemaVersion: func(ctx context.Context) (int, error) { return database.Probe(ctx, cfg.DataDir) },
 	})
 	if err != nil {
 		return err

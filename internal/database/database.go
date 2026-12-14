@@ -119,6 +119,17 @@ func apply(ctx context.Context, db *sql.DB, m Migration, binaryVersion string) e
 	return tx.Commit()
 }
 
+// Probe reads the schema version of <dataDir>/wtrain.db through a new connection: the pool
+// answers from its page cache, so only a fresh read notices a damaged or missing file.
+func Probe(ctx context.Context, dataDir string) (int, error) {
+	db, err := openReadOnly(filepath.Join(dataDir, "wtrain.db"))
+	if err != nil {
+		return 0, err
+	}
+	defer db.Close()
+	return SchemaVersion(ctx, db)
+}
+
 // SchemaVersion is the highest applied migration, 0 for none.
 func SchemaVersion(ctx context.Context, db *sql.DB) (int, error) {
 	var v int

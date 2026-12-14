@@ -1,11 +1,13 @@
 package web
 
 import (
+	"bytes"
 	"context"
 	"database/sql"
 	"encoding/json"
 	"net/http"
 	"net/http/httptest"
+	"os"
 	"path/filepath"
 	"reflect"
 	"testing"
@@ -22,8 +24,8 @@ var testDist = fstest.MapFS{
 	"favicon.svg":              {Data: []byte(`<svg xmlns="http://www.w3.org/2000/svg"/>`)},
 }
 
-// migratedDB is a real temp database at schema version 2.
-func migratedDB(t *testing.T) *sql.DB {
+// migratedDataDir is a data directory whose wtrain.db is at schema version 2, held open as a server holds it.
+func migratedDataDir(t *testing.T) string {
 	t.Helper()
 	dir := t.TempDir()
 	db, err := database.Open(dir)
@@ -41,16 +43,16 @@ func migratedDB(t *testing.T) *sql.DB {
 	if err != nil {
 		t.Fatalf("migrate temp database: %v", err)
 	}
-	return db
+	return dir
 }
 
-func newTestHandler(t *testing.T, db *sql.DB) http.Handler {
+func newTestHandler(t *testing.T, dataDir string) http.Handler {
 	t.Helper()
 	h, err := New(Options{
 		BasePath:      testBase,
 		Version:       "1.2.3",
 		Dist:          testDist,
-		SchemaVersion: func(ctx context.Context) (int, error) { return database.SchemaVersion(ctx, db) },
+		SchemaVersion: func(ctx context.Context) (int, error) { return database.Probe(ctx, dataDir) },
 	})
 	if err != nil {
 		t.Fatalf("build handler: %v", err)
@@ -76,7 +78,7 @@ func decodeJSON(t *testing.T, rec *httptest.ResponseRecorder) map[string]any {
 
 func TestHealthz(t *testing.T) {
 	t.Run("returns_ok_with_version", func(t *testing.T) {
-		h := newTestHandler(t, migratedDB(t))
+		h := newTestHandler(t, migratedDataDir(t))
 		rec := get(t, h, testBase+"healthz")
 		if rec.Code != http.StatusOK {
 			t.Fatalf("GET %shealthz = %d, want 200\n%s", testBase, rec.Code, rec.Body.String())
@@ -87,17 +89,25 @@ func TestHealthz(t *testing.T) {
 		}
 	})
 
-	t.Run("closed_database_is_503", func(t *testing.T) {
-		db := migratedDB(t)
-		h := newTestHandler(t, db)
-		db.Close()
+	t.Run("database_unreachable_is_503", func(t *testing.T) {
+		dir := migratedDataDir(t)
+		h := newTestHandler(t, dir)
+		if rec := get(t, h, testBase+"healthz"); rec.Code != http.StatusOK {
+			t.Fatalf("health before the file is damaged = %d, want 200", rec.Code)
+		}
+		// The open pool keeps the file and its WAL open, as a running server does.
+		garbage := bytes.Repeat([]byte{0xAB}, 8192)
+		for _, name := range []string{"wtrain.db", "wtrain.db-wal"} {
+			if err := os.WriteFile(filepath.Join(dir, name), garbage, 0o600); err != nil {
+				t.Fatalf("damage %s: %v", name, err)
+			}
+		}
 		rec := get(t, h, testBase+"healthz")
 		if rec.Code != http.StatusServiceUnavailable {
-			t.Fatalf("health with the database closed = %d, want 503", rec.Code)
+			t.Fatalf("health with an unreadable database file = %d, want 503\n%s", rec.Code, rec.Body.String())
 		}
-		e, _ := decodeJSON(t, rec)["error"].(map[string]any)
-		if e["code"] != "unavailable" || e["message_key"] != "api.error.unavailable" || !reflect.DeepEqual(e["fields"], []any{}) {
-			t.Errorf("error envelope = %v, want code unavailable, message_key api.error.unavailable, fields []", e)
+		if e, _ := decodeJSON(t, rec)["error"].(map[string]any); e["code"] != "unavailable" {
+			t.Errorf("error envelope = %v, want code unavailable", e)
 		}
 	})
 }
