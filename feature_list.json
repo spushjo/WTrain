@@ -400,7 +400,7 @@
         "docs/spec/04-api.md#health-and-meta",
         "docs/adr/0015-one-route-registry.md"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "F-007",
