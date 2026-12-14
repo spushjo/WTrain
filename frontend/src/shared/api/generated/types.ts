@@ -46,3 +46,16 @@ export interface Me {
   must_change_password: boolean;
   setup_completed: boolean;
 }
+
+export interface ChangePasswordRequest {
+  current_password: string;
+  new_password: string;
+}
+
+export interface ProfilePatch {
+  time_zone?: string;
+  unit_system?: string;
+  locale?: string;
+  theme?: string;
+  setup_completed?: boolean;
+}

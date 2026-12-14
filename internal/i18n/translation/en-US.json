@@ -13,6 +13,9 @@
     },
     "field": {
       "invalid_format": "This value isn't valid.",
+      "same_as_current": "Choose a password different from your current one.",
+      "too_long": "Use at most {max} characters.",
+      "too_short": "Use at least {min} characters.",
       "unknown_field": "This field isn't recognised."
     }
   },

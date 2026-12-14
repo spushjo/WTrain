@@ -16,6 +16,7 @@ import (
 
 	"github.com/spushjo/wtrain/internal/database/dbtest"
 	"github.com/spushjo/wtrain/internal/service/authsvc"
+	"github.com/spushjo/wtrain/internal/service/profilesvc"
 	"github.com/spushjo/wtrain/internal/web"
 	"github.com/spushjo/wtrain/internal/web/middleware"
 )
@@ -67,6 +68,7 @@ func New(t *testing.T, configure ...func(*web.Options)) *Server {
 		Dist:          fstest.MapFS{"index.html": {Data: []byte(`<base href="/">`)}},
 		SchemaVersion: func(context.Context) (int, error) { return 1, nil },
 		Auth:          auth,
+		Profiles:      profilesvc.New(db, clock.Now),
 		Throttle:      middleware.NewLoginThrottle(clock.Now),
 		CookieSecure:  "auto",
 	}
@@ -113,6 +115,33 @@ func (s *Server) Login(t *testing.T) (*http.Cookie, string) {
 		t.Fatalf("login set no wtrain_session cookie: %v", rec.Header().Values("Set-Cookie"))
 	}
 	return session, CSRFToken(t, rec)
+}
+
+// As sends req with the session cookie and, for a write, its CSRF token.
+func (s *Server) As(cookie *http.Cookie, csrf string, req *http.Request) *httptest.ResponseRecorder {
+	req.AddCookie(cookie)
+	if req.Method != http.MethodGet {
+		req.Header.Set("X-CSRF-Token", csrf)
+	}
+	return s.Do(req)
+}
+
+// FieldErrors is the envelope's fields as "field code" pairs.
+func FieldErrors(t *testing.T, rec *httptest.ResponseRecorder) []string {
+	t.Helper()
+	var env struct {
+		Error struct {
+			Fields []struct{ Field, Code string } `json:"fields"`
+		} `json:"error"`
+	}
+	if err := json.Unmarshal(rec.Body.Bytes(), &env); err != nil {
+		t.Fatalf("the body is not an error envelope (err %v): %s", err, rec.Body)
+	}
+	fields := []string{}
+	for _, f := range env.Error.Fields {
+		fields = append(fields, f.Field+" "+f.Code)
+	}
+	return fields
 }
 
 // CSRFToken reads csrf_token from a Me body.

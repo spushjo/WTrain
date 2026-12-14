@@ -64,5 +64,23 @@ func Routes(o Options) []Route {
 			Response: apitypes.Me{},
 			Summary:  "The signed-in owner and this session's CSRF token",
 		},
+		{
+			Method: http.MethodPut, Path: "/api/v1/auth/password", Scope: ScopeSession, Status: http.StatusNoContent,
+			Handler: controller.ChangePassword(o.Auth),
+			Request: apitypes.ChangePasswordRequest{},
+			Summary: "Replace the password; every other session of the owner ends",
+		},
+		{
+			Method: http.MethodGet, Path: "/api/v1/profile", Scope: ScopeRead,
+			Handler:  controller.GetProfile(o.Profiles),
+			Response: apitypes.Profile{},
+			Summary:  "The owner's account and preferences",
+		},
+		{
+			Method: http.MethodPatch, Path: "/api/v1/profile", Scope: ScopeAdmin,
+			Handler: controller.PatchProfile(o.Profiles),
+			Request: apitypes.ProfilePatch{}, Response: apitypes.Profile{},
+			Summary: "Change the time zone, units, locale or theme, or finish setup",
+		},
 	}
 }

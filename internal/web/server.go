@@ -13,6 +13,7 @@ import (
 	"github.com/gin-gonic/gin"
 
 	"github.com/spushjo/wtrain/internal/service/authsvc"
+	"github.com/spushjo/wtrain/internal/service/profilesvc"
 	"github.com/spushjo/wtrain/internal/web/controller"
 	"github.com/spushjo/wtrain/internal/web/middleware"
 )
@@ -27,6 +28,7 @@ type Options struct {
 	Dist           fs.FS
 	SchemaVersion  func(context.Context) (int, error)
 	Auth           *authsvc.Service
+	Profiles       *profilesvc.Service
 	Throttle       *middleware.LoginThrottle
 	CookieSecure   string
 	TrustedProxies []string

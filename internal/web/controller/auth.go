@@ -53,17 +53,21 @@ func Logout(auth *authsvc.Service, cookies middleware.Cookies) gin.HandlerFunc {
 	}
 }
 
-func meBody(me authsvc.Me) apitypes.Me {
-	var setupAt *string
-	if me.User.SetupCompletedAtMs != nil {
-		at := apitypes.Instant(*me.User.SetupCompletedAtMs)
-		setupAt = &at
+// ChangePassword answers PUT /api/v1/auth/password; the owner's other sessions end.
+func ChangePassword(auth *authsvc.Service) gin.HandlerFunc {
+	return func(c *gin.Context) {
+		session, body := middleware.SessionOf(c), Body[apitypes.ChangePasswordRequest](c)
+		if err := auth.ChangePassword(c.Request.Context(), session.UserID, session.ID, body.CurrentPassword, body.NewPassword); err != nil {
+			apierr.Write(c, err)
+			return
+		}
+		c.Status(http.StatusNoContent)
 	}
+}
+
+func meBody(me authsvc.Me) apitypes.Me {
 	return apitypes.Me{
-		User: apitypes.Profile{
-			ID: me.User.ID, Username: me.User.Username, TimeZone: me.User.TimeZone, UnitSystem: me.User.UnitSystem,
-			Locale: me.User.Locale, Theme: me.User.Theme, SetupCompletedAt: setupAt,
-		},
+		User:               profileBody(me.User),
 		CSRFToken:          me.CSRFToken,
 		MustChangePassword: me.User.PasswordChangedAtMs == nil,
 		SetupCompleted:     me.User.SetupCompletedAtMs != nil,

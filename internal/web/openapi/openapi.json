@@ -107,6 +107,41 @@
         }
       }
     },
+    "/api/v1/auth/password": {
+      "put": {
+        "summary": "Replace the password; every other session of the owner ends",
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChangePasswordRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "default": {
+            "description": "Error envelope",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/openapi.json": {
       "get": {
         "summary": "This OpenAPI 3.1 document",
@@ -123,6 +158,88 @@
         "responses": {
           "200": {
             "description": "OK"
+          },
+          "default": {
+            "description": "Error envelope",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/profile": {
+      "get": {
+        "summary": "The owner's account and preferences",
+        "security": [
+          {
+            "session": []
+          },
+          {
+            "bearer": [
+              "read"
+            ]
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Profile"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error envelope",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "summary": "Change the time zone, units, locale or theme, or finish setup",
+        "security": [
+          {
+            "session": []
+          },
+          {
+            "bearer": [
+              "admin"
+            ]
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProfilePatch"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Profile"
+                }
+              }
+            }
           },
           "default": {
             "description": "Error envelope",
@@ -168,6 +285,29 @@
   },
   "components": {
     "schemas": {
+      "ChangePasswordRequest": {
+        "type": "object",
+        "properties": {
+          "current_password": {
+            "type": "string",
+            "examples": [
+              "7kQm2xPw9rTn4vBz6hJc"
+            ]
+          },
+          "new_password": {
+            "type": "string",
+            "minLength": 12,
+            "maxLength": 128,
+            "examples": [
+              "a long sentence of my own"
+            ]
+          }
+        },
+        "required": [
+          "current_password",
+          "new_password"
+        ]
+      },
       "ErrorBody": {
         "type": "object",
         "properties": {
@@ -395,6 +535,41 @@
           "theme",
           "setup_completed_at"
         ]
+      },
+      "ProfilePatch": {
+        "type": "object",
+        "properties": {
+          "locale": {
+            "type": "string",
+            "examples": [
+              "en-US"
+            ]
+          },
+          "setup_completed": {
+            "type": "boolean",
+            "examples": [
+              true
+            ]
+          },
+          "theme": {
+            "type": "string",
+            "examples": [
+              "system"
+            ]
+          },
+          "time_zone": {
+            "type": "string",
+            "examples": [
+              "Europe/Istanbul"
+            ]
+          },
+          "unit_system": {
+            "type": "string",
+            "examples": [
+              "metric"
+            ]
+          }
+        }
       }
     },
     "securitySchemes": {
