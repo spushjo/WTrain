@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Mockup-only checker for the per-block CSS files the static pages use (ADR-0020, Consequences). No dependencies.
 // Usage: node check-styles.mjs [stylesDir] [templateDir ...]   (defaults: src/styles and the mockup HTML)
-// Copied to frontend/tools/check-styles.mjs by F-005 with defaults src/styles and src.
+// The app checks its .vue components with its own frontend/tools/check-styles.mjs (F-005).
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { basename, extname, join } from "node:path";
 

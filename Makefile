@@ -23,7 +23,7 @@ fuzz-all = for pkg in $$(go list ./...); do \
 		done; \
 	done
 
-.PHONY: help deps dist-stub dev build-fe build test-go race fuzz-smoke fuzz-long migration-test lint-go lint-fe lint-sh format format-check typecheck e2e reference-check spec-check verify vulncheck audit-fe release-artifacts docker
+.PHONY: help deps dist-stub dev build-fe build test-go race fuzz-smoke fuzz-long migration-test lint-go lint-fe lint-css lint-sh format format-check typecheck e2e reference-check spec-check verify vulncheck audit-fe release-artifacts docker
 
 help: ## List the targets
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*## "} {printf "  %-16s %s\n", $$1, $$2}'
@@ -69,6 +69,9 @@ lint-go: dist-stub ## golangci-lint v2.16.0
 lint-fe: ## ESLint, then Steiger (Feature-Sliced Design, ADR-0019)
 	cd frontend && npm run lint
 
+lint-css: ## Stylelint over .css and .vue, then check-styles.mjs (component styles, ADR-0020)
+	cd frontend && npm run lint:css
+
 lint-sh: ## shellcheck over the shell scripts and hooks, then actionlint over the workflows
 	shellcheck --severity=style $(SH_FILES)
 	$(ACTIONLINT)
@@ -94,7 +97,7 @@ reference-check: ## The fixture and reference.json match their scripts
 spec-check: ## Scripted checks of the spec package, Mermaid included
 	$(PYTHON) tools/speccheck/speccheck.py --mermaid
 
-verify: reference-check spec-check lint-go lint-fe lint-sh format-check typecheck test-go build e2e ## The gate before every push meant for review
+verify: reference-check spec-check lint-go lint-fe lint-css lint-sh format-check typecheck test-go build e2e ## The gate before every push meant for review
 
 vulncheck: dist-stub ## govulncheck v1.11.0 over the Go code
 	$(GOVULNCHECK) ./...
