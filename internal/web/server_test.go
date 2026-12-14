@@ -6,6 +6,7 @@ import (
 	"encoding/json"
 	"net/http"
 	"net/http/httptest"
+	"path/filepath"
 	"reflect"
 	"testing"
 	"testing/fstest"
@@ -24,7 +25,8 @@ var testDist = fstest.MapFS{
 // migratedDB is a real temp database at schema version 2.
 func migratedDB(t *testing.T) *sql.DB {
 	t.Helper()
-	db, err := database.Open(t.TempDir())
+	dir := t.TempDir()
+	db, err := database.Open(dir)
 	if err != nil {
 		t.Fatalf("open temp database: %v", err)
 	}
@@ -35,7 +37,7 @@ func migratedDB(t *testing.T) *sql.DB {
 	err = database.Migrate(context.Background(), db, []database.Migration{
 		{Version: 1, Name: "one", Up: create("one")},
 		{Version: 2, Name: "two", Up: create("two")},
-	}, "1.2.3")
+	}, "1.2.3", filepath.Join(dir, "backups"))
 	if err != nil {
 		t.Fatalf("migrate temp database: %v", err)
 	}

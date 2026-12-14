@@ -12,6 +12,7 @@ import (
 	"net/http"
 	"os"
 	"os/signal"
+	"path/filepath"
 	"strings"
 	"syscall"
 	"time"
@@ -121,7 +122,7 @@ func openAndMigrate(ctx context.Context, cfg config.Config, log *slog.Logger) (*
 		return nil, err
 	}
 	start := time.Now()
-	if err := database.Migrate(ctx, db, migrations.All(), buildVersion()); err != nil {
+	if err := database.Migrate(ctx, db, migrations.All(), buildVersion(), filepath.Join(cfg.DataDir, "backups")); err != nil {
 		db.Close()
 		return nil, err
 	}

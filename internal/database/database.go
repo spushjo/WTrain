@@ -59,7 +59,7 @@ const createSchemaMigration = `CREATE TABLE IF NOT EXISTS schema_migration (
 )`
 
 // Migrate applies the pending migrations in version order, each in its own transaction.
-func Migrate(ctx context.Context, db *sql.DB, migrations []Migration, binaryVersion string) error {
+func Migrate(ctx context.Context, db *sql.DB, migrations []Migration, binaryVersion, backupDir string) error {
 	if _, err := db.ExecContext(ctx, createSchemaMigration); err != nil {
 		return fmt.Errorf("create schema_migration: %w", err)
 	}
@@ -68,10 +68,16 @@ func Migrate(ctx context.Context, db *sql.DB, migrations []Migration, binaryVers
 		return err
 	}
 	pending := slices.SortedFunc(slices.Values(migrations), func(a, b Migration) int { return cmp.Compare(a.Version, b.Version) })
-	for _, m := range pending {
-		if m.Version <= current {
-			continue
+	pending = slices.DeleteFunc(pending, func(m Migration) bool { return m.Version <= current })
+	if len(pending) == 0 {
+		return nil
+	}
+	if current > 0 {
+		if err := backupBeforeMigrating(ctx, db, backupDir, pending[len(pending)-1].Version); err != nil {
+			return fmt.Errorf("%w: %w", ErrBackupFailed, err)
 		}
+	}
+	for _, m := range pending {
 		if err := apply(ctx, db, m, binaryVersion); err != nil {
 			return fmt.Errorf("migration %04d_%s: %w", m.Version, m.Name, err)
 		}
