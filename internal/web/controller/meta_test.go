@@ -1,18 +1,15 @@
 package controller_test
 
 import (
-	"context"
 	"encoding/json"
 	"net/http"
 	"net/http/httptest"
 	"strings"
 	"testing"
-	"testing/fstest"
 
 	"github.com/spushjo/wtrain/internal/web"
+	"github.com/spushjo/wtrain/internal/web/webtest"
 )
-
-const base = "/k3d9x2qv/"
 
 type operation struct {
 	Security []map[string][]string `json:"security"`
@@ -20,12 +17,11 @@ type operation struct {
 
 func getOpenAPI(t *testing.T) (*httptest.ResponseRecorder, map[string]map[string]operation) {
 	t.Helper()
-	h, err := web.New(options())
-	if err != nil {
-		t.Fatalf("building the server: %v", err)
-	}
-	rec := httptest.NewRecorder()
-	h.ServeHTTP(rec, httptest.NewRequest(http.MethodGet, base+"api/v1/openapi.json", nil))
+	s := webtest.New(t)
+	cookie, _ := s.Login(t)
+	req := webtest.Request(http.MethodGet, "api/v1/openapi.json", "")
+	req.AddCookie(cookie)
+	rec := s.Do(req)
 	var doc struct {
 		OpenAPI string                          `json:"openapi"`
 		Paths   map[string]map[string]operation `json:"paths"`
@@ -39,19 +35,10 @@ func getOpenAPI(t *testing.T) (*httptest.ResponseRecorder, map[string]map[string
 	return rec, doc.Paths
 }
 
-func options() web.Options {
-	return web.Options{
-		BasePath:      base,
-		Version:       "test",
-		Dist:          fstest.MapFS{"index.html": {Data: []byte(`<base href="/">`)}},
-		SchemaVersion: func(context.Context) (int, error) { return 1, nil },
-	}
-}
-
 func TestOpenAPI(t *testing.T) {
 	t.Run("requires_read_scope", func(t *testing.T) {
 		var scope web.Scope
-		for _, r := range web.Routes(options()) {
+		for _, r := range web.Routes(web.Options{}) {
 			if r.Method == http.MethodGet && r.Path == "/api/v1/openapi.json" {
 				scope = r.Scope
 			}
@@ -74,7 +61,7 @@ func TestOpenAPI(t *testing.T) {
 		if ct := rec.Header().Get("Content-Type"); ct != "application/json; charset=utf-8" {
 			t.Errorf("GET openapi.json has Content-Type %q, want JSON", ct)
 		}
-		for _, r := range web.Routes(options()) {
+		for _, r := range web.Routes(web.Options{}) {
 			if _, ok := paths[r.Path][strings.ToLower(r.Method)]; !ok {
 				t.Errorf("the served document does not list %s %s", r.Method, r.Path)
 			}

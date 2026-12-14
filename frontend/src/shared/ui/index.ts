@@ -11,3 +11,6 @@ export { default as StatValue } from "./stat/StatValue.vue";
 export { default as StatGrid } from "./stat-grid/StatGrid.vue";
 export { default as NumberStepper } from "./stepper/NumberStepper.vue";
 export { default as VisuallyHidden } from "./visually-hidden/VisuallyHidden.vue";
+export { default as FormField } from "./form-field/FormField.vue";
+export { default as FormMessage } from "./form-message/FormMessage.vue";
+export { default as TextInput } from "./text-input/TextInput.vue";

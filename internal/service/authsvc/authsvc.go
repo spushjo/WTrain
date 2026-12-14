@@ -1,0 +1,173 @@
+// Package authsvc owns the owner account, password checks and browser sessions (ADR-0010).
+package authsvc
+
+import (
+	"context"
+	"crypto/rand"
+	"crypto/sha256"
+	"encoding/base64"
+	"encoding/hex"
+	"errors"
+	"fmt"
+	"time"
+
+	"gorm.io/gorm"
+
+	"github.com/spushjo/wtrain/internal/database/model"
+	"github.com/spushjo/wtrain/internal/uuidv7"
+	"github.com/spushjo/wtrain/internal/web/apierr"
+)
+
+const (
+	// OwnerUsername is the account the first start creates (06-architecture.md, "Authentication and security").
+	OwnerUsername = "owner"
+	// SessionTTL is how long a session lasts after its last renewal (04-api.md, "Authentication and scopes").
+	SessionTTL      = 30 * 24 * time.Hour
+	renewAfter      = time.Minute
+	maxUserAgentLen = 256
+)
+
+// ErrOwnerExists refuses a second owner.
+var ErrOwnerExists = errors.New("an owner already exists")
+
+// Service is the auth service; now is its clock.
+type Service struct {
+	db  *gorm.DB
+	now func() time.Time
+}
+
+// New returns the service over db.
+func New(db *gorm.DB, now func() time.Time) *Service { return &Service{db: db, now: now} }
+
+// Session is an authenticated browser session; Renewed says the expiry slid and the cookie needs re-issuing.
+type Session struct {
+	ID, UserID, CSRFToken string
+	ExpiresAt             time.Time
+	Renewed               bool
+}
+
+// Me is a session with its user: what the frontend loads after login and on every start.
+type Me struct {
+	Session
+	User model.User
+}
+
+// CreateOwner creates the owner with a generated password, which it returns; the owner changes it at first login.
+func (s *Service) CreateOwner(ctx context.Context) (string, error) {
+	password, err := generatePassword()
+	if err != nil {
+		return "", err
+	}
+	now := s.now().UnixMilli()
+	err = s.db.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
+		var users int64
+		if err := tx.Model(&model.User{}).Count(&users).Error; err != nil {
+			return err
+		}
+		if users > 0 {
+			return ErrOwnerExists
+		}
+		return tx.Create(&model.User{
+			ID: uuidv7.New(), Username: OwnerUsername, PasswordHash: hashPassword(password),
+			TimeZone: "UTC", UnitSystem: "metric", Locale: "en-US", Theme: "system",
+			CreatedAtMs: now, UpdatedAtMs: now,
+		}).Error
+	})
+	if err != nil {
+		return "", err
+	}
+	return password, nil
+}
+
+// Login checks the password and starts a session; the returned token is the cookie value, stored only as its SHA-256.
+func (s *Service) Login(ctx context.Context, username, password, userAgent string) (Me, string, error) {
+	var user model.User
+	err := s.db.WithContext(ctx).Where("username = ?", username).Take(&user).Error
+	switch {
+	case errors.Is(err, gorm.ErrRecordNotFound):
+		passwordMatches(dummyHash(), password)
+		return Me{}, "", apierr.InvalidCredentials
+	case err != nil:
+		return Me{}, "", err
+	case !passwordMatches(user.PasswordHash, password):
+		return Me{}, "", apierr.InvalidCredentials
+	}
+	token, csrf := randomToken(), randomToken()
+	now := s.now()
+	row := model.AuthSession{
+		ID: uuidv7.New(), UserID: user.ID, TokenSHA256: tokenHash(token), CSRFToken: csrf,
+		CreatedAtMs: now.UnixMilli(), LastSeenAtMs: now.UnixMilli(), ExpiresAtMs: now.Add(SessionTTL).UnixMilli(),
+		UserAgent: truncate(userAgent, maxUserAgentLen),
+	}
+	if err := s.db.WithContext(ctx).Create(&row).Error; err != nil {
+		return Me{}, "", fmt.Errorf("create session: %w", err)
+	}
+	return Me{Session: sessionOf(row), User: user}, token, nil
+}
+
+// Authenticate finds the live session of a cookie value and slides its expiry at most once a minute (R4-13).
+func (s *Service) Authenticate(ctx context.Context, token string) (Session, error) {
+	var row model.AuthSession
+	now := s.now()
+	err := s.db.WithContext(ctx).Where("token_sha256 = ? AND expires_at_ms > ?", tokenHash(token), now.UnixMilli()).Take(&row).Error
+	switch {
+	case errors.Is(err, gorm.ErrRecordNotFound):
+		return Session{}, apierr.Unauthenticated
+	case err != nil:
+		return Session{}, err
+	}
+	if now.Sub(time.UnixMilli(row.LastSeenAtMs)) <= renewAfter {
+		return sessionOf(row), nil
+	}
+	row.LastSeenAtMs, row.ExpiresAtMs = now.UnixMilli(), now.Add(SessionTTL).UnixMilli()
+	if err := s.db.WithContext(ctx).Model(&row).Select("last_seen_at_ms", "expires_at_ms").Updates(&row).Error; err != nil {
+		return Session{}, fmt.Errorf("renew session: %w", err)
+	}
+	session := sessionOf(row)
+	session.Renewed = true
+	return session, nil
+}
+
+// Logout deletes the user's session.
+func (s *Service) Logout(ctx context.Context, userID, sessionID string) error {
+	return s.db.WithContext(ctx).Where("user_id = ? AND id = ?", userID, sessionID).Delete(&model.AuthSession{}).Error
+}
+
+// Me adds the session's user.
+func (s *Service) Me(ctx context.Context, session Session) (Me, error) {
+	var user model.User
+	err := s.db.WithContext(ctx).Where("id = ?", session.UserID).Take(&user).Error
+	if errors.Is(err, gorm.ErrRecordNotFound) {
+		return Me{}, apierr.Unauthenticated
+	}
+	return Me{Session: session, User: user}, err
+}
+
+// DeleteExpiredSessions is the sweep run at start and hourly (06-architecture.md, "Authentication and security").
+func (s *Service) DeleteExpiredSessions(ctx context.Context) error {
+	return s.db.WithContext(ctx).Where("expires_at_ms <= ?", s.now().UnixMilli()).Delete(&model.AuthSession{}).Error
+}
+
+func sessionOf(row model.AuthSession) Session {
+	return Session{ID: row.ID, UserID: row.UserID, CSRFToken: row.CSRFToken, ExpiresAt: time.UnixMilli(row.ExpiresAtMs)}
+}
+
+// randomToken is 32 random bytes as 43 base64url characters.
+func randomToken() string {
+	b := make([]byte, 32)
+	_, _ = rand.Read(b)
+	return base64.RawURLEncoding.EncodeToString(b)
+}
+
+func tokenHash(token string) string {
+	sum := sha256.Sum256([]byte(token))
+	return hex.EncodeToString(sum[:])
+}
+
+func truncate(s string, n int) string {
+	runes := []rune(s)
+	if len(runes) <= n {
+		return s
+	}
+	return string(runes[:n])
+}

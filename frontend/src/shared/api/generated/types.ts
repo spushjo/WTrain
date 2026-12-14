@@ -6,3 +6,43 @@ export interface Health {
   schema_version: number;
   database: string;
 }
+
+export interface FieldError {
+  field: string;
+  code: string;
+  params: Record<string, string>;
+}
+
+export interface ErrorBody {
+  code: string;
+  message: string;
+  message_key: string;
+  fields: FieldError[];
+  request_id: string;
+}
+
+export interface ErrorEnvelope {
+  error: ErrorBody;
+}
+
+export interface LoginRequest {
+  username: string;
+  password: string;
+}
+
+export interface Profile {
+  id: string;
+  username: string;
+  time_zone: string;
+  unit_system: string;
+  locale: string;
+  theme: string;
+  setup_completed_at: string | null;
+}
+
+export interface Me {
+  user: Profile;
+  csrf_token: string;
+  must_change_password: boolean;
+  setup_completed: boolean;
+}

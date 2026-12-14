@@ -2,7 +2,12 @@
   "api": {
     "error": {
       "bad_request": "The server couldn't read that request.",
+      "csrf_failed": "This page is out of date. Reload it and try again.",
+      "internal": "Something went wrong on the server.",
+      "invalid_credentials": "That username and password don't match.",
       "not_found": "This doesn't exist or has been removed.",
+      "rate_limited": "Too many attempts. Wait a while and try again.",
+      "unauthenticated": "Your session has ended. Log in again.",
       "unavailable": "The server can't reach its database right now.",
       "validation_failed": "Some fields need attention."
     },
@@ -13,5 +18,24 @@
   },
   "app": {
     "name": "WTrain"
+  },
+  "common": {
+    "coming_soon": "Coming soon."
+  },
+  "errors": {
+    "invalid_credentials": "That username and password don't match.",
+    "rate_limited": "Too many attempts. Try again in {seconds} seconds."
+  },
+  "login": {
+    "title": "Log in to WTrain",
+    "username": "Username",
+    "password": "Password",
+    "submit": "Log in",
+    "show_password": "Show",
+    "hide_password": "Hide",
+    "offline": "You're offline. Connect to the internet to log in."
+  },
+  "today": {
+    "title": "Today"
   }
 }

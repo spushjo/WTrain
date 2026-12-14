@@ -2,6 +2,8 @@
 package apierr
 
 import (
+	"errors"
+	"log/slog"
 	"net/http"
 
 	"github.com/gin-gonic/gin"
@@ -12,10 +14,15 @@ import (
 // Statuses is the code→status table of 04-api.md, "Error envelope". Each code also
 // needs its api.error.<code> key in en-US.json (i18n.TestErrorKeysExist).
 var Statuses = map[string]int{
-	"bad_request":       http.StatusBadRequest,
-	"validation_failed": http.StatusBadRequest,
-	"not_found":         http.StatusNotFound,
-	"unavailable":       http.StatusServiceUnavailable,
+	"bad_request":         http.StatusBadRequest,
+	"validation_failed":   http.StatusBadRequest,
+	"unauthenticated":     http.StatusUnauthorized,
+	"invalid_credentials": http.StatusUnauthorized,
+	"csrf_failed":         http.StatusForbidden,
+	"not_found":           http.StatusNotFound,
+	"rate_limited":        http.StatusTooManyRequests,
+	"internal":            http.StatusInternalServerError,
+	"unavailable":         http.StatusServiceUnavailable,
 }
 
 // Error is an API error; its HTTP status comes from Statuses.
@@ -28,8 +35,13 @@ type Error struct {
 func (e *Error) Error() string { return e.Code + ": " + e.Message }
 
 var (
-	NotFound    = &Error{Code: "not_found", Message: "No such route or resource."}
-	Unavailable = &Error{Code: "unavailable", Message: "The database is not reachable."}
+	Unauthenticated    = &Error{Code: "unauthenticated", Message: "No valid session or token."}
+	InvalidCredentials = &Error{Code: "invalid_credentials", Message: "That username and password don't match."}
+	CSRFFailed         = &Error{Code: "csrf_failed", Message: "The X-CSRF-Token header is missing or does not match the session."}
+	NotFound           = &Error{Code: "not_found", Message: "No such route or resource."}
+	RateLimited        = &Error{Code: "rate_limited", Message: "Too many failed logins; wait before trying again."}
+	Internal           = &Error{Code: "internal", Message: "Something went wrong; the server log has the details."}
+	Unavailable        = &Error{Code: "unavailable", Message: "The database is not reachable."}
 )
 
 // BadRequest is a body or parameter that cannot be read at all.
@@ -42,25 +54,20 @@ func Validation(fields ...apitypes.FieldError) *Error {
 	return &Error{Code: "validation_failed", Message: "Some request fields are invalid.", Fields: fields}
 }
 
-type envelope struct {
-	Error body `json:"error"`
-}
-
-type body struct {
-	Code       string                `json:"code"`
-	Message    string                `json:"message"`
-	MessageKey string                `json:"message_key"`
-	Fields     []apitypes.FieldError `json:"fields"`
-	RequestID  string                `json:"request_id"`
-}
-
-// Write answers the request with e's status and envelope and stops the handler chain.
-func Write(c *gin.Context, e *Error) {
+// Write answers the request with err's status and envelope and stops the handler chain.
+// Any error that is not an *Error is logged with the request id and answered as 500 internal.
+func Write(c *gin.Context, err error) {
+	var e *Error
+	if !errors.As(err, &e) {
+		slog.ErrorContext(c.Request.Context(), "unexpected error", "err", err,
+			"request_id", c.Writer.Header().Get("X-Request-ID"), "path", c.Request.URL.Path)
+		e = Internal
+	}
 	fields := e.Fields
 	if fields == nil {
 		fields = []apitypes.FieldError{}
 	}
-	c.AbortWithStatusJSON(Statuses[e.Code], envelope{body{
+	c.AbortWithStatusJSON(Statuses[e.Code], apitypes.ErrorEnvelope{Error: apitypes.ErrorBody{
 		Code:       e.Code,
 		Message:    e.Message,
 		MessageKey: "api.error." + e.Code,

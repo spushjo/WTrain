@@ -46,11 +46,11 @@ func Body[T any](c *gin.Context) *T {
 func decodeError(err error) *apierr.Error {
 	// encoding/json reports an unknown field only in its message.
 	if name, ok := strings.CutPrefix(err.Error(), `json: unknown field "`); ok {
-		return apierr.Validation(apitypes.FieldError{Field: strings.TrimSuffix(name, `"`), Code: "unknown_field", Params: map[string]any{}})
+		return apierr.Validation(apitypes.FieldError{Field: strings.TrimSuffix(name, `"`), Code: "unknown_field", Params: map[string]string{}})
 	}
 	var typeErr *json.UnmarshalTypeError
 	if errors.As(err, &typeErr) {
-		return apierr.Validation(apitypes.FieldError{Field: typeErr.Field, Code: "invalid_format", Params: map[string]any{}})
+		return apierr.Validation(apitypes.FieldError{Field: typeErr.Field, Code: "invalid_format", Params: map[string]string{}})
 	}
 	return apierr.BadRequest("The request body is not valid JSON.")
 }

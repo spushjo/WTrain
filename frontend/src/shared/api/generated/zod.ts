@@ -8,3 +8,43 @@ export const HealthSchema = z.object({
   schema_version: z.int(),
   database: z.string(),
 });
+
+export const FieldErrorSchema = z.object({
+  field: z.string(),
+  code: z.string(),
+  params: z.record(z.string(), z.string()),
+});
+
+export const ErrorBodySchema = z.object({
+  code: z.string(),
+  message: z.string(),
+  message_key: z.string(),
+  fields: z.array(FieldErrorSchema),
+  request_id: z.string(),
+});
+
+export const ErrorEnvelopeSchema = z.object({
+  error: ErrorBodySchema,
+});
+
+export const LoginRequestSchema = z.object({
+  username: z.string(),
+  password: z.string(),
+});
+
+export const ProfileSchema = z.object({
+  id: z.string(),
+  username: z.string(),
+  time_zone: z.string(),
+  unit_system: z.string(),
+  locale: z.string(),
+  theme: z.string(),
+  setup_completed_at: z.string().nullable(),
+});
+
+export const MeSchema = z.object({
+  user: ProfileSchema,
+  csrf_token: z.string(),
+  must_change_password: z.boolean(),
+  setup_completed: z.boolean(),
+});

@@ -21,9 +21,9 @@ type sampleRequest struct {
 func TestRequestBodies(t *testing.T) {
 	gin.SetMode(gin.ReleaseMode)
 	engine := gin.New()
-	engine.POST("/sample", handlers(Route{Request: sampleRequest{}, Handler: func(c *gin.Context) {
+	engine.POST("/sample", handlers(Route{Scope: ScopePublic, Request: sampleRequest{}, Handler: func(c *gin.Context) {
 		c.String(http.StatusOK, controller.Body[sampleRequest](c).Name)
-	}})...)
+	}}, nil)...)
 
 	for _, tc := range []struct {
 		name, contentType, body string
