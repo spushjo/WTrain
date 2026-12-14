@@ -919,7 +919,8 @@
   }
   .segmented__options {
     display: grid;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
     gap: var(--spacing);
     border-radius: var(--radius-md);
     background-color: var(--wt-sunken);
@@ -927,7 +928,7 @@
   }
   .segmented__option {
     display: flex;
-    min-height: calc(var(--spacing) * 11);
+    min-height: calc(var(--spacing) * 12);
     cursor: pointer;
     align-items: center;
     justify-content: center;
