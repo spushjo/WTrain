@@ -69,7 +69,7 @@ Every 4xx and 5xx response has this body, and nothing else:
 | 500 | `internal` | Anything unexpected; details only in the server log |
 | 503 | `unavailable` | Database not reachable (health only) |
 
-Field error codes. Every `fields[]` entry uses one of these codes; the frontend renders `api.field.<code>` with `params` (keys added to `en-US.json` by F-006 and F-017, each with the codes it first emits).
+Field error codes. Every `fields[]` entry uses one of these codes; the frontend renders `api.field.<code>` with `params` (keys added to `en-US.json` by F-006, F-009 and F-017, each with the codes it first emits).
 
 | `code` | `params` | en-US copy (`api.field.<code>`) | Emitted for |
 | --- | --- | --- | --- |
@@ -77,7 +77,9 @@ Field error codes. Every `fields[]` entry uses one of these codes; the frontend 
 | `must_be_null` | none | Leave this empty for this exercise. | A value that must be null: `reps` on a time exercise (I-07), `duration_ms` on a reps exercise (I-06) |
 | `side_mismatch` | `laterality` | Choose a side that matches how this exercise is done. | `side`: `none` on a unilateral exercise or anything but `none` on a bilateral one (I-05) |
 | `out_of_range` | `min`, `max` | Enter a value from {min} to {max}. | Numbers outside the dictionary range |
+| `too_short` | `min` | Use at least {min} characters. | Strings under their length minimum: `new_password` (F-009) |
 | `too_long` | `max` | Use at most {max} characters. | Strings over their length limit |
+| `same_as_current` | none | Choose a password different from your current one. | `new_password` equal to `current_password` (F-009) |
 | `invalid_format` | none | This value isn't valid. | Malformed UUIDs, instants, local dates, IANA zone names, enum values |
 | `unknown_field` | none | This field isn't recognised. | A request field that the shape does not have |
 | `not_unique` | none | This is already in use. | Name or token name collisions reported with 409 `conflict` |

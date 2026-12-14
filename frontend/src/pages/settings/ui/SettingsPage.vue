@@ -1,0 +1,93 @@
+<script setup lang="ts">
+import { useQuery } from "@tanstack/vue-query";
+import { ref, watch } from "vue";
+import { useI18n } from "vue-i18n";
+import { profileQuery, useProfileMutation } from "@/entities/owner";
+import { ChangePasswordForm } from "@/features/change-password";
+import { ProfileFields } from "@/features/edit-profile";
+import { ApiError, type ProfilePatch } from "@/shared/api";
+import { AppPanel, FormMessage, PageHeader } from "@/shared/ui";
+
+const { t } = useI18n();
+const profile = useQuery(profileQuery);
+const patch = useProfileMutation();
+const timeZone = ref("");
+const unitSystem = ref("");
+const status = ref<{ text: string; error: boolean } | null>(null);
+const passwordChanged = ref(false);
+
+function showStored() {
+  const p = profile.data.value;
+  if (!p) return;
+  timeZone.value = p.time_zone;
+  unitSystem.value = p.unit_system;
+}
+watch(profile.data, showStored, { immediate: true });
+
+// Each choice is saved as it is made, like the theme (05, "Settings, Security, Data").
+async function save(change: ProfilePatch) {
+  status.value = null;
+  try {
+    await patch.mutateAsync(change);
+    status.value = { text: t("settings.saved"), error: false };
+  } catch (e) {
+    const key = e instanceof ApiError ? e.messageKey : "api.error.internal";
+    status.value = { text: t(key), error: true };
+    showStored();
+  }
+}
+
+function changeTimeZone(zone: string) {
+  if (zone !== profile.data.value?.time_zone) void save({ time_zone: zone });
+}
+
+function changeUnits(units: string) {
+  if (units !== profile.data.value?.unit_system)
+    void save({ unit_system: units });
+}
+</script>
+
+<template>
+  <main class="settings-page">
+    <PageHeader :title="t('settings.title')" />
+    <AppPanel :title="t('settings.profile_title')">
+      <div v-if="profile.data.value" class="settings-page__section">
+        <ProfileFields
+          v-model:time-zone="timeZone"
+          v-model:unit-system="unitSystem"
+          @update:time-zone="changeTimeZone"
+          @update:unit-system="changeUnits"
+        />
+        <FormMessage
+          v-if="status"
+          :variant="status.error ? 'error' : 'success'"
+        >
+          {{ status.text }}
+        </FormMessage>
+      </div>
+    </AppPanel>
+    <AppPanel :title="t('settings.change_password')">
+      <div class="settings-page__section">
+        <FormMessage v-if="passwordChanged" variant="success">
+          {{ t("settings.password_changed") }}
+        </FormMessage>
+        <ChangePasswordForm
+          :submit-label="t('settings.change_password')"
+          @changed="passwordChanged = true"
+        />
+      </div>
+    </AppPanel>
+  </main>
+</template>
+
+<style scoped>
+@reference "@/shared/ui/tailwind.css";
+
+.settings-page {
+  @apply mx-auto flex max-w-5xl flex-col gap-4 p-4;
+}
+
+.settings-page__section {
+  @apply flex flex-col gap-4;
+}
+</style>

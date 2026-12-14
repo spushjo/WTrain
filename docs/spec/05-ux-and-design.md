@@ -106,10 +106,16 @@ A two-step form in the focused layout (no navigation). Step 1 appears only when 
 
 | Element | Copy | Key |
 | --- | --- | --- |
+| Step indicator | Step {step} of 2 | `setup.step` |
 | Step 1 title | Choose your own password | `setup.password_title` |
+| Step 1 fields | Current password · New password · Confirm new password | `change_password.current`, `change_password.new`, `change_password.confirm` |
+| Confirm differs | The new passwords don't match. | `change_password.mismatch` |
+| Wrong current password (401) | That isn't your current password. | `change_password.wrong_current` |
 | Step 1 hint | At least 12 characters. A short sentence works well. | `setup.password_hint` |
 | Step 2 title | Where and how you train | `setup.profile_title` |
+| Step 2 fields | Time zone · Units | `profile.time_zone`, `profile.units` |
 | Time zone help | Workouts are dated in this time zone. You can change it per workout later. | `setup.time_zone_help` |
+| No zone matches the search | No time zone matches. | `profile.no_time_zone` |
 | Units | Metric (kg) · Imperial (lb) | `setup.units_metric`, `setup.units_imperial` |
 | Button | Continue · Start using WTrain | `setup.continue`, `setup.finish` |
 
@@ -220,7 +226,7 @@ Fields: Name (required, unique, 1–80 characters after trimming, 01-domain-mode
 
 ### Settings, Security, Data
 
-Settings has the profile (time zone, units, theme `segmented` System · Light · Dark, language select with the one shipped locale) and "Change password". Theme changes apply immediately by setting `data-theme` on `<html>` and are saved with `PATCH /api/v1/profile`; `system` follows `prefers-color-scheme`. Security lists sessions ("This device" first, then user agent, last seen; "Log out" each) and API tokens (name, scopes, prefix `wtr_xxxx…`, last used; "Revoke"); creating a token shows the plaintext once in a read-only field with "Copy" and the warning "Copy it now. You won't see it again." Data has "Download all sets (CSV)", "Download everything (JSON)" and "Download a backup (SQLite)" with one-line explanations of each.
+Settings has the profile (time zone, units, theme `segmented` System · Light · Dark, language select with the one shipped locale) and "Change password". Time zone and units, like the theme, are saved as soon as they are chosen, and "Saved." (`settings.saved`) confirms it; a refused save shows the envelope's message and puts the stored value back. A changed password shows "Password changed. Your other devices have been logged out." (`settings.password_changed`). Titles: "Settings", "Profile", "Change password" (`settings.title`, `settings.profile_title`, `settings.change_password`, also the button). Theme changes apply immediately by setting `data-theme` on `<html>` and are saved with `PATCH /api/v1/profile`; `system` follows `prefers-color-scheme`. Security lists sessions ("This device" first, then user agent, last seen; "Log out" each) and API tokens (name, scopes, prefix `wtr_xxxx…`, last used; "Revoke"); creating a token shows the plaintext once in a read-only field with "Copy" and the warning "Copy it now. You won't see it again." Data has "Download all sets (CSV)", "Download everything (JSON)" and "Download a backup (SQLite)" with one-line explanations of each.
 
 ### Not found
 
@@ -314,7 +320,7 @@ The first table lists the blocks proven in the mockups. The feature that builds 
 | --- | --- | --- | --- | --- |
 | `form-field` | Label, control slot, hint, error message; `--invalid` | `FormField.vue` | `shared/ui` | F-008 |
 | `text-input` | Text, password and search inputs; `--invalid` | `TextInput.vue` | `shared/ui` | F-008 |
-| `select-input` | Native select styled to tokens, and the searchable time-zone combobox (Reka UI `Combobox`) | `SelectInput.vue`, `TimeZoneSelect.vue` | `shared/ui`; `TimeZoneSelect` in `features/edit-profile` | F-009 |
+| `select-input` | Native select styled to tokens, and the searchable time-zone combobox (Reka UI `Combobox`): `__input`, `__content`, `__empty`, `__option` | `SelectInput.vue`, `TimeZoneSelect.vue` | `shared/ui`; `TimeZoneSelect` in `features/edit-profile` | F-009 `TimeZoneSelect`, F-011 `SelectInput` (language) |
 | `form-message` | Inline form-level message; `--error`, `--success` | `FormMessage.vue` | `shared/ui` | F-008 |
 | `login` | The login screen: `__panel` (the centred panel, at most 24 rem), `__brand` (wordmark), `__title`, `__form`, `__password` (input and "Show" toggle) | `LoginPage.vue` | `pages/login` | F-008 |
 | `skeleton` | Loading placeholder lines and blocks; `--line`, `--block` | `AppSkeleton.vue` | `shared/ui` | F-011 |

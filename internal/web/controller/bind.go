@@ -15,7 +15,8 @@ import (
 
 const bodyKey = "wtrain.body"
 
-// BindJSON decodes the request body into a new value of proto's type for Body, rejecting unknown fields (04-api.md, "Conventions").
+// BindJSON decodes the request body into a new value of proto's type for Body, rejecting unknown fields
+// (04-api.md, "Conventions"), then applies the type's Validate method when it has one (04, "Shapes").
 func BindJSON(proto any) gin.HandlerFunc {
 	t := reflect.TypeOf(proto)
 	return func(c *gin.Context) {
@@ -33,6 +34,12 @@ func BindJSON(proto any) gin.HandlerFunc {
 		if _, err := dec.Token(); !errors.Is(err, io.EOF) {
 			apierr.Write(c, apierr.BadRequest("The request body holds more than one JSON value."))
 			return
+		}
+		if v, ok := v.(interface{ Validate() []apitypes.FieldError }); ok {
+			if fields := v.Validate(); len(fields) > 0 {
+				apierr.Write(c, apierr.Validation(fields...))
+				return
+			}
 		}
 		c.Set(bodyKey, v)
 	}

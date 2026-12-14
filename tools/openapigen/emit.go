@@ -76,6 +76,8 @@ type schema struct {
 	Properties           map[string]schema `json:"properties,omitempty"`
 	Required             []string          `json:"required,omitempty"`
 	AdditionalProperties *schema           `json:"additionalProperties,omitempty"`
+	MinLength            *int              `json:"minLength,omitempty"`
+	MaxLength            *int              `json:"maxLength,omitempty"`
 	Examples             []any             `json:"examples,omitempty"`
 }
 
@@ -84,7 +86,7 @@ func security(r web.Route) ([]map[string][]string, error) {
 	switch r.Scope {
 	case web.ScopePublic:
 		return []map[string][]string{}, nil
-	case web.ScopeRead:
+	case web.ScopeRead, web.ScopeAdmin:
 		return []map[string][]string{{"session": {}}, {"bearer": {string(r.Scope)}}}, nil
 	case web.ScopeSession:
 		return []map[string][]string{{"session": {}}}, nil
@@ -135,11 +137,14 @@ func openAPI(routes []web.Route, shapes []shape) ([]byte, error) {
 		obj := schema{Type: "object", Properties: map[string]schema{}}
 		for _, f := range s.fields {
 			p := jsonSchema(f.expr)
+			p.MinLength, p.MaxLength = f.minLength, f.maxLength
 			if f.example != nil {
 				p.Examples = []any{f.example}
 			}
 			obj.Properties[f.name] = p
-			obj.Required = append(obj.Required, f.name)
+			if !f.optional {
+				obj.Required = append(obj.Required, f.name)
+			}
 		}
 		doc.Components.Schemas[s.name] = obj
 	}
@@ -197,7 +202,11 @@ func typeScript(shapes []shape) []byte {
 		}
 		fmt.Fprintf(&b, "\nexport interface %s {\n", s.name)
 		for _, f := range s.fields {
-			fmt.Fprintf(&b, "  %s: %s;\n", f.name, tsType(f.expr))
+			name := f.name
+			if f.optional {
+				name += "?"
+			}
+			fmt.Fprintf(&b, "  %s: %s;\n", name, tsType(f.expr))
 		}
 		b.WriteString("}\n")
 	}
@@ -239,11 +248,31 @@ func zod(shapes []shape) []byte {
 		}
 		fmt.Fprintf(&b, "\nexport const %sSchema = z.object({\n", s.name)
 		for _, f := range s.fields {
-			fmt.Fprintf(&b, "  %s: %s,\n", f.name, zodType(f.expr))
+			fmt.Fprintf(&b, "  %s: %s,\n", f.name, zodField(f))
 		}
 		b.WriteString("});\n")
 	}
 	return []byte(b.String())
+}
+
+// zodField puts the length rules on the string itself, before .nullable(), where Zod has them.
+func zodField(f field) string {
+	base := f.expr
+	base.nullable = false
+	t := zodType(base)
+	if f.minLength != nil {
+		t += fmt.Sprintf(".min(%d)", *f.minLength)
+	}
+	if f.maxLength != nil {
+		t += fmt.Sprintf(".max(%d)", *f.maxLength)
+	}
+	if f.expr.nullable {
+		t += ".nullable()"
+	}
+	if f.optional {
+		t += ".optional()"
+	}
+	return t
 }
 
 func zodType(e expr) string {

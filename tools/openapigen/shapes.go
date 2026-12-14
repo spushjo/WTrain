@@ -3,6 +3,7 @@ package main
 import (
 	"fmt"
 	"reflect"
+	"slices"
 	"strconv"
 	"strings"
 
@@ -33,6 +34,9 @@ type field struct {
 	name    string
 	expr    expr
 	example any
+	// optional fields may be left out of a request (a pointer with omitempty); every other field is always present.
+	optional             bool
+	minLength, maxLength *int
 }
 
 type shape struct {
@@ -68,7 +72,7 @@ func (c *collector) shape(t reflect.Type) error {
 		if !f.IsExported() {
 			continue
 		}
-		name, _, _ := strings.Cut(f.Tag.Get("json"), ",")
+		name, opts, _ := strings.Cut(f.Tag.Get("json"), ",")
 		switch {
 		case name == "-":
 			continue
@@ -83,6 +87,15 @@ func (c *collector) shape(t reflect.Type) error {
 			return err
 		}
 		fl := field{name: name, expr: e}
+		if slices.Contains(strings.Split(opts, ","), "omitempty") {
+			if f.Type.Kind() != reflect.Pointer {
+				return fmt.Errorf("%s: omitempty is for pointer fields, which a request may leave out", where)
+			}
+			fl.optional, fl.expr.nullable = true, false
+		}
+		if fl.minLength, fl.maxLength, err = lengths(f.Tag, e, where); err != nil {
+			return err
+		}
 		if raw, ok := f.Tag.Lookup("example"); ok {
 			if fl.example, err = parseExample(raw, e); err != nil {
 				return fmt.Errorf("%s: %w", where, err)
@@ -128,6 +141,28 @@ func (c *collector) express(t reflect.Type, where string) (expr, error) {
 	default:
 		return expr{}, fmt.Errorf("%s: %s cannot be expressed", where, t)
 	}
+}
+
+// lengths reads the minLength and maxLength tags of a string field.
+func lengths(tag reflect.StructTag, e expr, where string) (minLen, maxLen *int, err error) {
+	for _, l := range []struct {
+		name string
+		into **int
+	}{{"minLength", &minLen}, {"maxLength", &maxLen}} {
+		raw, ok := tag.Lookup(l.name)
+		if !ok {
+			continue
+		}
+		if e.kind != kString {
+			return nil, nil, fmt.Errorf("%s: minLength and maxLength are for strings", where)
+		}
+		n, err := strconv.Atoi(raw)
+		if err != nil || n < 0 {
+			return nil, nil, fmt.Errorf("%s: %s %q is not a whole number", where, l.name, raw)
+		}
+		*l.into = &n
+	}
+	return minLen, maxLen, nil
 }
 
 // parseExample turns an example tag into the JSON value of the field's type.

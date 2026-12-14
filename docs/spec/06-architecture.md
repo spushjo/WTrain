@@ -145,13 +145,13 @@ The frontend follows Feature-Sliced Design (ADR-0019). This table is the slice m
 | `pages/exercises` | `ui/ExercisesPage.vue` | F-011 placeholder, F-012 | router |
 | `pages/exercise-form` | `ui/ExerciseFormPage.vue` (new and edit) | F-012 | router |
 | `pages/exercise-progress` | `ui/ExerciseProgressPage.vue`, `ProgressChart`, `TrendNote` | F-043 | router |
-| `pages/settings` | `ui/SettingsPage.vue` | F-011 (F-009 profile fields) | router |
+| `pages/settings` | `ui/SettingsPage.vue` | F-009 (profile fields, password), F-011 (theme, language) | router |
 | `pages/security` | `ui/SecurityPage.vue`, `TokenList` | F-010 | router |
 | `pages/data` | `ui/DataPage.vue` | F-026 (F-050 backup download) | router |
 | `pages/not-found` | `ui/NotFoundPage.vue` | F-011 | router |
 | `widgets/app-shell` | `ui/AppShell.vue`, `NavBar`, `ConnectionBanner` | F-011 (F-031 banner states) | `app` |
-| `features/edit-profile` | `ui/ProfileFields.vue` (time zone, units), `TimeZoneSelect` | F-009 | setup, settings |
-| `features/change-password` | `ui/ChangePasswordForm.vue` | F-009 | setup, settings |
+| `features/edit-profile` | `ui/ProfileFields.vue` (time zone, units), `TimeZoneSelect`; `lib/zones.ts` (the zone list) | F-009 | setup, settings |
+| `features/change-password` | `ui/ChangePasswordForm.vue`, `api/changePassword.ts` | F-009 | setup, settings |
 | `features/switch-theme` | `model/useTheme.ts`, `ui/ThemeSwitch.vue` | F-011 | `app`, settings |
 | `features/pick-exercise` | `ui/ExercisePicker.vue` (dialog sorted by days since) | F-015 | today, log |
 | `features/start-workout` | `model/useStartWorkout.ts` (creates the workout and its first exercise through the outbox, then opens `log`), `ui/StartWorkoutButton.vue` | F-015 | today, exercise-progress |

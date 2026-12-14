@@ -16,6 +16,7 @@ import (
 	"github.com/spushjo/wtrain/internal/database/model"
 	"github.com/spushjo/wtrain/internal/uuidv7"
 	"github.com/spushjo/wtrain/internal/web/apierr"
+	"github.com/spushjo/wtrain/internal/web/apitypes"
 )
 
 const (
@@ -170,4 +171,29 @@ func truncate(s string, n int) string {
 		return s
 	}
 	return string(runes[:n])
+}
+
+// ChangePassword replaces the password after checking the current one and ends every other session of the user,
+// so a leaked generated password stops working everywhere. The request shape has checked the new one's length.
+func (s *Service) ChangePassword(ctx context.Context, userID, sessionID, current, next string) error {
+	return s.db.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
+		var user model.User
+		if err := tx.Where("id = ?", userID).Take(&user).Error; err != nil {
+			return err
+		}
+		if !passwordMatches(user.PasswordHash, current) {
+			return apierr.InvalidCredentials
+		}
+		if next == current {
+			return apierr.Validation(apitypes.FieldError{Field: "new_password", Code: "same_as_current", Params: map[string]string{}})
+		}
+		now := s.now().UnixMilli()
+		err := tx.Model(&user).Select("password_hash", "password_changed_at_ms", "updated_at_ms").Updates(&model.User{
+			PasswordHash: hashPassword(next), PasswordChangedAtMs: &now, UpdatedAtMs: now,
+		}).Error
+		if err != nil {
+			return fmt.Errorf("store the new password: %w", err)
+		}
+		return tx.Where("user_id = ? AND id <> ?", userID, sessionID).Delete(&model.AuthSession{}).Error
+	})
 }

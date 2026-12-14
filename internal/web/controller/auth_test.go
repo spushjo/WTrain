@@ -4,6 +4,7 @@ import (
 	"crypto/tls"
 	"encoding/json"
 	"net/http"
+	"reflect"
 	"strings"
 	"testing"
 	"time"
@@ -128,6 +129,69 @@ func TestLogout(t *testing.T) {
 		req.AddCookie(cookie)
 		if rec := s.Do(req); rec.Code != http.StatusUnauthorized {
 			t.Errorf("the logged-out cookie got %d from GET me, want 401", rec.Code)
+		}
+	})
+}
+
+func changePassword(current, next string) *http.Request {
+	return webtest.Request(http.MethodPut, "api/v1/auth/password", `{"current_password":"`+current+`","new_password":"`+next+`"}`)
+}
+
+func TestChangePassword(t *testing.T) {
+	t.Run("ends_other_sessions_and_clears_must_change_password", func(t *testing.T) {
+		s := webtest.New(t)
+		cookie, csrf := s.Login(t)
+		other, _ := s.Login(t)
+		rec := s.As(cookie, csrf, changePassword(s.Password, "twelve chars"))
+		if rec.Code != http.StatusNoContent {
+			t.Fatalf("a 12-character new password answered %d %s, want 204", rec.Code, rec.Body)
+		}
+		me := s.As(cookie, "", webtest.Request(http.MethodGet, "api/v1/auth/me", ""))
+		if me.Code != http.StatusOK || !strings.Contains(me.Body.String(), `"must_change_password":false`) {
+			t.Errorf("GET me after the change answered %d %s, want 200 with must_change_password false", me.Code, me.Body)
+		}
+		if rec := s.As(other, "", webtest.Request(http.MethodGet, "api/v1/auth/me", "")); rec.Code != http.StatusUnauthorized {
+			t.Errorf("the other session got %d after the password change, want 401", rec.Code)
+		}
+	})
+
+	t.Run("rejects_a_new_password_the_owner_may_not_choose", func(t *testing.T) {
+		for _, tc := range []struct{ name, next, want string }{
+			{"eleven_characters", "eleven char", "new_password too_short"},
+			{"129_characters", strings.Repeat("x", 129), "new_password too_long"},
+			{"twelve_characters_counted_as_letters_not_bytes", strings.Repeat("é", 11), "new_password too_short"},
+			{"equal_to_the_current_one", "", "new_password same_as_current"},
+		} {
+			t.Run(tc.name, func(t *testing.T) {
+				s := webtest.New(t)
+				cookie, csrf := s.Login(t)
+				next := tc.next
+				if next == "" {
+					next = s.Password
+				}
+				rec := s.As(cookie, csrf, changePassword(s.Password, next))
+				if got := webtest.FieldErrors(t, rec); rec.Code != http.StatusBadRequest || webtest.ErrorCode(rec) != "validation_failed" ||
+					!reflect.DeepEqual(got, []string{tc.want}) {
+					t.Errorf("new password %q answered %d %s with fields %v, want 400 validation_failed naming [%s]",
+						next, rec.Code, webtest.ErrorCode(rec), got, tc.want)
+				}
+				if rec := s.Do(loginRequest(s.Password)); rec.Code != http.StatusOK {
+					t.Errorf("the generated password stopped working after a refused change: %d", rec.Code)
+				}
+			})
+		}
+	})
+
+	t.Run("wrong_current_password_is_401_and_keeps_the_session", func(t *testing.T) {
+		s := webtest.New(t)
+		cookie, csrf := s.Login(t)
+		rec := s.As(cookie, csrf, changePassword("not the password", "twelve chars"))
+		if rec.Code != http.StatusUnauthorized || webtest.ErrorCode(rec) != "invalid_credentials" || rec.Header().Get("Set-Cookie") != "" {
+			t.Errorf("a wrong current password answered %d %s with Set-Cookie %q, want 401 invalid_credentials and the cookie left alone",
+				rec.Code, webtest.ErrorCode(rec), rec.Header().Get("Set-Cookie"))
+		}
+		if rec := s.As(cookie, "", webtest.Request(http.MethodGet, "api/v1/auth/me", "")); rec.Code != http.StatusOK {
+			t.Errorf("a wrong current password ended the session: GET me answered %d", rec.Code)
 		}
 	})
 }

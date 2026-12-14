@@ -48,3 +48,16 @@ export const MeSchema = z.object({
   must_change_password: z.boolean(),
   setup_completed: z.boolean(),
 });
+
+export const ChangePasswordRequestSchema = z.object({
+  current_password: z.string(),
+  new_password: z.string().min(12).max(128),
+});
+
+export const ProfilePatchSchema = z.object({
+  time_zone: z.string().optional(),
+  unit_system: z.string().optional(),
+  locale: z.string().optional(),
+  theme: z.string().optional(),
+  setup_completed: z.boolean().optional(),
+});

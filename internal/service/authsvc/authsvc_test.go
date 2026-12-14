@@ -192,3 +192,71 @@ func TestDeleteExpiredSessions(t *testing.T) {
 		}
 	})
 }
+
+func TestChangePassword(t *testing.T) {
+	ctx := context.Background()
+	const newPassword = "a long sentence of my own"
+
+	t.Run("deletes_other_sessions", func(t *testing.T) {
+		svc, db, c, password := setup(t)
+		current, currentToken, _ := svc.Login(ctx, "owner", password, "")
+		_, phoneToken, _ := svc.Login(ctx, "owner", password, "")
+		_, laptopToken, _ := svc.Login(ctx, "owner", password, "")
+		c.now = c.now.Add(time.Hour)
+
+		if err := svc.ChangePassword(ctx, current.UserID, current.ID, password, newPassword); err != nil {
+			t.Fatalf("change the generated password: %v", err)
+		}
+		if _, err := svc.Authenticate(ctx, currentToken); err != nil {
+			t.Errorf("the session that changed the password was logged out: %v", err)
+		}
+		for name, token := range map[string]string{"phone": phoneToken, "laptop": laptopToken} {
+			_, err := svc.Authenticate(ctx, token)
+			wantCode(t, err, "unauthenticated", "the "+name+" session after the password change")
+		}
+		var owner model.User
+		db.First(&owner)
+		if owner.PasswordChangedAtMs == nil || *owner.PasswordChangedAtMs != c.now.UnixMilli() || owner.UpdatedAtMs != c.now.UnixMilli() {
+			t.Errorf("password_changed_at_ms %v and updated_at_ms %d, want both %d", owner.PasswordChangedAtMs, owner.UpdatedAtMs, c.now.UnixMilli())
+		}
+		if _, _, err := svc.Login(ctx, "owner", newPassword, ""); err != nil {
+			t.Errorf("login with the new password: %v", err)
+		}
+		_, _, err := svc.Login(ctx, "owner", password, "")
+		wantCode(t, err, "invalid_credentials", "login with the generated password after the change")
+	})
+
+	t.Run("wrong_current_password_changes_nothing", func(t *testing.T) {
+		svc, db, _, password := setup(t)
+		current, _, _ := svc.Login(ctx, "owner", password, "")
+		_, otherToken, _ := svc.Login(ctx, "owner", password, "")
+
+		err := svc.ChangePassword(ctx, current.UserID, current.ID, password+"x", newPassword)
+		wantCode(t, err, "invalid_credentials", "a wrong current password")
+		var owner model.User
+		db.First(&owner)
+		if owner.PasswordChangedAtMs != nil {
+			t.Errorf("password_changed_at_ms is %d after a refused change, want null", *owner.PasswordChangedAtMs)
+		}
+		if _, err := svc.Authenticate(ctx, otherToken); err != nil {
+			t.Errorf("a refused change logged the other session out: %v", err)
+		}
+	})
+
+	t.Run("new_password_equal_to_the_current_one_names_new_password", func(t *testing.T) {
+		svc, db, _, password := setup(t)
+		current, _, _ := svc.Login(ctx, "owner", password, "")
+
+		err := svc.ChangePassword(ctx, current.UserID, current.ID, password, password)
+		var e *apierr.Error
+		if !errors.As(err, &e) || e.Code != "validation_failed" || len(e.Fields) != 1 ||
+			e.Fields[0].Field != "new_password" || e.Fields[0].Code != "same_as_current" {
+			t.Fatalf("reusing the current password gave %v, want validation_failed with new_password same_as_current", err)
+		}
+		var owner model.User
+		db.First(&owner)
+		if owner.PasswordChangedAtMs != nil {
+			t.Errorf("reusing the current password counted as a change at %d", *owner.PasswordChangedAtMs)
+		}
+	})
+}

@@ -1,5 +1,11 @@
-import type { Preview } from "@storybook/vue3-vite";
+import { type Preview, setup } from "@storybook/vue3-vite";
+import { i18n } from "../src/shared/i18n";
 import "../src/app/styles/index.css";
+
+// Feature components take their copy from the shared catalogue, as in the app.
+setup((app) => {
+  app.use(i18n);
+});
 
 // Every story renders once per theme, so one axe run covers light and dark.
 const preview: Preview = {
