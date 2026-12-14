@@ -1,0 +1,4 @@
+/* The single CSS entry, imported by main.ts; it emits the theme once for every component (ADR-0020). */
+@import "@/shared/ui/tailwind.css";
+@import "./fonts.css";
+@import "./base.css";
