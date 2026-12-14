@@ -20,6 +20,11 @@ export default defineConfig([
     rules: {
       // Every user-visible string is a t() key in en-US.json (F-007); the stepper's minus sign is a glyph.
       "vue/no-bare-strings-in-template": ["error", { allowlist: ["−", "+"] }],
+      // FormField labels a slotted control by for/id, which WCAG accepts as much as nesting.
+      "vuejs-accessibility/label-has-for": [
+        "error",
+        { required: { some: ["nesting", "id"] } },
+      ],
     },
   },
   {
