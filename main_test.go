@@ -21,6 +21,7 @@ import (
 	_ "modernc.org/sqlite"
 
 	"github.com/spushjo/wtrain/internal/database"
+	"github.com/spushjo/wtrain/internal/database/migrations"
 )
 
 const testBase = "/k3d9x2qv/"
@@ -109,8 +110,8 @@ func TestRunCommand(t *testing.T) {
 		if err != nil {
 			t.Fatalf("healthz body is not JSON: %v", err)
 		}
-		if resp.StatusCode != http.StatusOK || health.Status != "ok" || health.Version != "dev" || health.SchemaVersion == nil || *health.SchemaVersion != 0 {
-			t.Errorf("healthz = %d %+v, want 200 ok, version dev, schema_version 0", resp.StatusCode, health)
+		if resp.StatusCode != http.StatusOK || health.Status != "ok" || health.Version != "dev" || health.SchemaVersion == nil || *health.SchemaVersion != migrations.Latest() {
+			t.Errorf("healthz = %d %+v, want 200 ok, version dev, schema_version %d", resp.StatusCode, health, migrations.Latest())
 		}
 
 		resp, err = http.Get("http://" + s.addr + testBase + "anything/deep")
@@ -190,9 +191,9 @@ func TestRunCommand(t *testing.T) {
 		var stdout bytes.Buffer
 		code := runCLI(context.Background(), []string{"run"}, env, &stdout, io.Discard)
 		if code != 4 {
-			t.Errorf("wtrain run on a v7 database with a v0 binary exited %d, want 4", code)
+			t.Errorf("wtrain run on a v7 database with a v%d binary exited %d, want 4", migrations.Latest(), code)
 		}
-		if want := "database schema v7 is newer than this binary (v0)"; !strings.Contains(stdout.String(), want) {
+		if want := fmt.Sprintf("database schema v7 is newer than this binary (v%d)", migrations.Latest()); !strings.Contains(stdout.String(), want) {
 			t.Errorf("log %q does not say %q", stdout.String(), want)
 		}
 	})
@@ -261,8 +262,8 @@ func TestVersionCommand(t *testing.T) {
 	t.Cleanup(func() { version, commit = saved[0], saved[1] })
 
 	for _, c := range []struct{ version, commit, want string }{
-		{"v0.3.1", "1a2b3c4", "wtrain 0.3.1 (commit 1a2b3c4, schema 0)\n"},
-		{"dev", "", "wtrain dev (commit unknown, schema 0)\n"},
+		{"v0.3.1", "1a2b3c4", "wtrain 0.3.1 (commit 1a2b3c4, schema 1)\n"},
+		{"dev", "", "wtrain dev (commit unknown, schema 1)\n"},
 	} {
 		version, commit = c.version, c.commit
 		var out bytes.Buffer
