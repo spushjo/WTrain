@@ -201,3 +201,14 @@ The confirmation sweep found that every fix of the first sweep holds, and six mo
 | I2-5 | F-002 | No Prettier options are specified. | Prettier's defaults, with no config file; they match the mockups' `check-styles.mjs`, which F-005 copies into `frontend/tools/`. |
 | I2-6 | F-002 | The shell shows "WTrain" before vue-i18n exists. | `App.vue` renders a literal `<h1>WTrain</h1>` in `<main>`; F-007 moves it to a `t()` key. |
 | I2-7 | F-002 | Steiger cannot see an import of a `.vue` file. | ESLint's `no-restricted-imports` forbids `@/…/*.vue` (ADR-0019, "Enforcement"). |
+
+### Implementation (F-003)
+
+| Item | Feature | Gap | Default to follow |
+| --- | --- | --- | --- |
+| I3-1 | F-003 | 01 names the backup `wtrain-pre-v<target>` but not the target when several migrations are pending. | One backup per run, named after the newest migration the binary applies. |
+| I3-2 | F-003 | The spec gives no mode for backups. | `backups/` is created 0700 and each backup 0600, as `wtrain.db` is: a backup holds the whole history. |
+| I3-3 | F-003 | Removing an old backup can fail after the new backup has been written and verified. | The run stops with exit 3 and applies no migration, like any other backup failure; the new backup stays. |
+| I3-4 | F-003 | "Only the five most recent automatic backups are kept" does not say how backups are ordered. | By the UTC timestamp in the name; only files named `wtrain-pre-v<N>-<ts>.db` are counted or removed. |
+| I3-5 | F-003 | Exit 3 cannot be reached through the real binary while it has no migration, so nothing is pending. | `TestMigrate/backup_failure_aborts_with_exit_3` proves the runner stops with `ErrBackupFailed`, and `TestMigrateFailureExitCodes` maps it to 3. The read-only-directory case runs only on Unix (Windows ignores the read-only bit on directories); the backups-is-a-file case runs everywhere. |
+| I3-6 | F-003 | 07 says that before the first release, the upgrade test also starts from the first release's migrations plus the seeded history, but `servicetest.SeedHistory` arrives with F-017. | `TestUpgrade` starts from an empty database and from every `testdata/migrations/v*.db` (none yet). F-017 adds the seeded-history case. |
