@@ -18,5 +18,24 @@
   },
   "app": {
     "name": "WTrain"
+  },
+  "common": {
+    "coming_soon": "Coming soon."
+  },
+  "errors": {
+    "invalid_credentials": "That username and password don't match.",
+    "rate_limited": "Too many attempts. Try again in {seconds} seconds."
+  },
+  "login": {
+    "title": "Log in to WTrain",
+    "username": "Username",
+    "password": "Password",
+    "submit": "Log in",
+    "show_password": "Show",
+    "hide_password": "Hide",
+    "offline": "You're offline. Connect to the internet to log in."
+  },
+  "today": {
+    "title": "Today"
   }
 }

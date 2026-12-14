@@ -1,0 +1,90 @@
+import type { z } from "zod";
+import { basePath } from "@/shared/lib";
+import type { FieldError } from "./generated/types";
+import { ErrorEnvelopeSchema } from "./generated/zod";
+
+type Method = "GET" | "POST" | "PUT" | "PATCH" | "DELETE";
+
+// A failed request, carrying the error envelope's parts the frontend renders (04-api.md, "Error envelope").
+export class ApiError extends Error {
+  constructor(
+    readonly status: number,
+    readonly code: string,
+    readonly messageKey: string,
+    readonly fields: FieldError[] = [],
+    readonly retryAfterSeconds: number | null = null,
+  ) {
+    super(`${status} ${code}`);
+    this.name = "ApiError";
+  }
+}
+
+let csrfToken: string | null = null;
+
+// The token of the current session, from Me; every write sends it as X-CSRF-Token.
+export function setCsrfToken(token: string | null): void {
+  csrfToken = token;
+}
+
+export function apiRequest<S extends z.ZodType>(
+  method: Method,
+  path: string,
+  options: { schema: S; body?: unknown },
+): Promise<z.infer<S>>;
+export function apiRequest(
+  method: Method,
+  path: string,
+  options?: { body?: unknown },
+): Promise<void>;
+export async function apiRequest(
+  method: Method,
+  path: string,
+  options: { schema?: z.ZodType; body?: unknown } = {},
+): Promise<unknown> {
+  const headers: Record<string, string> = { Accept: "application/json" };
+  if (options.body !== undefined) headers["Content-Type"] = "application/json";
+  if (method !== "GET" && csrfToken) headers["X-CSRF-Token"] = csrfToken;
+  const response = await fetch(
+    new URL(`${basePath}api/v1/${path}`, document.baseURI),
+    {
+      method,
+      headers,
+      body:
+        options.body === undefined ? undefined : JSON.stringify(options.body),
+    },
+  );
+  if (!response.ok) throw await errorOf(response);
+  if (!options.schema) return undefined;
+  const parsed = options.schema.safeParse(await response.json());
+  if (!parsed.success) {
+    console.error(
+      `${method} ${path}: response breaks its schema`,
+      parsed.error.issues,
+    );
+    throw internal(response.status);
+  }
+  return parsed.data;
+}
+
+async function errorOf(response: Response): Promise<ApiError> {
+  const parsed = ErrorEnvelopeSchema.safeParse(
+    await response.json().catch(() => null),
+  );
+  if (!parsed.success) return internal(response.status);
+  const { code, message_key, fields } = parsed.data.error;
+  const retryAfter = Number.parseInt(
+    response.headers.get("Retry-After") ?? "",
+    10,
+  );
+  return new ApiError(
+    response.status,
+    code,
+    message_key,
+    fields,
+    Number.isNaN(retryAfter) ? null : retryAfter,
+  );
+}
+
+function internal(status: number): ApiError {
+  return new ApiError(status, "internal", "api.error.internal");
+}

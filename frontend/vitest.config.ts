@@ -4,7 +4,7 @@ import { playwright } from "@vitest/browser-playwright";
 import { defineConfig, mergeConfig } from "vitest/config";
 import viteConfig from "./vite.config";
 
-// Projects by segment (frontend/CLAUDE.md, "Tests"); the component project arrives with the first jsdom test.
+// Projects by segment (frontend/CLAUDE.md, "Tests").
 export default mergeConfig(
   viteConfig,
   defineConfig({
@@ -22,6 +22,15 @@ export default mergeConfig(
               "src/shared/ui/*.test.ts",
               "tools/**/*.test.ts",
             ],
+          },
+        },
+        {
+          extends: true,
+          test: {
+            name: "component",
+            environment: "jsdom",
+            include: ["src/**/ui/**/*.test.ts"],
+            exclude: ["src/shared/ui/*.test.ts"],
           },
         },
         {

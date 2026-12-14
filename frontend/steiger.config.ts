@@ -7,4 +7,9 @@ export default defineConfig([
     // Pages-first placement makes single-consumer slices legitimate, such as the app shell (ADR-0019).
     rules: { "fsd/insignificant-slice": "off" },
   },
+  {
+    // 06-architecture.md, "Frontend slices", names app/providers/ for the app's plugin setup.
+    files: ["./src/app/providers/**"],
+    rules: { "fsd/segments-by-purpose": "off" },
+  },
 ]);

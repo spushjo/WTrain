@@ -1,13 +1,16 @@
 import { expect, test } from "@playwright/test";
 import { HealthSchema } from "../src/shared/api/generated/zod";
 import { checkA11y } from "./support/axe";
+import { serveFreshBinary } from "./support/server";
+
+const wtrain = serveFreshBinary();
 
 test("serves the shell at the base path", async ({ page }) => {
   await page.goto("./");
   await expect(page).toHaveTitle("WTrain");
   await expect(
-    page.getByRole("heading", { level: 1, name: "WTrain" }),
-    "the Vue app did not render its translated heading: the binary serves the placeholder, the assets failed to load or en-US.json was not loaded",
+    page.getByRole("heading", { level: 1, name: "Log in to WTrain" }),
+    "the Vue app did not render its translated login heading: the binary serves the placeholder, the assets failed to load or en-US.json was not loaded",
   ).toBeVisible();
   await checkA11y(page);
 });
@@ -60,6 +63,7 @@ test("the health body matches the schema generated from Go", async ({
 test("serves the OpenAPI document listing the registry routes", async ({
   request,
 }) => {
+  await request.post("api/v1/auth/login", { data: wtrain().owner });
   const response = await request.get("api/v1/openapi.json");
   expect(response.status(), "GET {base}api/v1/openapi.json").toBe(200);
   const doc = await response.json();
