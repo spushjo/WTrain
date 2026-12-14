@@ -5,6 +5,7 @@ import (
 	"context"
 	"crypto/tls"
 	"database/sql"
+	"errors"
 	"fmt"
 	"io"
 	"log/slog"
@@ -31,9 +32,11 @@ var (
 )
 
 const (
-	exitOK      = 0
-	exitFailed  = 1
-	exitInvalid = 2
+	exitOK           = 0
+	exitFailed       = 1
+	exitInvalid      = 2
+	exitBackupFailed = 3
+	exitSchemaNewer  = 4
 )
 
 const usage = "usage: wtrain [run | migrate | version | healthcheck]"
@@ -84,7 +87,7 @@ func runCLI(ctx context.Context, args, environ []string, stdout, stderr io.Write
 	db, err := openAndMigrate(ctx, cfg, log)
 	if err != nil {
 		log.Error("database", "err", err)
-		return exitFailed
+		return migrateExitCode(err)
 	}
 	defer db.Close()
 	if cmd == "migrate" {
@@ -95,6 +98,18 @@ func runCLI(ctx context.Context, args, environ []string, stdout, stderr io.Write
 		return exitFailed
 	}
 	return exitOK
+}
+
+// migrateExitCode maps a failure to open and migrate the database to its exit code.
+func migrateExitCode(err error) int {
+	var newer *database.NewerSchemaError
+	switch {
+	case errors.Is(err, database.ErrBackupFailed):
+		return exitBackupFailed
+	case errors.As(err, &newer):
+		return exitSchemaNewer
+	}
+	return exitFailed
 }
 
 func buildVersion() string { return strings.TrimPrefix(version, "v") }
