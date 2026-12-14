@@ -60,7 +60,9 @@ func TestSignal(t *testing.T) {
 				t.Errorf("wait for helper: %v", err)
 			}
 		case <-time.After(10 * time.Second):
-			cmd.Process.Kill()
+			if err := cmd.Process.Kill(); err != nil {
+				t.Errorf("kill the helper still running after SIGTERM: %v", err)
+			}
 			t.Fatal("wtrain run still running 10 s after SIGTERM")
 		}
 	})
