@@ -142,6 +142,73 @@
         }
       }
     },
+    "/api/v1/auth/sessions": {
+      "get": {
+        "summary": "The owner's live browser sessions, marking this one",
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthSessionList"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error envelope",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/auth/sessions/{id}": {
+      "delete": {
+        "summary": "End one browser session of the owner",
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "default": {
+            "description": "Error envelope",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/openapi.json": {
       "get": {
         "summary": "This OpenAPI 3.1 document",
@@ -254,6 +321,128 @@
         }
       }
     },
+    "/api/v1/tokens": {
+      "get": {
+        "summary": "The owner's API tokens, revoked ones included, newest first",
+        "security": [
+          {
+            "session": []
+          },
+          {
+            "bearer": [
+              "admin"
+            ]
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiTokenList"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error envelope",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "summary": "Create an API token; the response is the only time the token is shown",
+        "security": [
+          {
+            "session": []
+          },
+          {
+            "bearer": [
+              "admin"
+            ]
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateTokenRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreatedToken"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error envelope",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/tokens/{id}": {
+      "delete": {
+        "summary": "Revoke an API token",
+        "security": [
+          {
+            "session": []
+          },
+          {
+            "bearer": [
+              "admin"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "default": {
+            "description": "Error envelope",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/healthz": {
       "get": {
         "summary": "Report that the service and its database are up",
@@ -285,6 +474,155 @@
   },
   "components": {
     "schemas": {
+      "ApiToken": {
+        "type": "object",
+        "properties": {
+          "created_at": {
+            "type": "string",
+            "examples": [
+              "2026-10-07T15:26:47.000Z"
+            ]
+          },
+          "expires_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "examples": [
+              "2027-01-01T00:00:00.000Z"
+            ]
+          },
+          "id": {
+            "type": "string",
+            "examples": [
+              "019a0f3e-0000-7000-8000-000000000001"
+            ]
+          },
+          "last_used_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "examples": [
+              "2026-10-08T06:02:11.000Z"
+            ]
+          },
+          "name": {
+            "type": "string",
+            "examples": [
+              "export-script"
+            ]
+          },
+          "revoked_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "examples": [
+              "2026-10-09T18:40:00.000Z"
+            ]
+          },
+          "scopes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "token_prefix": {
+            "type": "string",
+            "examples": [
+              "a1b2c3d4"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "token_prefix",
+          "scopes",
+          "expires_at",
+          "last_used_at",
+          "created_at",
+          "revoked_at"
+        ]
+      },
+      "ApiTokenList": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ApiToken"
+            }
+          }
+        },
+        "required": [
+          "items"
+        ]
+      },
+      "AuthSession": {
+        "type": "object",
+        "properties": {
+          "created_at": {
+            "type": "string",
+            "examples": [
+              "2026-10-07T15:26:47.000Z"
+            ]
+          },
+          "current": {
+            "type": "boolean",
+            "examples": [
+              true
+            ]
+          },
+          "expires_at": {
+            "type": "string",
+            "examples": [
+              "2026-11-07T06:02:11.000Z"
+            ]
+          },
+          "id": {
+            "type": "string",
+            "examples": [
+              "019a0f3d-0000-7000-8000-000000000001"
+            ]
+          },
+          "last_seen_at": {
+            "type": "string",
+            "examples": [
+              "2026-10-08T06:02:11.000Z"
+            ]
+          },
+          "user_agent": {
+            "type": "string",
+            "examples": [
+              "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X)"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "created_at",
+          "last_seen_at",
+          "expires_at",
+          "user_agent",
+          "current"
+        ]
+      },
+      "AuthSessionList": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AuthSession"
+            }
+          }
+        },
+        "required": [
+          "items"
+        ]
+      },
       "ChangePasswordRequest": {
         "type": "object",
         "properties": {
@@ -306,6 +644,57 @@
         "required": [
           "current_password",
           "new_password"
+        ]
+      },
+      "CreateTokenRequest": {
+        "type": "object",
+        "properties": {
+          "expires_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "examples": [
+              "2027-01-01T00:00:00.000Z"
+            ]
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "examples": [
+              "export-script"
+            ]
+          },
+          "scopes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "name",
+          "scopes",
+          "expires_at"
+        ]
+      },
+      "CreatedToken": {
+        "type": "object",
+        "properties": {
+          "api_token": {
+            "$ref": "#/components/schemas/ApiToken"
+          },
+          "token": {
+            "type": "string",
+            "examples": [
+              "wtr_kq3Yt0b2V9xH1mR8sWcJ4nLpZa6dEuFgQiTo7yKhB5v"
+            ]
+          }
+        },
+        "required": [
+          "api_token",
+          "token"
         ]
       },
       "ErrorBody": {

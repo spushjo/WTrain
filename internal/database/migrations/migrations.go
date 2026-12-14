@@ -5,7 +5,7 @@ import "github.com/spushjo/wtrain/internal/database"
 
 // All returns the migrations; each NNNN_name.go file adds its entry here.
 func All() []database.Migration {
-	return []database.Migration{Init}
+	return []database.Migration{Init, APIToken}
 }
 
 // Latest is the schema version the binary migrates to.

@@ -65,22 +65,23 @@ func contractViolations(engine []gin.RouteInfo, registry []Route, rows []endpoin
 	for _, r := range engine {
 		served[r.Method+" "+r.Path] = true
 	}
-	registered := map[string]bool{}
+	registered, registeredForGin := map[string]bool{}, map[string]bool{}
 	for _, r := range registry {
 		registered[r.Method+" "+r.Path] = true
+		registeredForGin[r.Method+" "+ginPath(r.Path)] = true
 	}
 	documented := map[string]endpointRow{}
 	for _, row := range rows {
 		documented[row.Method+" "+row.Path] = row
 	}
 	for _, r := range engine {
-		if key := r.Method + " " + r.Path; !registered[key] {
+		if key := r.Method + " " + r.Path; !registeredForGin[key] {
 			out = append(out, key+" is served by Gin but missing from the registry")
 		}
 	}
 	for _, r := range registry {
 		key := r.Method + " " + r.Path
-		if !served[key] {
+		if !served[r.Method+" "+ginPath(r.Path)] {
 			out = append(out, key+" is in the registry but Gin does not serve it")
 		}
 		row, ok := documented[key]
@@ -152,6 +153,16 @@ func TestRouteRegistryContract(t *testing.T) {
 			}
 		})
 	}
+
+	t.Run("path_parameters_in_gin_form_match_the_api_form", func(t *testing.T) {
+		route := Route{Method: http.MethodDelete, Path: "/api/v1/tokens/{id}", Scope: ScopeAdmin}
+		got := contractViolations(
+			[]gin.RouteInfo{{Method: http.MethodDelete, Path: "/api/v1/tokens/:id"}},
+			[]Route{route}, []endpointRow{{http.MethodDelete, "/api/v1/tokens/{id}", "admin", "F-010"}}, nil)
+		if len(got) != 0 {
+			t.Errorf("Gin's :id and 04-api.md's {id} were reported as drift: %q", got)
+		}
+	})
 
 	t.Run("live_registry_gin_and_api_tables_agree", func(t *testing.T) {
 		o := Options{BasePath: "/", Dist: fstest.MapFS{"index.html": {Data: []byte(`<base href="/">`)}}}

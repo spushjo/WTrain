@@ -6,6 +6,7 @@ import (
 	"encoding/hex"
 	"errors"
 	"regexp"
+	"slices"
 	"strings"
 	"testing"
 	"time"
@@ -15,6 +16,7 @@ import (
 	"github.com/spushjo/wtrain/internal/database/dbtest"
 	"github.com/spushjo/wtrain/internal/database/model"
 	"github.com/spushjo/wtrain/internal/service/authsvc"
+	"github.com/spushjo/wtrain/internal/service/tokensvc"
 	"github.com/spushjo/wtrain/internal/web/apierr"
 )
 
@@ -166,6 +168,116 @@ func TestAuthenticate(t *testing.T) {
 			t.Errorf("row has last_seen %d and expires %d, want %d and %d", row.LastSeenAtMs, row.ExpiresAtMs, c.now.UnixMilli(), want.UnixMilli())
 		}
 	})
+
+	t.Run("revoked_and_expired_tokens_fail", func(t *testing.T) {
+		svc, db, c, _ := setup(t)
+		tokens, ownerID := tokensvc.New(db, c.Now), ownerOf(t, db)
+		revoked, revokedToken, _ := tokensvc.New(db, c.Now).Create(ctx, ownerID, tokensvc.Create{Name: "revoked", Scopes: []string{"read", "write"}})
+		expiry := c.now.Add(time.Hour).UnixMilli()
+		_, expiringToken, err := tokens.Create(ctx, ownerID, tokensvc.Create{Name: "expiring", Scopes: []string{"read"}, ExpiresAtMs: &expiry})
+		if err != nil {
+			t.Fatalf("create the tokens: %v", err)
+		}
+		got, err := svc.AuthenticateToken(ctx, revokedToken)
+		if err != nil || got.ID != revoked.ID || got.UserID != ownerID || !slices.Equal(got.Scopes, []string{"read", "write"}) {
+			t.Fatalf("a live token authenticated as %+v (err %v), want %s of the owner with read and write", got, err, revoked.ID)
+		}
+		if err := tokens.Revoke(ctx, ownerID, revoked.ID); err != nil {
+			t.Fatalf("revoke: %v", err)
+		}
+		_, err = svc.AuthenticateToken(ctx, revokedToken)
+		wantCode(t, err, "unauthenticated", "a revoked token")
+
+		if _, err := svc.AuthenticateToken(ctx, expiringToken); err != nil {
+			t.Errorf("a token before its expiry failed: %v", err)
+		}
+		c.now = time.UnixMilli(expiry)
+		_, err = svc.AuthenticateToken(ctx, expiringToken)
+		wantCode(t, err, "unauthenticated", "a token at its expiry instant")
+		_, err = svc.AuthenticateToken(ctx, "wtr_"+strings.Repeat("x", 43))
+		wantCode(t, err, "unauthenticated", "an unknown token")
+	})
+
+	t.Run("token_use_records_last_used_at_most_once_a_minute", func(t *testing.T) {
+		svc, db, c, _ := setup(t)
+		created, token, err := tokensvc.New(db, c.Now).Create(ctx, ownerOf(t, db), tokensvc.Create{Name: "ci", Scopes: []string{"read"}})
+		if err != nil {
+			t.Fatalf("create: %v", err)
+		}
+		lastUsed := func() *int64 {
+			var row model.APIToken
+			db.Take(&row, "id = ?", created.ID)
+			return row.LastUsedAtMs
+		}
+		first := c.now.UnixMilli()
+		if _, err := svc.AuthenticateToken(ctx, token); err != nil || lastUsed() == nil || *lastUsed() != first {
+			t.Fatalf("first use left last_used_at %v (err %v), want %d", lastUsed(), err, first)
+		}
+		c.now = c.now.Add(59 * time.Second)
+		if _, err := svc.AuthenticateToken(ctx, token); err != nil || *lastUsed() != first {
+			t.Errorf("use 59 s later set last_used_at to %d (err %v), want it kept at %d", *lastUsed(), err, first)
+		}
+		c.now = c.now.Add(2 * time.Second)
+		if _, err := svc.AuthenticateToken(ctx, token); err != nil || *lastUsed() != c.now.UnixMilli() {
+			t.Errorf("use 61 s after the first set last_used_at to %d (err %v), want %d", *lastUsed(), err, c.now.UnixMilli())
+		}
+	})
+}
+
+func TestListSessions(t *testing.T) {
+	t.Run("most_recently_seen_first_without_expired", func(t *testing.T) {
+		ctx := context.Background()
+		svc, _, c, password := setup(t)
+		old, _, _ := svc.Login(ctx, "owner", password, "old phone")
+		c.now = c.now.Add(24 * time.Hour)
+		laptop, _, _ := svc.Login(ctx, "owner", password, "laptop")
+		c.now = c.now.Add(time.Hour)
+		phone, _, _ := svc.Login(ctx, "owner", password, "phone")
+		c.now = old.ExpiresAt
+
+		sessions, err := svc.ListSessions(ctx, phone.UserID)
+		var ids []string
+		for _, s := range sessions {
+			ids = append(ids, s.ID)
+		}
+		if err != nil || !slices.Equal(ids, []string{phone.ID, laptop.ID}) {
+			t.Errorf("listed %v (err %v), want phone then laptop (%s, %s): the expired one left out", ids, err, phone.ID, laptop.ID)
+		}
+	})
+}
+
+func TestRevokeSession(t *testing.T) {
+	ctx := context.Background()
+
+	t.Run("ends_only_that_session", func(t *testing.T) {
+		svc, _, _, password := setup(t)
+		kept, keptToken, _ := svc.Login(ctx, "owner", password, "")
+		ended, endedToken, _ := svc.Login(ctx, "owner", password, "")
+		if err := svc.RevokeSession(ctx, kept.UserID, ended.ID); err != nil {
+			t.Fatalf("revoke: %v", err)
+		}
+		_, err := svc.Authenticate(ctx, endedToken)
+		wantCode(t, err, "unauthenticated", "the revoked session")
+		if _, err := svc.Authenticate(ctx, keptToken); err != nil {
+			t.Errorf("the other session stopped working: %v", err)
+		}
+	})
+
+	t.Run("unknown_session_is_not_found", func(t *testing.T) {
+		svc, _, _, password := setup(t)
+		me, _, _ := svc.Login(ctx, "owner", password, "")
+		err := svc.RevokeSession(ctx, me.UserID, "019a0f3d-0000-7000-8000-00000000ffff")
+		wantCode(t, err, "not_found", "revoking a session that does not exist")
+	})
+}
+
+func ownerOf(t *testing.T, db *gorm.DB) string {
+	t.Helper()
+	var owner model.User
+	if err := db.Take(&owner).Error; err != nil {
+		t.Fatalf("read the owner: %v", err)
+	}
+	return owner.ID
 }
 
 func TestDeleteExpiredSessions(t *testing.T) {

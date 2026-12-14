@@ -19,7 +19,8 @@ const (
 	ScopeAdmin   Scope = "admin"
 )
 
-// Route is one entry of THE route registry (ADR-0015); Path is relative to the base path.
+// Route is one entry of THE route registry (ADR-0015); Path is relative to the base path and
+// writes parameters as 04-api.md does ({id}).
 // Status is the success status, 200 when zero.
 type Route struct {
 	Method   string
@@ -71,6 +72,17 @@ func Routes(o Options) []Route {
 			Summary: "Replace the password; every other session of the owner ends",
 		},
 		{
+			Method: http.MethodGet, Path: "/api/v1/auth/sessions", Scope: ScopeSession,
+			Handler:  controller.ListSessions(o.Auth),
+			Response: apitypes.AuthSessionList{},
+			Summary:  "The owner's live browser sessions, marking this one",
+		},
+		{
+			Method: http.MethodDelete, Path: "/api/v1/auth/sessions/{id}", Scope: ScopeSession, Status: http.StatusNoContent,
+			Handler: controller.RevokeSession(o.Auth),
+			Summary: "End one browser session of the owner",
+		},
+		{
 			Method: http.MethodGet, Path: "/api/v1/profile", Scope: ScopeRead,
 			Handler:  controller.GetProfile(o.Profiles),
 			Response: apitypes.Profile{},
@@ -81,6 +93,23 @@ func Routes(o Options) []Route {
 			Handler: controller.PatchProfile(o.Profiles),
 			Request: apitypes.ProfilePatch{}, Response: apitypes.Profile{},
 			Summary: "Change the time zone, units, locale or theme, or finish setup",
+		},
+		{
+			Method: http.MethodGet, Path: "/api/v1/tokens", Scope: ScopeAdmin,
+			Handler:  controller.ListTokens(o.Tokens),
+			Response: apitypes.ApiTokenList{},
+			Summary:  "The owner's API tokens, revoked ones included, newest first",
+		},
+		{
+			Method: http.MethodPost, Path: "/api/v1/tokens", Scope: ScopeAdmin, Status: http.StatusCreated,
+			Handler: controller.CreateToken(o.Tokens),
+			Request: apitypes.CreateTokenRequest{}, Response: apitypes.CreatedToken{},
+			Summary: "Create an API token; the response is the only time the token is shown",
+		},
+		{
+			Method: http.MethodDelete, Path: "/api/v1/tokens/{id}", Scope: ScopeAdmin, Status: http.StatusNoContent,
+			Handler: controller.RevokeToken(o.Tokens),
+			Summary: "Revoke an API token",
 		},
 	}
 }

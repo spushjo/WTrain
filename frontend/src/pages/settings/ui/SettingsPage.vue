@@ -49,7 +49,13 @@ function changeUnits(units: string) {
 
 <template>
   <main class="settings-page">
-    <PageHeader :title="t('settings.title')" />
+    <PageHeader :title="t('settings.title')">
+      <template #actions>
+        <RouterLink class="settings-page__link" :to="{ name: 'security' }">
+          {{ t("settings.security_link") }}
+        </RouterLink>
+      </template>
+    </PageHeader>
     <AppPanel :title="t('settings.profile_title')">
       <div v-if="profile.data.value" class="settings-page__section">
         <ProfileFields
@@ -85,6 +91,10 @@ function changeUnits(units: string) {
 
 .settings-page {
   @apply mx-auto flex max-w-5xl flex-col gap-4 p-4;
+}
+
+.settings-page__link {
+  @apply font-bold text-accent underline-offset-4 hover:underline;
 }
 
 .settings-page__section {

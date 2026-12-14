@@ -294,3 +294,21 @@ The confirmation sweep found that every fix of the first sweep holds, and six mo
 | I9-9 | F-009 | Reka's `ComboboxRoot` does not carry the component's scoped-style attribute, so a block class on it gets no styles. | `TimeZoneSelect` wraps it in its own `div.select-input`. The `Filtered` story checks that the list opens under the input, at most 18 rem tall. |
 | I9-10 | F-009 | Nothing says what `/setup` does once setup is done. | Non-blocking: it still opens (step 2 only) and re-sending is harmless, since `setup_completed_at` is set once. No redirect was added. |
 | I9-11 | F-009 | `PUT /auth/password` has no attempt limit. | Non-blocking: it needs a live session and the CSRF token, and each try costs an argon2id hash. A limit, if wanted, would reuse the login throttle keyed by user. |
+
+### Implementation (F-010)
+
+| Item | Feature | Gap | Default to follow |
+| --- | --- | --- | --- |
+| I10-1 | F-010 | The registry, Gin and 04-api.md write path parameters differently (I6-7). | The registry keeps 04's `{id}`. `web.New` hands Gin `:id` through `ginPath`, the contract test compares Gin's routes through the same function, and the generator declares each template as a required string path parameter. |
+| I10-2 | F-010 | 06's request lifecycle names `Principal{UserID, Scopes, Via}`. | `middleware.Principal{UserID, Session, Scopes}`: a non-nil `Session` is a browser session, which has every scope. `SessionOf` is valid only on routes that `RequireScope("session")` guards. CSRF applies to sessions only, since a browser never sends a bearer token on its own. |
+| I10-3 | F-010 | Token authentication could live in `authsvc` or `tokensvc`. | `authsvc.AuthenticateToken`, where the tests_first test sits. `tokensvc.Hash` is the one definition of the stored hash, and both services use it. |
+| I10-4 | F-010 | 04 names no field code for an empty token name or an empty scope list. | `required`; 04's row now says "missing, null or empty". `useForm` reads Zod's string minimum of 1 as `required`. The generator has no array minimum, so the Security form refines `scopes` to be non-empty. Names are not trimmed (01 says 1–64 characters). |
+| I10-5 | F-010 | 04 lists 400 for an unparseable path parameter, but the token and session `DELETE` rows list none. | A malformed id is `404 not_found`, like an unknown one. |
+| I10-6 | F-010 | No order for `GET /auth/sessions`. | Most recently seen first, expired sessions left out. The page puts "This device" first (05). |
+| I10-7 | F-010 | Tokens that `wtrain token create --expires` made can expire, and 05 shows only "Revoked". | An expired token shows "Expired" (`security.expired`) and, like a revoked one, has no "Revoke". |
+| I10-8 | F-010, F-011 | Nothing links to Security until F-011's navigation. | Settings' header links to it ("Sessions and API tokens", `settings.security_link`). F-011 may replace the link with its own sub-navigation. |
+| I10-9 | F-010 | The Clipboard API needs a secure context, and a LAN install over plain http has none. | "Copy" then selects the field's text for a manual copy, and "Copied" shows only after a successful write. |
+| I10-10 | F-010, F-019 | `api.field.too_early` interpolates `{min}` as a raw RFC 3339 instant. | Non-blocking: no F-010 screen renders it (there is no expiry control). F-019, which first renders the code, formats `min` with `format.ts`. |
+| I10-11 | F-010 | R5-7 gives exit 2 for a bad flag, but a past `--expires` is refused by the service, not the flag parser. | It exits 2 as well. stderr names each field and code as the envelope does (`expires_at too_early`). |
+| I10-12 | F-010 | 04's scope table put password and sessions under `admin`, while their endpoint rows, which the contract test checks, say `session`. | The rows stand, because a leaked token must not lock the owner out. The scope table now lists `admin` as profile, tokens and backup, and says that password and sessions need a browser session. |
+| I10-13 | F-010 | I8-8 left `dbtest.CreateUser` to the first test with another user's rows. | F-010's `TestUserScoping` adds it: a user with an unusable password. |

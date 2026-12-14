@@ -371,3 +371,30 @@ func compact(t *testing.T, raw json.RawMessage) string {
 	out, _ := json.Marshal(v)
 	return string(out)
 }
+
+func TestGeneratePathParameters(t *testing.T) {
+	t.Run("openapi_declares_each_path_parameter", func(t *testing.T) {
+		files, err := Generate([]web.Route{
+			{Method: http.MethodDelete, Path: "/api/v1/tokens/{id}", Scope: web.ScopeAdmin, Status: http.StatusNoContent, Summary: "Revoke"},
+			route(web.ScopeRead, nil, Inner{}),
+		})
+		if err != nil {
+			t.Fatalf("generating a route with a path parameter failed: %v", err)
+		}
+		var doc struct {
+			Paths map[string]map[string]struct {
+				Parameters json.RawMessage
+			}
+		}
+		if err := json.Unmarshal(files.OpenAPI, &doc); err != nil {
+			t.Fatalf("openapi.json is not JSON: %v", err)
+		}
+		want := `[{"name":"id","in":"path","required":true,"schema":{"type":"string"}}]`
+		if got := compact(t, doc.Paths["/api/v1/tokens/{id}"]["delete"].Parameters); got != compact(t, json.RawMessage(want)) {
+			t.Errorf("DELETE /api/v1/tokens/{id} declares parameters %s, want %s (OpenAPI requires every path template)", got, want)
+		}
+		if got := doc.Paths["/api/v1/sample"]["post"].Parameters; got != nil {
+			t.Errorf("a path without templates declares parameters %s, want none", got)
+		}
+	})
+}

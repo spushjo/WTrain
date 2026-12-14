@@ -14,6 +14,7 @@ import (
 
 	"github.com/spushjo/wtrain/internal/service/authsvc"
 	"github.com/spushjo/wtrain/internal/service/profilesvc"
+	"github.com/spushjo/wtrain/internal/service/tokensvc"
 	"github.com/spushjo/wtrain/internal/web/controller"
 	"github.com/spushjo/wtrain/internal/web/middleware"
 )
@@ -29,6 +30,7 @@ type Options struct {
 	SchemaVersion  func(context.Context) (int, error)
 	Auth           *authsvc.Service
 	Profiles       *profilesvc.Service
+	Tokens         *tokensvc.Service
 	Throttle       *middleware.LoginThrottle
 	CookieSecure   string
 	TrustedProxies []string
@@ -49,23 +51,28 @@ func New(o Options) (http.Handler, error) {
 	authenticate := middleware.Authenticate(o.Auth, sessionCookies(o))
 	base := engine.Group(strings.TrimSuffix(o.BasePath, "/"))
 	for _, r := range Routes(o) {
-		base.Handle(r.Method, r.Path, handlers(r, authenticate)...)
+		base.Handle(r.Method, ginPath(r.Path), handlers(r, authenticate)...)
 	}
 	engine.NoRoute(fallback)
 	return engine, nil
 }
 
-// handlers puts authentication and CSRF before every non-public route and binds every declared Request,
-// so no route can forget either.
+// handlers puts authentication, CSRF and the scope check before every non-public route and binds every
+// declared Request, so no route can forget any of them.
 func handlers(r Route, authenticate gin.HandlerFunc) []gin.HandlerFunc {
 	var chain []gin.HandlerFunc
 	if r.Scope != ScopePublic {
-		chain = append(chain, authenticate, middleware.CSRF)
+		chain = append(chain, authenticate, middleware.CSRF, middleware.RequireScope(string(r.Scope)))
 	}
 	if r.Request != nil {
 		chain = append(chain, controller.BindJSON(r.Request))
 	}
 	return append(chain, r.Handler)
+}
+
+// ginPath turns 04-api.md's {id} into Gin's :id.
+func ginPath(path string) string {
+	return strings.NewReplacer("{", ":", "}", "").Replace(path)
 }
 
 func sessionCookies(o Options) middleware.Cookies {

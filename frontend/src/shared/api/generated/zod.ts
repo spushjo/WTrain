@@ -54,10 +54,49 @@ export const ChangePasswordRequestSchema = z.object({
   new_password: z.string().min(12).max(128),
 });
 
+export const AuthSessionSchema = z.object({
+  id: z.string(),
+  created_at: z.string(),
+  last_seen_at: z.string(),
+  expires_at: z.string(),
+  user_agent: z.string(),
+  current: z.boolean(),
+});
+
+export const AuthSessionListSchema = z.object({
+  items: z.array(AuthSessionSchema),
+});
+
 export const ProfilePatchSchema = z.object({
   time_zone: z.string().optional(),
   unit_system: z.string().optional(),
   locale: z.string().optional(),
   theme: z.string().optional(),
   setup_completed: z.boolean().optional(),
+});
+
+export const ApiTokenSchema = z.object({
+  id: z.string(),
+  name: z.string(),
+  token_prefix: z.string(),
+  scopes: z.array(z.string()),
+  expires_at: z.string().nullable(),
+  last_used_at: z.string().nullable(),
+  created_at: z.string(),
+  revoked_at: z.string().nullable(),
+});
+
+export const ApiTokenListSchema = z.object({
+  items: z.array(ApiTokenSchema),
+});
+
+export const CreateTokenRequestSchema = z.object({
+  name: z.string().min(1).max(64),
+  scopes: z.array(z.string()),
+  expires_at: z.string().nullable(),
+});
+
+export const CreatedTokenSchema = z.object({
+  api_token: ApiTokenSchema,
+  token: z.string(),
 });

@@ -3,6 +3,7 @@ package migrations
 import (
 	"context"
 	"database/sql"
+	"fmt"
 	"os"
 	"path/filepath"
 	"testing"
@@ -61,6 +62,32 @@ func TestUpgrade(t *testing.T) {
 			t.Errorf("schema version = %d (err %v), want the latest migration %d", v, err, Latest())
 		}
 	})
+
+	// Until v1.0.0 commits a fixture, each earlier version is built here (09-implementation-plan.md, M1).
+	for v := 1; v < Latest(); v++ {
+		t.Run(fmt.Sprintf("from_v%d_with_an_owner", v), func(t *testing.T) {
+			dir := t.TempDir()
+			db := openDataDir(t, dir)
+			backups := filepath.Join(dir, "backups")
+			if err := database.Migrate(ctx, db, All()[:v], "dev", backups); err != nil {
+				t.Fatalf("migrate to v%d: %v", v, err)
+			}
+			mustExec(t, db, insertUser, ownerID, "owner")
+			mustExec(t, db, insertSession, "019a0f3d-0000-7000-8000-000000000001", ownerID, hashA)
+			if err := database.Migrate(ctx, db, All(), "dev", backups); err != nil {
+				t.Fatalf("upgrade from v%d: %v", v, err)
+			}
+			if got, _ := database.SchemaVersion(ctx, db); got != Latest() {
+				t.Errorf("schema version after upgrading from v%d = %d, want %d", v, got, Latest())
+			}
+			if counts := rowCounts(t, db); counts["user"] != 1 || counts["auth_session"] != 1 {
+				t.Errorf("upgrading from v%d left %v, want the owner and its session kept", v, counts)
+			}
+			if entries, _ := os.ReadDir(backups); len(entries) != 1 {
+				t.Errorf("backups after upgrading from v%d: %d files, want the one pre-migration backup", v, len(entries))
+			}
+		})
+	}
 
 	fixtures, err := filepath.Glob(filepath.Join("..", "..", "..", "testdata", "migrations", "v*.db"))
 	if err != nil {
