@@ -11,6 +11,7 @@ import (
 
 	"github.com/spushjo/wtrain/internal/web/apierr"
 	"github.com/spushjo/wtrain/internal/web/apitypes"
+	"github.com/spushjo/wtrain/internal/web/openapi"
 )
 
 // Healthz answers GET {base}healthz; schemaVersion doubles as the database probe.
@@ -26,4 +27,9 @@ func Healthz(version string, schemaVersion func(context.Context) (int, error)) g
 		}
 		c.JSON(http.StatusOK, apitypes.Health{Status: "ok", Version: version, SchemaVersion: v, Database: "ok"})
 	}
+}
+
+// OpenAPI answers GET {base}api/v1/openapi.json with the embedded document.
+func OpenAPI(c *gin.Context) {
+	c.Data(http.StatusOK, "application/json; charset=utf-8", openapi.Document)
 }

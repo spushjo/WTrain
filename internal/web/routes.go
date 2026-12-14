@@ -12,7 +12,10 @@ import (
 // Scope is who may call a route (04-api.md, "Authentication and scopes").
 type Scope string
 
-const ScopePublic Scope = "public"
+const (
+	ScopePublic Scope = "public"
+	ScopeRead   Scope = "read"
+)
 
 // Route is one entry of THE route registry (ADR-0015); Path is relative to the base path.
 type Route struct {
@@ -25,13 +28,19 @@ type Route struct {
 	Summary  string
 }
 
-func routes(o Options) []Route {
+// Routes is THE route registry: Gin, the OpenAPI document and the frontend types are built from it.
+func Routes(o Options) []Route {
 	return []Route{
 		{
 			Method: http.MethodGet, Path: "/healthz", Scope: ScopePublic,
 			Handler:  controller.Healthz(o.Version, o.SchemaVersion),
 			Response: apitypes.Health{},
 			Summary:  "Report that the service and its database are up",
+		},
+		{
+			Method: http.MethodGet, Path: "/api/v1/openapi.json", Scope: ScopeRead,
+			Handler: controller.OpenAPI,
+			Summary: "This OpenAPI 3.1 document",
 		},
 	}
 }

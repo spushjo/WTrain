@@ -1,0 +1,56 @@
+package controller
+
+import (
+	"encoding/json"
+	"errors"
+	"io"
+	"reflect"
+	"strings"
+
+	"github.com/gin-gonic/gin"
+
+	"github.com/spushjo/wtrain/internal/web/apierr"
+	"github.com/spushjo/wtrain/internal/web/apitypes"
+)
+
+const bodyKey = "wtrain.body"
+
+// BindJSON decodes the request body into a new value of proto's type for Body, rejecting unknown fields (04-api.md, "Conventions").
+func BindJSON(proto any) gin.HandlerFunc {
+	t := reflect.TypeOf(proto)
+	return func(c *gin.Context) {
+		if c.ContentType() != "application/json" {
+			apierr.Write(c, apierr.BadRequest("The request body must be application/json."))
+			return
+		}
+		v := reflect.New(t).Interface()
+		dec := json.NewDecoder(c.Request.Body)
+		dec.DisallowUnknownFields()
+		if err := dec.Decode(v); err != nil {
+			apierr.Write(c, decodeError(err))
+			return
+		}
+		if _, err := dec.Token(); !errors.Is(err, io.EOF) {
+			apierr.Write(c, apierr.BadRequest("The request body holds more than one JSON value."))
+			return
+		}
+		c.Set(bodyKey, v)
+	}
+}
+
+// Body is the request body BindJSON decoded.
+func Body[T any](c *gin.Context) *T {
+	return c.MustGet(bodyKey).(*T)
+}
+
+func decodeError(err error) *apierr.Error {
+	// encoding/json reports an unknown field only in its message.
+	if name, ok := strings.CutPrefix(err.Error(), `json: unknown field "`); ok {
+		return apierr.Validation(apitypes.FieldError{Field: strings.TrimSuffix(name, `"`), Code: "unknown_field", Params: map[string]any{}})
+	}
+	var typeErr *json.UnmarshalTypeError
+	if errors.As(err, &typeErr) {
+		return apierr.Validation(apitypes.FieldError{Field: typeErr.Field, Code: "invalid_format", Params: map[string]any{}})
+	}
+	return apierr.BadRequest("The request body is not valid JSON.")
+}
