@@ -30,8 +30,12 @@ const (
 	maxUserAgentLen = 256
 )
 
-// ErrOwnerExists refuses a second owner.
-var ErrOwnerExists = errors.New("an owner already exists")
+var (
+	// ErrOwnerExists refuses a second owner.
+	ErrOwnerExists = errors.New("an owner already exists")
+	// ErrNoOwner is a management command run before the owner exists.
+	ErrNoOwner = errors.New("there is no owner yet; run wtrain admin init or start the server once")
+)
 
 // Service is the auth service; now is its clock.
 type Service struct {
@@ -80,6 +84,16 @@ func (s *Service) CreateOwner(ctx context.Context) (string, error) {
 		return "", err
 	}
 	return password, nil
+}
+
+// OwnerID is the owner's id, for management commands that act as the owner.
+func (s *Service) OwnerID(ctx context.Context) (string, error) {
+	var owner model.User
+	err := s.db.WithContext(ctx).Where("username = ?", OwnerUsername).Take(&owner).Error
+	if errors.Is(err, gorm.ErrRecordNotFound) {
+		return "", ErrNoOwner
+	}
+	return owner.ID, err
 }
 
 // Login checks the password and starts a session; the returned token is the cookie value, stored only as its SHA-256.

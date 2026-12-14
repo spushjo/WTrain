@@ -395,3 +395,86 @@ func TestRunOwnerAndSessions(t *testing.T) {
 		}
 	})
 }
+
+var tokenLine = regexp.MustCompile(`^wtr_[A-Za-z0-9_-]{43}\n$`)
+
+func runTokenCreate(t *testing.T, env []string, args ...string) (code int, stdout, stderr string) {
+	t.Helper()
+	var out, errOut bytes.Buffer
+	code = runCLI(context.Background(), append([]string{"token", "create"}, args...), env, &out, &errOut)
+	return code, out.String(), errOut.String()
+}
+
+func TestTokenCreate(t *testing.T) {
+	t.Run("prints_token_once", func(t *testing.T) {
+		env, dataDir := serverEnv(t)
+		if code := runCLI(context.Background(), []string{"admin", "init"}, env, io.Discard, io.Discard); code != 0 {
+			t.Fatalf("admin init exited %d", code)
+		}
+		code, stdout, stderr := runTokenCreate(t, env, "--name", "ci", "--scopes", "read", "--expires", "2099-01-01")
+		if code != 0 || !tokenLine.MatchString(stdout) {
+			t.Fatalf("token create exited %d and printed %q (stderr %q), want 0 and only a wtr_ token with a newline", code, stdout, stderr)
+		}
+		db, err := database.Open(dataDir)
+		if err != nil {
+			t.Fatal(err)
+		}
+		var name, scopes string
+		var expires int64
+		err = db.QueryRow("SELECT name, scopes, expires_at_ms FROM api_token").Scan(&name, &scopes, &expires)
+		db.Close()
+		if err != nil || name != "ci" || scopes != "read" || expires != time.Date(2099, 1, 1, 0, 0, 0, 0, time.UTC).UnixMilli() {
+			t.Errorf("stored token %q scopes %q expiring %d (err %v), want ci, read, 2099-01-01 00:00 UTC", name, scopes, expires, err)
+		}
+
+		s := startServer(t, env)
+		req, _ := http.NewRequest(http.MethodGet, "http://"+s.addr+testBase+"api/v1/openapi.json", nil)
+		req.Header.Set("Authorization", "Bearer "+strings.TrimSpace(stdout))
+		resp, err := http.DefaultClient.Do(req)
+		if err != nil {
+			t.Fatal(err)
+		}
+		resp.Body.Close()
+		if resp.StatusCode != http.StatusOK {
+			t.Errorf("the printed token got %d from openapi.json, want 200 (scope read)", resp.StatusCode)
+		}
+		if strings.Contains(s.stderr.String(), strings.TrimSpace(stdout)) {
+			t.Errorf("the server logged the token")
+		}
+	})
+
+	t.Run("refuses_what_it_cannot_create", func(t *testing.T) {
+		env, _ := serverEnv(t)
+		if code, _, stderr := runTokenCreate(t, env, "--name", "ci", "--scopes", "read"); code != 1 || !strings.Contains(stderr, "no owner") {
+			t.Errorf("token create without an owner exited %d with %q, want 1 and that there is no owner", code, stderr)
+		}
+		if code := runCLI(context.Background(), []string{"admin", "init"}, env, io.Discard, io.Discard); code != 0 {
+			t.Fatalf("admin init exited %d", code)
+		}
+		if code, _, _ := runTokenCreate(t, env, "--name", "ci", "--scopes", "read"); code != 0 {
+			t.Fatalf("the first token create exited %d", code)
+		}
+		for _, tc := range []struct {
+			name   string
+			args   []string
+			code   int
+			stderr string
+		}{
+			{"taken_name", []string{"--name", "ci", "--scopes", "write"}, 1, "name not_unique"},
+			{"unknown_scope", []string{"--name", "ci2", "--scopes", "read,root"}, 2, "scopes invalid_format"},
+			{"no_name", []string{"--scopes", "read"}, 2, "name required"},
+			{"no_scopes", []string{"--name", "ci2"}, 2, "scopes required"},
+			{"unknown_flag", []string{"--name", "ci2", "--scopes", "read", "--owner", "x"}, 2, "not defined: -owner"},
+			{"unreadable_expiry", []string{"--name", "ci2", "--scopes", "read", "--expires", "next week"}, 2, "YYYY-MM-DD"},
+			{"past_expiry", []string{"--name", "ci2", "--scopes", "read", "--expires", "2020-01-01"}, 2, "expires_at too_early"},
+		} {
+			t.Run(tc.name, func(t *testing.T) {
+				code, stdout, stderr := runTokenCreate(t, env, tc.args...)
+				if code != tc.code || stdout != "" || !strings.Contains(stderr, tc.stderr) {
+					t.Errorf("token create %q exited %d, stdout %q, stderr %q; want %d, nothing on stdout and %q on stderr",
+						tc.args, code, stdout, stderr, tc.code, tc.stderr)
+				}
+			})
+		}
+	})
+}

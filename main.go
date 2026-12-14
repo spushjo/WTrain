@@ -6,6 +6,7 @@ import (
 	"crypto/tls"
 	"database/sql"
 	"errors"
+	"flag"
 	"fmt"
 	"io"
 	"log/slog"
@@ -14,6 +15,7 @@ import (
 	"os"
 	"os/signal"
 	"path/filepath"
+	"slices"
 	"strings"
 	"syscall"
 	"time"
@@ -26,6 +28,8 @@ import (
 	"github.com/spushjo/wtrain/internal/service/profilesvc"
 	"github.com/spushjo/wtrain/internal/service/tokensvc"
 	"github.com/spushjo/wtrain/internal/web"
+	"github.com/spushjo/wtrain/internal/web/apierr"
+	"github.com/spushjo/wtrain/internal/web/apitypes"
 	"github.com/spushjo/wtrain/internal/web/middleware"
 )
 
@@ -43,7 +47,7 @@ const (
 	exitSchemaNewer  = 4
 )
 
-const usage = "usage: wtrain [run | migrate | admin init | version | healthcheck]"
+const usage = "usage: wtrain [run | migrate | admin init | token create --name N --scopes read,write [--expires YYYY-MM-DD] | version | healthcheck]"
 
 func main() {
 	os.Exit(cli(os.Args[1:]))
@@ -64,6 +68,15 @@ func runCLI(ctx context.Context, args, environ []string, stdout, stderr io.Write
 	if cmd == "admin" && len(args) > 1 && args[1] == "init" {
 		cmd, args = "admin init", args[1:]
 	}
+	var token tokenRequest
+	if cmd == "token" && len(args) > 1 && args[1] == "create" {
+		var err error
+		if token, err = parseTokenCreate(args[2:]); err != nil {
+			fmt.Fprintf(stderr, "wtrain token create: %v\n%s\n", err, usage)
+			return exitInvalid
+		}
+		cmd, args = "token create", args[:1]
+	}
 	if len(args) > 1 {
 		fmt.Fprintf(stderr, "wtrain %s: unexpected arguments %q\n%s\n", cmd, args[1:], usage)
 		return exitInvalid
@@ -72,7 +85,7 @@ func runCLI(ctx context.Context, args, environ []string, stdout, stderr io.Write
 		fmt.Fprintf(stdout, "wtrain %s (commit %s, schema %d)\n", buildVersion(), buildCommit(), migrations.Latest())
 		return exitOK
 	}
-	if cmd != "run" && cmd != "migrate" && cmd != "admin init" && cmd != "healthcheck" {
+	if !slices.Contains([]string{"run", "migrate", "admin init", "token create", "healthcheck"}, cmd) {
 		fmt.Fprintf(stderr, "wtrain: unknown command %q\n%s\n", cmd, usage)
 		return exitInvalid
 	}
@@ -86,7 +99,11 @@ func runCLI(ctx context.Context, args, environ []string, stdout, stderr io.Write
 		return healthcheck(ctx, cfg, stderr)
 	}
 
-	log := newLogger(cfg, stdout)
+	logOut := stdout
+	if cmd == "token create" {
+		logOut = stderr // stdout carries only the token
+	}
+	log := newLogger(cfg, logOut)
 	slog.SetDefault(log)
 	for _, name := range config.UnknownVars(environ) {
 		log.Warn("unknown environment variable, ignored", "name", name)
@@ -109,6 +126,9 @@ func runCLI(ctx context.Context, args, environ []string, stdout, stderr io.Write
 	if cmd == "admin init" {
 		return adminInit(ctx, cfg, auth, stdout, stderr)
 	}
+	if cmd == "token create" {
+		return tokenCreate(ctx, auth, tokensvc.New(gdb, time.Now), token, stdout, stderr)
+	}
 	if err := createOwnerIfMissing(ctx, cfg, auth, stderr); err != nil {
 		log.Error("create the owner", "err", err)
 		return exitFailed
@@ -129,6 +149,76 @@ func adminInit(ctx context.Context, cfg config.Config, auth *authsvc.Service, st
 	}
 	printCredentials(stdout, password, baseURL(cfg.Listen, cfg.BasePath, cfg.TLS()))
 	return exitOK
+}
+
+// tokenRequest is what token create's flags ask for; Expires is midnight UTC of --expires (R5-7).
+type tokenRequest struct {
+	apitypes.CreateTokenRequest
+	expiresAtMs *int64
+}
+
+// parseTokenCreate reads the flags and checks them with the API's own rules, before the database is opened.
+func parseTokenCreate(args []string) (tokenRequest, error) {
+	flags := flag.NewFlagSet("token create", flag.ContinueOnError)
+	flags.SetOutput(io.Discard)
+	name := flags.String("name", "", "token name")
+	scopes := flags.String("scopes", "", "comma-separated scopes")
+	expires := flags.String("expires", "", "expiry date YYYY-MM-DD")
+	if err := flags.Parse(args); err != nil {
+		return tokenRequest{}, err
+	}
+	if flags.NArg() > 0 {
+		return tokenRequest{}, fmt.Errorf("unexpected arguments %q", flags.Args())
+	}
+	r := tokenRequest{CreateTokenRequest: apitypes.CreateTokenRequest{Name: *name}}
+	if *scopes != "" {
+		r.Scopes = strings.Split(*scopes, ",")
+	}
+	if *expires != "" {
+		day, err := time.Parse(time.DateOnly, *expires)
+		if err != nil {
+			return tokenRequest{}, fmt.Errorf("--expires %q is not a date YYYY-MM-DD", *expires)
+		}
+		ms := day.UnixMilli()
+		r.expiresAtMs = &ms
+	}
+	if fields := r.Validate(); len(fields) > 0 {
+		return tokenRequest{}, fieldsError(fields)
+	}
+	return r, nil
+}
+
+// tokenCreate creates an API token for the owner and prints it, and only it, once.
+func tokenCreate(ctx context.Context, auth *authsvc.Service, tokens *tokensvc.Service, r tokenRequest, stdout, stderr io.Writer) int {
+	ownerID, err := auth.OwnerID(ctx)
+	if err != nil {
+		fmt.Fprintf(stderr, "wtrain token create: %v\n", err)
+		return exitFailed
+	}
+	_, token, err := tokens.Create(ctx, ownerID, tokensvc.Create{Name: r.Name, Scopes: r.Scopes, ExpiresAtMs: r.expiresAtMs})
+	var e *apierr.Error
+	switch {
+	case errors.As(err, &e) && e.Code == "validation_failed":
+		fmt.Fprintf(stderr, "wtrain token create: %v\n", fieldsError(e.Fields))
+		return exitInvalid
+	case errors.As(err, &e):
+		fmt.Fprintf(stderr, "wtrain token create: %s: %v\n", e.Message, fieldsError(e.Fields))
+		return exitFailed
+	case err != nil:
+		fmt.Fprintf(stderr, "wtrain token create: %v\n", err)
+		return exitFailed
+	}
+	fmt.Fprintln(stdout, token)
+	return exitOK
+}
+
+// fieldsError names each refused field and its code, as the API's envelope does.
+func fieldsError(fields []apitypes.FieldError) error {
+	parts := make([]string, 0, len(fields))
+	for _, f := range fields {
+		parts = append(parts, f.Field+" "+f.Code)
+	}
+	return errors.New(strings.Join(parts, ", "))
 }
 
 // createOwnerIfMissing creates the owner on a first start and prints the credentials once to stderr.
