@@ -1,2 +1,2 @@
 # shellcheck shell=sh
-make test-go
+make test-go test-fe
