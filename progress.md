@@ -25,6 +25,14 @@ Tests: `python3 tools/speccheck/speccheck.py --mermaid` passes. The styling setu
 Spec changes: new ADR-0019 and ADR-0020; frontend paths in the spec, ADRs and backlog moved to the slice layout (`src/shared/api/generated/`, `src/pages/<slice>/ui/<Name>Page.vue`, …); F-002 adds the Steiger check; F-005 now builds the `shared/ui` kit with scoped styles; 05's component tables name each component's slice and feature; `lint-fe` runs Steiger and `lint-css` lints `.vue` files; the mockup since-list "next" tag is now a badge.
 Notes for the next session: merge this branch into `main` first. The mockups keep one CSS file per block; that layout is theirs only.
 
+## 2026-12-14 Fix: speccheck baseline red on main: DONE
+
+Branch / PR: fix/speccheck-baseline / https://github.com/spushjo/WTrain/compare/main...fix/speccheck-baseline
+Done: `python3 tools/speccheck/speccheck.py` passes on `main` again, so F-001 can start from a green baseline. F-001 was not started this session, because the routine forbids starting a feature on a red main.
+Tests: speccheck is the failing check: red seen on `main` (feature-mentions and adr-refs: this file named four removed feature ids and the withdrawn import ADR; `reference.py` crashing on `strftime('%-d')` on Windows), green after the fix; e2e: not applicable (no application code).
+Spec changes: none. The previous entry no longer names the removed feature ids or the withdrawn ADR number, and `tools/reference/reference.py` formats PR dates portably (its generated blocks are unchanged).
+Notes for the next session: on Windows, Python's `zoneinfo` has no zone database, so `reference.py` and `make_history.py` fail with "No time zone found with key Europe/Istanbul" unless the `tzdata` package is installed in the interpreter that runs them (`python -m pip install tzdata`); Linux and macOS need nothing. `docs/mockups/build_mockups.py` still uses `%-d` and only runs on glibc/BSD libc. Next feature: F-001.
+
 ## 2026-12-13 Specification revision, import removed: DONE
 
 Branch / PR: claude/admiring-cray-ae565v (spec only, no application code)

@@ -461,7 +461,7 @@ def blocks(ref):
     cards.append("2. Long break: " + ("; ".join(f"\"{e['days_since_last']} days since {e['name']}. Start with your last total, {e['last']['value']}.\"" for e in long_breaks) if long_breaks else "not shown (no exercise at 14 days or more)"))
     recent_prs.sort(key=lambda np: np[1]["date"], reverse=True)
     pr_head = f"{len(recent_prs)} new best{'s' if len(recent_prs) != 1 else ''} in the last 14 days"
-    pr_detail = ", ".join(f"{n} {p['value']} ({dt.date.fromisoformat(p['date']).strftime('%b %-d')})" for n, p in recent_prs)
+    pr_detail = ", ".join(f"{n} {p['value']} ({(d := dt.date.fromisoformat(p['date'])):%b} {d.day})" for n, p in recent_prs)
     cards.append("3. New PR: " + (f"\"{pr_head}\" with the detail line \"{pr_detail}\"" if recent_prs else "not shown"))
     plateaus = [e["name"] for e in ex.values() if e["plateau_now"] == "plateau"]
     cards.append("4. Plateau: " + (", ".join(plateaus) if plateaus else "not shown (no exercise on a plateau)"))
