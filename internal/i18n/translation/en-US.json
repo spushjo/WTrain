@@ -1,0 +1,17 @@
+{
+  "api": {
+    "error": {
+      "bad_request": "The server couldn't read that request.",
+      "not_found": "This doesn't exist or has been removed.",
+      "unavailable": "The server can't reach its database right now.",
+      "validation_failed": "Some fields need attention."
+    },
+    "field": {
+      "invalid_format": "This value isn't valid.",
+      "unknown_field": "This field isn't recognised."
+    }
+  },
+  "app": {
+    "name": "WTrain"
+  }
+}
