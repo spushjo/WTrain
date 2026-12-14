@@ -1,13 +1,16 @@
 import { expect, test } from "@playwright/test";
 import { checkA11y } from "./support/axe";
 import { serveFreshBinary } from "./support/server";
+import { completeSetup } from "./support/setup";
 
 const wtrain = serveFreshBinary();
 
 test("redirects to login, refuses wrong credentials, then returns to the page it came from", async ({
   page,
   context,
+  request,
 }) => {
+  const owner = await completeSetup(request, wtrain().owner);
   await page.goto("./?from=e2e");
   await expect(
     page,
@@ -22,7 +25,7 @@ test("redirects to login, refuses wrong credentials, then returns to the page it
   ).toBeVisible();
   await checkA11y(page);
 
-  await page.getByLabel("Username").fill(wtrain().owner.username);
+  await page.getByLabel("Username").fill(owner.username);
   await page.getByLabel("Password").fill("not-the-password");
   await page.getByRole("button", { name: "Log in" }).click();
   const message = page.getByRole("alert");
@@ -30,7 +33,7 @@ test("redirects to login, refuses wrong credentials, then returns to the page it
   await expect(message, "focus must move to the message").toBeFocused();
   await checkA11y(page);
 
-  await page.getByLabel("Password").fill(wtrain().owner.password);
+  await page.getByLabel("Password").fill(owner.password);
   await page.getByRole("button", { name: "Log in" }).click();
   await expect(page, "login must return to next").toHaveURL(
     new URL("./?from=e2e", wtrain().url).href,
