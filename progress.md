@@ -17,6 +17,14 @@ Notes for the next session: <anything surprising: a flaky test, a gotcha, a tool
 
 ---
 
+## 2026-12-14 F-007 Shared translation catalogue and formatting: DONE
+
+Branch / PR: feat/F-007-translation-catalogue-formatting / https://github.com/spushjo/WTrain/compare/main...feat/F-007-translation-catalogue-formatting (pushed; the PR is opened from this link, as `gh` is missing here)
+Done: `internal/i18n/translation/en-US.json` exists as nested groups and is the frontend's only message source: `shared/i18n` loads it into vue-i18n 11.4.29 as `en-US`, and the app heading renders through `t("app.name")`. Literal template text fails ESLint (`vue/no-bare-strings-in-template`). `apierr.Statuses` is the code→status table; `Write` takes every status from it. Go's `i18n.Messages` reads the embedded catalogue. `shared/lib/format.ts` has `formatShortDate`, `formatLongDate` and `formatTime` in the profile time zone.
+Tests: vue-unit `keys.test.ts › every used key exists and every key is used` plus five scanner cases; `format.test.ts › formats dates in the profile time zone`, `… › dates an evening instant by the profile zone, not by UTC`; go-unit `TestErrorKeysExist`; lint: ESLint flagged App.vue's literal heading. Red seen: yes for all: the key test listed the dead `app.name` before App.vue used it, and a planted `app.tagline` as missing; the scanner case for `keypath=` failed with that regex branch removed; `TestErrorKeysExist` named `unavailable` with its key removed; the format tests got `3:13 PM` and `Dec 10` from a zone-ignoring formatter. E2e: `smoke.spec.ts › serves the shell at the base path` failed against a binary built with empty messages (the heading showed the key) and passes now; 6 passed against `bin/wtrain.exe`. `make verify` green.
+Spec changes: open-questions.md, "Implementation (F-007)": I7-1 to I7-7 (the `api.error.*` copy written here, the code table holding only emitted codes, the key scanner's limits).
+Notes for the next session: the PR is about 245 changed lines without the lockfile. `make verify` needs shellcheck on PATH: `export PATH="$PATH:/c/Users/user/AppData/Roaming/Python/Python315/Scripts"`. Run Vitest from `/c/Users/...` (upper-case drive), or every file fails with "reading 'config'". A new envelope code goes into `apierr.Statuses` with its `api.error.<code>` key, or `TestErrorKeysExist` fails. Write every key literally (I7-4): the scanner cannot see keys built at runtime. F-008 is eligible once this merges.
+
 ## 2026-12-14 F-006 Route registry, OpenAPI document and generated TypeScript and Zod: DONE
 
 Branch / PR: feat/F-006-route-registry-openapi-codegen / https://github.com/spushjo/WTrain/compare/main...feat/F-006-route-registry-openapi-codegen (pushed; the PR is opened from this link, as `gh` is missing here)
