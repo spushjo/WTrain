@@ -1,0 +1,103 @@
+<script setup lang="ts">
+import { useId } from "vue";
+
+const props = withDefaults(
+  defineProps<{
+    label: string;
+    unit: string;
+    decrementLabel: string;
+    incrementLabel: string;
+    target?: string;
+    valueText?: string;
+    min?: number;
+    max?: number;
+    step?: number;
+    compact?: boolean;
+  }>(),
+  { target: undefined, valueText: undefined, min: 0, max: 1000, step: 1 },
+);
+const model = defineModel<number>({ required: true });
+const labelId = useId();
+
+function change(by: number): void {
+  model.value = Math.min(props.max, Math.max(props.min, model.value + by));
+}
+</script>
+
+<template>
+  <div class="stepper" :class="{ 'stepper--compact': compact }">
+    <span :id="labelId" class="stepper__label">
+      {{ label }}
+      <span v-if="target" class="stepper__target">{{ target }}</span>
+    </span>
+    <div class="stepper__control">
+      <button
+        class="stepper__button"
+        type="button"
+        :aria-label="decrementLabel"
+        @click="change(-step)"
+      >
+        −
+      </button>
+      <output
+        class="stepper__value"
+        role="spinbutton"
+        tabindex="0"
+        :aria-labelledby="labelId"
+        :aria-valuenow="model"
+        :aria-valuemin="min"
+        :aria-valuemax="max"
+        :aria-valuetext="valueText"
+        >{{ model }}<span class="stepper__unit">{{ unit }}</span></output
+      >
+      <button
+        class="stepper__button"
+        type="button"
+        :aria-label="incrementLabel"
+        @click="change(step)"
+      >
+        +
+      </button>
+    </div>
+  </div>
+</template>
+
+<style scoped>
+@reference "@/shared/ui/tailwind.css";
+
+.stepper {
+  @apply flex flex-col gap-2;
+}
+
+.stepper__label {
+  @apply flex items-baseline justify-between text-sm font-bold text-muted;
+}
+
+.stepper__target {
+  @apply font-regular;
+}
+
+.stepper__control {
+  @apply grid grid-cols-3 items-stretch overflow-hidden rounded-lg border border-control bg-surface;
+}
+
+.stepper__button {
+  @apply flex min-h-20 cursor-pointer items-center justify-center border-0 bg-sunken font-body text-3xl font-bold text-ink hover:bg-line active:bg-line;
+}
+
+.stepper__value {
+  @apply flex flex-col items-center justify-center text-hero font-bold text-ink tabular-nums;
+}
+
+.stepper__unit {
+  @apply -mt-2 text-sm font-regular text-muted;
+}
+
+.stepper--compact .stepper__button {
+  @apply min-h-12 text-xl;
+}
+
+.stepper--compact .stepper__value {
+  @apply text-2xl;
+}
+</style>

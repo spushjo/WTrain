@@ -15,7 +15,9 @@
     "e2e": "playwright test",
     "prepare": "cd .. && husky frontend/.husky",
     "test": "vitest run",
-    "lint:css": "stylelint \"src/**/*.{css,vue}\" && node tools/check-styles.mjs"
+    "lint:css": "stylelint \"src/**/*.{css,vue}\" && node tools/check-styles.mjs",
+    "storybook": "storybook dev -p 6006",
+    "build-storybook": "storybook build"
   },
   "dependencies": {
     "@fontsource/atkinson-hyperlegible-next": "5.3.1",
