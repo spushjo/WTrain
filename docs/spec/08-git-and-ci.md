@@ -71,7 +71,7 @@ Installed by `npm install` in `frontend/` through husky (`"prepare": "cd .. && h
 
 | Hook | Runs | Budget |
 | --- | --- | --- |
-| `pre-commit` | lint-staged: Prettier and ESLint `--fix` on staged `*.{ts,vue}`, Stylelint on staged `*.{css,vue}`, `gofumpt -l` and `go vet` on the packages of staged `*.go` | under 10 s |
+| `pre-commit` | lint-staged: Prettier and ESLint `--fix` on staged `*.{ts,vue}`, Stylelint on staged `*.{css,vue}`, `gofumpt -d` (it exits 1 when it would reformat; `-l` exits 0) and `go vet` on the packages of staged `*.go` | under 10 s |
 | `commit-msg` | commitlint | under 1 s |
 | `pre-push` | `make test-go test-fe` | under 2 min |
 
@@ -132,6 +132,8 @@ F-004 creates the CI jobs and the `verify` entries for the targets whose tooling
 | `gen-check` | F-006 |
 | `a11y` | F-011 |
 | `install-test` | F-051 |
+| `test-fe` (and in `pre-push`), Stylelint in `pre-commit` | F-005 |
+| `mutation` (nightly) | the first feature that creates a package of `MUTATION_PKGS` |
 
 `make verify` is the local gate and must pass before every push that is meant for review. Its run time budget on a developer laptop is 6 minutes.
 
@@ -148,25 +150,26 @@ jobs:
   reference-check:  { steps: [checkout, setup-python 3.13, make reference-check] }
   spec-check:       { steps: [checkout, setup-python 3.13, setup-node, make spec-check] }
   lint-go:          { steps: [checkout, setup-go, make lint-go] }
-  lint-fe:          { steps: [checkout, setup-node, make deps, make lint-fe] }
-  lint-css:         { steps: [checkout, setup-node, make deps, make lint-css] }
+  lint-fe:          { steps: [checkout, setup-node, npm ci, make lint-fe] }
+  lint-css:         { steps: [checkout, setup-node, npm ci, make lint-css] }
   lint-sh:          { steps: [checkout, setup-go, make lint-sh] }
   format-check:     { steps: [checkout, setup-go, setup-node, make deps, make format-check] }
-  typecheck:        { steps: [checkout, setup-node, make deps, make typecheck] }
+  typecheck:        { steps: [checkout, setup-node, npm ci, make typecheck] }
   test-go:          { steps: [checkout, setup-go, make test-go] }
-  race:             { steps: [checkout, setup-go, apt gcc, make race] }
+  race:             { steps: [checkout, setup-go, make race] }
   fuzz-smoke:       { steps: [checkout, setup-go, make fuzz-smoke] }
-  test-fe:          { steps: [checkout, setup-node, make deps, playwright install chromium, make test-fe] }
-  build:            { steps: [checkout, setup-go, setup-node, make deps, make build, upload bin/wtrain] }
-  build-storybook:  { steps: [checkout, setup-node, make deps, make build-storybook] }
-  e2e:              { needs: build, steps: [checkout, setup-node, make deps, download bin/wtrain, playwright install chromium, make e2e, upload report on failure] }
+  test-fe:          { steps: [checkout, setup-node, npm ci, playwright install chromium, make test-fe] }
+  build:            { steps: [checkout, setup-go, setup-node, make deps, make build] }
+  build-storybook:  { steps: [checkout, setup-node, npm ci, make build-storybook] }
+  e2e:              { steps: [checkout, setup-go, setup-node, make deps, playwright install chromium, make e2e, upload test-results on failure] }
   vulncheck:        { steps: [checkout, setup-go, make vulncheck] }
-  a11y:             { needs: build, if: frontend changed, steps: [..., make a11y] }
-  docker:           { if: Dockerfile changed, steps: [checkout, make docker] }
+  changes:          { steps: [checkout, git diff against the base: did frontend/ or the Dockerfile change?] }
+  a11y:             { needs: changes, if: frontend changed, steps: [..., make a11y] }
+  docker:           { needs: changes, if: Dockerfile changed, steps: [checkout, make docker] }
   verify:           { needs: [all of the above except the conditional ones], steps: [echo ok] }
 ```
 
-The `verify` job is the single required status check on `main`. Third-party actions are pinned by full commit SHA with the version in a comment; Dependabot updates them weekly. No workflow runs pull-request code with secrets.
+Jobs that need only Node install with `npm ci` in `frontend/`, because `make deps` also runs `go mod download`, which would fetch a Go toolchain the job never uses. `make e2e` depends on `build`, so the `e2e` job builds its own binary rather than downloading one. The `race` job uses the `gcc` of the `ubuntu-24.04` image. The `verify` job is the single required status check on `main`. Third-party actions are pinned by full commit SHA with the version in a comment; Dependabot updates them weekly. No workflow runs pull-request code with secrets.
 
 `nightly.yml`, on `schedule: cron "17 2 * * *"` and `workflow_dispatch`: `fuzz-long`, `mutation` (matrix over `internal/analytics`, `internal/textkey`, `internal/service/workoutsvc`, `internal/web/middleware`; survivors uploaded as artifacts and summarized in the job summary; informational, no threshold), `vulncheck`, `audit-fe`, `a11y`, `install-test`. A failing nightly opens or updates one issue labelled `nightly`.
 
