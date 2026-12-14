@@ -16,6 +16,7 @@ const (
 	ScopePublic  Scope = "public"
 	ScopeRead    Scope = "read"
 	ScopeSession Scope = "session"
+	ScopeAdmin   Scope = "admin"
 )
 
 // Route is one entry of THE route registry (ADR-0015); Path is relative to the base path.

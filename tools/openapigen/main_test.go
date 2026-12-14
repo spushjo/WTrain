@@ -51,6 +51,14 @@ type Sample struct {
 	Extra    map[string]string `json:"extra"`
 }
 
+// Patch has fields a request may leave out, and a length rule the form checks before sending.
+type Patch struct {
+	Name     *string `json:"name,omitempty" example:"Squat"`
+	Password string  `json:"password" minLength:"12" maxLength:"128"`
+	Done     *bool   `json:"done,omitempty"`
+	Notes    *string `json:"notes" maxLength:"2000"`
+}
+
 func route(scope web.Scope, req, resp any) web.Route {
 	return web.Route{Method: http.MethodPost, Path: "/api/v1/sample", Scope: scope, Request: req, Response: resp, Summary: "Sample"}
 }
@@ -90,6 +98,7 @@ func TestGenerate(t *testing.T) {
 		route(web.ScopeRead, Sample{}, Inner{}),
 		{Method: http.MethodGet, Path: "/healthz", Scope: web.ScopePublic, Summary: "Health"},
 		{Method: http.MethodPost, Path: "/api/v1/auth/logout", Scope: web.ScopeSession, Status: http.StatusNoContent, Summary: "Log out"},
+		{Method: http.MethodPatch, Path: "/api/v1/profile", Scope: web.ScopeAdmin, Request: Patch{}, Summary: "Patch"},
 	})
 	if err != nil {
 		t.Fatalf("generating from expressible types failed: %v", err)
@@ -172,6 +181,7 @@ export const SampleSchema = z.object({
 			{"/api/v1/sample", "post", `[{"session":[]},{"bearer":["read"]}]`},
 			{"/healthz", "get", `[]`},
 			{"/api/v1/auth/logout", "post", `[{"session":[]}]`},
+			{"/api/v1/profile", "patch", `[{"session":[]},{"bearer":["admin"]}]`},
 		} {
 			var op struct{ Security json.RawMessage }
 			if err := json.Unmarshal(doc.Paths[tc.path][tc.method], &op); err != nil {
@@ -207,6 +217,95 @@ export const SampleSchema = z.object({
 			t.Errorf("Sample requires %v; every field is always present, so want %v", sample.Required, wantRequired)
 		}
 	})
+}
+
+func TestGenerateRequestRules(t *testing.T) {
+	files, err := Generate([]web.Route{route(web.ScopeRead, Patch{}, Inner{})})
+	if err != nil {
+		t.Fatalf("generating from a request with optional fields failed: %v", err)
+	}
+
+	t.Run("omitempty_fields_are_optional_not_nullable", func(t *testing.T) {
+		wantTS := `export interface Patch {
+  name?: string;
+  password: string;
+  done?: boolean;
+  notes: string | null;
+}
+`
+		if !strings.Contains(string(files.Types), wantTS) {
+			t.Errorf("types.ts lacks the Patch interface with optional name and done\n%s\nwant it to contain\n%s", files.Types, wantTS)
+		}
+		wantZod := `export const PatchSchema = z.object({
+  name: z.string().optional(),
+  password: z.string().min(12).max(128),
+  done: z.boolean().optional(),
+  notes: z.string().max(2000).nullable(),
+});
+`
+		if !strings.Contains(string(files.Zod), wantZod) {
+			t.Errorf("zod.ts lacks the Patch schema with optional fields and the length rule\n%s\nwant it to contain\n%s", files.Zod, wantZod)
+		}
+	})
+
+	t.Run("openapi_leaves_optional_fields_out_of_required_and_states_lengths", func(t *testing.T) {
+		var doc struct {
+			Components struct {
+				Schemas map[string]struct {
+					Properties map[string]json.RawMessage
+					Required   []string
+				}
+			}
+		}
+		if err := json.Unmarshal(files.OpenAPI, &doc); err != nil {
+			t.Fatalf("openapi.json is not JSON: %v", err)
+		}
+		patch := doc.Components.Schemas["Patch"]
+		if !reflect.DeepEqual(patch.Required, []string{"password", "notes"}) {
+			t.Errorf("Patch requires %v, want only [password notes]: name and done may be left out", patch.Required)
+		}
+		for field, want := range map[string]string{
+			"name":     `{"type":"string","examples":["Squat"]}`,
+			"password": `{"type":"string","minLength":12,"maxLength":128}`,
+			"done":     `{"type":"boolean"}`,
+			"notes":    `{"type":["string","null"],"maxLength":2000}`,
+		} {
+			if got := compact(t, patch.Properties[field]); got != compact(t, json.RawMessage(want)) {
+				t.Errorf("Patch.%s schema is %s, want %s", field, got, want)
+			}
+		}
+	})
+
+	t.Run("rejects_rules_it_cannot_express", func(t *testing.T) {
+		for _, tc := range []struct {
+			name string
+			req  any
+			want string
+		}{
+			{"length_on_a_number", lengthOnNumber{}, "lengthOnNumber.reps: minLength and maxLength are for strings"},
+			{"length_not_a_number", lengthNotANumber{}, `lengthNotANumber.name: maxLength "long" is not a whole number`},
+			{"omitempty_on_a_value", omitemptyValue{}, "omitemptyValue.name: omitempty is for pointer fields, which a request may leave out"},
+		} {
+			t.Run(tc.name, func(t *testing.T) {
+				_, err := Generate([]web.Route{route(web.ScopeRead, tc.req, nil)})
+				if err == nil || err.Error() != tc.want {
+					t.Errorf("generating from %T gave error %v, want %q", tc.req, err, tc.want)
+				}
+			})
+		}
+	})
+}
+
+type lengthOnNumber struct {
+	Reps int `json:"reps" minLength:"1"`
+}
+
+type lengthNotANumber struct {
+	Name string `json:"name" maxLength:"long"`
+}
+
+type omitemptyValue struct {
+	Name string `json:"name,omitempty"`
 }
 
 func TestGenerateResponses(t *testing.T) {
