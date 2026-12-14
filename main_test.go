@@ -6,6 +6,8 @@ import (
 	"context"
 	"database/sql"
 	"encoding/json"
+	"errors"
+	"fmt"
 	"io"
 	"net"
 	"net/http"
@@ -17,6 +19,8 @@ import (
 	"time"
 
 	_ "modernc.org/sqlite"
+
+	"github.com/spushjo/wtrain/internal/database"
 )
 
 const testBase = "/k3d9x2qv/"
@@ -149,6 +153,68 @@ func TestRunCommand(t *testing.T) {
 			t.Errorf("stderr %q does not say which variable is invalid and why", msg)
 		}
 	})
+
+	t.Run("healthz_is_503_when_the_database_file_is_unreadable", func(t *testing.T) {
+		env, dataDir := serverEnv(t)
+		s := startServer(t, env)
+		garbage := bytes.Repeat([]byte{0xAB}, 8192)
+		for _, name := range []string{"wtrain.db", "wtrain.db-wal"} {
+			if err := os.WriteFile(filepath.Join(dataDir, name), garbage, 0o600); err != nil {
+				t.Fatalf("damage %s under the running server: %v", name, err)
+			}
+		}
+		resp, err := http.Get("http://" + s.addr + testBase + "healthz")
+		if err != nil {
+			t.Fatalf("GET healthz: %v", err)
+		}
+		resp.Body.Close()
+		if resp.StatusCode != http.StatusServiceUnavailable {
+			t.Errorf("healthz with an unreadable database file = %d, want 503", resp.StatusCode)
+		}
+		s.stop()
+		<-s.done
+	})
+
+	t.Run("newer_schema_exits_4", func(t *testing.T) {
+		env, dataDir := serverEnv(t)
+		db, err := database.Open(dataDir)
+		if err != nil {
+			t.Fatalf("open data directory: %v", err)
+		}
+		future := []database.Migration{{Version: 7, Name: "future", Up: func(*sql.Tx) error { return nil }}}
+		err = database.Migrate(context.Background(), db, future, "9.0.0", filepath.Join(dataDir, "backups"))
+		db.Close()
+		if err != nil {
+			t.Fatalf("bring the database to v7: %v", err)
+		}
+		var stdout bytes.Buffer
+		code := runCLI(context.Background(), []string{"run"}, env, &stdout, io.Discard)
+		if code != 4 {
+			t.Errorf("wtrain run on a v7 database with a v0 binary exited %d, want 4", code)
+		}
+		if want := "database schema v7 is newer than this binary (v0)"; !strings.Contains(stdout.String(), want) {
+			t.Errorf("log %q does not say %q", stdout.String(), want)
+		}
+	})
+}
+
+func TestMigrateFailureExitCodes(t *testing.T) {
+	cases := []struct {
+		name string
+		err  error
+		want int
+	}{
+		{"backup_failed_is_3", fmt.Errorf("%w: read-only file system", database.ErrBackupFailed), 3},
+		{"newer_schema_is_4", &database.NewerSchemaError{Database: 7, Binary: 3}, 4},
+		{"failed_migration_is_1", errors.New("migration 0002_add_rir: no such table"), 1},
+	}
+	for _, c := range cases {
+		t.Run(c.name, func(t *testing.T) {
+			if got := migrateExitCode(fmt.Errorf("open and migrate: %w", c.err)); got != c.want {
+				t.Errorf("exit code for %v = %d, want %d (06-architecture.md, \"Management CLI\")", c.err, got, c.want)
+			}
+		})
+	}
 }
 
 func TestHealthcheckCommand(t *testing.T) {

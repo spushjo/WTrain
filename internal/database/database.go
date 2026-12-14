@@ -58,8 +58,18 @@ const createSchemaMigration = `CREATE TABLE IF NOT EXISTS schema_migration (
 	binary_version TEXT    NOT NULL
 )`
 
+// NewerSchemaError refuses a database migrated by a newer binary; the CLI exits 4 on it.
+type NewerSchemaError struct {
+	Database, Binary int
+}
+
+func (e *NewerSchemaError) Error() string {
+	return fmt.Sprintf("database schema v%d is newer than this binary (v%d); install a newer release or restore a backup",
+		e.Database, e.Binary)
+}
+
 // Migrate applies the pending migrations in version order, each in its own transaction.
-func Migrate(ctx context.Context, db *sql.DB, migrations []Migration, binaryVersion string) error {
+func Migrate(ctx context.Context, db *sql.DB, migrations []Migration, binaryVersion, backupDir string) error {
 	if _, err := db.ExecContext(ctx, createSchemaMigration); err != nil {
 		return fmt.Errorf("create schema_migration: %w", err)
 	}
@@ -67,11 +77,24 @@ func Migrate(ctx context.Context, db *sql.DB, migrations []Migration, binaryVers
 	if err != nil {
 		return err
 	}
+	latest := 0
+	for _, m := range migrations {
+		latest = max(latest, m.Version)
+	}
+	if current > latest {
+		return &NewerSchemaError{Database: current, Binary: latest}
+	}
 	pending := slices.SortedFunc(slices.Values(migrations), func(a, b Migration) int { return cmp.Compare(a.Version, b.Version) })
-	for _, m := range pending {
-		if m.Version <= current {
-			continue
+	pending = slices.DeleteFunc(pending, func(m Migration) bool { return m.Version <= current })
+	if len(pending) == 0 {
+		return nil
+	}
+	if current > 0 {
+		if err := backupBeforeMigrating(ctx, db, backupDir, latest); err != nil {
+			return fmt.Errorf("%w: %w", ErrBackupFailed, err)
 		}
+	}
+	for _, m := range pending {
 		if err := apply(ctx, db, m, binaryVersion); err != nil {
 			return fmt.Errorf("migration %04d_%s: %w", m.Version, m.Name, err)
 		}
@@ -94,6 +117,17 @@ func apply(ctx context.Context, db *sql.DB, m Migration, binaryVersion string) e
 		return err
 	}
 	return tx.Commit()
+}
+
+// Probe reads the schema version of <dataDir>/wtrain.db through a new connection: the pool
+// answers from its page cache, so only a fresh read notices a damaged or missing file.
+func Probe(ctx context.Context, dataDir string) (int, error) {
+	db, err := openReadOnly(filepath.Join(dataDir, "wtrain.db"))
+	if err != nil {
+		return 0, err
+	}
+	defer db.Close()
+	return SchemaVersion(ctx, db)
 }
 
 // SchemaVersion is the highest applied migration, 0 for none.

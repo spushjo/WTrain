@@ -245,6 +245,6 @@ Exit codes: 0 ok, 1 command failed, 2 invalid configuration or usage, 3 backup b
 
 Logs. `log/slog` to stdout, JSON by default. One access log line per request: `msg="http"`, `method`, `route` (the registry path template, never the raw path with IDs), `status`, `duration_ms`, `bytes`, `request_id`, `principal` (`session`, `token:<prefix>` or `anonymous`). Bodies, cookies, tokens, passwords and uploaded file contents are never logged. Startup logs version, commit, schema version, listen address and base path. Migrations and backups log their file names and durations. Panics are recovered, logged with a stack trace and the request id, and answered with `500 internal`.
 
-Health. `GET {base}healthz` returns `Health` after a `SELECT 1` within 1 second; it is what Docker, systemd watchdog scripts and uptime monitors use.
+Health. `GET {base}healthz` returns `Health` after reading the schema version through a new read-only connection to `wtrain.db` within 1 second, and `503 unavailable` otherwise; it is what Docker, systemd watchdog scripts and uptime monitors use. The probe does not use the pool: a pooled connection answers from its page cache and a `SELECT 1` reads no file, so neither notices a database file that has become unreadable (F-003).
 
 Not included, deliberately: metrics endpoints, tracing, remote error reporting. With one owner and one process the log is enough; a Prometheus endpoint can be added later without changing anything else.

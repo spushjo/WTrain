@@ -17,6 +17,14 @@ Notes for the next session: <anything surprising: a flaky test, a gotcha, a tool
 
 ---
 
+## 2026-12-14 F-003 Backup before migrating and schema version guards: DONE
+
+Branch / PR: feat/F-003-backup-before-migrate / https://github.com/spushjo/WTrain/compare/main...feat/F-003-backup-before-migrate
+Done: before migrating a database that already has a migration, `wtrain run` and `wtrain migrate` write `backups/wtrain-pre-v<N>-<ts>.db` (0600) with `VACUUM INTO`, check it with `PRAGMA integrity_check` and keep the five newest. A failed backup applies nothing and exits 3. A schema newer than the binary is refused with exit 4, and the log names both versions. `/healthz` reads the schema version through a new read-only connection, so a damaged or missing `wtrain.db` gives 503 `unavailable`; the pooled query used to answer 200 from its page cache.
+Tests: migration `TestMigrate/backs_up_before_applying`, `…/backup_failure_aborts_with_exit_3` (`backups_is_a_file`; `backups_is_read_only` on Unix only), `…/newer_schema_is_refused`, `…/keeps_five_most_recent_backups`, the no-backup assertion in `…/empty_database_reaches_latest`, `TestVerifyBackup/damaged_copy_is_rejected`, `TestUpgrade` (`make migration-test`); go-handler `TestHealthz/database_unreachable_is_503`; CLI `TestRunCommand/newer_schema_exits_4`, `TestRunCommand/healthz_is_503_when_the_database_file_is_unreadable`, `TestMigrateFailureExitCodes`. Red seen: yes for all. Tests written after their code were seen red with the code reverted; `TestUpgrade` was seen red with a temporary broken migration and a temporary v1 fixture. E2e: no user-visible change; `smoke.spec.ts` 3 passed, and `bin/wtrain.exe` was driven by hand (`migrate` exits 0 with no backup, exits 4 on a v7 database, healthz 503 after the file was damaged; transcript in the PR). `make verify` green.
+Spec changes: 06-architecture.md, "Observability": the health probe is a read through a new read-only connection, not `SELECT 1`, which reads no file and could not meet F-003. open-questions.md, "Implementation (F-003)": I3-1 to I3-6.
+Notes for the next session: `make` (GNU Make 3.81) and Go 1.27.5 are now on PATH on this machine, so `make verify` runs as is; `gh` is still missing, so the PR is opened from the compare link. `TestHealthz/closed_database_is_503` was removed: the pool closes only after the server stops, and the new tests cover the failure that can happen while it runs. The read-only-directory case and the 0600 backup-mode assertion run only on Linux and macOS, so CI (F-004) is their first run. Removing a test's `os.Chmod` cleanup fixed golangci-lint's errcheck. After this merges, F-004 becomes eligible (it needs F-002 and F-003). F-005, F-006 and F-007 are already eligible.
+
 ## 2026-12-14 F-002 Vue app skeleton built by Vite and embedded in the binary: DONE
 
 Branch / PR: feat/F-002-vue-skeleton-embedded / https://github.com/spushjo/WTrain/compare/main...feat/F-002-vue-skeleton-embedded
