@@ -620,7 +620,7 @@
         "docs/spec/01-domain-model.md#user",
         "docs/spec/06-architecture.md#authentication-and-security"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "F-010",
