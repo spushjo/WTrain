@@ -11,7 +11,7 @@ DIST := internal/web/dist
 # bin/wtrain.exe on Windows, where a file without .exe cannot be started.
 BIN := bin/wtrain$(shell go env GOEXE)
 
-.PHONY: help deps dist-stub dev build-fe build test-go lint-go lint-fe format format-check typecheck e2e reference-check spec-check verify
+.PHONY: help deps dist-stub dev build-fe build test-go migration-test lint-go lint-fe format format-check typecheck e2e reference-check spec-check verify
 
 help: ## List the targets
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*## "} {printf "  %-16s %s\n", $$1, $$2}'
@@ -38,6 +38,9 @@ build: build-fe ## Build the frontend, then bin/wtrain with CGO_ENABLED=0
 
 test-go: dist-stub ## Go tests in random order
 	go test -shuffle=on -count=1 ./...
+
+migration-test: dist-stub ## Migration upgrade tests from an empty database and every testdata/migrations/v*.db
+	go test -count=1 -run TestUpgrade ./internal/database/migrations/
 
 lint-go: dist-stub ## golangci-lint v2.16.0
 	$(GOLANGCI_LINT) run
