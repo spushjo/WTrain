@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { HealthSchema } from "../src/shared/api/generated/zod";
 import { checkA11y } from "./support/axe";
 
 test("serves the shell at the base path", async ({ page }) => {
@@ -43,6 +44,28 @@ test("answers the health check under the base path", async ({ request }) => {
   const response = await request.get("healthz");
   expect(response.status(), "GET {base}healthz").toBe(200);
   expect(await response.json()).toMatchObject({ status: "ok", database: "ok" });
+});
+
+test("the health body matches the schema generated from Go", async ({
+  request,
+}) => {
+  const body = await (await request.get("healthz")).json();
+  const parsed = HealthSchema.safeParse(body);
+  expect(
+    parsed.error?.issues ?? [],
+    "the binary's health body drifted from the generated Zod schema",
+  ).toEqual([]);
+});
+
+test("serves the OpenAPI document listing the registry routes", async ({
+  request,
+}) => {
+  const response = await request.get("api/v1/openapi.json");
+  expect(response.status(), "GET {base}api/v1/openapi.json").toBe(200);
+  const doc = await response.json();
+  expect(doc.openapi, "the document must be OpenAPI 3.1").toMatch(/^3\.1\./);
+  expect(doc.paths).toHaveProperty(["/healthz", "get"]);
+  expect(doc.paths).toHaveProperty(["/api/v1/openapi.json", "get"]);
 });
 
 test("returns 404 outside the base path", async ({ request }) => {
