@@ -1,0 +1,2 @@
+# shellcheck shell=sh
+frontend/node_modules/.bin/commitlint --config frontend/commitlint.config.js --edit "$1"
