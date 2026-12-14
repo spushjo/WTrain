@@ -1,7 +1,11 @@
 // @vitest-environment jsdom
 import { describe, expect, it } from "vitest";
 import { z } from "zod";
-import { ApiError, ChangePasswordRequestSchema } from "@/shared/api";
+import {
+  ApiError,
+  ChangePasswordRequestSchema,
+  CreateTokenRequestSchema,
+} from "@/shared/api";
 import { useForm } from "./useForm";
 
 function passwordForm(next: string) {
@@ -22,6 +26,16 @@ describe("useForm", () => {
     expect(form.errors.value).toEqual({
       new_password: "Use at least 12 characters.",
     });
+  });
+
+  it("reads an empty string the schema needs as required, like the server", async () => {
+    const form = useForm(CreateTokenRequestSchema, {
+      name: "",
+      scopes: ["read"],
+      expires_at: null,
+    });
+    await form.submit(async () => {});
+    expect(form.errors.value).toEqual({ name: "This is required." });
   });
 
   it("puts the server's fields[] on the same fields", async () => {

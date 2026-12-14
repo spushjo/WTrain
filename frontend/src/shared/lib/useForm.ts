@@ -39,12 +39,19 @@ export function useForm<S extends z.ZodType<object, object>>(
 }
 
 // Zod's issues in the server's field codes, so both read as api.field.<code>; a refinement brings its own message.
+// An empty string under a minimum of 1 is what the server calls required.
 function issueMessages(issues: z.core.$ZodIssue[]): Record<string, string> {
   const messages: Record<string, string> = {};
   for (const issue of issues) {
     const field = String(issue.path[0]);
     if (field in messages) continue;
     if (issue.code === "custom") messages[field] = issue.message;
+    else if (
+      issue.code === "too_small" &&
+      issue.origin === "string" &&
+      issue.minimum === 1
+    )
+      messages[field] = t("api.field.required");
     else if (issue.code === "too_small" && issue.origin === "string")
       messages[field] = t("api.field.too_short", { min: issue.minimum });
     else if (issue.code === "too_big" && issue.origin === "string")

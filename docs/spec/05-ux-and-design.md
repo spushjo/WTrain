@@ -226,7 +226,18 @@ Fields: Name (required, unique, 1–80 characters after trimming, 01-domain-mode
 
 ### Settings, Security, Data
 
-Settings has the profile (time zone, units, theme `segmented` System · Light · Dark, language select with the one shipped locale) and "Change password". Time zone and units, like the theme, are saved as soon as they are chosen, and "Saved." (`settings.saved`) confirms it; a refused save shows the envelope's message and puts the stored value back. A changed password shows "Password changed. Your other devices have been logged out." (`settings.password_changed`). Titles: "Settings", "Profile", "Change password" (`settings.title`, `settings.profile_title`, `settings.change_password`, also the button). Theme changes apply immediately by setting `data-theme` on `<html>` and are saved with `PATCH /api/v1/profile`; `system` follows `prefers-color-scheme`. Security lists sessions ("This device" first, then user agent, last seen; "Log out" each) and API tokens (name, scopes, prefix `wtr_xxxx…`, last used; "Revoke"); creating a token shows the plaintext once in a read-only field with "Copy" and the warning "Copy it now. You won't see it again." Data has "Download all sets (CSV)", "Download everything (JSON)" and "Download a backup (SQLite)" with one-line explanations of each.
+Settings has the profile (time zone, units, theme `segmented` System · Light · Dark, language select with the one shipped locale) and "Change password". Time zone and units, like the theme, are saved as soon as they are chosen, and "Saved." (`settings.saved`) confirms it; a refused save shows the envelope's message and puts the stored value back. A changed password shows "Password changed. Your other devices have been logged out." (`settings.password_changed`). Titles: "Settings", "Profile", "Change password" (`settings.title`, `settings.profile_title`, `settings.change_password`, also the button). Theme changes apply immediately by setting `data-theme` on `<html>` and are saved with `PATCH /api/v1/profile`; `system` follows `prefers-color-scheme`. Security lists sessions ("This device" first, then user agent, last seen; "Log out" each) and API tokens (name, scopes, prefix `wtr_xxxx…`, last used; "Revoke"); creating a token shows the plaintext once in a read-only field with "Copy" and the warning "Copy it now. You won't see it again." Revoking needs no confirmation; a revoked or expired token stays listed with its status and no "Revoke". "Log out" on this device ends it through `POST /api/v1/auth/logout` and opens `login` (R5-8). The form has a name and scopes (`checkbox-group`) and no expiry; `wtrain token create --expires` sets one. Until F-011's navigation, Settings links to Security from its header. Data has "Download all sets (CSV)", "Download everything (JSON)" and "Download a backup (SQLite)" with one-line explanations of each.
+
+| Element | Copy | Key |
+| --- | --- | --- |
+| Title, panels | Security · Sessions · API tokens | `security.title`, `security.sessions_title`, `security.tokens_title` |
+| Settings link | Sessions and API tokens | `settings.security_link` |
+| Session row | This device · Unknown browser (empty user agent) · Last seen {date}, {time} · Log out | `security.this_device`, `security.unknown_browser`, `security.last_seen`, `security.log_out` |
+| Token row | wtr_{prefix}… · Scopes: {scopes} · Last used {date}, {time} · Never used · Revoke · Revoked · Expired | `security.token_prefix`, `security.scopes_list`, `security.last_used`, `security.never_used`, `security.revoke`, `security.revoked`, `security.expired` |
+| Empty lists | No sessions. · No API tokens yet. | `security.no_sessions`, `security.no_tokens` |
+| Form | Name · Scopes · Create token | `security.token_name`, `security.token_scopes`, `security.create_token` |
+| Scope options | Read: view your training data · Write: log and change training data · Admin: profile, tokens and backups | `security.scope_read`, `security.scope_write`, `security.scope_admin` |
+| Created token | New token · Copy · Copied · Copy it now. You won't see it again. | `security.new_token`, `security.copy`, `security.copied`, `security.copy_warning` |
 
 ### Not found
 
@@ -331,7 +342,8 @@ The first table lists the blocks proven in the mockups. The feature that builds 
 | `checklist` | First-run checklist rows with status words | `FirstRunChecklist.vue` | `pages/today` | F-042 |
 | `exercise-picker` | Dialog list of exercises sorted by days since | `ExercisePicker.vue` | `features/pick-exercise` | F-015 |
 | `workout-list` | History rows grouped by month | `WorkoutList.vue` | `pages/history` | F-046 |
-| `token-list` | API tokens and sessions with revoke | `TokenList.vue` | `pages/security` | F-010 |
+| `checkbox-group` | Native checkboxes in a `fieldset` with its legend and an error described on the group: `__legend`, `__options`, `__option`, `__input`, `__error`, `--invalid` | `CheckboxGroup.vue` | `shared/ui` | F-010 |
+| `token-list` | API tokens and sessions with revoke: `__item`, `__text`, `__title`, `__name`, `__detail`, `__action`, `__empty`; each row's action is described by its name | `TokenList.vue` | `pages/security` | F-010 |
 
 Every component has a Storybook story per state (default, loading, empty, error, and each modifier), run as browser tests with the a11y addon (07-testing-strategy.md).
 
