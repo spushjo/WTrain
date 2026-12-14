@@ -37,8 +37,16 @@ type server struct {
 type operation struct {
 	Summary     string                `json:"summary"`
 	Security    []map[string][]string `json:"security"`
+	Parameters  []parameter           `json:"parameters,omitempty"`
 	RequestBody *body                 `json:"requestBody,omitempty"`
 	Responses   map[string]response   `json:"responses"`
+}
+
+type parameter struct {
+	Name     string `json:"name"`
+	In       string `json:"in"`
+	Required bool   `json:"required"`
+	Schema   schema `json:"schema"`
 }
 
 type body struct {
@@ -125,6 +133,13 @@ func openAPI(routes []web.Route, shapes []shape) ([]byte, error) {
 			strconv.Itoa(status): success,
 			"default":            {Description: "Error envelope", Content: jsonContent(apitypes.ErrorEnvelope{})},
 		}}
+		for _, part := range strings.Split(r.Path, "/") {
+			if name, ok := strings.CutPrefix(part, "{"); ok {
+				op.Parameters = append(op.Parameters, parameter{
+					Name: strings.TrimSuffix(name, "}"), In: "path", Required: true, Schema: schema{Type: "string"},
+				})
+			}
+		}
 		if r.Request != nil {
 			op.RequestBody = &body{Required: true, Content: jsonContent(r.Request)}
 		}
