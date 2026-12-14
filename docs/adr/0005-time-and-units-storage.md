@@ -11,7 +11,7 @@ Workouts are logged on a phone, sometimes while travelling. Analytics need local
 
 ## Decision
 
-Every instant is an INTEGER of milliseconds since the Unix epoch in UTC, named `*_at_ms`, rendered in the API as RFC 3339 UTC with milliseconds. A workout carries `time_zone` (IANA name); its local date is computed with Go's `time.LoadLocation` (the binary embeds `time/tzdata`) and in the browser with `Intl`. Load is grams (`load_g`), duration milliseconds (`duration_ms`), rest seconds (`rest_target_s`), bodyweight grams; conversion to kg or lb happens only in `frontend/src/lib/units.ts`.
+Every instant is an INTEGER of milliseconds since the Unix epoch in UTC, named `*_at_ms`, rendered in the API as RFC 3339 UTC with milliseconds. A workout carries `time_zone` (IANA name); its local date is computed with Go's `time.LoadLocation` (the binary embeds `time/tzdata`) and in the browser with `Intl`. Load is grams (`load_g`), duration milliseconds (`duration_ms`), rest seconds (`rest_target_s`), bodyweight grams; conversion to kg or lb happens only in `frontend/src/shared/lib/units.ts`.
 
 ## Alternatives considered
 

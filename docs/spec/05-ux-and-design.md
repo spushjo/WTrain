@@ -16,24 +16,24 @@ The look is flat and plain: panels are one level deep with a hairline border and
 
 The app has four top-level destinations, always visible: Today, History, Exercises and Settings. Logging a session is reached from Today (the hero "Start" button or "Resume") and is the only full-focus screen.
 
-Every path is relative to the installation base path (06-architecture.md, "Serving the SPA under the base path"). Route names are the `name` values in `frontend/src/router/index.ts`; view components live in `frontend/src/pages/`. Every route except `login` requires a session; the router guard calls `GET /api/v1/auth/me` once per load and redirects to `login` with `?next=` on 401. Each successful answer is kept in `localStorage` under `wtrain.me`; when the call fails without a response (offline), the guard uses that copy and the app opens in its offline state, or shows the login screen's offline message when there is none. Logout and a 401 clear it. When `Me.must_change_password` or `!Me.setup_completed`, every route except `login` and `setup` redirects to `setup`; F-009 adds this redirect together with the `setup` route.
+Every path is relative to the installation base path (06-architecture.md, "Serving the SPA under the base path"). Route names are the `name` values in `frontend/src/app/router/index.ts`. Each route's component is `ui/<Name>Page.vue` in its page slice under `frontend/src/pages/` (06-architecture.md, "Frontend slices"). Every route except `login` requires a session; the router guard calls `GET /api/v1/auth/me` once per load and redirects to `login` with `?next=` on 401. Each successful answer is kept in `localStorage` under `wtrain.me`; when the call fails without a response (offline), the guard uses that copy and the app opens in its offline state, or shows the login screen's offline message when there is none. Logout and a 401 clear it. When `Me.must_change_password` or `!Me.setup_completed`, every route except `login` and `setup` redirects to `setup`; F-009 adds this redirect together with the `setup` route.
 
-| Path | Name | View component | Main endpoints | Feature |
+| Path | Name | Page component | Main endpoints | Feature |
 | --- | --- | --- | --- | --- |
-| `/login` | `login` | `LoginView.vue` | `POST /api/v1/auth/login` | F-008 |
-| `/setup` | `setup` | `SetupView.vue` | `PUT /api/v1/auth/password`, `PATCH /api/v1/profile` | F-009 |
-| `/` | `today` | `TodayView.vue` | `GET /api/v1/analytics/dashboard`, `GET /api/v1/workouts/active` | F-008 (placeholder), F-015, F-042 |
-| `/workouts/:id/log` | `log` | `LogView.vue` | `GET /api/v1/workouts/{id}`, `GET /api/v1/exercises/{id}/prefill`, `PUT /api/v1/sets/{id}` | F-015, F-016, F-017, F-018 |
-| `/workouts/:id` | `workout` | `WorkoutView.vue` | `GET /api/v1/workouts/{id}`, `GET /api/v1/workouts/{id}/summary`, `PATCH /api/v1/workouts/{id}` | F-019, F-045 |
-| `/history` | `history` | `HistoryView.vue` | `GET /api/v1/workouts` | F-011 (placeholder), F-046 |
-| `/exercises` | `exercises` | `ExercisesView.vue` | `GET /api/v1/exercises` | F-011 (placeholder), F-012 |
-| `/exercises/new` | `exercise-new` | `ExerciseFormView.vue` | `POST /api/v1/exercises` | F-012 |
-| `/exercises/:id` | `exercise` | `ExerciseProgressView.vue` | `GET /api/v1/analytics/exercises/{id}` | F-043 |
-| `/exercises/:id/edit` | `exercise-edit` | `ExerciseFormView.vue` | `PATCH /api/v1/exercises/{id}` | F-012 |
-| `/settings` | `settings` | `SettingsView.vue` | `GET`/`PATCH /api/v1/profile`, `PUT /api/v1/auth/password` | F-009, F-011 |
-| `/settings/security` | `security` | `SecurityView.vue` | sessions and tokens endpoints | F-010 |
-| `/settings/data` | `data` | `DataView.vue` | export endpoints, `GET /api/v1/backup` | F-026, F-050 |
-| `/:pathMatch(.*)*` | `not-found` | `NotFoundView.vue` | none | F-011 |
+| `/login` | `login` | `pages/login/ui/LoginPage.vue` | `POST /api/v1/auth/login` | F-008 |
+| `/setup` | `setup` | `pages/setup/ui/SetupPage.vue` | `PUT /api/v1/auth/password`, `PATCH /api/v1/profile` | F-009 |
+| `/` | `today` | `pages/today/ui/TodayPage.vue` | `GET /api/v1/analytics/dashboard`, `GET /api/v1/workouts/active` | F-008 (placeholder), F-015, F-042 |
+| `/workouts/:id/log` | `log` | `pages/log/ui/LogPage.vue` | `GET /api/v1/workouts/{id}`, `GET /api/v1/exercises/{id}/prefill`, `PUT /api/v1/sets/{id}` | F-015, F-016, F-017, F-018 |
+| `/workouts/:id` | `workout` | `pages/workout/ui/WorkoutPage.vue` | `GET /api/v1/workouts/{id}`, `GET /api/v1/workouts/{id}/summary`, `PATCH /api/v1/workouts/{id}` | F-019, F-045 |
+| `/history` | `history` | `pages/history/ui/HistoryPage.vue` | `GET /api/v1/workouts` | F-011 (placeholder), F-046 |
+| `/exercises` | `exercises` | `pages/exercises/ui/ExercisesPage.vue` | `GET /api/v1/exercises` | F-011 (placeholder), F-012 |
+| `/exercises/new` | `exercise-new` | `pages/exercise-form/ui/ExerciseFormPage.vue` | `POST /api/v1/exercises` | F-012 |
+| `/exercises/:id` | `exercise` | `pages/exercise-progress/ui/ExerciseProgressPage.vue` | `GET /api/v1/analytics/exercises/{id}` | F-043 |
+| `/exercises/:id/edit` | `exercise-edit` | `pages/exercise-form/ui/ExerciseFormPage.vue` | `PATCH /api/v1/exercises/{id}` | F-012 |
+| `/settings` | `settings` | `pages/settings/ui/SettingsPage.vue` | `GET`/`PATCH /api/v1/profile`, `PUT /api/v1/auth/password` | F-009, F-011 |
+| `/settings/security` | `security` | `pages/security/ui/SecurityPage.vue` | sessions and tokens endpoints | F-010 |
+| `/settings/data` | `data` | `pages/data/ui/DataPage.vue` | export endpoints, `GET /api/v1/backup` | F-026, F-050 |
+| `/:pathMatch(.*)*` | `not-found` | `pages/not-found/ui/NotFoundPage.vue` | none | F-011 |
 
 A "placeholder" in the Feature column is a view with only the `h1` and the empty state "Coming soon." (`common.coming_soon`), registered so that navigation and redirects work before the owning feature replaces it. The navigation highlights Today for `today` and `log`, History for `history` and `workout`, Exercises for the three `exercise*` routes, and Settings for `settings`, `security` and `data`.
 
@@ -80,9 +80,9 @@ flowchart TD
 
 ## Screens
 
-Every screen below lists its purpose, its layout at the two widths the mockups use (390 px phone, 1280 px desktop), its states and its exact en-US copy. Copy is stored in `internal/i18n/translation/en-US.json` (shared by Go and the frontend, which loads it through `frontend/src/i18n/index.ts`) under the keys shown in the right-hand column of each copy table; a key not listed here is named `<view>.<element>` after the view file. All dates are formatted with `Intl.DateTimeFormat('en-US')` in the profile time zone: short dates as `Dec 10`, long dates as `Sunday, December 13`, and times as `6:40 PM`. All counts use `Intl.NumberFormat('en-US')`. Rates use one decimal place.
+Every screen below lists its purpose, its layout at the two widths the mockups use (390 px phone, 1280 px desktop), its states and its exact en-US copy. Copy is stored in `internal/i18n/translation/en-US.json` (shared by Go and the frontend, which loads it through `frontend/src/shared/i18n/index.ts`) under the keys shown in the right-hand column of each copy table; a key not listed here is named `<view>.<element>` after the view file. All dates are formatted with `Intl.DateTimeFormat('en-US')` in the profile time zone: short dates as `Dec 10`, long dates as `Sunday, December 13`, and times as `6:40 PM`. All counts use `Intl.NumberFormat('en-US')`. Rates use one decimal place.
 
-Measure. The copy below is written for a reps exercise. For a timed exercise every `{value} reps` is rendered as the duration `m:ss` without the word (160 s is `2:40`), "reps in {n} sets" becomes "seconds in {n} sets", and "Total reps" becomes "Total time"; each such key has a `_time` sibling in `en-US.json` (for example `today.since_last_time`, "Last: {date}, {value}"), and `formatValue` in `src/lib/units.ts` picks the key and the format from the exercise's `measure`. F-012 adds `formatValue` for reps, and F-027 adds the `_time` keys and the duration format.
+Measure. The copy below is written for a reps exercise. For a timed exercise every `{value} reps` is rendered as the duration `m:ss` without the word (160 s is `2:40`), "reps in {n} sets" becomes "seconds in {n} sets", and "Total reps" becomes "Total time"; each such key has a `_time` sibling in `en-US.json` (for example `today.since_last_time`, "Last: {date}, {value}"), and `formatValue` in `src/shared/lib/units.ts` picks the key and the format from the exercise's `measure`. F-012 adds `formatValue` for reps, and F-027 adds the `_time` keys and the duration format.
 
 Four states apply to every data screen and are not repeated below. Loading: the layout renders with each panel's title and a `skeleton` block in place of its body; no spinner is shown for loads under 300 ms (the skeleton appears only after a 300 ms delay). Error: the panel body is replaced by the `error-state` block with the API envelope's message and a "Try again" button (`common.retry`) that refetches. Offline with cached data: TanStack Query serves the cached data and the `connection-banner` shows (see Log session). Offline without cached data: the error state with "You're offline and this hasn't been loaded before." (`common.offline_uncached`).
 
@@ -226,7 +226,7 @@ Title "Page not found", text "There's nothing at this address.", link "Go to Tod
 
 ## Design tokens
 
-`frontend/src/styles/tokens.css` is the only file that may contain raw colour values (ADR-0006). It starts as a verbatim copy of `docs/mockups/src/styles/tokens.css`. The tables below mirror it; `make spec-check` fails if a value here differs from the file.
+`frontend/src/shared/ui/tokens.css` is the only file that may contain raw colour values (ADR-0020). It starts as a verbatim copy of `docs/mockups/src/styles/tokens.css`. The tables below mirror it; `make spec-check` fails if a value here differs from the file.
 
 ### Colour
 
@@ -279,50 +279,50 @@ Every namespace is reset with `initial` before the tokens are declared, so a uti
 
 ## Components and BEM blocks
 
-Templates use BEM class names only; each block's rules live in `frontend/src/styles/blocks/<block>.css` inside `@layer components` and compose token utilities with `@apply` (ADR-0006). A Vue component renders one block (its root element carries the block class) and may use other blocks only through their components. Modifiers are toggled with object syntax in `:class` (`{ 'button--busy': busy }`), never by concatenating strings, so `check-styles.mjs` can see every class.
+A Vue component holds its own markup, logic and styles (ADR-0020). Its root element's class is its BEM block. Its template uses only that block's classes, elements and modifiers. Its rules live in its own `<style scoped>` block, which begins with `@reference "@/shared/ui/tailwind.css";` and composes token utilities with `@apply`. It uses other blocks only through their components, and places a child component only by putting one of its own element classes, limited to placement, on the child's tag. Modifiers are toggled with object syntax in `:class` (`{ 'button--busy': busy }`), never by concatenating strings, so `check-styles.mjs` can see every class.
 
-The first table is the blocks proven in the mockups; their CSS is copied from `docs/mockups/src/styles/blocks/` by F-005. The second table lists the blocks the app needs that the mockups do not show, with the feature that creates each.
+The first table lists the blocks proven in the mockups. The feature that builds each component starts its style block from `docs/mockups/src/styles/blocks/<block>.css`, without the `@layer components` wrapper. The second table lists the blocks the app needs that the mockups do not show. The Slice column says where each component lives (06-architecture.md, "Frontend slices"); `shared/ui` components each have their own folder named after the block (`shared/ui/stepper/NumberStepper.vue`).
 
-| Block | Elements and modifiers | Component | Used on |
-| --- | --- | --- | --- |
-| `app-shell` | `__main`, `__main--focused`, `__columns`, `__column--wide`, `__column--narrow` | `AppShell.vue` | Every signed-in route |
-| `nav-bar` | `__brand`, `__item`, `__item--active`, `__icon` | `NavBar.vue` | Bottom bar under `lg`, side bar from `lg` |
-| `page-header` | `__eyebrow`, `__title`, `__meta`, `__actions`, `--compact` | `PageHeader.vue` | Every screen |
-| `panel` | `__header`, `__title`, `__meta`, `__link`, `__body`, `__footer`, `--hero`, `--flush` | `AppPanel.vue` | Every grouped section |
-| `button` | `--primary`, `--secondary`, `--ghost`, `--large`, `--block`, `--busy` | `AppButton.vue` | Everywhere |
-| `badge` | `--neutral`, `--pr`, `--tentative`, `--established` | `AppBadge.vue` | "next", "New best", trend reliability |
-| `stat` | `__label`, `__value`, `__unit`, `__delta`, `__delta--positive`, `__delta--negative`, `--hero` | `StatValue.vue` | Hero target, exercise stats |
-| `stat-grid` | none | `StatGrid.vue` | Exercise progress header |
-| `target-sets` | `__set`, `__index`, `__reps` | `TargetSets.vue` | Hero, Next time |
-| `since-list` | `__item`, `__item--next`, `__name`, `__last`, `__days`, `__days-unit` | `SinceList.vue` | Today |
-| `insight-list` | `__item`, `__item--pr`, `__item--trend-down`, `__icon`, `__text`, `__headline`, `__detail` | `InsightList.vue` | Today, Breaks |
-| `week-bars` | `__svg`, `__grid`, `__axis`, `__bar`, `__bar--incomplete`, `__value`, `__note` | `WeekBars.vue` | Today |
-| `chart` | `__legend`, `__key`, `__swatch`, `__swatch--pr`, `__swatch--gap`, `__svg`, `__svg--narrow`, `__svg--wide`, `__grid`, `__axis`, `__gap`, `__line`, `__dot`, `__dot--pr`, `__label` | `ProgressChart.vue` | Exercise progress |
-| `trend-note` | `__text`, `__meta` | `TrendNote.vue` | Exercise progress |
-| `data-table` | `__head`, `__head--numeric`, `__row`, `__row--gap`, `__cell`, `__cell--numeric`, `__cell--date` | `DataTable.vue` | Sessions, chart table views |
-| `set-list` | `__item`, `__item--current`, `__item--pending`, `__item--upcoming`, `__index`, `__value`, `__unit`, `__status`, `__icon` | `SetList.vue` | Log session |
-| `stepper` | `__label`, `__target`, `__control`, `__button`, `__value`, `__unit`, `--compact` | `NumberStepper.vue` | Log session, workout edit, exercise form |
-| `segmented` | `__legend`, `__options`, `__option`, `__option--selected` | `SegmentedControl.vue` | RIR, side, units, theme, exercise form |
-| `rest-timer` | `__label`, `__time`, `__actions`, `__button`, `--done` | `RestTimer.vue` | Log session |
-| `action-bar` | `__secondary` | `ActionBar.vue` | Log session |
-| `connection-banner` | `__icon`, `--offline`, `--syncing` | `ConnectionBanner.vue` | Every signed-in route |
-| `visually-hidden` | none | used directly | Text for screen readers only |
+| Block | Elements and modifiers | Component | Slice | Feature | Used on |
+| --- | --- | --- | --- | --- | --- |
+| `app-shell` | `__main`, `__main--focused`, `__columns`, `__column--wide`, `__column--narrow` | `AppShell.vue` | `widgets/app-shell` | F-011 | Every signed-in route |
+| `nav-bar` | `__brand`, `__item`, `__item--active`, `__icon` | `NavBar.vue` | `widgets/app-shell` | F-011 | Bottom bar under `lg`, side bar from `lg` |
+| `page-header` | `__eyebrow`, `__title`, `__meta`, `__actions`, `--compact` | `PageHeader.vue` | `shared/ui` | F-005 | Every screen |
+| `panel` | `__header`, `__title`, `__meta`, `__link`, `__body`, `__footer`, `--hero`, `--flush` | `AppPanel.vue` | `shared/ui` | F-005 | Every grouped section |
+| `button` | `--primary`, `--secondary`, `--ghost`, `--large`, `--block`, `--busy` | `AppButton.vue` | `shared/ui` | F-005 | Everywhere |
+| `badge` | `--neutral`, `--pr`, `--tentative`, `--established` | `AppBadge.vue` | `shared/ui` | F-005 | "next", "New best", trend reliability |
+| `stat` | `__label`, `__value`, `__unit`, `__delta`, `__delta--positive`, `__delta--negative`, `--hero` | `StatValue.vue` | `shared/ui` | F-005 | Hero target, exercise stats |
+| `stat-grid` | none | `StatGrid.vue` | `shared/ui` | F-005 | Exercise progress header |
+| `target-sets` | `__set`, `__index`, `__reps` | `TargetSets.vue` | `entities/analytics` | F-042 | Hero, Next time |
+| `since-list` | `__item`, `__name`, `__last`, `__days`, `__days-unit` | `SinceList.vue` | `pages/today` | F-042 | Today |
+| `insight-list` | `__item`, `__item--pr`, `__item--trend-down`, `__icon`, `__text`, `__headline`, `__detail` | `InsightList.vue` | `entities/analytics` | F-042 | Today, Breaks |
+| `week-bars` | `__svg`, `__grid`, `__axis`, `__bar`, `__bar--incomplete`, `__value`, `__note` | `WeekBars.vue` | `pages/today` | F-042 | Today |
+| `chart` | `__legend`, `__key`, `__swatch`, `__swatch--pr`, `__swatch--gap`, `__svg`, `__svg--narrow`, `__svg--wide`, `__grid`, `__axis`, `__gap`, `__line`, `__dot`, `__dot--pr`, `__label` | `ProgressChart.vue` | `pages/exercise-progress` | F-043 | Exercise progress |
+| `trend-note` | `__text`, `__meta` | `TrendNote.vue` | `pages/exercise-progress` | F-043 | Exercise progress |
+| `data-table` | `__head`, `__head--numeric`, `__row`, `__row--gap`, `__cell`, `__cell--numeric`, `__cell--date` | `DataTable.vue` | `shared/ui` | F-005 | Sessions, chart table views |
+| `set-list` | `__item`, `__item--current`, `__item--pending`, `__item--upcoming`, `__index`, `__value`, `__unit`, `__status`, `__icon` | `SetList.vue` | `pages/log` | F-017 | Log session |
+| `stepper` | `__label`, `__target`, `__control`, `__button`, `__value`, `__unit`, `--compact` | `NumberStepper.vue` | `shared/ui` | F-005 | Log session, workout edit, exercise form |
+| `segmented` | `__legend`, `__options`, `__option`, `__option--selected` | `SegmentedControl.vue` | `shared/ui` | F-005 | RIR, side, units, theme, exercise form |
+| `rest-timer` | `__label`, `__time`, `__actions`, `__button`, `--done` | `RestTimer.vue` | `pages/log` | F-018 | Log session |
+| `action-bar` | `__secondary` | `ActionBar.vue` | `shared/ui` | F-005 | Log session |
+| `connection-banner` | `__icon`, `--offline`, `--syncing` | `ConnectionBanner.vue` | `widgets/app-shell` | F-031 | Every signed-in route |
+| `visually-hidden` | none | `VisuallyHidden.vue` | `shared/ui` | F-005 | Text for screen readers only |
 
-| Block | Purpose | Component | Feature |
-| --- | --- | --- | --- |
-| `form-field` | Label, control slot, hint, error message; `--invalid` | `FormField.vue` | F-008 |
-| `text-input` | Text, password and search inputs; `--invalid` | `TextInput.vue` | F-008 |
-| `select-input` | Native select styled to tokens, and the searchable time-zone combobox (Reka UI `Combobox`) | `SelectInput.vue`, `TimeZoneSelect.vue` | F-009 |
-| `form-message` | Inline form-level message; `--error`, `--success` | `FormMessage.vue` | F-008 |
-| `skeleton` | Loading placeholder lines and blocks; `--line`, `--block` | `AppSkeleton.vue` | F-011 |
-| `error-state` | Panel-body error with retry | `ErrorState.vue` | F-011 |
-| `empty-state` | Panel-body empty message with actions | `EmptyState.vue` | F-012 |
-| `dialog` | Modal dialog (Reka UI `Dialog`): `__overlay`, `__content`, `__title`, `__body`, `__actions` | `AppDialog.vue` | F-012 |
-| `toast` | Short confirmation after an action, `role="status"`; `--error` | `AppToast.vue` | F-011 |
-| `checklist` | First-run checklist rows with status words | `FirstRunChecklist.vue` | F-042 |
-| `exercise-picker` | Dialog list of exercises sorted by days since | `ExercisePicker.vue` | F-015 |
-| `workout-list` | History rows grouped by month | `WorkoutList.vue` | F-046 |
-| `token-list` | API tokens and sessions with revoke | `TokenList.vue` | F-010 |
+| Block | Purpose | Component | Slice | Feature |
+| --- | --- | --- | --- | --- |
+| `form-field` | Label, control slot, hint, error message; `--invalid` | `FormField.vue` | `shared/ui` | F-008 |
+| `text-input` | Text, password and search inputs; `--invalid` | `TextInput.vue` | `shared/ui` | F-008 |
+| `select-input` | Native select styled to tokens, and the searchable time-zone combobox (Reka UI `Combobox`) | `SelectInput.vue`, `TimeZoneSelect.vue` | `shared/ui`; `TimeZoneSelect` in `features/edit-profile` | F-009 |
+| `form-message` | Inline form-level message; `--error`, `--success` | `FormMessage.vue` | `shared/ui` | F-008 |
+| `skeleton` | Loading placeholder lines and blocks; `--line`, `--block` | `AppSkeleton.vue` | `shared/ui` | F-011 |
+| `error-state` | Panel-body error with retry | `ErrorState.vue` | `shared/ui` | F-011 |
+| `empty-state` | Panel-body empty message with actions | `EmptyState.vue` | `shared/ui` | F-012 |
+| `dialog` | Modal dialog (Reka UI `Dialog`): `__overlay`, `__content`, `__title`, `__body`, `__actions` | `AppDialog.vue` | `shared/ui` | F-012 |
+| `toast` | Short confirmation after an action, `role="status"`; `--error` | `AppToast.vue` | `shared/ui` | F-011 |
+| `checklist` | First-run checklist rows with status words | `FirstRunChecklist.vue` | `pages/today` | F-042 |
+| `exercise-picker` | Dialog list of exercises sorted by days since | `ExercisePicker.vue` | `features/pick-exercise` | F-015 |
+| `workout-list` | History rows grouped by month | `WorkoutList.vue` | `pages/history` | F-046 |
+| `token-list` | API tokens and sessions with revoke | `TokenList.vue` | `pages/security` | F-010 |
 
 Every component has a Storybook story per state (default, loading, empty, error, and each modifier), run as browser tests with the a11y addon (07-testing-strategy.md).
 
@@ -354,4 +354,4 @@ Manual release checks, recorded in the release PR: VoiceOver on iOS Safari logs 
 
 ## The mockups
 
-`docs/mockups/` holds four static pages generated by `build_mockups.py` from `tools/reference/expected/reference.json`, so every number on them is computed, not typed: `dashboard.html` (Today), `exercise-progress.html` (Pull-up), `log-session.html` and `log-session-offline.html` (Bar dip, set 3 of 5). Append `?theme=dark` for the dark theme. `npm run build` in that folder regenerates the pages and `dist/app.css` with the real Tailwind build; `npm run lint:css` runs Stylelint and `check-styles.mjs`. Screenshots at 390 and 1280 px in both themes are in `docs/mockups/screenshots/` and were reviewed for layout faults and the excluded patterns listed under "Design direction". The mockups are references for layout, hierarchy and copy; where this document and a mockup disagree, this document wins and the mockup is fixed.
+`docs/mockups/` holds four static pages generated by `build_mockups.py` from `tools/reference/expected/reference.json`, so every number on them is computed, not typed: `dashboard.html` (Today), `exercise-progress.html` (Pull-up), `log-session.html` and `log-session-offline.html` (Bar dip, set 3 of 5). Append `?theme=dark` for the dark theme. `npm run build` in that folder regenerates the pages and `dist/app.css` with the real Tailwind build and the same tokens; `npm run lint:css` runs Stylelint and the mockups' own `check-styles.mjs`. The mockups are static HTML, so their styles sit in one CSS file per block under `docs/mockups/src/styles/blocks/`. That layout belongs to the mockups only: in the app, each block's rules live in its component's `<style scoped>` block (ADR-0020). Screenshots at 390 and 1280 px in both themes are in `docs/mockups/screenshots/` and were reviewed for layout faults and the excluded patterns listed under "Design direction". The mockups are references for layout, hierarchy and copy; where this document and a mockup disagree, this document wins and the mockup is fixed.

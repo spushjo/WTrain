@@ -14,6 +14,7 @@ Read this when: you want to know where a topic lives, or you are changing the sp
 | 5. Verify: scripted checks, screenshots, fresh-context reviewer | done (record below) |
 | 6. Report | done |
 | 7. Revision: spreadsheet import removed at the owner's request; analytics re-based on the per-set fixture `testdata/history/history.json` | done |
+| 8. Revision: frontend laid out with Feature-Sliced Design (ADR-0019) and component styles moved into each component's `<style scoped>` block (ADR-0020, superseding ADR-0006), at the owner's request | done |
 
 ## Dependency order
 
@@ -84,3 +85,4 @@ Numbers derived from the data appear only inside `<!-- BEGIN GENERATED: name -->
 | Mockups render; screenshots at 390 px and 1280 px in both themes reviewed and corrected | pass (16 screenshots in `docs/mockups/screenshots/`; fixed: side-stripe hero card, unclear reason copy, clipped gap label, scaled-down chart text, wrapping table dates, nested sunken trend box, over-wide log screen, boxed action bar, en-GB date) |
 | Fresh-context reviewer: no blocking questions on four features | done, beyond scope: five implementer rounds over 22 features (5, 4, 4, 4 and 4 blocking items, each round confirming the previous fixes) and two sweeps of all 44 features of that version for dependency gaps and contradictions (14, then 6). Every blocking item was fixed; non-blocking defaults are in open-questions.md, "Non-blocking leftovers". Two sweep findings became speccheck rules (endpoint ownership, duplicate Go test names). |
 | Revision without import (phase 7) | `make_history.py --check`, `reference.py --check` and `speccheck.py --mermaid` pass; mockups rebuilt from the new reference and the 16 screenshots retaken and reviewed (fixed: an overlapping first date tick on the progress chart). The fresh-context reviewer loop was not rerun for this revision. |
+| Frontend revision (phase 8) | A scratch Vite and Vue project with the pinned versions proved the ADR-0020 setup and the Steiger rules of ADR-0019. Details are in those ADRs: `@reference` through the alias, the namespace-reset build error, Stylelint on `.vue`, and Steiger catching upward imports, cross-imports and public-API sidesteps. `speccheck.py --mermaid` passes, and the mockups' `lint:css` passes. The dashboard screenshots were retaken after the since-list "next" tag became the `badge--neutral` that 05 specifies. The fresh-context reviewer loop was not rerun. |

@@ -15,7 +15,7 @@ The owner asked for a project that agents can build in the style of 3x-ui, whose
 
 Keep the 3x-ui structure: one binary, `internal/{config,database,service,web}`, the embedded frontend, the route registry (ADR-0015), the Makefile-to-CI mapping (08-git-and-ci.md), the agent guide trio (`CLAUDE.md`, `frontend/CLAUDE.md`, `REVIEW.md`) with a severity table, and the shared translation JSON under `internal/i18n/translation/`.
 
-Depart in these places, each with its own ADR: Vue 3 with Tailwind and BEM instead of React and Ant Design (ADR-0002, ADR-0006); pure-Go SQLite instead of cgo (ADR-0003); hand-written forward-only SQL migrations only, never `AutoMigrate` (ADR-0004); ESLint and Prettier instead of the Oxc tools (ADR-0009); no runtime settings table, only environment configuration and a small profile (the simplest-system principle); and the agent workflow is driven by `feature_list.json` and `docs/agent/SESSION_PROMPT.md`, which 3x-ui does not have.
+Depart in these places, each with its own ADR: Vue 3 with Tailwind and BEM instead of React and Ant Design (ADR-0002, ADR-0020; Feature-Sliced Design for the frontend layout, ADR-0019); pure-Go SQLite instead of cgo (ADR-0003); hand-written forward-only SQL migrations only, never `AutoMigrate` (ADR-0004); ESLint and Prettier instead of the Oxc tools (ADR-0009); no runtime settings table, only environment configuration and a small profile (the simplest-system principle); and the agent workflow is driven by `feature_list.json` and `docs/agent/SESSION_PROMPT.md`, which 3x-ui does not have.
 
 ## Alternatives considered
 
@@ -23,7 +23,7 @@ Copying 3x-ui wholesale, including React and Ant Design, would have given agents
 
 ## Consequences
 
-Agents familiar with 3x-ui find the same layout and commands. Every departure is documented where an agent would otherwise "fix" it back. REVIEW.md treats reintroducing a departed pattern (for example `AutoMigrate` or a `<style>` block in a component) as blocking.
+Agents familiar with 3x-ui find the same layout and commands. Every departure is documented where an agent would otherwise "fix" it back. REVIEW.md treats reintroducing a departed pattern (for example `AutoMigrate` or a component whose styles live outside its own file) as blocking.
 
 ## Sources checked
 

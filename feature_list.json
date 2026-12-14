@@ -116,6 +116,11 @@
           "given": "the e2e global setup has started `bin/wtrain` on a temp data dir",
           "when": "`smoke.spec.ts` runs on the desktop project",
           "then": "it passes: the shell renders at the base path, `/healthz` is 200, a path outside the base path is 404"
+        },
+        {
+          "given": "the skeleton laid out as 06-architecture.md, \"Frontend slices\", starts it (`src/app/main.ts`, `src/app/App.vue`, `src/shared/lib/basePath.ts`) with `steiger.config.ts` using the plugin's `recommended` rules and only `fsd/insignificant-slice` turned off",
+          "when": "a module under `src/shared` imports from `@/app` and `npm run lint` runs",
+          "then": "Steiger reports `fsd/forbidden-imports` for that file and the command exits non-zero; without that import it passes"
         }
       ],
       "tests_first": [
@@ -128,9 +133,16 @@
           "layer": "go-handler",
           "file": "internal/web/spa_test.go",
           "name": "TestSPA/hashed_assets_are_immutable"
+        },
+        {
+          "layer": "script",
+          "file": "frontend/steiger.config.ts",
+          "name": "npm run lint"
         }
       ],
       "spec_refs": [
+        "docs/adr/0019-feature-sliced-design-frontend.md",
+        "docs/spec/06-architecture.md#frontend-slices",
         "docs/spec/06-architecture.md#repository-layout",
         "docs/spec/06-architecture.md#request-lifecycle",
         "docs/spec/07-testing-strategy.md#critical-end-to-end-journeys",
@@ -259,7 +271,7 @@
     },
     {
       "id": "F-005",
-      "title": "Design tokens, block stylesheets, Storybook and style enforcement",
+      "title": "Design tokens, UI kit components with scoped styles, Storybook and style enforcement",
       "milestone": "M1",
       "depends_on": [
         "F-002"
@@ -267,17 +279,22 @@
       "user_story": "As the owner, I want one consistent, accessible look in both themes, so that every screen reads the same way at the gym and at home.",
       "acceptance": [
         {
-          "given": "`docs/mockups/src/styles/` with `tokens.css`, `base.css`, `fonts.css` and the blocks of 05-ux-and-design.md's first component table",
-          "when": "they are copied to `frontend/src/styles/` and `npm run build` runs",
-          "then": "the build succeeds and `tokens.css` is byte-identical to the mockup copy"
+          "given": "`docs/mockups/src/styles/tokens.css`, `fonts.css` and `base.css`",
+          "when": "they become `src/shared/ui/tokens.css`, `src/app/styles/fonts.css` and `src/app/styles/base.css`, `src/shared/ui/tailwind.css` and `src/app/styles/index.css` are written as ADR-0020 specifies, and `npm run build` runs",
+          "then": "the build succeeds, `tokens.css` is byte-identical to the mockup copy, and no other `.css` file exists under `src/`"
         },
         {
-          "given": "a block file that applies `bg-red-500`",
+          "given": "the `shared/ui` components of 05-ux-and-design.md's first table (`PageHeader`, `AppPanel`, `AppButton`, `AppBadge`, `StatValue`, `StatGrid`, `DataTable`, `NumberStepper`, `SegmentedControl`, `ActionBar`, `VisuallyHidden`), each in its own folder with a `<style scoped>` block started from its mockup block file",
+          "when": "`npm run build` runs and a story renders each one",
+          "then": "each looks as in the mockups, and `@/shared/ui` exports all of them"
+        },
+        {
+          "given": "a component whose style block applies `bg-red-500`, or lacks the `@reference` line",
           "when": "the frontend build runs",
           "then": "it fails with \"Cannot apply unknown utility class\""
         },
         {
-          "given": "a `.vue` file with a `<style>` block, or a class in a template that no block defines, or `@apply p-[13px]`",
+          "given": "a `.vue` file with an unscoped `<style>`, a `:deep()` selector, a template class its own style block does not define, a selector not rooted at its block, `@apply p-[13px]`, or a new `.css` file under `src/`",
           "when": "`make lint-css` runs",
           "then": "`check-styles.mjs` reports the file and the rule and exits non-zero"
         },
@@ -295,17 +312,22 @@
       "tests_first": [
         {
           "layer": "vue-unit",
-          "file": "frontend/src/styles/tokens.test.ts",
+          "file": "frontend/src/shared/ui/tokens.test.ts",
           "name": "every text token meets 4.5:1 on surface and bg in both themes"
         },
         {
           "layer": "vue-unit",
           "file": "frontend/tools/check-styles.test.ts",
-          "name": "rejects a class no block defines"
+          "name": "rejects a template class its own style block does not define"
+        },
+        {
+          "layer": "vue-unit",
+          "file": "frontend/tools/check-styles.test.ts",
+          "name": "rejects an unscoped style block and :deep"
         },
         {
           "layer": "story",
-          "file": "frontend/src/components/AppButton.stories.ts",
+          "file": "frontend/src/shared/ui/button/AppButton.stories.ts",
           "name": "Primary, Secondary, Busy, Disabled"
         }
       ],
@@ -313,7 +335,8 @@
         "docs/spec/05-ux-and-design.md#design-tokens",
         "docs/spec/05-ux-and-design.md#components-and-bem-blocks",
         "docs/spec/05-ux-and-design.md#themes",
-        "docs/adr/0006-styling-with-tailwind-apply-and-bem.md",
+        "docs/adr/0020-component-scoped-styles.md",
+        "docs/spec/06-architecture.md#frontend-slices",
         "docs/spec/05-ux-and-design.md#the-mockups"
       ],
       "passes": false
@@ -330,7 +353,7 @@
         {
           "given": "`internal/web/routes.go` with the health route and `GET /api/v1/openapi.json`",
           "when": "`make gen` runs",
-          "then": "`frontend/src/generated/types.ts`, `frontend/src/generated/zod.ts` and `internal/web/openapi/openapi.json` are written, each starting with the DO NOT EDIT header"
+          "then": "`frontend/src/shared/api/generated/types.ts`, `frontend/src/shared/api/generated/zod.ts` and `internal/web/openapi/openapi.json` are written, each starting with the DO NOT EDIT header"
         },
         {
           "given": "the running server",
@@ -405,19 +428,19 @@
         },
         {
           "given": "the profile time zone `Europe/Istanbul` and the instant `2026-12-10T15:13:37Z`",
-          "when": "`formatShortDate`, `formatLongDate` and `formatTime` from `src/lib/format.ts` run",
+          "when": "`formatShortDate`, `formatLongDate` and `formatTime` from `src/shared/lib/format.ts` run",
           "then": "they return `Dec 10`, `Thursday, December 10` and `6:13 PM`"
         }
       ],
       "tests_first": [
         {
           "layer": "vue-unit",
-          "file": "frontend/src/i18n/keys.test.ts",
+          "file": "frontend/src/shared/i18n/keys.test.ts",
           "name": "every used key exists and every key is used"
         },
         {
           "layer": "vue-unit",
-          "file": "frontend/src/lib/format.test.ts",
+          "file": "frontend/src/shared/lib/format.test.ts",
           "name": "formats dates in the profile time zone"
         },
         {
@@ -430,7 +453,8 @@
         "docs/spec/05-ux-and-design.md#screens",
         "docs/spec/01-domain-model.md#user",
         "docs/spec/assumptions.md",
-        "docs/spec/04-api.md#error-envelope"
+        "docs/spec/04-api.md#error-envelope",
+        "docs/spec/06-architecture.md#frontend-slices"
       ],
       "passes": false
     },
@@ -510,7 +534,7 @@
         },
         {
           "layer": "vue-component",
-          "file": "frontend/src/pages/LoginView.test.ts",
+          "file": "frontend/src/pages/login/ui/LoginPage.test.ts",
           "name": "shows the invalid credentials message and focuses it"
         },
         {
@@ -526,7 +550,8 @@
         "docs/spec/01-domain-model.md#user",
         "docs/spec/06-architecture.md#authentication-and-security",
         "docs/spec/05-ux-and-design.md#login",
-        "docs/adr/0010-authentication.md"
+        "docs/adr/0010-authentication.md",
+        "docs/spec/06-architecture.md#frontend-slices"
       ],
       "passes": false
     },
@@ -671,7 +696,7 @@
         },
         {
           "layer": "vue-component",
-          "file": "frontend/src/pages/SecurityView.test.ts",
+          "file": "frontend/src/pages/security/ui/SecurityPage.test.ts",
           "name": "shows a created token once"
         }
       ],
@@ -682,7 +707,8 @@
         "docs/spec/01-domain-model.md#api_token",
         "docs/spec/01-domain-model.md#auth_session",
         "docs/spec/05-ux-and-design.md#settings-security-data",
-        "docs/spec/06-architecture.md#management-cli"
+        "docs/spec/06-architecture.md#management-cli",
+        "docs/spec/06-architecture.md#frontend-slices"
       ],
       "passes": false
     },
@@ -732,17 +758,17 @@
       "tests_first": [
         {
           "layer": "vue-component",
-          "file": "frontend/src/components/AppShell.test.ts",
+          "file": "frontend/src/widgets/app-shell/ui/AppShell.test.ts",
           "name": "moves focus to the h1 on route change"
         },
         {
           "layer": "vue-unit",
-          "file": "frontend/src/composables/useTheme.test.ts",
+          "file": "frontend/src/features/switch-theme/model/useTheme.test.ts",
           "name": "system theme follows prefers-color-scheme"
         },
         {
           "layer": "story",
-          "file": "frontend/src/components/NavBar.stories.ts",
+          "file": "frontend/src/widgets/app-shell/ui/NavBar.stories.ts",
           "name": "Phone, Desktop, each active item"
         },
         {
@@ -757,7 +783,8 @@
         "docs/spec/05-ux-and-design.md#responsive-rules",
         "docs/spec/05-ux-and-design.md#accessibility",
         "docs/spec/05-ux-and-design.md#not-found",
-        "docs/spec/01-domain-model.md#user"
+        "docs/spec/01-domain-model.md#user",
+        "docs/spec/06-architecture.md#frontend-slices"
       ],
       "passes": false
     },
@@ -844,7 +871,7 @@
         },
         {
           "layer": "vue-component",
-          "file": "frontend/src/pages/ExerciseFormView.test.ts",
+          "file": "frontend/src/pages/exercise-form/ui/ExerciseFormPage.test.ts",
           "name": "shows the duplicate-name error under the field"
         }
       ],
@@ -855,7 +882,8 @@
         "docs/spec/05-ux-and-design.md#exercises",
         "docs/spec/05-ux-and-design.md#exercise-form",
         "docs/spec/01-domain-model.md#invariants",
-        "docs/spec/01-domain-model.md#enumerations"
+        "docs/spec/01-domain-model.md#enumerations",
+        "docs/spec/06-architecture.md#frontend-slices"
       ],
       "passes": false
     },
@@ -1083,7 +1111,7 @@
         },
         {
           "given": "three writes enqueued while the first is still in flight",
-          "when": "`src/lib/outbox.ts` sends them",
+          "when": "`src/shared/api/outbox.ts` sends them",
           "then": "they go out one at a time in enqueue order through `client.ts`, each promise resolves with its response, and a failed write stays listed in the outbox status with its error (the in-memory interface of ADR-0007 that F-031 makes durable)"
         }
       ],
@@ -1095,7 +1123,7 @@
         },
         {
           "layer": "vue-unit",
-          "file": "frontend/src/lib/outbox.test.ts",
+          "file": "frontend/src/shared/api/outbox.test.ts",
           "name": "sends queued writes one at a time in order"
         },
         {
@@ -1115,7 +1143,7 @@
         },
         {
           "layer": "vue-component",
-          "file": "frontend/src/pages/TodayView.test.ts",
+          "file": "frontend/src/pages/today/ui/TodayPage.test.ts",
           "name": "shows Resume for an active workout"
         }
       ],
@@ -1126,7 +1154,8 @@
         "docs/spec/01-domain-model.md#workout",
         "docs/spec/01-domain-model.md#workout_exercise",
         "docs/spec/05-ux-and-design.md#log-a-session-including-offline",
-        "docs/adr/0008-client-generated-ids-and-idempotent-put.md"
+        "docs/adr/0008-client-generated-ids-and-idempotent-put.md",
+        "docs/spec/06-architecture.md#frontend-slices"
       ],
       "passes": false
     },
@@ -1233,12 +1262,12 @@
         },
         {
           "layer": "vue-component",
-          "file": "frontend/src/components/NumberStepper.test.ts",
+          "file": "frontend/src/shared/ui/stepper/NumberStepper.test.ts",
           "name": "supports arrow, page and home keys"
         },
         {
           "layer": "vue-component",
-          "file": "frontend/src/pages/LogView.test.ts",
+          "file": "frontend/src/pages/log/ui/LogPage.test.ts",
           "name": "logs the current set in one tap"
         }
       ],
@@ -1249,7 +1278,8 @@
         "docs/spec/05-ux-and-design.md#log-session",
         "docs/spec/07-testing-strategy.md#fixtures",
         "docs/spec/07-testing-strategy.md#performance-checks",
-        "docs/spec/07-testing-strategy.md#invariant-tests"
+        "docs/spec/07-testing-strategy.md#invariant-tests",
+        "docs/spec/06-architecture.md#frontend-slices"
       ],
       "passes": false
     },
@@ -1307,7 +1337,7 @@
         },
         {
           "layer": "vue-unit",
-          "file": "frontend/src/lib/prefill.test.ts",
+          "file": "frontend/src/pages/log/model/prefill.test.ts",
           "name": "maps Prefill to the set list"
         }
       ],
@@ -1315,7 +1345,8 @@
         "docs/spec/04-api.md#exercises",
         "docs/spec/04-api.md#shapes",
         "docs/spec/03-analytics.md#ns-2-target-for-the-next-session",
-        "docs/spec/05-ux-and-design.md#log-session"
+        "docs/spec/05-ux-and-design.md#log-session",
+        "docs/spec/06-architecture.md#frontend-slices"
       ],
       "passes": false
     },
@@ -1352,19 +1383,20 @@
       "tests_first": [
         {
           "layer": "vue-unit",
-          "file": "frontend/src/composables/useRestTimer.test.ts",
+          "file": "frontend/src/pages/log/model/useRestTimer.test.ts",
           "name": "counts down with fake timers and adds 30 s"
         },
         {
           "layer": "story",
-          "file": "frontend/src/components/RestTimer.stories.ts",
+          "file": "frontend/src/pages/log/ui/RestTimer.stories.ts",
           "name": "Running, Done"
         }
       ],
       "spec_refs": [
         "docs/spec/05-ux-and-design.md#log-session",
         "docs/spec/01-domain-model.md#workout_exercise",
-        "docs/spec/01-domain-model.md#exercise"
+        "docs/spec/01-domain-model.md#exercise",
+        "docs/spec/06-architecture.md#frontend-slices"
       ],
       "passes": false
     },
@@ -1416,7 +1448,7 @@
         },
         {
           "layer": "vue-component",
-          "file": "frontend/src/pages/WorkoutView.test.ts",
+          "file": "frontend/src/pages/workout/ui/WorkoutPage.test.ts",
           "name": "shows the workout's own time zone when it differs"
         }
       ],
@@ -1425,7 +1457,8 @@
         "docs/spec/04-api.md#sets",
         "docs/spec/01-domain-model.md#workout",
         "docs/spec/05-ux-and-design.md#workout",
-        "docs/spec/01-domain-model.md#invariants"
+        "docs/spec/01-domain-model.md#invariants",
+        "docs/spec/06-architecture.md#frontend-slices"
       ],
       "passes": false
     },
@@ -1445,7 +1478,7 @@
         },
         {
           "given": "a session value of 160 s",
-          "when": "`formatValue` from `src/lib/units.ts` formats it for a timed exercise",
+          "when": "`formatValue` from `src/shared/lib/units.ts` formats it for a timed exercise",
           "then": "it reads `2:40`, and the `_time` copy keys of 05-ux-and-design.md, \"Screens\", are used instead of the reps ones"
         },
         {
@@ -1465,7 +1498,7 @@
         },
         {
           "given": "the profile `unit_system`",
-          "when": "`src/lib/units.ts` converts 2.5 kg and 5 lb steps",
+          "when": "`src/shared/lib/units.ts` converts 2.5 kg and 5 lb steps",
           "then": "kg and lb display with one decimal place (01-domain-model.md, \"Units\") and grams round-trip within 1 g"
         }
       ],
@@ -1482,12 +1515,12 @@
         },
         {
           "layer": "vue-unit",
-          "file": "frontend/src/lib/units.test.ts",
+          "file": "frontend/src/shared/lib/units.test.ts",
           "name": "converts grams to kg and lb and back"
         },
         {
           "layer": "vue-unit",
-          "file": "frontend/src/lib/units.test.ts",
+          "file": "frontend/src/shared/lib/units.test.ts",
           "name": "formats a timed value as minutes and seconds"
         }
       ],
@@ -1497,7 +1530,8 @@
         "docs/spec/01-domain-model.md#user",
         "docs/spec/04-api.md#conventions",
         "docs/spec/05-ux-and-design.md#screens",
-        "docs/spec/05-ux-and-design.md#log-session"
+        "docs/spec/05-ux-and-design.md#log-session",
+        "docs/spec/06-architecture.md#frontend-slices"
       ],
       "passes": false
     },
@@ -1544,17 +1578,17 @@
       "tests_first": [
         {
           "layer": "vue-unit",
-          "file": "frontend/src/lib/outbox.test.ts",
+          "file": "frontend/src/shared/api/outbox.test.ts",
           "name": "replays in order and keeps failed writes"
         },
         {
           "layer": "vue-unit",
-          "file": "frontend/src/lib/outbox.test.ts",
+          "file": "frontend/src/shared/api/outbox.test.ts",
           "name": "keeps queued writes across a new outbox instance"
         },
         {
           "layer": "vue-component",
-          "file": "frontend/src/components/ConnectionBanner.test.ts",
+          "file": "frontend/src/widgets/app-shell/ui/ConnectionBanner.test.ts",
           "name": "shows offline, syncing and failed states"
         },
         {
@@ -1568,7 +1602,8 @@
         "docs/spec/05-ux-and-design.md#log-a-session-including-offline",
         "docs/spec/04-api.md#idempotency",
         "docs/adr/0007-offline-outbox-and-pwa.md",
-        "docs/spec/assumptions.md"
+        "docs/spec/assumptions.md",
+        "docs/spec/06-architecture.md#frontend-slices"
       ],
       "passes": false
     },
@@ -1610,7 +1645,7 @@
       "tests_first": [
         {
           "layer": "vue-unit",
-          "file": "frontend/src/sw/routes.test.ts",
+          "file": "frontend/src/app/sw/routes.test.ts",
           "name": "never caches API writes"
         },
         {
@@ -1622,7 +1657,8 @@
       "spec_refs": [
         "docs/adr/0007-offline-outbox-and-pwa.md",
         "docs/spec/06-architecture.md#request-lifecycle",
-        "docs/spec/05-ux-and-design.md#screens"
+        "docs/spec/05-ux-and-design.md#screens",
+        "docs/spec/06-architecture.md#frontend-slices"
       ],
       "passes": false
     },
@@ -1750,12 +1786,12 @@
       "tests_first": [
         {
           "layer": "vue-component",
-          "file": "frontend/src/pages/TodayView.test.ts",
+          "file": "frontend/src/pages/today/ui/TodayPage.test.ts",
           "name": "renders the reference dashboard copy"
         },
         {
           "layer": "vue-component",
-          "file": "frontend/src/pages/TodayView.test.ts",
+          "file": "frontend/src/pages/today/ui/TodayPage.test.ts",
           "name": "shows the first-run checklist without workouts"
         },
         {
@@ -1765,14 +1801,15 @@
         },
         {
           "layer": "story",
-          "file": "frontend/src/components/WeekBars.stories.ts",
+          "file": "frontend/src/pages/today/ui/WeekBars.stories.ts",
           "name": "Fixture, Empty, AllComplete"
         }
       ],
       "spec_refs": [
         "docs/spec/05-ux-and-design.md#today",
         "docs/spec/03-analytics.md#insight-cards",
-        "docs/spec/05-ux-and-design.md#the-mockups"
+        "docs/spec/05-ux-and-design.md#the-mockups",
+        "docs/spec/06-architecture.md#frontend-slices"
       ],
       "passes": false
     },
@@ -1820,12 +1857,12 @@
       "tests_first": [
         {
           "layer": "vue-component",
-          "file": "frontend/src/components/ProgressChart.test.ts",
+          "file": "frontend/src/pages/exercise-progress/ui/ProgressChart.test.ts",
           "name": "draws PR markers and gap bands from the series"
         },
         {
           "layer": "vue-component",
-          "file": "frontend/src/pages/ExerciseProgressView.test.ts",
+          "file": "frontend/src/pages/exercise-progress/ui/ExerciseProgressPage.test.ts",
           "name": "renders the generated trend copy"
         },
         {
@@ -1840,7 +1877,8 @@
         "docs/spec/03-analytics.md#m-03-trend-and-rate-of-progression",
         "docs/spec/03-analytics.md#m-08-gaps-and-their-effect",
         "docs/spec/05-ux-and-design.md#accessibility",
-        "docs/spec/07-testing-strategy.md#critical-end-to-end-journeys"
+        "docs/spec/07-testing-strategy.md#critical-end-to-end-journeys",
+        "docs/spec/06-architecture.md#frontend-slices"
       ],
       "passes": false
     },
@@ -1956,14 +1994,15 @@
         },
         {
           "layer": "vue-component",
-          "file": "frontend/src/pages/HistoryView.test.ts",
+          "file": "frontend/src/pages/history/ui/HistoryPage.test.ts",
           "name": "groups by month and loads more"
         }
       ],
       "spec_refs": [
         "docs/spec/04-api.md#workouts",
         "docs/spec/04-api.md#pagination",
-        "docs/spec/05-ux-and-design.md#history"
+        "docs/spec/05-ux-and-design.md#history",
+        "docs/spec/06-architecture.md#frontend-slices"
       ],
       "passes": false
     },

@@ -14,7 +14,7 @@ WTrain is a self-hosted training log for one owner: one Go binary serving a Vue 
 ## Stack
 
 - Backend: Go 1.27.5, Gin, GORM over pure-Go SQLite (`modernc.org/sqlite`, `CGO_ENABLED=0`, ADR-0003). Module `github.com/spushjo/wtrain`.
-- Frontend: Vue 3 + TypeScript + Vite in `frontend/`, built into `internal/web/dist/` and embedded with `embed.FS`. Tailwind 4 as tokens only, BEM classes in templates (ADR-0006).
+- Frontend: Vue 3 + TypeScript + Vite in `frontend/`, built into `internal/web/dist/` and embedded with `embed.FS`. Feature-Sliced Design layers in `frontend/src/` (ADR-0019). Tailwind 4 as tokens only, BEM classes in templates, each component's styles in its own `<style scoped>` (ADR-0020).
 - Exact versions: `docs/spec/06-architecture.md`, "Pinned versions". Never add `^` or `~`.
 - Tools in `tools/`: `openapigen` (Go), `reference` and `speccheck` (Python 3.12+, standard library only).
 
@@ -39,7 +39,7 @@ WTrain is a self-hosted training log for one owner: one Go binary serving a Vue 
 - Every number shown to the owner comes from code in this repository. Analytics expectations come only from `reference.json`; never compute an expected value with code from `internal/`. A definition change goes spec → `reference.py` → `make reference` → failing Go test → Go (ADR-0012).
 - A new or changed endpoint is one commit with: the registry entry in `internal/web/routes.go`, the handler, the row in `docs/spec/04-api.md`'s tables, and `make gen` output. `TestRouteRegistryContract` and `make gen-check` fail otherwise (ADR-0015).
 - A model or table change ships with a new numbered migration (never `AutoMigrate`, never edit a released migration), its upgrade test, and regenerated types (ADR-0004).
-- Generated files (`frontend/src/generated/*`, `internal/web/openapi/openapi.json`, `GENERATED` blocks in the spec) are never edited by hand.
+- Generated files (`frontend/src/shared/api/generated/*`, `internal/web/openapi/openapi.json`, `GENERATED` blocks in the spec) are never edited by hand.
 - A new translation key is added to `en-US.json` and used in the same commit; the dead-key test fails both ways.
 - Every service query is scoped by `userID` (I-01). A row of another user is `404`, never `403`.
 - Training-data writes use client UUIDv7 ids and idempotent `PUT` (ADR-0008). Do not add `POST` for workouts, workout exercises or sets.
@@ -65,7 +65,8 @@ WTrain is a self-hosted training log for one owner: one Go binary serving a Vue 
 
 ## Frontend conventions (full version: frontend/CLAUDE.md)
 
-- BEM classes only in templates; styles live in `src/styles/blocks/<block>.css` with `@apply` of token utilities; no `<style>` in `.vue` files; raw colours only in `tokens.css`.
+- Feature-Sliced Design: `app` → `pages` → `widgets` → `features` → `entities` → `shared`. Import only downward, never between slices of one layer, and only through a slice's `index.ts`. Code used by one page stays in that page. Where each slice lives: 06-architecture.md, "Frontend slices".
+- A component carries its own styles in one `<style scoped>` block (`@reference "@/shared/ui/tailwind.css";` then `@apply` of token utilities) under BEM class names rooted at its block; no other stylesheets beyond `tokens.css`, `tailwind.css` and `app/styles/`; raw colours only in `tokens.css`.
 - Server state through TanStack Query; every response parsed with the generated Zod schema; forms validate with the same schemas (ADR-0013).
 - Every string through vue-i18n; every interactive element reachable by keyboard with a visible focus ring.
 

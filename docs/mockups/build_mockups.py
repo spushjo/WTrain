@@ -186,8 +186,9 @@ def dashboard() -> str:
     c = ANA["consistency"]
     ranking = ns["ranking"]
     since = "".join(
-        f'<li class="since-list__item{" since-list__item--next" if r["exercise"] == ns["exercise"] else ""}">'
-        f'<span><span class="since-list__name">{EX[r["exercise"]]["name"]}</span>'
+        f'<li class="since-list__item">'
+        f'<span><span class="since-list__name">{EX[r["exercise"]]["name"]}'
+        f'{" <span class=\"badge badge--neutral\">next</span>" if r["exercise"] == ns["exercise"] else ""}</span>'
         f'<span class="since-list__last">Last: {short(EX[r["exercise"]]["last"]["date"])}, {value(EX[r["exercise"]]["last"]["value"], EX[r["exercise"]]["measure"])}</span></span>'
         f'<span class="since-list__days">{r["days_since_last"]}<span class="since-list__days-unit">days</span></span></li>'
         for r in ranking)

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Enforces the styling convention of ADR-0006 where Stylelint cannot. No dependencies.
+// Mockup-only checker for the per-block CSS files the static pages use (ADR-0020, Consequences). No dependencies.
 // Usage: node check-styles.mjs [stylesDir] [templateDir ...]   (defaults: src/styles and the mockup HTML)
 // Copied to frontend/tools/check-styles.mjs by F-005 with defaults src/styles and src.
 import { readFileSync, readdirSync, statSync } from "node:fs";
