@@ -18,7 +18,8 @@ func spaFallback(dist fs.FS, basePath string) (gin.HandlerFunc, error) {
 	if err != nil {
 		return nil, fmt.Errorf("embedded frontend has no index.html (run make dist-stub or make build): %w", err)
 	}
-	index = bytes.Replace(index, []byte(`<base href="/">`), []byte(`<base href="`+basePath+`">`), 1)
+	// Without the closing ">" this matches both <base href="/"> and Prettier's <base href="/" />.
+	index = bytes.Replace(index, []byte(`<base href="/"`), []byte(`<base href="`+basePath+`"`), 1)
 	return func(c *gin.Context) {
 		path := c.Request.URL.Path
 		switch {

@@ -40,6 +40,20 @@ func TestSPA(t *testing.T) {
 		}
 	})
 
+	t.Run("self_closing_base_tag_is_substituted", func(t *testing.T) {
+		h, err := New(Options{
+			BasePath:      testBase,
+			Dist:          fstest.MapFS{"index.html": {Data: []byte(`<head><base href="/" /></head>`)}},
+			SchemaVersion: func(context.Context) (int, error) { return 0, nil },
+		})
+		if err != nil {
+			t.Fatalf("build handler: %v", err)
+		}
+		if body := get(t, h, testBase).Body.String(); body != `<head><base href="/k3d9x2qv/" /></head>` {
+			t.Errorf("index.html as Prettier writes it = %q, want the base path in <base href>", body)
+		}
+	})
+
 	t.Run("hashed_assets_are_immutable", func(t *testing.T) {
 		h := spaHandler(t)
 		rec := get(t, h, testBase+"assets/index-B4x9Qz1a.js")
