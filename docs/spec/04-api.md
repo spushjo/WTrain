@@ -27,7 +27,7 @@ API tokens. `Authorization: Bearer wtr_<43 base64url chars>`. A token has the sc
 | --- | --- |
 | `read` | every GET under `/api/v1` except `/backup` and `/tokens` |
 | `write` | creating, changing and deleting training data: workouts, workout exercises, sets, exercises |
-| `admin` | profile, password, sessions, tokens, backup |
+| `admin` | profile, tokens, backup (password and sessions need a browser session: scope `session` below) |
 
 The "Scope" column below names the one scope an endpoint requires. `public` means no authentication. `session` means a browser session is required and API tokens are refused with `403 session_required` (password and session management, so a leaked token cannot lock the owner out).
 
