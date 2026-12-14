@@ -253,6 +253,30 @@ func TestMigrate(t *testing.T) {
 		}
 	})
 
+	t.Run("newer_schema_is_refused", func(t *testing.T) {
+		db, backups := openTemp(t)
+		first := []Migration{{Version: 1, Name: "first", Up: createTable("first")}}
+		newer := append(first, Migration{Version: 2, Name: "second", Up: createTable("second")})
+		if err := Migrate(ctx, db, newer, "0.2.0", backups); err != nil {
+			t.Fatalf("migrate to v2: %v", err)
+		}
+		err := Migrate(ctx, db, first, "0.1.0", backups)
+		var newerErr *NewerSchemaError
+		if !errors.As(err, &newerErr) {
+			t.Fatalf("Migrate on a v2 database with a v1 binary = %v, want *NewerSchemaError (the CLI exits 4 on it)", err)
+		}
+		const want = "database schema v2 is newer than this binary (v1); install a newer release or restore a backup"
+		if err.Error() != want {
+			t.Errorf("message = %q, want %q", err.Error(), want)
+		}
+		if rows := appliedRows(t, db); len(rows) != 2 || rows[1].binaryVersion != "0.2.0" {
+			t.Errorf("schema_migration changed by the refused start: %+v", rows)
+		}
+		if names := backupNames(t, backups); len(names) != 0 {
+			t.Errorf("a refused start wrote backups %v", names)
+		}
+	})
+
 	t.Run("no_migrations_means_version_0", func(t *testing.T) {
 		db, backups := openTemp(t)
 		if err := Migrate(ctx, db, nil, "dev", backups); err != nil {
