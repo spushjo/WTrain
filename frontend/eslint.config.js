@@ -1,0 +1,46 @@
+import prettier from "eslint-config-prettier";
+import { defineConfig, globalIgnores } from "eslint/config";
+import vue from "eslint-plugin-vue";
+import vueA11y from "eslint-plugin-vuejs-accessibility";
+import tseslint from "typescript-eslint";
+
+export default defineConfig([
+  globalIgnores([
+    "playwright-report/",
+    "test-results/",
+    "src/shared/api/generated/",
+  ]),
+  tseslint.configs.recommended,
+  vue.configs["flat/recommended"],
+  vueA11y.configs["flat/recommended"],
+  {
+    files: ["**/*.vue"],
+    languageOptions: { parserOptions: { parser: tseslint.parser } },
+  },
+  {
+    rules: {
+      // Steiger resolves imports with TypeScript, which cannot see a .vue file, so it misses these.
+      "no-restricted-imports": [
+        "error",
+        {
+          patterns: [
+            {
+              group: ["@/**/*.vue"],
+              message:
+                "Import another slice through its index.ts, never a .vue file (ADR-0019).",
+            },
+          ],
+        },
+      ],
+      "no-restricted-syntax": [
+        "error",
+        {
+          selector: "MemberExpression[property.name=/^(only|skip)$/]",
+          message:
+            'Focused or skipped tests are forbidden (08-git-and-ci.md, "Hooks").',
+        },
+      ],
+    },
+  },
+  prettier,
+]);

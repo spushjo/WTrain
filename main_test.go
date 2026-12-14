@@ -115,7 +115,8 @@ func TestRunCommand(t *testing.T) {
 		}
 		page, _ := io.ReadAll(resp.Body)
 		resp.Body.Close()
-		if resp.StatusCode != http.StatusOK || !bytes.Contains(page, []byte(`<base href="`+testBase+`">`)) {
+		// The stub writes <base href="/">, a Vite build <base href="/" />; either may be embedded.
+		if resp.StatusCode != http.StatusOK || !bytes.Contains(page, []byte(`<base href="`+testBase+`"`)) {
 			t.Errorf("deep SPA path = %d, want the embedded index.html with base href %s:\n%s", resp.StatusCode, testBase, page)
 		}
 	})
