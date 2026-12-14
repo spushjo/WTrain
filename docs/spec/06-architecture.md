@@ -69,6 +69,7 @@ flowchart LR
 ├── frontend/                    Vue app (frontend/CLAUDE.md)
 │   ├── src/{app,pages,widgets,features,entities,shared}   Feature-Sliced Design layers ("Frontend slices", ADR-0019)
 │   ├── e2e/                     Playwright specs, run against the built binary
+│   ├── .storybook/              Storybook config; every story renders in both themes
 │   ├── steiger.config.ts        FSD structure and import rules (ADR-0019)
 │   └── tools/check-styles.mjs   component-style enforcement (ADR-0020)
 └── docs/                        spec, ADRs, mockups, agent prompt

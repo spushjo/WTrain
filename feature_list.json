@@ -267,7 +267,7 @@
         "docs/spec/08-git-and-ci.md#definition-of-done",
         "docs/spec/06-architecture.md#packaging-and-installation"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "F-005",
@@ -339,7 +339,7 @@
         "docs/spec/06-architecture.md#frontend-slices",
         "docs/spec/05-ux-and-design.md#the-mockups"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "F-006",

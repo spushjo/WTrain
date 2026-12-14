@@ -6,6 +6,7 @@ const gofumpt = "go run mvdan.cc/gofumpt@v0.12.0 -d";
 
 export default {
   "*.{ts,vue}": ["prettier --write", "eslint --fix"],
+  "*.{css,vue}": "stylelint",
   "../**/*.go": (files) => [
     `${gofumpt} ${files.join(" ")}`,
     `go vet ${[...new Set(files.map(dirname))].join(" ")}`,

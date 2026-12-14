@@ -23,7 +23,7 @@ fuzz-all = for pkg in $$(go list ./...); do \
 		done; \
 	done
 
-.PHONY: help deps dist-stub dev build-fe build test-go race fuzz-smoke fuzz-long migration-test lint-go lint-fe lint-sh format format-check typecheck e2e reference-check spec-check verify vulncheck audit-fe release-artifacts docker
+.PHONY: help deps dist-stub dev build-fe build build-storybook test test-go test-fe race fuzz-smoke fuzz-long migration-test lint lint-go lint-fe lint-css lint-sh format format-check typecheck e2e reference-check spec-check verify vulncheck audit-fe release-artifacts docker
 
 help: ## List the targets
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*## "} {printf "  %-16s %s\n", $$1, $$2}'
@@ -48,8 +48,16 @@ build-fe: ## Vite build of frontend/ into internal/web/dist
 build: build-fe ## Build the frontend, then bin/wtrain with CGO_ENABLED=0
 	CGO_ENABLED=0 go build $(GO_BUILD_FLAGS) -o $(BIN) .
 
+build-storybook: ## storybook build (compile-checks every story)
+	cd frontend && npm run build-storybook
+
 test-go: dist-stub ## Go tests in random order
 	go test -shuffle=on -count=1 ./...
+
+test-fe: ## Vitest: the unit and Storybook projects (needs npx playwright install chromium)
+	cd frontend && npm test
+
+test: test-go test-fe ## Go and frontend tests
 
 race: dist-stub ## Go tests with the race detector (needs gcc)
 	CGO_ENABLED=1 go test -race -shuffle=on -count=1 ./...
@@ -63,11 +71,16 @@ fuzz-long: dist-stub ## Each Fuzz* target for 10 min
 migration-test: dist-stub ## Migration upgrade tests from an empty database and every testdata/migrations/v*.db
 	go test -count=1 -run TestUpgrade ./internal/database/migrations/
 
+lint: lint-go lint-fe lint-css lint-sh ## Every linter
+
 lint-go: dist-stub ## golangci-lint v2.16.0
 	$(GOLANGCI_LINT) run
 
 lint-fe: ## ESLint, then Steiger (Feature-Sliced Design, ADR-0019)
 	cd frontend && npm run lint
+
+lint-css: ## Stylelint over .css and .vue, then check-styles.mjs (component styles, ADR-0020)
+	cd frontend && npm run lint:css
 
 lint-sh: ## shellcheck over the shell scripts and hooks, then actionlint over the workflows
 	shellcheck --severity=style $(SH_FILES)
@@ -94,7 +107,7 @@ reference-check: ## The fixture and reference.json match their scripts
 spec-check: ## Scripted checks of the spec package, Mermaid included
 	$(PYTHON) tools/speccheck/speccheck.py --mermaid
 
-verify: reference-check spec-check lint-go lint-fe lint-sh format-check typecheck test-go build e2e ## The gate before every push meant for review
+verify: reference-check spec-check lint format-check typecheck test build build-storybook e2e ## The gate before every push meant for review
 
 vulncheck: dist-stub ## govulncheck v1.11.0 over the Go code
 	$(GOVULNCHECK) ./...

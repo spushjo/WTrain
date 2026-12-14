@@ -8,6 +8,7 @@ export default defineConfig([
   globalIgnores([
     "playwright-report/",
     "test-results/",
+    "storybook-static/",
     "src/shared/api/generated/",
   ]),
   tseslint.configs.recommended,
