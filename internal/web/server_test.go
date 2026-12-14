@@ -1,0 +1,99 @@
+package web
+
+import (
+	"context"
+	"database/sql"
+	"encoding/json"
+	"net/http"
+	"net/http/httptest"
+	"reflect"
+	"testing"
+	"testing/fstest"
+
+	"github.com/spushjo/wtrain/internal/database"
+)
+
+const testBase = "/k3d9x2qv/"
+
+var testDist = fstest.MapFS{
+	"index.html": {Data: []byte(`<!doctype html><html><head><base href="/"><title>WTrain</title></head><body></body></html>`)},
+}
+
+// migratedDB is a real temp database at schema version 2.
+func migratedDB(t *testing.T) *sql.DB {
+	t.Helper()
+	db, err := database.Open(t.TempDir())
+	if err != nil {
+		t.Fatalf("open temp database: %v", err)
+	}
+	t.Cleanup(func() { db.Close() })
+	create := func(name string) func(*sql.Tx) error {
+		return func(tx *sql.Tx) error { _, err := tx.Exec("CREATE TABLE " + name + " (id INTEGER)"); return err }
+	}
+	err = database.Migrate(context.Background(), db, []database.Migration{
+		{Version: 1, Name: "one", Up: create("one")},
+		{Version: 2, Name: "two", Up: create("two")},
+	}, "1.2.3")
+	if err != nil {
+		t.Fatalf("migrate temp database: %v", err)
+	}
+	return db
+}
+
+func newTestHandler(t *testing.T, db *sql.DB) http.Handler {
+	t.Helper()
+	h, err := New(Options{
+		BasePath:      testBase,
+		Version:       "1.2.3",
+		Dist:          testDist,
+		SchemaVersion: func(ctx context.Context) (int, error) { return database.SchemaVersion(ctx, db) },
+	})
+	if err != nil {
+		t.Fatalf("build handler: %v", err)
+	}
+	return h
+}
+
+func get(t *testing.T, h http.Handler, path string) *httptest.ResponseRecorder {
+	t.Helper()
+	rec := httptest.NewRecorder()
+	h.ServeHTTP(rec, httptest.NewRequest(http.MethodGet, path, nil))
+	return rec
+}
+
+func decodeJSON(t *testing.T, rec *httptest.ResponseRecorder) map[string]any {
+	t.Helper()
+	var body map[string]any
+	if err := json.Unmarshal(rec.Body.Bytes(), &body); err != nil {
+		t.Fatalf("response is not JSON: %v\n%s", err, rec.Body.String())
+	}
+	return body
+}
+
+func TestHealthz(t *testing.T) {
+	t.Run("returns_ok_with_version", func(t *testing.T) {
+		h := newTestHandler(t, migratedDB(t))
+		rec := get(t, h, testBase+"healthz")
+		if rec.Code != http.StatusOK {
+			t.Fatalf("GET %shealthz = %d, want 200\n%s", testBase, rec.Code, rec.Body.String())
+		}
+		want := map[string]any{"status": "ok", "version": "1.2.3", "schema_version": float64(2), "database": "ok"}
+		if got := decodeJSON(t, rec); !reflect.DeepEqual(got, want) {
+			t.Errorf("health body = %v, want %v", got, want)
+		}
+	})
+
+	t.Run("closed_database_is_503", func(t *testing.T) {
+		db := migratedDB(t)
+		h := newTestHandler(t, db)
+		db.Close()
+		rec := get(t, h, testBase+"healthz")
+		if rec.Code != http.StatusServiceUnavailable {
+			t.Fatalf("health with the database closed = %d, want 503", rec.Code)
+		}
+		e, _ := decodeJSON(t, rec)["error"].(map[string]any)
+		if e["code"] != "unavailable" || e["message_key"] != "api.error.unavailable" || !reflect.DeepEqual(e["fields"], []any{}) {
+			t.Errorf("error envelope = %v, want code unavailable, message_key api.error.unavailable, fields []", e)
+		}
+	})
+}

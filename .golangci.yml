@@ -1,0 +1,48 @@
+version: "2"
+
+linters:
+  default: standard
+  enable:
+    - depguard
+  exclusions:
+    presets:
+      - std-error-handling
+  settings:
+    depguard:
+      # 06-architecture.md, "Layering rules"
+      rules:
+        leaf-packages:
+          files:
+            - "**/internal/config/**"
+            - "**/internal/textkey/**"
+            - "**/internal/uuidv7/**"
+          deny:
+            - pkg: github.com/spushjo/wtrain/internal
+              desc: leaf packages import nothing from internal/ (rule 4)
+        controller:
+          files:
+            - "**/internal/web/controller/**"
+          deny:
+            - pkg: gorm.io/gorm
+              desc: controllers call one service method; no GORM (rule 1)
+            - pkg: github.com/spushjo/wtrain/internal/database
+              desc: controllers call one service method; no database access (rule 1)
+        analytics:
+          files:
+            - "**/internal/analytics/**"
+          deny:
+            - pkg: github.com/spushjo/wtrain/internal/database
+              desc: analytics is pure (rule 3)
+            - pkg: gorm.io
+              desc: analytics is pure (rule 3)
+            - pkg: net/http
+              desc: analytics is pure (rule 3)
+
+formatters:
+  enable:
+    - gofumpt
+    - goimports
+  settings:
+    goimports:
+      local-prefixes:
+        - github.com/spushjo/wtrain

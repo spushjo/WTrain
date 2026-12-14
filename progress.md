@@ -17,6 +17,14 @@ Notes for the next session: <anything surprising: a flaky test, a gotcha, a tool
 
 ---
 
+## 2026-12-14 F-001 Go binary opens the database and serves health under the base path: DONE
+
+Branch / PR: feat/F-001-go-binary-health-base-path / https://github.com/spushjo/WTrain/compare/main...feat/F-001-go-binary-health-base-path
+Done: `wtrain run` creates and migrates `wtrain.db`, serves `/healthz` and the embedded `index.html` (with `<base href>` set) under `WTRAIN_BASE_PATH`, refuses an invalid variable with exit 2, and stops gracefully on SIGINT or SIGTERM; `wtrain migrate`, `version` and `healthcheck` work. The Makefile (`verify` per R4-2), `.golangci.yml` with the depguard layering rules, and the PR template exist.
+Tests: go-unit `TestLoad/*` (incl. `base_path_must_start_and_end_with_slash`), `TestUnknownVars`, `TestHealthcheckURL`, `TestVersionCommand`, `TestUnknownCommandExits2`; migration `TestMigrate/*` (incl. `empty_database_reaches_latest`), `TestOpen/creates_private_file_with_dsn_pragmas`; go-handler `TestHealthz/returns_ok_with_version`, `TestHealthz/closed_database_is_503`, `TestSPA/*`; CLI `TestRunCommand/*`, `TestHealthcheckCommand/exit_code_follows_server`, `TestSignal/sigterm_exits_0_within_10s` (Unix only); red seen: yes; e2e: no Playwright before F-002, so `bin/wtrain` was driven with curl and `wtrain healthcheck` (PR shows the transcript); `make verify` green.
+Spec changes: open-questions.md, "Implementation (F-001)": the dev-mode on-disk SPA, trusted proxies and GORM are left to the features that need them, with defaults.
+Notes for the next session: the PR is about 1,650 changed lines (go.sum excluded), over the 600-line guide; the owner chose one PR because any split leaves `main` without a buildable binary. The session ran on Windows: the 0600-mode assertions and the SIGTERM test run only on Unix, so they were compiled (`GOOS=linux go vet ./...`) but first run in CI or on a Linux machine. In Git Bash set `MSYS_NO_PATHCONV=1`, or `WTRAIN_BASE_PATH=/x/` reaches the binary as a Windows path and is refused. `spec-check --mermaid` needs Puppeteer's chrome-headless-shell (`npx @puppeteer/browsers install chrome-headless-shell@158.0.8127.88`). Gin trusts every proxy until I1-2 is done. After merge, F-002, F-003 and F-006 are eligible.
+
 ## 2026-12-14 Specification revision, frontend structure: DONE
 
 Branch / PR: claude/admiring-cray-ae565v (spec only, no application code)

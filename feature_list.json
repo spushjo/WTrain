@@ -86,7 +86,7 @@
         "docs/spec/01-domain-model.md#schema_migration",
         "docs/spec/01-domain-model.md#migration-and-versioning-policy"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "F-002",
