@@ -46,6 +46,12 @@ type Session struct {
 	Renewed               bool
 }
 
+// Me is a session with its user: what the frontend loads after login and on every start.
+type Me struct {
+	Session
+	User model.User
+}
+
 // CreateOwner creates the owner with a generated password, which it returns; the owner changes it at first login.
 func (s *Service) CreateOwner(ctx context.Context) (string, error) {
 	password, err := generatePassword()
@@ -74,17 +80,17 @@ func (s *Service) CreateOwner(ctx context.Context) (string, error) {
 }
 
 // Login checks the password and starts a session; the returned token is the cookie value, stored only as its SHA-256.
-func (s *Service) Login(ctx context.Context, username, password, userAgent string) (Session, string, error) {
+func (s *Service) Login(ctx context.Context, username, password, userAgent string) (Me, string, error) {
 	var user model.User
 	err := s.db.WithContext(ctx).Where("username = ?", username).Take(&user).Error
 	switch {
 	case errors.Is(err, gorm.ErrRecordNotFound):
 		passwordMatches(dummyHash(), password)
-		return Session{}, "", apierr.InvalidCredentials
+		return Me{}, "", apierr.InvalidCredentials
 	case err != nil:
-		return Session{}, "", err
+		return Me{}, "", err
 	case !passwordMatches(user.PasswordHash, password):
-		return Session{}, "", apierr.InvalidCredentials
+		return Me{}, "", apierr.InvalidCredentials
 	}
 	token, csrf := randomToken(), randomToken()
 	now := s.now()
@@ -94,9 +100,9 @@ func (s *Service) Login(ctx context.Context, username, password, userAgent strin
 		UserAgent: truncate(userAgent, maxUserAgentLen),
 	}
 	if err := s.db.WithContext(ctx).Create(&row).Error; err != nil {
-		return Session{}, "", fmt.Errorf("create session: %w", err)
+		return Me{}, "", fmt.Errorf("create session: %w", err)
 	}
-	return sessionOf(row), token, nil
+	return Me{Session: sessionOf(row), User: user}, token, nil
 }
 
 // Authenticate finds the live session of a cookie value and slides its expiry at most once a minute (R4-13).
@@ -127,14 +133,14 @@ func (s *Service) Logout(ctx context.Context, userID, sessionID string) error {
 	return s.db.WithContext(ctx).Where("user_id = ? AND id = ?", userID, sessionID).Delete(&model.AuthSession{}).Error
 }
 
-// User returns the user of an authenticated request.
-func (s *Service) User(ctx context.Context, userID string) (model.User, error) {
+// Me adds the session's user.
+func (s *Service) Me(ctx context.Context, session Session) (Me, error) {
 	var user model.User
-	err := s.db.WithContext(ctx).Where("id = ?", userID).Take(&user).Error
+	err := s.db.WithContext(ctx).Where("id = ?", session.UserID).Take(&user).Error
 	if errors.Is(err, gorm.ErrRecordNotFound) {
-		return user, apierr.Unauthenticated
+		return Me{}, apierr.Unauthenticated
 	}
-	return user, err
+	return Me{Session: session, User: user}, err
 }
 
 // DeleteExpiredSessions is the sweep run at start and hourly (06-architecture.md, "Authentication and security").

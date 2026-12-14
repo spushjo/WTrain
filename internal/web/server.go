@@ -12,7 +12,9 @@ import (
 
 	"github.com/gin-gonic/gin"
 
+	"github.com/spushjo/wtrain/internal/service/authsvc"
 	"github.com/spushjo/wtrain/internal/web/controller"
+	"github.com/spushjo/wtrain/internal/web/middleware"
 )
 
 // ShutdownTimeout bounds the graceful stop after SIGINT or SIGTERM.
@@ -20,10 +22,14 @@ const ShutdownTimeout = 10 * time.Second
 
 // Options are what the HTTP layer needs from the rest of the binary.
 type Options struct {
-	BasePath      string
-	Version       string
-	Dist          fs.FS
-	SchemaVersion func(context.Context) (int, error)
+	BasePath       string
+	Version        string
+	Dist           fs.FS
+	SchemaVersion  func(context.Context) (int, error)
+	Auth           *authsvc.Service
+	Throttle       *middleware.LoginThrottle
+	CookieSecure   string
+	TrustedProxies []string
 }
 
 // New builds the Gin engine from the route registry.
@@ -34,20 +40,34 @@ func New(o Options) (http.Handler, error) {
 	}
 	gin.SetMode(gin.ReleaseMode)
 	engine := gin.New()
+	// Gin trusts every proxy until told otherwise; the login throttle keys on the client IP (I1-2).
+	if err := engine.SetTrustedProxies(o.TrustedProxies); err != nil {
+		return nil, err
+	}
+	authenticate := middleware.Authenticate(o.Auth, sessionCookies(o))
 	base := engine.Group(strings.TrimSuffix(o.BasePath, "/"))
 	for _, r := range Routes(o) {
-		base.Handle(r.Method, r.Path, handlers(r)...)
+		base.Handle(r.Method, r.Path, handlers(r, authenticate)...)
 	}
 	engine.NoRoute(fallback)
 	return engine, nil
 }
 
-// handlers binds the body of every route that declares a Request, so none can forget to reject unknown fields.
-func handlers(r Route) []gin.HandlerFunc {
-	if r.Request == nil {
-		return []gin.HandlerFunc{r.Handler}
+// handlers puts authentication and CSRF before every non-public route and binds every declared Request,
+// so no route can forget either.
+func handlers(r Route, authenticate gin.HandlerFunc) []gin.HandlerFunc {
+	var chain []gin.HandlerFunc
+	if r.Scope != ScopePublic {
+		chain = append(chain, authenticate, middleware.CSRF)
 	}
-	return []gin.HandlerFunc{controller.BindJSON(r.Request), r.Handler}
+	if r.Request != nil {
+		chain = append(chain, controller.BindJSON(r.Request))
+	}
+	return append(chain, r.Handler)
+}
+
+func sessionCookies(o Options) middleware.Cookies {
+	return middleware.NewCookies(o.BasePath, o.CookieSecure, o.TrustedProxies)
 }
 
 // Serve serves h on ln (over TLS when certFile is set) until ctx ends, then shuts down gracefully.

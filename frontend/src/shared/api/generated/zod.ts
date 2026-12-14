@@ -26,3 +26,25 @@ export const ErrorBodySchema = z.object({
 export const ErrorEnvelopeSchema = z.object({
   error: ErrorBodySchema,
 });
+
+export const LoginRequestSchema = z.object({
+  username: z.string(),
+  password: z.string(),
+});
+
+export const ProfileSchema = z.object({
+  id: z.string(),
+  username: z.string(),
+  time_zone: z.string(),
+  unit_system: z.string(),
+  locale: z.string(),
+  theme: z.string(),
+  setup_completed_at: z.string().nullable(),
+});
+
+export const MeSchema = z.object({
+  user: ProfileSchema,
+  csrf_token: z.string(),
+  must_change_password: z.boolean(),
+  setup_completed: z.boolean(),
+});

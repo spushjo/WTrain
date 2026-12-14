@@ -33,6 +33,7 @@ type Route struct {
 
 // Routes is THE route registry: Gin, the OpenAPI document and the frontend types are built from it.
 func Routes(o Options) []Route {
+	cookies := sessionCookies(o)
 	return []Route{
 		{
 			Method: http.MethodGet, Path: "/healthz", Scope: ScopePublic,
@@ -44,6 +45,23 @@ func Routes(o Options) []Route {
 			Method: http.MethodGet, Path: "/api/v1/openapi.json", Scope: ScopeRead,
 			Handler: controller.OpenAPI,
 			Summary: "This OpenAPI 3.1 document",
+		},
+		{
+			Method: http.MethodPost, Path: "/api/v1/auth/login", Scope: ScopePublic,
+			Handler: o.Throttle.Guard(controller.LoginUsername, controller.Login(o.Auth, cookies)),
+			Request: apitypes.LoginRequest{}, Response: apitypes.Me{},
+			Summary: "Log in and start a browser session",
+		},
+		{
+			Method: http.MethodPost, Path: "/api/v1/auth/logout", Scope: ScopeSession, Status: http.StatusNoContent,
+			Handler: controller.Logout(o.Auth, cookies),
+			Summary: "End this browser session",
+		},
+		{
+			Method: http.MethodGet, Path: "/api/v1/auth/me", Scope: ScopeSession,
+			Handler:  controller.Me(o.Auth),
+			Response: apitypes.Me{},
+			Summary:  "The signed-in owner and this session's CSRF token",
 		},
 	}
 }

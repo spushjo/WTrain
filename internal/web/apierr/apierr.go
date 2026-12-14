@@ -2,6 +2,8 @@
 package apierr
 
 import (
+	"errors"
+	"log/slog"
 	"net/http"
 
 	"github.com/gin-gonic/gin"
@@ -52,8 +54,15 @@ func Validation(fields ...apitypes.FieldError) *Error {
 	return &Error{Code: "validation_failed", Message: "Some request fields are invalid.", Fields: fields}
 }
 
-// Write answers the request with e's status and envelope and stops the handler chain.
-func Write(c *gin.Context, e *Error) {
+// Write answers the request with err's status and envelope and stops the handler chain.
+// Any error that is not an *Error is logged with the request id and answered as 500 internal.
+func Write(c *gin.Context, err error) {
+	var e *Error
+	if !errors.As(err, &e) {
+		slog.ErrorContext(c.Request.Context(), "unexpected error", "err", err,
+			"request_id", c.Writer.Header().Get("X-Request-ID"), "path", c.Request.URL.Path)
+		e = Internal
+	}
 	fields := e.Fields
 	if fields == nil {
 		fields = []apitypes.FieldError{}

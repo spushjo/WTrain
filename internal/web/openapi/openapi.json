@@ -12,6 +12,101 @@
     }
   ],
   "paths": {
+    "/api/v1/auth/login": {
+      "post": {
+        "summary": "Log in and start a browser session",
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Me"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error envelope",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/auth/logout": {
+      "post": {
+        "summary": "End this browser session",
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "default": {
+            "description": "Error envelope",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/auth/me": {
+      "get": {
+        "summary": "The signed-in owner and this session's CSRF token",
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Me"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error envelope",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/openapi.json": {
       "get": {
         "summary": "This OpenAPI 3.1 document",
@@ -187,6 +282,118 @@
           "version",
           "schema_version",
           "database"
+        ]
+      },
+      "LoginRequest": {
+        "type": "object",
+        "properties": {
+          "password": {
+            "type": "string",
+            "examples": [
+              "correct horse battery staple"
+            ]
+          },
+          "username": {
+            "type": "string",
+            "examples": [
+              "owner"
+            ]
+          }
+        },
+        "required": [
+          "username",
+          "password"
+        ]
+      },
+      "Me": {
+        "type": "object",
+        "properties": {
+          "csrf_token": {
+            "type": "string",
+            "examples": [
+              "kq3Yt0b2V9xH1mR8sWcJ4nLpZa6dEuFgQiTo7yKhB5v"
+            ]
+          },
+          "must_change_password": {
+            "type": "boolean",
+            "examples": [
+              true
+            ]
+          },
+          "setup_completed": {
+            "type": "boolean",
+            "examples": [
+              false
+            ]
+          },
+          "user": {
+            "$ref": "#/components/schemas/Profile"
+          }
+        },
+        "required": [
+          "user",
+          "csrf_token",
+          "must_change_password",
+          "setup_completed"
+        ]
+      },
+      "Profile": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "examples": [
+              "019a0f3c-8f2e-7b1a-9c3d-5e6f7a8b9c0d"
+            ]
+          },
+          "locale": {
+            "type": "string",
+            "examples": [
+              "en-US"
+            ]
+          },
+          "setup_completed_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "examples": [
+              "2026-10-07T15:26:47.000Z"
+            ]
+          },
+          "theme": {
+            "type": "string",
+            "examples": [
+              "system"
+            ]
+          },
+          "time_zone": {
+            "type": "string",
+            "examples": [
+              "Europe/Istanbul"
+            ]
+          },
+          "unit_system": {
+            "type": "string",
+            "examples": [
+              "metric"
+            ]
+          },
+          "username": {
+            "type": "string",
+            "examples": [
+              "owner"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "username",
+          "time_zone",
+          "unit_system",
+          "locale",
+          "theme",
+          "setup_completed_at"
         ]
       }
     },
