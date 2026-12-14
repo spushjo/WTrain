@@ -37,5 +37,10 @@ func Routes(o Options) []Route {
 			Response: apitypes.Health{},
 			Summary:  "Report that the service and its database are up",
 		},
+		{
+			Method: http.MethodGet, Path: "/api/v1/openapi.json", Scope: ScopeRead,
+			Handler: controller.OpenAPI,
+			Summary: "This OpenAPI 3.1 document",
+		},
 	}
 }

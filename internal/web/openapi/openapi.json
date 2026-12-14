@@ -12,6 +12,26 @@
     }
   ],
   "paths": {
+    "/api/v1/openapi.json": {
+      "get": {
+        "summary": "This OpenAPI 3.1 document",
+        "security": [
+          {
+            "session": []
+          },
+          {
+            "bearer": [
+              "read"
+            ]
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
     "/healthz": {
       "get": {
         "summary": "Report that the service and its database are up",
