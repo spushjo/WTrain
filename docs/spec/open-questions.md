@@ -181,3 +181,11 @@ The confirmation sweep found that every fix of the first sweep holds, and six mo
 - F-026 checks the exported CSV against `reference.json`.
 - F-045 depends on F-018 for the rest timer in its journey.
 - e2e spec files each get their own owner, and F-009 adds the setup redirect and the `completeSetup` helper. So F-008's login journey survives F-009.
+
+### Implementation (F-001)
+
+| Item | Feature | Gap | Default to follow |
+| --- | --- | --- | --- |
+| I1-1 | F-001 | 06-architecture.md says `WTRAIN_DEV=true` serves the SPA "from `frontend/dist` on disk when it exists", but Vite builds into `internal/web/dist/` and `make dev` serves the frontend from Vite on :5173, so that directory never exists. | F-001 parses `WTRAIN_DEV` and applies its data-directory and log-format defaults only. A feature that needs assets from disk serves `internal/web/dist/` and corrects 06. |
+| I1-2 | F-001 | `WTRAIN_TRUSTED_PROXIES` is parsed and validated, but nothing reads the client address yet, and Gin trusts every proxy until `SetTrustedProxies` is called. | The first feature that reads the client address (F-008's login throttling) calls `engine.SetTrustedProxies(cfg.TrustedProxies)` with a test that a spoofed `X-Forwarded-For` from an untrusted peer is ignored. |
+| I1-3 | F-001 | 06-architecture.md, "Data access", hands the `*sql.DB` to GORM, but F-001 has no model. | `database.Open` returns the `*sql.DB`; F-008, which adds the first model, wraps it with `sqlite.New(sqlite.Config{Conn: db})` and adds the GORM modules at their pinned versions. |
