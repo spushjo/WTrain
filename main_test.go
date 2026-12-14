@@ -13,8 +13,10 @@ import (
 	"net/http"
 	"os"
 	"path/filepath"
+	"regexp"
 	"runtime"
 	"strings"
+	"sync"
 	"testing"
 	"time"
 
@@ -28,9 +30,28 @@ const testBase = "/k3d9x2qv/"
 
 // server is a `wtrain run` started in-process.
 type server struct {
-	addr string
-	stop context.CancelFunc
-	done chan int
+	addr   string
+	stop   context.CancelFunc
+	done   chan int
+	stderr *lockedBuffer
+}
+
+// lockedBuffer is a bytes.Buffer the server goroutine writes while the test reads.
+type lockedBuffer struct {
+	mu  sync.Mutex
+	buf bytes.Buffer
+}
+
+func (b *lockedBuffer) Write(p []byte) (int, error) {
+	b.mu.Lock()
+	defer b.mu.Unlock()
+	return b.buf.Write(p)
+}
+
+func (b *lockedBuffer) String() string {
+	b.mu.Lock()
+	defer b.mu.Unlock()
+	return b.buf.String()
 }
 
 // startServer runs `wtrain run` and waits for its startup log line, which carries the bound address.
@@ -38,9 +59,9 @@ func startServer(t *testing.T, environ []string) *server {
 	t.Helper()
 	ctx, cancel := context.WithCancel(context.Background())
 	pr, pw := io.Pipe()
-	s := &server{stop: cancel, done: make(chan int, 1)}
+	s := &server{stop: cancel, done: make(chan int, 1), stderr: &lockedBuffer{}}
 	go func() {
-		s.done <- runCLI(ctx, []string{"run"}, environ, pw, io.Discard)
+		s.done <- runCLI(ctx, []string{"run"}, environ, pw, s.stderr)
 		pw.Close()
 	}()
 	started := make(chan string, 1)
@@ -281,4 +302,96 @@ func TestUnknownCommandExits2(t *testing.T) {
 	if code := runCLI(context.Background(), []string{"serve"}, nil, io.Discard, &stderr); code != 2 || !strings.Contains(stderr.String(), "serve") {
 		t.Errorf("unknown command: exit %d, stderr %q; want 2 and the command named", code, stderr.String())
 	}
+}
+
+var passwordLine = regexp.MustCompile(`(?m)^\|  Password: (\S{20}) +\|$`)
+
+// login posts the owner's credentials to the running server.
+func login(t *testing.T, s *server, password string) int {
+	t.Helper()
+	resp, err := http.Post("http://"+s.addr+testBase+"api/v1/auth/login", "application/json",
+		strings.NewReader(`{"username":"owner","password":"`+password+`"}`))
+	if err != nil {
+		t.Fatalf("POST login: %v", err)
+	}
+	resp.Body.Close()
+	return resp.StatusCode
+}
+
+func TestAdminInit(t *testing.T) {
+	t.Run("creates_the_owner_and_prints_the_credentials_once", func(t *testing.T) {
+		env, _ := serverEnv(t)
+		var stdout, stderr bytes.Buffer
+		if code := runCLI(context.Background(), []string{"admin", "init"}, env, &stdout, &stderr); code != 0 {
+			t.Fatalf("wtrain admin init exited %d, want 0; stderr: %s", code, stderr.String())
+		}
+		m := passwordLine.FindStringSubmatch(stdout.String())
+		if m == nil || !strings.Contains(stdout.String(), "|  Username: owner ") || !strings.Contains(stdout.String(), "Open http://127.0.0.1:0"+testBase) {
+			t.Fatalf("admin init printed %q, want a framed block with username owner, a 20-character password, then the URL", stdout.String())
+		}
+		s := startServer(t, env)
+		if code := login(t, s, m[1]); code != http.StatusOK {
+			t.Errorf("logging in with the printed password answered %d, want 200", code)
+		}
+		if strings.Contains(s.stderr.String(), "Password:") {
+			t.Errorf("wtrain run printed new credentials although admin init created the owner:\n%s", s.stderr.String())
+		}
+
+		stdout.Reset()
+		stderr.Reset()
+		if code := runCLI(context.Background(), []string{"admin", "init"}, env, &stdout, &stderr); code != 1 || !strings.Contains(stderr.String(), "owner already exists") {
+			t.Errorf("a second admin init exited %d with %q, want 1 and that an owner already exists", code, stderr.String())
+		}
+		if strings.Contains(stdout.String(), "Password:") {
+			t.Errorf("a second admin init printed credentials: %q", stdout.String())
+		}
+	})
+}
+
+func TestRunOwnerAndSessions(t *testing.T) {
+	t.Run("first_start_prints_the_owner_credentials_to_stderr", func(t *testing.T) {
+		env, _ := serverEnv(t)
+		s := startServer(t, env)
+		m := passwordLine.FindStringSubmatch(s.stderr.String())
+		if m == nil {
+			t.Fatalf("the first start printed %q to stderr, want the framed owner credentials", s.stderr.String())
+		}
+		if code := login(t, s, m[1]); code != http.StatusOK {
+			t.Errorf("logging in with the printed password answered %d, want 200", code)
+		}
+		s.stop()
+		<-s.done
+		again := startServer(t, env)
+		if strings.Contains(again.stderr.String(), "Password:") {
+			t.Errorf("the second start printed credentials again:\n%s", again.stderr.String())
+		}
+	})
+
+	t.Run("start_deletes_expired_sessions", func(t *testing.T) {
+		env, dataDir := serverEnv(t)
+		var stdout bytes.Buffer
+		if code := runCLI(context.Background(), []string{"admin", "init"}, env, &stdout, io.Discard); code != 0 {
+			t.Fatalf("admin init exited %d", code)
+		}
+		db, err := database.Open(dataDir)
+		if err != nil {
+			t.Fatal(err)
+		}
+		_, err = db.Exec(`INSERT INTO auth_session (id, user_id, token_sha256, csrf_token, created_at_ms, last_seen_at_ms, expires_at_ms, user_agent)
+			SELECT '019a0f3d-0000-7000-8000-000000000001', id, ?, ?, 1, 1, 2, '' FROM user`, strings.Repeat("a", 64), strings.Repeat("c", 43))
+		db.Close()
+		if err != nil {
+			t.Fatalf("plant an expired session: %v", err)
+		}
+		startServer(t, env)
+		db, err = database.Open(dataDir)
+		if err != nil {
+			t.Fatal(err)
+		}
+		defer db.Close()
+		var n int
+		if err := db.QueryRow("SELECT count(*) FROM auth_session").Scan(&n); err != nil || n != 0 {
+			t.Errorf("%d expired sessions remain after start (err %v), want the start-up sweep to delete them", n, err)
+		}
+	})
 }
