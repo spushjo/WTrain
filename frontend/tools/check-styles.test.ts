@@ -26,7 +26,7 @@ function component(template: string, style: string, attrs = "scoped"): string {
 }
 
 const goodStyle = `${reference}\n\n.chip {\n  @apply flex gap-2;\n}\n\n.chip__label {\n  @apply text-sm;\n}\n\n.chip--on .chip__label {\n  @apply text-ink;\n}\n`;
-const goodTemplate = `<div class="chip" :class="{ 'chip--on': on }"><span class="chip__label">x</span></div>`;
+const goodTemplate = `<div class="chip" :class="{ 'chip--on': mode === 'on' }"><span class="chip__label">x</span></div>`;
 const file = "shared/ui/chip/AppChip.vue";
 
 describe("check-styles", () => {

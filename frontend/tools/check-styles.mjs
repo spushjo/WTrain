@@ -39,7 +39,8 @@ function scanCss(css) {
     if (char === "{" || char === "}" || char === ";") {
       const text = buffer.trim();
       if (char === "{" && text && !text.startsWith("@")) selectors.push(text);
-      if (char === ";" && text.startsWith("@apply ")) applies.push(text.slice(7));
+      if (char === ";" && text.startsWith("@apply "))
+        applies.push(text.slice(7));
       buffer = "";
     } else {
       buffer += char;
@@ -68,7 +69,8 @@ function splitSelectorList(prelude) {
 
 function checkApply(applies, report) {
   for (const args of applies) {
-    if (args.includes("[")) report("@apply uses an arbitrary value; add a token instead");
+    if (args.includes("["))
+      report("@apply uses an arbitrary value; add a token instead");
     if (/(^|\s)!|!(\s|$)/.test(args)) report("@apply uses !important");
     if (/\brounded-full\b/.test(args)) {
       report("@apply uses rounded-full; the radius scale has no pill shape");
@@ -90,13 +92,26 @@ function templateClasses(ast, report) {
       if (prop.type === ATTRIBUTE && prop.name === "class" && prop.value) {
         own.push(...prop.value.content.split(/\s+/).filter(Boolean));
       }
-      if (prop.type === DIRECTIVE && prop.name === "bind" && prop.arg?.content === "class") {
-        const expression = prop.exp?.content ?? "";
-        const literals = [...expression.matchAll(/'([^']*)'|"([^"]*)"/g)].map((m) => m[1] ?? m[2]);
-        if (/[`+]/.test(expression) || literals.length === 0) {
-          report(":class must list literal class names (object syntax), never build them");
+      if (
+        prop.type === DIRECTIVE &&
+        prop.name === "bind" &&
+        prop.arg?.content === "class"
+      ) {
+        const expression = (prop.exp?.content ?? "").trim();
+        // Only quoted object keys are classes; quoted values are conditions ('variant === "primary"').
+        const keys = [...expression.matchAll(/(['"])([^'"]+)\1\s*:/g)].map(
+          (m) => m[2],
+        );
+        if (
+          !/^\{[\s\S]*\}$/.test(expression) ||
+          /[`+]/.test(expression) ||
+          keys.length === 0
+        ) {
+          report(
+            ":class must list literal class names (object syntax), never build them",
+          );
         }
-        own.push(...literals.flatMap((l) => l.split(/\s+/)).filter(Boolean));
+        own.push(...keys.flatMap((key) => key.split(/\s+/)).filter(Boolean));
       }
     }
     rootClasses ??= own;
@@ -109,16 +124,21 @@ function templateClasses(ast, report) {
 
 function checkVue(source, report) {
   const { descriptor } = parse(source);
-  const { classes, rootClasses } = templateClasses(descriptor.template?.ast, report);
+  const { classes, rootClasses } = templateClasses(
+    descriptor.template?.ast,
+    report,
+  );
   const defined = new Set();
   if (descriptor.styles.length > 1) report("one <style> block at most");
   for (const style of descriptor.styles) {
     if (!style.scoped) report("<style> must be scoped");
-    if (style.lang || style.module) report("<style> must be plain CSS (no lang or module)");
+    if (style.lang || style.module)
+      report("<style> must be plain CSS (no lang or module)");
     if (!stripComments(style.content).trim().startsWith(REFERENCE)) {
       report(`<style> must begin with ${REFERENCE}`);
     }
-    if (/:(deep|global)\(/.test(style.content)) report(":deep() and :global() are not allowed");
+    if (/:(deep|global)\(/.test(style.content))
+      report(":deep() and :global() are not allowed");
     const { selectors, applies } = scanCss(style.content);
     checkApply(applies, report);
     const block = rootClasses[0];
@@ -127,12 +147,20 @@ function checkVue(source, report) {
       continue;
     }
     for (const selector of selectors.flatMap(splitSelectorList)) {
-      if (!new RegExp(`^\\.${block}(?![a-z0-9]|-[a-z0-9]|_[a-z0-9])`).test(selector)) {
-        report(`selector "${selector}" does not start with the block class ".${block}"`);
+      if (
+        !new RegExp(`^\\.${block}(?![a-z0-9]|-[a-z0-9]|_[a-z0-9])`).test(
+          selector,
+        )
+      ) {
+        report(
+          `selector "${selector}" does not start with the block class ".${block}"`,
+        );
       }
       for (const [, cls] of selector.matchAll(/\.([a-zA-Z_][a-zA-Z0-9_-]*)/g)) {
         if (!belongsTo(cls, block)) {
-          report(`selector "${selector}" uses class "${cls}" outside block "${block}"`);
+          report(
+            `selector "${selector}" uses class "${cls}" outside block "${block}"`,
+          );
         }
         defined.add(cls);
       }
@@ -140,7 +168,8 @@ function checkVue(source, report) {
   }
   for (const cls of new Set(classes)) {
     if (!BEM.test(cls)) report(`class "${cls}" is not BEM`);
-    else if (!defined.has(cls)) report(`class "${cls}" is not defined in this file's style block`);
+    else if (!defined.has(cls))
+      report(`class "${cls}" is not defined in this file's style block`);
   }
 }
 
