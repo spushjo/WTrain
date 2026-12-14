@@ -339,7 +339,7 @@
         "docs/spec/06-architecture.md#frontend-slices",
         "docs/spec/05-ux-and-design.md#the-mockups"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "F-006",
