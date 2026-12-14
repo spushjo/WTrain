@@ -97,6 +97,8 @@ A single centred panel (max width 24 rem) with the WTrain wordmark, username and
 | Button | Log in | `login.submit` |
 | 401 | That username and password don't match. | `errors.invalid_credentials` |
 | 429 | Too many attempts. Try again in {seconds} seconds. | `errors.rate_limited` |
+| Password toggle | Show · Hide | `login.show_password`, `login.hide_password` |
+| Login call without a connection | You're offline. Connect to the internet to log in. | `login.offline` |
 
 ### Setup
 
@@ -314,6 +316,7 @@ The first table lists the blocks proven in the mockups. The feature that builds 
 | `text-input` | Text, password and search inputs; `--invalid` | `TextInput.vue` | `shared/ui` | F-008 |
 | `select-input` | Native select styled to tokens, and the searchable time-zone combobox (Reka UI `Combobox`) | `SelectInput.vue`, `TimeZoneSelect.vue` | `shared/ui`; `TimeZoneSelect` in `features/edit-profile` | F-009 |
 | `form-message` | Inline form-level message; `--error`, `--success` | `FormMessage.vue` | `shared/ui` | F-008 |
+| `login` | The login screen: `__panel` (the centred panel, at most 24 rem), `__brand` (wordmark), `__title`, `__form`, `__password` (input and "Show" toggle) | `LoginPage.vue` | `pages/login` | F-008 |
 | `skeleton` | Loading placeholder lines and blocks; `--line`, `--block` | `AppSkeleton.vue` | `shared/ui` | F-011 |
 | `error-state` | Panel-body error with retry | `ErrorState.vue` | `shared/ui` | F-011 |
 | `empty-state` | Panel-body empty message with actions | `EmptyState.vue` | `shared/ui` | F-012 |

@@ -106,7 +106,7 @@ Workouts, workout exercises and sets are created and replaced with `PUT /…/{id
 | Method | Path | Scope | Request | Response | Errors | Feature |
 | --- | --- | --- | --- | --- | --- | --- |
 | POST | `/api/v1/auth/login` | public | `LoginRequest` | `200 Me` and `Set-Cookie` | 400, 401 `invalid_credentials`, 429 | F-008 |
-| POST | `/api/v1/auth/logout` | session | none | `204`, cookie cleared | 401 | F-008 |
+| POST | `/api/v1/auth/logout` | session | none | `204`, cookie cleared | 401, 403 `csrf_failed` | F-008 |
 | GET | `/api/v1/auth/me` | session | none | `200 Me` | 401 | F-008 |
 | PUT | `/api/v1/auth/password` | session | `ChangePasswordRequest` | `204`; every other session of the user is deleted | 400, 401 `invalid_credentials` (wrong current password), 403 | F-009 |
 | GET | `/api/v1/auth/sessions` | session | none | `200 {items: AuthSession[]}` | 401 | F-010 |

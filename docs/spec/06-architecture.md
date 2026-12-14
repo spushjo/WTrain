@@ -57,6 +57,7 @@ flowchart LR
 │       ├── controller/          thin handlers, one file per resource group
 │       ├── apitypes/            request/response structs with json + example tags and Validate()
 │       ├── apierr/              the error envelope and code→status table
+│       ├── webtest/             New(t): the real server over dbtest for handler tests, with a settable clock
 │       ├── openapi/             generated openapi.json (embedded)
 │       └── dist/                Vite output (gitignored, embedded; `make dist-stub` creates a placeholder)
 ├── tools/
