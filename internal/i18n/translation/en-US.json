@@ -38,6 +38,36 @@
     "hide_password": "Hide",
     "offline": "You're offline. Connect to the internet to log in."
   },
+  "change_password": {
+    "current": "Current password",
+    "new": "New password",
+    "confirm": "Confirm new password",
+    "mismatch": "The new passwords don't match.",
+    "wrong_current": "That isn't your current password."
+  },
+  "profile": {
+    "time_zone": "Time zone",
+    "units": "Units",
+    "no_time_zone": "No time zone matches."
+  },
+  "settings": {
+    "title": "Settings",
+    "profile_title": "Profile",
+    "change_password": "Change password",
+    "saved": "Saved.",
+    "password_changed": "Password changed. Your other devices have been logged out."
+  },
+  "setup": {
+    "step": "Step {step} of 2",
+    "password_title": "Choose your own password",
+    "password_hint": "At least 12 characters. A short sentence works well.",
+    "profile_title": "Where and how you train",
+    "time_zone_help": "Workouts are dated in this time zone. You can change it per workout later.",
+    "units_metric": "Metric (kg)",
+    "units_imperial": "Imperial (lb)",
+    "continue": "Continue",
+    "finish": "Start using WTrain"
+  },
   "today": {
     "title": "Today"
   }
