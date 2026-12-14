@@ -174,7 +174,7 @@ func healthcheck(ctx context.Context, cfg config.Config, stderr io.Writer) int {
 	client := &http.Client{Timeout: 5 * time.Second}
 	if cfg.TLS() {
 		// The certificate names the public host, not the loopback address this probe dials.
-		client.Transport = &http.Transport{TLSClientConfig: &tls.Config{InsecureSkipVerify: true}} //nolint:gosec // loopback probe of our own listener
+		client.Transport = &http.Transport{TLSClientConfig: &tls.Config{InsecureSkipVerify: true}}
 	}
 	url := healthcheckURL(cfg.Listen, cfg.BasePath, cfg.TLS())
 	req, err := http.NewRequestWithContext(ctx, http.MethodGet, url, nil)

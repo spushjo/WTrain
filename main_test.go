@@ -100,8 +100,11 @@ func TestRunCommand(t *testing.T) {
 			Version       string
 			SchemaVersion *int `json:"schema_version"`
 		}
-		json.NewDecoder(resp.Body).Decode(&health)
+		err = json.NewDecoder(resp.Body).Decode(&health)
 		resp.Body.Close()
+		if err != nil {
+			t.Fatalf("healthz body is not JSON: %v", err)
+		}
 		if resp.StatusCode != http.StatusOK || health.Status != "ok" || health.Version != "dev" || health.SchemaVersion == nil || *health.SchemaVersion != 0 {
 			t.Errorf("healthz = %d %+v, want 200 ok, version dev, schema_version 0", resp.StatusCode, health)
 		}
@@ -169,7 +172,11 @@ func TestHealthcheckCommand(t *testing.T) {
 }
 
 func TestHealthcheckURL(t *testing.T) {
-	cases := []struct{ listen, base string; tls bool; want string }{
+	cases := []struct {
+		listen, base string
+		tls          bool
+		want         string
+	}{
 		{":8484", "/", false, "http://127.0.0.1:8484/healthz"},
 		{"0.0.0.0:8484", testBase, false, "http://127.0.0.1:8484/k3d9x2qv/healthz"},
 		{"[::]:8484", "/", true, "https://[::1]:8484/healthz"},
