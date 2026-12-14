@@ -17,12 +17,20 @@ Notes for the next session: <anything surprising: a flaky test, a gotcha, a tool
 
 ---
 
+## 2026-12-14 Fix: speccheck baseline red on main: DONE
+
+Branch / PR: fix/speccheck-baseline / PR_LINK
+Done: `python3 tools/speccheck/speccheck.py` passes on `main` again, so F-001 can start from a green baseline. F-001 was not started this session, because the routine forbids starting a feature on a red main.
+Tests: speccheck is the failing check: red seen on `main` (feature-mentions and adr-refs: this file named four removed feature ids and the withdrawn import ADR; `reference.py` crashing on `strftime('%-d')` on Windows), green after the fix; e2e: not applicable (no application code).
+Spec changes: none. The previous entry no longer names the removed feature ids or the withdrawn ADR number, and `tools/reference/reference.py` formats PR dates portably (its generated blocks are unchanged).
+Notes for the next session: on Windows, Python's `zoneinfo` has no zone database, so `reference.py` and `make_history.py` fail with "No time zone found with key Europe/Istanbul" unless the `tzdata` package is installed in the interpreter that runs them (`python -m pip install tzdata`); Linux and macOS need nothing. `docs/mockups/build_mockups.py` still uses `%-d` and only runs on glibc/BSD libc. Next feature: F-001.
+
 ## 2026-12-13 Specification revision, import removed: DONE
 
 Branch / PR: claude/admiring-cray-ae565v (spec only, no application code)
 Done: the spreadsheet import is gone from the spec, the feature list and the repository (owner's request: one-number-per-workout rows weakened per-set logging and analytics). Every number now comes from `testdata/history/history.json`, a per-set training-history fixture written by `tools/reference/make_history.py`.
 Tests: `python3 tools/reference/make_history.py --check`, `python3 tools/reference/reference.py --check` and `python3 tools/speccheck/speccheck.py --mermaid` pass.
-Spec changes: features F-013, F-014 and F-020 to F-025 removed; F-040 and F-044 are pure and proven against the fixture in M2; the suggestion endpoint moved to F-041; F-017 adds the `set_entry` table and the seed helpers; invariants and assumptions renumbered; ADR-0011 withdrawn; 02 is now export only; the gap-effect aggregate is in percent.
+Spec changes: the eight import features removed (ids not reused); F-040 and F-044 are pure and proven against the fixture in M2; the suggestion endpoint moved to F-041; F-017 adds the `set_entry` table and the seed helpers; invariants and assumptions renumbered; the import ADR withdrawn (number not reused); 02 is now export only; the gap-effect aggregate is in percent.
 Notes for the next session: merge this branch into `main` first, then start with F-001.
 
 ## 2026-12-13 Specification package: DONE
