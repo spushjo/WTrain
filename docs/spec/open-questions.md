@@ -312,3 +312,20 @@ The confirmation sweep found that every fix of the first sweep holds, and six mo
 | I10-11 | F-010 | R5-7 gives exit 2 for a bad flag, but a past `--expires` is refused by the service, not the flag parser. | It exits 2 as well. stderr names each field and code as the envelope does (`expires_at too_early`). |
 | I10-12 | F-010 | 04's scope table put password and sessions under `admin`, while their endpoint rows, which the contract test checks, say `session`. | The rows stand, because a leaked token must not lock the owner out. The scope table now lists `admin` as profile, tokens and backup, and says that password and sessions need a browser session. |
 | I10-13 | F-010 | I8-8 left `dbtest.CreateUser` to the first test with another user's rows. | F-010's `TestUserScoping` adds it: a user with an unusable password. |
+
+### Implementation (F-011)
+
+| Item | Feature | Gap | Default to follow |
+| --- | --- | --- | --- |
+| I11-1 | F-011 | 05 credits the `toast` block to F-011, but no F-011 screen shows a toast; Settings confirms with `FormMessage` ("Saved."). | Not built, as nothing would use it. 05 now gives it to the first feature that shows one. |
+| I11-2 | F-011 | 05 gives the shell to "every signed-in route" and the focused layout to Log session and Setup; it does not say whether setup and login show the navigation. | Both use the focused layout without navigation (`meta: { focused: true }`): during setup every destination redirects back, and login has none. The shell still gives them "Skip to content", `<main id="main">`, the live region and the focus move. |
+| I11-3 | F-011, F-007 | I7-7 left the document title to F-011 without a format. | "{page} · WTrain" (`app.document_title`), with the page's `h1` text, set after every navigation. `smoke.spec.ts` now expects "Log in to WTrain · WTrain". |
+| I11-4 | F-011 | 05 moves focus to the `h1` on route changes but does not say what the first load does. | The first load leaves focus at the document start, so "Skip to content" is the first Tab stop; every later navigation moves focus. |
+| I11-5 | F-011 | The language select has one locale, so no choice can change it. | `SelectInput` shows `en-US` with no save handler. The feature that ships a second locale saves it like the time zone. |
+| I11-6 | F-011, F-031 | The error state's offline copy ("You're offline and this hasn't been loaded before.") needs `useOnline`, which F-031 creates. | Non-blocking: F-011 shows the envelope's message, or `api.error.internal` for a failure without one (`messageKeyOf`). F-031 adds the offline case and `common.offline_uncached`. |
+| I11-7 | F-011 | TanStack Query retries a failed query three times with backoff by default, so the error state shows after about 7 s. | Non-blocking: left at the default, which rides out a brief outage. A later feature may turn retries off for 4xx answers. |
+| I11-8 | F-011 | The a11y sweep must reach "every route", but most routes come with later features. | `a11y.spec.ts` lists the routes F-011 registers (login, setup, today, history, exercises, settings, security and an unknown path). A feature that adds a route adds it to that list. |
+| I11-9 | F-011, F-010 | I10-8 let F-011 replace the Settings link to Security with its own sub-navigation. | The link stays: the navigation has four destinations and no sub-navigation, and it marks Settings on Security. |
+| I11-10 | F-011, F-015 | 07 and 08 give `e2e` desktop and Pixel 7 projects; only `desktop` exists. | Non-blocking: the shell checks set 390 px widths themselves. F-015, whose `log-session.spec.ts` is the first mobile journey, adds the Pixel 7 project. |
+| I11-11 | F-011 | `NavBar` and `AppShell` stories need a router and a query client. | `.storybook/preview.ts` installs a memory router with the four destinations' route names and a `QueryClient`. |
+

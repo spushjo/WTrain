@@ -115,7 +115,7 @@ The Makefile is the single entry point. Each CI job runs exactly one of these ta
 | `audit-fe` | `npm audit --omit=dev --audit-level=high` | `audit-fe` | nightly (needs the network) |
 | `fuzz-long` | each `Fuzz*` target for 10 min | `fuzz-long` | nightly |
 | `mutation` | `gremlins unleash` (v0.8.0) per package in `MUTATION_PKGS` | `mutation` | nightly |
-| `a11y` | Playwright + axe-core over every page in both themes at 390 and 1280 px | `a11y` | nightly and PR when `frontend/` changed |
+| `a11y` | `build`, then Playwright + axe-core over every page in both themes at 390 and 1280 px (`e2e/a11y.spec.ts`, the `a11y` Playwright project, which `e2e` leaves out) | `a11y` | nightly and PR when `frontend/` changed |
 | `release-artifacts` | cross-compile the release matrix, tar/zip, write `SHA256SUMS` | `release` | tag |
 | `docker` | `docker build` for the current platform | `docker` | PR when `Dockerfile` changed, tag |
 | `install-test` | `release-artifacts` for linux/amd64, then `deploy/install-test.sh`: starts a `debian:13-slim` container with systemd, serves the tarball and `SHA256SUMS` from a local HTTP server, runs `install.sh` with `WTRAIN_RELEASE_URL` pointed at it, waits for `wtrain healthcheck`, logs in with the printed credentials, then runs `install.sh --upgrade` and checks that a pre-migration backup exists; fails if the first install takes more than 120 s | `install-test` | nightly and PR when `install.sh` or `deploy/` changed |
