@@ -7,11 +7,13 @@ const wtrain = serveFreshBinary();
 
 test("serves the shell at the base path", async ({ page }) => {
   await page.goto("./");
-  await expect(page).toHaveTitle("WTrain");
   await expect(
     page.getByRole("heading", { level: 1, name: "Log in to WTrain" }),
     "the Vue app did not render its translated login heading: the binary serves the placeholder, the assets failed to load or en-US.json was not loaded",
   ).toBeVisible();
+  await expect(page, "the title names the page (I7-7)").toHaveTitle(
+    "Log in to WTrain · WTrain",
+  );
   await checkA11y(page);
 });
 

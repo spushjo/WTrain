@@ -48,7 +48,7 @@ function changeUnits(units: string) {
 </script>
 
 <template>
-  <main class="settings-page">
+  <div class="settings-page">
     <PageHeader :title="t('settings.title')">
       <template #actions>
         <RouterLink class="settings-page__link" :to="{ name: 'security' }">
@@ -83,14 +83,14 @@ function changeUnits(units: string) {
         />
       </div>
     </AppPanel>
-  </main>
+  </div>
 </template>
 
 <style scoped>
 @reference "@/shared/ui/tailwind.css";
 
 .settings-page {
-  @apply mx-auto flex max-w-5xl flex-col gap-4 p-4;
+  @apply flex flex-col gap-6;
 }
 
 .settings-page__link {

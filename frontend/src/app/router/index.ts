@@ -1,6 +1,9 @@
 import { createRouter, createWebHistory } from "vue-router";
 import { meQuery } from "@/entities/owner";
+import { ExercisesPage } from "@/pages/exercises";
+import { HistoryPage } from "@/pages/history";
 import { LoginPage } from "@/pages/login";
+import { NotFoundPage } from "@/pages/not-found";
 import { SecurityPage } from "@/pages/security";
 import { SettingsPage } from "@/pages/settings";
 import { SetupPage } from "@/pages/setup";
@@ -8,14 +11,38 @@ import { TodayPage } from "@/pages/today";
 import { basePath } from "@/shared/lib";
 import { queryClient } from "../providers/query";
 
+declare module "vue-router" {
+  interface RouteMeta {
+    // The focused layout: no navigation, at most 36 rem wide (05, "Responsive rules").
+    focused?: boolean;
+  }
+}
+
 export const router = createRouter({
   history: createWebHistory(basePath),
   routes: [
-    { path: "/login", name: "login", component: LoginPage },
-    { path: "/setup", name: "setup", component: SetupPage },
+    {
+      path: "/login",
+      name: "login",
+      component: LoginPage,
+      meta: { focused: true },
+    },
+    {
+      path: "/setup",
+      name: "setup",
+      component: SetupPage,
+      meta: { focused: true },
+    },
     { path: "/", name: "today", component: TodayPage },
+    { path: "/history", name: "history", component: HistoryPage },
+    { path: "/exercises", name: "exercises", component: ExercisesPage },
     { path: "/settings", name: "settings", component: SettingsPage },
     { path: "/settings/security", name: "security", component: SecurityPage },
+    {
+      path: "/:pathMatch(.*)*",
+      name: "not-found",
+      component: NotFoundPage,
+    },
   ],
 });
 

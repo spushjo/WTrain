@@ -138,7 +138,7 @@ async function copy() {
 </script>
 
 <template>
-  <main class="security-page">
+  <div class="security-page">
     <PageHeader :title="t('security.title')" />
     <FormMessage v-if="failure">{{ failure }}</FormMessage>
     <AppPanel :title="t('security.sessions_title')">
@@ -209,14 +209,14 @@ async function copy() {
         @action="(id) => act(() => revokeToken.mutateAsync(id))"
       />
     </AppPanel>
-  </main>
+  </div>
 </template>
 
 <style scoped>
 @reference "@/shared/ui/tailwind.css";
 
 .security-page {
-  @apply mx-auto flex max-w-5xl flex-col gap-4 p-4;
+  @apply flex flex-col gap-6;
 }
 
 .security-page__form {

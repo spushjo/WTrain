@@ -54,7 +54,7 @@ async function finish() {
 </script>
 
 <template>
-  <main ref="root" class="setup">
+  <div ref="root" class="setup">
     <PageHeader
       :eyebrow="t('setup.step', { step })"
       :title="step === 1 ? t('setup.password_title') : t('setup.profile_title')"
@@ -79,14 +79,14 @@ async function finish() {
         {{ t("setup.finish") }}
       </AppButton>
     </form>
-  </main>
+  </div>
 </template>
 
 <style scoped>
 @reference "@/shared/ui/tailwind.css";
 
 .setup {
-  @apply mx-auto flex min-h-dvh max-w-xl flex-col gap-6 p-4;
+  @apply flex flex-col gap-6;
 }
 
 .setup__form {

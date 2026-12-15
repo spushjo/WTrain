@@ -6,17 +6,17 @@ const { t } = useI18n();
 </script>
 
 <template>
-  <main class="today-page">
+  <div class="today-page">
     <PageHeader :title="t('today.title')" />
     <p class="today-page__placeholder">{{ t("common.coming_soon") }}</p>
-  </main>
+  </div>
 </template>
 
 <style scoped>
 @reference "@/shared/ui/tailwind.css";
 
 .today-page {
-  @apply mx-auto flex max-w-5xl flex-col gap-4 p-4;
+  @apply flex flex-col gap-6;
 }
 
 .today-page__placeholder {
