@@ -18,6 +18,7 @@ import json
 import math
 import re
 import sys
+import unicodedata
 from collections import OrderedDict
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -49,7 +50,8 @@ def parse_utc(text: str) -> dt.datetime:
 
 
 def name_key(name: str) -> str:
-    return re.sub(r"\s+", " ", name.casefold()).strip()
+    """01-domain-model.md, "Conventions": NFKC, case folding, Unicode White_Space runs as one space, trimmed."""
+    return re.sub(r"[^\S\x1c-\x1f]+", " ", unicodedata.normalize("NFKC", name).casefold()).strip(" ")
 
 
 def session_value(ex: dict, sets: list[dict]):

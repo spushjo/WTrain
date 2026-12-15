@@ -134,7 +134,7 @@ Workouts, workout exercises and sets are created and replaced with `PUT /…/{id
 
 | Method | Path | Scope | Request | Response | Errors | Feature |
 | --- | --- | --- | --- | --- | --- | --- |
-| GET | `/api/v1/exercises` | read | query `include_archived` (bool, default false) | `200 {items: Exercise[]}` sorted by name | 401, 403 | F-012 |
+| GET | `/api/v1/exercises` | read | query `include_archived` (`true` or `false`, default false) | `200 {items: Exercise[]}` sorted by name | 400 (`include_archived invalid_format`), 401, 403 | F-012 |
 | POST | `/api/v1/exercises` | write | `ExerciseCreate` | `201 Exercise` | 400, 401, 403, 409 | F-012 |
 | GET | `/api/v1/exercises/{id}` | read | none | `200 Exercise` | 401, 403, 404 | F-012 |
 | PATCH | `/api/v1/exercises/{id}` | write | `ExercisePatch` | `200 Exercise` | 400, 401, 403, 404, 409 | F-012 |
@@ -204,6 +204,7 @@ Each shape is a Go struct in `internal/web/apitypes` with `json` and `example` t
 | `CreatedToken` | `api_token` (`ApiToken`), `token` (plaintext, `wtr_…`) |
 | `ApiTokenList`, `AuthSessionList` | `items` (`ApiToken[]`, `AuthSession[]`) |
 | `Exercise` | `id`, `name`, `laterality`, `measure`, `load_mode`, `default_sets`, `default_rest_s`, `archived` (bool), `session_count`, `last_trained_local_date` (or null), `created_at`, `updated_at` |
+| `ExerciseList` | `items` (`Exercise[]`) |
 | `ExerciseCreate` | `name`, `laterality`, `measure`, `load_mode`, optional `default_sets`, `default_rest_s` |
 | `ExercisePatch` | optional `name`, `laterality`, `measure`, `load_mode`, `default_sets`, `default_rest_s`, `archived` |
 | `Prefill` | `source` (`last_session`, `target` or `defaults`), `last` (`{workout_id, started_at, sets: SetEntry[]}` or null), `sets` (array of `{position, reps, duration_ms, load_g, side}` to prefill), `rest_target_s`, `target` (`NextSession` for this exercise or null) |

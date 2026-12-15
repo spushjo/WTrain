@@ -99,6 +99,7 @@ func TestGenerate(t *testing.T) {
 		{Method: http.MethodGet, Path: "/healthz", Scope: web.ScopePublic, Summary: "Health"},
 		{Method: http.MethodPost, Path: "/api/v1/auth/logout", Scope: web.ScopeSession, Status: http.StatusNoContent, Summary: "Log out"},
 		{Method: http.MethodPatch, Path: "/api/v1/profile", Scope: web.ScopeAdmin, Request: Patch{}, Summary: "Patch"},
+		{Method: http.MethodDelete, Path: "/api/v1/sample", Scope: web.ScopeWrite, Summary: "Delete"},
 	})
 	if err != nil {
 		t.Fatalf("generating from expressible types failed: %v", err)
@@ -182,6 +183,7 @@ export const SampleSchema = z.object({
 			{"/healthz", "get", `[]`},
 			{"/api/v1/auth/logout", "post", `[{"session":[]}]`},
 			{"/api/v1/profile", "patch", `[{"session":[]},{"bearer":["admin"]}]`},
+			{"/api/v1/sample", "delete", `[{"session":[]},{"bearer":["write"]}]`},
 		} {
 			var op struct{ Security json.RawMessage }
 			if err := json.Unmarshal(doc.Paths[tc.path][tc.method], &op); err != nil {

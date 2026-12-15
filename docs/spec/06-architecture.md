@@ -83,7 +83,7 @@ Every version below was the current stable release on 2026-12-13 (the Stylelint 
 | Area | Pins |
 | --- | --- |
 | Runtimes | Go 1.27.5 (`toolchain go1.27.5`), Node 26.15.0 (`.nvmrc` holds `26`; CI uses `26.15.0`), Python 3.12 or later for `tools/` (standard library only; CI uses the `ubuntu-24.04` system Python) |
-| Go modules | `github.com/gin-gonic/gin` v1.12.0, `gorm.io/gorm` v1.31.2, `gorm.io/driver/sqlite` v1.6.0, `modernc.org/sqlite` v1.64.0, `github.com/google/uuid` v1.6.0, `golang.org/x/crypto` v0.61.0 |
+| Go modules | `github.com/gin-gonic/gin` v1.12.0, `gorm.io/gorm` v1.31.2, `gorm.io/driver/sqlite` v1.6.0, `modernc.org/sqlite` v1.64.0, `github.com/google/uuid` v1.6.0, `golang.org/x/crypto` v0.61.0, `golang.org/x/text` v0.45.0 (`textkey`) |
 | Go tools | golangci-lint v2.16.0, gofumpt v0.12.0, govulncheck v1.11.0, gremlins v0.8.0, actionlint v1.7.12; shellcheck from the `ubuntu-24.04` runner image |
 | Frontend runtime | vue 3.5.47, vue-router 5.7.1, @tanstack/vue-query 5.108.7, pinia 4.1.0, zod 4.6.7, vue-i18n 11.4.29, reka-ui 2.12.0, idb 8.0.4, workbox-window 7.4.1, @fontsource/barlow-condensed 5.3.1, @fontsource/atkinson-hyperlegible-next 5.3.1 |
 | Frontend build | vite 8.4.2, @vitejs/plugin-vue 6.1.1, tailwindcss 4.3.5, @tailwindcss/vite 4.3.5, vite-plugin-pwa 2.0.0, typescript 6.0.3, vue-tsc 3.4.1 (ADR-0014), @types/node 26.6.12 (for the Node-side config and e2e files) |

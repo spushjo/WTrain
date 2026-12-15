@@ -82,7 +82,7 @@ flowchart TD
 
 Every screen below lists its purpose, its layout at the two widths the mockups use (390 px phone, 1280 px desktop), its states and its exact en-US copy. Copy is stored in `internal/i18n/translation/en-US.json` (shared by Go and the frontend, which loads it through `frontend/src/shared/i18n/index.ts`) under the keys shown in the right-hand column of each copy table; a key not listed here is named `<view>.<element>` after the view file. All dates are formatted with `Intl.DateTimeFormat('en-US')` in the profile time zone: short dates as `Dec 10`, long dates as `Sunday, December 13`, and times as `6:40 PM`. All counts use `Intl.NumberFormat('en-US')`. Rates use one decimal place.
 
-Measure. The copy below is written for a reps exercise. For a timed exercise every `{value} reps` is rendered as the duration `m:ss` without the word (160 s is `2:40`), "reps in {n} sets" becomes "seconds in {n} sets", and "Total reps" becomes "Total time"; each such key has a `_time` sibling in `en-US.json` (for example `today.since_last_time`, "Last: {date}, {value}"), and `formatValue` in `src/shared/lib/units.ts` picks the key and the format from the exercise's `measure`. F-012 adds `formatValue` for reps, and F-027 adds the `_time` keys and the duration format.
+Measure. The copy below is written for a reps exercise. For a timed exercise every `{value} reps` is rendered as the duration `m:ss` without the word (160 s is `2:40`), "reps in {n} sets" becomes "seconds in {n} sets", and "Total reps" becomes "Total time"; each such key has a `_time` sibling in `en-US.json` (for example `today.since_last_time`, "Last: {date}, {value}"), and `formatValue` in `src/shared/lib/units.ts` picks the key and the format from the exercise's `measure`. F-017 adds `formatValue` for reps (I12-10), and F-027 adds the `_time` keys and the duration format.
 
 Four states apply to every data screen and are not repeated below. Loading: the layout renders with each panel's title and a `skeleton` block in place of its body; no spinner is shown for loads under 300 ms (the skeleton appears only after a 300 ms delay, and carries "Loading…", `common.loading`, for screen readers). Error: the panel body is replaced by the `error-state` block with the API envelope's message and a "Try again" button (`common.retry`) that refetches. Offline with cached data: TanStack Query serves the cached data and the `connection-banner` shows (see Log session). Offline without cached data: the error state with "You're offline and this hasn't been loaded before." (`common.offline_uncached`).
 
@@ -206,7 +206,15 @@ A reverse-chronological list of workouts (`GET /api/v1/workouts`, 30 per page, "
 
 ### Exercises
 
-The catalogue: a list sorted by name with, for each exercise, the days since last trained, the session count, and the laterality and measure in words ("One side at a time · reps"). "New exercise" is the primary header action. "Show archived" toggles `include_archived`. Empty: "No exercises yet." with "New exercise". `session_count` and `last_trained_local_date` are 0 and null until F-015 writes the first workouts.
+The catalogue: a list sorted by name with, for each exercise, the days since last trained, the session count, and the laterality and measure in words ("One side at a time · reps"), and "Edit" to its form (I12-7). "New exercise" is the primary header action. "Show archived", a checkbox, toggles `include_archived`, and an archived row carries the "Archived" badge. Empty: "No exercises yet." with "New exercise". `session_count` and `last_trained_local_date` are 0 and null until F-015 writes the first workouts.
+
+| Element | Copy | Key |
+| --- | --- | --- |
+| Header, empty | Exercises · New exercise · No exercises yet. | `exercises.title`, `exercises.new`, `exercises.empty` |
+| Filter, badge | Show archived · Archived | `exercises.show_archived`, `exercises.archived` |
+| Row | {laterality} · {measure}, with Both sides together · One side at a time and reps · time | `exercises.method`, `exercises.bilateral`, `exercises.unilateral`, `exercises.reps`, `exercises.time` |
+| Row history | No sessions · 1 session · {n} sessions; Not trained yet · Trained today · 1 day since last trained · {n} days since last trained | `exercises.sessions`, `exercises.never_trained`, `exercises.days_since` |
+| Row action | Edit (named "Edit {name}") | `exercises.edit`, `exercises.edit_label` |
 
 ### Exercise progress
 
@@ -222,7 +230,15 @@ Empty: an exercise with no sessions shows the header, "No sessions yet" in place
 
 ### Exercise form
 
-Fields: Name (required, unique, 1–80 characters after trimming, 01-domain-model.md); "How is it done?" `segmented` Both sides together · One side at a time; "What do you count?" `segmented` Reps · Time; "Weight" `segmented` Bodyweight (added weight optional) · External weight; Default sets (stepper, 1–20, default 5); Rest between sets (stepper in 15-second steps, 0–15:00, default 2:00). The edit form adds "Archive" ("Unarchive" for an archived exercise); while the exercise has sets, "How is it done?" and "What do you count?" are disabled with the hint "Can't change once you have logged sets." (04-api.md, Exercises). A 409 on the name shows "You already have an exercise called {name}." under the field.
+Fields: Name (required, unique, 1–80 characters after trimming, 01-domain-model.md); "How is it done?" `segmented` Both sides together · One side at a time; "What do you count?" `segmented` Reps · Time; "Weight" `segmented` Bodyweight (added weight optional) · External weight; Default sets (stepper, 1–20, default 5); Rest between sets (stepper in 15-second steps, 0–15:00, default 2:00). The edit form adds "Archive" ("Unarchive" for an archived exercise); while the exercise has sets, "How is it done?" and "What do you count?" are disabled with the hint "Can't change once you have logged sets." (04-api.md, Exercises). A 409 on the name shows "You already have an exercise called {name}." under the field. Saving, Archive and Unarchive return to `exercises`.
+
+| Element | Copy | Key |
+| --- | --- | --- |
+| Titles | New exercise · Edit exercise | `exercise_form.new_title`, `exercise_form.edit_title` |
+| Name | Name · You already have an exercise called {name}. | `exercise_form.name`, `exercise_form.name_taken` |
+| Choices | How is it done? · Both sides together · One side at a time; What do you count? · Reps · Time; Weight · Bodyweight (added weight optional) · External weight | `exercise_form.laterality`, `exercise_form.bilateral`, `exercise_form.unilateral`, `exercise_form.measure`, `exercise_form.reps`, `exercise_form.time`, `exercise_form.load_mode`, `exercise_form.bodyweight`, `exercise_form.external` |
+| Steppers | Default sets · sets · One set fewer · One set more; Rest between sets · min · {time} minutes · 15 seconds less · 15 seconds more | `exercise_form.default_sets`, `exercise_form.sets_unit`, `exercise_form.fewer_sets`, `exercise_form.more_sets`, `exercise_form.rest`, `exercise_form.rest_unit`, `exercise_form.rest_value`, `exercise_form.less_rest`, `exercise_form.more_rest` |
+| Actions | Create exercise · Save · Cancel · Archive · Unarchive | `exercise_form.create`, `exercise_form.save`, `exercise_form.cancel`, `exercise_form.archive`, `exercise_form.unarchive` |
 
 ### Settings, Security, Data
 
@@ -337,8 +353,8 @@ The first table lists the blocks proven in the mockups. The feature that builds 
 | `login` | The login screen: `__panel` (the centred panel, at most 24 rem), `__brand` (wordmark), `__title`, `__form`, `__password` (input and "Show" toggle) | `LoginPage.vue` | `pages/login` | F-008 |
 | `skeleton` | Loading placeholder lines and blocks; `--line`, `--block` | `AppSkeleton.vue` | `shared/ui` | F-011 |
 | `error-state` | Panel-body error with retry: `__message` and a "Try again" `AppButton` | `ErrorState.vue` | `shared/ui` | F-011 |
-| `empty-state` | Panel-body empty message with actions | `EmptyState.vue` | `shared/ui` | F-012 |
-| `dialog` | Modal dialog (Reka UI `Dialog`): `__overlay`, `__content`, `__title`, `__body`, `__actions` | `AppDialog.vue` | `shared/ui` | F-012 |
+| `empty-state` | Panel-body empty message with actions: `__message`, `__actions` (the default slot) | `EmptyState.vue` | `shared/ui` | F-012 |
+| `dialog` | Modal dialog (Reka UI `Dialog`): `__overlay`, `__content`, `__title`, `__body`, `__actions` | `AppDialog.vue` | `shared/ui` | F-015, its first user (I12-1) |
 | `toast` | Short confirmation after an action, `role="status"`; `--error` | `AppToast.vue` | `shared/ui` | the first feature that shows one (I11-1) |
 | `checklist` | First-run checklist rows with status words | `FirstRunChecklist.vue` | `pages/today` | F-042 |
 | `exercise-picker` | Dialog list of exercises sorted by days since | `ExercisePicker.vue` | `features/pick-exercise` | F-015 |

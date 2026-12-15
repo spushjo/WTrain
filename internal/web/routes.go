@@ -15,6 +15,7 @@ type Scope string
 const (
 	ScopePublic  Scope = "public"
 	ScopeRead    Scope = "read"
+	ScopeWrite   Scope = "write"
 	ScopeSession Scope = "session"
 	ScopeAdmin   Scope = "admin"
 )
@@ -110,6 +111,30 @@ func Routes(o Options) []Route {
 			Method: http.MethodDelete, Path: "/api/v1/tokens/{id}", Scope: ScopeAdmin, Status: http.StatusNoContent,
 			Handler: controller.RevokeToken(o.Tokens),
 			Summary: "Revoke an API token",
+		},
+		{
+			Method: http.MethodGet, Path: "/api/v1/exercises", Scope: ScopeRead,
+			Handler:  controller.ListExercises(o.Exercises),
+			Response: apitypes.ExerciseList{},
+			Summary:  "The owner's exercises by name; archived ones only with include_archived=true",
+		},
+		{
+			Method: http.MethodPost, Path: "/api/v1/exercises", Scope: ScopeWrite, Status: http.StatusCreated,
+			Handler: controller.CreateExercise(o.Exercises),
+			Request: apitypes.ExerciseCreate{}, Response: apitypes.Exercise{},
+			Summary: "Add an exercise to the catalogue",
+		},
+		{
+			Method: http.MethodGet, Path: "/api/v1/exercises/{id}", Scope: ScopeRead,
+			Handler:  controller.GetExercise(o.Exercises),
+			Response: apitypes.Exercise{},
+			Summary:  "One exercise of the owner",
+		},
+		{
+			Method: http.MethodPatch, Path: "/api/v1/exercises/{id}", Scope: ScopeWrite,
+			Handler: controller.PatchExercise(o.Exercises),
+			Request: apitypes.ExercisePatch{}, Response: apitypes.Exercise{},
+			Summary: "Rename, change the defaults of, archive or unarchive an exercise",
 		},
 	}
 }

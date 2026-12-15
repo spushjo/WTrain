@@ -1,5 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { formatLongDate, formatShortDate, formatTime } from "./format";
+import {
+  daysSinceLocalDate,
+  formatDuration,
+  formatLongDate,
+  formatShortDate,
+  formatTime,
+} from "./format";
 
 describe("format", () => {
   // F-007's acceptance example: 15:13 UTC is 18:13 in Istanbul (UTC+3).
@@ -20,5 +26,23 @@ describe("format", () => {
       formatShortDate("2026-12-10T22:30:00Z", zone),
       "the date was taken in UTC or the machine's zone instead of the profile's",
     ).toBe("Dec 11");
+  });
+
+  it("writes durations as m:ss", () => {
+    // 05-ux-and-design.md: 160 s is 2:40; the rest stepper runs 0 to 15:00, default 2:00.
+    expect(formatDuration(160), "the Measure paragraph's example").toBe("2:40");
+    expect(formatDuration(0), "no rest").toBe("0:00");
+    expect(formatDuration(120), "the default rest").toBe("2:00");
+    expect(formatDuration(900), "the longest rest").toBe("15:00");
+  });
+
+  it("counts days since a local date from today in the profile zone", () => {
+    // At 22:30 UTC on Dec 10 it is already Dec 11 in Istanbul, so Dec 8 is 3 days ago.
+    const now = new Date("2026-12-10T22:30:00Z");
+    expect(
+      daysSinceLocalDate("2026-12-08", zone, now),
+      "today was taken in UTC instead of the profile zone",
+    ).toBe(3);
+    expect(daysSinceLocalDate("2026-12-11", zone, now), "today").toBe(0);
   });
 });

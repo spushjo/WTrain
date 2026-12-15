@@ -55,3 +55,34 @@ export const AtMinimum: Story = {
 export const Compact: Story = {
   args: { compact: true, label: "Load", unit: "kg", target: undefined },
 };
+
+// A value shown in its own format (the exercise form's rest), while aria-valuenow stays the number.
+export const Duration: Story = {
+  args: {
+    modelValue: 120,
+    label: "Rest between sets",
+    target: undefined,
+    unit: "min",
+    step: 15,
+    max: 900,
+    decrementLabel: "15 seconds less",
+    incrementLabel: "15 seconds more",
+  },
+  render: (args) => ({
+    components: { NumberStepper },
+    setup: () => ({ args, value: ref(args.modelValue) }),
+    template: `<NumberStepper v-bind="args" v-model="value"
+      :display="Math.floor(value / 60) + ':' + String(value % 60).padStart(2, '0')" />`,
+  }),
+  play: async ({ canvasElement }) => {
+    const frame = light(canvasElement);
+    await userEvent.click(
+      frame.getByRole("button", { name: "15 seconds more" }),
+    );
+    const value = frame.getByRole("spinbutton", { name: "Rest between sets" });
+    await expect(value, "the display, not the raw seconds").toHaveTextContent(
+      "2:15min",
+    );
+    await expect(value).toHaveAttribute("aria-valuenow", "135");
+  },
+};

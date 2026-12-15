@@ -1,19 +1,24 @@
 <script setup lang="ts">
+import { RouterLink, type RouteLocationRaw } from "vue-router";
+
 withDefaults(
   defineProps<{
     variant?: "primary" | "secondary" | "ghost";
     type?: "button" | "submit";
+    // A destination makes the button a link that looks the same.
+    to?: RouteLocationRaw;
     large?: boolean;
     block?: boolean;
     busy?: boolean;
     disabled?: boolean;
   }>(),
-  { variant: "secondary", type: "button" },
+  { variant: "secondary", type: "button", to: undefined },
 );
 </script>
 
 <template>
-  <button
+  <component
+    :is="to ? RouterLink : 'button'"
     class="button"
     :class="{
       'button--primary': variant === 'primary',
@@ -23,12 +28,13 @@ withDefaults(
       'button--block': block,
       'button--busy': busy,
     }"
-    :type="type"
-    :disabled="disabled || busy"
+    :to="to"
+    :type="to ? undefined : type"
+    :disabled="to ? undefined : disabled || busy"
     :aria-busy="busy || undefined"
   >
     <slot />
-  </button>
+  </component>
 </template>
 
 <style scoped>

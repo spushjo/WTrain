@@ -15,3 +15,19 @@ export const formatLongDate = inZone({
   day: "numeric",
 });
 export const formatTime = inZone({ hour: "numeric", minute: "2-digit" });
+
+// m:ss, as 05 writes rest targets and timed sets (160 s is 2:40).
+export function formatDuration(seconds: number): string {
+  const s = seconds % 60;
+  return `${Math.floor(seconds / 60)}:${s < 10 ? "0" : ""}${s}`;
+}
+
+// Whole days from a local date (YYYY-MM-DD) to today's date in the profile zone.
+export function daysSinceLocalDate(
+  localDate: string,
+  timeZone: string,
+  now = new Date(),
+): number {
+  const today = new Intl.DateTimeFormat("en-CA", { timeZone }).format(now);
+  return Math.round((Date.parse(today) - Date.parse(localDate)) / 86_400_000);
+}
