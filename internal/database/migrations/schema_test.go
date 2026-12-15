@@ -3,6 +3,7 @@ package migrations
 import (
 	"context"
 	"database/sql"
+	"fmt"
 	"path/filepath"
 	"strings"
 	"testing"
@@ -119,6 +120,83 @@ func TestTokenSchema(t *testing.T) {
 		var n int
 		if err := db.QueryRow("SELECT count(*) FROM api_token").Scan(&n); err != nil || n != 0 {
 			t.Errorf("%d tokens outlived their user (err %v), want ON DELETE CASCADE to remove them", n, err)
+		}
+	})
+}
+
+const insertExercise = `INSERT INTO exercise (id, user_id, name, name_key, laterality, measure, load_mode,
+	default_sets, default_rest_s, created_at_ms, updated_at_ms) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 1, 1)`
+
+func TestExerciseSchema(t *testing.T) {
+	const pullUp = "019a0f3f-0000-7000-8000-000000000001"
+	ok := func(id, user, name, key string) []any {
+		return []any{id, user, name, key, "bilateral", "reps", "bodyweight", 5, 120}
+	}
+	with := func(args []any, i int, v any) []any {
+		args[i] = v
+		return args
+	}
+	id := func(n int) string { return fmt.Sprintf("019a0f3f-0000-7000-8000-%012d", n) }
+
+	t.Run("exercise_constraints_reject_bad_rows", func(t *testing.T) {
+		for _, tc := range []struct {
+			name string
+			args []any
+			want string
+		}{
+			{"name_key_taken_by_the_same_user", ok(id(2), ownerID, "PULL-UP", "pull-up"), "UNIQUE"},
+			{"empty_name", ok(id(3), ownerID, "", "x"), "CHECK"},
+			{"name_over_80_characters", ok(id(4), ownerID, strings.Repeat("n", 81), "y"), "CHECK"},
+			{"unknown_laterality", with(ok(id(5), ownerID, "Dip", "dip"), 4, "both"), "CHECK"},
+			{"unknown_measure", with(ok(id(6), ownerID, "Dip", "dip"), 5, "distance"), "CHECK"},
+			{"unknown_load_mode", with(ok(id(7), ownerID, "Dip", "dip"), 6, "machine"), "CHECK"},
+			{"no_sets", with(ok(id(8), ownerID, "Dip", "dip"), 7, 0), "CHECK"},
+			{"over_20_sets", with(ok(id(9), ownerID, "Dip", "dip"), 7, 21), "CHECK"},
+			{"negative_rest", with(ok(id(10), ownerID, "Dip", "dip"), 8, -1), "CHECK"},
+			{"rest_over_15_minutes", with(ok(id(11), ownerID, "Dip", "dip"), 8, 901), "CHECK"},
+			{"exercise_of_unknown_user", ok(id(12), "019a0f3c-0000-7000-8000-00000000ffff", "Dip", "dip"), "FOREIGN KEY"},
+		} {
+			t.Run(tc.name, func(t *testing.T) {
+				db := migratedDB(t)
+				mustExec(t, db, insertUser, ownerID, "owner")
+				mustExec(t, db, insertExercise, ok(pullUp, ownerID, "Pull-up", "pull-up")...)
+				_, err := db.Exec(insertExercise, tc.args...)
+				if err == nil || !strings.Contains(err.Error(), tc.want) {
+					t.Errorf("the schema accepted a bad exercise row (err %v), want a %s constraint failure", err, tc.want)
+				}
+			})
+		}
+	})
+
+	t.Run("defaults_are_5_sets_and_2_minutes_rest", func(t *testing.T) {
+		db := migratedDB(t)
+		mustExec(t, db, insertUser, ownerID, "owner")
+		mustExec(t, db, `INSERT INTO exercise (id, user_id, name, name_key, laterality, measure, load_mode, created_at_ms, updated_at_ms)
+			VALUES (?, ?, 'Pull-up', 'pull-up', 'bilateral', 'reps', 'bodyweight', 1, 1)`, pullUp, ownerID)
+		var sets, rest int
+		if err := db.QueryRow("SELECT default_sets, default_rest_s FROM exercise").Scan(&sets, &rest); err != nil || sets != 5 || rest != 120 {
+			t.Errorf("defaults are %d sets and %d s rest (err %v), want 5 and 120", sets, rest, err)
+		}
+	})
+
+	t.Run("another_user_may_reuse_a_name", func(t *testing.T) {
+		db := migratedDB(t)
+		mustExec(t, db, insertUser, ownerID, "owner")
+		mustExec(t, db, insertUser, otherID, "coach")
+		mustExec(t, db, insertExercise, ok(pullUp, ownerID, "Pull-up", "pull-up")...)
+		if _, err := db.Exec(insertExercise, ok(id(2), otherID, "Pull-up", "pull-up")...); err != nil {
+			t.Errorf("a second user could not name an exercise like the owner's: %v; the key is unique per user only", err)
+		}
+	})
+
+	t.Run("deleting_a_user_deletes_its_exercises", func(t *testing.T) {
+		db := migratedDB(t)
+		mustExec(t, db, insertUser, ownerID, "owner")
+		mustExec(t, db, insertExercise, ok(pullUp, ownerID, "Pull-up", "pull-up")...)
+		mustExec(t, db, "DELETE FROM user WHERE id = ?", ownerID)
+		var n int
+		if err := db.QueryRow("SELECT count(*) FROM exercise").Scan(&n); err != nil || n != 0 {
+			t.Errorf("%d exercises outlived their user (err %v), want ON DELETE CASCADE to remove them", n, err)
 		}
 	})
 }
