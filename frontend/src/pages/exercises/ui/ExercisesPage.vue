@@ -47,14 +47,14 @@ function history(e: Exercise): string {
         </AppButton>
       </template>
     </PageHeader>
-    <AppButton
-      class="exercises-page__toggle"
-      variant="ghost"
-      :aria-pressed="showArchived"
-      @click="showArchived = !showArchived"
-    >
+    <label class="exercises-page__toggle">
+      <input
+        v-model="showArchived"
+        class="exercises-page__checkbox"
+        type="checkbox"
+      />
       {{ t("exercises.show_archived") }}
-    </AppButton>
+    </label>
     <AppPanel>
       <AppSkeleton v-if="exercises.isPending.value" />
       <ErrorState
@@ -112,7 +112,11 @@ function history(e: Exercise): string {
 }
 
 .exercises-page__toggle {
-  @apply self-start;
+  @apply flex min-h-12 cursor-pointer items-center gap-3 self-start rounded-md px-2 text-base text-ink hover:bg-sunken;
+}
+
+.exercises-page__checkbox {
+  @apply size-5 shrink-0 cursor-pointer accent-accent;
 }
 
 .exercises-page__list {

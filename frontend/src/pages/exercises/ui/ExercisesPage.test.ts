@@ -166,9 +166,10 @@ describe("ExercisesPage", () => {
       "/exercises/019a0f3f-0000-7000-8000-000000000001/edit",
     );
 
-    const toggle = screen.getByRole("button", { name: "Show archived" });
+    const toggle = screen.getByRole("checkbox", { name: "Show archived" });
+    expect(toggle, "archived exercises start hidden").not.toBeChecked();
     await userEvent.setup({ advanceTimers: () => {} }).click(toggle);
-    expect(toggle).toHaveAttribute("aria-pressed", "true");
+    expect(toggle).toBeChecked();
     expect(
       await within(list).findByText("Bar dip"),
       "include_archived=true brings the archived exercise back",
