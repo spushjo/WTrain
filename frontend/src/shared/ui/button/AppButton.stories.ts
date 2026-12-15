@@ -46,3 +46,18 @@ export const Disabled: Story = {
     await expect(lightButton(canvasElement)).toBeDisabled();
   },
 };
+
+// A navigation action that looks like a button, such as "New exercise" (05, "Exercises").
+export const Link: Story = {
+  args: { variant: "primary", to: { name: "exercises" } },
+  play: async ({ canvasElement }) => {
+    const frame = within(
+      canvasElement.querySelector<HTMLElement>('[data-theme="light"]') ??
+        canvasElement,
+    );
+    await expect(
+      frame.getByRole("link", { name: "Log set 3 · 8 reps" }),
+      "a button with a destination must be a link to it",
+    ).toHaveAttribute("href", "/exercises");
+  },
+};

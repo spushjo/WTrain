@@ -9,12 +9,21 @@ const props = withDefaults(
     incrementLabel: string;
     target?: string;
     valueText?: string;
+    // Shown in place of the number, for values with their own format (m:ss).
+    display?: string;
     min?: number;
     max?: number;
     step?: number;
     compact?: boolean;
   }>(),
-  { target: undefined, valueText: undefined, min: 0, max: 1000, step: 1 },
+  {
+    target: undefined,
+    valueText: undefined,
+    display: undefined,
+    min: 0,
+    max: 1000,
+    step: 1,
+  },
 );
 const model = defineModel<number>({ required: true });
 const labelId = useId();
@@ -48,7 +57,8 @@ function change(by: number): void {
         :aria-valuemin="min"
         :aria-valuemax="max"
         :aria-valuetext="valueText"
-        >{{ model }}<span class="stepper__unit">{{ unit }}</span></output
+        >{{ display ?? model
+        }}<span class="stepper__unit">{{ unit }}</span></output
       >
       <button
         class="stepper__button"

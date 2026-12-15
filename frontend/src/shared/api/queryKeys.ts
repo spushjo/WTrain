@@ -4,4 +4,8 @@ export const queryKeys = {
   profile: ["profile"] as const,
   sessions: ["sessions"] as const,
   tokens: ["tokens"] as const,
+  exercises: ["exercises"] as const,
+  exerciseList: (includeArchived: boolean) =>
+    ["exercises", "list", { includeArchived }] as const,
+  exercise: (id: string) => ["exercises", "one", id] as const,
 };
