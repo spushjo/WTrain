@@ -16,3 +16,7 @@ export { default as VisuallyHidden } from "./visually-hidden/VisuallyHidden.vue"
 export { default as FormField } from "./form-field/FormField.vue";
 export { default as FormMessage } from "./form-message/FormMessage.vue";
 export { default as TextInput } from "./text-input/TextInput.vue";
+export { default as SelectInput } from "./select-input/SelectInput.vue";
+export type { SelectOption } from "./select-input/SelectInput.vue";
+export { default as AppSkeleton } from "./skeleton/AppSkeleton.vue";
+export { default as ErrorState } from "./error-state/ErrorState.vue";

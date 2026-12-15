@@ -84,7 +84,7 @@ Every screen below lists its purpose, its layout at the two widths the mockups u
 
 Measure. The copy below is written for a reps exercise. For a timed exercise every `{value} reps` is rendered as the duration `m:ss` without the word (160 s is `2:40`), "reps in {n} sets" becomes "seconds in {n} sets", and "Total reps" becomes "Total time"; each such key has a `_time` sibling in `en-US.json` (for example `today.since_last_time`, "Last: {date}, {value}"), and `formatValue` in `src/shared/lib/units.ts` picks the key and the format from the exercise's `measure`. F-012 adds `formatValue` for reps, and F-027 adds the `_time` keys and the duration format.
 
-Four states apply to every data screen and are not repeated below. Loading: the layout renders with each panel's title and a `skeleton` block in place of its body; no spinner is shown for loads under 300 ms (the skeleton appears only after a 300 ms delay). Error: the panel body is replaced by the `error-state` block with the API envelope's message and a "Try again" button (`common.retry`) that refetches. Offline with cached data: TanStack Query serves the cached data and the `connection-banner` shows (see Log session). Offline without cached data: the error state with "You're offline and this hasn't been loaded before." (`common.offline_uncached`).
+Four states apply to every data screen and are not repeated below. Loading: the layout renders with each panel's title and a `skeleton` block in place of its body; no spinner is shown for loads under 300 ms (the skeleton appears only after a 300 ms delay, and carries "Loading…", `common.loading`, for screen readers). Error: the panel body is replaced by the `error-state` block with the API envelope's message and a "Try again" button (`common.retry`) that refetches. Offline with cached data: TanStack Query serves the cached data and the `connection-banner` shows (see Log session). Offline without cached data: the error state with "You're offline and this hasn't been loaded before." (`common.offline_uncached`).
 
 ### Login
 
@@ -226,10 +226,11 @@ Fields: Name (required, unique, 1–80 characters after trimming, 01-domain-mode
 
 ### Settings, Security, Data
 
-Settings has the profile (time zone, units, theme `segmented` System · Light · Dark, language select with the one shipped locale) and "Change password". Time zone and units, like the theme, are saved as soon as they are chosen, and "Saved." (`settings.saved`) confirms it; a refused save shows the envelope's message and puts the stored value back. A changed password shows "Password changed. Your other devices have been logged out." (`settings.password_changed`). Titles: "Settings", "Profile", "Change password" (`settings.title`, `settings.profile_title`, `settings.change_password`, also the button). Theme changes apply immediately by setting `data-theme` on `<html>` and are saved with `PATCH /api/v1/profile`; `system` follows `prefers-color-scheme`. Security lists sessions ("This device" first, then user agent, last seen; "Log out" each) and API tokens (name, scopes, prefix `wtr_xxxx…`, last used; "Revoke"); creating a token shows the plaintext once in a read-only field with "Copy" and the warning "Copy it now. You won't see it again." Revoking needs no confirmation; a revoked or expired token stays listed with its status and no "Revoke". "Log out" on this device ends it through `POST /api/v1/auth/logout` and opens `login` (R5-8). The form has a name and scopes (`checkbox-group`) and no expiry; `wtrain token create --expires` sets one. Until F-011's navigation, Settings links to Security from its header. Data has "Download all sets (CSV)", "Download everything (JSON)" and "Download a backup (SQLite)" with one-line explanations of each.
+Settings has the profile (time zone, units, theme `segmented` System · Light · Dark, language select with the one shipped locale) and "Change password". Time zone and units, like the theme, are saved as soon as they are chosen, and "Saved." (`settings.saved`) confirms it; a refused save shows the envelope's message and puts the stored value back. A changed password shows "Password changed. Your other devices have been logged out." (`settings.password_changed`). Titles: "Settings", "Profile", "Change password" (`settings.title`, `settings.profile_title`, `settings.change_password`, also the button). Theme changes apply immediately by setting `data-theme` on `<html>` and are saved with `PATCH /api/v1/profile`; `system` follows `prefers-color-scheme`. Security lists sessions ("This device" first, then user agent, last seen; "Log out" each) and API tokens (name, scopes, prefix `wtr_xxxx…`, last used; "Revoke"); creating a token shows the plaintext once in a read-only field with "Copy" and the warning "Copy it now. You won't see it again." Revoking needs no confirmation; a revoked or expired token stays listed with its status and no "Revoke". "Log out" on this device ends it through `POST /api/v1/auth/logout` and opens `login` (R5-8). The form has a name and scopes (`checkbox-group`) and no expiry; `wtrain token create --expires` sets one. Settings links to Security from its header; the navigation marks Settings on both (I11-9). Data has "Download all sets (CSV)", "Download everything (JSON)" and "Download a backup (SQLite)" with one-line explanations of each.
 
 | Element | Copy | Key |
 | --- | --- | --- |
+| Settings profile | Theme · System · Light · Dark · Language · English (US) | `theme.legend`, `theme.system`, `theme.light`, `theme.dark`, `settings.language`, `settings.language_en_us` |
 | Title, panels | Security · Sessions · API tokens | `security.title`, `security.sessions_title`, `security.tokens_title` |
 | Settings link | Sessions and API tokens | `settings.security_link` |
 | Session row | This device · Unknown browser (empty user agent) · Last seen {date}, {time} · Log out | `security.this_device`, `security.unknown_browser`, `security.last_seen`, `security.log_out` |
@@ -241,7 +242,7 @@ Settings has the profile (time zone, units, theme `segmented` System · Light ·
 
 ### Not found
 
-Title "Page not found", text "There's nothing at this address.", link "Go to Today".
+Title "Page not found", text "There's nothing at this address.", link "Go to Today" (`not_found.title`, `not_found.text`, `not_found.go_today`). It is a signed-in route with the navigation, so the guard sends a signed-out visitor to `login` first.
 
 ## Design tokens
 
@@ -304,7 +305,7 @@ The first table lists the blocks proven in the mockups. The feature that builds 
 
 | Block | Elements and modifiers | Component | Slice | Feature | Used on |
 | --- | --- | --- | --- | --- | --- |
-| `app-shell` | `__main`, `__main--focused`, `__columns`, `__column--wide`, `__column--narrow` | `AppShell.vue` | `widgets/app-shell` | F-011 | Every signed-in route |
+| `app-shell` | `__skip`, `__main`, `__main--focused`, `__columns`, `__column--wide`, `__column--narrow` | `AppShell.vue` | `widgets/app-shell` | F-011 | Every signed-in route |
 | `nav-bar` | `__brand`, `__item`, `__item--active`, `__icon` | `NavBar.vue` | `widgets/app-shell` | F-011 | Bottom bar under `lg`, side bar from `lg` |
 | `page-header` | `__eyebrow`, `__title`, `__meta`, `__actions`, `--compact` | `PageHeader.vue` | `shared/ui` | F-005 | Every screen |
 | `panel` | `__header`, `__title`, `__meta`, `__link`, `__body`, `__footer`, `--hero`, `--flush` | `AppPanel.vue` | `shared/ui` | F-005 | Every grouped section |
@@ -335,10 +336,10 @@ The first table lists the blocks proven in the mockups. The feature that builds 
 | `form-message` | Inline form-level message; `--error`, `--success` | `FormMessage.vue` | `shared/ui` | F-008 |
 | `login` | The login screen: `__panel` (the centred panel, at most 24 rem), `__brand` (wordmark), `__title`, `__form`, `__password` (input and "Show" toggle) | `LoginPage.vue` | `pages/login` | F-008 |
 | `skeleton` | Loading placeholder lines and blocks; `--line`, `--block` | `AppSkeleton.vue` | `shared/ui` | F-011 |
-| `error-state` | Panel-body error with retry | `ErrorState.vue` | `shared/ui` | F-011 |
+| `error-state` | Panel-body error with retry: `__message` and a "Try again" `AppButton` | `ErrorState.vue` | `shared/ui` | F-011 |
 | `empty-state` | Panel-body empty message with actions | `EmptyState.vue` | `shared/ui` | F-012 |
 | `dialog` | Modal dialog (Reka UI `Dialog`): `__overlay`, `__content`, `__title`, `__body`, `__actions` | `AppDialog.vue` | `shared/ui` | F-012 |
-| `toast` | Short confirmation after an action, `role="status"`; `--error` | `AppToast.vue` | `shared/ui` | F-011 |
+| `toast` | Short confirmation after an action, `role="status"`; `--error` | `AppToast.vue` | `shared/ui` | the first feature that shows one (I11-1) |
 | `checklist` | First-run checklist rows with status words | `FirstRunChecklist.vue` | `pages/today` | F-042 |
 | `exercise-picker` | Dialog list of exercises sorted by days since | `ExercisePicker.vue` | `features/pick-exercise` | F-015 |
 | `workout-list` | History rows grouped by month | `WorkoutList.vue` | `pages/history` | F-046 |
@@ -349,7 +350,7 @@ Every component has a Storybook story per state (default, loading, empty, error,
 
 ## Responsive rules
 
-There are two breakpoints. Under `md` (48 rem) the layout is a single column with 16 px side padding, the bottom navigation bar is fixed, and `app-shell__main` has 112 px bottom padding so content clears the bar (or the action bar on the log screen, which replaces the navigation there). From `md`, the stat grid becomes four columns and the progress chart switches to its wide SVG. From `lg` (64 rem), the navigation becomes a 240 px side bar, the page uses a 12-column grid with the wide (7) and narrow (5) columns, and the action bar sits in the flow. The focused layout (Log session, Setup) is at most 36 rem wide at every size. Content never scrolls horizontally at 320 px; tables wider than the screen scroll inside their panel with the first column sticky. Text sizes do not change between breakpoints.
+There are two breakpoints. Under `md` (48 rem) the layout is a single column with 16 px side padding, the bottom navigation bar is fixed, and `app-shell__main` has 112 px bottom padding so content clears the bar (or the action bar on the log screen, which replaces the navigation there). From `md`, the stat grid becomes four columns and the progress chart switches to its wide SVG. From `lg` (64 rem), the navigation becomes a 240 px side bar, the page uses a 12-column grid with the wide (7) and narrow (5) columns, and the action bar sits in the flow. The focused layout (Log session, Setup, Login) is at most 36 rem wide at every size and has no navigation bar; a route opts in with `meta: { focused: true }`. Content never scrolls horizontally at 320 px; tables wider than the screen scroll inside their panel with the first column sticky. Text sizes do not change between breakpoints.
 
 ## Themes
 
@@ -359,7 +360,7 @@ Light is the default. `data-theme="light"` or `"dark"` on `<html>` selects the r
 
 The target is WCAG 2.2 level AA, checked by axe in Storybook tests and in every e2e journey (`@axe-core/playwright`, zero violations allowed) and by the manual checks below before a release.
 
-Structure. Each view has one `h1` (the page title); panel titles are `h2`. Landmarks: `nav` (labelled "Main"), `main` (with `id="main"` and a "Skip to content" link as the first focusable element), and `header` per page. Route changes move focus to the `h1` and announce the new title through a polite live region in `AppShell.vue`.
+Structure. Each view has one `h1` (the page title); panel titles are `h2`. Landmarks: `nav` (labelled "Main"), `main` (with `id="main"` and a "Skip to content" link as the first focusable element), and `header` per page. Route changes move focus to the `h1` and announce the new title through a polite live region in `AppShell.vue` (`useAnnouncer` from `shared/lib`), and name the document "{page} · WTrain" (`app.document_title`). The first load leaves focus at the top, on "Skip to content" (`nav.skip`). The navigation's labels are `nav.label` ("Main"), `nav.today`, `nav.history`, `nav.exercises` and `nav.settings`.
 
 Keyboard. Everything is reachable and operable with the keyboard in a logical order. The stepper value is a `role="spinbutton"` with `aria-valuenow`, `aria-valuemin`, `aria-valuemax` and `aria-valuetext` ("9 reps"); Arrow Up and Down change it by one step, Page Up and Down by five, Home and End jump to the bounds, and typing digits replaces the value. `segmented` controls are radio groups (Reka UI `RadioGroup`): Tab enters the group, arrows move the selection. Dialogs trap focus, close on Escape and return focus to the control that opened them. The focus ring is a 2 px `focus` outline with a 2 px offset, visible in both themes, and never removed.
 

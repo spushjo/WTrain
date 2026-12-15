@@ -5,14 +5,25 @@ import { useI18n } from "vue-i18n";
 import { profileQuery, useProfileMutation } from "@/entities/owner";
 import { ChangePasswordForm } from "@/features/change-password";
 import { ProfileFields } from "@/features/edit-profile";
-import { ApiError, type ProfilePatch } from "@/shared/api";
-import { AppPanel, FormMessage, PageHeader } from "@/shared/ui";
+import { applyTheme, isTheme, ThemeSwitch } from "@/features/switch-theme";
+import { messageKeyOf, type ProfilePatch } from "@/shared/api";
+import {
+  AppPanel,
+  AppSkeleton,
+  ErrorState,
+  FormField,
+  FormMessage,
+  PageHeader,
+  SelectInput,
+} from "@/shared/ui";
 
 const { t } = useI18n();
 const profile = useQuery(profileQuery);
 const patch = useProfileMutation();
 const timeZone = ref("");
 const unitSystem = ref("");
+const theme = ref("");
+const locale = ref("");
 const status = ref<{ text: string; error: boolean } | null>(null);
 const passwordChanged = ref(false);
 
@@ -21,6 +32,8 @@ function showStored() {
   if (!p) return;
   timeZone.value = p.time_zone;
   unitSystem.value = p.unit_system;
+  theme.value = p.theme;
+  locale.value = p.locale;
 }
 watch(profile.data, showStored, { immediate: true });
 
@@ -31,9 +44,10 @@ async function save(change: ProfilePatch) {
     await patch.mutateAsync(change);
     status.value = { text: t("settings.saved"), error: false };
   } catch (e) {
-    const key = e instanceof ApiError ? e.messageKey : "api.error.internal";
-    status.value = { text: t(key), error: true };
+    status.value = { text: t(messageKeyOf(e)), error: true };
     showStored();
+    const stored = profile.data.value?.theme;
+    if (change.theme && isTheme(stored)) applyTheme(stored);
   }
 }
 
@@ -45,10 +59,17 @@ function changeUnits(units: string) {
   if (units !== profile.data.value?.unit_system)
     void save({ unit_system: units });
 }
+
+// The page switches before the server answers (05, "Themes").
+function changeTheme(choice: string) {
+  if (!isTheme(choice) || choice === profile.data.value?.theme) return;
+  applyTheme(choice);
+  void save({ theme: choice });
+}
 </script>
 
 <template>
-  <main class="settings-page">
+  <div class="settings-page">
     <PageHeader :title="t('settings.title')">
       <template #actions>
         <RouterLink class="settings-page__link" :to="{ name: 'security' }">
@@ -57,13 +78,28 @@ function changeUnits(units: string) {
       </template>
     </PageHeader>
     <AppPanel :title="t('settings.profile_title')">
-      <div v-if="profile.data.value" class="settings-page__section">
+      <AppSkeleton v-if="profile.isPending.value" />
+      <ErrorState
+        v-else-if="profile.isError.value"
+        :message="t(messageKeyOf(profile.error.value))"
+        :busy="profile.isFetching.value"
+        @retry="profile.refetch()"
+      />
+      <div v-else class="settings-page__section">
         <ProfileFields
           v-model:time-zone="timeZone"
           v-model:unit-system="unitSystem"
           @update:time-zone="changeTimeZone"
           @update:unit-system="changeUnits"
         />
+        <ThemeSwitch v-model="theme" @update:model-value="changeTheme" />
+        <FormField v-slot="{ id }" :label="t('settings.language')">
+          <SelectInput
+            :id="id"
+            v-model="locale"
+            :options="[{ value: 'en-US', label: t('settings.language_en_us') }]"
+          />
+        </FormField>
         <FormMessage
           v-if="status"
           :variant="status.error ? 'error' : 'success'"
@@ -83,14 +119,14 @@ function changeUnits(units: string) {
         />
       </div>
     </AppPanel>
-  </main>
+  </div>
 </template>
 
 <style scoped>
 @reference "@/shared/ui/tailwind.css";
 
 .settings-page {
-  @apply mx-auto flex max-w-5xl flex-col gap-4 p-4;
+  @apply flex flex-col gap-6;
 }
 
 .settings-page__link {

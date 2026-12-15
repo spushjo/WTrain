@@ -1,10 +1,21 @@
 import { type Preview, setup } from "@storybook/vue3-vite";
+import { QueryClient, VueQueryPlugin } from "@tanstack/vue-query";
+import { createMemoryHistory, createRouter } from "vue-router";
 import { i18n } from "../src/shared/i18n";
 import "../src/app/styles/index.css";
+
+// Links resolve the app's route names; each route shows only its title.
+const routes = ["today", "history", "exercises", "settings"].map((name) => ({
+  path: name === "today" ? "/" : `/${name}`,
+  name,
+  component: { template: `<h1>${name}</h1>` },
+}));
 
 // Feature components take their copy from the shared catalogue, as in the app.
 setup((app) => {
   app.use(i18n);
+  app.use(createRouter({ history: createMemoryHistory(), routes }));
+  app.use(VueQueryPlugin, { queryClient: new QueryClient() });
 });
 
 // Every story renders once per theme, so one axe run covers light and dark.

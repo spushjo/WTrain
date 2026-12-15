@@ -56,7 +56,7 @@ function submit() {
 </script>
 
 <template>
-  <main class="login">
+  <div class="login">
     <AppPanel class="login__panel">
       <p class="login__brand">{{ t("app.name") }}</p>
       <h1 class="login__title">{{ t("login.title") }}</h1>
@@ -97,14 +97,14 @@ function submit() {
         </AppButton>
       </form>
     </AppPanel>
-  </main>
+  </div>
 </template>
 
 <style scoped>
 @reference "@/shared/ui/tailwind.css";
 
 .login {
-  @apply flex min-h-dvh items-center justify-center p-4;
+  @apply flex flex-1 items-center justify-center;
 }
 
 .login__panel {

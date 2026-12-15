@@ -26,10 +26,21 @@
     }
   },
   "app": {
-    "name": "WTrain"
+    "name": "WTrain",
+    "document_title": "{page} · WTrain"
   },
   "common": {
-    "coming_soon": "Coming soon."
+    "coming_soon": "Coming soon.",
+    "loading": "Loading…",
+    "retry": "Try again"
+  },
+  "nav": {
+    "label": "Main",
+    "skip": "Skip to content",
+    "today": "Today",
+    "history": "History",
+    "exercises": "Exercises",
+    "settings": "Settings"
   },
   "errors": {
     "invalid_credentials": "That username and password don't match.",
@@ -62,7 +73,9 @@
     "change_password": "Change password",
     "saved": "Saved.",
     "password_changed": "Password changed. Your other devices have been logged out.",
-    "security_link": "Sessions and API tokens"
+    "security_link": "Sessions and API tokens",
+    "language": "Language",
+    "language_en_us": "English (US)"
   },
   "security": {
     "title": "Security",
@@ -105,5 +118,22 @@
   },
   "today": {
     "title": "Today"
+  },
+  "theme": {
+    "legend": "Theme",
+    "system": "System",
+    "light": "Light",
+    "dark": "Dark"
+  },
+  "history": {
+    "title": "History"
+  },
+  "exercises": {
+    "title": "Exercises"
+  },
+  "not_found": {
+    "title": "Page not found",
+    "text": "There's nothing at this address.",
+    "go_today": "Go to Today"
   }
 }
