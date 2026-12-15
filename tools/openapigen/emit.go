@@ -94,7 +94,7 @@ func security(r web.Route) ([]map[string][]string, error) {
 	switch r.Scope {
 	case web.ScopePublic:
 		return []map[string][]string{}, nil
-	case web.ScopeRead, web.ScopeAdmin:
+	case web.ScopeRead, web.ScopeWrite, web.ScopeAdmin:
 		return []map[string][]string{{"session": {}}, {"bearer": {string(r.Scope)}}}, nil
 	case web.ScopeSession:
 		return []map[string][]string{{"session": {}}}, nil

@@ -15,6 +15,7 @@ type Scope string
 const (
 	ScopePublic  Scope = "public"
 	ScopeRead    Scope = "read"
+	ScopeWrite   Scope = "write"
 	ScopeSession Scope = "session"
 	ScopeAdmin   Scope = "admin"
 )
