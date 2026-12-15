@@ -98,3 +98,41 @@ export interface CreatedToken {
   api_token: ApiToken;
   token: string;
 }
+
+export interface Exercise {
+  id: string;
+  name: string;
+  laterality: string;
+  measure: string;
+  load_mode: string;
+  default_sets: number;
+  default_rest_s: number;
+  archived: boolean;
+  session_count: number;
+  last_trained_local_date: string | null;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface ExerciseList {
+  items: Exercise[];
+}
+
+export interface ExerciseCreate {
+  name: string;
+  laterality: string;
+  measure: string;
+  load_mode: string;
+  default_sets?: number;
+  default_rest_s?: number;
+}
+
+export interface ExercisePatch {
+  name?: string;
+  laterality?: string;
+  measure?: string;
+  load_mode?: string;
+  default_sets?: number;
+  default_rest_s?: number;
+  archived?: boolean;
+}

@@ -100,3 +100,41 @@ export const CreatedTokenSchema = z.object({
   api_token: ApiTokenSchema,
   token: z.string(),
 });
+
+export const ExerciseSchema = z.object({
+  id: z.string(),
+  name: z.string(),
+  laterality: z.string(),
+  measure: z.string(),
+  load_mode: z.string(),
+  default_sets: z.int(),
+  default_rest_s: z.int(),
+  archived: z.boolean(),
+  session_count: z.int(),
+  last_trained_local_date: z.string().nullable(),
+  created_at: z.string(),
+  updated_at: z.string(),
+});
+
+export const ExerciseListSchema = z.object({
+  items: z.array(ExerciseSchema),
+});
+
+export const ExerciseCreateSchema = z.object({
+  name: z.string().min(1).max(80),
+  laterality: z.string(),
+  measure: z.string(),
+  load_mode: z.string(),
+  default_sets: z.int().optional(),
+  default_rest_s: z.int().optional(),
+});
+
+export const ExercisePatchSchema = z.object({
+  name: z.string().min(1).max(80).optional(),
+  laterality: z.string().optional(),
+  measure: z.string().optional(),
+  load_mode: z.string().optional(),
+  default_sets: z.int().optional(),
+  default_rest_s: z.int().optional(),
+  archived: z.boolean().optional(),
+});

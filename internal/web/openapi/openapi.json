@@ -209,6 +209,190 @@
         }
       }
     },
+    "/api/v1/exercises": {
+      "get": {
+        "summary": "The owner's exercises by name; archived ones only with include_archived=true",
+        "security": [
+          {
+            "session": []
+          },
+          {
+            "bearer": [
+              "read"
+            ]
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExerciseList"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error envelope",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "summary": "Add an exercise to the catalogue",
+        "security": [
+          {
+            "session": []
+          },
+          {
+            "bearer": [
+              "write"
+            ]
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ExerciseCreate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Exercise"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error envelope",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/exercises/{id}": {
+      "get": {
+        "summary": "One exercise of the owner",
+        "security": [
+          {
+            "session": []
+          },
+          {
+            "bearer": [
+              "read"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Exercise"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error envelope",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "summary": "Rename, change the defaults of, archive or unarchive an exercise",
+        "security": [
+          {
+            "session": []
+          },
+          {
+            "bearer": [
+              "write"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ExercisePatch"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Exercise"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error envelope",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/openapi.json": {
       "get": {
         "summary": "This OpenAPI 3.1 document",
@@ -749,6 +933,212 @@
         "required": [
           "error"
         ]
+      },
+      "Exercise": {
+        "type": "object",
+        "properties": {
+          "archived": {
+            "type": "boolean",
+            "examples": [
+              false
+            ]
+          },
+          "created_at": {
+            "type": "string",
+            "examples": [
+              "2026-10-07T15:26:47.000Z"
+            ]
+          },
+          "default_rest_s": {
+            "type": "integer",
+            "examples": [
+              120
+            ]
+          },
+          "default_sets": {
+            "type": "integer",
+            "examples": [
+              5
+            ]
+          },
+          "id": {
+            "type": "string",
+            "examples": [
+              "019a0f3f-0000-7000-8000-000000000001"
+            ]
+          },
+          "last_trained_local_date": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "examples": [
+              "2026-12-10"
+            ]
+          },
+          "laterality": {
+            "type": "string",
+            "examples": [
+              "unilateral"
+            ]
+          },
+          "load_mode": {
+            "type": "string",
+            "examples": [
+              "bodyweight"
+            ]
+          },
+          "measure": {
+            "type": "string",
+            "examples": [
+              "reps"
+            ]
+          },
+          "name": {
+            "type": "string",
+            "examples": [
+              "Pistol squat"
+            ]
+          },
+          "session_count": {
+            "type": "integer",
+            "examples": [
+              12
+            ]
+          },
+          "updated_at": {
+            "type": "string",
+            "examples": [
+              "2026-10-07T15:26:47.000Z"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "laterality",
+          "measure",
+          "load_mode",
+          "default_sets",
+          "default_rest_s",
+          "archived",
+          "session_count",
+          "last_trained_local_date",
+          "created_at",
+          "updated_at"
+        ]
+      },
+      "ExerciseCreate": {
+        "type": "object",
+        "properties": {
+          "default_rest_s": {
+            "type": "integer",
+            "examples": [
+              120
+            ]
+          },
+          "default_sets": {
+            "type": "integer",
+            "examples": [
+              5
+            ]
+          },
+          "laterality": {
+            "type": "string",
+            "examples": [
+              "unilateral"
+            ]
+          },
+          "load_mode": {
+            "type": "string",
+            "examples": [
+              "bodyweight"
+            ]
+          },
+          "measure": {
+            "type": "string",
+            "examples": [
+              "reps"
+            ]
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80,
+            "examples": [
+              "Pistol squat"
+            ]
+          }
+        },
+        "required": [
+          "name",
+          "laterality",
+          "measure",
+          "load_mode"
+        ]
+      },
+      "ExerciseList": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Exercise"
+            }
+          }
+        },
+        "required": [
+          "items"
+        ]
+      },
+      "ExercisePatch": {
+        "type": "object",
+        "properties": {
+          "archived": {
+            "type": "boolean",
+            "examples": [
+              true
+            ]
+          },
+          "default_rest_s": {
+            "type": "integer",
+            "examples": [
+              120
+            ]
+          },
+          "default_sets": {
+            "type": "integer",
+            "examples": [
+              5
+            ]
+          },
+          "laterality": {
+            "type": "string",
+            "examples": [
+              "unilateral"
+            ]
+          },
+          "load_mode": {
+            "type": "string",
+            "examples": [
+              "bodyweight"
+            ]
+          },
+          "measure": {
+            "type": "string",
+            "examples": [
+              "reps"
+            ]
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80,
+            "examples": [
+              "Pistol squat"
+            ]
+          }
+        }
       },
       "FieldError": {
         "type": "object",
