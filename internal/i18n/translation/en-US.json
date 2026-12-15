@@ -73,7 +73,9 @@
     "change_password": "Change password",
     "saved": "Saved.",
     "password_changed": "Password changed. Your other devices have been logged out.",
-    "security_link": "Sessions and API tokens"
+    "security_link": "Sessions and API tokens",
+    "language": "Language",
+    "language_en_us": "English (US)"
   },
   "security": {
     "title": "Security",

@@ -4,12 +4,14 @@ import { computed, nextTick, ref, useId, useTemplateRef } from "vue";
 import { useI18n } from "vue-i18n";
 import { useRouter } from "vue-router";
 import { profileQuery } from "@/entities/owner";
-import { ApiError, CreateTokenRequestSchema } from "@/shared/api";
+import { ApiError, messageKeyOf, CreateTokenRequestSchema } from "@/shared/api";
 import { formatShortDate, formatTime, useForm } from "@/shared/lib";
 import {
   AppButton,
   AppPanel,
+  AppSkeleton,
   CheckboxGroup,
+  ErrorState,
   FormField,
   FormMessage,
   PageHeader,
@@ -142,8 +144,15 @@ async function copy() {
     <PageHeader :title="t('security.title')" />
     <FormMessage v-if="failure">{{ failure }}</FormMessage>
     <AppPanel :title="t('security.sessions_title')">
+      <AppSkeleton v-if="sessions.isPending.value" />
+      <ErrorState
+        v-else-if="sessions.isError.value"
+        :message="t(messageKeyOf(sessions.error.value))"
+        :busy="sessions.isFetching.value"
+        @retry="sessions.refetch()"
+      />
       <TokenList
-        v-if="sessions.data.value"
+        v-else
         :label="t('security.sessions_title')"
         :items="sessionItems"
         :empty="t('security.no_sessions')"
@@ -201,8 +210,15 @@ async function copy() {
           {{ t("security.copy_warning") }}
         </p>
       </div>
+      <AppSkeleton v-if="tokens.isPending.value" />
+      <ErrorState
+        v-else-if="tokens.isError.value"
+        :message="t(messageKeyOf(tokens.error.value))"
+        :busy="tokens.isFetching.value"
+        @retry="tokens.refetch()"
+      />
       <TokenList
-        v-if="tokens.data.value"
+        v-else
         :label="t('security.tokens_title')"
         :items="tokenItems"
         :empty="t('security.no_tokens')"
