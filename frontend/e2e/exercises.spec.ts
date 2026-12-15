@@ -1,0 +1,72 @@
+import { expect, type Page, test } from "@playwright/test";
+import { checkA11y } from "./support/axe";
+import { serveFreshBinary } from "./support/server";
+import { completeSetup } from "./support/setup";
+
+const wtrain = serveFreshBinary();
+
+async function create(page: Page, name: string, laterality?: string) {
+  await page.getByLabel("Name").fill(name);
+  if (laterality) await page.getByRole("radio", { name: laterality }).click();
+  await page.getByRole("button", { name: "Create exercise" }).click();
+}
+
+test("create, rename and archive exercises", async ({ page, request }) => {
+  const owner = await completeSetup(request, wtrain().owner);
+  await page.goto("./login");
+  await page.getByLabel("Username").fill(owner.username);
+  await page.getByLabel("Password").fill(owner.password);
+  await page.getByRole("button", { name: "Log in" }).click();
+  await page.getByRole("link", { name: "Exercises" }).click();
+
+  const empty = page.getByText("No exercises yet.");
+  await expect(empty, "the empty catalogue says so").toBeVisible();
+  await checkA11y(page);
+  await empty.locator("..").getByRole("link", { name: "New exercise" }).click();
+  await expect(
+    page.getByRole("heading", { level: 1, name: "New exercise" }),
+  ).toBeVisible();
+  await checkA11y(page);
+  await create(page, "Pull-up");
+
+  const list = page.getByRole("list", { name: "Exercises" });
+  await expect(list.getByRole("listitem")).toHaveCount(1);
+  await expect(list.getByText("Both sides together · reps")).toBeVisible();
+
+  await page.getByRole("link", { name: "New exercise" }).click();
+  await create(page, "Bar dip", "One side at a time");
+  await expect(list.getByRole("listitem")).toHaveCount(2);
+
+  await page.getByRole("link", { name: "New exercise" }).click();
+  await create(page, "  pull-UP ");
+  await expect(
+    page.getByLabel("Name"),
+    "the same name in another case and spacing is taken (I-04)",
+  ).toHaveAccessibleDescription("You already have an exercise called pull-UP.");
+  await checkA11y(page);
+  await page.getByRole("link", { name: "Cancel" }).click();
+
+  await list.getByRole("link", { name: "Edit Bar dip" }).click();
+  await expect(page.getByLabel("Name")).toHaveValue("Bar dip");
+  await page.getByLabel("Name").fill("Ring dip");
+  await page.getByRole("button", { name: "15 seconds less" }).click();
+  await page.getByRole("button", { name: "15 seconds less" }).click();
+  await expect(
+    page.getByRole("spinbutton", { name: "Rest between sets" }),
+  ).toHaveText(/1:30/);
+  await page.getByRole("button", { name: "Save" }).click();
+  await expect(list.getByText("Ring dip")).toBeVisible();
+  await list.getByRole("link", { name: "Edit Ring dip" }).click();
+  await expect(
+    page.getByRole("spinbutton", { name: "Rest between sets" }),
+    "the new rest was stored",
+  ).toHaveAttribute("aria-valuenow", "90");
+
+  await page.getByRole("button", { name: "Archive" }).click();
+  await expect(list.getByRole("listitem")).toHaveCount(1);
+  await expect(list.getByText("Ring dip"), "archived is hidden").toHaveCount(0);
+  await page.getByRole("checkbox", { name: "Show archived" }).check();
+  const ringDip = list.getByRole("listitem").filter({ hasText: "Ring dip" });
+  await expect(ringDip.getByText("Archived")).toBeVisible();
+  await checkA11y(page);
+});

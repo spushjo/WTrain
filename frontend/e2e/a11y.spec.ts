@@ -10,6 +10,7 @@ const signedInRoutes = [
   "./",
   "./history",
   "./exercises",
+  "./exercises/new",
   "./settings",
   "./settings/security",
   "./no/such/page",
@@ -52,5 +53,18 @@ test("every route in both themes at 390 and 1280", async ({
   const owner = await completeSetup(request, generated);
   const login = await page.request.post("api/v1/auth/login", { data: owner });
   expect(login.status(), "log in after setup").toBe(200);
-  for (const path of signedInRoutes) await sweep(page, path);
+  // An exercise gives the list a row and the edit form something to load.
+  const created = await page.request.post("api/v1/exercises", {
+    headers: { "X-CSRF-Token": (await login.json()).csrf_token },
+    data: {
+      name: "Pull-up",
+      laterality: "bilateral",
+      measure: "reps",
+      load_mode: "bodyweight",
+    },
+  });
+  expect(created.status(), "create an exercise").toBe(201);
+  const { id } = await created.json();
+  for (const path of [...signedInRoutes, `./exercises/${id}/edit`])
+    await sweep(page, path);
 });
