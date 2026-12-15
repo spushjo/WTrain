@@ -24,7 +24,7 @@ fuzz-all = for pkg in $$(go list ./...); do \
 		done; \
 	done
 
-.PHONY: help deps dist-stub gen gen-check dev build-fe build build-storybook test test-go test-fe race fuzz-smoke fuzz-long migration-test lint lint-go lint-fe lint-css lint-sh format format-check typecheck e2e reference-check spec-check verify vulncheck audit-fe release-artifacts docker
+.PHONY: help deps dist-stub gen gen-check dev build-fe build build-storybook test test-go test-fe race fuzz-smoke fuzz-long migration-test lint lint-go lint-fe lint-css lint-sh format format-check typecheck e2e a11y reference-check spec-check verify vulncheck audit-fe release-artifacts docker
 
 help: ## List the targets
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*## "} {printf "  %-16s %s\n", $$1, $$2}'
@@ -107,6 +107,9 @@ typecheck: ## vue-tsc over the app and the Node-side config and e2e files
 
 e2e: build ## Playwright against the built binary on a temp data dir
 	cd frontend && npm run e2e
+
+a11y: build ## axe over every route in both themes at 390 and 1280 px, against the built binary
+	cd frontend && npm run a11y
 
 reference-check: ## The fixture and reference.json match their scripts
 	$(PYTHON) tools/reference/make_history.py --check

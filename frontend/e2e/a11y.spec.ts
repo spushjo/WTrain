@@ -1,0 +1,56 @@
+import { expect, type Page, test } from "@playwright/test";
+import { checkA11y } from "./support/axe";
+import { serveFreshBinary } from "./support/server";
+import { completeSetup } from "./support/setup";
+
+const wtrain = serveFreshBinary();
+
+// Every registered route (05, "Information architecture"); a feature that adds a route adds it here.
+const signedInRoutes = [
+  "./",
+  "./history",
+  "./exercises",
+  "./settings",
+  "./settings/security",
+  "./no/such/page",
+];
+const widths = [390, 1280];
+const themes = ["light", "dark"] as const;
+
+// The owner's theme is `system`, so the emulated OS preference picks the palette.
+async function sweep(page: Page, path: string) {
+  for (const width of widths) {
+    for (const theme of themes) {
+      await page.setViewportSize({ width, height: 800 });
+      await page.emulateMedia({ colorScheme: theme });
+      await page.goto(path);
+      await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+      await page.waitForLoadState("networkidle");
+      await expect(
+        page.locator("html"),
+        `${path} at ${width} px follows the ${theme} OS preference`,
+      ).toHaveAttribute("data-theme", theme);
+      await checkA11y(page);
+    }
+  }
+}
+
+test("every route in both themes at 390 and 1280", async ({
+  page,
+  request,
+}) => {
+  test.setTimeout(120_000);
+  const generated = wtrain().owner;
+  await sweep(page, "./login");
+
+  const first = await page.request.post("api/v1/auth/login", {
+    data: generated,
+  });
+  expect(first.status(), "log in with the generated password").toBe(200);
+  await sweep(page, "./setup");
+
+  const owner = await completeSetup(request, generated);
+  const login = await page.request.post("api/v1/auth/login", { data: owner });
+  expect(login.status(), "log in after setup").toBe(200);
+  for (const path of signedInRoutes) await sweep(page, path);
+});
