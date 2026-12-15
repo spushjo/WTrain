@@ -19,6 +19,11 @@ export class ApiError extends Error {
   }
 }
 
+// The translation key of what went wrong; anything but an envelope is the server's fault.
+export function messageKeyOf(error: unknown): string {
+  return error instanceof ApiError ? error.messageKey : "api.error.internal";
+}
+
 let csrfToken: string | null = null;
 
 // The token of the current session, from Me; every write sends it as X-CSRF-Token.

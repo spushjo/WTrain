@@ -29,7 +29,9 @@
     "name": "WTrain"
   },
   "common": {
-    "coming_soon": "Coming soon."
+    "coming_soon": "Coming soon.",
+    "loading": "Loading…",
+    "retry": "Try again"
   },
   "errors": {
     "invalid_credentials": "That username and password don't match.",
