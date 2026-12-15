@@ -1,0 +1,150 @@
+import {
+  type APIRequestContext,
+  expect,
+  type Page,
+  test,
+} from "@playwright/test";
+import { checkA11y } from "./support/axe";
+import { type Owner, serveFreshBinary } from "./support/server";
+import { completeSetup } from "./support/setup";
+
+const wtrain = serveFreshBinary();
+
+// The tests share the file's owner, whose setup may run only once.
+let ready: Promise<Owner> | undefined;
+async function logIn(page: Page, request: APIRequestContext) {
+  ready ??= completeSetup(request, wtrain().owner);
+  const login = await page.request.post("api/v1/auth/login", {
+    data: await ready,
+  });
+  expect(login.status(), "log in").toBe(200);
+}
+
+function theme(page: Page) {
+  return page.locator("html");
+}
+
+test("the navigation is a bottom bar on a phone and a side bar on a desktop", async ({
+  page,
+  request,
+}) => {
+  await logIn(page, request);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("./");
+  const nav = page.getByRole("navigation", { name: "Main" });
+  await expect(nav.getByRole("link")).toHaveText([
+    "Today",
+    "History",
+    "Exercises",
+    "Settings",
+  ]);
+  await expect(nav.getByRole("link", { name: "Today" })).toHaveAttribute(
+    "aria-current",
+    "page",
+  );
+  expect(await nav.boundingBox(), "a bar along the bottom edge").toEqual({
+    x: 0,
+    y: 844 - 64 - 1,
+    width: 390,
+    height: 64 + 1,
+  });
+
+  await page.goto("./settings/security");
+  await expect(
+    nav.getByRole("link", { name: "Settings" }),
+    "Security belongs to Settings",
+  ).toHaveAttribute("aria-current", "page");
+  await expect(nav.locator('[aria-current="page"]')).toHaveCount(1);
+
+  await page.setViewportSize({ width: 1280, height: 800 });
+  expect(await nav.boundingBox(), "a 240 px bar along the left edge").toEqual({
+    x: 0,
+    y: 0,
+    width: 240,
+    height: 800,
+  });
+  await checkA11y(page);
+});
+
+test("a system theme is dark before the app runs and follows the OS live", async ({
+  page,
+}) => {
+  await page.emulateMedia({ colorScheme: "dark" });
+  await page.route("**/assets/*.js", (route) => route.abort());
+  await page.goto("./login");
+  await expect(
+    theme(page),
+    "index.html must set the theme before the app's script loads",
+  ).toHaveAttribute("data-theme", "dark");
+
+  await page.unroute("**/assets/*.js");
+  await page.reload();
+  await expect(page.getByRole("button", { name: "Log in" })).toBeVisible();
+  await page.emulateMedia({ colorScheme: "light" });
+  await expect(
+    theme(page),
+    "a change of the OS preference must switch the theme",
+  ).toHaveAttribute("data-theme", "light");
+});
+
+test("picking Light in Settings stores it and switches at once", async ({
+  page,
+  request,
+}) => {
+  await page.emulateMedia({ colorScheme: "dark" });
+  await logIn(page, request);
+  await page.goto("./settings");
+  await expect(theme(page)).toHaveAttribute("data-theme", "dark");
+
+  await page.getByRole("radio", { name: "Light" }).click();
+  await expect(theme(page)).toHaveAttribute("data-theme", "light");
+  await expect(page.getByRole("status")).toHaveText("Saved.");
+  const profile = await (await page.request.get("api/v1/profile")).json();
+  expect(profile.theme, "the stored theme").toBe("light");
+  await checkA11y(page);
+
+  await page.reload();
+  await expect(
+    theme(page),
+    "the stored choice must outlast a reload",
+  ).toHaveAttribute("data-theme", "light");
+});
+
+test("a route change moves focus to the h1 and announces the title", async ({
+  page,
+  request,
+}) => {
+  await logIn(page, request);
+  await page.goto("./");
+  await page
+    .getByRole("navigation", { name: "Main" })
+    .getByRole("link", { name: "History" })
+    .click();
+
+  await expect(
+    page.getByRole("heading", { level: 1, name: "History" }),
+  ).toBeFocused();
+  await expect(page.locator('[aria-live="polite"]')).toHaveText("History");
+  await expect(page).toHaveTitle("History · WTrain");
+});
+
+test("an unknown path shows Page not found with a way back", async ({
+  page,
+  request,
+}) => {
+  await logIn(page, request);
+  await page.goto("./no/such/page");
+  await expect(
+    page.getByRole("heading", { level: 1, name: "Page not found" }),
+  ).toBeVisible();
+  await expect(
+    page.getByText("There's nothing at this address."),
+  ).toBeVisible();
+  await checkA11y(page);
+
+  await page.getByRole("link", { name: "Go to Today" }).click();
+  await expect(page).toHaveURL(wtrain().url);
+  await expect(
+    page.getByRole("heading", { level: 1, name: "Today" }),
+  ).toBeVisible();
+});
