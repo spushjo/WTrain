@@ -6,7 +6,7 @@ import { useRouter } from "vue-router";
 import { useProfileMutation } from "@/entities/owner";
 import { ChangePasswordForm } from "@/features/change-password";
 import { ProfileFields } from "@/features/edit-profile";
-import { ApiError, type Me, queryKeys } from "@/shared/api";
+import { type Me, messageKeyOf, queryKeys } from "@/shared/api";
 import { AppButton, FormMessage, PageHeader } from "@/shared/ui";
 
 const { t } = useI18n();
@@ -42,9 +42,7 @@ async function finish() {
       setup_completed: true,
     });
   } catch (e) {
-    failure.value = t(
-      e instanceof ApiError ? e.messageKey : "api.error.internal",
-    );
+    failure.value = t(messageKeyOf(e));
     await nextTick();
     message.value?.focus();
     return;

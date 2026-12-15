@@ -6,7 +6,7 @@ import { profileQuery, useProfileMutation } from "@/entities/owner";
 import { ChangePasswordForm } from "@/features/change-password";
 import { ProfileFields } from "@/features/edit-profile";
 import { applyTheme, isTheme, ThemeSwitch } from "@/features/switch-theme";
-import { ApiError, messageKeyOf, type ProfilePatch } from "@/shared/api";
+import { messageKeyOf, type ProfilePatch } from "@/shared/api";
 import {
   AppPanel,
   AppSkeleton,
@@ -44,8 +44,7 @@ async function save(change: ProfilePatch) {
     await patch.mutateAsync(change);
     status.value = { text: t("settings.saved"), error: false };
   } catch (e) {
-    const key = e instanceof ApiError ? e.messageKey : "api.error.internal";
-    status.value = { text: t(key), error: true };
+    status.value = { text: t(messageKeyOf(e)), error: true };
     showStored();
     const stored = profile.data.value?.theme;
     if (change.theme && isTheme(stored)) applyTheme(stored);

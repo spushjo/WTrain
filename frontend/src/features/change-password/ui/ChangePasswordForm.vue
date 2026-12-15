@@ -2,7 +2,11 @@
 import { nextTick, ref, useTemplateRef } from "vue";
 import { useI18n } from "vue-i18n";
 import { z } from "zod";
-import { ApiError, ChangePasswordRequestSchema } from "@/shared/api";
+import {
+  ApiError,
+  ChangePasswordRequestSchema,
+  messageKeyOf,
+} from "@/shared/api";
 import { useForm } from "@/shared/lib";
 import { AppButton, FormField, FormMessage, TextInput } from "@/shared/ui";
 import { changePassword } from "../api/changePassword";
@@ -33,10 +37,7 @@ async function send() {
   } catch (e) {
     if (e instanceof ApiError && e.code === "invalid_credentials")
       errors.value = { current_password: t("change_password.wrong_current") };
-    else
-      failure.value = t(
-        e instanceof ApiError ? e.messageKey : "api.error.internal",
-      );
+    else failure.value = t(messageKeyOf(e));
   }
   if (changed) {
     Object.assign(values, empty);

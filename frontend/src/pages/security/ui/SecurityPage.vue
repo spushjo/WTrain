@@ -4,7 +4,7 @@ import { computed, nextTick, ref, useId, useTemplateRef } from "vue";
 import { useI18n } from "vue-i18n";
 import { useRouter } from "vue-router";
 import { profileQuery } from "@/entities/owner";
-import { ApiError, messageKeyOf, CreateTokenRequestSchema } from "@/shared/api";
+import { CreateTokenRequestSchema, messageKeyOf } from "@/shared/api";
 import { formatShortDate, formatTime, useForm } from "@/shared/lib";
 import {
   AppButton,
@@ -82,9 +82,7 @@ async function act(run: () => Promise<unknown>) {
   try {
     await run();
   } catch (e) {
-    failure.value = t(
-      e instanceof ApiError ? e.messageKey : "api.error.internal",
-    );
+    failure.value = t(messageKeyOf(e));
   }
 }
 
