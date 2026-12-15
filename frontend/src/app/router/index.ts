@@ -1,5 +1,6 @@
 import { createRouter, createWebHistory } from "vue-router";
 import { meQuery } from "@/entities/owner";
+import { ExerciseFormPage } from "@/pages/exercise-form";
 import { ExercisesPage } from "@/pages/exercises";
 import { HistoryPage } from "@/pages/history";
 import { LoginPage } from "@/pages/login";
@@ -36,6 +37,16 @@ export const router = createRouter({
     { path: "/", name: "today", component: TodayPage },
     { path: "/history", name: "history", component: HistoryPage },
     { path: "/exercises", name: "exercises", component: ExercisesPage },
+    {
+      path: "/exercises/new",
+      name: "exercise-new",
+      component: ExerciseFormPage,
+    },
+    {
+      path: "/exercises/:id/edit",
+      name: "exercise-edit",
+      component: ExerciseFormPage,
+    },
     { path: "/settings", name: "settings", component: SettingsPage },
     { path: "/settings/security", name: "security", component: SecurityPage },
     {
