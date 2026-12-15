@@ -5,6 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <base href="/" />
     <title>WTrain</title>
+    <script>
+      // Before first paint, the theme useTheme stored (05, "Themes"), so no flash of the other one.
+      (function () {
+        var theme = localStorage.getItem("wtrain.theme");
+        var dark =
+          theme === "dark" ||
+          (theme !== "light" &&
+            matchMedia("(prefers-color-scheme: dark)").matches);
+        document.documentElement.dataset.theme = dark ? "dark" : "light";
+      })();
+    </script>
   </head>
   <body>
     <div id="app"></div>
