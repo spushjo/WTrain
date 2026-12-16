@@ -34,11 +34,12 @@ const (
 
 // Exercise is the part of an exercise row the metrics read.
 type Exercise struct {
-	ID         string
-	NameKey    string
-	Laterality Laterality
-	Measure    Measure
-	Archived   bool
+	ID          string
+	NameKey     string
+	Laterality  Laterality
+	Measure     Measure
+	DefaultSets int // 1 to 20, the number of sets NS-2 splits its target over
+	Archived    bool
 }
 
 // Set is one set_entry; Reps, DurationMS and LoadG are nil where the row holds NULL.

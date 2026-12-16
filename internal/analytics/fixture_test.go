@@ -27,6 +27,7 @@ func loadFixture(t *testing.T) fixture {
 		} `json:"profile"`
 		Exercises []struct {
 			Key, Name, Laterality, Measure string
+			DefaultSets                    int `json:"default_sets"`
 		} `json:"exercises"`
 		Workouts []struct {
 			ID        string `json:"id"`
@@ -52,6 +53,7 @@ func loadFixture(t *testing.T) fixture {
 		f.keys = append(f.keys, e.Key)
 		f.exercises = append(f.exercises, Exercise{
 			ID: e.Key, NameKey: textkey.Normalize(e.Name), Laterality: Laterality(e.Laterality), Measure: Measure(e.Measure),
+			DefaultSets: e.DefaultSets,
 		})
 	}
 	for _, w := range raw.Workouts {
@@ -113,8 +115,23 @@ type reference struct {
 				Followed    bool   `json:"followed"`
 			} `json:"checks"`
 		} `json:"rotation"`
+		NextSession struct {
+			Exercise      string  `json:"exercise"`
+			DaysSinceLast int     `json:"days_since_last"`
+			LastValue     int64   `json:"last_value"`
+			Total         int64   `json:"total"`
+			PerSet        []int64 `json:"per_set"`
+			Ranking       []struct {
+				Exercise      string `json:"exercise"`
+				DaysSinceLast int    `json:"days_since_last"`
+			} `json:"ranking"`
+		} `json:"next_session"`
 		Dashboard struct {
-			AsOf string `json:"as_of"`
+			AsOf        string `json:"as_of"`
+			NextSession struct {
+				ReasonKey     string            `json:"reason_key"`
+				NotTrainedYet []json.RawMessage `json:"not_trained_yet"`
+			} `json:"next_session"`
 		} `json:"dashboard"`
 	} `json:"analytics"`
 }
@@ -160,6 +177,11 @@ type refExercise struct {
 		Status string `json:"status"`
 	} `json:"plateau_timeline"`
 	PlateauNow string `json:"plateau_now"`
+	NextTarget struct {
+		Total  int64   `json:"total"`
+		PerSet []int64 `json:"per_set"`
+		Reason string  `json:"reason"`
+	} `json:"next_target"`
 }
 
 type refLongGap struct {

@@ -7,7 +7,7 @@ import (
 	"time"
 )
 
-// TestComputeLatency holds every metric over 5 000 workouts under 200 ms (07, "Performance checks").
+// TestComputeLatency holds every metric and the next-session rules over 5 000 workouts under 200 ms (07, "Performance checks").
 // Not built with -race: the detector slows code 2 to 20 times, so test-go holds the budget instead.
 func TestComputeLatency(t *testing.T) {
 	exercises, workouts := SyntheticHistory(5000)
@@ -59,4 +59,7 @@ func computeAll(t *testing.T, exercises []Exercise, workouts []Workout, asOf Dat
 	GapEffect(gaps)
 	Consistency(Weekly(h, asOf), h.Workouts, asOf)
 	Rotation(exercises, h.Workouts)
+	if _, ok := NextSession(h, asOf); !ok {
+		t.Fatal("NS-1 suggests nothing for the synthetic history, so its time means nothing")
+	}
 }

@@ -1,6 +1,7 @@
 package analytics
 
 import (
+	"fmt"
 	"maps"
 	"slices"
 	"strings"
@@ -294,4 +295,54 @@ func TestRotation(t *testing.T) {
 			}
 		}
 	})
+}
+
+func TestNextSession(t *testing.T) {
+	f, ref := loadFixture(t), loadReference(t)
+	t.Run("fixture", func(t *testing.T) {
+		want, wantDash := ref.Analytics.NextSession, ref.Analytics.Dashboard.NextSession
+		got, ok := NextSession(f.history(t), ref.asOf(t))
+		if !ok {
+			t.Fatalf("NS-1 on the fixture suggests nothing, reference suggests %s", want.Exercise)
+		}
+		if got.Exercise.ID != want.Exercise || got.DaysSinceLast != want.DaysSinceLast || got.LastValue != want.LastValue ||
+			got.Total != want.Total || !slices.Equal(got.PerSet, want.PerSet) || string(got.Reason) != wantDash.ReasonKey ||
+			len(got.NotTrainedYet) != len(wantDash.NotTrainedYet) {
+			t.Errorf("next session on the fixture: %s, %d days since, last %d, target %d as %v, %s, not trained yet %v; reference %s, %d, %d, %d as %v, %s, %d not trained yet",
+				got.Exercise.ID, got.DaysSinceLast, got.LastValue, got.Total, got.PerSet, got.Reason, got.NotTrainedYet,
+				want.Exercise, want.DaysSinceLast, want.LastValue, want.Total, want.PerSet, wantDash.ReasonKey, len(wantDash.NotTrainedYet))
+		}
+		var ranking, wantRanking []string
+		for _, r := range got.Ranking {
+			ranking = append(ranking, fmt.Sprintf("%s %d d", r.Exercise.ID, r.DaysSince))
+		}
+		for _, r := range want.Ranking {
+			wantRanking = append(wantRanking, fmt.Sprintf("%s %d d", r.Exercise, r.DaysSinceLast))
+		}
+		if !slices.Equal(ranking, wantRanking) {
+			t.Errorf("NS-1 ranking on the fixture: %v, reference %v", ranking, wantRanking)
+		}
+	})
+}
+
+// TestNextTargetFixture is NS-2 for every exercise as if it were chosen ("Targets each exercise would get").
+func TestNextTargetFixture(t *testing.T) {
+	f, ref := loadFixture(t), loadReference(t)
+	asOf := ref.asOf(t)
+	reasons := map[string]Reason{
+		"last total + 1":                                   ReasonLastPlusOne,
+		"best of the last 3 sessions":                      ReasonBestOfLast3,
+		"re-entry after a long gap: repeat the last total": ReasonReentry,
+	}
+	for i, key := range f.keys {
+		t.Run(key, func(t *testing.T) {
+			points := f.points(t, key)
+			days, _ := DaysSince(points, asOf)
+			got, ok := NextTarget(f.exercises[i], points, days)
+			want := ref.Analytics.Exercises[key].NextTarget
+			if !ok || got.Total != want.Total || !slices.Equal(got.PerSet, want.PerSet) || got.Reason != reasons[want.Reason] {
+				t.Errorf("NS-2 for %s: target %d as %v, %s (defined %v); reference %d as %v, %q", key, got.Total, got.PerSet, got.Reason, ok, want.Total, want.PerSet, want.Reason)
+			}
+		})
+	}
 }
