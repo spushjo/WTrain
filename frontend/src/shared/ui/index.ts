@@ -21,3 +21,4 @@ export type { SelectOption } from "./select-input/SelectInput.vue";
 export { default as AppSkeleton } from "./skeleton/AppSkeleton.vue";
 export { default as ErrorState } from "./error-state/ErrorState.vue";
 export { default as EmptyState } from "./empty-state/EmptyState.vue";
+export { default as AppDialog } from "./dialog/AppDialog.vue";

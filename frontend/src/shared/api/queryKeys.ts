@@ -8,4 +8,7 @@ export const queryKeys = {
   exerciseList: (includeArchived: boolean) =>
     ["exercises", "list", { includeArchived }] as const,
   exercise: (id: string) => ["exercises", "one", id] as const,
+  workouts: ["workouts"] as const,
+  activeWorkout: ["workouts", "active"] as const,
+  workout: (id: string) => ["workouts", "one", id] as const,
 };

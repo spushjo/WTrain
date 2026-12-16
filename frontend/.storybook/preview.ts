@@ -18,11 +18,14 @@ setup((app) => {
   app.use(VueQueryPlugin, { queryClient: new QueryClient() });
 });
 
-// Every story renders once per theme, so one axe run covers light and dark.
+// Every story renders once per theme, so one axe run covers light and dark. A modal hides all
+// but itself, so a dialog story names one theme in parameters.theme and has a story per theme.
 const preview: Preview = {
   decorators: [
-    () => ({
-      template: `<div class="sb-themes">
+    (_, { parameters }) => ({
+      template: parameters.theme
+        ? `<div class="sb-theme" data-theme="${parameters.theme as string}"><story /></div>`
+        : `<div class="sb-themes">
         <div class="sb-theme" data-theme="light"><story /></div>
         <div class="sb-theme" data-theme="dark"><story /></div>
       </div>`,

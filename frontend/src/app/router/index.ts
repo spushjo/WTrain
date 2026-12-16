@@ -3,6 +3,7 @@ import { meQuery } from "@/entities/owner";
 import { ExerciseFormPage } from "@/pages/exercise-form";
 import { ExercisesPage } from "@/pages/exercises";
 import { HistoryPage } from "@/pages/history";
+import { LogPage } from "@/pages/log";
 import { LoginPage } from "@/pages/login";
 import { NotFoundPage } from "@/pages/not-found";
 import { SecurityPage } from "@/pages/security";
@@ -35,6 +36,12 @@ export const router = createRouter({
       meta: { focused: true },
     },
     { path: "/", name: "today", component: TodayPage },
+    {
+      path: "/workouts/:id/log",
+      name: "log",
+      component: LogPage,
+      meta: { focused: true },
+    },
     { path: "/history", name: "history", component: HistoryPage },
     { path: "/exercises", name: "exercises", component: ExercisesPage },
     {

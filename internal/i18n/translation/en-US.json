@@ -117,7 +117,21 @@
     "finish": "Start using WTrain"
   },
   "today": {
-    "title": "Today"
+    "title": "Today",
+    "pick_title": "Pick an exercise to start",
+    "start": "Start {name}",
+    "choose_another": "Choose another",
+    "active_title": "Workout in progress",
+    "active_meta": "Started {time} · {exercises}",
+    "resume": "Resume",
+    "no_exercises": "Add an exercise to start logging."
+  },
+  "pick_exercise": {
+    "title": "Choose an exercise",
+    "cancel": "Cancel"
+  },
+  "log": {
+    "title": "Workout"
   },
   "theme": {
     "legend": "Theme",
