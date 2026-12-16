@@ -154,6 +154,9 @@ First run. When `first_run.has_workouts` is false the hero and the analytics pan
 | Resume title | Workout in progress | `today.active_title` |
 | Resume meta | Started {time} · {exercises} | `today.active_meta` |
 | Resume button | Resume | `today.resume` |
+| Hero without a suggestion | Pick an exercise to start | `today.pick_title` |
+| Hero without exercises | Add an exercise to start logging. · New exercise | `today.no_exercises`, `exercises.new` |
+| Exercise picker | Choose an exercise · Cancel | `pick_exercise.title`, `pick_exercise.cancel` |
 | Since title | Since last trained | `today.since_title` |
 | Since row | Last: {date}, {value} reps | `today.since_last` |
 | Not trained | Not trained yet | `today.not_trained` |
@@ -180,6 +183,7 @@ Offline. When `navigator.onLine` is false or the last request failed with a netw
 
 | Element | Copy | Key |
 | --- | --- | --- |
+| Eyebrow before the prefill (F-015) | Workout | `log.title` |
 | Eyebrow | Workout · target {total} reps | `log.eyebrow` |
 | Finish | Finish | `log.finish` |
 | Set status | Saved · Waiting to sync · Now · Not saved | `log.status_saved`, `log.status_pending`, `log.status_now`, `log.status_failed` |

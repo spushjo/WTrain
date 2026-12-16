@@ -150,8 +150,7 @@ Workouts, workout exercises and sets are created and replaced with `PUT /…/{id
 | GET | `/api/v1/workouts/active` | read | none | `200 {workout: Workout \| null}`: the newest workout with `ended_at = null` started in the last 12 hours | 401, 403 | F-015 |
 | PUT | `/api/v1/workouts/{id}` | write | `WorkoutPut` | `201 Workout` or `200 Workout` | 400, 401, 403, 404 | F-015 |
 | GET | `/api/v1/workouts/{id}` | read | none | `200 Workout` | 401, 403, 404 | F-015 |
-| PATCH | `/api/v1/workouts/{id}` | write | `ActiveWorkout` | `workout` (`Workout`, or null when no workout is active) |
-| `WorkoutPatch` | `200 Workout` | 400, 401, 403, 404 | F-019 |
+| PATCH | `/api/v1/workouts/{id}` | write | `WorkoutPatch` | `200 Workout` | 400, 401, 403, 404 | F-019 |
 | DELETE | `/api/v1/workouts/{id}` | write | none | `204` (cascades to its exercises and sets) | 401, 403, 404 | F-019 |
 | GET | `/api/v1/workouts/{id}/summary` | read | none | `200 WorkoutSummaryReport` (M-10 per exercise) | 401, 403, 404 | F-045 |
 
@@ -210,6 +209,7 @@ Each shape is a Go struct in `internal/web/apitypes` with `json` and `example` t
 | `ExercisePatch` | optional `name`, `laterality`, `measure`, `load_mode`, `default_sets`, `default_rest_s`, `archived` |
 | `Prefill` | `source` (`last_session`, `target` or `defaults`), `last` (`{workout_id, started_at, sets: SetEntry[]}` or null), `sets` (array of `{position, reps, duration_ms, load_g, side}` to prefill), `rest_target_s`, `target` (`NextSession` for this exercise or null) |
 | `WorkoutPut` | `started_at`, `time_zone`, optional `ended_at`, `bodyweight_g`, `notes` |
+| `ActiveWorkout` | `workout` (`Workout`, or null when no workout is active) |
 | `WorkoutPatch` | optional `started_at`, `ended_at`, `bodyweight_g`, `notes` |
 | `Workout` | `id`, `started_at`, `time_zone`, `local_date`, `ended_at`, `bodyweight_g`, `notes`, `exercises` (`WorkoutExercise[]` in position order), `created_at`, `updated_at` |
 | `WorkoutSummary` | `id`, `started_at`, `time_zone`, `local_date`, `ended_at`, `exercises` (array of `{exercise_id, name, session_value, work_sets}`, `work_sets` being the number of work sets) |
