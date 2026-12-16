@@ -1,3 +1,5 @@
+//go:build !race
+
 package analytics
 
 import (
@@ -5,8 +7,8 @@ import (
 	"time"
 )
 
-// TestComputeLatency holds every metric over 5 000 workouts under 200 ms (03-analytics.md, NS-2,
-// "Latency target"; 07-testing-strategy.md, "Performance checks").
+// TestComputeLatency holds every metric over 5 000 workouts under 200 ms (07, "Performance checks").
+// Not built with -race: the detector slows code 2 to 20 times, so test-go holds the budget instead.
 func TestComputeLatency(t *testing.T) {
 	exercises, workouts := SyntheticHistory(5000)
 	asOf, err := LocalDate(workouts[len(workouts)-1].StartedAtMS, "Europe/Istanbul")
