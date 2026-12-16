@@ -134,7 +134,22 @@
     "cancel": "Cancel"
   },
   "log": {
-    "title": "Workout"
+    "title": "Workout",
+    "sets": "Sets",
+    "set_index": "Set {n}",
+    "status_saved": "Saved",
+    "status_pending": "Waiting to sync",
+    "status_now": "Now",
+    "stepper_label": "Set {n} reps",
+    "reps_unit": "reps",
+    "reps_value": "0 reps | 1 rep | {n} reps",
+    "decrement": "One rep fewer",
+    "increment": "One rep more",
+    "rir_legend": "Reps left in the tank (optional)",
+    "rir_skip": "Skip",
+    "rir_most": "4+",
+    "log_set": "Log set {n} · {value} reps",
+    "saved": "Set {n} saved"
   },
   "theme": {
     "legend": "Theme",

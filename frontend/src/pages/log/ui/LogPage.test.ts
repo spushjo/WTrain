@@ -1,0 +1,242 @@
+import "@testing-library/jest-dom/vitest";
+import { QueryClient, VueQueryPlugin } from "@tanstack/vue-query";
+import { cleanup, render, screen, waitFor, within } from "@testing-library/vue";
+import userEvent from "@testing-library/user-event";
+import { http, HttpResponse } from "msw";
+import { setupServer } from "msw/node";
+import { createPinia } from "pinia";
+import {
+  afterAll,
+  afterEach,
+  beforeAll,
+  beforeEach,
+  describe,
+  expect,
+  it,
+  vi,
+} from "vitest";
+import { createMemoryHistory, createRouter } from "vue-router";
+import type { Exercise, SetEntry, Workout } from "@/shared/api";
+import { i18n } from "@/shared/i18n";
+import LogPage from "./LogPage.vue";
+
+const server = setupServer();
+beforeAll(() => server.listen({ onUnhandledFrame: "error" }));
+beforeEach(() => {
+  vi.useFakeTimers({ toFake: ["Date"] });
+  vi.setSystemTime(new Date("2026-12-13T08:24:10.000Z"));
+});
+afterEach(() => {
+  vi.useRealTimers();
+  server.resetHandlers();
+  cleanup();
+});
+afterAll(() => server.close());
+
+const pullUp: Exercise = {
+  id: "019a0f3f-0000-7000-8000-000000000001",
+  name: "Pull-up",
+  laterality: "bilateral",
+  measure: "reps",
+  load_mode: "bodyweight",
+  default_sets: 5,
+  default_rest_s: 120,
+  archived: false,
+  session_count: 0,
+  last_trained_local_date: null,
+  created_at: "2026-12-13T08:20:00.000Z",
+  updated_at: "2026-12-13T08:20:00.000Z",
+};
+
+const entryId = "019a0f41-0000-7000-8000-000000000001";
+
+function startedWorkout(): Workout {
+  return {
+    id: "019a0f40-0000-7000-8000-000000000001",
+    started_at: "2026-12-13T08:20:00.000Z",
+    time_zone: "Europe/Istanbul",
+    local_date: "2026-12-13",
+    ended_at: null,
+    bodyweight_g: null,
+    notes: "",
+    exercises: [
+      {
+        id: entryId,
+        workout_id: "019a0f40-0000-7000-8000-000000000001",
+        exercise_id: pullUp.id,
+        exercise_name: "Pull-up",
+        position: 0,
+        rest_target_s: null,
+        notes: "",
+        sets: [],
+        session_value: null,
+      },
+    ],
+    created_at: "2026-12-13T08:20:00.000Z",
+    updated_at: "2026-12-13T08:20:00.000Z",
+  };
+}
+
+type Put = { id: string; body: Record<string, unknown>; status: number };
+
+// A server that keeps the sets it is sent, as 04 specifies PUT /sets/{id}: 201 creates, 200 replaces.
+function serve(): Put[] {
+  const workout = startedWorkout();
+  const sets = workout.exercises[0]!.sets;
+  const puts: Put[] = [];
+  server.use(
+    http.get("*/api/v1/workouts/:id", () => HttpResponse.json(workout)),
+    http.get("*/api/v1/exercises/:id", () => HttpResponse.json(pullUp)),
+    http.put("*/api/v1/sets/:id", async ({ request, params }) => {
+      const body = (await request.json()) as Omit<
+        SetEntry,
+        "id" | "created_at" | "updated_at"
+      >;
+      const id = String(params.id);
+      const stored: SetEntry = {
+        ...body,
+        id,
+        created_at: "2026-12-13T08:24:10.000Z",
+        updated_at: "2026-12-13T08:24:10.000Z",
+      };
+      const at = sets.findIndex((s) => s.id === id);
+      const status = at < 0 ? 201 : 200;
+      if (at < 0) sets.push(stored);
+      else sets[at] = stored;
+      puts.push({ id, body, status });
+      return HttpResponse.json(stored, { status });
+    }),
+  );
+  return puts;
+}
+
+async function renderLog() {
+  const router = createRouter({
+    history: createMemoryHistory(),
+    routes: [{ path: "/workouts/:id/log", name: "log", component: LogPage }],
+  });
+  await router.push("/workouts/019a0f40-0000-7000-8000-000000000001/log");
+  render(LogPage, {
+    global: {
+      plugins: [
+        i18n,
+        router,
+        createPinia(),
+        [VueQueryPlugin, { queryClient: new QueryClient() }],
+      ],
+    },
+  });
+}
+
+const uuid =
+  /^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
+
+function rows(): HTMLElement[] {
+  return within(screen.getByRole("list", { name: "Sets" })).getAllByRole(
+    "listitem",
+  );
+}
+
+// The stepper at 8, as F-016's prefill will set it; until then the owner types it.
+async function stepperAt8(user: ReturnType<typeof userEvent.setup>) {
+  await user.click(
+    await screen.findByRole("spinbutton", { name: "Set 1 reps" }),
+  );
+  await user.keyboard("8");
+}
+
+describe("LogPage", () => {
+  it("logs the current set in one tap", async () => {
+    const puts = serve();
+    const user = userEvent.setup();
+    await renderLog();
+    await screen.findByRole("list", { name: "Sets" });
+    expect(rows(), "the five planned sets of the exercise").toHaveLength(5);
+    expect(rows()[0], "set 1 is current").toHaveTextContent("Set 1Now");
+    await stepperAt8(user);
+
+    await user.click(
+      screen.getByRole("button", { name: "Log set 1 · 8 reps" }),
+    );
+    await waitFor(() => expect(puts).toHaveLength(1));
+    expect(puts[0]!.id, "the client chooses a UUIDv7 id").toMatch(uuid);
+    expect(puts[0]!.body).toEqual({
+      workout_exercise_id: entryId,
+      position: 0,
+      kind: "work",
+      reps: 8,
+      duration_ms: null,
+      load_g: null,
+      side: "none",
+      rir: null,
+      completed_at: "2026-12-13T08:24:10.000Z",
+    });
+    expect(puts[0]!.status).toBe(201);
+    await waitFor(() =>
+      expect(rows()[0], "set 1 shows its value and Saved").toHaveTextContent(
+        "Set 18repsSaved",
+      ),
+    );
+    expect(rows()[1], "set 2 becomes current").toHaveTextContent("Set 2Now");
+    expect(
+      screen.getByRole("spinbutton", { name: "Set 2 reps" }),
+      "set 2 starts at the value just logged",
+    ).toHaveAttribute("aria-valuenow", "8");
+  });
+
+  it("saves 6 after minus twice, in three interactions", async () => {
+    const puts = serve();
+    const user = userEvent.setup();
+    await renderLog();
+    await stepperAt8(user);
+    await user.click(
+      screen.getByRole("button", { name: "Log set 1 · 8 reps" }),
+    );
+    await screen.findByRole("spinbutton", { name: "Set 2 reps" });
+
+    await user.click(screen.getByRole("button", { name: "One rep fewer" }));
+    await user.click(screen.getByRole("button", { name: "One rep fewer" }));
+    await user.click(
+      screen.getByRole("button", { name: "Log set 2 · 6 reps" }),
+    );
+    await waitFor(() => expect(puts).toHaveLength(2));
+    expect(puts[1]!.body).toMatchObject({ position: 1, reps: 6, rir: null });
+  });
+
+  it("corrects a logged set under the same id", async () => {
+    const puts = serve();
+    const user = userEvent.setup();
+    await renderLog();
+    await stepperAt8(user);
+    await user.click(
+      screen.getByRole("button", { name: "Log set 1 · 8 reps" }),
+    );
+    await screen.findByRole("spinbutton", { name: "Set 2 reps" });
+
+    await user.click(screen.getByRole("button", { name: /^Set 1/ }));
+    const stepper = screen.getByRole("spinbutton", { name: "Set 1 reps" });
+    expect(stepper, "the logged value opens in the stepper").toHaveAttribute(
+      "aria-valuenow",
+      "8",
+    );
+    await user.click(screen.getByRole("button", { name: "One rep more" }));
+    await user.click(screen.getByRole("radio", { name: "2" }));
+    await user.click(
+      screen.getByRole("button", { name: "Log set 1 · 9 reps" }),
+    );
+    await waitFor(() => expect(puts).toHaveLength(2));
+    expect(puts[1]!.id, "a correction sends the same id").toBe(puts[0]!.id);
+    expect(puts[1]!.body).toMatchObject({
+      position: 0,
+      reps: 9,
+      rir: 2,
+      completed_at: "2026-12-13T08:24:10.000Z",
+    });
+    expect(puts[1]!.status).toBe(200);
+    await waitFor(() => expect(rows()[0]).toHaveTextContent("Set 19repsSaved"));
+    expect(
+      screen.getByRole("spinbutton", { name: "Set 2 reps" }),
+      "after a correction the next set is current again",
+    ).toBeInTheDocument();
+  });
+});
