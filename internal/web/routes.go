@@ -137,6 +137,12 @@ func Routes(o Options) []Route {
 			Summary: "Rename, change the defaults of, archive or unarchive an exercise",
 		},
 		{
+			Method: http.MethodGet, Path: "/api/v1/exercises/{id}/prefill", Scope: ScopeRead,
+			Handler:  controller.GetPrefill(o.Workouts),
+			Response: apitypes.Prefill{},
+			Summary:  "The next sets of an exercise to fill in: its target, a repeat after a long gap, or its defaults",
+		},
+		{
 			Method: http.MethodGet, Path: "/api/v1/workouts/active", Scope: ScopeRead,
 			Handler:  controller.ActiveWorkout(o.Workouts),
 			Response: apitypes.ActiveWorkout{},

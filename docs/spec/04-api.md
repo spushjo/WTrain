@@ -138,7 +138,7 @@ Workouts, workout exercises and sets are created and replaced with `PUT /…/{id
 | POST | `/api/v1/exercises` | write | `ExerciseCreate` | `201 Exercise` | 400, 401, 403, 409 | F-012 |
 | GET | `/api/v1/exercises/{id}` | read | none | `200 Exercise` | 401, 403, 404 | F-012 |
 | PATCH | `/api/v1/exercises/{id}` | write | `ExercisePatch` | `200 Exercise` | 400, 401, 403, 404, 409 | F-012 |
-| GET | `/api/v1/exercises/{id}/prefill` | read | query `as_of` | `200 Prefill` | 401, 403, 404 | F-016 |
+| GET | `/api/v1/exercises/{id}/prefill` | read | query `as_of` | `200 Prefill` | 400 (`as_of` not an instant), 401, 403, 404 | F-016 |
 
 `PATCH` may change `laterality` and `measure` only while the exercise has no sets (`409 conflict` otherwise, because it would change the meaning of history). Renaming onto the `name_key` of another exercise of the owner is `409 conflict` (I-04). There is no delete endpoint for exercises: an exercise is archived instead (I-09).
 
