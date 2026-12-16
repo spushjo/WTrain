@@ -12,7 +12,7 @@
     "lint": "eslint . && steiger ./src",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "e2e": "playwright test --project=desktop",
+    "e2e": "playwright test --project=desktop --project=mobile",
     "a11y": "playwright test --project=a11y",
     "prepare": "cd .. && husky frontend/.husky",
     "test": "vitest run",
