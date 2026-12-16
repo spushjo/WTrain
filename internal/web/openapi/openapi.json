@@ -505,6 +505,111 @@
         }
       }
     },
+    "/api/v1/sets/{id}": {
+      "delete": {
+        "summary": "Remove a logged set",
+        "security": [
+          {
+            "session": []
+          },
+          {
+            "bearer": [
+              "write"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "default": {
+            "description": "Error envelope",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "summary": "Log a set under the client's id (201), or repeat or correct it (200)",
+        "security": [
+          {
+            "session": []
+          },
+          {
+            "bearer": [
+              "write"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SetPut"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SetEntry"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SetEntry"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error envelope",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/tokens": {
       "get": {
         "summary": "The owner's API tokens, revoked ones included, newest first",
@@ -1726,6 +1831,91 @@
           "completed_at",
           "created_at",
           "updated_at"
+        ]
+      },
+      "SetPut": {
+        "type": "object",
+        "properties": {
+          "completed_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "examples": [
+              "2026-12-13T06:24:10.000Z"
+            ]
+          },
+          "duration_ms": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "examples": [
+              45000
+            ]
+          },
+          "kind": {
+            "type": "string",
+            "examples": [
+              "work"
+            ]
+          },
+          "load_g": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "examples": [
+              10000
+            ]
+          },
+          "position": {
+            "type": "integer",
+            "examples": [
+              0
+            ]
+          },
+          "reps": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "examples": [
+              8
+            ]
+          },
+          "rir": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "examples": [
+              2
+            ]
+          },
+          "side": {
+            "type": "string",
+            "examples": [
+              "none"
+            ]
+          },
+          "workout_exercise_id": {
+            "type": "string",
+            "examples": [
+              "019a0f41-0000-7000-8000-000000000001"
+            ]
+          }
+        },
+        "required": [
+          "workout_exercise_id",
+          "position",
+          "kind",
+          "reps",
+          "duration_ms",
+          "load_g",
+          "side",
+          "rir",
+          "completed_at"
         ]
       },
       "Workout": {

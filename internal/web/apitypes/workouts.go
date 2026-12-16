@@ -2,6 +2,7 @@ package apitypes
 
 import (
 	"math"
+	"slices"
 	"strconv"
 	"unicode/utf8"
 
@@ -58,7 +59,20 @@ type WorkoutExercise struct {
 	SessionValue *int64     `json:"session_value" example:"40"`
 }
 
-// SetEntry is one performed set (01-domain-model.md, "set_entry"); F-017 writes them.
+// SetPut is the body of PUT /api/v1/sets/{id}; every key is sent, null where the dictionary allows it.
+type SetPut struct {
+	WorkoutExerciseID string  `json:"workout_exercise_id" example:"019a0f41-0000-7000-8000-000000000001"`
+	Position          int     `json:"position" example:"0"`
+	Kind              string  `json:"kind" example:"work"`
+	Reps              *int    `json:"reps" example:"8"`
+	DurationMs        *int64  `json:"duration_ms" example:"45000"`
+	LoadG             *int64  `json:"load_g" example:"10000"`
+	Side              string  `json:"side" example:"none"`
+	Rir               *int    `json:"rir" example:"2"`
+	CompletedAt       *string `json:"completed_at" example:"2026-12-13T06:24:10.000Z"`
+}
+
+// SetEntry is one performed set (01-domain-model.md, "set_entry").
 type SetEntry struct {
 	ID                string  `json:"id" example:"019a0f42-0000-7000-8000-000000000001"`
 	WorkoutExerciseID string  `json:"workout_exercise_id" example:"019a0f41-0000-7000-8000-000000000001"`
@@ -74,11 +88,15 @@ type SetEntry struct {
 	UpdatedAt         string  `json:"updated_at" example:"2026-12-13T06:24:10.000Z"`
 }
 
-// The dictionary's limits (01-domain-model.md, "workout" and "workout_exercise").
+// The dictionary's limits (01-domain-model.md, "workout", "workout_exercise" and "set_entry").
 const (
 	minBodyweightG, maxBodyweightG = 20_000, 400_000
 	workoutNotesMaxLength          = 2000
 	entryNotesMaxLength            = 1000
+	maxReps                        = 1000
+	maxDurationMs                  = 86_400_000
+	maxLoadG                       = 1_000_000
+	maxRir                         = 10
 )
 
 // IsClientID reports whether id is a UUID in canonical lower-case form, as clients must send it (ADR-0008).
@@ -134,6 +152,36 @@ func (r WorkoutExercisePut) Validate() []FieldError {
 	return f
 }
 
+// Validate checks the set against 01-domain-model.md; the service checks it against its exercise (I-05 to
+// I-08) and that its workout exercise is the owner's (I-02).
+func (r SetPut) Validate() []FieldError {
+	var f fieldErrors
+	if r.CompletedAt != nil {
+		if _, err := ParseInstant(*r.CompletedAt); err != nil {
+			f.add("completed_at", "invalid_format", map[string]string{})
+		}
+	}
+	if r.DurationMs != nil && (*r.DurationMs < 0 || *r.DurationMs > maxDurationMs) {
+		f.outOfRange("duration_ms", 0, maxDurationMs)
+	}
+	f.oneOf("kind", r.Kind, "work", "warmup")
+	if r.LoadG != nil && (*r.LoadG < 0 || *r.LoadG > maxLoadG) {
+		f.outOfRange("load_g", 0, maxLoadG)
+	}
+	if r.Position < 0 {
+		f.outOfRange("position", 0, math.MaxInt32)
+	}
+	if r.Reps != nil && (*r.Reps < 0 || *r.Reps > maxReps) {
+		f.outOfRange("reps", 0, maxReps)
+	}
+	if r.Rir != nil && (*r.Rir < 0 || *r.Rir > maxRir) {
+		f.outOfRange("rir", 0, maxRir)
+	}
+	f.oneOf("side", r.Side, "none", "each", "left", "right")
+	f.id("workout_exercise_id", r.WorkoutExerciseID)
+	return f
+}
+
 // fieldErrors collects field errors; callers add them in field name order (04-api.md, "Error envelope").
 type fieldErrors []FieldError
 
@@ -148,6 +196,15 @@ func (f *fieldErrors) outOfRange(field string, lo, hi int) {
 func (f *fieldErrors) maxLength(field string, v *string, hi int) {
 	if v != nil && utf8.RuneCountInString(*v) > hi {
 		f.add(field, "too_long", map[string]string{"max": strconv.Itoa(hi)})
+	}
+}
+
+func (f *fieldErrors) oneOf(field, v string, values ...string) {
+	switch {
+	case v == "":
+		f.add(field, "required", map[string]string{})
+	case !slices.Contains(values, v):
+		f.add(field, "invalid_format", map[string]string{})
 	}
 }
 

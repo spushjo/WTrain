@@ -198,3 +198,15 @@ export const WorkoutExercisePutSchema = z.object({
   rest_target_s: z.int().optional(),
   notes: z.string().max(1000).optional(),
 });
+
+export const SetPutSchema = z.object({
+  workout_exercise_id: z.string(),
+  position: z.int(),
+  kind: z.string(),
+  reps: z.int().nullable(),
+  duration_ms: z.int().nullable(),
+  load_g: z.int().nullable(),
+  side: z.string(),
+  rir: z.int().nullable(),
+  completed_at: z.string().nullable(),
+});

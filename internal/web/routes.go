@@ -165,5 +165,16 @@ func Routes(o Options) []Route {
 			Handler: controller.DeleteWorkoutExercise(o.Workouts),
 			Summary: "Remove an exercise added to a workout by mistake, with its sets",
 		},
+		{
+			Method: http.MethodPut, Path: "/api/v1/sets/{id}", Scope: ScopeWrite, Status: http.StatusCreated,
+			Handler: controller.PutSet(o.Workouts),
+			Request: apitypes.SetPut{}, Response: apitypes.SetEntry{},
+			Summary: "Log a set under the client's id (201), or repeat or correct it (200)",
+		},
+		{
+			Method: http.MethodDelete, Path: "/api/v1/sets/{id}", Scope: ScopeWrite, Status: http.StatusNoContent,
+			Handler: controller.DeleteSet(o.Workouts),
+			Summary: "Remove a logged set",
+		},
 	}
 }

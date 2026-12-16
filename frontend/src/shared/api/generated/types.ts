@@ -196,3 +196,15 @@ export interface WorkoutExercisePut {
   rest_target_s?: number;
   notes?: string;
 }
+
+export interface SetPut {
+  workout_exercise_id: string;
+  position: number;
+  kind: string;
+  reps: number | null;
+  duration_ms: number | null;
+  load_g: number | null;
+  side: string;
+  rir: number | null;
+  completed_at: string | null;
+}

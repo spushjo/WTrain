@@ -34,6 +34,9 @@ type ExercisePut struct {
 	Notes       string
 }
 
+// Set is a stored set.
+type Set = model.SetEntry
+
 // SetPut is a set's writable fields as a PUT replaces them.
 type SetPut struct {
 	WorkoutExerciseID string
@@ -53,8 +56,8 @@ type Entry struct {
 	ExerciseName string
 	Laterality   string
 	Measure      string
-	Sets         []model.SetEntry `gorm:"-"`
-	SessionValue *int64           `gorm:"-"`
+	Sets         []Set  `gorm:"-"`
+	SessionValue *int64 `gorm:"-"`
 }
 
 // Detail is a workout with its local date and its exercises in position order.
