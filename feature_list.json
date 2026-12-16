@@ -987,7 +987,7 @@
         "docs/spec/07-testing-strategy.md#fixtures",
         "docs/adr/0012-analytics-computed-on-read-with-a-reference-oracle.md"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "F-044",
