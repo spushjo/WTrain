@@ -10,6 +10,7 @@ import (
 	"github.com/spushjo/wtrain/internal/service/authsvc"
 	"github.com/spushjo/wtrain/internal/service/exercisesvc"
 	"github.com/spushjo/wtrain/internal/service/tokensvc"
+	"github.com/spushjo/wtrain/internal/service/workoutsvc"
 	"github.com/spushjo/wtrain/internal/web/apierr"
 )
 
@@ -81,6 +82,32 @@ func TestUserScoping(t *testing.T) {
 		}
 		if got, err := exercises.Get(ctx, owner, created.ID); err != nil || got.ArchivedAtMs != nil {
 			t.Errorf("the owner's exercise is %+v (err %v) after another user's patch, want it unarchived", got, err)
+		}
+	})
+
+	t.Run("workoutsvc/other_users_row_is_not_found", func(t *testing.T) {
+		db := dbtest.InitDB(t)
+		owner, other := dbtest.CreateUser(t, db, "owner"), dbtest.CreateUser(t, db, "coach")
+		pullUp, err := exercisesvc.New(db, now).Create(ctx, owner, exercisesvc.Create{Name: "Pull-up", Laterality: "bilateral", Measure: "reps", LoadMode: "bodyweight"})
+		if err != nil {
+			t.Fatalf("create exercise: %v", err)
+		}
+		workouts := workoutsvc.New(db, now)
+		const workoutID, entryID = "019a0f40-0000-7000-8000-000000000001", "019a0f41-0000-7000-8000-000000000001"
+		if _, _, err := workouts.PutWorkout(ctx, owner, workoutID, workoutsvc.Put{StartedAtMs: now().UnixMilli(), TimeZone: "UTC"}); err != nil {
+			t.Fatalf("put workout: %v", err)
+		}
+		if _, _, err := workouts.PutExercise(ctx, owner, entryID, workoutsvc.ExercisePut{WorkoutID: workoutID, ExerciseID: pullUp.ID}); err != nil {
+			t.Fatalf("put workout exercise: %v", err)
+		}
+		_, err = workouts.Get(ctx, other, workoutID)
+		wantNotFound(t, err, "reading the owner's workout as another user")
+		wantNotFound(t, workouts.DeleteExercise(ctx, other, entryID), "deleting the owner's workout exercise as another user")
+		if active, err := workouts.Active(ctx, other); err != nil || active != nil {
+			t.Errorf("another user's active workout is %v (err %v), want none of the owner's", active, err)
+		}
+		if w, err := workouts.Get(ctx, owner, workoutID); err != nil || len(w.Exercises) != 1 {
+			t.Errorf("the owner's workout has %d exercises (err %v) after another user's delete, want 1", len(w.Exercises), err)
 		}
 	})
 }
