@@ -12,7 +12,7 @@ func SyntheticHistory(n int) ([]Exercise, []Workout) {
 	rng := rand.New(rand.NewPCG(40, 5000))
 	exercises := make([]Exercise, 12)
 	for i := range exercises {
-		exercises[i] = Exercise{ID: fmt.Sprintf("exercise-%02d", i), NameKey: fmt.Sprintf("exercise %02d", i), Laterality: Bilateral, Measure: MeasureReps}
+		exercises[i] = Exercise{ID: fmt.Sprintf("exercise-%02d", i), NameKey: fmt.Sprintf("exercise %02d", i), Laterality: Bilateral, Measure: MeasureReps, DefaultSets: 5}
 		switch i % 6 {
 		case 4:
 			exercises[i].Laterality = Unilateral
