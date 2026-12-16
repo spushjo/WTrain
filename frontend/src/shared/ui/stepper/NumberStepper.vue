@@ -27,9 +27,36 @@ const props = withDefaults(
 );
 const model = defineModel<number>({ required: true });
 const labelId = useId();
+// Digits typed in a row build one number; focus or any other key starts a new one.
+let typing = false;
+
+function set(value: number): void {
+  model.value = Math.min(props.max, Math.max(props.min, value));
+}
 
 function change(by: number): void {
-  model.value = Math.min(props.max, Math.max(props.min, model.value + by));
+  set(model.value + by);
+}
+
+// The spinbutton keys of 05, "Accessibility": arrows one step, Page keys five, Home and End the bounds.
+function onKey(event: KeyboardEvent): void {
+  const keys: Record<string, () => void> = {
+    ArrowUp: () => change(props.step),
+    ArrowDown: () => change(-props.step),
+    PageUp: () => change(5 * props.step),
+    PageDown: () => change(-5 * props.step),
+    Home: () => set(props.min),
+    End: () => set(props.max),
+    Backspace: () => set(Math.floor(model.value / 10)),
+  };
+  if (/^\d$/.test(event.key)) {
+    set((typing ? model.value * 10 : 0) + Number(event.key));
+    typing = true;
+  } else if (keys[event.key]) {
+    keys[event.key]!();
+    typing = event.key === "Backspace";
+  } else return;
+  event.preventDefault();
 }
 </script>
 
@@ -57,6 +84,8 @@ function change(by: number): void {
         :aria-valuemin="min"
         :aria-valuemax="max"
         :aria-valuetext="valueText"
+        @focus="typing = false"
+        @keydown="onKey"
         >{{ display ?? model
         }}<span class="stepper__unit">{{ unit }}</span></output
       >
