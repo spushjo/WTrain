@@ -1062,7 +1062,7 @@
         "docs/spec/01-domain-model.md#exercise",
         "docs/spec/assumptions.md"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "F-015",
