@@ -1,13 +1,13 @@
 import { expect, type Request, test } from "@playwright/test";
 import { checkA11y } from "./support/axe";
-import { seedHistory } from "./support/seed";
+import { nextSession, seedHistory } from "./support/seed";
 import { serveFreshBinary } from "./support/server";
 import { completeSetup } from "./support/setup";
 
 const wtrain = serveFreshBinary();
 
-// 07's journey up to what F-017 builds; F-016 prefills the stepper, F-018 adds the rest timer and
-// F-019 the finish and summary.
+// 07's journey up to what F-016 and F-017 build; F-018 adds the rest timer and F-019 the finish
+// and summary.
 test("log sets in one tap and correct one", async ({ page, request }) => {
   const owner = await completeSetup(request, wtrain().owner);
   await seedHistory(page, owner);
@@ -25,36 +25,56 @@ test("log sets in one tap and correct one", async ({ page, request }) => {
     page.getByRole("heading", { level: 1, name: "Pull-up" }),
   ).toBeVisible();
   const sets = page.getByRole("list", { name: "Sets" });
-  await expect(sets.getByRole("listitem"), "the five planned sets").toHaveCount(
-    5,
-  );
-  await checkA11y(page);
-
-  // Until F-016 prefills it, the owner types the target into the stepper.
-  await page.getByRole("spinbutton", { name: "Set 1 reps" }).click();
-  await page.keyboard.type("8");
-  await page.getByRole("button", { name: "Log set 1 · 8 reps" }).click();
-  await expect(sets.getByRole("listitem").nth(0)).toHaveText(
-    /Set 1\s*8\s*reps\s*Saved/,
-  );
-  await expect(sets.getByRole("listitem").nth(1)).toHaveText(/Set 2\s*Now/);
+  const [first, second, third] = nextSession.per_set;
   await expect(
-    page.getByRole("spinbutton", { name: "Set 2 reps" }),
-  ).toHaveAttribute("aria-valuenow", "8");
+    sets.getByRole("listitem"),
+    "every planned set with its target from next_session.per_set",
+  ).toHaveText(
+    nextSession.per_set.map(
+      (n, i) =>
+        new RegExp(`^Set ${i + 1}\\s*${n}\\s*reps${i ? "$" : "\\s*Now$"}`),
+    ),
+  );
+  await expect(
+    page.getByText(`Workout · target ${nextSession.total} reps`),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("spinbutton", { name: /^Set 1 reps/ }),
+    "set 1 is prefilled with its target",
+  ).toHaveAttribute("aria-valuenow", String(first));
+  await expect(
+    page.getByText(`Last time ${nextSession.last_value} in total`),
+  ).toBeVisible();
+  await checkA11y(page);
+
+  // One tap logs the prefilled set.
+  await page.getByRole("button", { name: `Log set 1 · ${first} reps` }).click();
+  await expect(sets.getByRole("listitem").nth(0)).toHaveText(
+    new RegExp(`Set 1\\s*${first}\\s*reps\\s*Saved`),
+  );
+  await expect(sets.getByRole("listitem").nth(1)).toHaveText(/Set 2.*Now/);
+  await expect(
+    page.getByRole("spinbutton", { name: /^Set 2 reps/ }),
+    "set 2 starts at its target",
+  ).toHaveAttribute("aria-valuenow", String(second));
   await checkA11y(page);
 
   await page.getByRole("button", { name: "One rep fewer" }).click();
   await page.getByRole("button", { name: "One rep fewer" }).click();
-  await page.getByRole("button", { name: "Log set 2 · 6 reps" }).click();
+  await page
+    .getByRole("button", { name: `Log set 2 · ${second! - 2} reps` })
+    .click();
   await expect(sets.getByRole("listitem").nth(1)).toHaveText(
-    /Set 2\s*6\s*reps\s*Saved/,
+    new RegExp(`Set 2\\s*${second! - 2}\\s*reps\\s*Saved`),
   );
 
   await sets.getByRole("button", { name: /^Set 1/ }).click();
   await page.getByRole("button", { name: "One rep more" }).click();
-  await page.getByRole("button", { name: "Log set 1 · 9 reps" }).click();
+  await page
+    .getByRole("button", { name: `Log set 1 · ${first! + 1} reps` })
+    .click();
   await expect(sets.getByRole("listitem").nth(0)).toHaveText(
-    /Set 1\s*9\s*reps\s*Saved/,
+    new RegExp(`Set 1\\s*${first! + 1}\\s*reps\\s*Saved`),
   );
 
   expect(puts, "three PUTs, one per tap of the primary button").toHaveLength(3);
@@ -66,24 +86,24 @@ test("log sets in one tap and correct one", async ({ page, request }) => {
   expect(puts[2]!.url()).toBe(puts[0]!.url());
   expect(puts[1]!.postDataJSON()).toMatchObject({
     position: 1,
-    reps: 6,
+    reps: second! - 2,
     rir: null,
     side: "none",
   });
 
   await page.reload();
   await expect(sets.getByRole("listitem").nth(0)).toHaveText(
-    /Set 1\s*9\s*reps\s*Saved/,
+    new RegExp(`Set 1\\s*${first! + 1}\\s*reps\\s*Saved`),
   );
   await expect(sets.getByRole("listitem").nth(1)).toHaveText(
-    /Set 2\s*6\s*reps\s*Saved/,
+    new RegExp(`Set 2\\s*${second! - 2}\\s*reps\\s*Saved`),
   );
   await expect(
     sets.getByRole("listitem").nth(2),
     "a reload keeps the place",
-  ).toHaveText(/Set 3\s*Now/);
+  ).toHaveText(new RegExp(`Set 3\\s*${third}\\s*reps\\s*Now`));
   await expect(
-    page.getByRole("spinbutton", { name: "Set 3 reps" }),
-    "and starts set 3 at the value of set 2",
-  ).toHaveAttribute("aria-valuenow", "6");
+    page.getByRole("spinbutton", { name: /^Set 3 reps/ }),
+    "and starts set 3 at its target: the sets logged today do not move it",
+  ).toHaveAttribute("aria-valuenow", String(third));
 });

@@ -67,3 +67,26 @@ export const AllLogged: Story = {
     ],
   },
 };
+
+// Opened with a prefill: every set not yet logged shows its target, upcoming ones in muted weight.
+export const Prefilled: Story = {
+  args: {
+    rows: [8, 8, 8, 8, 8].map((reps, position) => ({
+      position,
+      reps,
+      status: position === 0 ? "current" : "upcoming",
+    })),
+  },
+  play: async ({ canvasElement }) => {
+    const list = light(canvasElement).getByRole("list", { name: "Sets" });
+    const rows = within(list).getAllByRole("listitem");
+    await expect(rows[0]).toHaveTextContent("Set 18repsNow");
+    await expect(rows[4], "the target of a set to come").toHaveTextContent(
+      "Set 58reps",
+    );
+    await expect(
+      within(list).queryAllByRole("button"),
+      "a target is not a logged set, so it cannot be opened",
+    ).toHaveLength(0);
+  },
+};
