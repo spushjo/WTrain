@@ -13,6 +13,7 @@ import (
 	"github.com/spushjo/wtrain/internal/analytics"
 	"github.com/spushjo/wtrain/internal/database/model"
 	"github.com/spushjo/wtrain/internal/web/apierr"
+	"github.com/spushjo/wtrain/internal/web/apitypes"
 )
 
 // Put is a workout's writable fields as a PUT replaces them.
@@ -33,10 +34,30 @@ type ExercisePut struct {
 	Notes       string
 }
 
-// Entry is a workout exercise with the name of its exercise.
+// Set is a stored set.
+type Set = model.SetEntry
+
+// SetPut is a set's writable fields as a PUT replaces them.
+type SetPut struct {
+	WorkoutExerciseID string
+	Position          int
+	Kind              string
+	Reps              *int
+	DurationMs        *int64
+	LoadG             *int64
+	Side              string
+	Rir               *int
+	CompletedAtMs     *int64
+}
+
+// Entry is a workout exercise with the name of its exercise, its sets and their M-01 value.
 type Entry struct {
 	model.WorkoutExercise
 	ExerciseName string
+	Laterality   string
+	Measure      string
+	Sets         []Set  `gorm:"-"`
+	SessionValue *int64 `gorm:"-"`
 }
 
 // Detail is a workout with its local date and its exercises in position order.
@@ -183,16 +204,9 @@ func (s *Service) Active(ctx context.Context, userID string) (*Detail, error) {
 	return &d, err
 }
 
-// DeleteExercise removes a workout exercise of the user; another user's is not found (I-01).
+// DeleteExercise removes a workout exercise of the user with its sets; another user's is not found (I-01).
 func (s *Service) DeleteExercise(ctx context.Context, userID, id string) error {
-	res := s.db.WithContext(ctx).Where("user_id = ? AND id = ?", userID, id).Delete(&model.WorkoutExercise{})
-	if res.Error != nil {
-		return res.Error
-	}
-	if res.RowsAffected == 0 {
-		return apierr.NotFound
-	}
-	return nil
+	return deleteOwned(s.db.WithContext(ctx), &model.WorkoutExercise{}, userID, id)
 }
 
 func (s *Service) detail(db *gorm.DB, w model.Workout) (Detail, error) {
@@ -207,15 +221,135 @@ func (s *Service) detail(db *gorm.DB, w model.Workout) (Detail, error) {
 	return Detail{Workout: w, LocalDate: date.String(), Exercises: entries}, nil
 }
 
-// entries are the workout exercises matching where, by position then id (01-domain-model.md).
+// entries are the workout exercises matching where, by position then id (01-domain-model.md), each with
+// its sets by position then id.
 func (s *Service) entries(db *gorm.DB, where string, args ...any) ([]Entry, error) {
 	entries := []Entry{}
 	err := db.Model(&model.WorkoutExercise{}).
-		Select("workout_exercise.*, exercise.name AS exercise_name").
+		Select("workout_exercise.*, exercise.name AS exercise_name, exercise.laterality, exercise.measure").
 		Joins("JOIN exercise ON exercise.id = workout_exercise.exercise_id").
 		Where(where, args...).Order("workout_exercise.position, workout_exercise.id").Scan(&entries).Error
 	if err != nil {
 		return nil, fmt.Errorf("list workout exercises: %w", err)
 	}
+	ids := make([]string, len(entries))
+	for i, e := range entries {
+		ids[i] = e.ID
+	}
+	var sets []model.SetEntry
+	if err := db.Where("workout_exercise_id IN ?", ids).Order("position, id").Find(&sets).Error; err != nil {
+		return nil, fmt.Errorf("list sets: %w", err)
+	}
+	bySet := map[string][]model.SetEntry{}
+	for _, set := range sets {
+		bySet[set.WorkoutExerciseID] = append(bySet[set.WorkoutExerciseID], set)
+	}
+	for i := range entries {
+		e := &entries[i]
+		e.Sets = append([]model.SetEntry{}, bySet[e.ID]...)
+		if v, ok := sessionValue(*e); ok {
+			e.SessionValue = &v
+		}
+	}
 	return entries, nil
+}
+
+// sessionValue is M-01 of the entry's sets (03-analytics.md).
+func sessionValue(e Entry) (int64, bool) {
+	sets := make([]analytics.Set, len(e.Sets))
+	for i, s := range e.Sets {
+		sets[i] = analytics.Set{Kind: analytics.SetKind(s.Kind), Side: analytics.Side(s.Side), DurationMS: s.DurationMs, LoadG: s.LoadG}
+		if s.Reps != nil {
+			sets[i].Reps = new(int64(*s.Reps))
+		}
+	}
+	return analytics.SessionValue(analytics.Exercise{Laterality: analytics.Laterality(e.Laterality), Measure: analytics.Measure(e.Measure)}, sets)
+}
+
+// PutSet creates the set or replaces its writable fields (I-11). Its workout exercise must be the
+// user's (I-02), and its values must fit how that exercise is done (I-05 to I-08).
+func (s *Service) PutSet(ctx context.Context, userID, id string, p SetPut) (row model.SetEntry, created bool, err error) {
+	err = s.db.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
+		var ex model.Exercise
+		err := tx.Model(&model.Exercise{}).Select("exercise.*").
+			Joins("JOIN workout_exercise ON workout_exercise.exercise_id = exercise.id").
+			Where("workout_exercise.user_id = ? AND workout_exercise.id = ?", userID, p.WorkoutExerciseID).Take(&ex).Error
+		if errors.Is(err, gorm.ErrRecordNotFound) {
+			return apierr.NotFound
+		}
+		if err != nil {
+			return err
+		}
+		if fields := fitsExercise(ex, p); len(fields) > 0 {
+			return apierr.Validation(fields...)
+		}
+		row = model.SetEntry{
+			ID: id, UserID: userID, WorkoutExerciseID: p.WorkoutExerciseID, Position: p.Position, Kind: p.Kind,
+			Reps: p.Reps, DurationMs: p.DurationMs, LoadG: p.LoadG, Side: p.Side, Rir: p.Rir, CompletedAtMs: p.CompletedAtMs,
+		}
+		var stored model.SetEntry
+		found, err := take(tx, userID, id, &stored, func() string { return stored.UserID })
+		if err != nil {
+			return err
+		}
+		now := s.now().UnixMilli()
+		if !found {
+			created, row.CreatedAtMs, row.UpdatedAtMs = true, now, now
+			return tx.Create(&row).Error
+		}
+		row.CreatedAtMs, row.UpdatedAtMs = stored.CreatedAtMs, stored.UpdatedAtMs
+		if reflect.DeepEqual(row, stored) {
+			return nil
+		}
+		row.UpdatedAtMs = now
+		return tx.Select("*").Updates(&row).Error
+	})
+	if err != nil {
+		return model.SetEntry{}, false, err
+	}
+	return row, created, nil
+}
+
+// fitsExercise gives the field errors of I-05 to I-08 in field name order (04-api.md, "Error envelope").
+func fitsExercise(ex model.Exercise, p SetPut) []apitypes.FieldError {
+	var fields []apitypes.FieldError
+	add := func(field, code string, params map[string]string) {
+		fields = append(fields, apitypes.FieldError{Field: field, Code: code, Params: params})
+	}
+	timed := ex.Measure == string(analytics.MeasureTime)
+	switch {
+	case timed && p.DurationMs == nil:
+		add("duration_ms", "required", map[string]string{})
+	case !timed && p.DurationMs != nil:
+		add("duration_ms", "must_be_null", map[string]string{})
+	}
+	if ex.LoadMode == "external" && p.LoadG == nil {
+		add("load_g", "required", map[string]string{})
+	}
+	switch {
+	case !timed && p.Reps == nil:
+		add("reps", "required", map[string]string{})
+	case timed && p.Reps != nil:
+		add("reps", "must_be_null", map[string]string{})
+	}
+	if (p.Side == string(analytics.SideNone)) != (ex.Laterality == string(analytics.Bilateral)) {
+		add("side", "side_mismatch", map[string]string{"laterality": ex.Laterality})
+	}
+	return fields
+}
+
+// DeleteSet removes a set of the user; another user's is not found (I-01).
+func (s *Service) DeleteSet(ctx context.Context, userID, id string) error {
+	return deleteOwned(s.db.WithContext(ctx), &model.SetEntry{}, userID, id)
+}
+
+func deleteOwned(db *gorm.DB, table any, userID, id string) error {
+	res := db.Where("user_id = ? AND id = ?", userID, id).Delete(table)
+	if res.Error != nil {
+		return res.Error
+	}
+	if res.RowsAffected == 0 {
+		return apierr.NotFound
+	}
+	return nil
 }

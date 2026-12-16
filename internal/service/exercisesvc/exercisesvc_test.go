@@ -3,6 +3,7 @@ package exercisesvc_test
 import (
 	"context"
 	"errors"
+	"fmt"
 	"reflect"
 	"testing"
 	"time"
@@ -12,6 +13,7 @@ import (
 	"github.com/spushjo/wtrain/internal/database/dbtest"
 	"github.com/spushjo/wtrain/internal/database/model"
 	"github.com/spushjo/wtrain/internal/service/exercisesvc"
+	"github.com/spushjo/wtrain/internal/service/workoutsvc"
 	"github.com/spushjo/wtrain/internal/web/apierr"
 	"github.com/spushjo/wtrain/internal/web/apitypes"
 )
@@ -44,6 +46,31 @@ func mustCreate(t *testing.T, svc *exercisesvc.Service, userID string, c exercis
 
 func ptr[T any](v T) *T { return &v }
 
+// trained puts a workout started at startedMs in zone with the exercise in it, holding the given sets.
+func trained(t *testing.T, db *gorm.DB, userID, exerciseID string, n int, startedMs int64, zone string, sets ...workoutsvc.SetPut) {
+	t.Helper()
+	ctx := context.Background()
+	workouts := workoutsvc.New(db, func() time.Time { return time.UnixMilli(startMs) })
+	workoutID := fmt.Sprintf("019a0f40-0000-7000-8000-%012d", n)
+	entryID := fmt.Sprintf("019a0f41-0000-7000-8000-%012d", n)
+	if _, _, err := workouts.PutWorkout(ctx, userID, workoutID, workoutsvc.Put{StartedAtMs: startedMs, TimeZone: zone}); err != nil {
+		t.Fatalf("put workout %d: %v", n, err)
+	}
+	if _, _, err := workouts.PutExercise(ctx, userID, entryID, workoutsvc.ExercisePut{WorkoutID: workoutID, ExerciseID: exerciseID}); err != nil {
+		t.Fatalf("put workout exercise %d: %v", n, err)
+	}
+	for i, set := range sets {
+		set.WorkoutExerciseID, set.Position = entryID, i
+		if _, _, err := workouts.PutSet(ctx, userID, fmt.Sprintf("019a0f42-0000-7000-%04d-%012d", 8000+n, i), set); err != nil {
+			t.Fatalf("put set %d of workout %d: %v", i, n, err)
+		}
+	}
+}
+
+func set(kind string, n int) workoutsvc.SetPut {
+	return workoutsvc.SetPut{Kind: kind, Reps: ptr(n), Side: "none"}
+}
+
 // wantNameTaken checks R5-11: a taken name is 409 conflict naming the name field.
 func wantNameTaken(t *testing.T, err error, doing string) {
 	t.Helper()
@@ -68,7 +95,7 @@ func TestCreateExercise(t *testing.T) {
 			ID: created.ID, UserID: owner, Name: "Pull-up", NameKey: "pull-up", Laterality: "bilateral", Measure: "reps",
 			LoadMode: "bodyweight", DefaultSets: 5, DefaultRestS: 120, CreatedAtMs: startMs, UpdatedAtMs: startMs,
 		}
-		if row != want || created != want {
+		if row != want || created.Exercise != want || created.SessionCount != 0 || created.LastTrainedLocalDate != nil {
 			t.Errorf("stored %+v and returned %+v, want %+v: the trimmed name, its key and 5 sets with 120 s rest", row, created, want)
 		}
 	})
@@ -125,6 +152,47 @@ func TestListExercises(t *testing.T) {
 	})
 }
 
+// TestExerciseHistory checks I15-3: a session is a workout exercise with at least one work set, and
+// the last one is dated in its workout's own zone.
+func TestExerciseHistory(t *testing.T) {
+	ctx := context.Background()
+	const dayMs = 86_400_000
+
+	t.Run("counts_sessions_with_work_sets", func(t *testing.T) {
+		svc, db, _, owner := setup(t)
+		e := mustCreate(t, svc, owner, pullUp("Pull-up"))
+		untrained := mustCreate(t, svc, owner, pullUp("Bar dip"))
+		// 2026-12-10T22:30Z is already the 11th in Istanbul.
+		const lateMs = 1797201000000 - 3*dayMs
+		trained(t, db, owner, e.ID, 1, lateMs-5*dayMs, "Europe/Istanbul", set("work", 8), set("work", 7))
+		trained(t, db, owner, e.ID, 2, lateMs, "Europe/Istanbul", set("warmup", 5), set("work", 8))
+		trained(t, db, owner, e.ID, 3, lateMs+dayMs, "UTC", set("warmup", 5))
+		trained(t, db, owner, e.ID, 4, lateMs+2*dayMs, "UTC")
+		list, err := svc.List(ctx, owner, false)
+		if err != nil || len(list) != 2 {
+			t.Fatalf("list: %d exercises (err %v), want 2", len(list), err)
+		}
+		got := map[string]string{}
+		for _, x := range list {
+			last := "null"
+			if x.LastTrainedLocalDate != nil {
+				last = *x.LastTrainedLocalDate
+			}
+			got[x.Name] = fmt.Sprintf("%d sessions, last %s", x.SessionCount, last)
+		}
+		want := map[string]string{"Pull-up": "2 sessions, last 2026-12-11", "Bar dip": "0 sessions, last null"}
+		if !reflect.DeepEqual(got, want) {
+			t.Errorf("history %v, want %v: a warm-up-only or empty workout is no session", got, want)
+		}
+		if one, err := svc.Get(ctx, owner, e.ID); err != nil || one.SessionCount != 2 {
+			t.Errorf("get answered %d sessions (err %v), want 2 like the list", one.SessionCount, err)
+		}
+		if one, err := svc.Get(ctx, owner, untrained.ID); err != nil || one.SessionCount != 0 || one.LastTrainedLocalDate != nil {
+			t.Errorf("an exercise never trained answered %+v (err %v), want 0 sessions and no date", one, err)
+		}
+	})
+}
+
 func TestPatchExercise(t *testing.T) {
 	ctx := context.Background()
 
@@ -163,6 +231,36 @@ func TestPatchExercise(t *testing.T) {
 		}
 		if stored, _ := svc.Get(ctx, owner, e.ID); stored != want {
 			t.Errorf("stored %+v after the patch, want %+v", stored, want)
+		}
+	})
+
+	t.Run("laterality_locked_with_history", func(t *testing.T) {
+		svc, db, _, owner := setup(t)
+		e := mustCreate(t, svc, owner, pullUp("Pull-up"))
+		trained(t, db, owner, e.ID, 1, startMs, "UTC", set("work", 8))
+		for _, p := range []exercisesvc.Patch{{Laterality: ptr("unilateral")}, {Measure: ptr("time")}} {
+			_, err := svc.Patch(ctx, owner, e.ID, p)
+			var ae *apierr.Error
+			if !errors.As(err, &ae) || ae.Code != "conflict" {
+				t.Errorf("patching %+v of an exercise with sets gave %v, want 409 conflict: it would change the meaning of history", p, err)
+			}
+		}
+		if stored, _ := svc.Get(ctx, owner, e.ID); stored.Laterality != "bilateral" || stored.Measure != "reps" {
+			t.Errorf("the refused patches left %s %s, want bilateral reps", stored.Laterality, stored.Measure)
+		}
+		same := exercisesvc.Patch{Laterality: ptr("bilateral"), Measure: ptr("reps"), DefaultSets: ptr(3)}
+		if got, err := svc.Patch(ctx, owner, e.ID, same); err != nil || got.DefaultSets != 3 {
+			t.Errorf("a form resending the same laterality and measure gave %+v (err %v), want the change of sets to 3 saved", got, err)
+		}
+	})
+
+	t.Run("laterality_changes_while_there_are_no_sets", func(t *testing.T) {
+		svc, db, _, owner := setup(t)
+		e := mustCreate(t, svc, owner, pullUp("Pistol squat"))
+		trained(t, db, owner, e.ID, 1, startMs, "UTC")
+		got, err := svc.Patch(ctx, owner, e.ID, exercisesvc.Patch{Laterality: ptr("unilateral"), Measure: ptr("time")})
+		if err != nil || got.Laterality != "unilateral" || got.Measure != "time" {
+			t.Errorf("patching an exercise without sets gave %+v (err %v), want unilateral time", got, err)
 		}
 	})
 

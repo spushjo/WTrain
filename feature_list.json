@@ -1281,7 +1281,7 @@
         "docs/spec/07-testing-strategy.md#invariant-tests",
         "docs/spec/06-architecture.md#frontend-slices"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "F-016",

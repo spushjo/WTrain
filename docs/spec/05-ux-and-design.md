@@ -82,7 +82,7 @@ flowchart TD
 
 Every screen below lists its purpose, its layout at the two widths the mockups use (390 px phone, 1280 px desktop), its states and its exact en-US copy. Copy is stored in `internal/i18n/translation/en-US.json` (shared by Go and the frontend, which loads it through `frontend/src/shared/i18n/index.ts`) under the keys shown in the right-hand column of each copy table; a key not listed here is named `<view>.<element>` after the view file. All dates are formatted with `Intl.DateTimeFormat('en-US')` in the profile time zone: short dates as `Dec 10`, long dates as `Sunday, December 13`, and times as `6:40 PM`. All counts use `Intl.NumberFormat('en-US')`. Rates use one decimal place.
 
-Measure. The copy below is written for a reps exercise. For a timed exercise every `{value} reps` is rendered as the duration `m:ss` without the word (160 s is `2:40`), "reps in {n} sets" becomes "seconds in {n} sets", and "Total reps" becomes "Total time"; each such key has a `_time` sibling in `en-US.json` (for example `today.since_last_time`, "Last: {date}, {value}"), and `formatValue` in `src/shared/lib/units.ts` picks the key and the format from the exercise's `measure`. F-017 adds `formatValue` for reps (I12-10), and F-027 adds the `_time` keys and the duration format.
+Measure. The copy below is written for a reps exercise. For a timed exercise every `{value} reps` is rendered as the duration `m:ss` without the word (160 s is `2:40`), "reps in {n} sets" becomes "seconds in {n} sets", and "Total reps" becomes "Total time"; each such key has a `_time` sibling in `en-US.json` (for example `today.since_last_time`, "Last: {date}, {value}"), and `formatValue` in `src/shared/lib/units.ts` picks the key and the format from the exercise's `measure`. F-027 adds `formatValue` with the `_time` keys and the duration format; until then a reps value shows as its integer (I17-10).
 
 Four states apply to every data screen and are not repeated below. Loading: the layout renders with each panel's title and a `skeleton` block in place of its body; no spinner is shown for loads under 300 ms (the skeleton appears only after a 300 ms delay, and carries "Loading…", `common.loading`, for screen readers). Error: the panel body is replaced by the `error-state` block with the API envelope's message and a "Try again" button (`common.retry`) that refetches. Offline with cached data: TanStack Query serves the cached data and the `connection-banner` shows (see Log session). Offline without cached data: the error state with "You're offline and this hasn't been loaded before." (`common.offline_uncached`).
 
@@ -190,7 +190,10 @@ Offline. When `navigator.onLine` is false or the last request failed with a netw
 | Stepper label | Set {n} reps | `log.stepper_label` |
 | Stepper hint | Last time {total} in total | `log.stepper_hint` |
 | Stepper buttons (accessible names) | One rep fewer · One rep more | `log.decrement`, `log.increment` |
-| RIR legend | Reps left in the tank (optional) | `log.rir_legend` |
+| Set list (accessible name), row, unit (F-017) | Sets · Set {n} · reps | `log.sets`, `log.set_index`, `log.reps_unit` |
+| Stepper value text (`aria-valuetext`) | 0 reps · 1 rep · {n} reps | `log.reps_value` |
+| Announced when a set is saved | Set {n} saved | `log.saved` |
+| RIR legend, first and last options | Reps left in the tank (optional) · Skip · 4+ | `log.rir_legend`, `log.rir_skip`, `log.rir_most` |
 | Timer | Rest after set {n} · +30 s · Skip · Rest over | `log.rest_label`, `log.rest_add`, `log.rest_skip`, `log.rest_done` |
 | Primary | Log set {n} · {value} reps · Finish {name} | `log.log_set`, `log.finish_exercise` |
 | Secondary | Add another set | `log.add_set` |
@@ -340,7 +343,7 @@ The first table lists the blocks proven in the mockups. The feature that builds 
 | `chart` | `__legend`, `__key`, `__swatch`, `__swatch--pr`, `__swatch--gap`, `__svg`, `__svg--narrow`, `__svg--wide`, `__grid`, `__axis`, `__gap`, `__line`, `__dot`, `__dot--pr`, `__label` | `ProgressChart.vue` | `pages/exercise-progress` | F-043 | Exercise progress |
 | `trend-note` | `__text`, `__meta` | `TrendNote.vue` | `pages/exercise-progress` | F-043 | Exercise progress |
 | `data-table` | `__head`, `__head--numeric`, `__row`, `__row--gap`, `__cell`, `__cell--numeric`, `__cell--date` | `DataTable.vue` | `shared/ui` | F-005 | Sessions, chart table views |
-| `set-list` | `__item`, `__item--current`, `__item--pending`, `__item--upcoming`, `__index`, `__value`, `__unit`, `__status`, `__icon` | `SetList.vue` | `pages/log` | F-017 | Log session |
+| `set-list` | `__item`, `__item--current`, `__item--pending`, `__item--upcoming`, `__row` (a button for a logged set), `__index`, `__value`, `__unit`, `__status`, `__icon` | `SetList.vue` | `pages/log` | F-017 | Log session |
 | `stepper` | `__label`, `__target`, `__control`, `__button`, `__value`, `__unit`, `--compact` | `NumberStepper.vue` | `shared/ui` | F-005 | Log session, workout edit, exercise form |
 | `segmented` | `__legend`, `__options`, `__option`, `__option--selected` | `SegmentedControl.vue` | `shared/ui` | F-005 | RIR, side, units, theme, exercise form |
 | `rest-timer` | `__label`, `__time`, `__actions`, `__button`, `--done` | `RestTimer.vue` | `pages/log` | F-018 | Log session |

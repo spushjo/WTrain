@@ -16,9 +16,12 @@
     },
     "field": {
       "invalid_format": "This value isn't valid.",
+      "must_be_null": "Leave this empty for this exercise.",
       "not_unique": "This is already in use.",
+      "out_of_range": "Enter a value from {min} to {max}.",
       "required": "This is required.",
       "same_as_current": "Choose a password different from your current one.",
+      "side_mismatch": "Choose a side that matches how this exercise is done.",
       "too_early": "Choose a time after {min}.",
       "too_long": "Use at most {max} characters.",
       "too_short": "Use at least {min} characters.",
@@ -131,7 +134,22 @@
     "cancel": "Cancel"
   },
   "log": {
-    "title": "Workout"
+    "title": "Workout",
+    "sets": "Sets",
+    "set_index": "Set {n}",
+    "status_saved": "Saved",
+    "status_pending": "Waiting to sync",
+    "status_now": "Now",
+    "stepper_label": "Set {n} reps",
+    "reps_unit": "reps",
+    "reps_value": "0 reps | 1 rep | {n} reps",
+    "decrement": "One rep fewer",
+    "increment": "One rep more",
+    "rir_legend": "Reps left in the tank (optional)",
+    "rir_skip": "Skip",
+    "rir_most": "4+",
+    "log_set": "Log set {n} · {value} reps",
+    "saved": "Set {n} saved"
   },
   "theme": {
     "legend": "Theme",

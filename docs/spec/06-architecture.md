@@ -161,7 +161,7 @@ The frontend follows Feature-Sliced Design (ADR-0019). This table is the slice m
 | `entities/set` | `api/` set writes and deletes through the outbox | F-017 | log, workout |
 | `entities/analytics` | `api/` dashboard, exercise analytics and next-session queries (all send `as_of`); `ui/TargetSets.vue`, `InsightList.vue` | F-041 (F-042, F-043 components) | today, exercise-progress |
 | `shared/api` | `client.ts`, `queryKeys.ts`, `outbox.ts` and its Pinia status store, `generated/` | F-006 `generated/`, F-008 `client.ts` and `queryKeys.ts`, F-015 `outbox.ts`, F-031 the durable outbox | all |
-| `shared/lib` | `basePath.ts`, `units.ts`, `format.ts`, `uuidv7.ts`, `useForm.ts`, `useOnline.ts`, `useAnnouncer.ts` | each file by the first feature that needs it: F-002 `basePath.ts`, F-007 `format.ts`, F-008 `useForm.ts`, F-011 `useAnnouncer.ts`, F-015 `uuidv7.ts`, F-017 `units.ts` (F-027 conversions), F-031 `useOnline.ts` | all |
+| `shared/lib` | `basePath.ts`, `units.ts`, `format.ts`, `uuidv7.ts`, `useForm.ts`, `useOnline.ts`, `useAnnouncer.ts` | each file by the first feature that needs it: F-002 `basePath.ts`, F-007 `format.ts`, F-008 `useForm.ts`, F-011 `useAnnouncer.ts`, F-015 `uuidv7.ts`, F-027 `units.ts` (I17-10), F-031 `useOnline.ts` | all |
 | `shared/ui` | `tokens.css`, `tailwind.css`; one folder per kit component: `AppButton`, `AppPanel`, `AppBadge`, `PageHeader`, `StatValue`, `StatGrid`, `DataTable`, `NumberStepper`, `SegmentedControl`, `ActionBar`, `VisuallyHidden`, then the form, state and dialog components of 05's second table | F-005 (the rest with the feature 05 names) | all |
 | `shared/i18n` | `index.ts`, `keys.test.ts` | F-007 | all |
 

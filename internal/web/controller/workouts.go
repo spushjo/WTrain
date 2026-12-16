@@ -94,6 +94,42 @@ func DeleteWorkoutExercise(workouts *workoutsvc.Service) gin.HandlerFunc {
 	}
 }
 
+// PutSet answers PUT /api/v1/sets/{id}: 201 when it creates, 200 when it repeats or corrects.
+func PutSet(workouts *workoutsvc.Service) gin.HandlerFunc {
+	return func(c *gin.Context) {
+		id, ok := clientID(c)
+		if !ok {
+			return
+		}
+		body := Body[apitypes.SetPut](c)
+		put := workoutsvc.SetPut{
+			WorkoutExerciseID: body.WorkoutExerciseID, Position: body.Position, Kind: body.Kind, Reps: body.Reps,
+			DurationMs: body.DurationMs, LoadG: body.LoadG, Side: body.Side, Rir: body.Rir,
+		}
+		if body.CompletedAt != nil {
+			completed, _ := apitypes.ParseInstant(*body.CompletedAt)
+			put.CompletedAtMs = &completed
+		}
+		s, created, err := workouts.PutSet(c.Request.Context(), middleware.PrincipalOf(c).UserID, id, put)
+		if err != nil {
+			apierr.Write(c, err)
+			return
+		}
+		c.JSON(putStatus(created), setBody(s))
+	}
+}
+
+// DeleteSet answers DELETE /api/v1/sets/{id}.
+func DeleteSet(workouts *workoutsvc.Service) gin.HandlerFunc {
+	return func(c *gin.Context) {
+		if err := workouts.DeleteSet(c.Request.Context(), middleware.PrincipalOf(c).UserID, c.Param("id")); err != nil {
+			apierr.Write(c, err)
+			return
+		}
+		c.Status(http.StatusNoContent)
+	}
+}
+
 // clientID is the path's id, which the client chose and must send as a canonical UUID (ADR-0008).
 func clientID(c *gin.Context) (string, bool) {
 	id := c.Param("id")
@@ -123,22 +159,28 @@ func workoutBody(w workoutsvc.Detail) apitypes.Workout {
 	for _, e := range w.Exercises {
 		exercises = append(exercises, entryBody(e))
 	}
-	var ended *string
-	if w.EndedAtMs != nil {
-		s := apitypes.Instant(*w.EndedAtMs)
-		ended = &s
-	}
 	return apitypes.Workout{
 		ID: w.ID, StartedAt: apitypes.Instant(w.StartedAtMs), TimeZone: w.TimeZone, LocalDate: w.LocalDate,
-		EndedAt: ended, BodyweightG: w.BodyweightG, Notes: w.Notes, Exercises: exercises,
+		EndedAt: instantOrNull(w.EndedAtMs), BodyweightG: w.BodyweightG, Notes: w.Notes, Exercises: exercises,
 		CreatedAt: apitypes.Instant(w.CreatedAtMs), UpdatedAt: apitypes.Instant(w.UpdatedAtMs),
 	}
 }
 
-// entryBody has no sets and so no session value until F-017 stores sets.
 func entryBody(e workoutsvc.Entry) apitypes.WorkoutExercise {
+	sets := make([]apitypes.SetEntry, 0, len(e.Sets))
+	for _, s := range e.Sets {
+		sets = append(sets, setBody(s))
+	}
 	return apitypes.WorkoutExercise{
 		ID: e.ID, WorkoutID: e.WorkoutID, ExerciseID: e.ExerciseID, ExerciseName: e.ExerciseName,
-		Position: e.Position, RestTargetS: e.RestTargetS, Notes: e.Notes, Sets: []apitypes.SetEntry{},
+		Position: e.Position, RestTargetS: e.RestTargetS, Notes: e.Notes, Sets: sets, SessionValue: e.SessionValue,
+	}
+}
+
+func setBody(s workoutsvc.Set) apitypes.SetEntry {
+	return apitypes.SetEntry{
+		ID: s.ID, WorkoutExerciseID: s.WorkoutExerciseID, Position: s.Position, Kind: s.Kind, Reps: s.Reps,
+		DurationMs: s.DurationMs, LoadG: s.LoadG, Side: s.Side, Rir: s.Rir, CompletedAt: instantOrNull(s.CompletedAtMs),
+		CreatedAt: apitypes.Instant(s.CreatedAtMs), UpdatedAt: apitypes.Instant(s.UpdatedAtMs),
 	}
 }

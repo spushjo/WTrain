@@ -80,11 +80,11 @@ func PatchExercise(exercises *exercisesvc.Service) gin.HandlerFunc {
 	}
 }
 
-// exerciseBody answers no sessions and no last date: workouts arrive with F-015 (05, "Exercises").
 func exerciseBody(e exercisesvc.Exercise) apitypes.Exercise {
 	return apitypes.Exercise{
 		ID: e.ID, Name: e.Name, Laterality: e.Laterality, Measure: e.Measure, LoadMode: e.LoadMode,
 		DefaultSets: e.DefaultSets, DefaultRestS: e.DefaultRestS, Archived: e.ArchivedAtMs != nil,
+		SessionCount: e.SessionCount, LastTrainedLocalDate: e.LastTrainedLocalDate,
 		CreatedAt: apitypes.Instant(e.CreatedAtMs), UpdatedAt: apitypes.Instant(e.UpdatedAtMs),
 	}
 }

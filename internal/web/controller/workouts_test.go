@@ -13,20 +13,16 @@ import (
 	"github.com/spushjo/wtrain/internal/web/webtest"
 )
 
-type setEntry struct {
-	ID string `json:"id"`
-}
-
 type workoutExercise struct {
-	ID           string     `json:"id"`
-	WorkoutID    string     `json:"workout_id"`
-	ExerciseID   string     `json:"exercise_id"`
-	ExerciseName string     `json:"exercise_name"`
-	Position     int        `json:"position"`
-	RestTargetS  *int       `json:"rest_target_s"`
-	Notes        string     `json:"notes"`
-	Sets         []setEntry `json:"sets"`
-	SessionValue *int64     `json:"session_value"`
+	ID           string `json:"id"`
+	WorkoutID    string `json:"workout_id"`
+	ExerciseID   string `json:"exercise_id"`
+	ExerciseName string `json:"exercise_name"`
+	Position     int    `json:"position"`
+	RestTargetS  *int   `json:"rest_target_s"`
+	Notes        string `json:"notes"`
+	Sets         []set  `json:"sets"`
+	SessionValue *int64 `json:"session_value"`
 }
 
 type workout struct {
@@ -99,7 +95,7 @@ func TestStartWorkout(t *testing.T) {
 		entry := decode[workoutExercise](t, raw)
 		wantEntry := workoutExercise{
 			ID: "019a0f41-0000-7000-8000-000000000001", WorkoutID: want.ID, ExerciseID: pullUp.ID,
-			ExerciseName: "Pull-up", Sets: []setEntry{},
+			ExerciseName: "Pull-up", Sets: []set{},
 		}
 		if !reflect.DeepEqual(entry, wantEntry) {
 			t.Errorf("PUT workout exercise answered %+v, want %+v with no sets yet", entry, wantEntry)
