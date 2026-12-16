@@ -4,10 +4,24 @@ linters:
   default: standard
   enable:
     - depguard
+    - forbidigo
   exclusions:
     presets:
       - std-error-handling
+    rules:
+      # forbidigo guards only the analytics package's own code; its tests may time themselves.
+      - path-except: internal/analytics/
+        linters:
+          - forbidigo
+      - path: internal/analytics/.*_test\.go
+        linters:
+          - forbidigo
   settings:
+    forbidigo:
+      analyze-types: true
+      forbid:
+        - pattern: ^time\.(Now|Since|Until)$
+          msg: analytics is pure; the as-of instant is a parameter (rule 3)
     depguard:
       # 06-architecture.md, "Layering rules"
       rules:

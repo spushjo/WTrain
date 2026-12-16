@@ -32,7 +32,7 @@ flowchart LR
 ├── Dockerfile, .dockerignore    multi-stage image (see "Packaging")
 ├── install.sh                   Linux installer with sha256 verification
 ├── deploy/systemd/              wtrain.service, wtrain-backup.service, wtrain-backup.timer
-├── .golangci.yml                golangci-lint v2 config (gofumpt, goimports, depguard layering rules)
+├── .golangci.yml                golangci-lint v2 config (gofumpt, goimports, depguard layering rules, forbidigo)
 ├── .nvmrc                       26
 ├── internal/
 │   ├── config/                  env parsing into a Config struct, defaults, validation
@@ -118,11 +118,11 @@ Serving the SPA under the base path. Vite builds with `base: './'`, so every ass
 
 ## Layering rules
 
-These rules are enforced where a tool can enforce them (golangci-lint `depguard`) and by review (REVIEW.md) where it cannot.
+These rules are enforced where a tool can enforce them (golangci-lint `depguard` and `forbidigo`) and by review (REVIEW.md) where it cannot.
 
 1. Controllers bind, validate, call one service method and shape the response. No GORM, no SQL, no business rules in `internal/web/controller`. (depguard: controller may not import `gorm.io/gorm` or `internal/database`.)
 2. Services own transactions and every invariant of 01-domain-model.md. Every service method takes `userID` as an explicit parameter and every query filters by it (I-01).
-3. `internal/analytics` is pure: no database, no `net/http`, no `time.Now()` (as-of and clock values are parameters). depguard forbids `internal/database`, `gorm.io/*` and `net/http` there.
+3. `internal/analytics` is pure: no database, no `net/http`, no `time.Now()` (as-of and clock values are parameters). depguard forbids `internal/database`, `gorm.io/*` and `net/http` there, and forbidigo forbids `time.Now`, `time.Since` and `time.Until` outside its tests.
 4. `internal/textkey`, `internal/uuidv7` and `internal/config` are leaves and import nothing from `internal/`.
 5. Generated files (`frontend/src/shared/api/generated/*`, `internal/web/openapi/openapi.json`, `internal/web/dist/*`) are never edited by hand.
 6. A schema change ships with its migration, its upgrade test and regenerated API types in the same commit.
