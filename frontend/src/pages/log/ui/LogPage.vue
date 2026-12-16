@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { useQuery, useQueryClient } from "@tanstack/vue-query";
 import { storeToRefs } from "pinia";
-import { computed, ref } from "vue";
+import { computed, ref, watch } from "vue";
 import { useI18n } from "vue-i18n";
 import { useRoute } from "vue-router";
 import { exerciseQuery } from "@/entities/exercise";
@@ -52,8 +52,16 @@ const next = computed(() =>
 // A tapped logged set, open for correction; otherwise the next set is current.
 const editing = ref<SetEntry | null>(null);
 const current = computed(() => editing.value?.position ?? next.value);
-// Until F-016's prefill the first set starts at 0; each later one at the value just logged.
+// Until F-016's prefill the first set starts at 0 and each later one at the set before it,
+// also after a reload; once logging, at the value just logged.
 const value = ref(0);
+watch(
+  () => entry.value?.id,
+  () => {
+    value.value =
+      logged.value.find((s) => s.position === next.value - 1)?.reps ?? 0;
+  },
+);
 const rir = ref("skip");
 const failed = ref<unknown>(null);
 
