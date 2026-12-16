@@ -136,3 +136,63 @@ export interface ExercisePatch {
   default_rest_s?: number;
   archived?: boolean;
 }
+
+export interface SetEntry {
+  id: string;
+  workout_exercise_id: string;
+  position: number;
+  kind: string;
+  reps: number | null;
+  duration_ms: number | null;
+  load_g: number | null;
+  side: string;
+  rir: number | null;
+  completed_at: string | null;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface WorkoutExercise {
+  id: string;
+  workout_id: string;
+  exercise_id: string;
+  exercise_name: string;
+  position: number;
+  rest_target_s: number | null;
+  notes: string;
+  sets: SetEntry[];
+  session_value: number | null;
+}
+
+export interface Workout {
+  id: string;
+  started_at: string;
+  time_zone: string;
+  local_date: string;
+  ended_at: string | null;
+  bodyweight_g: number | null;
+  notes: string;
+  exercises: WorkoutExercise[];
+  created_at: string;
+  updated_at: string;
+}
+
+export interface ActiveWorkout {
+  workout: Workout | null;
+}
+
+export interface WorkoutPut {
+  started_at: string;
+  time_zone: string;
+  ended_at?: string;
+  bodyweight_g?: number;
+  notes?: string;
+}
+
+export interface WorkoutExercisePut {
+  workout_id: string;
+  exercise_id: string;
+  position: number;
+  rest_target_s?: number;
+  notes?: string;
+}

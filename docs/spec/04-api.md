@@ -93,7 +93,7 @@ List endpoints that can grow without bound use keyset pagination: `?limit=` (1�
 
 ## Idempotency
 
-Workouts, workout exercises and sets are created and replaced with `PUT /…/{id}` using a client-generated UUIDv7 (ADR-0008). The first `PUT` creates the row and returns `201`. A repeated `PUT` with the same body returns `200` and changes nothing (no `updated_at_ms` bump); a `PUT` with a different body replaces the row's writable fields and returns `200`. A `PUT` whose ID exists for another user returns `404 not_found` (I-11). The offline outbox (F-031) relies on this: it can replay any queued write any number of times.
+Workouts, workout exercises and sets are created and replaced with `PUT /…/{id}` using a client-generated UUIDv7 (ADR-0008). The first `PUT` creates the row and returns `201`; the OpenAPI document lists both `201` and `200` for such a `PUT`. A repeated `PUT` with the same body returns `200` and changes nothing (no `updated_at_ms` bump); a `PUT` with a different body replaces the row's writable fields and returns `200`. A `PUT` whose ID exists for another user returns `404 not_found` (I-11). The offline outbox (F-031) relies on this: it can replay any queued write any number of times.
 
 ## Endpoints
 
@@ -150,7 +150,8 @@ Workouts, workout exercises and sets are created and replaced with `PUT /…/{id
 | GET | `/api/v1/workouts/active` | read | none | `200 {workout: Workout \| null}`: the newest workout with `ended_at = null` started in the last 12 hours | 401, 403 | F-015 |
 | PUT | `/api/v1/workouts/{id}` | write | `WorkoutPut` | `201 Workout` or `200 Workout` | 400, 401, 403, 404 | F-015 |
 | GET | `/api/v1/workouts/{id}` | read | none | `200 Workout` | 401, 403, 404 | F-015 |
-| PATCH | `/api/v1/workouts/{id}` | write | `WorkoutPatch` | `200 Workout` | 400, 401, 403, 404 | F-019 |
+| PATCH | `/api/v1/workouts/{id}` | write | `ActiveWorkout` | `workout` (`Workout`, or null when no workout is active) |
+| `WorkoutPatch` | `200 Workout` | 400, 401, 403, 404 | F-019 |
 | DELETE | `/api/v1/workouts/{id}` | write | none | `204` (cascades to its exercises and sets) | 401, 403, 404 | F-019 |
 | GET | `/api/v1/workouts/{id}/summary` | read | none | `200 WorkoutSummaryReport` (M-10 per exercise) | 401, 403, 404 | F-045 |
 

@@ -133,6 +133,10 @@ func openAPI(routes []web.Route, shapes []shape) ([]byte, error) {
 			strconv.Itoa(status): success,
 			"default":            {Description: "Error envelope", Content: jsonContent(apitypes.ErrorEnvelope{})},
 		}}
+		// A PUT under a client id creates with 201 and answers a repeat or a replace with 200 (ADR-0008).
+		if r.Method == http.MethodPut && status == http.StatusCreated {
+			op.Responses[strconv.Itoa(http.StatusOK)] = response{Description: http.StatusText(http.StatusOK), Content: success.Content}
+		}
 		for _, part := range strings.Split(r.Path, "/") {
 			if name, ok := strings.CutPrefix(part, "{"); ok {
 				op.Parameters = append(op.Parameters, parameter{

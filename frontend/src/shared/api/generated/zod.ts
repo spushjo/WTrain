@@ -138,3 +138,63 @@ export const ExercisePatchSchema = z.object({
   default_rest_s: z.int().optional(),
   archived: z.boolean().optional(),
 });
+
+export const SetEntrySchema = z.object({
+  id: z.string(),
+  workout_exercise_id: z.string(),
+  position: z.int(),
+  kind: z.string(),
+  reps: z.int().nullable(),
+  duration_ms: z.int().nullable(),
+  load_g: z.int().nullable(),
+  side: z.string(),
+  rir: z.int().nullable(),
+  completed_at: z.string().nullable(),
+  created_at: z.string(),
+  updated_at: z.string(),
+});
+
+export const WorkoutExerciseSchema = z.object({
+  id: z.string(),
+  workout_id: z.string(),
+  exercise_id: z.string(),
+  exercise_name: z.string(),
+  position: z.int(),
+  rest_target_s: z.int().nullable(),
+  notes: z.string(),
+  sets: z.array(SetEntrySchema),
+  session_value: z.int().nullable(),
+});
+
+export const WorkoutSchema = z.object({
+  id: z.string(),
+  started_at: z.string(),
+  time_zone: z.string(),
+  local_date: z.string(),
+  ended_at: z.string().nullable(),
+  bodyweight_g: z.int().nullable(),
+  notes: z.string(),
+  exercises: z.array(WorkoutExerciseSchema),
+  created_at: z.string(),
+  updated_at: z.string(),
+});
+
+export const ActiveWorkoutSchema = z.object({
+  workout: WorkoutSchema.nullable(),
+});
+
+export const WorkoutPutSchema = z.object({
+  started_at: z.string(),
+  time_zone: z.string(),
+  ended_at: z.string().optional(),
+  bodyweight_g: z.int().optional(),
+  notes: z.string().max(2000).optional(),
+});
+
+export const WorkoutExercisePutSchema = z.object({
+  workout_id: z.string(),
+  exercise_id: z.string(),
+  position: z.int(),
+  rest_target_s: z.int().optional(),
+  notes: z.string().max(1000).optional(),
+});
