@@ -297,3 +297,66 @@ func mustExec(t *testing.T, db *sql.DB, query string, args ...any) {
 		t.Fatalf("%s: %v", query, err)
 	}
 }
+
+const insertSet = `INSERT INTO set_entry (id, user_id, workout_exercise_id, position, kind, reps, duration_ms, load_g, side, rir,
+		completed_at_ms, created_at_ms, updated_at_ms) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NULL, 1, 1)`
+
+// TestSetSchema checks set_entry's own constraints; the rules between a set and its exercise (I-05 to I-08)
+// are the service's.
+func TestSetSchema(t *testing.T) {
+	id := func(n int) string { return fmt.Sprintf("019a0f43-0000-7000-8000-%012d", n) }
+	ok := func(n int) []any {
+		return []any{id(n), ownerID, workoutExerciseID, 0, "work", 8, nil, nil, "none", nil}
+	}
+	with := func(args []any, i int, v any) []any {
+		args[i] = v
+		return args
+	}
+
+	t.Run("set_constraints_reject_bad_rows", func(t *testing.T) {
+		for _, tc := range []struct {
+			name string
+			args []any
+			want string
+		}{
+			{"negative_position", with(ok(1), 3, -1), "CHECK"},
+			{"unknown_kind", with(ok(2), 4, "dropset"), "CHECK"},
+			{"negative_reps", with(ok(3), 5, -1), "CHECK"},
+			{"reps_over_1000", with(ok(4), 5, 1001), "CHECK"},
+			{"duration_over_a_day", with(ok(5), 6, 86_400_001), "CHECK"},
+			{"load_over_a_tonne", with(ok(6), 7, 1_000_001), "CHECK"},
+			{"unknown_side", with(ok(7), 8, "both"), "CHECK"},
+			{"rir_over_10", with(ok(8), 9, 11), "CHECK"},
+			{"unknown_workout_exercise", with(ok(9), 2, id(99)), "FOREIGN KEY"},
+			{"set_of_unknown_user", with(ok(10), 1, otherID), "FOREIGN KEY"},
+		} {
+			t.Run(tc.name, func(t *testing.T) {
+				db := workoutDB(t)
+				_, err := db.Exec(insertSet, tc.args...)
+				if err == nil || !strings.Contains(err.Error(), tc.want) {
+					t.Errorf("the schema accepted a bad set row (err %v), want a %s constraint failure", err, tc.want)
+				}
+			})
+		}
+	})
+
+	t.Run("deleting_a_workout_exercise_deletes_its_sets", func(t *testing.T) {
+		db := workoutDB(t)
+		mustExec(t, db, insertSet, ok(1)...)
+		mustExec(t, db, "DELETE FROM workout_exercise WHERE id = ?", workoutExerciseID)
+		var n int
+		if err := db.QueryRow("SELECT count(*) FROM set_entry").Scan(&n); err != nil || n != 0 {
+			t.Errorf("%d sets outlived their workout exercise (err %v), want ON DELETE CASCADE to remove them", n, err)
+		}
+	})
+
+	t.Run("deleting_a_user_deletes_its_sets", func(t *testing.T) {
+		db := workoutDB(t)
+		mustExec(t, db, insertSet, ok(1)...)
+		mustExec(t, db, "DELETE FROM user WHERE id = ?", ownerID)
+		var n int
+		if err := db.QueryRow("SELECT count(*) FROM set_entry").Scan(&n); err != nil || n != 0 {
+			t.Errorf("%d sets outlived their user (err %v), want ON DELETE CASCADE to remove them", n, err)
+		}
+	})
+}
