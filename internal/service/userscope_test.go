@@ -100,14 +100,23 @@ func TestUserScoping(t *testing.T) {
 		if _, _, err := workouts.PutExercise(ctx, owner, entryID, workoutsvc.ExercisePut{WorkoutID: workoutID, ExerciseID: pullUp.ID}); err != nil {
 			t.Fatalf("put workout exercise: %v", err)
 		}
+		const setID = "019a0f42-0000-7000-8000-000000000001"
+		eight := 8
+		set := workoutsvc.SetPut{WorkoutExerciseID: entryID, Kind: "work", Reps: &eight, Side: "none"}
+		if _, _, err := workouts.PutSet(ctx, owner, setID, set); err != nil {
+			t.Fatalf("put set: %v", err)
+		}
 		_, err = workouts.Get(ctx, other, workoutID)
 		wantNotFound(t, err, "reading the owner's workout as another user")
+		_, _, err = workouts.PutSet(ctx, other, "019a0f42-0000-7000-8000-000000000002", set)
+		wantNotFound(t, err, "adding a set to the owner's workout exercise as another user")
+		wantNotFound(t, workouts.DeleteSet(ctx, other, setID), "deleting the owner's set as another user")
 		wantNotFound(t, workouts.DeleteExercise(ctx, other, entryID), "deleting the owner's workout exercise as another user")
 		if active, err := workouts.Active(ctx, other); err != nil || active != nil {
 			t.Errorf("another user's active workout is %v (err %v), want none of the owner's", active, err)
 		}
-		if w, err := workouts.Get(ctx, owner, workoutID); err != nil || len(w.Exercises) != 1 {
-			t.Errorf("the owner's workout has %d exercises (err %v) after another user's delete, want 1", len(w.Exercises), err)
+		if w, err := workouts.Get(ctx, owner, workoutID); err != nil || len(w.Exercises) != 1 || len(w.Exercises[0].Sets) != 1 {
+			t.Errorf("the owner's workout has %+v (err %v) after another user's deletes, want its exercise and set kept", w.Exercises, err)
 		}
 	})
 }
