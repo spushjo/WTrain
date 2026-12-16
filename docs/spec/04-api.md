@@ -93,7 +93,7 @@ List endpoints that can grow without bound use keyset pagination: `?limit=` (1�
 
 ## Idempotency
 
-Workouts, workout exercises and sets are created and replaced with `PUT /…/{id}` using a client-generated UUIDv7 (ADR-0008). The first `PUT` creates the row and returns `201`. A repeated `PUT` with the same body returns `200` and changes nothing (no `updated_at_ms` bump); a `PUT` with a different body replaces the row's writable fields and returns `200`. A `PUT` whose ID exists for another user returns `404 not_found` (I-11). The offline outbox (F-031) relies on this: it can replay any queued write any number of times.
+Workouts, workout exercises and sets are created and replaced with `PUT /…/{id}` using a client-generated UUIDv7 (ADR-0008). The first `PUT` creates the row and returns `201`; the OpenAPI document lists both `201` and `200` for such a `PUT`. A repeated `PUT` with the same body returns `200` and changes nothing (no `updated_at_ms` bump); a `PUT` with a different body replaces the row's writable fields and returns `200`. A `PUT` whose ID exists for another user returns `404 not_found` (I-11). The offline outbox (F-031) relies on this: it can replay any queued write any number of times.
 
 ## Endpoints
 
@@ -209,6 +209,7 @@ Each shape is a Go struct in `internal/web/apitypes` with `json` and `example` t
 | `ExercisePatch` | optional `name`, `laterality`, `measure`, `load_mode`, `default_sets`, `default_rest_s`, `archived` |
 | `Prefill` | `source` (`last_session`, `target` or `defaults`), `last` (`{workout_id, started_at, sets: SetEntry[]}` or null), `sets` (array of `{position, reps, duration_ms, load_g, side}` to prefill), `rest_target_s`, `target` (`NextSession` for this exercise or null) |
 | `WorkoutPut` | `started_at`, `time_zone`, optional `ended_at`, `bodyweight_g`, `notes` |
+| `ActiveWorkout` | `workout` (`Workout`, or null when no workout is active) |
 | `WorkoutPatch` | optional `started_at`, `ended_at`, `bodyweight_g`, `notes` |
 | `Workout` | `id`, `started_at`, `time_zone`, `local_date`, `ended_at`, `bodyweight_g`, `notes`, `exercises` (`WorkoutExercise[]` in position order), `created_at`, `updated_at` |
 | `WorkoutSummary` | `id`, `started_at`, `time_zone`, `local_date`, `ended_at`, `exercises` (array of `{exercise_id, name, session_value, work_sets}`, `work_sets` being the number of work sets) |

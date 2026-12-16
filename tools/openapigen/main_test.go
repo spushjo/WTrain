@@ -314,6 +314,7 @@ func TestGenerateResponses(t *testing.T) {
 	files, err := Generate([]web.Route{
 		route(web.ScopeRead, nil, Inner{}),
 		{Method: http.MethodPost, Path: "/api/v1/auth/logout", Scope: web.ScopeSession, Status: http.StatusNoContent, Summary: "Log out"},
+		{Method: http.MethodPut, Path: "/api/v1/things/{id}", Scope: web.ScopeWrite, Status: http.StatusCreated, Request: Inner{}, Response: Inner{}, Summary: "Put"},
 	})
 	if err != nil {
 		t.Fatalf("generating failed: %v", err)
@@ -338,6 +339,12 @@ func TestGenerateResponses(t *testing.T) {
 				"default": envelope,
 			}},
 			{"/api/v1/auth/logout", "post", map[string]string{"204": `{"description":"No Content"}`, "default": envelope}},
+			// A PUT that creates also answers a repeat or a replace with 200 (ADR-0008).
+			{"/api/v1/things/{id}", "put", map[string]string{
+				"201":     `{"description":"Created","content":{"application/json":{"schema":{"$ref":"#/components/schemas/Inner"}}}}`,
+				"200":     `{"description":"OK","content":{"application/json":{"schema":{"$ref":"#/components/schemas/Inner"}}}}`,
+				"default": envelope,
+			}},
 		} {
 			got := map[string]string{}
 			for code, raw := range doc.Paths[tc.path][tc.method].Responses {

@@ -28,6 +28,7 @@ import (
 	"github.com/spushjo/wtrain/internal/service/exercisesvc"
 	"github.com/spushjo/wtrain/internal/service/profilesvc"
 	"github.com/spushjo/wtrain/internal/service/tokensvc"
+	"github.com/spushjo/wtrain/internal/service/workoutsvc"
 	"github.com/spushjo/wtrain/internal/web"
 	"github.com/spushjo/wtrain/internal/web/apierr"
 	"github.com/spushjo/wtrain/internal/web/apitypes"
@@ -134,7 +135,7 @@ func runCLI(ctx context.Context, args, environ []string, stdout, stderr io.Write
 		log.Error("create the owner", "err", err)
 		return exitFailed
 	}
-	if err := serve(ctx, cfg, db, auth, profilesvc.New(gdb, time.Now), tokensvc.New(gdb, time.Now), exercisesvc.New(gdb, time.Now), log); err != nil {
+	if err := serve(ctx, cfg, db, auth, profilesvc.New(gdb, time.Now), tokensvc.New(gdb, time.Now), exercisesvc.New(gdb, time.Now), workoutsvc.New(gdb, time.Now), log); err != nil {
 		log.Error("server", "err", err)
 		return exitFailed
 	}
@@ -296,7 +297,7 @@ func openAndMigrate(ctx context.Context, cfg config.Config, log *slog.Logger) (*
 }
 
 func serve(ctx context.Context, cfg config.Config, db *sql.DB, auth *authsvc.Service, profiles *profilesvc.Service,
-	tokens *tokensvc.Service, exercises *exercisesvc.Service, log *slog.Logger,
+	tokens *tokensvc.Service, exercises *exercisesvc.Service, workouts *workoutsvc.Service, log *slog.Logger,
 ) error {
 	schema, err := database.SchemaVersion(ctx, db)
 	if err != nil {
@@ -315,6 +316,7 @@ func serve(ctx context.Context, cfg config.Config, db *sql.DB, auth *authsvc.Ser
 		Profiles:       profiles,
 		Tokens:         tokens,
 		Exercises:      exercises,
+		Workouts:       workouts,
 		Throttle:       middleware.NewLoginThrottle(time.Now),
 		CookieSecure:   cfg.CookieSecure,
 		TrustedProxies: cfg.TrustedProxies,

@@ -59,6 +59,14 @@ func TestSchema(t *testing.T) {
 		}
 	})
 
+	t.Run("exercise_with_history_cannot_be_deleted", func(t *testing.T) {
+		db := workoutDB(t)
+		_, err := db.Exec("DELETE FROM exercise WHERE id = ?", pullUpID)
+		if err == nil || !strings.Contains(err.Error(), "FOREIGN KEY") {
+			t.Errorf("deleting an exercise a workout uses gave err %v, want the RESTRICT foreign key to refuse it (I-09)", err)
+		}
+	})
+
 	t.Run("deleting_a_user_deletes_its_sessions", func(t *testing.T) {
 		db := migratedDB(t)
 		mustExec(t, db, insertUser, ownerID, "owner")
@@ -197,6 +205,88 @@ func TestExerciseSchema(t *testing.T) {
 		var n int
 		if err := db.QueryRow("SELECT count(*) FROM exercise").Scan(&n); err != nil || n != 0 {
 			t.Errorf("%d exercises outlived their user (err %v), want ON DELETE CASCADE to remove them", n, err)
+		}
+	})
+}
+
+const (
+	pullUpID          = "019a0f3f-0000-7000-8000-000000000001"
+	workoutID         = "019a0f40-0000-7000-8000-000000000001"
+	workoutExerciseID = "019a0f41-0000-7000-8000-000000000001"
+	insertWorkout     = `INSERT INTO workout (id, user_id, started_at_ms, time_zone, ended_at_ms, bodyweight_g, notes, created_at_ms, updated_at_ms)
+		VALUES (?, ?, ?, 'Europe/Istanbul', ?, ?, ?, 1, 1)`
+	insertWorkoutExercise = `INSERT INTO workout_exercise (id, user_id, workout_id, exercise_id, position, rest_target_s, notes, created_at_ms, updated_at_ms)
+		VALUES (?, ?, ?, ?, ?, ?, ?, 1, 1)`
+)
+
+// workoutDB holds the owner's Pull-up, done in one workout.
+func workoutDB(t *testing.T) *sql.DB {
+	t.Helper()
+	db := migratedDB(t)
+	mustExec(t, db, insertUser, ownerID, "owner")
+	mustExec(t, db, insertExercise, pullUpID, ownerID, "Pull-up", "pull-up", "bilateral", "reps", "bodyweight", 5, 120)
+	mustExec(t, db, insertWorkout, workoutID, ownerID, 1790609400000, nil, nil, "")
+	mustExec(t, db, insertWorkoutExercise, workoutExerciseID, ownerID, workoutID, pullUpID, 0, nil, "")
+	return db
+}
+
+func TestWorkoutSchema(t *testing.T) {
+	id := func(n int) string { return fmt.Sprintf("019a0f42-0000-7000-8000-%012d", n) }
+	const started = 1790609400000
+
+	t.Run("workout_constraints_reject_bad_rows", func(t *testing.T) {
+		for _, tc := range []struct {
+			name, sql string
+			args      []any
+			want      string
+		}{
+			{"ended_before_it_started", insertWorkout, []any{id(1), ownerID, started, started - 1, nil, ""}, "CHECK"},
+			{"bodyweight_under_20_kg", insertWorkout, []any{id(2), ownerID, started, nil, 19999, ""}, "CHECK"},
+			{"bodyweight_over_400_kg", insertWorkout, []any{id(3), ownerID, started, nil, 400001, ""}, "CHECK"},
+			{"workout_notes_over_2000_characters", insertWorkout, []any{id(4), ownerID, started, nil, nil, strings.Repeat("n", 2001)}, "CHECK"},
+			{"workout_of_unknown_user", insertWorkout, []any{id(5), otherID, started, nil, nil, ""}, "FOREIGN KEY"},
+			{"negative_position", insertWorkoutExercise, []any{id(6), ownerID, workoutID, pullUpID, -1, nil, ""}, "CHECK"},
+			{"rest_target_over_15_minutes", insertWorkoutExercise, []any{id(7), ownerID, workoutID, pullUpID, 1, 901, ""}, "CHECK"},
+			{"exercise_notes_over_1000_characters", insertWorkoutExercise, []any{id(8), ownerID, workoutID, pullUpID, 1, nil, strings.Repeat("n", 1001)}, "CHECK"},
+			{"unknown_workout", insertWorkoutExercise, []any{id(9), ownerID, id(99), pullUpID, 1, nil, ""}, "FOREIGN KEY"},
+			{"unknown_exercise", insertWorkoutExercise, []any{id(10), ownerID, workoutID, id(98), 1, nil, ""}, "FOREIGN KEY"},
+		} {
+			t.Run(tc.name, func(t *testing.T) {
+				db := workoutDB(t)
+				_, err := db.Exec(tc.sql, tc.args...)
+				if err == nil || !strings.Contains(err.Error(), tc.want) {
+					t.Errorf("the schema accepted a bad row (err %v), want a %s constraint failure", err, tc.want)
+				}
+			})
+		}
+	})
+
+	t.Run("an_unfinished_workout_has_no_end_and_empty_notes", func(t *testing.T) {
+		db := workoutDB(t)
+		mustExec(t, db, `INSERT INTO workout (id, user_id, started_at_ms, time_zone, created_at_ms, updated_at_ms)
+			VALUES (?, ?, ?, 'UTC', 1, 1)`, id(1), ownerID, started)
+		var notes string
+		var ended sql.NullInt64
+		if err := db.QueryRow("SELECT ended_at_ms, notes FROM workout WHERE id = ?", id(1)).Scan(&ended, &notes); err != nil || ended.Valid || notes != "" {
+			t.Errorf("a new workout has ended_at_ms %v and notes %q (err %v), want NULL and empty", ended, notes, err)
+		}
+	})
+
+	t.Run("deleting_a_workout_deletes_its_exercises", func(t *testing.T) {
+		db := workoutDB(t)
+		mustExec(t, db, "DELETE FROM workout WHERE id = ?", workoutID)
+		var n int
+		if err := db.QueryRow("SELECT count(*) FROM workout_exercise").Scan(&n); err != nil || n != 0 {
+			t.Errorf("%d workout exercises outlived their workout (err %v), want ON DELETE CASCADE to remove them", n, err)
+		}
+	})
+
+	t.Run("deleting_a_user_deletes_its_workouts", func(t *testing.T) {
+		db := workoutDB(t)
+		mustExec(t, db, "DELETE FROM user WHERE id = ?", ownerID)
+		var n int
+		if err := db.QueryRow("SELECT (SELECT count(*) FROM workout) + (SELECT count(*) FROM workout_exercise)").Scan(&n); err != nil || n != 0 {
+			t.Errorf("%d workout rows outlived their user (err %v), want ON DELETE CASCADE to remove them", n, err)
 		}
 	})
 }

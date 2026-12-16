@@ -1157,7 +1157,7 @@
         "docs/adr/0008-client-generated-ids-and-idempotent-put.md",
         "docs/spec/06-architecture.md#frontend-slices"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "F-017",

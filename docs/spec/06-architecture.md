@@ -153,8 +153,8 @@ The frontend follows Feature-Sliced Design (ADR-0019). This table is the slice m
 | `features/edit-profile` | `ui/ProfileFields.vue` (time zone, units), `TimeZoneSelect`; `lib/zones.ts` (the zone list) | F-009 | setup, settings |
 | `features/change-password` | `ui/ChangePasswordForm.vue`, `api/changePassword.ts` | F-009 | setup, settings |
 | `features/switch-theme` | `model/theme.ts` (`applyTheme` and the `wtrain.theme` copy), `model/useTheme.ts`, `ui/ThemeSwitch.vue` | F-011 | `widgets/app-shell`, settings |
-| `features/pick-exercise` | `ui/ExercisePicker.vue` (dialog sorted by days since) | F-015 | today, log |
-| `features/start-workout` | `model/useStartWorkout.ts` (creates the workout and its first exercise through the outbox, then opens `log`), `ui/StartWorkoutButton.vue` | F-015 | today, exercise-progress |
+| `features/pick-exercise` | `ui/ExercisePicker.vue` (dialog sorted by days since), `model/order.ts` (`byDaysSince`, also the Today hero's choice until F-042) | F-015 | today, log |
+| `features/start-workout` | `model/useStartWorkout.ts` (creates the workout and its first exercise through the outbox, then opens `log`) (F-015), `ui/StartWorkoutButton.vue` (the first feature with a second page that starts a workout, I15-7) | F-015 | today, exercise-progress |
 | `entities/owner` | `api/` `useMeQuery` (with the `wtrain.me` copy), profile query and mutation | F-008 (F-009 profile) | `app`, pages, features |
 | `entities/exercise` | `api/` exercise queries and mutations; `lib/` laterality and measure words | F-012 | pages, features |
 | `entities/workout` | `api/` workout list, detail, active and summary queries; workout and workout-exercise writes through the outbox | F-015 (F-019, F-045, F-046 queries) | pages, features |

@@ -627,6 +627,260 @@
         }
       }
     },
+    "/api/v1/workout-exercises/{id}": {
+      "delete": {
+        "summary": "Remove an exercise added to a workout by mistake, with its sets",
+        "security": [
+          {
+            "session": []
+          },
+          {
+            "bearer": [
+              "write"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "default": {
+            "description": "Error envelope",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "summary": "Add an exercise to a workout under the client's id (201), or repeat or replace it (200)",
+        "security": [
+          {
+            "session": []
+          },
+          {
+            "bearer": [
+              "write"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WorkoutExercisePut"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WorkoutExercise"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WorkoutExercise"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error envelope",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/workouts/active": {
+      "get": {
+        "summary": "The newest unfinished workout started in the last 12 hours, or null",
+        "security": [
+          {
+            "session": []
+          },
+          {
+            "bearer": [
+              "read"
+            ]
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ActiveWorkout"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error envelope",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/workouts/{id}": {
+      "get": {
+        "summary": "One workout with its exercises in position order",
+        "security": [
+          {
+            "session": []
+          },
+          {
+            "bearer": [
+              "read"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Workout"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error envelope",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "summary": "Create a workout under the client's id (201), or repeat or replace it (200)",
+        "security": [
+          {
+            "session": []
+          },
+          {
+            "bearer": [
+              "write"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WorkoutPut"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Workout"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Workout"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error envelope",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/healthz": {
       "get": {
         "summary": "Report that the service and its database are up",
@@ -658,6 +912,24 @@
   },
   "components": {
     "schemas": {
+      "ActiveWorkout": {
+        "type": "object",
+        "properties": {
+          "workout": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Workout"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "workout"
+        ]
+      },
       "ApiToken": {
         "type": "object",
         "properties": {
@@ -1349,6 +1621,352 @@
             ]
           }
         }
+      },
+      "SetEntry": {
+        "type": "object",
+        "properties": {
+          "completed_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "examples": [
+              "2026-12-13T06:24:10.000Z"
+            ]
+          },
+          "created_at": {
+            "type": "string",
+            "examples": [
+              "2026-12-13T06:24:10.000Z"
+            ]
+          },
+          "duration_ms": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "examples": [
+              45000
+            ]
+          },
+          "id": {
+            "type": "string",
+            "examples": [
+              "019a0f42-0000-7000-8000-000000000001"
+            ]
+          },
+          "kind": {
+            "type": "string",
+            "examples": [
+              "work"
+            ]
+          },
+          "load_g": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "examples": [
+              10000
+            ]
+          },
+          "position": {
+            "type": "integer",
+            "examples": [
+              0
+            ]
+          },
+          "reps": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "examples": [
+              8
+            ]
+          },
+          "rir": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "examples": [
+              2
+            ]
+          },
+          "side": {
+            "type": "string",
+            "examples": [
+              "none"
+            ]
+          },
+          "updated_at": {
+            "type": "string",
+            "examples": [
+              "2026-12-13T06:24:10.000Z"
+            ]
+          },
+          "workout_exercise_id": {
+            "type": "string",
+            "examples": [
+              "019a0f41-0000-7000-8000-000000000001"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "workout_exercise_id",
+          "position",
+          "kind",
+          "reps",
+          "duration_ms",
+          "load_g",
+          "side",
+          "rir",
+          "completed_at",
+          "created_at",
+          "updated_at"
+        ]
+      },
+      "Workout": {
+        "type": "object",
+        "properties": {
+          "bodyweight_g": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "examples": [
+              78500
+            ]
+          },
+          "created_at": {
+            "type": "string",
+            "examples": [
+              "2026-12-13T06:20:00.000Z"
+            ]
+          },
+          "ended_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "examples": [
+              "2026-12-13T07:05:00.000Z"
+            ]
+          },
+          "exercises": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WorkoutExercise"
+            }
+          },
+          "id": {
+            "type": "string",
+            "examples": [
+              "019a0f40-0000-7000-8000-000000000001"
+            ]
+          },
+          "local_date": {
+            "type": "string",
+            "examples": [
+              "2026-12-13"
+            ]
+          },
+          "notes": {
+            "type": "string",
+            "examples": [
+              "Felt strong"
+            ]
+          },
+          "started_at": {
+            "type": "string",
+            "examples": [
+              "2026-12-13T06:20:00.000Z"
+            ]
+          },
+          "time_zone": {
+            "type": "string",
+            "examples": [
+              "Europe/Istanbul"
+            ]
+          },
+          "updated_at": {
+            "type": "string",
+            "examples": [
+              "2026-12-13T06:20:00.000Z"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "started_at",
+          "time_zone",
+          "local_date",
+          "ended_at",
+          "bodyweight_g",
+          "notes",
+          "exercises",
+          "created_at",
+          "updated_at"
+        ]
+      },
+      "WorkoutExercise": {
+        "type": "object",
+        "properties": {
+          "exercise_id": {
+            "type": "string",
+            "examples": [
+              "019a0f3f-0000-7000-8000-000000000001"
+            ]
+          },
+          "exercise_name": {
+            "type": "string",
+            "examples": [
+              "Pull-up"
+            ]
+          },
+          "id": {
+            "type": "string",
+            "examples": [
+              "019a0f41-0000-7000-8000-000000000001"
+            ]
+          },
+          "notes": {
+            "type": "string",
+            "examples": [
+              "Narrow grip"
+            ]
+          },
+          "position": {
+            "type": "integer",
+            "examples": [
+              0
+            ]
+          },
+          "rest_target_s": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "examples": [
+              90
+            ]
+          },
+          "session_value": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "examples": [
+              40
+            ]
+          },
+          "sets": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SetEntry"
+            }
+          },
+          "workout_id": {
+            "type": "string",
+            "examples": [
+              "019a0f40-0000-7000-8000-000000000001"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "workout_id",
+          "exercise_id",
+          "exercise_name",
+          "position",
+          "rest_target_s",
+          "notes",
+          "sets",
+          "session_value"
+        ]
+      },
+      "WorkoutExercisePut": {
+        "type": "object",
+        "properties": {
+          "exercise_id": {
+            "type": "string",
+            "examples": [
+              "019a0f3f-0000-7000-8000-000000000001"
+            ]
+          },
+          "notes": {
+            "type": "string",
+            "maxLength": 1000,
+            "examples": [
+              "Narrow grip"
+            ]
+          },
+          "position": {
+            "type": "integer",
+            "examples": [
+              0
+            ]
+          },
+          "rest_target_s": {
+            "type": "integer",
+            "examples": [
+              90
+            ]
+          },
+          "workout_id": {
+            "type": "string",
+            "examples": [
+              "019a0f40-0000-7000-8000-000000000001"
+            ]
+          }
+        },
+        "required": [
+          "workout_id",
+          "exercise_id",
+          "position"
+        ]
+      },
+      "WorkoutPut": {
+        "type": "object",
+        "properties": {
+          "bodyweight_g": {
+            "type": "integer",
+            "examples": [
+              78500
+            ]
+          },
+          "ended_at": {
+            "type": "string",
+            "examples": [
+              "2026-12-13T07:05:00.000Z"
+            ]
+          },
+          "notes": {
+            "type": "string",
+            "maxLength": 2000,
+            "examples": [
+              "Felt strong"
+            ]
+          },
+          "started_at": {
+            "type": "string",
+            "examples": [
+              "2026-12-13T06:20:00.000Z"
+            ]
+          },
+          "time_zone": {
+            "type": "string",
+            "examples": [
+              "Europe/Istanbul"
+            ]
+          }
+        },
+        "required": [
+          "started_at",
+          "time_zone"
+        ]
       }
     },
     "securitySchemes": {

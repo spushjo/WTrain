@@ -136,5 +136,34 @@ func Routes(o Options) []Route {
 			Request: apitypes.ExercisePatch{}, Response: apitypes.Exercise{},
 			Summary: "Rename, change the defaults of, archive or unarchive an exercise",
 		},
+		{
+			Method: http.MethodGet, Path: "/api/v1/workouts/active", Scope: ScopeRead,
+			Handler:  controller.ActiveWorkout(o.Workouts),
+			Response: apitypes.ActiveWorkout{},
+			Summary:  "The newest unfinished workout started in the last 12 hours, or null",
+		},
+		{
+			Method: http.MethodPut, Path: "/api/v1/workouts/{id}", Scope: ScopeWrite, Status: http.StatusCreated,
+			Handler: controller.PutWorkout(o.Workouts),
+			Request: apitypes.WorkoutPut{}, Response: apitypes.Workout{},
+			Summary: "Create a workout under the client's id (201), or repeat or replace it (200)",
+		},
+		{
+			Method: http.MethodGet, Path: "/api/v1/workouts/{id}", Scope: ScopeRead,
+			Handler:  controller.GetWorkout(o.Workouts),
+			Response: apitypes.Workout{},
+			Summary:  "One workout with its exercises in position order",
+		},
+		{
+			Method: http.MethodPut, Path: "/api/v1/workout-exercises/{id}", Scope: ScopeWrite, Status: http.StatusCreated,
+			Handler: controller.PutWorkoutExercise(o.Workouts),
+			Request: apitypes.WorkoutExercisePut{}, Response: apitypes.WorkoutExercise{},
+			Summary: "Add an exercise to a workout under the client's id (201), or repeat or replace it (200)",
+		},
+		{
+			Method: http.MethodDelete, Path: "/api/v1/workout-exercises/{id}", Scope: ScopeWrite, Status: http.StatusNoContent,
+			Handler: controller.DeleteWorkoutExercise(o.Workouts),
+			Summary: "Remove an exercise added to a workout by mistake, with its sets",
+		},
 	}
 }
