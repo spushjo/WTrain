@@ -1,12 +1,13 @@
 import "@testing-library/jest-dom/vitest";
 import { QueryClient, VueQueryPlugin } from "@tanstack/vue-query";
-import { cleanup, render, screen, within } from "@testing-library/vue";
+import { cleanup, render, screen, waitFor, within } from "@testing-library/vue";
+import userEvent from "@testing-library/user-event";
 import { http, HttpResponse } from "msw";
 import { setupServer } from "msw/node";
 import { createPinia } from "pinia";
 import { afterAll, afterEach, beforeAll, describe, expect, it } from "vitest";
 import { createMemoryHistory, createRouter } from "vue-router";
-import type { Profile, Workout } from "@/shared/api";
+import type { Exercise, Profile, SetEntry, Workout } from "@/shared/api";
 import { i18n } from "@/shared/i18n";
 import history from "../../../../../testdata/history/history.json";
 import WorkoutPage from "./WorkoutPage.vue";
@@ -18,6 +19,19 @@ afterEach(() => {
   cleanup();
 });
 afterAll(() => server.close());
+
+// The fixture's exercises as GET /exercises answers them, with ids by catalogue order.
+const exercises: Exercise[] = history.exercises.map((e, i) => ({
+  ...e,
+  id: `019a0f3f-0000-7000-8000-00000000000${i}`,
+  archived: false,
+  session_count: 0,
+  last_trained_local_date: null,
+  created_at: "2026-09-01T08:00:00.000Z",
+  updated_at: "2026-09-01T08:00:00.000Z",
+}));
+const idOf = (key: string) =>
+  exercises[history.exercises.findIndex((e) => e.key === key)]!.id;
 
 const lisbon = history.workouts.find(
   (w) => w.started_at === "2026-10-30T22:30:00.000Z",
@@ -36,7 +50,7 @@ function lisbonWorkout(): Workout {
     exercises: lisbon.exercises.map((e) => ({
       id: e.id,
       workout_id: e.workout_id,
-      exercise_id: "019a0f3f-0000-7000-8000-000000000001",
+      exercise_id: idOf(e.exercise),
       exercise_name: history.exercises.find((x) => x.key === e.exercise)!.name,
       position: e.position,
       rest_target_s: e.rest_target_s,
@@ -65,11 +79,95 @@ function profileIn(timeZone: string): Profile {
   };
 }
 
-function serve(workout: Workout, profile: Profile) {
+type Sent = { method: string; path: string; body: unknown };
+
+// A server that keeps what it is sent, as 04 specifies: PATCH merges, PUT /sets creates or replaces,
+// DELETE removes the workout so a GET then answers 404. Returns every write in order.
+function serve(
+  workout: Workout,
+  profile: Profile,
+  { refuse }: { refuse?: Record<string, unknown> } = {},
+): Sent[] {
+  let stored: Workout | null = structuredClone(workout);
+  const sent: Sent[] = [];
+  const notFound = () =>
+    HttpResponse.json(
+      {
+        error: {
+          code: "not_found",
+          message: "No such route or resource.",
+          message_key: "api.error.not_found",
+          fields: [],
+          request_id: "",
+        },
+      },
+      { status: 404 },
+    );
   server.use(
-    http.get("*/api/v1/workouts/:id", () => HttpResponse.json(workout)),
+    http.get("*/api/v1/workouts/:id", () =>
+      stored ? HttpResponse.json(stored) : notFound(),
+    ),
     http.get("*/api/v1/profile", () => HttpResponse.json(profile)),
+    http.get("*/api/v1/exercises", () =>
+      HttpResponse.json({ items: exercises }),
+    ),
+    http.patch("*/api/v1/workouts/:id", async ({ request, params }) => {
+      const body = (await request.json()) as Partial<Workout>;
+      sent.push({ method: "PATCH", path: `workouts/${params.id}`, body });
+      if (refuse) return HttpResponse.json(refuse, { status: 400 });
+      stored = { ...stored!, ...body };
+      return HttpResponse.json(stored);
+    }),
+    http.put("*/api/v1/sets/:id", async ({ request, params }) => {
+      const body = (await request.json()) as Omit<
+        SetEntry,
+        "id" | "created_at" | "updated_at"
+      >;
+      sent.push({ method: "PUT", path: `sets/${params.id}`, body });
+      const set: SetEntry = {
+        ...body,
+        id: String(params.id),
+        created_at: "2026-12-13T08:24:10.000Z",
+        updated_at: "2026-12-13T08:24:10.000Z",
+      };
+      stored = {
+        ...stored!,
+        exercises: stored!.exercises.map((e) =>
+          e.id !== set.workout_exercise_id
+            ? e
+            : {
+                ...e,
+                sets: [...e.sets.filter((s) => s.id !== set.id), set].sort(
+                  (a, b) => a.position - b.position,
+                ),
+              },
+        ),
+      };
+      return HttpResponse.json(set, {
+        status: workout.exercises.some((e) =>
+          e.sets.some((s) => s.id === set.id),
+        )
+          ? 200
+          : 201,
+      });
+    }),
+    http.delete("*/api/v1/workouts/:id", ({ params }) => {
+      sent.push({
+        method: "DELETE",
+        path: `workouts/${params.id}`,
+        body: null,
+      });
+      stored = null;
+      return new HttpResponse(null, { status: 204 });
+    }),
   );
+  return sent;
+}
+
+function pullUpSets(): string[] {
+  return within(screen.getByRole("list", { name: "Pull-up sets" }))
+    .getAllByRole("listitem")
+    .map((r) => r.textContent ?? "");
 }
 
 async function renderWorkout(id = lisbon.id) {
@@ -136,5 +234,196 @@ describe("WorkoutPage", () => {
       lisbon.exercises[0]!.sets.map((s, i) => `Set ${i + 1}${s.reps} reps`),
     );
     expect(screen.getByText(lisbon.notes)).toBeInTheDocument();
+  });
+  it("stores the notes and bodyweight edited", async () => {
+    const sent = serve(lisbonWorkout(), profileIn("Europe/Istanbul"));
+    const user = userEvent.setup();
+    await renderWorkout();
+    await user.click(await screen.findByRole("button", { name: "Edit" }));
+    const notes = screen.getByRole("textbox", { name: "Notes" });
+    await user.clear(notes);
+    await user.type(notes, "Felt strong");
+    await user.type(
+      screen.getByRole("textbox", { name: "Bodyweight (kg)" }),
+      "78.5",
+    );
+    await user.click(screen.getByRole("button", { name: "Save" }));
+    await waitFor(() => expect(sent).toHaveLength(1));
+    expect(sent[0]).toEqual({
+      method: "PATCH",
+      path: `workouts/${lisbon.id}`,
+      body: { notes: "Felt strong", bodyweight_g: 78_500 },
+    });
+    expect(
+      await screen.findByText("78.5 kg"),
+      "back in view, the bodyweight in the profile's units",
+    ).toBeInTheDocument();
+    expect(screen.getByText("Felt strong")).toBeInTheDocument();
+  });
+
+  it("adds a set in Edit, in position order and not completed live", async () => {
+    const sent = serve(lisbonWorkout(), profileIn("Europe/Istanbul"));
+    const user = userEvent.setup();
+    await renderWorkout();
+    const planned = lisbon.exercises[0]!.sets;
+    await user.click(await screen.findByRole("button", { name: "Edit" }));
+    await user.click(
+      within(screen.getByRole("region", { name: "Pull-up" })).getByRole(
+        "button",
+        { name: "Add set" },
+      ),
+    );
+    expect(
+      screen.getByRole("spinbutton", { name: "Pull-up set 6 reps" }),
+      "the new set starts at the value of the set before it",
+    ).toHaveAttribute("aria-valuenow", String(planned.at(-1)!.reps));
+    await user.click(screen.getByRole("button", { name: "Save" }));
+    await waitFor(() => expect(sent).toHaveLength(1));
+    expect(sent[0]!.method).toBe("PUT");
+    expect(sent[0]!.path).toMatch(
+      /^sets\/[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/,
+    );
+    expect(sent[0]!.body).toEqual({
+      workout_exercise_id: lisbon.exercises[0]!.id,
+      position: planned.length,
+      kind: "work",
+      reps: planned.at(-1)!.reps,
+      duration_ms: null,
+      load_g: null,
+      side: "none",
+      rir: null,
+      completed_at: null,
+    });
+    await waitFor(() =>
+      expect(
+        pullUpSets(),
+        "the added set comes last, in position order",
+      ).toEqual([
+        ...planned.map((s, i) => `Set ${i + 1}${s.reps} reps`),
+        `Set ${planned.length + 1}${planned.at(-1)!.reps} reps`,
+      ]),
+    );
+  });
+
+  it("corrects a set's reps under its own id", async () => {
+    const sent = serve(lisbonWorkout(), profileIn("Europe/Istanbul"));
+    const user = userEvent.setup();
+    await renderWorkout();
+    const first = lisbon.exercises[0]!.sets[0]!;
+    await user.click(await screen.findByRole("button", { name: "Edit" }));
+    await user.click(
+      within(screen.getByRole("region", { name: "Pull-up" })).getAllByRole(
+        "button",
+        { name: "One rep more" },
+      )[0]!,
+    );
+    await user.click(screen.getByRole("button", { name: "Save" }));
+    await waitFor(() => expect(sent).toHaveLength(1));
+    const { id, ...stored } = first;
+    expect(sent[0]).toEqual({
+      method: "PUT",
+      path: `sets/${id}`,
+      body: { ...stored, reps: first.reps! + 1 },
+    });
+  });
+
+  it("moves the start time, read and written in the workout's zone", async () => {
+    const sent = serve(lisbonWorkout(), profileIn("Europe/Istanbul"));
+    const user = userEvent.setup();
+    await renderWorkout();
+    await user.click(await screen.findByRole("button", { name: "Edit" }));
+    const start = screen.getByLabelText("Start time");
+    expect(start, "22:30 in Lisbon, not 01:30 in Istanbul").toHaveValue(
+      "2026-10-30T22:30",
+    );
+    await user.clear(start);
+    await user.type(start, "2026-10-30T21:45");
+    await user.click(screen.getByRole("button", { name: "Save" }));
+    await waitFor(() => expect(sent).toHaveLength(1));
+    expect(sent[0]!.body).toEqual({ started_at: "2026-10-30T21:45:00.000Z" });
+  });
+
+  it("shows the server's I-03 refusal under the start time", async () => {
+    serve(lisbonWorkout(), profileIn("Europe/Istanbul"), {
+      refuse: {
+        error: {
+          code: "validation_failed",
+          message: "The request has invalid fields.",
+          message_key: "api.error.validation_failed",
+          fields: [
+            {
+              field: "started_at",
+              code: "too_late",
+              params: { max: lisbon.ended_at },
+            },
+          ],
+          request_id: "",
+        },
+      },
+    });
+    const user = userEvent.setup();
+    await renderWorkout();
+    await user.click(await screen.findByRole("button", { name: "Edit" }));
+    const start = screen.getByLabelText("Start time");
+    await user.clear(start);
+    await user.type(start, "2026-10-30T23:30");
+    await user.click(screen.getByRole("button", { name: "Save" }));
+    expect(
+      await screen.findByText("Choose a time before 10:59 PM."),
+      "the end, as a time in the workout's zone",
+    ).toBeInTheDocument();
+    expect(start).toHaveAccessibleDescription("Choose a time before 10:59 PM.");
+  });
+
+  it("refuses a bodyweight out of range in the owner's units", async () => {
+    const sent = serve(lisbonWorkout(), profileIn("Europe/Istanbul"));
+    const user = userEvent.setup();
+    await renderWorkout();
+    await user.click(await screen.findByRole("button", { name: "Edit" }));
+    const bodyweight = screen.getByRole("textbox", { name: "Bodyweight (kg)" });
+    await user.type(bodyweight, "19.9");
+    await user.click(screen.getByRole("button", { name: "Save" }));
+    expect(bodyweight).toHaveAccessibleDescription(
+      "Enter a value from 20 to 400.",
+    );
+    expect(sent, "nothing is sent").toEqual([]);
+  });
+
+  it("Cancel leaves the workout as it was", async () => {
+    const sent = serve(lisbonWorkout(), profileIn("Europe/Istanbul"));
+    const user = userEvent.setup();
+    await renderWorkout();
+    await user.click(await screen.findByRole("button", { name: "Edit" }));
+    await user.type(screen.getByRole("textbox", { name: "Notes" }), "!");
+    await user.click(screen.getByRole("button", { name: "Cancel" }));
+    expect(screen.getByText(lisbon.notes)).toBeInTheDocument();
+    expect(
+      screen.queryByRole("textbox", { name: "Notes" }),
+      "back in view",
+    ).not.toBeInTheDocument();
+    expect(sent).toEqual([]);
+  });
+
+  it("deletes the workout after confirmation and opens Today", async () => {
+    const sent = serve(lisbonWorkout(), profileIn("Europe/Istanbul"));
+    const user = userEvent.setup();
+    const { router } = await renderWorkout();
+    await user.click(
+      await screen.findByRole("button", { name: "Delete workout" }),
+    );
+    const dialog = screen.getByRole("dialog", { name: "Delete workout" });
+    expect(dialog).toHaveTextContent(
+      "Delete this workout? Its sets are deleted too. This can't be undone.",
+    );
+    expect(sent, "nothing is deleted before the owner confirms").toEqual([]);
+    await user.click(
+      within(dialog).getByRole("button", { name: "Delete workout" }),
+    );
+    await waitFor(() =>
+      expect(router.currentRoute.value.name, "Today opens").toBe("today"),
+    );
+    expect(sent).toEqual([
+      { method: "DELETE", path: `workouts/${lisbon.id}`, body: null },
+    ]);
   });
 });

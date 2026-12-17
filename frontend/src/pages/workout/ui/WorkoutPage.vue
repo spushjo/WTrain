@@ -1,21 +1,41 @@
 <script setup lang="ts">
-import { useQuery } from "@tanstack/vue-query";
-import { computed } from "vue";
+import { useQuery, useQueryClient } from "@tanstack/vue-query";
+import { computed, reactive, ref } from "vue";
 import { useI18n } from "vue-i18n";
-import { useRoute } from "vue-router";
+import { useRoute, useRouter } from "vue-router";
+import { exercisesQuery } from "@/entities/exercise";
 import { profileQuery } from "@/entities/owner";
-import { workoutQuery } from "@/entities/workout";
-import { messageKeyOf } from "@/shared/api";
+import { putSet } from "@/entities/set";
+import { deleteWorkout, patchWorkout, workoutQuery } from "@/entities/workout";
 import {
-  formatDuration,
-  formatLongDate,
-  formatTime,
-  massValue,
-} from "@/shared/lib";
-import { AppPanel, AppSkeleton, ErrorState, PageHeader } from "@/shared/ui";
+  ApiError,
+  type FieldError,
+  messageKeyOf,
+  queryKeys,
+  type SetEntry,
+  type SetPut,
+  type WorkoutExercise,
+  type WorkoutPatch,
+} from "@/shared/api";
+import { formatLongDate, formatTime, massValue, uuidv7 } from "@/shared/lib";
+import {
+  AppButton,
+  AppDialog,
+  AppPanel,
+  AppSkeleton,
+  ErrorState,
+  FormField,
+  FormMessage,
+  PageHeader,
+  TextInput,
+} from "@/shared/ui";
+import { instantFromLocal, localInput, parseMass } from "../model/edit";
+import WorkoutSets, { type WorkoutSetRow } from "./WorkoutSets.vue";
 
 const { t } = useI18n();
 const route = useRoute();
+const router = useRouter();
+const queryClient = useQueryClient();
 
 const workoutId = computed(() => String(route.params.id));
 const workout = useQuery(computed(() => workoutQuery(workoutId.value)));
@@ -49,16 +69,213 @@ const bodyweight = computed(() => {
     : t("workout.mass_metric", { value });
 });
 
-// Timed sets show m:ss until F-027 brings their full format.
-function setValue(reps: number | null, durationMs: number | null): string {
-  if (reps !== null) return t("workout.reps", reps);
-  return durationMs === null ? "" : formatDuration(durationMs / 1000);
+// A set in Edit: its PUT body without reps, which the stepper holds; stored is null for an added set.
+interface DraftSet {
+  id: string;
+  entryId: string;
+  reps: number;
+  body: Omit<SetPut, "reps">;
+  stored: number | null;
+}
+
+const editing = ref(false);
+const draft = reactive({
+  startedAt: "",
+  notes: "",
+  bodyweight: "",
+  sets: [] as DraftSet[],
+});
+const errors = ref<Record<string, string>>({});
+const failed = ref<unknown>(null);
+const busy = ref(false);
+const confirming = ref(false);
+// Laterality and measure of each exercise, for the sets Edit adds (I-05).
+const exercises = useQuery(
+  computed(() => ({ ...exercisesQuery(true), enabled: editing.value })),
+);
+
+function exerciseOf(entry: WorkoutExercise) {
+  return exercises.data.value?.items.find((e) => e.id === entry.exercise_id);
+}
+
+function rowsOf(entry: WorkoutExercise): WorkoutSetRow[] {
+  if (!editing.value)
+    return entry.sets.map((s) => ({
+      id: s.id,
+      position: s.position,
+      reps: s.reps,
+      durationMs: s.duration_ms,
+    }));
+  return draft.sets
+    .filter((d) => d.entryId === entry.id)
+    .map((d) => ({
+      id: d.id,
+      position: d.body.position,
+      reps: d.reps,
+      durationMs: null,
+    }));
+}
+
+// A correction resends every stored field, so only reps change (I-11).
+function putBody(s: SetEntry): Omit<SetPut, "reps"> {
+  return {
+    workout_exercise_id: s.workout_exercise_id,
+    position: s.position,
+    kind: s.kind,
+    duration_ms: s.duration_ms,
+    load_g: s.load_g,
+    side: s.side,
+    rir: s.rir,
+    completed_at: s.completed_at,
+  };
+}
+
+function edit(): void {
+  const w = workout.data.value;
+  if (!w) return;
+  draft.startedAt = localInput(w.started_at, w.time_zone);
+  draft.notes = w.notes;
+  draft.bodyweight =
+    w.bodyweight_g === null
+      ? ""
+      : String(massValue(w.bodyweight_g, units.value));
+  draft.sets = w.exercises.flatMap((e) =>
+    e.sets
+      .filter((s) => s.reps !== null)
+      .map((s) => ({
+        id: s.id,
+        entryId: e.id,
+        reps: s.reps!,
+        body: putBody(s),
+        stored: s.reps,
+      })),
+  );
+  errors.value = {};
+  failed.value = null;
+  editing.value = true;
+}
+
+function change(id: string, reps: number): void {
+  const set = draft.sets.find((d) => d.id === id);
+  if (set) set.reps = reps;
+}
+
+// A set added after the workout was not logged live, so completed_at is null (04, "Sets").
+function addSet(entry: WorkoutExercise): void {
+  const mine = draft.sets.filter((d) => d.entryId === entry.id);
+  const last = mine.at(-1);
+  const unilateral = exerciseOf(entry)?.laterality === "unilateral";
+  draft.sets.push({
+    id: uuidv7(),
+    entryId: entry.id,
+    reps: last?.reps ?? 0,
+    stored: null,
+    body: {
+      workout_exercise_id: entry.id,
+      position:
+        Math.max(
+          -1,
+          ...entry.sets.map((s) => s.position),
+          ...mine.map((d) => d.body.position),
+        ) + 1,
+      kind: "work",
+      duration_ms: null,
+      load_g: last?.body.load_g ?? null,
+      side: last?.body.side ?? (unilateral ? "each" : "none"),
+      rir: null,
+      completed_at: null,
+    },
+  });
+}
+
+// I-03's instants read as times in the workout's zone (I10-10).
+function fieldMessage(f: FieldError, timeZone: string): string {
+  const params = { ...f.params };
+  for (const key of ["min", "max"] as const)
+    if (
+      f.code.startsWith("too_") &&
+      params[key] &&
+      !Number.isNaN(Date.parse(params[key]))
+    )
+      params[key] = formatTime(params[key], timeZone);
+  return t(`api.field.${f.code}`, params);
+}
+
+// Set writes and the PATCH go through the outbox in order (R5-14); only what changed is sent.
+async function save(): Promise<void> {
+  const w = workout.data.value;
+  if (!w) return;
+  errors.value = {};
+  failed.value = null;
+  const mass = parseMass(draft.bodyweight, units.value, w.bodyweight_g);
+  if ("error" in mass) {
+    errors.value = {
+      bodyweight_g: t(`api.field.${mass.error.code}`, mass.error.params),
+    };
+    return;
+  }
+  const patch: WorkoutPatch = {};
+  if (draft.startedAt !== localInput(w.started_at, w.time_zone))
+    patch.started_at = instantFromLocal(draft.startedAt, w.time_zone);
+  if (draft.notes !== w.notes) patch.notes = draft.notes;
+  if (mass.grams !== null && mass.grams !== w.bodyweight_g)
+    patch.bodyweight_g = mass.grams;
+  const writes: Promise<unknown>[] = draft.sets
+    .filter((d) => d.reps !== d.stored)
+    .map((d) => putSet(d.id, { ...d.body, reps: d.reps }));
+  if (Object.keys(patch).length > 0) writes.push(patchWorkout(w.id, patch));
+
+  busy.value = true;
+  const results = await Promise.allSettled(writes);
+  await queryClient.invalidateQueries({ queryKey: queryKeys.workouts });
+  void queryClient.invalidateQueries({ queryKey: queryKeys.exercises });
+  void queryClient.invalidateQueries({ queryKey: queryKeys.prefills });
+  busy.value = false;
+  const refused = results.find((r) => r.status === "rejected");
+  if (!refused) {
+    editing.value = false;
+    return;
+  }
+  const error: unknown = refused.reason;
+  const fields = error instanceof ApiError ? error.fields : [];
+  if (fields.length === 0) failed.value = error;
+  errors.value = Object.fromEntries(
+    fields.map((f) => [f.field, fieldMessage(f, w.time_zone)]),
+  );
+}
+
+async function remove(): Promise<void> {
+  busy.value = true;
+  failed.value = null;
+  try {
+    await deleteWorkout(workoutId.value);
+    confirming.value = false;
+    await router.push({ name: "today" });
+    queryClient.removeQueries({ queryKey: queryKeys.workout(workoutId.value) });
+    void queryClient.invalidateQueries({ queryKey: queryKeys.workouts });
+    void queryClient.invalidateQueries({ queryKey: queryKeys.exercises });
+    void queryClient.invalidateQueries({ queryKey: queryKeys.prefills });
+  } catch (error) {
+    confirming.value = false;
+    failed.value = error;
+  } finally {
+    busy.value = false;
+  }
 }
 </script>
 
 <template>
   <div class="workout-page">
-    <PageHeader :eyebrow="t('workout.eyebrow')" :title="title" :meta="meta" />
+    <PageHeader :eyebrow="t('workout.eyebrow')" :title="title" :meta="meta">
+      <template v-if="workout.data.value && !editing" #actions>
+        <AppButton variant="secondary" @click="edit">{{
+          t("workout.edit")
+        }}</AppButton>
+        <AppButton variant="ghost" @click="confirming = true">{{
+          t("workout.delete")
+        }}</AppButton>
+      </template>
+    </PageHeader>
     <AppSkeleton v-if="queries.some((q) => q.isPending.value)" />
     <ErrorState
       v-else-if="queries.some((q) => q.isError.value)"
@@ -69,27 +286,77 @@ function setValue(reps: number | null, durationMs: number | null): string {
       @retry="queries.forEach((q) => q.refetch())"
     />
     <template v-else-if="workout.data.value">
+      <FormMessage v-if="failed" variant="error">{{
+        t(messageKeyOf(failed))
+      }}</FormMessage>
       <AppPanel
         v-for="entry in workout.data.value.exercises"
         :key="entry.id"
         :title="entry.exercise_name"
       >
-        <ol
-          class="workout-page__sets"
-          :aria-label="t('workout.sets', { name: entry.exercise_name })"
-        >
-          <li v-for="set in entry.sets" :key="set.id" class="workout-page__set">
-            <span class="workout-page__index">{{
-              t("workout.set_index", { n: set.position + 1 })
-            }}</span>
-            <span class="workout-page__value">{{
-              setValue(set.reps, set.duration_ms)
-            }}</span>
-          </li>
-        </ol>
+        <WorkoutSets
+          :name="entry.exercise_name"
+          :sets="rowsOf(entry)"
+          :editable="editing && exerciseOf(entry)?.measure === 'reps'"
+          @change="change"
+          @add="addSet(entry)"
+        />
       </AppPanel>
       <AppPanel :title="t('workout.details')">
-        <dl class="workout-page__details">
+        <form v-if="editing" class="workout-page__form" @submit.prevent="save">
+          <FormField
+            v-slot="field"
+            :label="t('workout.start_time')"
+            :error="errors.started_at"
+          >
+            <TextInput
+              :id="field.id"
+              v-model="draft.startedAt"
+              type="datetime-local"
+              :aria-describedby="field.describedBy"
+              :invalid="field.invalid"
+            />
+          </FormField>
+          <FormField
+            v-slot="field"
+            :label="t('workout.notes')"
+            :error="errors.notes"
+          >
+            <TextInput
+              :id="field.id"
+              v-model="draft.notes"
+              multiline
+              :aria-describedby="field.describedBy"
+              :invalid="field.invalid"
+            />
+          </FormField>
+          <FormField
+            v-slot="field"
+            :label="
+              units === 'imperial'
+                ? t('workout.bodyweight_imperial')
+                : t('workout.bodyweight_metric')
+            "
+            :error="errors.bodyweight_g"
+          >
+            <TextInput
+              :id="field.id"
+              v-model="draft.bodyweight"
+              inputmode="decimal"
+              :aria-describedby="field.describedBy"
+              :invalid="field.invalid"
+            />
+          </FormField>
+          <div class="workout-page__actions">
+            <AppButton variant="primary" type="submit" :busy="busy">{{
+              t("workout.save")
+            }}</AppButton>
+            <AppButton variant="ghost" @click="editing = false">{{
+              t("workout.cancel")
+            }}</AppButton>
+          </div>
+        </form>
+        <dl v-else class="workout-page__details">
           <dt class="workout-page__term">{{ t("workout.notes") }}</dt>
           <dd class="workout-page__notes">
             {{ workout.data.value.notes || t("workout.no_notes") }}
@@ -99,6 +366,17 @@ function setValue(reps: number | null, durationMs: number | null): string {
         </dl>
       </AppPanel>
     </template>
+    <AppDialog v-model:open="confirming" :title="t('workout.delete')">
+      <p>{{ t("workout.delete_confirm") }}</p>
+      <template #actions>
+        <AppButton variant="ghost" @click="confirming = false">{{
+          t("workout.cancel")
+        }}</AppButton>
+        <AppButton variant="primary" :busy="busy" @click="remove">{{
+          t("workout.delete")
+        }}</AppButton>
+      </template>
+    </AppDialog>
   </div>
 </template>
 
@@ -107,22 +385,6 @@ function setValue(reps: number | null, durationMs: number | null): string {
 
 .workout-page {
   @apply flex flex-col gap-6;
-}
-
-.workout-page__sets {
-  @apply flex flex-col divide-y divide-line;
-}
-
-.workout-page__set {
-  @apply flex items-baseline justify-between gap-4 py-3;
-}
-
-.workout-page__index {
-  @apply text-sm font-semibold text-muted;
-}
-
-.workout-page__value {
-  @apply font-display text-xl text-ink tabular-nums;
 }
 
 .workout-page__details {
@@ -144,5 +406,13 @@ function setValue(reps: number | null, durationMs: number | null): string {
 
 .workout-page__notes {
   @apply whitespace-pre-line text-ink;
+}
+
+.workout-page__form {
+  @apply flex flex-col gap-5;
+}
+
+.workout-page__actions {
+  @apply flex flex-wrap gap-3;
 }
 </style>

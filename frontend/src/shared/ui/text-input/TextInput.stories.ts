@@ -19,6 +19,20 @@ type Story = StoryObj<typeof meta>;
 export const Text: Story = {};
 export const Password: Story = { args: { type: "password" } };
 export const Search: Story = { args: { type: "search" } };
+export const DateTime: Story = {
+  render: (args) => ({
+    components: { TextInput },
+    setup: () => ({ args, value: "2026-10-30T22:30" }),
+    template: `<TextInput v-bind="args" v-model="value" type="datetime-local" aria-label="Start time" />`,
+  }),
+};
+export const Multiline: Story = {
+  render: (args) => ({
+    components: { TextInput },
+    setup: () => ({ args, value: "Hotel gym.\nFelt strong." }),
+    template: `<TextInput v-bind="args" v-model="value" multiline aria-label="Notes" />`,
+  }),
+};
 export const Invalid: Story = { args: { invalid: true } };
 export const Disabled: Story = {
   render: (args) => ({
