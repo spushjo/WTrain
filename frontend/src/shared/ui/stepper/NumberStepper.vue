@@ -4,7 +4,8 @@ import { useId } from "vue";
 const props = withDefaults(
   defineProps<{
     label: string;
-    unit: string;
+    // Left out where the value carries its own format (m:ss).
+    unit?: string;
     decrementLabel: string;
     incrementLabel: string;
     target?: string;
@@ -17,6 +18,7 @@ const props = withDefaults(
     compact?: boolean;
   }>(),
   {
+    unit: undefined,
     target: undefined,
     valueText: undefined,
     display: undefined,
@@ -87,7 +89,7 @@ function onKey(event: KeyboardEvent): void {
         @focus="typing = false"
         @keydown="onKey"
         >{{ display ?? model
-        }}<span class="stepper__unit">{{ unit }}</span></output
+        }}<span v-if="unit" class="stepper__unit">{{ unit }}</span></output
       >
       <button
         class="stepper__button"

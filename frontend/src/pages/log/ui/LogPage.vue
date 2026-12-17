@@ -5,6 +5,7 @@ import { computed, ref, watch } from "vue";
 import { useI18n } from "vue-i18n";
 import { useRoute, useRouter } from "vue-router";
 import { exerciseQuery } from "@/entities/exercise";
+import { profileQuery } from "@/entities/owner";
 import { putSet } from "@/entities/set";
 import { patchWorkout, workoutQuery } from "@/entities/workout";
 import {
@@ -15,7 +16,16 @@ import {
   useOutboxStatus,
   type Workout,
 } from "@/shared/api";
-import { useAnnouncer, uuidv7 } from "@/shared/lib";
+import {
+  formatDuration,
+  formatMass,
+  formatValue,
+  gramsOf,
+  loadStep,
+  massValue,
+  useAnnouncer,
+  uuidv7,
+} from "@/shared/lib";
 import {
   ActionBar,
   AppButton,
@@ -27,7 +37,13 @@ import {
   SegmentedControl,
 } from "@/shared/ui";
 import { prefillQuery } from "../api/prefill";
-import { setRows, startValue } from "../model/prefill";
+import {
+  loadToSend,
+  measured,
+  type SetStart,
+  setRows,
+  startSet,
+} from "../model/prefill";
 import { useRestTimer } from "../model/useRestTimer";
 import RestTimer from "./RestTimer.vue";
 import SetList from "./SetList.vue";
@@ -61,7 +77,17 @@ const timer = useRestTimer();
 const restTarget = computed(
   () => entry.value?.rest_target_s ?? prefill.data.value?.rest_target_s ?? 0,
 );
-const queries = [workout, exercise, prefill];
+const profile = useQuery(profileQuery);
+const units = computed(() => profile.data.value?.unit_system ?? "metric");
+const queries = [workout, exercise, prefill, profile];
+
+// How the exercise is done decides what a set records (01, "set_entry"; I-05 to I-08).
+const timed = computed(() => exercise.data.value?.measure === "time");
+const external = computed(() => exercise.data.value?.load_mode === "external");
+const unilateral = computed(
+  () => exercise.data.value?.laterality === "unilateral",
+);
+const measure = computed(() => exercise.data.value?.measure ?? "reps");
 
 const logged = computed(() => entry.value?.sets ?? []);
 const next = computed(() =>
@@ -80,13 +106,79 @@ const finishing = computed(
     next.value >= prefill.data.value.sets.length,
 );
 const busy = ref(false);
+// value is reps, or seconds when timed; load is in the profile's kg or lb, startLoad in grams.
 const value = ref(0);
-// Two sources, compared one by one: a refetched workout must not move a stepper being adjusted.
-watch([() => entry.value?.id, () => prefill.data.value !== undefined], () => {
-  value.value = startValue(prefill.data.value, logged.value, next.value);
-});
+const load = ref(0);
+const startLoad = ref<number | null>(null);
+const side = ref("none");
+
+function begin(start: SetStart): void {
+  value.value = start.value;
+  startLoad.value = start.loadG;
+  load.value = start.loadG === null ? 0 : massValue(start.loadG, units.value);
+  side.value = start.side;
+}
+
+function beginNext(): void {
+  begin(
+    startSet(
+      prefill.data.value,
+      logged.value,
+      next.value,
+      unilateral.value ? "each" : "none",
+    ),
+  );
+}
+
+// Sources compared one by one: a refetched workout must not move a stepper being adjusted.
+watch(
+  [
+    () => entry.value?.id,
+    () => prefill.data.value !== undefined,
+    () => exercise.data.value !== undefined,
+    () => profile.data.value !== undefined,
+  ],
+  beginNext,
+);
 const rir = ref("skip");
 const failed = ref<unknown>(null);
+
+const sideOptions = computed(() => [
+  { value: "each", label: t("log.side_each") },
+  { value: "left", label: t("log.side_left") },
+  { value: "right", label: t("log.side_right") },
+]);
+
+// 05, "Measure": a timed value reads m:ss under the _time keys.
+const eyebrow = computed(() =>
+  target.value
+    ? formatValue(target.value.target_total, measure.value, {
+        reps: (total) => t("log.eyebrow", { total }),
+        time: (total) => t("log.eyebrow_time", { total }),
+      })
+    : t("log.title"),
+);
+const logLabel = computed(() =>
+  formatValue(value.value, measure.value, {
+    reps: (value) => t("log.log_set", { n: current.value + 1, value }),
+    time: (value) => t("log.log_set_time", { n: current.value + 1, value }),
+  }),
+);
+// The hint names no unit, so both measures share its key (05, "Measure").
+const hint = computed(() => {
+  if (!target.value) return undefined;
+  const say = (total: string) => t("log.stepper_hint", { total });
+  return formatValue(target.value.last_value, measure.value, {
+    reps: say,
+    time: say,
+  });
+});
+const loadText = computed(() => {
+  const value = formatMass(gramsOf(load.value, units.value), units.value);
+  return units.value === "imperial"
+    ? t("log.load_imperial", { value })
+    : t("log.load_metric", { value });
+});
 
 const rirOptions = computed(() => [
   { value: "skip", label: t("log.rir_skip") },
@@ -109,7 +201,11 @@ function select(position: number): void {
   const set = logged.value.find((s) => s.position === position);
   if (!set) return;
   editing.value = set;
-  value.value = set.reps ?? 0;
+  begin({
+    value: measured(set) ?? 0,
+    loadG: set.load_g,
+    side: set.side,
+  });
   rir.value = set.rir === null ? "skip" : String(set.rir);
 }
 
@@ -117,19 +213,20 @@ function select(position: number): void {
 async function logSet(): Promise<void> {
   if (!entry.value || !exercise.data.value) return;
   const corrected = editing.value;
-  const planned = prefill.data.value?.sets[current.value];
   const id = corrected?.id ?? uuidv7();
   const body: SetPut = {
     workout_exercise_id: entry.value.id,
     position: current.value,
     kind: corrected?.kind ?? "work",
-    reps: value.value,
-    duration_ms: null,
-    load_g: corrected?.load_g ?? null,
-    side:
-      corrected?.side ??
-      planned?.side ??
-      (exercise.data.value.laterality === "unilateral" ? "each" : "none"),
+    reps: timed.value ? null : value.value,
+    duration_ms: timed.value ? value.value * 1000 : null,
+    load_g: loadToSend(
+      load.value,
+      startLoad.value,
+      units.value,
+      external.value,
+    ),
+    side: side.value,
     rir: rir.value === "skip" ? null : Number(rir.value),
     completed_at: corrected ? corrected.completed_at : new Date().toISOString(),
   };
@@ -138,7 +235,7 @@ async function logSet(): Promise<void> {
   if (!corrected) timer.start(restTarget.value, body.position + 1);
   editing.value = null;
   adding.value = false;
-  value.value = startValue(prefill.data.value, logged.value, next.value);
+  beginNext();
   rir.value = "skip";
   failed.value = null;
   try {
@@ -155,7 +252,7 @@ async function logSet(): Promise<void> {
 
 function addSet(): void {
   adding.value = true;
-  value.value = startValue(prefill.data.value, logged.value, next.value);
+  beginNext();
 }
 
 // Waits for the PATCH, as starting waits for its PUTs (I15-8); the rest ends with the workout (I18-4).
@@ -201,11 +298,7 @@ function keep(set: SetEntry): void {
 <template>
   <div class="log-page">
     <PageHeader
-      :eyebrow="
-        target
-          ? t('log.eyebrow', { total: target.target_total })
-          : t('log.title')
-      "
+      :eyebrow="eyebrow"
       :title="entry?.exercise_name ?? t('log.title')"
     >
       <template #actions>
@@ -228,21 +321,57 @@ function keep(set: SetEntry): void {
       @retry="queries.forEach((q) => q.refetch())"
     />
     <template v-else>
-      <SetList :rows="rows" @select="select" />
-      <NumberStepper
-        v-if="!finishing"
-        v-model="value"
-        :label="t('log.stepper_label', { n: current + 1 })"
-        :target="
-          target
-            ? t('log.stepper_hint', { total: target.last_value })
-            : undefined
-        "
-        :unit="t('log.reps_unit')"
-        :value-text="t('log.reps_value', value)"
-        :decrement-label="t('log.decrement')"
-        :increment-label="t('log.increment')"
+      <SetList
+        :rows="rows"
+        :measure="measure"
+        :load-mode="exercise.data.value?.load_mode ?? 'bodyweight'"
+        :unit-system="units"
+        @select="select"
       />
+      <template v-if="!finishing">
+        <NumberStepper
+          v-if="timed"
+          v-model="value"
+          :label="t('log.stepper_label_time', { n: current + 1 })"
+          :target="hint"
+          :display="formatDuration(value)"
+          :value-text="formatDuration(value)"
+          :step="5"
+          :max="86_400"
+          :decrement-label="t('log.decrement_time')"
+          :increment-label="t('log.increment_time')"
+        />
+        <NumberStepper
+          v-else
+          v-model="value"
+          :label="t('log.stepper_label', { n: current + 1 })"
+          :target="hint"
+          :unit="t('log.reps_unit')"
+          :value-text="t('log.reps_value', value)"
+          :decrement-label="t('log.decrement')"
+          :increment-label="t('log.increment')"
+        />
+        <SegmentedControl
+          v-if="unilateral"
+          v-model="side"
+          :legend="t('log.side_legend')"
+          :options="sideOptions"
+        />
+        <NumberStepper
+          v-model="load"
+          :label="external ? t('log.load_label') : t('log.added_load_label')"
+          :unit="
+            units === 'imperial' ? t('log.unit_imperial') : t('log.unit_metric')
+          "
+          :display="formatMass(gramsOf(load, units), units)"
+          :value-text="loadText"
+          :step="loadStep(units)"
+          :max="massValue(1_000_000, units)"
+          :decrement-label="t('log.load_decrement')"
+          :increment-label="t('log.load_increment')"
+          compact
+        />
+      </template>
       <SegmentedControl
         v-if="!finishing"
         v-model="rir"
@@ -279,7 +408,7 @@ function keep(set: SetEntry): void {
           }}</AppButton>
         </template>
         <AppButton v-else variant="primary" large block @click="logSet">{{
-          t("log.log_set", { n: current + 1, value })
+          logLabel
         }}</AppButton>
       </ActionBar>
     </template>

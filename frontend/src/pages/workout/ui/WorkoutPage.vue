@@ -69,13 +69,21 @@ const bodyweight = computed(() => {
     : t("workout.mass_metric", { value });
 });
 
-// A set in Edit: its PUT body without reps, which the stepper holds; stored is null for an added set.
+// A set in Edit: its PUT body without the measured field, whose value (reps, or seconds when timed)
+// the stepper holds; stored is null for an added set.
 interface DraftSet {
   id: string;
   entryId: string;
-  reps: number;
-  body: Omit<SetPut, "reps">;
+  timed: boolean;
+  value: number;
+  body: Omit<SetPut, "reps" | "duration_ms">;
   stored: number | null;
+}
+
+function measuredOf(d: DraftSet): Pick<SetPut, "reps" | "duration_ms"> {
+  return d.timed
+    ? { reps: null, duration_ms: d.value * 1000 }
+    : { reps: d.value, duration_ms: null };
 }
 
 const editing = ref(false);
@@ -108,21 +116,23 @@ function rowsOf(entry: WorkoutExercise): WorkoutSetRow[] {
     }));
   return draft.sets
     .filter((d) => d.entryId === entry.id)
-    .map((d) => ({
-      id: d.id,
-      position: d.body.position,
-      reps: d.reps,
-      durationMs: null,
-    }));
+    .map((d) => {
+      const measured = measuredOf(d);
+      return {
+        id: d.id,
+        position: d.body.position,
+        reps: measured.reps,
+        durationMs: measured.duration_ms,
+      };
+    });
 }
 
-// A correction resends every stored field, so only reps change (I-11).
-function putBody(s: SetEntry): Omit<SetPut, "reps"> {
+// A correction resends every stored field, so only the measured one changes (I-11).
+function putBody(s: SetEntry): DraftSet["body"] {
   return {
     workout_exercise_id: s.workout_exercise_id,
     position: s.position,
     kind: s.kind,
-    duration_ms: s.duration_ms,
     load_g: s.load_g,
     side: s.side,
     rir: s.rir,
@@ -140,24 +150,27 @@ function edit(): void {
       ? ""
       : String(massValue(w.bodyweight_g, units.value));
   draft.sets = w.exercises.flatMap((e) =>
-    e.sets
-      .filter((s) => s.reps !== null)
-      .map((s) => ({
+    e.sets.map((s) => {
+      const value = s.reps ?? Math.round((s.duration_ms ?? 0) / 1000);
+      const timed = s.duration_ms !== null;
+      return {
         id: s.id,
         entryId: e.id,
-        reps: s.reps!,
+        timed,
+        value,
         body: putBody(s),
-        stored: s.reps,
-      })),
+        stored: value,
+      };
+    }),
   );
   errors.value = {};
   failed.value = null;
   editing.value = true;
 }
 
-function change(id: string, reps: number): void {
+function change(id: string, value: number): void {
   const set = draft.sets.find((d) => d.id === id);
-  if (set) set.reps = reps;
+  if (set) set.value = value;
 }
 
 // A set added after the workout was not logged live, so completed_at is null (04, "Sets").
@@ -168,7 +181,8 @@ function addSet(entry: WorkoutExercise): void {
   draft.sets.push({
     id: uuidv7(),
     entryId: entry.id,
-    reps: last?.reps ?? 0,
+    timed: exerciseOf(entry)?.measure === "time",
+    value: last?.value ?? 0,
     stored: null,
     body: {
       workout_exercise_id: entry.id,
@@ -179,7 +193,6 @@ function addSet(entry: WorkoutExercise): void {
           ...mine.map((d) => d.body.position),
         ) + 1,
       kind: "work",
-      duration_ms: null,
       load_g: last?.body.load_g ?? null,
       side: last?.body.side ?? (unilateral ? "each" : "none"),
       rir: null,
@@ -221,8 +234,8 @@ async function save(): Promise<void> {
   if (mass.grams !== null && mass.grams !== w.bodyweight_g)
     patch.bodyweight_g = mass.grams;
   const writes: Promise<unknown>[] = draft.sets
-    .filter((d) => d.reps !== d.stored)
-    .map((d) => putSet(d.id, { ...d.body, reps: d.reps }));
+    .filter((d) => d.value !== d.stored)
+    .map((d) => putSet(d.id, { ...d.body, ...measuredOf(d) }));
   if (Object.keys(patch).length > 0) writes.push(patchWorkout(w.id, patch));
 
   busy.value = true;
@@ -294,7 +307,8 @@ async function remove(): Promise<void> {
         <WorkoutSets
           :name="entry.exercise_name"
           :sets="rowsOf(entry)"
-          :editable="editing && exerciseOf(entry)?.measure === 'reps'"
+          :measure="exerciseOf(entry)?.measure ?? 'reps'"
+          :editable="editing && exerciseOf(entry) !== undefined"
           @change="change"
           @add="addSet(entry)"
         />

@@ -1,18 +1,31 @@
 import type { Meta, StoryObj } from "@storybook/vue3-vite";
 import { expect, fn, userEvent, within } from "storybook/test";
+import type { SetRow } from "../model/prefill";
 import SetList from "./SetList.vue";
+
+function row(
+  position: number,
+  value: number | null,
+  status: SetRow["status"],
+  more: Partial<SetRow> = {},
+): SetRow {
+  return { position, value, loadG: null, side: "none", status, ...more };
+}
 
 const meta = {
   title: "pages/log/SetList",
   component: SetList,
   args: {
     onSelect: fn(),
+    measure: "reps",
+    loadMode: "bodyweight",
+    unitSystem: "metric",
     rows: [
-      { position: 0, reps: 8, status: "saved" },
-      { position: 1, reps: 8, status: "pending" },
-      { position: 2, reps: null, status: "current" },
-      { position: 3, reps: null, status: "upcoming" },
-      { position: 4, reps: null, status: "upcoming" },
+      row(0, 8, "saved"),
+      row(1, 8, "pending"),
+      row(2, null, "current"),
+      row(3, null, "upcoming"),
+      row(4, null, "upcoming"),
     ],
   },
 } satisfies Meta<typeof SetList>;
@@ -47,23 +60,17 @@ export const Logging: Story = {
 
 export const FirstSet: Story = {
   args: {
-    rows: [0, 1, 2, 3, 4].map((position) => ({
-      position,
-      reps: null,
-      status: position === 0 ? "current" : "upcoming",
-    })),
+    rows: [0, 1, 2, 3, 4].map((p) =>
+      row(p, null, p === 0 ? "current" : "upcoming"),
+    ),
   },
 };
 
 export const AllLogged: Story = {
   args: {
     rows: [
-      ...[0, 1, 2, 3, 4].map((position) => ({
-        position,
-        reps: 8 - Math.floor(position / 2),
-        status: "saved" as const,
-      })),
-      { position: 5, reps: null, status: "current" },
+      ...[0, 1, 2, 3, 4].map((p) => row(p, 8 - Math.floor(p / 2), "saved")),
+      row(5, null, "current"),
     ],
   },
 };
@@ -71,11 +78,9 @@ export const AllLogged: Story = {
 // Opened with a prefill: every set not yet logged shows its target, upcoming ones in muted weight.
 export const Prefilled: Story = {
   args: {
-    rows: [8, 8, 8, 8, 8].map((reps, position) => ({
-      position,
-      reps,
-      status: position === 0 ? "current" : "upcoming",
-    })),
+    rows: [8, 8, 8, 8, 8].map((reps, p) =>
+      row(p, reps, p === 0 ? "current" : "upcoming"),
+    ),
   },
   play: async ({ canvasElement }) => {
     const list = light(canvasElement).getByRole("list", { name: "Sets" });
@@ -88,5 +93,56 @@ export const Prefilled: Story = {
       within(list).queryAllByRole("button"),
       "a target is not a logged set, so it cannot be opened",
     ).toHaveLength(0);
+  },
+};
+
+// A plank: seconds read m:ss with no unit (05, "Measure").
+export const Timed: Story = {
+  args: {
+    measure: "time",
+    rows: [row(0, 45, "saved"), row(1, 55, "current"), row(2, 55, "upcoming")],
+  },
+  play: async ({ canvasElement }) => {
+    const rows = within(
+      light(canvasElement).getByRole("list", { name: "Sets" }),
+    ).getAllByRole("listitem");
+    await expect(rows[0]).toHaveTextContent("Set 10:45Saved");
+  },
+};
+
+// Weighted pistols in lb, one side at a time: the added load reads "+", Each side needs no word.
+export const AddedLoadBySide: Story = {
+  args: {
+    unitSystem: "imperial",
+    rows: [
+      row(0, 5, "saved", { loadG: 4_536, side: "left" }),
+      row(1, 5, "pending", { loadG: 4_536, side: "right" }),
+      row(2, 5, "current", { side: "each" }),
+    ],
+  },
+  play: async ({ canvasElement }) => {
+    const rows = within(
+      light(canvasElement).getByRole("list", { name: "Sets" }),
+    ).getAllByRole("listitem");
+    await expect(rows[0]).toHaveTextContent("Set 15reps+10.0 lbLeftSaved");
+    await expect(rows[2]).toHaveTextContent("Set 35repsNow");
+  },
+};
+
+// A squat: an external load is the whole weight, shown even at zero.
+export const ExternalLoad: Story = {
+  args: {
+    loadMode: "external",
+    rows: [
+      row(0, 5, "saved", { loadG: 60_000 }),
+      row(1, 5, "current", { loadG: 0 }),
+    ],
+  },
+  play: async ({ canvasElement }) => {
+    const rows = within(
+      light(canvasElement).getByRole("list", { name: "Sets" }),
+    ).getAllByRole("listitem");
+    await expect(rows[0]).toHaveTextContent("Set 15reps60.0 kgSaved");
+    await expect(rows[1]).toHaveTextContent("Set 25reps0.0 kgNow");
   },
 };

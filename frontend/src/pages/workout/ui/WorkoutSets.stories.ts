@@ -7,6 +7,7 @@ const meta = {
   component: WorkoutSets,
   args: {
     name: "Pull-up",
+    measure: "reps",
     onChange: fn(),
     onAdd: fn(),
     sets: [8, 7, 7, 7, 7].map((reps, position) => ({
@@ -36,17 +37,16 @@ export const View: Story = {
   },
 };
 
+const plankSets = [45_000, 40_000].map((durationMs, position) => ({
+  id: `019a0f42-0000-7000-8000-00000000001${position}`,
+  position,
+  reps: null,
+  durationMs,
+}));
+
 // A plank's sets read as m:ss.
 export const Timed: Story = {
-  args: {
-    name: "Plank",
-    sets: [45_000, 40_000].map((durationMs, position) => ({
-      id: `019a0f42-0000-7000-8000-00000000001${position}`,
-      position,
-      reps: null,
-      durationMs,
-    })),
-  },
+  args: { name: "Plank", measure: "time", sets: plankSets },
   play: async ({ canvasElement }) => {
     const list = light(canvasElement).getByRole("list", { name: "Plank sets" });
     await expect(within(list).getAllByRole("listitem")[0]).toHaveTextContent(
@@ -69,5 +69,23 @@ export const Editing: Story = {
     );
     await userEvent.click(canvas.getByRole("button", { name: "Add set" }));
     await expect(args.onAdd).toHaveBeenCalled();
+  },
+};
+
+// Edit on a plank: steppers in m:ss that move by 5 s (05, "Log session").
+export const EditingTimed: Story = {
+  args: { name: "Plank", measure: "time", sets: plankSets, editable: true },
+  play: async ({ canvasElement, args }) => {
+    const canvas = light(canvasElement);
+    await expect(
+      canvas.getByRole("spinbutton", { name: "Plank set 1 time" }),
+    ).toHaveTextContent("0:45");
+    await userEvent.click(
+      canvas.getAllByRole("button", { name: "Five seconds less" })[1]!,
+    );
+    await expect(
+      args.onChange,
+      "set 2 goes from 40 s to 35 s",
+    ).toHaveBeenCalledWith("019a0f42-0000-7000-8000-000000000011", 35);
   },
 };

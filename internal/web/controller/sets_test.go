@@ -1,6 +1,7 @@
 package controller_test
 
 import (
+	"fmt"
 	"net/http"
 	"reflect"
 	"strings"
@@ -60,22 +61,41 @@ func TestPutSet(t *testing.T) {
 	t.Run("a_set_that_breaks_its_exercise_is_400", func(t *testing.T) {
 		o := newOwner(t)
 		o.start(t)
-		pistol := o.create(t, `{"name":"Pistol squat","laterality":"unilateral","measure":"reps","load_mode":"bodyweight"}`)
-		const pistolEntry = "019a0f41-0000-7000-8000-000000000002"
-		body := `{"workout_id":"019a0f40-0000-7000-8000-000000000001","exercise_id":"` + pistol.ID + `","position":1}`
-		if code, errCode, _ := o.send(http.MethodPut, "api/v1/workout-exercises/"+pistolEntry, body); code != http.StatusCreated {
-			t.Fatalf("adding the pistol squat answered %d %s", code, errCode)
-		}
-		for _, tc := range []struct{ name, body, want string }{
-			{"side_none_on_a_unilateral_exercise", strings.Replace(setBody, "019a0f41-0000-7000-8000-000000000001", pistolEntry, 1), "side side_mismatch"},
-			{"no_reps_on_a_reps_exercise", strings.Replace(setBody, `"reps":8`, `"reps":null`, 1), "reps required"},
+		pistol := o.addExercise(t, 1, `{"name":"Pistol squat","laterality":"unilateral","measure":"reps","load_mode":"bodyweight"}`)
+		plank := o.addExercise(t, 2, `{"name":"Plank","laterality":"bilateral","measure":"time","load_mode":"bodyweight"}`)
+		squat := o.addExercise(t, 3, `{"name":"Squat","laterality":"bilateral","measure":"reps","load_mode":"external"}`)
+		for _, tc := range []struct {
+			name, body string
+			want       []string
+		}{
+			{"side_none_on_a_unilateral_exercise", setIn(pistol, setBody), []string{"side side_mismatch"}},
+			{"no_reps_on_a_reps_exercise", strings.Replace(setBody, `"reps":8`, `"reps":null`, 1), []string{"reps required"}},
+			{"reps_on_a_timed_exercise", setIn(plank, setBody), []string{"duration_ms required", "reps must_be_null"}},
+			{"no_load_on_an_external_exercise", setIn(squat, setBody), []string{"load_g required"}},
 		} {
 			t.Run(tc.name, func(t *testing.T) {
 				rec := o.s.As(o.cookie, o.csrf, webtest.Request(http.MethodPut, setPath, tc.body))
-				if got := webtest.FieldErrors(t, rec); rec.Code != http.StatusBadRequest || !reflect.DeepEqual(got, []string{tc.want}) {
-					t.Errorf("PUT answered %d with fields %v, want 400 naming %q (I-05, I-06)", rec.Code, got, tc.want)
+				if got := webtest.FieldErrors(t, rec); rec.Code != http.StatusBadRequest || !reflect.DeepEqual(got, tc.want) {
+					t.Errorf("PUT answered %d with fields %v, want 400 naming %v (I-05 to I-08)", rec.Code, got, tc.want)
 				}
 			})
+		}
+	})
+
+	t.Run("stores_a_timed_set_and_a_loaded_set", func(t *testing.T) {
+		o := newOwner(t)
+		o.start(t)
+		plank := o.addExercise(t, 1, `{"name":"Plank","laterality":"bilateral","measure":"time","load_mode":"bodyweight"}`)
+		squat := o.addExercise(t, 2, `{"name":"Squat","laterality":"bilateral","measure":"reps","load_mode":"external"}`)
+		timed := strings.Replace(setIn(plank, setBody), `"reps":8,"duration_ms":null`, `"reps":null,"duration_ms":45000`, 1)
+		code, errCode, raw := o.send(http.MethodPut, setPath, timed)
+		if got := decode[set](t, raw); code != http.StatusCreated || got.Reps != nil || got.DurationMs == nil || *got.DurationMs != 45000 {
+			t.Errorf("a 45 s plank set answered %d %s %+v, want 201 with duration_ms 45000 and no reps (I-07)", code, errCode, got)
+		}
+		loaded := strings.Replace(setIn(squat, setBody), `"load_g":null`, `"load_g":62500`, 1)
+		code, errCode, raw = o.send(http.MethodPut, "api/v1/sets/019a0f42-0000-7000-8000-000000000002", loaded)
+		if got := decode[set](t, raw); code != http.StatusCreated || got.LoadG == nil || *got.LoadG != 62500 {
+			t.Errorf("a 62.5 kg squat set answered %d %s %+v, want 201 with load_g 62500 (I-08)", code, errCode, got)
 		}
 	})
 
@@ -165,4 +185,22 @@ func mustGet(t *testing.T, o owner, path string) []byte {
 		t.Fatalf("GET %s answered %d %s, want 200", path, code, errCode)
 	}
 	return raw
+}
+
+// addExercise creates an exercise and adds it to the started workout at position; it returns the
+// workout exercise's id.
+func (o owner) addExercise(t *testing.T, position int, exercise string) string {
+	t.Helper()
+	ex := o.create(t, exercise)
+	entry := fmt.Sprintf("019a0f41-0000-7000-8000-00000000000%d", position+1)
+	body := fmt.Sprintf(`{"workout_id":"019a0f40-0000-7000-8000-000000000001","exercise_id":%q,"position":%d}`, ex.ID, position)
+	if code, errCode, _ := o.send(http.MethodPut, "api/v1/workout-exercises/"+entry, body); code != http.StatusCreated {
+		t.Fatalf("adding %s answered %d %s", exercise, code, errCode)
+	}
+	return entry
+}
+
+// setIn moves a set body to another workout exercise.
+func setIn(entry, body string) string {
+	return strings.Replace(body, "019a0f41-0000-7000-8000-000000000001", entry, 1)
 }

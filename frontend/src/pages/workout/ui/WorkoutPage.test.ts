@@ -37,17 +37,22 @@ const lisbon = history.workouts.find(
   (w) => w.started_at === "2026-10-30T22:30:00.000Z",
 )!;
 
-// The fixture's Lisbon workout as GET /workouts/{id} answers it.
-function lisbonWorkout(): Workout {
+// Plank's last session in the fixture: three timed sets, 160 s in all.
+const plankDay = history.workouts.find(
+  (w) => w.started_at === "2026-12-09T15:30:00.000Z",
+)!;
+
+// A fixture workout as GET /workouts/{id} answers it.
+function workoutOf(fixture: (typeof history.workouts)[number]): Workout {
   return {
-    id: lisbon.id,
-    started_at: lisbon.started_at,
-    time_zone: lisbon.time_zone,
+    id: fixture.id,
+    started_at: fixture.started_at,
+    time_zone: fixture.time_zone,
     local_date: "2026-10-30",
-    ended_at: lisbon.ended_at,
-    bodyweight_g: lisbon.bodyweight_g,
-    notes: lisbon.notes,
-    exercises: lisbon.exercises.map((e) => ({
+    ended_at: fixture.ended_at,
+    bodyweight_g: fixture.bodyweight_g,
+    notes: fixture.notes,
+    exercises: fixture.exercises.map((e) => ({
       id: e.id,
       workout_id: e.workout_id,
       exercise_id: idOf(e.exercise),
@@ -57,15 +62,17 @@ function lisbonWorkout(): Workout {
       notes: e.notes,
       sets: e.sets.map((s) => ({
         ...s,
-        created_at: lisbon.started_at,
-        updated_at: lisbon.started_at,
+        created_at: fixture.started_at,
+        updated_at: fixture.started_at,
       })),
       session_value: null,
     })),
-    created_at: lisbon.started_at,
-    updated_at: lisbon.started_at,
+    created_at: fixture.started_at,
+    updated_at: fixture.started_at,
   };
 }
+
+const lisbonWorkout = () => workoutOf(lisbon);
 
 function profileIn(timeZone: string): Profile {
   return {
@@ -425,5 +432,53 @@ describe("WorkoutPage", () => {
     expect(sent).toEqual([
       { method: "DELETE", path: `workouts/${lisbon.id}`, body: null },
     ]);
+  });
+
+  it("corrects a timed set in 5 s steps under its own id", async () => {
+    const sent = serve(workoutOf(plankDay), profileIn("Europe/Istanbul"));
+    const user = userEvent.setup();
+    await renderWorkout(plankDay.id);
+    const first = plankDay.exercises[1]!.sets[0]!;
+    await user.click(await screen.findByRole("button", { name: "Edit" }));
+    const plank = within(screen.getByRole("region", { name: "Plank" }));
+    expect(
+      plank.getByRole("spinbutton", { name: "Plank set 1 time" }),
+      "54 000 ms opens as m:ss",
+    ).toHaveTextContent("0:54");
+    await user.click(
+      plank.getAllByRole("button", { name: "Five seconds more" })[0]!,
+    );
+    await user.click(screen.getByRole("button", { name: "Save" }));
+    await waitFor(() => expect(sent).toHaveLength(1));
+    const { id, ...stored } = first;
+    expect(sent[0], "I-07: a duration 5 s longer and still no reps").toEqual({
+      method: "PUT",
+      path: `sets/${id}`,
+      body: { ...stored, reps: null, duration_ms: 59_000 },
+    });
+  });
+
+  it("adds a timed set in Edit at the seconds of the set before it", async () => {
+    const sent = serve(workoutOf(plankDay), profileIn("Europe/Istanbul"));
+    const user = userEvent.setup();
+    await renderWorkout(plankDay.id);
+    await user.click(await screen.findByRole("button", { name: "Edit" }));
+    const plank = within(screen.getByRole("region", { name: "Plank" }));
+    await user.click(plank.getByRole("button", { name: "Add set" }));
+    await user.click(screen.getByRole("button", { name: "Save" }));
+    await waitFor(() => expect(sent).toHaveLength(1));
+    expect(sent[0]!.body).toMatchObject({
+      position: 3,
+      reps: null,
+      duration_ms: plankDay.exercises[1]!.sets[2]!.duration_ms,
+      completed_at: null,
+    });
+    await waitFor(() =>
+      expect(
+        within(screen.getByRole("list", { name: "Plank sets" }))
+          .getAllByRole("listitem")
+          .map((r) => r.textContent),
+      ).toEqual(["Set 10:54", "Set 20:53", "Set 30:53", "Set 40:53"]),
+    );
   });
 });
