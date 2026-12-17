@@ -416,3 +416,14 @@ The confirmation sweep found that every fix of the first sweep holds, and six mo
 | I16-5 | F-016 | `Prefill.target` is a `NextSession`, whose `not_trained_yet` belongs to the NS-1 ranking that a single exercise's target does not have. | `not_trained_yet` is `[]` in a prefill. `target` is present for both `target` and `last_session` (reason `ns.reason.reentry`) and null for `defaults`. `rest_target_s` is the exercise's `default_rest_s`. |
 | I16-6 | F-016 | 04 listed no 400 for the prefill, though `as_of` can be malformed. | 400 `bad_request` with `fields: []`, as R3-22 sets for F-041; the row now lists it. A missing `as_of` is the server's now. |
 | I16-7 | F-016, F-017 | I17-11 started set 1 at 0 and each later set at the set before it. | Each set starts at its target from the prefill; with no target (`defaults`, or past the plan) at the set before it, then 0. The stepper's hint sits in its label as the mockup draws it, so its accessible name is "Set n reps Last time {total} in total". |
+
+### Implementation (F-018)
+
+| Item | Feature | Gap | Default to follow |
+| --- | --- | --- | --- |
+| I18-1 | F-018 | 05 starts the timer after a logged set, and a tap on a logged set sends it again as a correction. | Only a new set starts the rest; a correction leaves the running timer as it is, since no new effort was made. |
+| I18-2 | F-018 | 05 draws only the running timer, so what "+30 s" and "Skip" do after "Rest over" is open. | Both stay. "+30 s" after the end counts 30 s from now, not from when the rest ended; "Skip" closes the timer. The timer counts toward an end time, so a phone that slept mid-rest shows the right time when it wakes. |
+| I18-3 | F-018 | "Rest over" is announced once, but the Pinia store outlives the Log screen. | `RestTimer.vue` announces and vibrates when it sees the rest end. A rest that ended while the owner was on another screen shows "Rest over" on return without a second announcement or buzz. A reload forgets the timer. |
+| I18-4 | F-018, F-019 | The store is not tied to a workout, so a rest still running at Finish would show on the next workout's Log screen. | Non-blocking until F-019 adds Finish; F-019 closes the timer when a workout is finished. |
+| I18-5 | F-018 | 05 asks 48 px targets for the stepper, set rows, segmented options and primary actions, and the mockup draws the timer's buttons at 44 px. | The timer's buttons keep the mockup's 44 px; they are not in 05's 48 px list and meet the 24 px minimum. |
+| I18-6 | F-018 | The lint rule against skipped tests flags any `.skip(` call. | The store's method behind "Skip" is `close()`, and the component's event is `skip`. |
