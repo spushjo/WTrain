@@ -70,6 +70,20 @@ describe("prefill", () => {
     ]);
   });
 
+  it("with no current set, lists what is planned and logged and nothing past it", () => {
+    const planned = [0, 1, 2].map((p) => logged(p, 5));
+    expect(
+      setRows(prefillOf([5, 5, 5]), planned, null, () => false).map(
+        (r) => r.status,
+      ),
+      "the plan is logged and the owner is about to finish: no empty fourth row",
+    ).toEqual(["saved", "saved", "saved"]);
+    expect(
+      setRows(prefillOf([5, 5]), planned, null, () => false),
+      "a set added past the plan stays listed",
+    ).toHaveLength(3);
+  });
+
   it("starts the stepper at the set's target, else at the set before it", () => {
     expect(startValue(prefillOf(perSet), [logged(0, 6)], 1)).toBe(perSet[1]);
     expect(

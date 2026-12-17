@@ -19,6 +19,7 @@ import { createMemoryHistory, createRouter } from "vue-router";
 import type { Exercise, Prefill, SetEntry, Workout } from "@/shared/api";
 import { i18n } from "@/shared/i18n";
 import reference from "../../../../../tools/reference/expected/reference.json";
+import { useRestTimer } from "../model/useRestTimer";
 import LogPage from "./LogPage.vue";
 
 const server = setupServer();
@@ -79,6 +80,7 @@ function startedWorkout(restTarget: number | null = null): Workout {
 }
 
 type Put = { id: string; body: Record<string, unknown>; status: number };
+type Patch = { id: string; body: Record<string, unknown> };
 
 const next = reference.analytics.next_session;
 
@@ -128,11 +130,13 @@ function serve(
     exercise = pullUp,
     refetched,
     restTarget = null,
+    patches = [],
   }: {
     asOf?: string[];
     exercise?: Exercise;
     refetched?: Promise<void>;
     restTarget?: number | null;
+    patches?: Patch[];
   } = {},
 ): Put[] {
   const workout = startedWorkout(restTarget);
@@ -155,6 +159,11 @@ function serve(
       return HttpResponse.json(prefill);
     }),
     http.get("*/api/v1/exercises/:id", () => HttpResponse.json(exercise)),
+    http.patch("*/api/v1/workouts/:id", async ({ request, params }) => {
+      const body = (await request.json()) as Record<string, unknown>;
+      patches.push({ id: String(params.id), body });
+      return HttpResponse.json({ ...workout, ...body });
+    }),
     http.put("*/api/v1/sets/:id", async ({ request, params }) => {
       const body = (await request.json()) as Omit<
         SetEntry,
@@ -181,19 +190,34 @@ function serve(
 async function renderLog() {
   const router = createRouter({
     history: createMemoryHistory(),
-    routes: [{ path: "/workouts/:id/log", name: "log", component: LogPage }],
+    routes: [
+      { path: "/workouts/:id/log", name: "log", component: LogPage },
+      { path: "/workouts/:id", name: "workout", component: { template: "" } },
+    ],
   });
   await router.push("/workouts/019a0f40-0000-7000-8000-000000000001/log");
+  const pinia = createPinia();
   render(LogPage, {
     global: {
       plugins: [
         i18n,
         router,
-        createPinia(),
+        pinia,
         [VueQueryPlugin, { queryClient: new QueryClient() }],
       ],
     },
   });
+  return { router, timer: useRestTimer(pinia) };
+}
+
+// Logs every planned set at its target in one tap each.
+async function logThePlan(user: ReturnType<typeof userEvent.setup>) {
+  for (const [i, reps] of next.per_set.entries())
+    await user.click(
+      await screen.findByRole("button", {
+        name: `Log set ${i + 1} · ${reps} reps`,
+      }),
+    );
 }
 
 const uuid =
@@ -473,5 +497,89 @@ describe("LogPage", () => {
       screen.getByRole("timer", { name: "Rest after set 1" }),
       "a correction is not a new set, so the rest goes on",
     ).toHaveTextContent("1:40");
+  });
+  it("finishes the workout after the last planned set", async () => {
+    const patches: Patch[] = [];
+    const puts = serve(targetPrefill(), { patches });
+    const user = userEvent.setup();
+    const { router, timer } = await renderLog();
+    await logThePlan(user);
+    await waitFor(() => expect(puts).toHaveLength(next.per_set.length));
+
+    const finish = await screen.findByRole("button", {
+      name: "Finish pull-up",
+    });
+    expect(
+      screen.getByRole("button", { name: "Add another set" }),
+      "the plan is done, so a set past it is offered",
+    ).toBeInTheDocument();
+    expect(
+      screen.queryByRole("button", { name: /^Log set/ }),
+      "no set is left to log",
+    ).not.toBeInTheDocument();
+    expect(rows(), "no empty row past the plan").toHaveLength(
+      next.per_set.length,
+    );
+    expect(timer.visible, "the rest after set 5 runs").toBe(true);
+
+    await user.click(finish);
+    await waitFor(() =>
+      expect(router.currentRoute.value.name, "the Workout screen opens").toBe(
+        "workout",
+      ),
+    );
+    expect(patches).toEqual([
+      {
+        id: "019a0f40-0000-7000-8000-000000000001",
+        body: { ended_at: "2026-12-13T08:24:10.000Z" },
+      },
+    ]);
+    expect(router.currentRoute.value.params.id).toBe(
+      "019a0f40-0000-7000-8000-000000000001",
+    );
+    expect(
+      timer.visible,
+      "a finished workout leaves no rest running for the next one (I18-4)",
+    ).toBe(false);
+  });
+
+  it("logs a set past the plan with Add another set", async () => {
+    const puts = serve();
+    const user = userEvent.setup();
+    await renderLog();
+    await logThePlan(user);
+    await user.click(
+      await screen.findByRole("button", { name: "Add another set" }),
+    );
+    expect(rows()[5], "set 6 is current, past the plan").toHaveTextContent(
+      /^Set 6.*Now$/,
+    );
+    await user.click(
+      screen.getByRole("button", {
+        name: `Log set 6 · ${next.per_set[4]} reps`,
+      }),
+    );
+    await waitFor(() => expect(puts).toHaveLength(6));
+    expect(puts[5]!.body).toMatchObject({
+      position: 5,
+      reps: next.per_set[4],
+    });
+    expect(
+      await screen.findByRole("button", { name: "Finish pull-up" }),
+      "after the extra set, Finish is offered again",
+    ).toBeInTheDocument();
+  });
+
+  it("finishes early from the header", async () => {
+    const patches: Patch[] = [];
+    serve(targetPrefill(), { patches });
+    const user = userEvent.setup();
+    const { router } = await renderLog();
+    await screen.findByRole("list", { name: "Sets" });
+    await user.click(screen.getByRole("button", { name: "Finish" }));
+    await waitFor(() => expect(router.currentRoute.value.name).toBe("workout"));
+    expect(patches.map((p) => p.body)).toEqual([
+      { ended_at: "2026-12-13T08:24:10.000Z" },
+    ]);
   });
 });

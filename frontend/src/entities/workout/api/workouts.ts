@@ -5,6 +5,7 @@ import {
   queryKeys,
   type WorkoutExercisePut,
   WorkoutExerciseSchema,
+  type WorkoutPatch,
   type WorkoutPut,
   WorkoutSchema,
 } from "@/shared/api";
@@ -30,4 +31,13 @@ export function putWorkout(id: string, body: WorkoutPut) {
 
 export function putWorkoutExercise(id: string, body: WorkoutExercisePut) {
   return enqueue("PUT", `workout-exercises/${id}`, body, WorkoutExerciseSchema);
+}
+
+// Finish sends ended_at; the Workout screen's Edit sends the fields the owner changed.
+export function patchWorkout(id: string, body: WorkoutPatch) {
+  return enqueue("PATCH", `workouts/${id}`, body, WorkoutSchema);
+}
+
+export function deleteWorkout(id: string) {
+  return enqueue("DELETE", `workouts/${id}`);
 }

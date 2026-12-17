@@ -1,5 +1,7 @@
 export {
   activeWorkoutQuery,
+  deleteWorkout,
+  patchWorkout,
   putWorkout,
   putWorkoutExercise,
   workoutQuery,
