@@ -16,8 +16,9 @@ import {
   vi,
 } from "vitest";
 import { createMemoryHistory, createRouter } from "vue-router";
-import type { Exercise, SetEntry, Workout } from "@/shared/api";
+import type { Exercise, Prefill, SetEntry, Workout } from "@/shared/api";
 import { i18n } from "@/shared/i18n";
+import reference from "../../../../../tools/reference/expected/reference.json";
 import LogPage from "./LogPage.vue";
 
 const server = setupServer();
@@ -79,14 +80,75 @@ function startedWorkout(): Workout {
 
 type Put = { id: string; body: Record<string, unknown>; status: number };
 
+const next = reference.analytics.next_session;
+
+// Pull-up's prefill as of the reference's as-of instant: NS-2's target over its 5 sets.
+function targetPrefill(): Prefill {
+  return {
+    source: "target",
+    last: null,
+    sets: next.per_set.map((reps, position) => ({
+      position,
+      reps,
+      duration_ms: null,
+      load_g: null,
+      side: "none",
+    })),
+    rest_target_s: 120,
+    target: {
+      exercise_id: pullUp.id,
+      name: "Pull-up",
+      days_since_last: next.days_since_last,
+      last_value: next.last_value,
+      target_total: next.total,
+      per_set: next.per_set,
+      reason_key: "ns.reason.last_plus_one",
+      not_trained_yet: [],
+    },
+  };
+}
+
+// A Pull-up never trained: its default sets without targets.
+function defaultsPrefill(): Prefill {
+  return {
+    ...targetPrefill(),
+    source: "defaults",
+    sets: targetPrefill().sets.map((s) => ({ ...s, reps: null })),
+    target: null,
+  };
+}
+
 // A server that keeps the sets it is sent, as 04 specifies PUT /sets/{id}: 201 creates, 200 replaces.
-function serve(): Put[] {
+// asOf collects the as_of of each prefill request. Once a set is logged, a workout GET waits for
+// refetched and then names the exercise Chin-up, so a test can see that it arrived.
+function serve(
+  prefill = targetPrefill(),
+  {
+    asOf = [],
+    exercise = pullUp,
+    refetched,
+  }: { asOf?: string[]; exercise?: Exercise; refetched?: Promise<void> } = {},
+): Put[] {
   const workout = startedWorkout();
   const sets = workout.exercises[0]!.sets;
   const puts: Put[] = [];
   server.use(
-    http.get("*/api/v1/workouts/:id", () => HttpResponse.json(workout)),
-    http.get("*/api/v1/exercises/:id", () => HttpResponse.json(pullUp)),
+    http.get("*/api/v1/workouts/:id", async () => {
+      if (!refetched || puts.length === 0) return HttpResponse.json(workout);
+      await refetched;
+      return HttpResponse.json({
+        ...workout,
+        exercises: workout.exercises.map((e) => ({
+          ...e,
+          exercise_name: "Chin-up",
+        })),
+      });
+    }),
+    http.get("*/api/v1/exercises/:id/prefill", ({ request }) => {
+      asOf.push(new URL(request.url).searchParams.get("as_of") ?? "none");
+      return HttpResponse.json(prefill);
+    }),
+    http.get("*/api/v1/exercises/:id", () => HttpResponse.json(exercise)),
     http.put("*/api/v1/sets/:id", async ({ request, params }) => {
       const body = (await request.json()) as Omit<
         SetEntry,
@@ -137,23 +199,104 @@ function rows(): HTMLElement[] {
   );
 }
 
-// The stepper at 8, as F-016's prefill will set it; until then the owner types it.
+// The stepper at 8, typed by the owner when there is no target.
 async function stepperAt8(user: ReturnType<typeof userEvent.setup>) {
   await user.click(
-    await screen.findByRole("spinbutton", { name: "Set 1 reps" }),
+    await screen.findByRole("spinbutton", { name: /^Set 1 reps/ }),
   );
   await user.keyboard("8");
 }
 
 describe("LogPage", () => {
+  it("opens with the targets of the prefill", async () => {
+    const asOf: string[] = [];
+    serve(targetPrefill(), { asOf });
+    await renderLog();
+    await screen.findByRole("list", { name: "Sets" });
+    expect(
+      rows().map((r) => r.textContent),
+      "every planned set shows next_session.per_set, set 1 current",
+    ).toEqual(
+      next.per_set.map((n, i) => `Set ${i + 1}${n}reps${i === 0 ? "Now" : ""}`),
+    );
+    expect(
+      screen.getByRole("spinbutton", { name: /^Set 1 reps/ }),
+      "the stepper starts at set 1's target",
+    ).toHaveAttribute("aria-valuenow", String(next.per_set[0]));
+    expect(
+      screen.getByText(`Workout · target ${next.total} reps`),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(`Last time ${next.last_value} in total`),
+    ).toBeInTheDocument();
+    expect(asOf, "as_of is the browser's clock").toEqual([
+      "2026-12-13T08:24:10.000Z",
+    ]);
+  });
+
+  it("with no target, starts each set at the one before it", async () => {
+    serve(defaultsPrefill());
+    const user = userEvent.setup();
+    await renderLog();
+    await screen.findByRole("list", { name: "Sets" });
+    expect(rows()[1], "no target to show").toHaveTextContent(/^Set 2$/);
+    expect(screen.getByText("Workout")).toBeInTheDocument();
+    await stepperAt8(user);
+    await user.click(
+      screen.getByRole("button", { name: "Log set 1 · 8 reps" }),
+    );
+    expect(
+      await screen.findByRole("spinbutton", { name: /^Set 2 reps/ }),
+    ).toHaveAttribute("aria-valuenow", "8");
+  });
+
+  it("logs each set on the side the plan gives it", async () => {
+    // After a long gap the plan repeats last session's sets, one side at a time.
+    const repeat = targetPrefill();
+    repeat.source = "last_session";
+    repeat.sets = repeat.sets.map((s, i) => ({
+      ...s,
+      side: i % 2 ? "right" : "left",
+    }));
+    const puts = serve(repeat, {
+      exercise: { ...pullUp, laterality: "unilateral" },
+    });
+    const user = userEvent.setup();
+    await renderLog();
+    for (const n of [1, 2]) {
+      await user.click(
+        await screen.findByRole("button", { name: `Log set ${n} · 8 reps` }),
+      );
+    }
+    await waitFor(() => expect(puts).toHaveLength(2));
+    expect(puts.map((p) => p.body.side)).toEqual(["left", "right"]);
+  });
+
+  it("keeps the stepper where the owner put it when the workout refetches", async () => {
+    let release = () => {};
+    const refetched = new Promise<void>((resolve) => (release = resolve));
+    serve(targetPrefill(), { refetched });
+    const user = userEvent.setup();
+    await renderLog();
+    await user.click(
+      await screen.findByRole("button", { name: "Log set 1 · 8 reps" }),
+    );
+    await user.click(screen.getByRole("button", { name: "One rep fewer" }));
+    release();
+    await screen.findByRole("heading", { level: 1, name: "Chin-up" });
+    expect(
+      screen.getByRole("spinbutton", { name: /^Set 2 reps/ }),
+      "the refetch after set 1 left set 2 at the value the owner chose",
+    ).toHaveAttribute("aria-valuenow", String(next.per_set[1]! - 1));
+  });
+
   it("logs the current set in one tap", async () => {
     const puts = serve();
     const user = userEvent.setup();
     await renderLog();
     await screen.findByRole("list", { name: "Sets" });
     expect(rows(), "the five planned sets of the exercise").toHaveLength(5);
-    expect(rows()[0], "set 1 is current").toHaveTextContent("Set 1Now");
-    await stepperAt8(user);
+    expect(rows()[0], "set 1 is current").toHaveTextContent(/Now$/);
 
     await user.click(
       screen.getByRole("button", { name: "Log set 1 · 8 reps" }),
@@ -177,22 +320,23 @@ describe("LogPage", () => {
         "Set 18repsSaved",
       ),
     );
-    expect(rows()[1], "set 2 becomes current").toHaveTextContent("Set 2Now");
+    expect(rows()[1], "set 2 becomes current").toHaveTextContent(
+      `Set 2${next.per_set[1]}repsNow`,
+    );
     expect(
-      screen.getByRole("spinbutton", { name: "Set 2 reps" }),
-      "set 2 starts at the value just logged",
-    ).toHaveAttribute("aria-valuenow", "8");
+      screen.getByRole("spinbutton", { name: /^Set 2 reps/ }),
+      "set 2 starts at its target",
+    ).toHaveAttribute("aria-valuenow", String(next.per_set[1]));
   });
 
   it("saves 6 after minus twice, in three interactions", async () => {
     const puts = serve();
     const user = userEvent.setup();
     await renderLog();
-    await stepperAt8(user);
     await user.click(
-      screen.getByRole("button", { name: "Log set 1 · 8 reps" }),
+      await screen.findByRole("button", { name: "Log set 1 · 8 reps" }),
     );
-    await screen.findByRole("spinbutton", { name: "Set 2 reps" });
+    await screen.findByRole("spinbutton", { name: /^Set 2 reps/ });
 
     await user.click(screen.getByRole("button", { name: "One rep fewer" }));
     await user.click(screen.getByRole("button", { name: "One rep fewer" }));
@@ -201,20 +345,23 @@ describe("LogPage", () => {
     );
     await waitFor(() => expect(puts).toHaveLength(2));
     expect(puts[1]!.body).toMatchObject({ position: 1, reps: 6, rir: null });
+    expect(
+      await screen.findByRole("spinbutton", { name: /^Set 3 reps/ }),
+      "set 3 starts at its target, not at the 6 just logged",
+    ).toHaveAttribute("aria-valuenow", String(next.per_set[2]));
   });
 
   it("corrects a logged set under the same id", async () => {
     const puts = serve();
     const user = userEvent.setup();
     await renderLog();
-    await stepperAt8(user);
     await user.click(
-      screen.getByRole("button", { name: "Log set 1 · 8 reps" }),
+      await screen.findByRole("button", { name: "Log set 1 · 8 reps" }),
     );
-    await screen.findByRole("spinbutton", { name: "Set 2 reps" });
+    await screen.findByRole("spinbutton", { name: /^Set 2 reps/ });
 
     await user.click(screen.getByRole("button", { name: /^Set 1/ }));
-    const stepper = screen.getByRole("spinbutton", { name: "Set 1 reps" });
+    const stepper = screen.getByRole("spinbutton", { name: /^Set 1 reps/ });
     expect(stepper, "the logged value opens in the stepper").toHaveAttribute(
       "aria-valuenow",
       "8",
@@ -235,7 +382,7 @@ describe("LogPage", () => {
     expect(puts[1]!.status).toBe(200);
     await waitFor(() => expect(rows()[0]).toHaveTextContent("Set 19repsSaved"));
     expect(
-      screen.getByRole("spinbutton", { name: "Set 2 reps" }),
+      screen.getByRole("spinbutton", { name: /^Set 2 reps/ }),
       "after a correction the next set is current again",
     ).toBeInTheDocument();
   });

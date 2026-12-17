@@ -1,12 +1,7 @@
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
 import { VisuallyHidden } from "@/shared/ui";
-
-export interface SetRow {
-  position: number;
-  reps: number | null;
-  status: "saved" | "pending" | "current" | "upcoming";
-}
+import type { SetRow } from "../model/prefill";
 
 defineProps<{ rows: SetRow[] }>();
 const emit = defineEmits<{ select: [position: number] }>();

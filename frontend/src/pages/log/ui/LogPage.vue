@@ -26,7 +26,9 @@ import {
   PageHeader,
   SegmentedControl,
 } from "@/shared/ui";
-import SetList, { type SetRow } from "./SetList.vue";
+import { prefillQuery } from "../api/prefill";
+import { setRows, startValue } from "../model/prefill";
+import SetList from "./SetList.vue";
 
 const { t } = useI18n();
 const route = useRoute();
@@ -44,6 +46,14 @@ const exercise = useQuery(
     enabled: entry.value !== undefined,
   })),
 );
+const prefill = useQuery(
+  computed(() => ({
+    ...prefillQuery(entry.value?.exercise_id ?? ""),
+    enabled: entry.value !== undefined,
+  })),
+);
+const target = computed(() => prefill.data.value?.target ?? null);
+const queries = [workout, exercise, prefill];
 
 const logged = computed(() => entry.value?.sets ?? []);
 const next = computed(() =>
@@ -52,16 +62,11 @@ const next = computed(() =>
 // A tapped logged set, open for correction; otherwise the next set is current.
 const editing = ref<SetEntry | null>(null);
 const current = computed(() => editing.value?.position ?? next.value);
-// Until F-016's prefill the first set starts at 0 and each later one at the set before it,
-// also after a reload; once logging, at the value just logged.
 const value = ref(0);
-watch(
-  () => entry.value?.id,
-  () => {
-    value.value =
-      logged.value.find((s) => s.position === next.value - 1)?.reps ?? 0;
-  },
-);
+// Two sources, compared one by one: a refetched workout must not move a stepper being adjusted.
+watch([() => entry.value?.id, () => prefill.data.value !== undefined], () => {
+  value.value = startValue(prefill.data.value, logged.value, next.value);
+});
 const rir = ref("skip");
 const failed = ref<unknown>(null);
 
@@ -71,22 +76,13 @@ const rirOptions = computed(() => [
   { value: "4", label: t("log.rir_most") },
 ]);
 
-const rows = computed<SetRow[]>(() => {
-  const planned = Math.max(
-    exercise.data.value?.default_sets ?? 0,
-    next.value + 1,
-  );
-  return Array.from({ length: planned }, (_, position) => {
-    const set = logged.value.find((s) => s.position === position);
-    const waiting =
-      set && pending.value.some((e) => e.path === `sets/${set.id}`);
-    let status: SetRow["status"] = "upcoming";
-    if (position === current.value) status = "current";
-    else if (waiting) status = "pending";
-    else if (set) status = "saved";
-    return { position, reps: set?.reps ?? null, status };
-  });
-});
+const rows = computed(() =>
+  prefill.data.value
+    ? setRows(prefill.data.value, logged.value, current.value, (set) =>
+        pending.value.some((e) => e.path === `sets/${set.id}`),
+      )
+    : [],
+);
 
 function select(position: number): void {
   const set = logged.value.find((s) => s.position === position);
@@ -100,6 +96,7 @@ function select(position: number): void {
 async function logSet(): Promise<void> {
   if (!entry.value || !exercise.data.value) return;
   const corrected = editing.value;
+  const planned = prefill.data.value?.sets[current.value];
   const id = corrected?.id ?? uuidv7();
   const body: SetPut = {
     workout_exercise_id: entry.value.id,
@@ -108,13 +105,17 @@ async function logSet(): Promise<void> {
     reps: value.value,
     duration_ms: null,
     load_g: corrected?.load_g ?? null,
-    side: exercise.data.value.laterality === "unilateral" ? "each" : "none",
+    side:
+      corrected?.side ??
+      planned?.side ??
+      (exercise.data.value.laterality === "unilateral" ? "each" : "none"),
     rir: rir.value === "skip" ? null : Number(rir.value),
     completed_at: corrected ? corrected.completed_at : new Date().toISOString(),
   };
   const now = new Date().toISOString();
   keep({ ...body, id, created_at: now, updated_at: now });
   editing.value = null;
+  value.value = startValue(prefill.data.value, logged.value, next.value);
   rir.value = "skip";
   failed.value = null;
   try {
@@ -154,21 +155,32 @@ function keep(set: SetEntry): void {
 <template>
   <div class="log-page">
     <PageHeader
-      :eyebrow="t('log.title')"
+      :eyebrow="
+        target
+          ? t('log.eyebrow', { total: target.target_total })
+          : t('log.title')
+      "
       :title="entry?.exercise_name ?? t('log.title')"
     />
-    <AppSkeleton v-if="workout.isPending.value || exercise.isPending.value" />
+    <AppSkeleton v-if="queries.some((q) => q.isPending.value)" />
     <ErrorState
-      v-else-if="workout.isError.value || exercise.isError.value"
-      :message="t(messageKeyOf(workout.error.value ?? exercise.error.value))"
-      :busy="workout.isFetching.value || exercise.isFetching.value"
-      @retry="(workout.refetch(), exercise.refetch())"
+      v-else-if="queries.some((q) => q.isError.value)"
+      :message="
+        t(messageKeyOf(queries.find((q) => q.isError.value)?.error.value))
+      "
+      :busy="queries.some((q) => q.isFetching.value)"
+      @retry="queries.forEach((q) => q.refetch())"
     />
     <template v-else>
       <SetList :rows="rows" @select="select" />
       <NumberStepper
         v-model="value"
         :label="t('log.stepper_label', { n: current + 1 })"
+        :target="
+          target
+            ? t('log.stepper_hint', { total: target.last_value })
+            : undefined
+        "
         :unit="t('log.reps_unit')"
         :value-text="t('log.reps_value', value)"
         :decrement-label="t('log.decrement')"

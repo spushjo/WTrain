@@ -152,6 +152,44 @@ export interface SetEntry {
   updated_at: string;
 }
 
+export interface PrefillLast {
+  workout_id: string;
+  started_at: string;
+  sets: SetEntry[];
+}
+
+export interface PrefillSet {
+  position: number;
+  reps: number | null;
+  duration_ms: number | null;
+  load_g: number | null;
+  side: string;
+}
+
+export interface ExerciseRef {
+  exercise_id: string;
+  name: string;
+}
+
+export interface NextSession {
+  exercise_id: string;
+  name: string;
+  days_since_last: number;
+  last_value: number;
+  target_total: number;
+  per_set: number[];
+  reason_key: string;
+  not_trained_yet: ExerciseRef[];
+}
+
+export interface Prefill {
+  source: string;
+  last: PrefillLast | null;
+  sets: PrefillSet[];
+  rest_target_s: number;
+  target: NextSession | null;
+}
+
 export interface WorkoutExercise {
   id: string;
   workout_id: string;

@@ -256,14 +256,18 @@ func (s *Service) entries(db *gorm.DB, where string, args ...any) ([]Entry, erro
 
 // sessionValue is M-01 of the entry's sets (03-analytics.md).
 func sessionValue(e Entry) (int64, bool) {
-	sets := make([]analytics.Set, len(e.Sets))
-	for i, s := range e.Sets {
+	return analytics.SessionValue(analytics.Exercise{Laterality: analytics.Laterality(e.Laterality), Measure: analytics.Measure(e.Measure)}, analyticsSets(e.Sets))
+}
+
+func analyticsSets(stored []Set) []analytics.Set {
+	sets := make([]analytics.Set, len(stored))
+	for i, s := range stored {
 		sets[i] = analytics.Set{Kind: analytics.SetKind(s.Kind), Side: analytics.Side(s.Side), DurationMS: s.DurationMs, LoadG: s.LoadG}
 		if s.Reps != nil {
 			sets[i].Reps = new(int64(*s.Reps))
 		}
 	}
-	return analytics.SessionValue(analytics.Exercise{Laterality: analytics.Laterality(e.Laterality), Measure: analytics.Measure(e.Measure)}, sets)
+	return sets
 }
 
 // PutSet creates the set or replaces its writable fields (I-11). Its workout exercise must be the

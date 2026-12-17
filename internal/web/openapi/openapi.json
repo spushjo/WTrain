@@ -393,6 +393,53 @@
         }
       }
     },
+    "/api/v1/exercises/{id}/prefill": {
+      "get": {
+        "summary": "The next sets of an exercise to fill in: its target, a repeat after a long gap, or its defaults",
+        "security": [
+          {
+            "session": []
+          },
+          {
+            "bearer": [
+              "read"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Prefill"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error envelope",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/openapi.json": {
       "get": {
         "summary": "This OpenAPI 3.1 document",
@@ -1517,6 +1564,27 @@
           }
         }
       },
+      "ExerciseRef": {
+        "type": "object",
+        "properties": {
+          "exercise_id": {
+            "type": "string",
+            "examples": [
+              "019a0f3f-0000-7000-8000-000000000002"
+            ]
+          },
+          "name": {
+            "type": "string",
+            "examples": [
+              "Plank"
+            ]
+          }
+        },
+        "required": [
+          "exercise_id",
+          "name"
+        ]
+      },
       "FieldError": {
         "type": "object",
         "properties": {
@@ -1631,6 +1699,198 @@
           "csrf_token",
           "must_change_password",
           "setup_completed"
+        ]
+      },
+      "NextSession": {
+        "type": "object",
+        "properties": {
+          "days_since_last": {
+            "type": "integer",
+            "examples": [
+              9
+            ]
+          },
+          "exercise_id": {
+            "type": "string",
+            "examples": [
+              "019a0f3f-0000-7000-8000-000000000001"
+            ]
+          },
+          "last_value": {
+            "type": "integer",
+            "examples": [
+              39
+            ]
+          },
+          "name": {
+            "type": "string",
+            "examples": [
+              "Pull-up"
+            ]
+          },
+          "not_trained_yet": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ExerciseRef"
+            }
+          },
+          "per_set": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            }
+          },
+          "reason_key": {
+            "type": "string",
+            "examples": [
+              "ns.reason.last_plus_one"
+            ]
+          },
+          "target_total": {
+            "type": "integer",
+            "examples": [
+              40
+            ]
+          }
+        },
+        "required": [
+          "exercise_id",
+          "name",
+          "days_since_last",
+          "last_value",
+          "target_total",
+          "per_set",
+          "reason_key",
+          "not_trained_yet"
+        ]
+      },
+      "Prefill": {
+        "type": "object",
+        "properties": {
+          "last": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/PrefillLast"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "rest_target_s": {
+            "type": "integer",
+            "examples": [
+              120
+            ]
+          },
+          "sets": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PrefillSet"
+            }
+          },
+          "source": {
+            "type": "string",
+            "examples": [
+              "target"
+            ]
+          },
+          "target": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/NextSession"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "source",
+          "last",
+          "sets",
+          "rest_target_s",
+          "target"
+        ]
+      },
+      "PrefillLast": {
+        "type": "object",
+        "properties": {
+          "sets": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SetEntry"
+            }
+          },
+          "started_at": {
+            "type": "string",
+            "examples": [
+              "2026-12-04T04:15:00.000Z"
+            ]
+          },
+          "workout_id": {
+            "type": "string",
+            "examples": [
+              "019a0f40-0000-7000-8000-000000000001"
+            ]
+          }
+        },
+        "required": [
+          "workout_id",
+          "started_at",
+          "sets"
+        ]
+      },
+      "PrefillSet": {
+        "type": "object",
+        "properties": {
+          "duration_ms": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "examples": [
+              45000
+            ]
+          },
+          "load_g": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "examples": [
+              10000
+            ]
+          },
+          "position": {
+            "type": "integer",
+            "examples": [
+              0
+            ]
+          },
+          "reps": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "examples": [
+              8
+            ]
+          },
+          "side": {
+            "type": "string",
+            "examples": [
+              "none"
+            ]
+          }
+        },
+        "required": [
+          "position",
+          "reps",
+          "duration_ms",
+          "load_g",
+          "side"
         ]
       },
       "Profile": {

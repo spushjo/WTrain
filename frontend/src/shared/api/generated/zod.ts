@@ -154,6 +154,44 @@ export const SetEntrySchema = z.object({
   updated_at: z.string(),
 });
 
+export const PrefillLastSchema = z.object({
+  workout_id: z.string(),
+  started_at: z.string(),
+  sets: z.array(SetEntrySchema),
+});
+
+export const PrefillSetSchema = z.object({
+  position: z.int(),
+  reps: z.int().nullable(),
+  duration_ms: z.int().nullable(),
+  load_g: z.int().nullable(),
+  side: z.string(),
+});
+
+export const ExerciseRefSchema = z.object({
+  exercise_id: z.string(),
+  name: z.string(),
+});
+
+export const NextSessionSchema = z.object({
+  exercise_id: z.string(),
+  name: z.string(),
+  days_since_last: z.int(),
+  last_value: z.int(),
+  target_total: z.int(),
+  per_set: z.array(z.int()),
+  reason_key: z.string(),
+  not_trained_yet: z.array(ExerciseRefSchema),
+});
+
+export const PrefillSchema = z.object({
+  source: z.string(),
+  last: PrefillLastSchema.nullable(),
+  sets: z.array(PrefillSetSchema),
+  rest_target_s: z.int(),
+  target: NextSessionSchema.nullable(),
+});
+
 export const WorkoutExerciseSchema = z.object({
   id: z.string(),
   workout_id: z.string(),

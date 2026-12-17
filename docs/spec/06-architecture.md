@@ -139,7 +139,7 @@ The frontend follows Feature-Sliced Design (ADR-0019). This table is the slice m
 | `pages/login` | `ui/LoginPage.vue` with its form | F-008 | router |
 | `pages/setup` | `ui/SetupPage.vue` | F-009 | router |
 | `pages/today` | `ui/TodayPage.vue`, `SinceList`, `WeekBars`, `FirstRunChecklist`, the hero panel; `api/` dashboard and active-workout queries | F-008 placeholder, F-015, F-042 | router |
-| `pages/log` | `ui/LogPage.vue`, `SetList`, `RestTimer`, the set form (steppers, side, RIR); `model/` `prefill.ts`, `useRestTimer.ts` and its Pinia store | F-015 (F-016 prefill, F-017 set form, F-018 timer, F-027 timed, loaded and one-sided) | router |
+| `pages/log` | `ui/LogPage.vue`, `SetList`, `RestTimer`, the set form (steppers, side, RIR); `model/` `prefill.ts` (set-list rows and stepper start), `useRestTimer.ts` and its Pinia store; `api/prefill.ts` (the prefill query) | F-015 (F-016 prefill, F-017 set form, F-018 timer, F-027 timed, loaded and one-sided) | router |
 | `pages/workout` | `ui/WorkoutPage.vue`, the summary panel, the edit mode | F-019 (F-045 summary) | router |
 | `pages/history` | `ui/HistoryPage.vue`, `WorkoutList` | F-011 placeholder, F-046 | router |
 | `pages/exercises` | `ui/ExercisesPage.vue` | F-011 placeholder, F-012 | router |

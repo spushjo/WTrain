@@ -28,12 +28,19 @@ export interface History {
 export const history: History = JSON.parse(
   readFileSync(new URL("testdata/history/history.json", repo), "utf8"),
 );
-export const asOf: string = JSON.parse(
+const reference = JSON.parse(
   readFileSync(
     new URL("tools/reference/expected/reference.json", repo),
     "utf8",
   ),
-).analytics.dashboard.as_of;
+);
+export const asOf: string = reference.analytics.dashboard.as_of;
+// NS-1 and NS-2 as of then: what Today suggests and the Log screen prefills.
+export const nextSession: {
+  total: number;
+  last_value: number;
+  per_set: number[];
+} = reference.analytics.next_session;
 
 // Logs the browser in as the owner and writes the fixture through the API as the app would:
 // the profile zone, POST each exercise, then the PUTs of every workout, workout exercise and set.
