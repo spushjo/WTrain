@@ -10,6 +10,7 @@ import { SecurityPage } from "@/pages/security";
 import { SettingsPage } from "@/pages/settings";
 import { SetupPage } from "@/pages/setup";
 import { TodayPage } from "@/pages/today";
+import { WorkoutPage } from "@/pages/workout";
 import { basePath } from "@/shared/lib";
 import { queryClient } from "../providers/query";
 
@@ -42,6 +43,7 @@ export const router = createRouter({
       component: LogPage,
       meta: { focused: true },
     },
+    { path: "/workouts/:id", name: "workout", component: WorkoutPage },
     { path: "/history", name: "history", component: HistoryPage },
     { path: "/exercises", name: "exercises", component: ExercisesPage },
     {

@@ -161,6 +161,20 @@
     "rest_skip": "Skip",
     "rest_done": "Rest over"
   },
+  "workout": {
+    "eyebrow": "Workout",
+    "time_in_zone": "{time} · {zone}",
+    "sets": "{name} sets",
+    "set_index": "Set {n}",
+    "reps": "0 reps | 1 rep | {n} reps",
+    "details": "Notes and bodyweight",
+    "notes": "Notes",
+    "no_notes": "No notes",
+    "bodyweight": "Bodyweight",
+    "no_bodyweight": "Not recorded",
+    "mass_metric": "{value} kg",
+    "mass_imperial": "{value} lb"
+  },
   "theme": {
     "legend": "Theme",
     "system": "System",
