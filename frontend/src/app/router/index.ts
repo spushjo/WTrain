@@ -22,7 +22,7 @@ declare module "vue-router" {
 }
 
 export const router = createRouter({
-  history: createWebHistory(basePath),
+  history: createWebHistory(basePath()),
   routes: [
     {
       path: "/login",

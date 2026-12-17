@@ -50,7 +50,7 @@ export async function apiRequest(
   if (options.body !== undefined) headers["Content-Type"] = "application/json";
   if (method !== "GET" && csrfToken) headers["X-CSRF-Token"] = csrfToken;
   const response = await fetch(
-    new URL(`${basePath}api/v1/${path}`, document.baseURI),
+    new URL(`${basePath()}api/v1/${path}`, document.baseURI),
     {
       method,
       headers,
