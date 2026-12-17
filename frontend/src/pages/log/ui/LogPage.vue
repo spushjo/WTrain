@@ -3,10 +3,10 @@ import { useQuery, useQueryClient } from "@tanstack/vue-query";
 import { storeToRefs } from "pinia";
 import { computed, ref, watch } from "vue";
 import { useI18n } from "vue-i18n";
-import { useRoute } from "vue-router";
+import { useRoute, useRouter } from "vue-router";
 import { exerciseQuery } from "@/entities/exercise";
 import { putSet } from "@/entities/set";
-import { workoutQuery } from "@/entities/workout";
+import { patchWorkout, workoutQuery } from "@/entities/workout";
 import {
   messageKeyOf,
   queryKeys,
@@ -34,6 +34,7 @@ import SetList from "./SetList.vue";
 
 const { t } = useI18n();
 const route = useRoute();
+const router = useRouter();
 const queryClient = useQueryClient();
 const { announce } = useAnnouncer();
 const { pending } = storeToRefs(useOutboxStatus());
@@ -69,6 +70,16 @@ const next = computed(() =>
 // A tapped logged set, open for correction; otherwise the next set is current.
 const editing = ref<SetEntry | null>(null);
 const current = computed(() => editing.value?.position ?? next.value);
+// Once the plan is logged the owner finishes, unless "Add another set" opened one past it (05).
+const adding = ref(false);
+const finishing = computed(
+  () =>
+    !editing.value &&
+    !adding.value &&
+    prefill.data.value !== undefined &&
+    next.value >= prefill.data.value.sets.length,
+);
+const busy = ref(false);
 const value = ref(0);
 // Two sources, compared one by one: a refetched workout must not move a stepper being adjusted.
 watch([() => entry.value?.id, () => prefill.data.value !== undefined], () => {
@@ -85,8 +96,11 @@ const rirOptions = computed(() => [
 
 const rows = computed(() =>
   prefill.data.value
-    ? setRows(prefill.data.value, logged.value, current.value, (set) =>
-        pending.value.some((e) => e.path === `sets/${set.id}`),
+    ? setRows(
+        prefill.data.value,
+        logged.value,
+        finishing.value ? null : current.value,
+        (set) => pending.value.some((e) => e.path === `sets/${set.id}`),
       )
     : [],
 );
@@ -123,6 +137,7 @@ async function logSet(): Promise<void> {
   keep({ ...body, id, created_at: now, updated_at: now });
   if (!corrected) timer.start(restTarget.value, body.position + 1);
   editing.value = null;
+  adding.value = false;
   value.value = startValue(prefill.data.value, logged.value, next.value);
   rir.value = "skip";
   failed.value = null;
@@ -136,6 +151,29 @@ async function logSet(): Promise<void> {
     queryKey: queryKeys.workout(workoutId.value),
   });
   void queryClient.invalidateQueries({ queryKey: queryKeys.exercises });
+}
+
+function addSet(): void {
+  adding.value = true;
+  value.value = startValue(prefill.data.value, logged.value, next.value);
+}
+
+// Waits for the PATCH, as starting waits for its PUTs (I15-8); the rest ends with the workout (I18-4).
+async function finish(): Promise<void> {
+  busy.value = true;
+  failed.value = null;
+  try {
+    await patchWorkout(workoutId.value, { ended_at: new Date().toISOString() });
+    timer.close();
+    void queryClient.invalidateQueries({ queryKey: queryKeys.workouts });
+    // Finished, the workout is history that the next plan of its exercise starts from.
+    void queryClient.invalidateQueries({ queryKey: queryKeys.prefills });
+    await router.push({ name: "workout", params: { id: workoutId.value } });
+  } catch (error) {
+    failed.value = error;
+  } finally {
+    busy.value = false;
+  }
 }
 
 // Puts the set into the cached workout, replacing the one with its id.
@@ -169,7 +207,17 @@ function keep(set: SetEntry): void {
           : t('log.title')
       "
       :title="entry?.exercise_name ?? t('log.title')"
-    />
+    >
+      <template #actions>
+        <AppButton
+          variant="ghost"
+          :busy="busy"
+          :disabled="!workout.data.value"
+          @click="finish"
+          >{{ t("log.finish") }}</AppButton
+        >
+      </template>
+    </PageHeader>
     <AppSkeleton v-if="queries.some((q) => q.isPending.value)" />
     <ErrorState
       v-else-if="queries.some((q) => q.isError.value)"
@@ -182,6 +230,7 @@ function keep(set: SetEntry): void {
     <template v-else>
       <SetList :rows="rows" @select="select" />
       <NumberStepper
+        v-if="!finishing"
         v-model="value"
         :label="t('log.stepper_label', { n: current + 1 })"
         :target="
@@ -195,6 +244,7 @@ function keep(set: SetEntry): void {
         :increment-label="t('log.increment')"
       />
       <SegmentedControl
+        v-if="!finishing"
         v-model="rir"
         :legend="t('log.rir_legend')"
         :options="rirOptions"
@@ -211,7 +261,24 @@ function keep(set: SetEntry): void {
         t(messageKeyOf(failed))
       }}</FormMessage>
       <ActionBar>
-        <AppButton variant="primary" large block @click="logSet">{{
+        <template v-if="finishing">
+          <AppButton
+            variant="primary"
+            large
+            block
+            :busy="busy"
+            @click="finish"
+            >{{
+              t("log.finish_exercise", {
+                name: entry?.exercise_name.toLocaleLowerCase(),
+              })
+            }}</AppButton
+          >
+          <AppButton variant="secondary" large block @click="addSet">{{
+            t("log.add_set")
+          }}</AppButton>
+        </template>
+        <AppButton v-else variant="primary" large block @click="logSet">{{
           t("log.log_set", { n: current + 1, value })
         }}</AppButton>
       </ActionBar>

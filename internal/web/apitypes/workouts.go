@@ -18,6 +18,15 @@ type WorkoutPut struct {
 	Notes       *string `json:"notes,omitempty" example:"Felt strong" maxLength:"2000"`
 }
 
+// WorkoutPatch is the body of PATCH /api/v1/workouts/{id}; a field left out keeps its value. The time zone
+// is not among them: it is fixed when the workout is created (05-ux-and-design.md, "Workout").
+type WorkoutPatch struct {
+	StartedAt   *string `json:"started_at,omitempty" example:"2026-12-13T06:20:00.000Z"`
+	EndedAt     *string `json:"ended_at,omitempty" example:"2026-12-13T07:05:00.000Z"`
+	BodyweightG *int64  `json:"bodyweight_g,omitempty" example:"78500"`
+	Notes       *string `json:"notes,omitempty" example:"Felt strong" maxLength:"2000"`
+}
+
 // Workout is one training session with its exercises in position order (04-api.md, "Shapes").
 type Workout struct {
 	ID          string            `json:"id" example:"019a0f40-0000-7000-8000-000000000001"`
@@ -136,6 +145,19 @@ func (r WorkoutPut) Validate() []FieldError {
 	return f
 }
 
+// Validate checks each value sent against 01-domain-model.md; the service checks I-03 against the stored
+// start and end.
+func (r WorkoutPatch) Validate() []FieldError {
+	var f fieldErrors
+	if r.BodyweightG != nil && (*r.BodyweightG < minBodyweightG || *r.BodyweightG > maxBodyweightG) {
+		f.outOfRange("bodyweight_g", minBodyweightG, maxBodyweightG)
+	}
+	f.instant("ended_at", r.EndedAt)
+	f.maxLength("notes", r.Notes, workoutNotesMaxLength)
+	f.instant("started_at", r.StartedAt)
+	return f
+}
+
 // Validate checks the workout exercise against 01-domain-model.md; the service checks that its workout
 // and exercise are the owner's (I-02).
 func (r WorkoutExercisePut) Validate() []FieldError {
@@ -196,6 +218,15 @@ func (f *fieldErrors) outOfRange(field string, lo, hi int) {
 func (f *fieldErrors) maxLength(field string, v *string, hi int) {
 	if v != nil && utf8.RuneCountInString(*v) > hi {
 		f.add(field, "too_long", map[string]string{"max": strconv.Itoa(hi)})
+	}
+}
+
+func (f *fieldErrors) instant(field string, v *string) {
+	if v == nil {
+		return
+	}
+	if _, err := ParseInstant(*v); err != nil {
+		f.add(field, "invalid_format", map[string]string{})
 	}
 }
 

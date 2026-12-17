@@ -4,8 +4,36 @@ import (
 	"context"
 	"testing"
 
+	"github.com/spushjo/wtrain/internal/database/model"
 	"github.com/spushjo/wtrain/internal/service/workoutsvc"
 )
+
+func TestDeleteWorkout(t *testing.T) {
+	ctx := context.Background()
+
+	t.Run("cascades_to_its_exercises_and_sets", func(t *testing.T) {
+		f := setup(t)
+		entry := f.entryOf(t, f.pullUp)
+		f.mustPutSet(t, f.owner, setID, reps(entry, 0, 8))
+		if err := f.svc.DeleteWorkout(ctx, f.owner, workoutID); err != nil {
+			t.Fatalf("delete: %v", err)
+		}
+		_, err := f.svc.Get(ctx, f.owner, workoutID)
+		wantNotFound(t, err, "reading a deleted workout")
+		if n := f.countSets(t); n != 0 {
+			t.Errorf("%d sets outlived their workout, want its sets deleted with it", n)
+		}
+		var entries int64
+		if err := f.db.Model(&model.WorkoutExercise{}).Count(&entries).Error; err != nil || entries != 0 {
+			t.Errorf("%d workout exercises outlived their workout (err %v), want none", entries, err)
+		}
+	})
+
+	t.Run("an_unknown_one_is_not_found", func(t *testing.T) {
+		f := setup(t)
+		wantNotFound(t, f.svc.DeleteWorkout(ctx, f.owner, workoutID), "deleting a workout that was never put")
+	})
+}
 
 func TestDeleteWorkoutExercise(t *testing.T) {
 	ctx := context.Background()

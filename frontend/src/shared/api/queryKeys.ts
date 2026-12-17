@@ -9,6 +9,7 @@ export const queryKeys = {
     ["exercises", "list", { includeArchived }] as const,
   exercise: (id: string) => ["exercises", "one", id] as const,
   // Not under "exercises": logging a set leaves the plan of the workout in progress as it is.
+  prefills: ["prefill"] as const,
   prefill: (exerciseId: string) => ["prefill", exerciseId] as const,
   workouts: ["workouts"] as const,
   activeWorkout: ["workouts", "active"] as const,

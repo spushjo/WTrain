@@ -20,10 +20,9 @@ func PutWorkout(workouts *workoutsvc.Service) gin.HandlerFunc {
 		}
 		body := Body[apitypes.WorkoutPut](c)
 		started, _ := apitypes.ParseInstant(body.StartedAt)
-		put := workoutsvc.Put{StartedAtMs: started, TimeZone: body.TimeZone, BodyweightG: body.BodyweightG, Notes: valueOrEmpty(body.Notes)}
-		if body.EndedAt != nil {
-			ended, _ := apitypes.ParseInstant(*body.EndedAt)
-			put.EndedAtMs = &ended
+		put := workoutsvc.Put{
+			StartedAtMs: started, TimeZone: body.TimeZone, EndedAtMs: instantOrNil(body.EndedAt),
+			BodyweightG: body.BodyweightG, Notes: valueOrEmpty(body.Notes),
 		}
 		w, created, err := workouts.PutWorkout(c.Request.Context(), middleware.PrincipalOf(c).UserID, id, put)
 		if err != nil {
@@ -44,6 +43,42 @@ func GetWorkout(workouts *workoutsvc.Service) gin.HandlerFunc {
 		}
 		c.JSON(http.StatusOK, workoutBody(w))
 	}
+}
+
+// PatchWorkout answers PATCH /api/v1/workouts/{id}: Finish sends ended_at, Edit the start, notes and bodyweight.
+func PatchWorkout(workouts *workoutsvc.Service) gin.HandlerFunc {
+	return func(c *gin.Context) {
+		body := Body[apitypes.WorkoutPatch](c)
+		w, err := workouts.PatchWorkout(c.Request.Context(), middleware.PrincipalOf(c).UserID, c.Param("id"), workoutsvc.Patch{
+			StartedAtMs: instantOrNil(body.StartedAt), EndedAtMs: instantOrNil(body.EndedAt),
+			BodyweightG: body.BodyweightG, Notes: body.Notes,
+		})
+		if err != nil {
+			apierr.Write(c, err)
+			return
+		}
+		c.JSON(http.StatusOK, workoutBody(w))
+	}
+}
+
+// DeleteWorkout answers DELETE /api/v1/workouts/{id}; its exercises and sets go with it.
+func DeleteWorkout(workouts *workoutsvc.Service) gin.HandlerFunc {
+	return func(c *gin.Context) {
+		if err := workouts.DeleteWorkout(c.Request.Context(), middleware.PrincipalOf(c).UserID, c.Param("id")); err != nil {
+			apierr.Write(c, err)
+			return
+		}
+		c.Status(http.StatusNoContent)
+	}
+}
+
+// instantOrNil is the epoch milliseconds of an instant Validate has accepted, or nil when it was left out.
+func instantOrNil(s *string) *int64 {
+	if s == nil {
+		return nil
+	}
+	ms, _ := apitypes.ParseInstant(*s)
+	return &ms
 }
 
 // ActiveWorkout answers GET /api/v1/workouts/active.

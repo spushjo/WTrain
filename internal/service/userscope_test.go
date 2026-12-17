@@ -112,6 +112,10 @@ func TestUserScoping(t *testing.T) {
 		wantNotFound(t, err, "adding a set to the owner's workout exercise as another user")
 		wantNotFound(t, workouts.DeleteSet(ctx, other, setID), "deleting the owner's set as another user")
 		wantNotFound(t, workouts.DeleteExercise(ctx, other, entryID), "deleting the owner's workout exercise as another user")
+		notes := "Not mine"
+		_, err = workouts.PatchWorkout(ctx, other, workoutID, workoutsvc.Patch{Notes: &notes})
+		wantNotFound(t, err, "editing the owner's workout as another user")
+		wantNotFound(t, workouts.DeleteWorkout(ctx, other, workoutID), "deleting the owner's workout as another user")
 		if active, err := workouts.Active(ctx, other); err != nil || active != nil {
 			t.Errorf("another user's active workout is %v (err %v), want none of the owner's", active, err)
 		}

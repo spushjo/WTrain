@@ -6,15 +6,16 @@ export interface SetRow {
   status: "saved" | "pending" | "current" | "upcoming";
 }
 
-// Every planned set, plus one past the plan once it is all logged; a set not logged shows its target.
+// Every planned and logged set, and the current one past the plan when "Add another set" opened it;
+// current is null while the owner is about to finish. A set not logged shows its target.
 export function setRows(
   prefill: Prefill,
   logged: SetEntry[],
-  current: number,
+  current: number | null,
   waiting: (set: SetEntry) => boolean,
 ): SetRow[] {
   const next = logged.reduce((n, s) => Math.max(n, s.position + 1), 0);
-  const planned = Math.max(prefill.sets.length, next + 1);
+  const planned = Math.max(prefill.sets.length, next, (current ?? -1) + 1);
   return Array.from({ length: planned }, (_, position) => {
     const set = logged.find((s) => s.position === position);
     let status: SetRow["status"] = "upcoming";

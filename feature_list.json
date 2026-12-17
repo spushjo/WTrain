@@ -1460,7 +1460,7 @@
         "docs/spec/01-domain-model.md#invariants",
         "docs/spec/06-architecture.md#frontend-slices"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "F-027",

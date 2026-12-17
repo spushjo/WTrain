@@ -161,6 +161,17 @@ func Routes(o Options) []Route {
 			Summary:  "One workout with its exercises in position order",
 		},
 		{
+			Method: http.MethodPatch, Path: "/api/v1/workouts/{id}", Scope: ScopeWrite,
+			Handler: controller.PatchWorkout(o.Workouts),
+			Request: apitypes.WorkoutPatch{}, Response: apitypes.Workout{},
+			Summary: "Finish a workout or change its start, notes or bodyweight; a field left out keeps its value",
+		},
+		{
+			Method: http.MethodDelete, Path: "/api/v1/workouts/{id}", Scope: ScopeWrite, Status: http.StatusNoContent,
+			Handler: controller.DeleteWorkout(o.Workouts),
+			Summary: "Delete a workout with its exercises and sets",
+		},
+		{
 			Method: http.MethodPut, Path: "/api/v1/workout-exercises/{id}", Scope: ScopeWrite, Status: http.StatusCreated,
 			Handler: controller.PutWorkoutExercise(o.Workouts),
 			Request: apitypes.WorkoutExercisePut{}, Response: apitypes.WorkoutExercise{},

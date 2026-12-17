@@ -237,3 +237,104 @@ func TestDeleteWorkoutExercise(t *testing.T) {
 		}
 	})
 }
+
+func TestPatchWorkout(t *testing.T) {
+	t.Run("finish_is_200_with_ended_at", func(t *testing.T) {
+		o := newOwner(t)
+		o.start(t)
+		code, errCode, raw := o.send(http.MethodPatch, workoutPath, `{"ended_at":"2026-12-13T07:05:00.000Z"}`)
+		w := decode[workout](t, raw)
+		if code != http.StatusOK || w.EndedAt == nil || *w.EndedAt != "2026-12-13T07:05:00.000Z" || len(w.Exercises) != 1 {
+			t.Errorf("PATCH ended_at answered %d %s %s, want 200 with the workout ended at 07:05 and its Pull-up", code, errCode, raw)
+		}
+	})
+
+	t.Run("end_before_start_is_400", func(t *testing.T) {
+		o := newOwner(t)
+		o.start(t)
+		rec := o.s.As(o.cookie, o.csrf, webtest.Request(http.MethodPatch, workoutPath, `{"ended_at":"2026-12-13T06:19:59.999Z"}`))
+		if rec.Code != http.StatusBadRequest || webtest.ErrorCode(rec) != "validation_failed" {
+			t.Fatalf("PATCH an end before the start answered %d %s, want 400 validation_failed (I-03)", rec.Code, webtest.ErrorCode(rec))
+		}
+		var envelope struct {
+			Error struct {
+				Fields []struct {
+					Field, Code string
+					Params      map[string]string
+				}
+			}
+		}
+		if err := json.Unmarshal(rec.Body.Bytes(), &envelope); err != nil || len(envelope.Error.Fields) != 1 ||
+			envelope.Error.Fields[0].Code != "too_early" || envelope.Error.Fields[0].Params["min"] != "2026-12-13T06:20:00.000Z" {
+			t.Errorf("answered %s, want one ended_at too_early field error with min = the stored start", rec.Body.Bytes())
+		}
+	})
+
+	t.Run("notes_and_bodyweight_are_stored", func(t *testing.T) {
+		o := newOwner(t)
+		o.start(t)
+		if code, errCode, _ := o.send(http.MethodPatch, workoutPath, `{"notes":"Felt strong","bodyweight_g":78500}`); code != http.StatusOK {
+			t.Fatalf("PATCH notes and bodyweight answered %d %s, want 200", code, errCode)
+		}
+		_, _, raw := o.send(http.MethodGet, workoutPath, "")
+		w := decode[workout](t, raw)
+		if w.Notes != "Felt strong" || w.BodyweightG == nil || *w.BodyweightG != 78500 || w.StartedAt != "2026-12-13T06:20:00.000Z" {
+			t.Errorf("GET after the PATCH answered %s, want notes Felt strong, bodyweight_g 78500 and the start kept", raw)
+		}
+	})
+
+	t.Run("a_malformed_body_is_a_validation_failure", func(t *testing.T) {
+		o := newOwner(t)
+		o.start(t)
+		for _, tc := range []struct {
+			name, body string
+			want       []string
+		}{
+			{
+				"every_field", `{"started_at":"today","ended_at":"later","bodyweight_g":400001,"notes":"` + strings.Repeat("n", 2001) + `"}`,
+				[]string{"bodyweight_g out_of_range", "ended_at invalid_format", "notes too_long", "started_at invalid_format"},
+			},
+			{"time_zone_is_fixed_at_creation", `{"time_zone":"UTC"}`, []string{"time_zone unknown_field"}},
+		} {
+			t.Run(tc.name, func(t *testing.T) {
+				rec := o.s.As(o.cookie, o.csrf, webtest.Request(http.MethodPatch, workoutPath, tc.body))
+				if rec.Code != http.StatusBadRequest || webtest.ErrorCode(rec) != "validation_failed" {
+					t.Fatalf("PATCH %s answered %d %s, want 400 validation_failed", tc.name, rec.Code, webtest.ErrorCode(rec))
+				}
+				if got := webtest.FieldErrors(t, rec); !reflect.DeepEqual(got, tc.want) {
+					t.Errorf("field errors %v, want %v in field name order", got, tc.want)
+				}
+			})
+		}
+	})
+
+	t.Run("unknown_is_404", func(t *testing.T) {
+		o := newOwner(t)
+		if code, errCode, _ := o.send(http.MethodPatch, workoutPath, `{"notes":"Felt strong"}`); code != http.StatusNotFound || errCode != "not_found" {
+			t.Errorf("PATCH an unknown workout answered %d %s, want 404 not_found", code, errCode)
+		}
+	})
+}
+
+func TestDeleteWorkout(t *testing.T) {
+	t.Run("deleted_with_its_sets_then_404", func(t *testing.T) {
+		o := newOwner(t)
+		o.start(t)
+		if code, errCode, _ := o.send(http.MethodPut, "api/v1/sets/019a0f42-0000-7000-8000-000000000001",
+			`{"workout_exercise_id":"019a0f41-0000-7000-8000-000000000001","position":0,"kind":"work","reps":8,"duration_ms":null,"load_g":null,"side":"none","rir":null,"completed_at":null}`); code != http.StatusCreated {
+			t.Fatalf("PUT set answered %d %s, want 201", code, errCode)
+		}
+		if code, errCode, _ := o.send(http.MethodDelete, workoutPath, ""); code != http.StatusNoContent {
+			t.Fatalf("DELETE workout answered %d %s, want 204", code, errCode)
+		}
+		if code, errCode, _ := o.send(http.MethodGet, workoutPath, ""); code != http.StatusNotFound || errCode != "not_found" {
+			t.Errorf("GET the deleted workout answered %d %s, want 404 not_found", code, errCode)
+		}
+		if code, errCode, _ := o.send(http.MethodDelete, "api/v1/sets/019a0f42-0000-7000-8000-000000000001", ""); code != http.StatusNotFound {
+			t.Errorf("DELETE its set answered %d %s, want 404: the set went with its workout", code, errCode)
+		}
+		if code, errCode, _ := o.send(http.MethodDelete, workoutPath, ""); code != http.StatusNotFound {
+			t.Errorf("a second DELETE answered %d %s, want 404 not_found", code, errCode)
+		}
+	})
+}

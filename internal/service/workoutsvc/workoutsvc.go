@@ -25,6 +25,66 @@ type Put struct {
 	Notes       string
 }
 
+// Patch is the workout fields a PATCH changes; nil keeps the stored value.
+type Patch struct {
+	StartedAtMs *int64
+	EndedAtMs   *int64
+	BodyweightG *int64
+	Notes       *string
+}
+
+// PatchWorkout changes the fields p sends on a workout of the user, as a PUT of the merged fields would.
+// The end must not precede the start (I-03), whichever of the two was sent.
+func (s *Service) PatchWorkout(ctx context.Context, userID, id string, p Patch) (Detail, error) {
+	err := s.db.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
+		var stored model.Workout
+		err := tx.Where("user_id = ? AND id = ?", userID, id).Take(&stored).Error
+		if errors.Is(err, gorm.ErrRecordNotFound) {
+			return apierr.NotFound
+		}
+		if err != nil {
+			return err
+		}
+		next := Put{
+			StartedAtMs: stored.StartedAtMs, TimeZone: stored.TimeZone, EndedAtMs: stored.EndedAtMs,
+			BodyweightG: stored.BodyweightG, Notes: stored.Notes,
+		}
+		if p.StartedAtMs != nil {
+			next.StartedAtMs = *p.StartedAtMs
+		}
+		if p.EndedAtMs != nil {
+			next.EndedAtMs = p.EndedAtMs
+		}
+		if p.BodyweightG != nil {
+			next.BodyweightG = p.BodyweightG
+		}
+		if p.Notes != nil {
+			next.Notes = *p.Notes
+		}
+		if field := endsBeforeStart(next, p); field != nil {
+			return apierr.Validation(*field)
+		}
+		_, err = s.putWorkout(tx, userID, id, next)
+		return err
+	})
+	if err != nil {
+		return Detail{}, err
+	}
+	return s.Get(ctx, userID, id)
+}
+
+// endsBeforeStart is the I-03 field error of the merged workout, on the end when the PATCH sent one and
+// otherwise on the start it moved past the stored end.
+func endsBeforeStart(next Put, p Patch) *apitypes.FieldError {
+	if next.EndedAtMs == nil || *next.EndedAtMs >= next.StartedAtMs {
+		return nil
+	}
+	if p.EndedAtMs != nil {
+		return &apitypes.FieldError{Field: "ended_at", Code: "too_early", Params: map[string]string{"min": apitypes.Instant(next.StartedAtMs)}}
+	}
+	return &apitypes.FieldError{Field: "started_at", Code: "too_late", Params: map[string]string{"max": apitypes.Instant(*next.EndedAtMs)}}
+}
+
 // ExercisePut is a workout exercise's writable fields as a PUT replaces them.
 type ExercisePut struct {
 	WorkoutID   string
@@ -82,32 +142,38 @@ func New(db *gorm.DB, now func() time.Time) *Service { return &Service{db: db, n
 // PutWorkout creates the workout or replaces its writable fields (I-11); created reports a new row.
 func (s *Service) PutWorkout(ctx context.Context, userID, id string, p Put) (d Detail, created bool, err error) {
 	err = s.db.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
-		next := model.Workout{
-			ID: id, UserID: userID, StartedAtMs: p.StartedAtMs, TimeZone: p.TimeZone,
-			EndedAtMs: p.EndedAtMs, BodyweightG: p.BodyweightG, Notes: p.Notes,
-		}
-		var stored model.Workout
-		found, err := take(tx, userID, id, &stored, func() string { return stored.UserID })
-		if err != nil {
-			return err
-		}
-		now := s.now().UnixMilli()
-		if !found {
-			created, next.CreatedAtMs, next.UpdatedAtMs = true, now, now
-			return tx.Create(&next).Error
-		}
-		next.CreatedAtMs, next.UpdatedAtMs = stored.CreatedAtMs, stored.UpdatedAtMs
-		if reflect.DeepEqual(next, stored) {
-			return nil
-		}
-		next.UpdatedAtMs = now
-		return tx.Select("*").Updates(&next).Error
+		created, err = s.putWorkout(tx, userID, id, p)
+		return err
 	})
 	if err != nil {
 		return Detail{}, false, err
 	}
 	d, err = s.Get(ctx, userID, id)
 	return d, created, err
+}
+
+// putWorkout writes p in tx; a repeat that changes nothing keeps updated_at (I-11).
+func (s *Service) putWorkout(tx *gorm.DB, userID, id string, p Put) (created bool, err error) {
+	next := model.Workout{
+		ID: id, UserID: userID, StartedAtMs: p.StartedAtMs, TimeZone: p.TimeZone,
+		EndedAtMs: p.EndedAtMs, BodyweightG: p.BodyweightG, Notes: p.Notes,
+	}
+	var stored model.Workout
+	found, err := take(tx, userID, id, &stored, func() string { return stored.UserID })
+	if err != nil {
+		return false, err
+	}
+	now := s.now().UnixMilli()
+	if !found {
+		next.CreatedAtMs, next.UpdatedAtMs = now, now
+		return true, tx.Create(&next).Error
+	}
+	next.CreatedAtMs, next.UpdatedAtMs = stored.CreatedAtMs, stored.UpdatedAtMs
+	if reflect.DeepEqual(next, stored) {
+		return false, nil
+	}
+	next.UpdatedAtMs = now
+	return false, tx.Select("*").Updates(&next).Error
 }
 
 // PutExercise creates the workout exercise or replaces its writable fields (I-11). Its workout and
@@ -202,6 +268,11 @@ func (s *Service) Active(ctx context.Context, userID string) (*Detail, error) {
 	}
 	d, err := s.detail(s.db.WithContext(ctx), list[0])
 	return &d, err
+}
+
+// DeleteWorkout removes a workout of the user with its exercises and sets; another user's is not found (I-01).
+func (s *Service) DeleteWorkout(ctx context.Context, userID, id string) error {
+	return deleteOwned(s.db.WithContext(ctx), &model.Workout{}, userID, id)
 }
 
 // DeleteExercise removes a workout exercise of the user with its sets; another user's is not found (I-01).

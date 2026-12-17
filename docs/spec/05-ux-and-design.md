@@ -82,7 +82,7 @@ flowchart TD
 
 Every screen below lists its purpose, its layout at the two widths the mockups use (390 px phone, 1280 px desktop), its states and its exact en-US copy. Copy is stored in `internal/i18n/translation/en-US.json` (shared by Go and the frontend, which loads it through `frontend/src/shared/i18n/index.ts`) under the keys shown in the right-hand column of each copy table; a key not listed here is named `<view>.<element>` after the view file. All dates are formatted with `Intl.DateTimeFormat('en-US')` in the profile time zone: short dates as `Dec 10`, long dates as `Sunday, December 13`, and times as `6:40 PM`. All counts use `Intl.NumberFormat('en-US')`. Rates use one decimal place.
 
-Measure. The copy below is written for a reps exercise. For a timed exercise every `{value} reps` is rendered as the duration `m:ss` without the word (160 s is `2:40`), "reps in {n} sets" becomes "seconds in {n} sets", and "Total reps" becomes "Total time"; each such key has a `_time` sibling in `en-US.json` (for example `today.since_last_time`, "Last: {date}, {value}"), and `formatValue` in `src/shared/lib/units.ts` picks the key and the format from the exercise's `measure`. F-027 adds `formatValue` with the `_time` keys and the duration format; until then a reps value shows as its integer (I17-10).
+Measure. The copy below is written for a reps exercise. For a timed exercise every `{value} reps` is rendered as the duration `m:ss` without the word (160 s is `2:40`), "reps in {n} sets" becomes "seconds in {n} sets", and "Total reps" becomes "Total time"; each such key has a `_time` sibling in `en-US.json` (for example `today.since_last_time`, "Last: {date}, {value}"), and `formatValue` in `src/shared/lib/units.ts` picks the key and the format from the exercise's `measure`. F-019 creates `units.ts` with the mass conversion its bodyweight needs; F-027 adds `formatValue` with the `_time` keys and the duration format; until then a reps value shows as its integer (I17-10, I19-3).
 
 Four states apply to every data screen and are not repeated below. Loading: the layout renders with each panel's title and a `skeleton` block in place of its body; no spinner is shown for loads under 300 ms (the skeleton appears only after a 300 ms delay, and carries "Loading…", `common.loading`, for screen readers). Error: the panel body is replaced by the `error-state` block with the API envelope's message and a "Try again" button (`common.retry`) that refetches. Offline with cached data: TanStack Query serves the cached data and the `connection-banner` shows (see Log session). Offline without cached data: the error state with "You're offline and this hasn't been loaded before." (`common.offline_uncached`).
 
@@ -206,6 +206,17 @@ Plural forms ("1 set", "{n} sets") use vue-i18n pluralization in every key that 
 ### Workout
 
 Shows one workout: the date and time in the workout's own time zone (with the zone name when it differs from the profile's), each exercise with its sets, the notes and the bodyweight. After finishing, it opens with the summary panel on top: for each exercise "{value} reps, {delta} vs last time" and a "New best" badge when `is_pr` (`WorkoutSummaryReport`). "Edit" switches the sets to steppers and exposes notes, bodyweight and the start time (the time zone of a workout is fixed when it is created); "Delete workout" asks for confirmation in a dialog ("Delete this workout? Its sets are deleted too. This can't be undone.").
+
+Layout, top to bottom: the page header (eyebrow "Workout", the long date as title, the time as meta, followed by " · {zone}" when the zone differs from the profile's, and "Edit" as its action); one panel per exercise listing its sets (`workout-sets`); the "Notes and bodyweight" panel; "Delete workout" as a ghost button, kept out of the header so the date fits at 390 px (I19-6). Edit puts the sets of a reps exercise on compact steppers with "Add set", and turns the details panel into a form: "Start time" (a `datetime-local` read and written in the workout's zone), "Notes" (`text-input--multiline`) and "Bodyweight (kg)" or "(lb)" (a decimal text input in the profile's units), with "Save" and "Cancel". Save sends only what changed through the outbox: each changed or added set as a `PUT` (an added set has `completed_at` null and the next position), then one `PATCH`. Timed and loaded sets stay read-only in Edit until F-027 (I19-4).
+
+| Element | Copy | Key |
+| --- | --- | --- |
+| Eyebrow, meta with the zone | Workout · {time} · {zone} | `workout.eyebrow`, `workout.time_in_zone` |
+| Sets (accessible name), row | {name} sets · Set {n} · 0 reps, 1 rep, {n} reps | `workout.sets`, `workout.set_index`, `workout.reps` |
+| Details panel | Notes and bodyweight · Notes · No notes · Bodyweight · Not recorded · {value} kg · {value} lb | `workout.details`, `workout.notes`, `workout.no_notes`, `workout.bodyweight`, `workout.no_bodyweight`, `workout.mass_metric`, `workout.mass_imperial` |
+| Edit | Edit · Save · Cancel · Start time · Bodyweight (kg) · Bodyweight (lb) | `workout.edit`, `workout.save`, `workout.cancel`, `workout.start_time`, `workout.bodyweight_metric`, `workout.bodyweight_imperial` |
+| Edit steppers | {name} set {n} reps · reps · One rep fewer · One rep more · Add set | `workout.stepper_label`, `workout.reps_unit`, `workout.decrement`, `workout.increment`, `workout.add_set` |
+| Delete | Delete workout · Delete this workout? Its sets are deleted too. This can't be undone. | `workout.delete`, `workout.delete_confirm` |
 
 ### History
 
@@ -354,7 +365,7 @@ The first table lists the blocks proven in the mockups. The feature that builds 
 | Block | Purpose | Component | Slice | Feature |
 | --- | --- | --- | --- | --- |
 | `form-field` | Label, control slot, hint, error message; `--invalid` | `FormField.vue` | `shared/ui` | F-008 |
-| `text-input` | Text, password and search inputs; `--invalid` | `TextInput.vue` | `shared/ui` | F-008 |
+| `text-input` | Text, password, search and `datetime-local` inputs; `--invalid`; `--multiline`, a textarea (F-019) | `TextInput.vue` | `shared/ui` | F-008 |
 | `select-input` | Native select styled to tokens, and the searchable time-zone combobox (Reka UI `Combobox`): `__input`, `__content`, `__empty`, `__option` | `SelectInput.vue`, `TimeZoneSelect.vue` | `shared/ui`; `TimeZoneSelect` in `features/edit-profile` | F-009 `TimeZoneSelect`, F-011 `SelectInput` (language) |
 | `form-message` | Inline form-level message; `--error`, `--success` | `FormMessage.vue` | `shared/ui` | F-008 |
 | `login` | The login screen: `__panel` (the centred panel, at most 24 rem), `__brand` (wordmark), `__title`, `__form`, `__password` (input and "Show" toggle) | `LoginPage.vue` | `pages/login` | F-008 |
@@ -362,6 +373,7 @@ The first table lists the blocks proven in the mockups. The feature that builds 
 | `error-state` | Panel-body error with retry: `__message` and a "Try again" `AppButton` | `ErrorState.vue` | `shared/ui` | F-011 |
 | `empty-state` | Panel-body empty message with actions: `__message`, `__actions` (the default slot) | `EmptyState.vue` | `shared/ui` | F-012 |
 | `dialog` | Modal dialog (Reka UI `Dialog`): `__overlay`, `__content`, `__title`, `__body`, `__actions` | `AppDialog.vue` | `shared/ui` | F-015, its first user (I12-1) |
+| `workout-sets` | One exercise's sets on the Workout screen: `__list`, `__item`, `__index`, `__value`, and in Edit compact steppers with `__add` | `WorkoutSets.vue` | `pages/workout` | F-019 |
 | `toast` | Short confirmation after an action, `role="status"`; `--error` | `AppToast.vue` | `shared/ui` | the first feature that shows one (I11-1) |
 | `checklist` | First-run checklist rows with status words | `FirstRunChecklist.vue` | `pages/today` | F-042 |
 | `exercise-picker` | Dialog list of exercises sorted by days since | `ExercisePicker.vue` | `features/pick-exercise` | F-015 |
