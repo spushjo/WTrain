@@ -151,7 +151,11 @@
     "rir_skip": "Skip",
     "rir_most": "4+",
     "log_set": "Log set {n} · {value} reps",
-    "saved": "Set {n} saved"
+    "saved": "Set {n} saved",
+    "rest_label": "Rest after set {n}",
+    "rest_add": "+30 s",
+    "rest_skip": "Skip",
+    "rest_done": "Rest over"
   },
   "theme": {
     "legend": "Theme",
