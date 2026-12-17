@@ -1,9 +1,27 @@
-import type { Prefill, SetEntry } from "@/shared/api";
+import type { Prefill, PrefillSet, SetEntry } from "@/shared/api";
+import { gramsOf, massValue } from "@/shared/lib";
 
+// value is reps, or seconds for a timed exercise: what the stepper and the list show.
 export interface SetRow {
   position: number;
-  reps: number | null;
+  value: number | null;
+  loadG: number | null;
+  side: string;
   status: "saved" | "pending" | "current" | "upcoming";
+}
+
+export interface SetStart {
+  value: number;
+  loadG: number | null;
+  side: string;
+}
+
+// A set has reps or a duration, never both (I-06, I-07); a planned set without a target has neither.
+export function measured(
+  set: Pick<PrefillSet, "reps" | "duration_ms">,
+): number | null {
+  if (set.reps !== null) return set.reps;
+  return set.duration_ms === null ? null : Math.round(set.duration_ms / 1000);
 }
 
 // Every planned and logged set, and the current one past the plan when "Add another set" opened it;
@@ -22,20 +40,42 @@ export function setRows(
     if (position === current) status = "current";
     else if (set && waiting(set)) status = "pending";
     else if (set) status = "saved";
-    const reps = set ? set.reps : (prefill.sets[position]?.reps ?? null);
-    return { position, reps, status };
+    const shown = set ?? prefill.sets[position];
+    return {
+      position,
+      value: shown ? measured(shown) : null,
+      loadG: shown?.load_g ?? null,
+      side: shown?.side ?? "none",
+      status,
+    };
   });
 }
 
-// The set's target; without one, the value of the set before it, as the owner is likely to repeat it.
-export function startValue(
+// The set's target; without one, the set before it, as the owner is likely to repeat it. side is the
+// default the exercise's laterality gives (I-05).
+export function startSet(
   prefill: Prefill | undefined,
   logged: SetEntry[],
   position: number,
-): number {
-  return (
-    prefill?.sets[position]?.reps ??
-    logged.find((s) => s.position === position - 1)?.reps ??
-    0
-  );
+  side: string,
+): SetStart {
+  const planned = prefill?.sets[position];
+  const before = logged.find((s) => s.position === position - 1);
+  return {
+    value: (planned && measured(planned)) ?? (before && measured(before)) ?? 0,
+    loadG: planned?.load_g ?? before?.load_g ?? null,
+    side: planned?.side ?? before?.side ?? side,
+  };
+}
+
+// One decimal of a pound is 45 g, so a stored or planned load goes back as its own grams unless the
+// owner moved it. No added load on a bodyweight set is null (01, "set_entry").
+export function loadToSend(
+  shown: number,
+  start: number | null,
+  unitSystem: string,
+  external: boolean,
+): number | null {
+  if (start !== null && shown === massValue(start, unitSystem)) return start;
+  return external || shown > 0 ? gramsOf(shown, unitSystem) : null;
 }

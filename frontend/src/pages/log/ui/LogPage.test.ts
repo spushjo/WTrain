@@ -131,12 +131,14 @@ function serve(
     refetched,
     restTarget = null,
     patches = [],
+    unitSystem = "metric",
   }: {
     asOf?: string[];
     exercise?: Exercise;
     refetched?: Promise<void>;
     restTarget?: number | null;
     patches?: Patch[];
+    unitSystem?: string;
   } = {},
 ): Put[] {
   const workout = startedWorkout(restTarget);
@@ -159,6 +161,17 @@ function serve(
       return HttpResponse.json(prefill);
     }),
     http.get("*/api/v1/exercises/:id", () => HttpResponse.json(exercise)),
+    http.get("*/api/v1/profile", () =>
+      HttpResponse.json({
+        id: "019a0f3e-0000-7000-8000-000000000001",
+        username: "owner",
+        time_zone: "Europe/Istanbul",
+        unit_system: unitSystem,
+        locale: "en-US",
+        theme: "system",
+        setup_completed_at: "2026-12-13T08:00:00.000Z",
+      }),
+    ),
     http.patch("*/api/v1/workouts/:id", async ({ request, params }) => {
       const body = (await request.json()) as Record<string, unknown>;
       patches.push({ id: String(params.id), body });
@@ -581,5 +594,173 @@ describe("LogPage", () => {
     expect(patches.map((p) => p.body)).toEqual([
       { ended_at: "2026-12-13T08:24:10.000Z" },
     ]);
+  });
+});
+
+// 01, "set_entry" and I-05 to I-08: what a set records depends on how its exercise is done.
+describe("LogPage for timed, loaded and one-sided exercises", () => {
+  const plank = reference.analytics.exercises.plank;
+
+  // Plank's plan as of the reference's as-of instant: NS-2's per-set seconds.
+  function plankPrefill(): Prefill {
+    return {
+      source: "target",
+      last: null,
+      sets: plank.next_target.per_set.map((s, position) => ({
+        position,
+        reps: null,
+        duration_ms: s * 1000,
+        load_g: null,
+        side: "none",
+      })),
+      rest_target_s: 60,
+      target: {
+        exercise_id: pullUp.id,
+        name: "Plank",
+        days_since_last: plank.days_since_last,
+        last_value: plank.last.value,
+        target_total: plank.next_target.total,
+        per_set: plank.next_target.per_set,
+        reason_key: "ns.reason.last_plus_one",
+        not_trained_yet: [],
+      },
+    };
+  }
+
+  it("logs a 45 s plank set with the stepper in 5 s steps", async () => {
+    const puts = serve(plankPrefill(), {
+      exercise: { ...pullUp, name: "Plank", measure: "time" },
+    });
+    const user = userEvent.setup();
+    await renderLog();
+    const stepper = await screen.findByRole("spinbutton", {
+      name: /^Set 1 time/,
+    });
+    // m:ss of reference.json's Plank target total (165 s) and last session value (160 s).
+    expect(screen.getByText("Workout · target 2:45")).toBeInTheDocument();
+    expect(screen.getByText("Last time 2:40 in total")).toBeInTheDocument();
+    expect(stepper, "set 1 starts at its target in seconds").toHaveAttribute(
+      "aria-valuenow",
+      String(plank.next_target.per_set[0]),
+    );
+    expect(rows()[0], "the planned seconds read m:ss").toHaveTextContent(
+      "Set 10:55Now",
+    );
+
+    await user.click(screen.getByRole("button", { name: "Five seconds less" }));
+    await user.click(screen.getByRole("button", { name: "Five seconds less" }));
+    expect(stepper, "two 5 s steps down from 55 s").toHaveTextContent("0:45");
+    await user.click(screen.getByRole("button", { name: "Log set 1 · 0:45" }));
+    await waitFor(() => expect(puts).toHaveLength(1));
+    expect(puts[0]!.body, "I-07: a duration and no reps").toMatchObject({
+      reps: null,
+      duration_ms: 45_000,
+      load_g: null,
+      side: "none",
+    });
+    await waitFor(() => expect(rows()[0]).toHaveTextContent("Set 10:45Saved"));
+  });
+
+  it("stores +10 lb of added load as 4536 g and shows 10.0 lb again", async () => {
+    const puts = serve(targetPrefill(), { unitSystem: "imperial" });
+    const user = userEvent.setup();
+    await renderLog();
+    const load = await screen.findByRole("spinbutton", { name: /^Added load/ });
+    expect(load, "a bodyweight set starts with no added load").toHaveAttribute(
+      "aria-valuenow",
+      "0",
+    );
+    await user.click(screen.getByRole("button", { name: "More load" }));
+    await user.click(screen.getByRole("button", { name: "More load" }));
+    expect(load, "two 5 lb steps").toHaveTextContent("10.0lb");
+    await user.click(
+      screen.getByRole("button", { name: "Log set 1 · 8 reps" }),
+    );
+    await waitFor(() => expect(puts).toHaveLength(1));
+    expect(puts[0]!.body.load_g, "10 lb in whole grams").toBe(4_536);
+    await waitFor(() =>
+      expect(rows()[0], "the row shows the added load").toHaveTextContent(
+        "Set 18reps+10.0 lbSaved",
+      ),
+    );
+
+    await user.click(screen.getByRole("button", { name: /^Set 1/ }));
+    expect(
+      screen.getByRole("spinbutton", { name: /^Added load/ }),
+      "the correction opens with the stored load in lb",
+    ).toHaveTextContent("10.0lb");
+  });
+
+  it("starts an external exercise's load from the plan and sends it", async () => {
+    const squat: Exercise = { ...pullUp, name: "Squat", load_mode: "external" };
+    const plan = targetPrefill();
+    plan.sets = plan.sets.map((s) => ({ ...s, load_g: 60_000 }));
+    const puts = serve(plan, { exercise: squat });
+    const user = userEvent.setup();
+    await renderLog();
+    const load = await screen.findByRole("spinbutton", { name: /^Load/ });
+    expect(load, "the planned 60 kg").toHaveTextContent("60.0kg");
+    await user.click(screen.getByRole("button", { name: "More load" }));
+    expect(load, "one 2.5 kg step").toHaveTextContent("62.5kg");
+    await user.click(
+      screen.getByRole("button", { name: "Log set 1 · 8 reps" }),
+    );
+    await waitFor(() => expect(puts).toHaveLength(1));
+    expect(puts[0]!.body.load_g, "I-08: the load is sent").toBe(62_500);
+    await waitFor(() =>
+      expect(
+        rows()[0],
+        "an external load reads without a plus",
+      ).toHaveTextContent("Set 18reps62.5 kgSaved"),
+    );
+  });
+
+  it("logs each side, then Left and Right as two rows", async () => {
+    const plan = targetPrefill();
+    plan.sets = plan.sets.map((s) => ({ ...s, side: "each" }));
+    const puts = serve(plan, {
+      exercise: { ...pullUp, name: "Pistol squat", laterality: "unilateral" },
+    });
+    const user = userEvent.setup();
+    await renderLog();
+    expect(
+      await screen.findByRole("radio", { name: "Each side" }),
+      "05: Each side is the default",
+    ).toBeChecked();
+    expect(
+      screen
+        .getAllByRole("radio")
+        .map((r) => r.textContent?.trim())
+        .slice(0, 3),
+    ).toEqual(["Each side", "Left", "Right"]);
+    await user.click(
+      screen.getByRole("button", { name: "Log set 1 · 8 reps" }),
+    );
+    await user.click(screen.getByRole("radio", { name: "Left" }));
+    await user.click(
+      screen.getByRole("button", { name: "Log set 2 · 8 reps" }),
+    );
+    await user.click(screen.getByRole("radio", { name: "Right" }));
+    await user.click(
+      screen.getByRole("button", { name: "Log set 3 · 8 reps" }),
+    );
+    await waitFor(() => expect(puts).toHaveLength(3));
+    expect(puts.map((p) => p.body.side)).toEqual(["each", "left", "right"]);
+    await waitFor(() =>
+      expect(
+        rows()
+          .slice(0, 3)
+          .map((r) => r.textContent),
+        "one row per side, each named; Each side needs no word",
+      ).toEqual([
+        "Set 18repsSaved",
+        "Set 28repsLeftSaved",
+        "Set 38repsRightSaved",
+      ]),
+    );
+    expect(
+      screen.getByRole("radio", { name: "Each side" }),
+      "set 4 starts on its planned side again",
+    ).toBeChecked();
   });
 });

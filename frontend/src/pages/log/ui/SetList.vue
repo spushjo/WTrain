@@ -1,11 +1,36 @@
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
+import { formatDuration, formatMass } from "@/shared/lib";
 import { VisuallyHidden } from "@/shared/ui";
 import type { SetRow } from "../model/prefill";
 
-defineProps<{ rows: SetRow[] }>();
+const props = defineProps<{
+  rows: SetRow[];
+  measure: string;
+  loadMode: string;
+  unitSystem: string;
+}>();
 const emit = defineEmits<{ select: [position: number] }>();
 const { t } = useI18n();
+
+// An external load is the whole weight; a bodyweight one is added to the body, so it reads "+".
+function load(grams: number | null): string | null {
+  const external = props.loadMode === "external";
+  if (grams === null || (!external && grams === 0)) return null;
+  const value = formatMass(grams, props.unitSystem);
+  if (props.unitSystem === "imperial")
+    return external
+      ? t("log.load_imperial", { value })
+      : t("log.added_load_imperial", { value });
+  return external
+    ? t("log.load_metric", { value })
+    : t("log.added_load_metric", { value });
+}
+
+function side(row: SetRow): string | null {
+  if (row.side === "left") return t("log.side_left");
+  return row.side === "right" ? t("log.side_right") : null;
+}
 </script>
 
 <template>
@@ -37,13 +62,20 @@ const { t } = useI18n();
           t("log.set_index", { n: row.position + 1 })
         }}</span>
         <span class="set-list__value"
-          ><template v-if="row.reps !== null"
-            >{{ row.reps
+          ><template v-if="row.value !== null && measure === 'time'">{{
+            formatDuration(row.value)
+          }}</template
+          ><template v-else-if="row.value !== null"
+            >{{ row.value
             }}<span class="set-list__unit">{{
               t("log.reps_unit")
             }}</span></template
           ></span
         >
+        <span v-if="load(row.loadG)" class="set-list__detail">{{
+          load(row.loadG)
+        }}</span>
+        <span v-if="side(row)" class="set-list__detail">{{ side(row) }}</span>
         <span v-if="row.status === 'saved'" class="set-list__status">
           <svg
             class="set-list__icon"
@@ -99,6 +131,10 @@ const { t } = useI18n();
 
 .set-list__unit {
   @apply ml-1 text-sm font-regular text-muted;
+}
+
+.set-list__detail {
+  @apply text-sm text-muted tabular-nums;
 }
 
 .set-list__status {
