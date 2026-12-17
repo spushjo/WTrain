@@ -13,10 +13,12 @@ export interface WorkoutSetRow {
 defineProps<{
   name: string;
   sets: WorkoutSetRow[];
-  // Steppers and "Add set" for a reps exercise; timed and loaded sets wait for F-027 (I19-4).
+  measure: string;
+  // Steppers and "Add set"; load and side are kept as logged (I27-3).
   editable?: boolean;
 }>();
-const emit = defineEmits<{ change: [id: string, reps: number]; add: [] }>();
+// value is reps, or seconds for a timed exercise.
+const emit = defineEmits<{ change: [id: string, value: number]; add: [] }>();
 const { t } = useI18n();
 
 function value(set: WorkoutSetRow): string {
@@ -27,7 +29,23 @@ function value(set: WorkoutSetRow): string {
 
 <template>
   <div class="workout-sets">
-    <template v-if="editable">
+    <template v-if="editable && measure === 'time'">
+      <NumberStepper
+        v-for="set in sets"
+        :key="set.id"
+        :model-value="(set.durationMs ?? 0) / 1000"
+        :label="t('workout.stepper_label_time', { name, n: set.position + 1 })"
+        :display="formatDuration((set.durationMs ?? 0) / 1000)"
+        :value-text="formatDuration((set.durationMs ?? 0) / 1000)"
+        :step="5"
+        :max="86_400"
+        :decrement-label="t('workout.decrement_time')"
+        :increment-label="t('workout.increment_time')"
+        compact
+        @update:model-value="emit('change', set.id, $event)"
+      />
+    </template>
+    <template v-else-if="editable">
       <NumberStepper
         v-for="set in sets"
         :key="set.id"
@@ -40,13 +58,14 @@ function value(set: WorkoutSetRow): string {
         compact
         @update:model-value="emit('change', set.id, $event)"
       />
-      <AppButton
-        class="workout-sets__add"
-        variant="secondary"
-        @click="emit('add')"
-        >{{ t("workout.add_set") }}</AppButton
-      >
     </template>
+    <AppButton
+      v-if="editable"
+      class="workout-sets__add"
+      variant="secondary"
+      @click="emit('add')"
+      >{{ t("workout.add_set") }}</AppButton
+    >
     <ol
       v-else
       class="workout-sets__list"

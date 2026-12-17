@@ -200,9 +200,12 @@
     "bodyweight_metric": "Bodyweight (kg)",
     "bodyweight_imperial": "Bodyweight (lb)",
     "stepper_label": "{name} set {n} reps",
+    "stepper_label_time": "{name} set {n} time",
     "reps_unit": "reps",
     "decrement": "One rep fewer",
     "increment": "One rep more",
+    "decrement_time": "Five seconds less",
+    "increment_time": "Five seconds more",
     "add_set": "Add set",
     "delete": "Delete workout",
     "delete_confirm": "Delete this workout? Its sets are deleted too. This can't be undone."
