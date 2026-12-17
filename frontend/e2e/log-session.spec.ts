@@ -6,9 +6,11 @@ import { completeSetup } from "./support/setup";
 
 const wtrain = serveFreshBinary();
 
-// 07's journey up to what F-016 and F-017 build; F-018 adds the rest timer and F-019 the finish
-// and summary.
-test("log sets in one tap and correct one", async ({ page, request }) => {
+// 07's journey up to what F-016 to F-018 build; F-019 adds the finish and summary.
+test("log sets in one tap, rest between them and correct one", async ({
+  page,
+  request,
+}) => {
   const owner = await completeSetup(request, wtrain().owner);
   await seedHistory(page, owner);
   const puts: Request[] = [];
@@ -57,6 +59,11 @@ test("log sets in one tap and correct one", async ({ page, request }) => {
     page.getByRole("spinbutton", { name: /^Set 2 reps/ }),
     "set 2 starts at its target",
   ).toHaveAttribute("aria-valuenow", String(second));
+  // The fixture's Pull-up rests default_rest_s = 120; the clock may have ticked once or twice.
+  await expect(
+    page.getByRole("timer", { name: "Rest after set 1" }),
+    "the rest timer starts with the first set",
+  ).toContainText(/2:00|1:5\d/);
   await checkA11y(page);
 
   await page.getByRole("button", { name: "One rep fewer" }).click();
@@ -67,6 +74,14 @@ test("log sets in one tap and correct one", async ({ page, request }) => {
   await expect(sets.getByRole("listitem").nth(1)).toHaveText(
     new RegExp(`Set 2\\s*${second! - 2}\\s*reps\\s*Saved`),
   );
+  const rest = page.getByRole("timer", { name: "Rest after set 2" });
+  await expect(rest, "set 2 logged early restarts the rest").toContainText(
+    /2:00|1:5\d/,
+  );
+  await rest.getByRole("button", { name: "+30 s" }).click();
+  await expect(rest, "+30 s").toContainText(/2:[23]\d/);
+  await rest.getByRole("button", { name: "Skip" }).click();
+  await expect(page.getByRole("timer"), "Skip closes it").toHaveCount(0);
 
   await sets.getByRole("button", { name: /^Set 1/ }).click();
   await page.getByRole("button", { name: "One rep more" }).click();
