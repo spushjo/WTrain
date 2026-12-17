@@ -6,16 +6,18 @@ import { completeSetup } from "./support/setup";
 
 const wtrain = serveFreshBinary();
 
-// 07's journey up to what F-016 to F-018 build; F-019 adds the finish and summary.
-test("log sets in one tap, rest between them and correct one", async ({
+// 07's journey up to what F-016 to F-019 build; F-045 adds the summary after Finish.
+test("log sets in one tap, rest between them, correct one and finish", async ({
   page,
   request,
 }) => {
   const owner = await completeSetup(request, wtrain().owner);
   await seedHistory(page, owner);
   const puts: Request[] = [];
+  const patches: Request[] = [];
   page.on("request", (r) => {
     if (r.method() === "PUT" && r.url().includes("/api/v1/sets/")) puts.push(r);
+    if (r.method() === "PATCH") patches.push(r);
   });
 
   await page.goto("./");
@@ -121,4 +123,35 @@ test("log sets in one tap, rest between them and correct one", async ({
     page.getByRole("spinbutton", { name: /^Set 3 reps/ }),
     "and starts set 3 at its target: the sets logged today do not move it",
   ).toHaveAttribute("aria-valuenow", String(third));
+
+  // The rest of the plan, each at its target, then Finish.
+  for (const [i, reps] of nextSession.per_set.entries()) {
+    if (i < 2) continue;
+    await page
+      .getByRole("button", { name: `Log set ${i + 1} · ${reps} reps` })
+      .click();
+    await expect(sets.getByRole("listitem").nth(i)).toHaveText(
+      new RegExp(`Set ${i + 1}\\s*${reps}\\s*reps\\s*Saved`),
+    );
+  }
+  await expect(
+    page.getByRole("button", { name: "Add another set" }),
+    "the plan is logged",
+  ).toBeVisible();
+  await checkA11y(page);
+  await page.getByRole("button", { name: "Finish pull-up" }).click();
+  await expect(
+    page.getByRole("list", { name: "Pull-up sets" }).getByRole("listitem"),
+    "the Workout screen opens with the sets just logged",
+  ).toHaveText([
+    new RegExp(`^Set 1\\s*${first! + 1} reps$`),
+    new RegExp(`^Set 2\\s*${second! - 2} reps$`),
+    ...nextSession.per_set
+      .slice(2)
+      .map((n, i) => new RegExp(`^Set ${i + 3}\\s*${n} reps$`)),
+  ]);
+  expect(patches, "Finish sends one PATCH").toHaveLength(1);
+  expect(Object.keys(patches[0]!.postDataJSON())).toEqual(["ended_at"]);
+  expect((await patches[0]!.response())!.status()).toBe(200);
+  await checkA11y(page);
 });

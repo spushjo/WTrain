@@ -68,7 +68,7 @@ test("every route in both themes at 390 and 1280", async ({
   for (const path of [...signedInRoutes, `./exercises/${id}/edit`])
     await sweep(page, path);
 
-  // A workout in progress gives Today its Resume hero and the log route a workout to open.
+  // A workout in progress gives Today its Resume hero and the log and workout routes a workout to open.
   const workoutId = "019a0f40-0000-7000-8000-000000000001";
   const workout = await page.request.put(`api/v1/workouts/${workoutId}`, {
     headers: { "X-CSRF-Token": (await login.json()).csrf_token },
@@ -83,6 +83,10 @@ test("every route in both themes at 390 and 1280", async ({
     },
   );
   expect(entry.status(), "add its exercise").toBe(201);
-  for (const path of ["./", `./workouts/${workoutId}/log`])
+  for (const path of [
+    "./",
+    `./workouts/${workoutId}/log`,
+    `./workouts/${workoutId}`,
+  ])
     await sweep(page, path);
 });

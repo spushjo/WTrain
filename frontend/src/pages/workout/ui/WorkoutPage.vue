@@ -271,9 +271,6 @@ async function remove(): Promise<void> {
         <AppButton variant="secondary" @click="edit">{{
           t("workout.edit")
         }}</AppButton>
-        <AppButton variant="ghost" @click="confirming = true">{{
-          t("workout.delete")
-        }}</AppButton>
       </template>
     </PageHeader>
     <AppSkeleton v-if="queries.some((q) => q.isPending.value)" />
@@ -365,6 +362,13 @@ async function remove(): Promise<void> {
           <dd class="workout-page__description">{{ bodyweight }}</dd>
         </dl>
       </AppPanel>
+      <AppButton
+        v-if="!editing"
+        class="workout-page__delete"
+        variant="ghost"
+        @click="confirming = true"
+        >{{ t("workout.delete") }}</AppButton
+      >
     </template>
     <AppDialog v-model:open="confirming" :title="t('workout.delete')">
       <p>{{ t("workout.delete_confirm") }}</p>
@@ -410,6 +414,10 @@ async function remove(): Promise<void> {
 
 .workout-page__form {
   @apply flex flex-col gap-5;
+}
+
+.workout-page__delete {
+  @apply self-start;
 }
 
 .workout-page__actions {
