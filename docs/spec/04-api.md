@@ -78,6 +78,7 @@ Field error codes. Every `fields[]` entry uses one of these codes; the frontend 
 | `side_mismatch` | `laterality` | Choose a side that matches how this exercise is done. | `side`: `none` on a unilateral exercise or anything but `none` on a bilateral one (I-05) |
 | `out_of_range` | `min`, `max` | Enter a value from {min} to {max}. | Numbers outside the dictionary range |
 | `too_early` | `min` | Choose a time after {min}. | An instant that must be later than `min`: a token's `expires_at` must be after now (F-010); `ended_at` before `started_at` (I-03, F-019) |
+| `too_late` | `max` | Choose a time before {max}. | An instant that must be earlier than `max`: a workout's `started_at` moved past its stored `ended_at` (I-03, F-019) |
 | `too_short` | `min` | Use at least {min} characters. | Strings under their length minimum: `new_password` (F-009) |
 | `too_long` | `max` | Use at most {max} characters. | Strings over their length limit |
 | `same_as_current` | none | Choose a password different from your current one. | `new_password` equal to `current_password` (F-009) |
@@ -210,7 +211,7 @@ Each shape is a Go struct in `internal/web/apitypes` with `json` and `example` t
 | `Prefill` | `source` (`last_session`, `target` or `defaults`), `last` (`{workout_id, started_at, sets: SetEntry[]}` or null), `sets` (array of `{position, reps, duration_ms, load_g, side}` to prefill), `rest_target_s`, `target` (`NextSession` for this exercise or null) |
 | `WorkoutPut` | `started_at`, `time_zone`, optional `ended_at`, `bodyweight_g`, `notes` |
 | `ActiveWorkout` | `workout` (`Workout`, or null when no workout is active) |
-| `WorkoutPatch` | optional `started_at`, `ended_at`, `bodyweight_g`, `notes` |
+| `WorkoutPatch` | optional `started_at`, `ended_at`, `bodyweight_g`, `notes`; a field left out keeps its value, and the time zone is fixed when the workout is created |
 | `Workout` | `id`, `started_at`, `time_zone`, `local_date`, `ended_at`, `bodyweight_g`, `notes`, `exercises` (`WorkoutExercise[]` in position order), `created_at`, `updated_at` |
 | `WorkoutSummary` | `id`, `started_at`, `time_zone`, `local_date`, `ended_at`, `exercises` (array of `{exercise_id, name, session_value, work_sets}`, `work_sets` being the number of work sets) |
 | `WorkoutExercisePut` | `workout_id`, `exercise_id`, `position`, optional `rest_target_s`, `notes` |

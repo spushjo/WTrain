@@ -23,6 +23,7 @@
       "same_as_current": "Choose a password different from your current one.",
       "side_mismatch": "Choose a side that matches how this exercise is done.",
       "too_early": "Choose a time after {min}.",
+      "too_late": "Choose a time before {max}.",
       "too_long": "Use at most {max} characters.",
       "too_short": "Use at least {min} characters.",
       "unknown_field": "This field isn't recognised."

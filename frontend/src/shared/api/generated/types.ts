@@ -227,6 +227,13 @@ export interface WorkoutPut {
   notes?: string;
 }
 
+export interface WorkoutPatch {
+  started_at?: string;
+  ended_at?: string;
+  bodyweight_g?: number;
+  notes?: string;
+}
+
 export interface WorkoutExercisePut {
   workout_id: string;
   exercise_id: string;

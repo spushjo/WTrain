@@ -229,6 +229,13 @@ export const WorkoutPutSchema = z.object({
   notes: z.string().max(2000).optional(),
 });
 
+export const WorkoutPatchSchema = z.object({
+  started_at: z.string().optional(),
+  ended_at: z.string().optional(),
+  bodyweight_g: z.int().optional(),
+  notes: z.string().max(2000).optional(),
+});
+
 export const WorkoutExercisePutSchema = z.object({
   workout_id: z.string(),
   exercise_id: z.string(),

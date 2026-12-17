@@ -922,6 +922,44 @@
       }
     },
     "/api/v1/workouts/{id}": {
+      "delete": {
+        "summary": "Delete a workout with its exercises and sets",
+        "security": [
+          {
+            "session": []
+          },
+          {
+            "bearer": [
+              "write"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "default": {
+            "description": "Error envelope",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      },
       "get": {
         "summary": "One workout with its exercises in position order",
         "security": [
@@ -944,6 +982,61 @@
             }
           }
         ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Workout"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error envelope",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "summary": "Finish a workout or change its start, notes or bodyweight; a field left out keeps its value",
+        "security": [
+          {
+            "session": []
+          },
+          {
+            "bearer": [
+              "write"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WorkoutPatch"
+              }
+            }
+          }
+        },
         "responses": {
           "200": {
             "description": "OK",
@@ -2377,6 +2470,36 @@
           "exercise_id",
           "position"
         ]
+      },
+      "WorkoutPatch": {
+        "type": "object",
+        "properties": {
+          "bodyweight_g": {
+            "type": "integer",
+            "examples": [
+              78500
+            ]
+          },
+          "ended_at": {
+            "type": "string",
+            "examples": [
+              "2026-12-13T07:05:00.000Z"
+            ]
+          },
+          "notes": {
+            "type": "string",
+            "maxLength": 2000,
+            "examples": [
+              "Felt strong"
+            ]
+          },
+          "started_at": {
+            "type": "string",
+            "examples": [
+              "2026-12-13T06:20:00.000Z"
+            ]
+          }
+        }
       },
       "WorkoutPut": {
         "type": "object",
