@@ -24,7 +24,7 @@ import LogPage from "./LogPage.vue";
 const server = setupServer();
 beforeAll(() => server.listen({ onUnhandledFrame: "error" }));
 beforeEach(() => {
-  vi.useFakeTimers({ toFake: ["Date"] });
+  vi.useFakeTimers({ toFake: ["Date", "setInterval", "clearInterval"] });
   vi.setSystemTime(new Date("2026-12-13T08:24:10.000Z"));
 });
 afterEach(() => {
@@ -51,7 +51,7 @@ const pullUp: Exercise = {
 
 const entryId = "019a0f41-0000-7000-8000-000000000001";
 
-function startedWorkout(): Workout {
+function startedWorkout(restTarget: number | null = null): Workout {
   return {
     id: "019a0f40-0000-7000-8000-000000000001",
     started_at: "2026-12-13T08:20:00.000Z",
@@ -67,7 +67,7 @@ function startedWorkout(): Workout {
         exercise_id: pullUp.id,
         exercise_name: "Pull-up",
         position: 0,
-        rest_target_s: null,
+        rest_target_s: restTarget,
         notes: "",
         sets: [],
         session_value: null,
@@ -127,9 +127,15 @@ function serve(
     asOf = [],
     exercise = pullUp,
     refetched,
-  }: { asOf?: string[]; exercise?: Exercise; refetched?: Promise<void> } = {},
+    restTarget = null,
+  }: {
+    asOf?: string[];
+    exercise?: Exercise;
+    refetched?: Promise<void>;
+    restTarget?: number | null;
+  } = {},
 ): Put[] {
-  const workout = startedWorkout();
+  const workout = startedWorkout(restTarget);
   const sets = workout.exercises[0]!.sets;
   const puts: Put[] = [];
   server.use(
@@ -385,5 +391,87 @@ describe("LogPage", () => {
       screen.getByRole("spinbutton", { name: /^Set 2 reps/ }),
       "after a correction the next set is current again",
     ).toBeInTheDocument();
+  });
+  it("counts down the exercise's rest after set 1, +30 s and Skip", async () => {
+    // Pull-up's default_rest_s is 120 and its workout exercise has rest_target_s = null.
+    serve();
+    const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
+    await renderLog();
+    await screen.findByRole("list", { name: "Sets" });
+    expect(
+      screen.queryByRole("timer"),
+      "no rest before the first set",
+    ).not.toBeInTheDocument();
+    await user.click(
+      screen.getByRole("button", { name: "Log set 1 · 8 reps" }),
+    );
+    const timer = await screen.findByRole("timer", {
+      name: "Rest after set 1",
+    });
+    expect(timer, "the rest starts at the exercise's 2:00").toHaveTextContent(
+      "2:00",
+    );
+    await vi.advanceTimersByTimeAsync(10_000);
+    expect(timer).toHaveTextContent("1:50");
+    await user.click(within(timer).getByRole("button", { name: "+30 s" }));
+    expect(timer, "+30 s grows the rest by 30 s").toHaveTextContent("2:20");
+    await user.click(within(timer).getByRole("button", { name: "Skip" }));
+    expect(
+      screen.queryByRole("timer"),
+      "Skip closes it",
+    ).not.toBeInTheDocument();
+  });
+
+  it("restarts the rest when the next set is logged early", async () => {
+    const puts = serve();
+    const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
+    await renderLog();
+    await user.click(
+      await screen.findByRole("button", { name: "Log set 1 · 8 reps" }),
+    );
+    await vi.advanceTimersByTimeAsync(45_000);
+    expect(screen.getByRole("timer")).toHaveTextContent("1:15");
+    await user.click(
+      screen.getByRole("button", {
+        name: `Log set 2 · ${next.per_set[1]} reps`,
+      }),
+    );
+    await waitFor(() => expect(puts, "the early set is saved").toHaveLength(2));
+    expect(
+      screen.getByRole("timer", { name: "Rest after set 2" }),
+      "and the rest starts again from the target",
+    ).toHaveTextContent("2:00");
+  });
+
+  it("rests for the workout exercise's own target when it has one", async () => {
+    serve(targetPrefill(), { restTarget: 90 });
+    const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
+    await renderLog();
+    await user.click(
+      await screen.findByRole("button", { name: "Log set 1 · 8 reps" }),
+    );
+    expect(
+      await screen.findByRole("timer", { name: "Rest after set 1" }),
+      "rest_target_s = 90 wins over the exercise's 120",
+    ).toHaveTextContent("1:30");
+  });
+
+  it("keeps the rest running while a logged set is corrected", async () => {
+    const puts = serve();
+    const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
+    await renderLog();
+    await user.click(
+      await screen.findByRole("button", { name: "Log set 1 · 8 reps" }),
+    );
+    await vi.advanceTimersByTimeAsync(20_000);
+    await user.click(screen.getByRole("button", { name: /^Set 1/ }));
+    await user.click(
+      screen.getByRole("button", { name: "Log set 1 · 8 reps" }),
+    );
+    await waitFor(() => expect(puts).toHaveLength(2));
+    expect(
+      screen.getByRole("timer", { name: "Rest after set 1" }),
+      "a correction is not a new set, so the rest goes on",
+    ).toHaveTextContent("1:40");
   });
 });

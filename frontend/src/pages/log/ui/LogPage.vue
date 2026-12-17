@@ -28,6 +28,8 @@ import {
 } from "@/shared/ui";
 import { prefillQuery } from "../api/prefill";
 import { setRows, startValue } from "../model/prefill";
+import { useRestTimer } from "../model/useRestTimer";
+import RestTimer from "./RestTimer.vue";
 import SetList from "./SetList.vue";
 
 const { t } = useI18n();
@@ -53,6 +55,11 @@ const prefill = useQuery(
   })),
 );
 const target = computed(() => prefill.data.value?.target ?? null);
+const timer = useRestTimer();
+// The workout exercise's own rest, else the exercise's default that the prefill carries (01).
+const restTarget = computed(
+  () => entry.value?.rest_target_s ?? prefill.data.value?.rest_target_s ?? 0,
+);
 const queries = [workout, exercise, prefill];
 
 const logged = computed(() => entry.value?.sets ?? []);
@@ -114,6 +121,7 @@ async function logSet(): Promise<void> {
   };
   const now = new Date().toISOString();
   keep({ ...body, id, created_at: now, updated_at: now });
+  if (!corrected) timer.start(restTarget.value, body.position + 1);
   editing.value = null;
   value.value = startValue(prefill.data.value, logged.value, next.value);
   rir.value = "skip";
@@ -190,6 +198,14 @@ function keep(set: SetEntry): void {
         v-model="rir"
         :legend="t('log.rir_legend')"
         :options="rirOptions"
+      />
+      <RestTimer
+        v-if="timer.visible"
+        :after-set="timer.afterSet"
+        :remaining="timer.remaining"
+        :done="timer.done"
+        @add="timer.add(30)"
+        @skip="timer.close()"
       />
       <FormMessage v-if="failed" variant="error">{{
         t(messageKeyOf(failed))
