@@ -163,7 +163,7 @@ func exerciseAnalyticsBody(p analyticssvc.ExerciseProgress) apitypes.ExerciseAna
 		body.PRs.Current = &body.PRs.Events[n-1]
 	}
 	for i, pt := range p.Points {
-		body.Series = append(body.Series, apitypes.SeriesPoint{WorkoutID: pt.WorkoutID, LocalDate: pt.LocalDate.String(), Value: pt.Value, IsPR: p.IsPR[i]})
+		body.Series = append(body.Series, apitypes.SeriesPoint{WorkoutID: pt.WorkoutID, LocalDate: pt.LocalDate.String(), Value: pt.Value, WorkSets: pt.WorkSets, IsPR: p.IsPR[i]})
 	}
 	if p.PlateauSince != nil {
 		body.Plateau.SinceLocalDate = new(p.PlateauSince.String())

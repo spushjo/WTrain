@@ -334,6 +334,7 @@ export const SeriesPointSchema = z.object({
   workout_id: z.string(),
   local_date: z.string(),
   value: z.int(),
+  work_sets: z.int(),
   is_pr: z.boolean(),
 });
 

@@ -76,6 +76,11 @@ async function renderList() {
         name: "exercise-edit",
         component: { template: "<p>edit</p>" },
       },
+      {
+        path: "/exercises/:id",
+        name: "exercise",
+        component: { template: "<p>progress</p>" },
+      },
     ],
   });
   await router.push("/exercises");
@@ -108,6 +113,17 @@ describe("ExercisesPage", () => {
       within(empty).getByRole("link", { name: "New exercise" }),
       "the empty state's own action opens the new-exercise form",
     ).toHaveAttribute("href", "/exercises/new");
+  });
+
+  // 07, progress.spec.ts: Exercise progress opens from the list.
+  it("opens an exercise's progress from its name", async () => {
+    const pullUp = exercise({});
+    serve([pullUp]);
+    await renderList();
+    expect(
+      await screen.findByRole("link", { name: pullUp.name }),
+      "the name links to the exercise route",
+    ).toHaveAttribute("href", `/exercises/${pullUp.id}`);
   });
 
   it("lists how each exercise is done and hides archived ones until asked", async () => {

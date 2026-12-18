@@ -70,7 +70,7 @@ func PickNextExercise(h History, asOf Date) (ranking []Ranked, notTrainedYet []E
 		}
 		ranking = append(ranking, Ranked{
 			Exercise: e, DaysSince: asOf.Sub(latest.LocalDate), startedAtMS: latest.StartedAtMS,
-			Last: Point{WorkoutID: latest.WorkoutID, LocalDate: latest.LocalDate, Value: latest.Value},
+			Last: Point{WorkoutID: latest.WorkoutID, LocalDate: latest.LocalDate, Value: latest.Value, WorkSets: latest.WorkSets},
 		})
 	}
 	slices.SortFunc(ranking, func(a, b Ranked) int {

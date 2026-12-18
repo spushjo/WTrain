@@ -147,7 +147,7 @@ The frontend follows Feature-Sliced Design (ADR-0019). This table is the slice m
 | `pages/history` | `ui/HistoryPage.vue`, `WorkoutList` | F-011 placeholder, F-046 | router |
 | `pages/exercises` | `ui/ExercisesPage.vue` | F-011 placeholder, F-012 | router |
 | `pages/exercise-form` | `ui/ExerciseFormPage.vue` (new and edit) | F-012 | router |
-| `pages/exercise-progress` | `ui/ExerciseProgressPage.vue`, `ProgressChart`, `TrendNote` | F-042 placeholder, F-043 | router |
+| `pages/exercise-progress` | `ui/ExerciseProgressPage.vue`, `ProgressChart`, `TrendNote`, `fixture.ts` (F-041's answer for a fixture exercise from `reference.json`, for its tests and stories only) | F-042 placeholder, F-043 | router |
 | `pages/settings` | `ui/SettingsPage.vue` | F-009 (profile fields, password), F-011 (theme, language) | router |
 | `pages/security` | `ui/SecurityPage.vue`, `TokenList`; `api/` sessions and tokens queries and mutations, and the logout of this device | F-010 | router |
 | `pages/data` | `ui/DataPage.vue` | F-026 (F-050 backup download) | router |
@@ -162,7 +162,7 @@ The frontend follows Feature-Sliced Design (ADR-0019). This table is the slice m
 | `entities/exercise` | `api/` exercise queries and mutations; `lib/` laterality and measure words | F-012 | pages, features |
 | `entities/workout` | `api/` workout list, detail, active and summary queries; workout and workout-exercise writes through the outbox | F-015 (F-019, F-045, F-046 queries) | pages, features |
 | `entities/set` | `api/` set writes and deletes through the outbox | F-017 | log, workout |
-| `entities/analytics` | `api/` dashboard (`dashboardQuery`, F-042), exercise analytics and next-session queries (all send `as_of`, none keys on it, I32-2); `ui/TargetSets.vue`, `InsightList.vue` | F-042 (F-043 the exercise analytics query), the first features that read F-041's endpoints (I41-8) | today, exercise-progress |
+| `entities/analytics` | `api/` dashboard (`dashboardQuery`, F-042), exercise analytics (`exerciseAnalyticsQuery`, F-043) and next-session queries (all send `as_of`, none keys on it, I32-2); `ui/TargetSets.vue`, `InsightList.vue`, `NextTarget.vue` (the target, its reason and the per-set targets; Today's hero and Exercise progress's "Next time") | F-042 (F-043 the exercise analytics query), the first features that read F-041's endpoints (I41-8) | today, exercise-progress |
 | `shared/api` | `client.ts` (with `isNetworkError` and the `queryDefaults` every query client uses, F-032), `queryKeys.ts`, `outbox.ts` (`createOutbox`, no Vue) and `useOutbox.ts` (the app's one outbox in a Pinia store, and `enqueue`), `generated/` | F-006 `generated/`, F-008 `client.ts` and `queryKeys.ts`, F-015 `outbox.ts`, F-031 the durable outbox | all |
 | `shared/lib` | `basePath.ts`, `units.ts`, `format.ts`, `uuidv7.ts`, `useForm.ts`, `useOnline.ts`, `useAnnouncer.ts` | each file by the first feature that needs it: F-002 `basePath.ts`, F-007 `format.ts` (F-042 adds `formatLocalShortDate` and `formatLocalLongDate` for local dates), F-008 `useForm.ts`, F-011 `useAnnouncer.ts`, F-015 `uuidv7.ts`, F-019 `units.ts` (mass; F-027 adds `formatValue`, `formatMass` and `loadStep`, I19-3), F-031 `useOnline.ts` | all |
 | `shared/ui` | `tokens.css`, `tailwind.css`; one folder per kit component: `AppButton`, `AppPanel`, `AppBadge`, `PageHeader`, `StatValue`, `StatGrid`, `DataTable`, `NumberStepper`, `SegmentedControl`, `ActionBar`, `VisuallyHidden`, then the form, state and dialog components of 05's second table | F-005 (the rest with the feature 05 names) | all |

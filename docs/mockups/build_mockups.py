@@ -296,7 +296,7 @@ def progress() -> str:
   <div>
     <p class="page-header__eyebrow">Exercises</p>
     <h1 class="page-header__title">{e["name"]}</h1>
-    <p class="page-header__meta">Both arms · counted in reps · {e["sessions"]} sessions since {short(e["dates"][0])}</p>
+    <p class="page-header__meta">Both sides · counted in reps · {e["sessions"]} sessions since {short(e["dates"][0])}</p>
   </div>
   <div class="page-header__actions"><a class="button button--secondary" href="#">Edit</a></div>
 </header>

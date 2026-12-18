@@ -98,6 +98,7 @@ type Point struct {
 	WorkoutID string
 	LocalDate Date
 	Value     int64
+	WorkSets  int
 }
 
 // BuildHistory orders the sessions and dates each workout in its own time zone.
@@ -162,7 +163,7 @@ func Points(sessions []Session) (points []Point, skipped int) {
 			skipped++
 			continue
 		}
-		points = append(points, Point{WorkoutID: s.WorkoutID, LocalDate: s.LocalDate, Value: s.Value})
+		points = append(points, Point{WorkoutID: s.WorkoutID, LocalDate: s.LocalDate, Value: s.Value, WorkSets: s.WorkSets})
 	}
 	return points, skipped
 }
