@@ -1,6 +1,7 @@
 import "@testing-library/jest-dom/vitest";
 import { QueryClient, VueQueryPlugin } from "@tanstack/vue-query";
 import { cleanup, render, screen, waitFor } from "@testing-library/vue";
+import { createPinia } from "pinia";
 import { afterEach, describe, expect, it } from "vitest";
 import { defineComponent, h } from "vue";
 import { createMemoryHistory, createRouter } from "vue-router";
@@ -33,6 +34,7 @@ async function renderShell(path: string) {
       plugins: [
         i18n,
         router,
+        createPinia(),
         [VueQueryPlugin, { queryClient: new QueryClient() }],
       ],
     },

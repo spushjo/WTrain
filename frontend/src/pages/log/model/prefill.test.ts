@@ -61,7 +61,8 @@ function plankPlan(): Prefill {
 describe("prefill", () => {
   it("maps Prefill to the set list", () => {
     const sets = [logged(0, 9), logged(1, 7)];
-    const waiting = (s: SetEntry) => s.position === 1;
+    const waiting = (s: { position: number }) =>
+      s.position === 1 ? "pending" : null;
     expect(
       setRows(prefillOf(perSet), sets, 2, waiting),
       "logged sets keep their value, the rest show next_session.per_set",
@@ -81,7 +82,7 @@ describe("prefill", () => {
   it("adds a row past the plan and shows no target where there is none", () => {
     const sets = [0, 1, 2].map((p) => logged(p, 5));
     expect(
-      setRows(prefillOf([null, null, null]), sets, 3, () => false).map((r) => [
+      setRows(prefillOf([null, null, null]), sets, 3, () => null).map((r) => [
         r.value,
         r.status,
       ]),
@@ -97,13 +98,13 @@ describe("prefill", () => {
   it("with no current set, lists what is planned and logged and nothing past it", () => {
     const planned = [0, 1, 2].map((p) => logged(p, 5));
     expect(
-      setRows(prefillOf([5, 5, 5]), planned, null, () => false).map(
+      setRows(prefillOf([5, 5, 5]), planned, null, () => null).map(
         (r) => r.status,
       ),
       "the plan is logged and the owner is about to finish: no empty fourth row",
     ).toEqual(["saved", "saved", "saved"]);
     expect(
-      setRows(prefillOf([5, 5]), planned, null, () => false),
+      setRows(prefillOf([5, 5]), planned, null, () => null),
       "a set added past the plan stays listed",
     ).toHaveLength(3);
   });
@@ -113,7 +114,7 @@ describe("prefill", () => {
       logged(0, null, { duration_ms: 45_000, load_g: 4_536, side: "left" }),
     ];
     expect(
-      setRows(plankPlan(), sets, 1, () => false).slice(0, 2),
+      setRows(plankPlan(), sets, 1, () => null).slice(0, 2),
       "a logged 45 s set keeps its load and side; set 2 shows its planned seconds",
     ).toEqual([
       { position: 0, value: 45, loadG: 4_536, side: "left", status: "saved" },

@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { useQuery, useQueryClient } from "@tanstack/vue-query";
-import { storeToRefs } from "pinia";
 import { computed, ref, watch } from "vue";
 import { useI18n } from "vue-i18n";
 import { useRoute, useRouter } from "vue-router";
@@ -13,7 +12,7 @@ import {
   queryKeys,
   type SetEntry,
   type SetPut,
-  useOutboxStatus,
+  useOutbox,
   type Workout,
 } from "@/shared/api";
 import {
@@ -44,6 +43,12 @@ import {
   setRows,
   startSet,
 } from "../model/prefill";
+import {
+  asSaved,
+  type LoggedSet,
+  queuedSets,
+  withQueued,
+} from "../model/queued";
 import { useRestTimer } from "../model/useRestTimer";
 import RestTimer from "./RestTimer.vue";
 import SetList from "./SetList.vue";
@@ -53,7 +58,7 @@ const route = useRoute();
 const router = useRouter();
 const queryClient = useQueryClient();
 const { announce } = useAnnouncer();
-const { pending } = storeToRefs(useOutboxStatus());
+const outbox = useOutbox();
 
 const workoutId = computed(() => String(route.params.id));
 const workout = useQuery(computed(() => workoutQuery(workoutId.value)));
@@ -89,12 +94,18 @@ const unilateral = computed(
 );
 const measure = computed(() => exercise.data.value?.measure ?? "reps");
 
-const logged = computed(() => entry.value?.sets ?? []);
+// The outbox's sets over the server's: a set logged offline or refused still has its row (ADR-0007).
+const queued = computed(() =>
+  entry.value ? queuedSets(outbox.status, entry.value.id) : [],
+);
+const logged = computed(() =>
+  withQueued(entry.value?.sets ?? [], queued.value),
+);
 const next = computed(() =>
   logged.value.reduce((n, s) => Math.max(n, s.position + 1), 0),
 );
 // A tapped logged set, open for correction; otherwise the next set is current.
-const editing = ref<SetEntry | null>(null);
+const editing = ref<LoggedSet | null>(null);
 const current = computed(() => editing.value?.position ?? next.value);
 // Once the plan is logged the owner finishes, unless "Add another set" opened one past it (05).
 const adding = ref(false);
@@ -192,7 +203,7 @@ const rows = computed(() =>
         prefill.data.value,
         logged.value,
         finishing.value ? null : current.value,
-        (set) => pending.value.some((e) => e.path === `sets/${set.id}`),
+        (set) => queued.value.findLast((q) => q.id === set.id)?.state ?? null,
       )
     : [],
 );
@@ -209,7 +220,7 @@ function select(position: number): void {
   rir.value = set.rir === null ? "skip" : String(set.rir);
 }
 
-// The set shows at once and the write goes through the outbox; its row reads "Waiting to sync" until sent.
+// The set shows at once from the outbox, "Waiting to sync" until sent and "Not saved" if refused.
 async function logSet(): Promise<void> {
   if (!entry.value || !exercise.data.value) return;
   const corrected = editing.value;
@@ -230,8 +241,9 @@ async function logSet(): Promise<void> {
     rir: rir.value === "skip" ? null : Number(rir.value),
     completed_at: corrected ? corrected.completed_at : new Date().toISOString(),
   };
-  const now = new Date().toISOString();
-  keep({ ...body, id, created_at: now, updated_at: now });
+  // Cached too, so the Workout screen shows it if the owner finishes before it is sent.
+  keep(asSaved({ ...body, id }, new Date().toISOString()));
+  const saved = putSet(id, body);
   if (!corrected) timer.start(restTarget.value, body.position + 1);
   editing.value = null;
   adding.value = false;
@@ -239,15 +251,37 @@ async function logSet(): Promise<void> {
   rir.value = "skip";
   failed.value = null;
   try {
-    keep(await putSet(id, body));
+    await saved;
     void announce(t("log.saved", { n: body.position + 1 }));
   } catch (error) {
     failed.value = error;
   }
+}
+
+// A set that left the outbox, even one queued before a reload, is refetched; one sent unrefused
+// stays cached until the server's copy arrives, and a refused one keeps its row from the outbox.
+watch(queued, (now, before) => {
+  const left = before.filter(
+    (b) =>
+      b.state === "pending" &&
+      !now.some((n) => n.seq === b.seq && n.state === "pending"),
+  );
+  if (left.length === 0) return;
+  const at = new Date().toISOString();
+  left
+    .filter((b) => !now.some((n) => n.seq === b.seq))
+    .forEach((set) => keep(asSaved(set, at)));
   void queryClient.invalidateQueries({
     queryKey: queryKeys.workout(workoutId.value),
   });
   void queryClient.invalidateQueries({ queryKey: queryKeys.exercises });
+});
+
+function retry(position: number): void {
+  const set = queued.value.findLast(
+    (q) => q.position === position && q.state === "failed",
+  );
+  if (set) outbox.retry(set.seq);
 }
 
 function addSet(): void {
@@ -255,12 +289,17 @@ function addSet(): void {
   beginNext();
 }
 
-// Waits for the PATCH, as starting waits for its PUTs (I15-8); the rest ends with the workout (I18-4).
+// Waits for the PATCH online, as starting waits for its PUTs (I15-8); the rest ends with the workout (I18-4).
 async function finish(): Promise<void> {
   busy.value = true;
   failed.value = null;
   try {
-    await patchWorkout(workoutId.value, { ended_at: new Date().toISOString() });
+    const ended = patchWorkout(workoutId.value, {
+      ended_at: new Date().toISOString(),
+    });
+    // Offline the PATCH waits in the outbox, and the workout opens from the cache (I19-5).
+    if (outbox.status.connection === "offline") void ended.catch(() => {});
+    else await ended;
     timer.close();
     void queryClient.invalidateQueries({ queryKey: queryKeys.workouts });
     // Finished, the workout is history that the next plan of its exercise starts from.
@@ -327,6 +366,7 @@ function keep(set: SetEntry): void {
         :load-mode="exercise.data.value?.load_mode ?? 'bodyweight'"
         :unit-system="units"
         @select="select"
+        @retry="retry"
       />
       <template v-if="!finishing">
         <NumberStepper

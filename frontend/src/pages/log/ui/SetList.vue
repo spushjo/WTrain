@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
 import { formatDuration, formatMass } from "@/shared/lib";
-import { VisuallyHidden } from "@/shared/ui";
+import { AppButton, VisuallyHidden } from "@/shared/ui";
 import type { SetRow } from "../model/prefill";
 
 const props = defineProps<{
@@ -10,7 +10,10 @@ const props = defineProps<{
   loadMode: string;
   unitSystem: string;
 }>();
-const emit = defineEmits<{ select: [position: number] }>();
+const emit = defineEmits<{
+  select: [position: number];
+  retry: [position: number];
+}>();
 const { t } = useI18n();
 
 // An external load is the whole weight; a bodyweight one is added to the body, so it reads "+".
@@ -25,6 +28,11 @@ function load(grams: number | null): string | null {
   return external
     ? t("log.load_metric", { value })
     : t("log.added_load_metric", { value });
+}
+
+// A logged row opens the set for correction, whatever became of its write.
+function logged(row: SetRow): boolean {
+  return row.status !== "current" && row.status !== "upcoming";
 }
 
 function side(row: SetRow): string | null {
@@ -43,19 +51,14 @@ function side(row: SetRow): string | null {
         'set-list__item--current': row.status === 'current',
         'set-list__item--pending': row.status === 'pending',
         'set-list__item--upcoming': row.status === 'upcoming',
+        'set-list__item--failed': row.status === 'failed',
       }"
       :aria-current="row.status === 'current' ? 'step' : undefined"
     >
       <component
-        :is="
-          row.status === 'saved' || row.status === 'pending' ? 'button' : 'div'
-        "
+        :is="logged(row) ? 'button' : 'div'"
         class="set-list__row"
-        :type="
-          row.status === 'saved' || row.status === 'pending'
-            ? 'button'
-            : undefined
-        "
+        :type="logged(row) ? 'button' : undefined"
         @click="emit('select', row.position)"
       >
         <span class="set-list__index">{{
@@ -94,10 +97,21 @@ function side(row: SetRow): string | null {
         <span v-else-if="row.status === 'pending'" class="set-list__status">{{
           t("log.status_pending")
         }}</span>
+        <span v-else-if="row.status === 'failed'" class="set-list__status">{{
+          t("log.status_failed")
+        }}</span>
         <span v-else-if="row.status === 'current'" class="set-list__status">{{
           t("log.status_now")
         }}</span>
       </component>
+      <AppButton
+        v-if="row.status === 'failed'"
+        class="set-list__action"
+        variant="secondary"
+        :aria-label="t('log.retry_set', { n: row.position + 1 })"
+        @click="emit('retry', row.position)"
+        >{{ t("log.retry") }}</AppButton
+      >
     </li>
   </ol>
 </template>
@@ -147,6 +161,18 @@ function side(row: SetRow): string | null {
 
 .set-list__item--pending .set-list__status {
   @apply text-caution;
+}
+
+.set-list__item--failed {
+  @apply flex items-center gap-3;
+}
+
+.set-list__item--failed .set-list__status {
+  @apply font-bold text-negative;
+}
+
+.set-list__action {
+  @apply shrink-0;
 }
 
 .set-list__item--upcoming .set-list__value {

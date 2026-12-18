@@ -1,6 +1,6 @@
 import { defineConfig, devices } from "@playwright/test";
 
-const mobileOnly = /log-(session|kinds)\.spec\.ts$/;
+const mobileOnly = /log-(session|kinds|offline)\.spec\.ts$/;
 
 export default defineConfig({
   testDir: "./e2e",

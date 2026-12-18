@@ -2,4 +2,5 @@ export { ApiError, apiRequest, messageKeyOf, setCsrfToken } from "./client";
 export { queryKeys } from "./queryKeys";
 export type * from "./generated/types";
 export * from "./generated/zod";
-export { enqueue, type OutboxEntry, useOutboxStatus } from "./outbox";
+export type { Connection, OutboxEntry, OutboxStatus } from "./outbox";
+export { enqueue, useOutbox } from "./useOutbox";
