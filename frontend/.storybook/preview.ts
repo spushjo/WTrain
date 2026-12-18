@@ -6,8 +6,15 @@ import { i18n } from "../src/shared/i18n";
 import "../src/app/styles/index.css";
 
 // Links resolve the app's route names; each route shows only its title.
-const routes = ["today", "history", "exercises", "settings"].map((name) => ({
-  path: name === "today" ? "/" : `/${name}`,
+const routes = Object.entries({
+  today: "/",
+  history: "/history",
+  exercises: "/exercises",
+  "exercise-new": "/exercises/new",
+  exercise: "/exercises/:id",
+  settings: "/settings",
+}).map(([name, path]) => ({
+  path,
   name,
   component: { template: `<h1>${name}</h1>` },
 }));

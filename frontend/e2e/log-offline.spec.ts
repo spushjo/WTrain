@@ -22,7 +22,7 @@ test("logs two sets offline and syncs them once", async ({
 
   await page.goto("./");
   await page
-    .getByRole("region", { name: "Pick an exercise to start" })
+    .getByRole("region", { name: "Next: Pull-up" })
     .getByRole("button", { name: "Start pull-up" })
     .click();
   await expect(
@@ -127,9 +127,11 @@ test.describe("after a reload", () => {
     await page.waitForFunction(
       () => navigator.serviceWorker.controller !== null,
     );
+    // On real time the suggestion may move on from the fixture's, so pick Pull-up by name.
+    await page.getByRole("button", { name: "Choose another" }).click();
     await page
-      .getByRole("region", { name: "Pick an exercise to start" })
-      .getByRole("button", { name: "Start pull-up" })
+      .getByRole("dialog", { name: "Choose an exercise" })
+      .getByRole("button", { name: "Pull-up" })
       .click();
     await expect(
       page.getByRole("heading", { level: 1, name: "Pull-up" }),

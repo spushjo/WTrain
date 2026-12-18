@@ -11,3 +11,22 @@ export async function checkA11y(page: Page): Promise<void> {
     `axe found WCAG 2.2 AA violations on ${page.url()}`,
   ).toEqual([]);
 }
+
+// One screen at both mockup widths in both themes; the owner's theme is `system`, so the
+// emulated OS preference picks the palette (05, "Accessibility").
+export async function sweep(page: Page, path: string): Promise<void> {
+  for (const width of [390, 1280]) {
+    for (const theme of ["light", "dark"] as const) {
+      await page.setViewportSize({ width, height: 800 });
+      await page.emulateMedia({ colorScheme: theme });
+      await page.goto(path);
+      await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+      await page.waitForLoadState("networkidle");
+      await expect(
+        page.locator("html"),
+        `${path} at ${width} px follows the ${theme} OS preference`,
+      ).toHaveAttribute("data-theme", theme);
+      await checkA11y(page);
+    }
+  }
+}

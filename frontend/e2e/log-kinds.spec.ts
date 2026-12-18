@@ -9,10 +9,7 @@ const wtrain = serveFreshBinary();
 // Starts a workout from Today's picker and waits for the Log screen of that exercise.
 async function start(page: Page, name: string) {
   await page.goto("./");
-  await page
-    .getByRole("region", { name: "Pick an exercise to start" })
-    .getByRole("button", { name: "Choose another" })
-    .click();
+  await page.getByRole("button", { name: "Choose another" }).click();
   await page
     .getByRole("dialog", { name: "Choose an exercise" })
     .getByRole("button", { name })

@@ -22,7 +22,7 @@ test("log sets in one tap, rest between them, correct one and finish", async ({
 
   await page.goto("./");
   await page
-    .getByRole("region", { name: "Pick an exercise to start" })
+    .getByRole("region", { name: "Next: Pull-up" })
     .getByRole("button", { name: "Start pull-up" })
     .click();
   await expect(

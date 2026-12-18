@@ -6,7 +6,7 @@ const wtrain = serveFreshBinary();
 // The browser's zone is what step 2 preselects.
 test.use({ timezoneId: "America/Chicago" });
 
-test("log in, change password, choose zone and units, land on Today", async ({
+test("first run ends on the Get started checklist", async ({
   page,
   request,
 }) => {
@@ -62,6 +62,10 @@ test("log in, change password, choose zone and units, land on Today", async ({
   await expect(
     page.getByRole("heading", { level: 1, name: "Today" }),
   ).toBeVisible();
+  await expect(
+    page.getByRole("region", { name: "Get started" }),
+    "without workouts, Today opens on the checklist",
+  ).toBeVisible();
 
   const profile = await (await page.request.get("api/v1/profile")).json();
   expect(profile, "the stored profile").toMatchObject({
@@ -85,4 +89,21 @@ test("log in, change password, choose zone and units, land on Today", async ({
   await checkA11y(page);
   const settings = await (await page.request.get("api/v1/profile")).json();
   expect(settings.unit_system, "units after Settings").toBe("imperial");
+
+  // Back on Today the checklist still waits for the first exercise and workout.
+  await page.getByRole("link", { name: "Today" }).click();
+  const checklist = page.getByRole("region", { name: "Get started" });
+  const add = checklist.getByRole("link", { name: "Add an exercise" });
+  await expect(add).toHaveAccessibleDescription("To do");
+  await expect(
+    checklist.getByRole("button", { name: "Log your first workout" }),
+    "nothing to log until an exercise exists",
+  ).toBeDisabled();
+  await expect(
+    page.getByRole("region", { name: "Workouts per week" }),
+    "the checklist replaces the analytics panels",
+  ).toHaveCount(0);
+  await checkA11y(page);
+  await add.click();
+  await expect(page).toHaveURL(new URL("./exercises/new", wtrain().url).href);
 });

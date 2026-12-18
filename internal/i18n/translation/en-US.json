@@ -129,7 +129,65 @@
     "active_title": "Workout in progress",
     "active_meta": "Started {time} · {exercises}",
     "resume": "Resume",
-    "no_exercises": "Add an exercise to start logging."
+    "no_exercises": "Add an exercise to start logging.",
+    "next_title": "Next: {name}",
+    "days_since_meta": "{days} day since last time | {days} days since last time",
+    "target_label": "Target for today",
+    "target_unit": "reps in {sets} sets",
+    "target_unit_time": "seconds in {sets} sets",
+    "since_title": "Since last trained",
+    "all_exercises": "All exercises",
+    "next_badge": "next",
+    "since_last": "Last: {date}, {value} reps",
+    "since_last_time": "Last: {date}, {value}",
+    "since_days": "today | day | days",
+    "not_trained": "Not trained yet",
+    "changed_title": "What changed",
+    "weekly_title": "Workouts per week",
+    "show_table": "Show as table",
+    "show_chart": "Show as chart",
+    "weekly_chart": "Workouts per week from the week of {from} to the week of {to}: {first} in the first week, {last} so far in this one.",
+    "weekly_bar": "Week of {week}: {n} workout | Week of {week}: {n} workouts",
+    "weekly_bar_so_far": "Week of {week}: {n} workout so far | Week of {week}: {n} workouts so far",
+    "weekly_note": "This week so far: {n}. The outlined bar is a week that isn't over yet.",
+    "weekly_week": "Week",
+    "weekly_workouts": "Workouts",
+    "week_of": "Week of {date}",
+    "checklist_title": "Get started",
+    "checklist_add": "Add an exercise",
+    "checklist_log": "Log your first workout",
+    "checklist_done": "Done",
+    "checklist_todo": "To do"
+  },
+  "target_sets": {
+    "label": "Target per set",
+    "set": "Set {n}"
+  },
+  "ns": {
+    "reason": {
+      "last_plus_one": "Last time {last}. One more rep than that.",
+      "last_plus_one_time": "Last time {last}. Five seconds more than that.",
+      "best_of_last3": "Last time {last}. Matches your best of the last 3 sessions.",
+      "reentry": "Last time {last}. It has been a while, so repeat it."
+    }
+  },
+  "insight": {
+    "long_break": {
+      "headline": "{days} days since {exercise}.",
+      "detail": "Start with your last total, {last_value}."
+    },
+    "new_pr": {
+      "headline": "1 new best in the last 14 days | {count} new bests in the last 14 days",
+      "item": "{exercise} {value} ({local_date})"
+    },
+    "plateau": {
+      "headline": "{exercise}: no new best in the last 3 sessions."
+    },
+    "consistency": {
+      "headline_down": "{last4_per_week} workouts a week over the last 4 weeks, down from {prev4_per_week}.",
+      "headline_up": "{last4_per_week} workouts a week over the last 4 weeks, up from {prev4_per_week}.",
+      "detail": "Longest break: {longest_gap_days} days ({longest_gap_from} – {longest_gap_to})."
+    }
   },
   "pick_exercise": {
     "title": "Choose an exercise",
@@ -246,6 +304,9 @@
     "days_since": "Trained today | 1 day since last trained | {n} days since last trained",
     "edit": "Edit",
     "edit_label": "Edit {name}"
+  },
+  "exercise_progress": {
+    "title": "Exercise progress"
   },
   "exercise_form": {
     "new_title": "New exercise",
