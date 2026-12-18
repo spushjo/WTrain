@@ -18,6 +18,7 @@ import (
 	"github.com/spushjo/wtrain/internal/analytics"
 	"github.com/spushjo/wtrain/internal/database/dbtest"
 	"github.com/spushjo/wtrain/internal/database/model"
+	"github.com/spushjo/wtrain/internal/service/analyticssvc"
 	"github.com/spushjo/wtrain/internal/service/authsvc"
 	"github.com/spushjo/wtrain/internal/service/exercisesvc"
 	"github.com/spushjo/wtrain/internal/service/profilesvc"
@@ -79,6 +80,7 @@ func New(t *testing.T, configure ...func(*web.Options)) *Server {
 		Tokens:        tokensvc.New(db, clock.Now),
 		Exercises:     exercisesvc.New(db, clock.Now),
 		Workouts:      workoutsvc.New(db, clock.Now),
+		Analytics:     analyticssvc.New(db, clock.Now),
 		Throttle:      middleware.NewLoginThrottle(clock.Now),
 		CookieSecure:  "auto",
 	}

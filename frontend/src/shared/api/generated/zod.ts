@@ -255,3 +255,157 @@ export const SetPutSchema = z.object({
   rir: z.int().nullable(),
   completed_at: z.string().nullable(),
 });
+
+export const RecentBestSchema = z.object({
+  exercise_id: z.string(),
+  exercise: z.string(),
+  value: z.int(),
+  local_date: z.string(),
+});
+
+export const InsightParamsSchema = z.object({
+  exercise_id: z.string().nullable(),
+  exercise: z.string().nullable(),
+  days: z.int().nullable(),
+  last_value: z.int().nullable(),
+  count: z.int().nullable(),
+  items: z.array(RecentBestSchema).nullable(),
+  last4_per_week: z.number().nullable(),
+  prev4_per_week: z.number().nullable(),
+  longest_gap_days: z.int().nullable(),
+  longest_gap_from: z.string().nullable(),
+  longest_gap_to: z.string().nullable(),
+});
+
+export const InsightLinkSchema = z.object({
+  route: z.string(),
+  params: z.record(z.string(), z.string()),
+});
+
+export const InsightSchema = z.object({
+  kind: z.string(),
+  priority: z.int(),
+  headline_key: z.string(),
+  detail_key: z.string().nullable(),
+  params: InsightParamsSchema,
+  link: InsightLinkSchema,
+});
+
+export const DaysSinceSchema = z.object({
+  exercise_id: z.string(),
+  name: z.string(),
+  days: z.int(),
+  last_local_date: z.string(),
+  last_value: z.int(),
+});
+
+export const ConsistencySummarySchema = z.object({
+  last4_per_week: z.number().nullable(),
+  prev4_per_week: z.number().nullable(),
+  longest_gap_days: z.int().nullable(),
+  longest_gap_from: z.string().nullable(),
+  longest_gap_to: z.string().nullable(),
+});
+
+export const WeekWorkoutsSchema = z.object({
+  week: z.string(),
+  monday: z.string(),
+  workouts: z.int(),
+  complete: z.boolean(),
+});
+
+export const FirstRunSchema = z.object({
+  has_exercises: z.boolean(),
+  has_workouts: z.boolean(),
+});
+
+export const DashboardSchema = z.object({
+  as_of: z.string(),
+  local_date: z.string(),
+  next_session: NextSessionSchema.nullable(),
+  insights: z.array(InsightSchema),
+  days_since: z.array(DaysSinceSchema),
+  consistency: ConsistencySummarySchema,
+  weekly: z.array(WeekWorkoutsSchema),
+  first_run: FirstRunSchema,
+});
+
+export const SeriesPointSchema = z.object({
+  workout_id: z.string(),
+  local_date: z.string(),
+  value: z.int(),
+  is_pr: z.boolean(),
+});
+
+export const PREventSchema = z.object({
+  local_date: z.string(),
+  value: z.int(),
+  first_session: z.boolean(),
+});
+
+export const PersonalRecordsSchema = z.object({
+  events: z.array(PREventSchema),
+  current: PREventSchema.nullable(),
+});
+
+export const TrendSchema = z.object({
+  shown: z.boolean(),
+  reliability: z.string(),
+  sessions: z.int(),
+  span_days: z.int(),
+  slope_per_week: z.number().nullable(),
+  p25_per_week: z.number().nullable(),
+  p75_per_week: z.number().nullable(),
+  relative_pct_per_week: z.number().nullable(),
+});
+
+export const PlateauNowSchema = z.object({
+  status: z.string(),
+  since_local_date: z.string().nullable(),
+});
+
+export const GapEventSchema = z.object({
+  from: z.string(),
+  to: z.string(),
+  days: z.int(),
+  value_before: z.int(),
+  value_after: z.int(),
+  delta: z.int(),
+  delta_pct: z.number().nullable(),
+});
+
+export const GapAggregateSchema = z.object({
+  median_pct_after_long_gap: z.number().nullable(),
+  median_pct_after_normal_gap: z.number().nullable(),
+});
+
+export const ExerciseGapsSchema = z.object({
+  events: z.array(GapEventSchema),
+  event_count: z.int(),
+  aggregate: GapAggregateSchema.nullable(),
+});
+
+export const ExerciseWeekSchema = z.object({
+  week: z.string(),
+  monday: z.string(),
+  reps: z.int(),
+  sets: z.int(),
+  load_volume_g: z.int(),
+});
+
+export const ExerciseAnalyticsSchema = z.object({
+  exercise: ExerciseSchema,
+  series: z.array(SeriesPointSchema),
+  skipped_sessions: z.int(),
+  prs: PersonalRecordsSchema,
+  trend: TrendSchema,
+  plateau: PlateauNowSchema,
+  gaps: ExerciseGapsSchema,
+  weekly: z.array(ExerciseWeekSchema),
+  days_since: z.int().nullable(),
+  next_target: NextSessionSchema.nullable(),
+});
+
+export const NextSuggestionSchema = z.object({
+  suggestion: NextSessionSchema.nullable(),
+});

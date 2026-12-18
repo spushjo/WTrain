@@ -12,6 +12,7 @@ import (
 
 	"github.com/gin-gonic/gin"
 
+	"github.com/spushjo/wtrain/internal/service/analyticssvc"
 	"github.com/spushjo/wtrain/internal/service/authsvc"
 	"github.com/spushjo/wtrain/internal/service/exercisesvc"
 	"github.com/spushjo/wtrain/internal/service/profilesvc"
@@ -35,6 +36,7 @@ type Options struct {
 	Tokens         *tokensvc.Service
 	Exercises      *exercisesvc.Service
 	Workouts       *workoutsvc.Service
+	Analytics      *analyticssvc.Service
 	Throttle       *middleware.LoginThrottle
 	CookieSecure   string
 	TrustedProxies []string

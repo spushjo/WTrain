@@ -253,3 +253,157 @@ export interface SetPut {
   rir: number | null;
   completed_at: string | null;
 }
+
+export interface RecentBest {
+  exercise_id: string;
+  exercise: string;
+  value: number;
+  local_date: string;
+}
+
+export interface InsightParams {
+  exercise_id: string | null;
+  exercise: string | null;
+  days: number | null;
+  last_value: number | null;
+  count: number | null;
+  items: RecentBest[] | null;
+  last4_per_week: number | null;
+  prev4_per_week: number | null;
+  longest_gap_days: number | null;
+  longest_gap_from: string | null;
+  longest_gap_to: string | null;
+}
+
+export interface InsightLink {
+  route: string;
+  params: Record<string, string>;
+}
+
+export interface Insight {
+  kind: string;
+  priority: number;
+  headline_key: string;
+  detail_key: string | null;
+  params: InsightParams;
+  link: InsightLink;
+}
+
+export interface DaysSince {
+  exercise_id: string;
+  name: string;
+  days: number;
+  last_local_date: string;
+  last_value: number;
+}
+
+export interface ConsistencySummary {
+  last4_per_week: number | null;
+  prev4_per_week: number | null;
+  longest_gap_days: number | null;
+  longest_gap_from: string | null;
+  longest_gap_to: string | null;
+}
+
+export interface WeekWorkouts {
+  week: string;
+  monday: string;
+  workouts: number;
+  complete: boolean;
+}
+
+export interface FirstRun {
+  has_exercises: boolean;
+  has_workouts: boolean;
+}
+
+export interface Dashboard {
+  as_of: string;
+  local_date: string;
+  next_session: NextSession | null;
+  insights: Insight[];
+  days_since: DaysSince[];
+  consistency: ConsistencySummary;
+  weekly: WeekWorkouts[];
+  first_run: FirstRun;
+}
+
+export interface SeriesPoint {
+  workout_id: string;
+  local_date: string;
+  value: number;
+  is_pr: boolean;
+}
+
+export interface PREvent {
+  local_date: string;
+  value: number;
+  first_session: boolean;
+}
+
+export interface PersonalRecords {
+  events: PREvent[];
+  current: PREvent | null;
+}
+
+export interface Trend {
+  shown: boolean;
+  reliability: string;
+  sessions: number;
+  span_days: number;
+  slope_per_week: number | null;
+  p25_per_week: number | null;
+  p75_per_week: number | null;
+  relative_pct_per_week: number | null;
+}
+
+export interface PlateauNow {
+  status: string;
+  since_local_date: string | null;
+}
+
+export interface GapEvent {
+  from: string;
+  to: string;
+  days: number;
+  value_before: number;
+  value_after: number;
+  delta: number;
+  delta_pct: number | null;
+}
+
+export interface GapAggregate {
+  median_pct_after_long_gap: number | null;
+  median_pct_after_normal_gap: number | null;
+}
+
+export interface ExerciseGaps {
+  events: GapEvent[];
+  event_count: number;
+  aggregate: GapAggregate | null;
+}
+
+export interface ExerciseWeek {
+  week: string;
+  monday: string;
+  reps: number;
+  sets: number;
+  load_volume_g: number;
+}
+
+export interface ExerciseAnalytics {
+  exercise: Exercise;
+  series: SeriesPoint[];
+  skipped_sessions: number;
+  prs: PersonalRecords;
+  trend: Trend;
+  plateau: PlateauNow;
+  gaps: ExerciseGaps;
+  weekly: ExerciseWeek[];
+  days_since: number | null;
+  next_target: NextSession | null;
+}
+
+export interface NextSuggestion {
+  suggestion: NextSession | null;
+}

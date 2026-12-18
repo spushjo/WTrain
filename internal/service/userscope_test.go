@@ -7,6 +7,7 @@ import (
 	"time"
 
 	"github.com/spushjo/wtrain/internal/database/dbtest"
+	"github.com/spushjo/wtrain/internal/service/analyticssvc"
 	"github.com/spushjo/wtrain/internal/service/authsvc"
 	"github.com/spushjo/wtrain/internal/service/exercisesvc"
 	"github.com/spushjo/wtrain/internal/service/tokensvc"
@@ -121,6 +122,40 @@ func TestUserScoping(t *testing.T) {
 		}
 		if w, err := workouts.Get(ctx, owner, workoutID); err != nil || len(w.Exercises) != 1 || len(w.Exercises[0].Sets) != 1 {
 			t.Errorf("the owner's workout has %+v (err %v) after another user's deletes, want its exercise and set kept", w.Exercises, err)
+		}
+	})
+
+	t.Run("analyticssvc/other_users_row_is_not_found", func(t *testing.T) {
+		db := dbtest.InitDB(t)
+		owner, other := dbtest.CreateUser(t, db, "owner"), dbtest.CreateUser(t, db, "coach")
+		pullUp, err := exercisesvc.New(db, now).Create(ctx, owner, exercisesvc.Create{Name: "Pull-up", Laterality: "bilateral", Measure: "reps", LoadMode: "bodyweight"})
+		if err != nil {
+			t.Fatalf("create: %v", err)
+		}
+		workouts := workoutsvc.New(db, now)
+		const workoutID, entryID = "019a0f40-0000-7000-8000-000000000001", "019a0f41-0000-7000-8000-000000000001"
+		if _, _, err := workouts.PutWorkout(ctx, owner, workoutID, workoutsvc.Put{StartedAtMs: now().UnixMilli() - 86400000, TimeZone: "UTC"}); err != nil {
+			t.Fatalf("put workout: %v", err)
+		}
+		if _, _, err := workouts.PutExercise(ctx, owner, entryID, workoutsvc.ExercisePut{WorkoutID: workoutID, ExerciseID: pullUp.ID}); err != nil {
+			t.Fatalf("put workout exercise: %v", err)
+		}
+		eight := 8
+		set := workoutsvc.SetPut{WorkoutExerciseID: entryID, Kind: "work", Reps: &eight, Side: "none"}
+		if _, _, err := workouts.PutSet(ctx, owner, "019a0f42-0000-7000-8000-000000000001", set); err != nil {
+			t.Fatalf("put set: %v", err)
+		}
+		svc := analyticssvc.New(db, now)
+		_, err = svc.Exercise(ctx, other, pullUp.ID, nil)
+		wantNotFound(t, err, "reading the analytics of the owner's exercise as another user")
+		if d, err := svc.Dashboard(ctx, other, nil); err != nil || d.HasNext || d.HasExercises || d.HasWorkouts {
+			t.Errorf("another user's dashboard has next %v, exercises %v, workouts %v (err %v), want none of the owner's", d.HasNext, d.HasExercises, d.HasWorkouts, err)
+		}
+		if s, err := svc.Suggestion(ctx, other, nil); err != nil || s.HasNext {
+			t.Errorf("another user is suggested %+v (err %v), want nothing: the Pull-up is the owner's", s.Exercise, err)
+		}
+		if s, err := svc.Suggestion(ctx, owner, nil); err != nil || !s.HasNext || s.Exercise.ID != pullUp.ID {
+			t.Errorf("the owner is suggested %+v (err %v), want the Pull-up trained yesterday", s.Exercise, err)
 		}
 	})
 }
