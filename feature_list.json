@@ -1934,7 +1934,7 @@
         "docs/spec/05-ux-and-design.md#workout",
         "docs/spec/07-testing-strategy.md#critical-end-to-end-journeys"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "F-046",
