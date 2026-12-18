@@ -1,10 +1,6 @@
 import { useMutation, useQueryClient } from "@tanstack/vue-query";
-import {
-  apiRequest,
-  AuthSessionListSchema,
-  queryKeys,
-  setCsrfToken,
-} from "@/shared/api";
+import { forgetMe } from "@/entities/owner";
+import { apiRequest, AuthSessionListSchema, queryKeys } from "@/shared/api";
 
 export const sessionsQuery = {
   queryKey: queryKeys.sessions,
@@ -28,7 +24,7 @@ export function useLogout() {
   return useMutation({
     mutationFn: () => apiRequest("POST", "auth/logout"),
     onSuccess: () => {
-      setCsrfToken(null);
+      forgetMe();
       queryClient.setQueryData(queryKeys.me, null);
     },
   });

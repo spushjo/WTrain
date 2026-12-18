@@ -11,6 +11,7 @@ import { SettingsPage } from "@/pages/settings";
 import { SetupPage } from "@/pages/setup";
 import { TodayPage } from "@/pages/today";
 import { WorkoutPage } from "@/pages/workout";
+import { isNetworkError } from "@/shared/api";
 import { basePath } from "@/shared/lib";
 import { queryClient } from "../providers/query";
 
@@ -67,10 +68,12 @@ export const router = createRouter({
 });
 
 // Every route but login needs a session, and until first-run setup is done every route but
-// login and setup leads to setup (05, "Information architecture").
+// login and setup leads to setup. Offline without a kept Me, login says so (05, "Information architecture").
 router.beforeEach(async (to) => {
   if (to.name === "login") return true;
-  const me = await queryClient.fetchQuery(meQuery);
+  const me = await queryClient
+    .fetchQuery(meQuery)
+    .catch((e: unknown) => (isNetworkError(e) ? null : Promise.reject(e)));
   if (!me) return { name: "login", query: { next: to.fullPath } };
   const inSetup = me.must_change_password || !me.setup_completed;
   return inSetup && to.name !== "setup" ? { name: "setup" } : true;

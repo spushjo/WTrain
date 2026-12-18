@@ -23,7 +23,8 @@ const queryClient = useQueryClient();
 const username = ref("");
 const password = ref("");
 const passwordShown = ref(false);
-const error = ref<string | null>(null);
+// The guard lands here offline when no Me was kept (05, "Information architecture").
+const error = ref<string | null>(navigator.onLine ? null : t("login.offline"));
 const message = useTemplateRef("message");
 
 const login = useMutation({
