@@ -350,9 +350,7 @@ def check_links() -> None:
 
 
 def check_doc_headers() -> None:
-    for p in sorted(SPEC.glob("*.md")) + sorted((ROOT / "docs/adr").glob("*.md")) + [ROOT / "docs/agent/SESSION_PROMPT.md"]:
-        if not p.exists():
-            continue
+    for p in sorted(SPEC.glob("*.md")) + sorted((ROOT / "docs/adr").glob("*.md")):
         head = "\n".join(p.read_text().splitlines()[:8])
         if "Read this when" not in head:
             fail("doc-header", f"{p.relative_to(ROOT)} lacks a 'Read this when' line near the top")
