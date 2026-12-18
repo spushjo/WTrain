@@ -71,8 +71,11 @@ flowchart LR
 │   ├── src/{app,pages,widgets,features,entities,shared}   Feature-Sliced Design layers ("Frontend slices", ADR-0019)
 │   ├── e2e/                     Playwright specs, run against the built binary
 │   ├── .storybook/              Storybook config; every story renders in both themes
+│   ├── public/icons/            the manifest's 192 and 512 px PNGs, rendered by tools/icons/ (F-032)
+│   ├── tsconfig.sw.json         the service worker's WebWorker types (src/app/sw/sw.ts)
 │   ├── steiger.config.ts        FSD structure and import rules (ADR-0019)
-│   └── tools/check-styles.mjs   component-style enforcement (ADR-0020)
+│   ├── tools/check-styles.mjs   component-style enforcement (ADR-0020)
+│   └── tools/icons/             icon.svg and render.mjs, which draws it with the tokens and Barlow Condensed
 └── docs/                        spec, ADRs, mockups, agent prompt
 ```
 
@@ -85,7 +88,7 @@ Every version below was the current stable release on 2026-12-13 (the Stylelint 
 | Runtimes | Go 1.27.5 (`toolchain go1.27.5`), Node 26.15.0 (`.nvmrc` holds `26`; CI uses `26.15.0`), Python 3.12 or later for `tools/` (standard library only; CI uses the `ubuntu-24.04` system Python) |
 | Go modules | `github.com/gin-gonic/gin` v1.12.0, `gorm.io/gorm` v1.31.2, `gorm.io/driver/sqlite` v1.6.0, `modernc.org/sqlite` v1.64.0, `github.com/google/uuid` v1.6.0, `golang.org/x/crypto` v0.61.0, `golang.org/x/text` v0.45.0 (`textkey`) |
 | Go tools | golangci-lint v2.16.0, gofumpt v0.12.0, govulncheck v1.11.0, gremlins v0.8.0, actionlint v1.7.12; shellcheck from the `ubuntu-24.04` runner image |
-| Frontend runtime | vue 3.5.47, vue-router 5.7.1, @tanstack/vue-query 5.108.7, pinia 4.1.0, zod 4.6.7, vue-i18n 11.4.29, reka-ui 2.12.0, idb 8.0.4, workbox-window 7.4.1, @fontsource/barlow-condensed 5.3.1, @fontsource/atkinson-hyperlegible-next 5.3.1 |
+| Frontend runtime | vue 3.5.47, vue-router 5.7.1, @tanstack/vue-query 5.108.7, pinia 4.1.0, zod 4.6.7, vue-i18n 11.4.29, reka-ui 2.12.0, idb 8.0.4, workbox-window, workbox-core, workbox-precaching, workbox-routing and workbox-strategies 7.4.1 (R3-15), @fontsource/barlow-condensed 5.3.1, @fontsource/atkinson-hyperlegible-next 5.3.1 |
 | Frontend build | vite 8.4.2, @vitejs/plugin-vue 6.1.1, tailwindcss 4.3.5, @tailwindcss/vite 4.3.5, vite-plugin-pwa 2.0.0, typescript 6.0.3, vue-tsc 3.4.1 (ADR-0014), @types/node 26.6.12 (for the Node-side config and e2e files) |
 | Frontend tests | vitest 5.1.2, @vitest/browser-playwright 5.1.2, @testing-library/vue 8.1.0, @testing-library/user-event 14.6.15, @testing-library/jest-dom 8.0.0, jsdom 31.3.0, msw 3.0.10, fake-indexeddb 6.2.9 (IndexedDB for the outbox in Node and jsdom, F-031), @playwright/test 1.66.0, @axe-core/playwright 4.14.1, storybook 11.0.5 with @storybook/vue3-vite, @storybook/addon-vitest, @storybook/addon-a11y and @storybook/addon-docs 11.0.5 |
 | Frontend lint and hooks | eslint 10.17.0, eslint-plugin-vue 10.13.0, vue-eslint-parser 10.5.1, typescript-eslint 8.75.0, eslint-plugin-vuejs-accessibility 2.6.3, eslint-config-prettier 10.2.0, prettier 3.10.2, stylelint 18.2.0, stylelint-config-standard 41.1.0, stylelint-config-recommended-vue 2.0.0, postcss-html 2.0.1, stylelint-declaration-strict-value 1.13.0, steiger 0.10.0, @feature-sliced/steiger-plugin 0.8.2, husky 9.1.7, lint-staged 17.7.0, @commitlint/cli and @commitlint/config-conventional 21.3.0 |
@@ -114,7 +117,7 @@ sequenceDiagram
 
 Errors travel as typed Go errors (`apierr.NotFound`, `apierr.Validation{Fields}`, `apierr.Conflict{Code}`) from services to controllers; one function `apierr.Write(c, err)` maps them to the envelope (04-api.md). Any other error is logged with the request id and answered as `500 internal`.
 
-Serving the SPA under the base path. Vite builds with `base: './'`, so every asset URL in `index.html` is relative. `internal/web/spa.go` serves `dist/` under `{base}` with `Cache-Control: public, max-age=31536000, immutable` for `assets/*` and `no-cache` for everything else. Any `GET` under `{base}` that is not a file, not under `{base}api/` and not `{base}healthz` returns `index.html` (history-mode fallback). Before sending `index.html` the server replaces the literal `<base href="/"` (so both `<base href="/">` and Prettier's `<base href="/" />` match) with `<base href="{base}"` and sets the CSP nonce. The frontend never hard-codes the base: `src/shared/lib/basePath.ts` exports `basePath = new URL(document.baseURI).pathname`, the router uses `createWebHistory(basePath)`, the API client prefixes `basePath + 'api/v1'`, and the service worker is registered with `scope: basePath`. Vite's dev server serves at `/` with `<base href="/">` unchanged and proxies `/api` and `/healthz` to `http://127.0.0.1:8484`.
+Serving the SPA under the base path. Vite builds with `base: './'`, so every asset URL in `index.html` is relative. `internal/web/spa.go` serves `dist/` under `{base}` with `Cache-Control: public, max-age=31536000, immutable` for `assets/*` and `no-cache` for everything else. Any `GET` under `{base}` that is not a file, not under `{base}api/` and not `{base}healthz` returns `index.html` (history-mode fallback). Before sending `index.html` the server replaces the literal `<base href="/"` (so both `<base href="/">` and Prettier's `<base href="/" />` match) with `<base href="{base}"` and sets the CSP nonce. The frontend never hard-codes the base: `src/shared/lib/basePath.ts` exports `basePath = new URL(document.baseURI).pathname`, the router uses `createWebHistory(basePath)`, the API client prefixes `basePath + 'api/v1'`, and the service worker is registered with `scope: basePath`. `manifest.webmanifest` is served as `application/manifest+json` (R4-28), and `sw.js` is `no-cache` like every unhashed file, so a release is found on the next launch. The worker precaches `index.html` by fetching it from the server, so its copy carries the substituted base. Vite's dev server serves at `/` with `<base href="/">` unchanged and proxies `/api` and `/healthz` to `http://127.0.0.1:8484`.
 
 ## Layering rules
 
@@ -135,7 +138,7 @@ The frontend follows Feature-Sliced Design (ADR-0019). This table is the slice m
 
 | Slice | Segments and contents | Created by | Used by |
 | --- | --- | --- | --- |
-| `app` | `main.ts`, `App.vue`; `router/` (route table, session and setup guards); `providers/` (TanStack Query, Pinia, vue-i18n); `styles/` (`index.css`, `fonts.css`, `base.css`); `sw/` (service worker, `routes.ts`) | F-002 (F-005 styles, F-008 providers and guard, F-032 `sw/`) | |
+| `app` | `main.ts`, `App.vue`; `router/` (route table, session and setup guards); `providers/` (TanStack Query, Pinia, vue-i18n); `styles/` (`index.css`, `fonts.css`, `base.css`); `sw/` (`sw.ts` the service worker, `routes.ts` what it caches, `takeover.ts` when a new release takes over, `register.ts` its registration from `main.ts`) | F-002 (F-005 styles, F-008 providers and guard, F-032 `sw/`) | |
 | `pages/login` | `ui/LoginPage.vue` with its form | F-008 | router |
 | `pages/setup` | `ui/SetupPage.vue` | F-009 | router |
 | `pages/today` | `ui/TodayPage.vue`, `SinceList`, `WeekBars`, `FirstRunChecklist`, the hero panel; `api/` dashboard and active-workout queries | F-008 placeholder, F-015, F-042 | router |
@@ -155,12 +158,12 @@ The frontend follows Feature-Sliced Design (ADR-0019). This table is the slice m
 | `features/switch-theme` | `model/theme.ts` (`applyTheme` and the `wtrain.theme` copy), `model/useTheme.ts`, `ui/ThemeSwitch.vue` | F-011 | `widgets/app-shell`, settings |
 | `features/pick-exercise` | `ui/ExercisePicker.vue` (dialog sorted by days since), `model/order.ts` (`byDaysSince`, also the Today hero's choice until F-042) | F-015 | today, log |
 | `features/start-workout` | `model/useStartWorkout.ts` (creates the workout and its first exercise through the outbox, then opens `log`) (F-015), `ui/StartWorkoutButton.vue` (the first feature with a second page that starts a workout, I15-7) | F-015 | today, exercise-progress |
-| `entities/owner` | `api/` `useMeQuery` (with the `wtrain.me` copy), profile query and mutation | F-008 (F-009 profile) | `app`, pages, features |
+| `entities/owner` | `api/` `meQuery` (with the `wtrain.me` copy and `forgetMe`), profile query and mutation | F-008 (F-009 profile, F-032 the `wtrain.me` copy) | `app`, pages, features |
 | `entities/exercise` | `api/` exercise queries and mutations; `lib/` laterality and measure words | F-012 | pages, features |
 | `entities/workout` | `api/` workout list, detail, active and summary queries; workout and workout-exercise writes through the outbox | F-015 (F-019, F-045, F-046 queries) | pages, features |
 | `entities/set` | `api/` set writes and deletes through the outbox | F-017 | log, workout |
 | `entities/analytics` | `api/` dashboard, exercise analytics and next-session queries (all send `as_of`); `ui/TargetSets.vue`, `InsightList.vue` | F-041 (F-042, F-043 components) | today, exercise-progress |
-| `shared/api` | `client.ts`, `queryKeys.ts`, `outbox.ts` (`createOutbox`, no Vue) and `useOutbox.ts` (the app's one outbox in a Pinia store, and `enqueue`), `generated/` | F-006 `generated/`, F-008 `client.ts` and `queryKeys.ts`, F-015 `outbox.ts`, F-031 the durable outbox | all |
+| `shared/api` | `client.ts` (with `isNetworkError` and the `queryDefaults` every query client uses, F-032), `queryKeys.ts`, `outbox.ts` (`createOutbox`, no Vue) and `useOutbox.ts` (the app's one outbox in a Pinia store, and `enqueue`), `generated/` | F-006 `generated/`, F-008 `client.ts` and `queryKeys.ts`, F-015 `outbox.ts`, F-031 the durable outbox | all |
 | `shared/lib` | `basePath.ts`, `units.ts`, `format.ts`, `uuidv7.ts`, `useForm.ts`, `useOnline.ts`, `useAnnouncer.ts` | each file by the first feature that needs it: F-002 `basePath.ts`, F-007 `format.ts`, F-008 `useForm.ts`, F-011 `useAnnouncer.ts`, F-015 `uuidv7.ts`, F-019 `units.ts` (mass; F-027 adds `formatValue`, `formatMass` and `loadStep`, I19-3), F-031 `useOnline.ts` | all |
 | `shared/ui` | `tokens.css`, `tailwind.css`; one folder per kit component: `AppButton`, `AppPanel`, `AppBadge`, `PageHeader`, `StatValue`, `StatGrid`, `DataTable`, `NumberStepper`, `SegmentedControl`, `ActionBar`, `VisuallyHidden`, then the form, state and dialog components of 05's second table | F-005 (the rest with the feature 05 names) | all |
 | `shared/i18n` | `index.ts`, `keys.test.ts` | F-007 | all |
