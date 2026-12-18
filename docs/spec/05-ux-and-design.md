@@ -23,7 +23,7 @@ Every path is relative to the installation base path (06-architecture.md, "Servi
 | `/login` | `login` | `pages/login/ui/LoginPage.vue` | `POST /api/v1/auth/login` | F-008 |
 | `/setup` | `setup` | `pages/setup/ui/SetupPage.vue` | `PUT /api/v1/auth/password`, `PATCH /api/v1/profile` | F-009 |
 | `/` | `today` | `pages/today/ui/TodayPage.vue` | `GET /api/v1/analytics/dashboard`, `GET /api/v1/workouts/active` | F-008 (placeholder), F-015, F-042 |
-| `/workouts/:id/log` | `log` | `pages/log/ui/LogPage.vue` | `GET /api/v1/workouts/{id}`, `GET /api/v1/exercises/{id}/prefill`, `PUT /api/v1/sets/{id}` | F-015, F-016, F-017, F-018 |
+| `/workouts/:id/log` | `log` | `pages/log/ui/LogPage.vue` | `GET /api/v1/workouts/{id}`, `GET /api/v1/exercises/{id}/prefill`, `PUT /api/v1/sets/{id}`, `PUT /api/v1/workout-exercises/{id}` | F-015, F-016, F-017, F-018, F-020 |
 | `/workouts/:id` | `workout` | `pages/workout/ui/WorkoutPage.vue` | `GET /api/v1/workouts/{id}`, `GET /api/v1/workouts/{id}/summary`, `PATCH /api/v1/workouts/{id}` | F-019, F-045 |
 | `/history` | `history` | `pages/history/ui/HistoryPage.vue` | `GET /api/v1/workouts` | F-011 (placeholder), F-046 |
 | `/exercises` | `exercises` | `pages/exercises/ui/ExercisesPage.vue` | `GET /api/v1/exercises` | F-011 (placeholder), F-012 |
@@ -71,7 +71,9 @@ flowchart TD
   G --> H[Rest timer starts from the exercise rest target]
   H --> I{More planned sets?}
   I -- yes --> D
-  I -- no --> J[Primary button becomes Finish; secondary Add another set]
+  I -- no --> J[Primary button becomes Finish; secondary Add another set and Add exercise]
+  J -- Add exercise --> X[Pick an exercise not in the workout; PUT workout exercise into the outbox]
+  X --> D
   J --> K[Finish: PATCH ended_at]
   K --> L[Workout summary: change vs last time and new bests]
   G -. offline .-> O[Banner: Offline, N sets waiting to sync]
@@ -174,7 +176,9 @@ First run. When `first_run.has_workouts` is false the hero and the analytics pan
 
 Mockups: `docs/mockups/log-session.html` and `docs/mockups/log-session-offline.html`. This is the focused layout: the main column is at most 36 rem wide on every screen size, and the primary action is pinned to the bottom of the viewport on phones (`action-bar`) and sits in the flow on desktop.
 
-The page header has the eyebrow "Workout · target {total} reps", the exercise name as title and a "Finish" ghost button. When the workout has more than one exercise, a `segmented` row under the header switches between them, and an "Add exercise" button in the header menu opens the exercise picker.
+The page header has the eyebrow "Workout · target {total} reps", the exercise name as title and a "Finish" ghost button. When the workout has more than one exercise, a `segmented` "Exercise" row under the header lists them in position order and switches between them; the latest added is selected, and the choice is the query string's `exercise` (the workout exercise's id), so a reload keeps it. Switching shows that exercise's logged sets and continues at its next set; a correction left open stays behind (F-020, I20-2).
+
+"Add exercise" opens the exercise picker without the exercises already in the workout, and is left out when none remains (I20-1, I20-3). Picking one makes a UUIDv7 id and queues `PUT /api/v1/workout-exercises/{id}` at the next position through the outbox; the exercise shows and is selected at once, from the outbox until the server has it, like a set (ADR-0007). While online, the screen reads the prefill and `GET /api/v1/exercises/{id}` of every active exercise, so one switched to or added without signal opens from the cache (I20-4).
 
 The set list shows every planned set (`Prefill.sets`, `default_sets` rows): logged sets with their value and a check icon (accessible text "Saved"), a set still in the outbox with the word "Waiting to sync" in caution colour, the current set highlighted with the accent wash and "Now", and upcoming sets with their target in muted weight. Tapping a logged set opens it in the stepper for correction (a second `PUT` with the same id).
 
@@ -182,7 +186,7 @@ The stepper shows the value for the current set, prefilled from `Prefill.sets[po
 
 The rest timer appears after the first logged set and counts down from `Prefill.rest_target_s`, with "+30 s" and "Skip". At zero it switches to `rest-timer--done`, reads "Rest over", and calls `navigator.vibrate(200)` where available. The timer is advisory: logging is never blocked by it. Its time is not announced every second (`aria-live="off"`); "Rest over" is announced once through the app's polite live region.
 
-The primary button reads "Log set {n} · {value} reps". After the last planned set it reads "Finish {name}" and a secondary button "Add another set" appears. Finishing sends `PATCH /api/v1/workouts/{id}` with `ended_at` and navigates to `workout`.
+The primary button reads "Log set {n} · {value} reps". After the current exercise's last planned set it reads "Finish {name}", or "Finish workout" once the workout has more than one exercise, and the secondary buttons "Add another set" and "Add exercise" follow it. Finishing sends one `PATCH /api/v1/workouts/{id}` with `ended_at` and navigates to `workout`.
 
 Offline. When `navigator.onLine` is false or the last request failed with a network error, the `connection-banner--offline` shows at the top of the main column, above the page header, on every signed-in screen: "Offline — {n} sets waiting to sync. Keep logging; nothing is lost." When connectivity returns, it switches to `connection-banner--syncing` "Syncing {n} sets…" while the outbox replays, and disappears when the outbox is empty; an ordinary online write never shows it (R3-10). If a replayed request fails with a 4xx other than those ADR-0007 handles itself (401, 403 `csrf_failed`, 404 on a `DELETE`), the banner becomes `connection-banner--failed`: "{n} sets couldn't be saved." with "Review", which opens the screen the write was made on, and the affected rows show "Not saved" with a "Retry" action (F-031, I31-4). When the session has ended and a fresh one cannot be had, `connection-banner--signed-out` links to the login screen: "Signed out — log in again to sync {n} sets. Nothing is lost." (R3-9). `{n}` counts every queued write (I31-6). The banner has no live role; a change of state is announced once through the polite live region (I31-8).
 
@@ -205,8 +209,9 @@ Offline. When `navigator.onLine` is false or the last request failed with a netw
 | Announced when a set is saved | Set {n} saved | `log.saved` |
 | RIR legend, first and last options | Reps left in the tank (optional) · Skip · 4+ | `log.rir_legend`, `log.rir_skip`, `log.rir_most` |
 | Timer | Rest after set {n} · +30 s · Skip · Rest over | `log.rest_label`, `log.rest_add`, `log.rest_skip`, `log.rest_done` |
-| Primary | Log set {n} · {value} reps · Finish {name} | `log.log_set`, `log.log_set_time`, `log.finish_exercise` |
-| Secondary | Add another set | `log.add_set` |
+| Primary | Log set {n} · {value} reps · Finish {name} · Finish workout (F-020) | `log.log_set`, `log.log_set_time`, `log.finish_exercise`, `log.finish_workout` |
+| Secondary | Add another set · Add exercise (F-020) | `log.add_set`, `log.add_exercise` |
+| Exercise switch (F-020) | Exercise | `log.exercise_legend` |
 | Offline | Offline — {n} sets waiting to sync. Keep logging; nothing is lost. | `sync.offline` |
 | Syncing | Syncing {n} sets… | `sync.syncing` |
 | Failed | {n} sets couldn't be saved. · Review | `sync.failed`, `sync.review` |
@@ -391,7 +396,7 @@ The first table lists the blocks proven in the mockups. The feature that builds 
 | `data-table` | `__head`, `__head--numeric`, `__row`, `__row--gap`, `__cell`, `__cell--numeric`, `__cell--date` | `DataTable.vue` | `shared/ui` | F-005 | Sessions, chart table views |
 | `set-list` | `__item`, `__item--current`, `__item--pending`, `__item--upcoming`, `__item--failed` (F-031, status in `negative`), `__row` (a button for a logged set), `__index`, `__value`, `__unit`, `__detail`, `__status`, `__icon`, `__action` (F-031, the Retry `AppButton`) | `SetList.vue` | `pages/log` | F-017 | Log session |
 | `stepper` | `__label`, `__target`, `__control`, `__button`, `__value`, `__unit`, `--compact` | `NumberStepper.vue` | `shared/ui` | F-005 | Log session, workout edit, exercise form |
-| `segmented` | `__legend`, `__options`, `__option`, `__option--selected` | `SegmentedControl.vue` | `shared/ui` | F-005 | RIR, side, units, theme, exercise form |
+| `segmented` | `__legend`, `__options`, `__option`, `__option--selected` | `SegmentedControl.vue` | `shared/ui` | F-005 | RIR, side, the Log screen's exercise, units, theme, exercise form |
 | `rest-timer` | `__label`, `__time`, `__actions`, `__button`, `--done` | `RestTimer.vue` | `pages/log` | F-018 | Log session |
 | `action-bar` | `__secondary` | `ActionBar.vue` | `shared/ui` | F-005 | Log session |
 | `connection-banner` | `__icon`, `__link`, `--offline`, `--syncing`, `--signed-out`, `--failed` | `ConnectionBanner.vue` | `widgets/app-shell` | F-031 | Every signed-in route |
@@ -412,7 +417,7 @@ The first table lists the blocks proven in the mockups. The feature that builds 
 | `session-summary` | The Workout screen's comparison with last time (M-10): `__item`, `__name`, `__change`, `__badge` (places the "New best" or "First session" `AppBadge`) | `SessionSummary.vue` | `pages/workout` | F-045 |
 | `toast` | Short confirmation after an action, `role="status"`; `--error` | `AppToast.vue` | `shared/ui` | the first feature that shows one (I11-1) |
 | `checklist` | First-run checklist rows with status words: `__item`, `__task` (the row's link or button), `__status`, `__status--done` | `FirstRunChecklist.vue` | `pages/today` | F-042 |
-| `exercise-picker` | Dialog list of exercises sorted by days since | `ExercisePicker.vue` | `features/pick-exercise` | F-015 |
+| `exercise-picker` | Dialog list of exercises sorted by days since; on the Log screen, those not in the workout (F-020) | `ExercisePicker.vue` | `features/pick-exercise` | F-015 |
 | `workout-list` | History rows grouped by month: `__month` (a month's section), `__heading` (its sticky `h2`), `__items`, `__item`, `__link` (the date), `__exercises`, `__exercise` | `WorkoutList.vue` | `pages/history` | F-046 |
 | `checkbox-group` | Native checkboxes in a `fieldset` with its legend and an error described on the group: `__legend`, `__options`, `__option`, `__input`, `__error`, `--invalid` | `CheckboxGroup.vue` | `shared/ui` | F-010 |
 | `token-list` | API tokens and sessions with revoke: `__item`, `__text`, `__title`, `__name`, `__detail`, `__action`, `__empty`; each row's action is described by its name | `TokenList.vue` | `pages/security` | F-010 |

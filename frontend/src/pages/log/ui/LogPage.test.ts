@@ -20,6 +20,7 @@ import {
   type Exercise,
   type Prefill,
   type SetEntry,
+  type SetPut,
   useOutbox,
   type Workout,
 } from "@/shared/api";
@@ -174,6 +175,9 @@ function serve(
       return HttpResponse.json(prefill);
     }),
     http.get("*/api/v1/exercises/:id", () => HttpResponse.json(exercise)),
+    http.get("*/api/v1/exercises", () =>
+      HttpResponse.json({ items: [exercise] }),
+    ),
     http.get("*/api/v1/profile", () =>
       HttpResponse.json({
         id: "019a0f3e-0000-7000-8000-000000000001",
@@ -213,7 +217,9 @@ function serve(
   return puts;
 }
 
-async function renderLog() {
+async function renderLog(
+  at = "/workouts/019a0f40-0000-7000-8000-000000000001/log",
+) {
   const router = createRouter({
     history: createMemoryHistory(),
     routes: [
@@ -221,7 +227,7 @@ async function renderLog() {
       { path: "/workouts/:id", name: "workout", component: { template: "" } },
     ],
   });
-  await router.push("/workouts/019a0f40-0000-7000-8000-000000000001/log");
+  await router.push(at);
   const pinia = createPinia();
   const queryClient = new QueryClient();
   render(LogPage, {
@@ -904,5 +910,488 @@ describe("LogPage for timed, loaded and one-sided exercises", () => {
       screen.getByRole("radio", { name: "Each side" }),
       "set 4 starts on its planned side again",
     ).toBeChecked();
+  });
+});
+
+// 05, "Log session": one workout holds each exercise the owner adds, logged one at a time.
+describe("LogPage with several exercises", () => {
+  const dip = reference.analytics.exercises["bar-dip"];
+  const workoutId = "019a0f40-0000-7000-8000-000000000001";
+  const barDip: Exercise = {
+    ...pullUp,
+    id: "019a0f3f-0000-7000-8000-000000000002",
+    name: "Bar dip",
+    default_rest_s: 90,
+  };
+  const plank: Exercise = {
+    ...pullUp,
+    id: "019a0f3f-0000-7000-8000-000000000003",
+    name: "Plank",
+    measure: "time",
+  };
+  const dipEntryId = "019a0f41-0000-7000-8000-000000000002";
+
+  // Bar dip's plan as of the reference's as-of instant: NS-2's target of 5 × 10.
+  function dipPrefill(): Prefill {
+    return {
+      source: "target",
+      last: null,
+      sets: dip.next_target.per_set.map((reps, position) => ({
+        position,
+        reps,
+        duration_ms: null,
+        load_g: null,
+        side: "none",
+      })),
+      rest_target_s: 90,
+      target: {
+        exercise_id: barDip.id,
+        name: "Bar dip",
+        days_since_last: dip.days_since_last,
+        last_value: dip.last.value,
+        target_total: dip.next_target.total,
+        per_set: dip.next_target.per_set,
+        reason_key: "ns.reason.last_plus_one",
+        not_trained_yet: [],
+      },
+    };
+  }
+
+  function loggedSet(entry: string, position: number, reps: number): SetEntry {
+    return {
+      id: `019a0f42-0000-7000-8000-0000000000${entry === entryId ? 1 : 2}${position}`,
+      workout_exercise_id: entry,
+      position,
+      kind: "work",
+      reps,
+      duration_ms: null,
+      load_g: null,
+      side: "none",
+      rir: null,
+      completed_at: "2026-12-13T08:22:00.000Z",
+      created_at: "2026-12-13T08:22:00.000Z",
+      updated_at: "2026-12-13T08:22:00.000Z",
+    };
+  }
+
+  // Pull-up with the first `pullUpSets` sets of its plan logged, then Bar dip if withDip.
+  function workoutOf(pullUpSets: number, withDip: boolean): Workout {
+    const workout = startedWorkout();
+    const [pull] = workout.exercises;
+    pull!.sets = next.per_set
+      .slice(0, pullUpSets)
+      .map((reps, i) => loggedSet(entryId, i, reps));
+    if (withDip)
+      workout.exercises.push({
+        ...pull!,
+        id: dipEntryId,
+        exercise_id: barDip.id,
+        exercise_name: "Bar dip",
+        position: 1,
+        sets: [],
+      });
+    return workout;
+  }
+
+  type Write = { method: string; path: string; body: unknown; status: number };
+
+  // A server that keeps the workout exercises and sets it is sent (04), in the order they arrive.
+  function serveWorkout(workout: Workout, patches: Patch[] = []): Write[] {
+    const writes: Write[] = [];
+    const exercises = [pullUp, barDip, plank];
+    const prefills: Record<string, Prefill> = {
+      [pullUp.id]: targetPrefill(),
+      [barDip.id]: dipPrefill(),
+      [plank.id]: defaultsPrefill(),
+    };
+    server.use(
+      http.get("*/api/v1/workouts/:id", () => HttpResponse.json(workout)),
+      http.get("*/api/v1/exercises", () =>
+        HttpResponse.json({ items: exercises }),
+      ),
+      http.get("*/api/v1/exercises/:id/prefill", ({ params }) =>
+        HttpResponse.json(prefills[String(params.id)]),
+      ),
+      http.get("*/api/v1/exercises/:id", ({ params }) =>
+        HttpResponse.json(exercises.find((e) => e.id === params.id)),
+      ),
+      http.get("*/api/v1/profile", () =>
+        HttpResponse.json({
+          id: "019a0f3e-0000-7000-8000-000000000001",
+          username: "owner",
+          time_zone: "Europe/Istanbul",
+          unit_system: "metric",
+          locale: "en-US",
+          theme: "system",
+          setup_completed_at: "2026-12-13T08:00:00.000Z",
+        }),
+      ),
+      http.put(
+        "*/api/v1/workout-exercises/:id",
+        async ({ request, params }) => {
+          const body = (await request.json()) as {
+            exercise_id: string;
+            position: number;
+          };
+          const id = String(params.id);
+          const known = workout.exercises.some((e) => e.id === id);
+          const entry = {
+            ...workout.exercises[0]!,
+            ...body,
+            id,
+            exercise_name: exercises.find((e) => e.id === body.exercise_id)!
+              .name,
+            rest_target_s: null,
+            sets: [],
+          };
+          if (!known) workout.exercises.push(entry);
+          const status = known ? 200 : 201;
+          writes.push({
+            method: "PUT",
+            path: `workout-exercises/${id}`,
+            body,
+            status,
+          });
+          return HttpResponse.json(entry, { status });
+        },
+      ),
+      http.put("*/api/v1/sets/:id", async ({ request, params }) => {
+        const body = (await request.json()) as SetPut;
+        const id = String(params.id);
+        const stored: SetEntry = {
+          ...body,
+          id,
+          created_at: "2026-12-13T08:24:10.000Z",
+          updated_at: "2026-12-13T08:24:10.000Z",
+        };
+        workout.exercises
+          .find((e) => e.id === body.workout_exercise_id)
+          ?.sets.push(stored);
+        writes.push({ method: "PUT", path: `sets/${id}`, body, status: 201 });
+        return HttpResponse.json(stored, { status: 201 });
+      }),
+      http.patch("*/api/v1/workouts/:id", async ({ request, params }) => {
+        const body = (await request.json()) as Record<string, unknown>;
+        patches.push({ id: String(params.id), body });
+        return HttpResponse.json({ ...workout, ...body });
+      }),
+    );
+    return writes;
+  }
+
+  function exerciseRow() {
+    return screen.queryByRole("radiogroup", { name: "Exercise" });
+  }
+
+  it("adds a second exercise to the same workout", async () => {
+    const writes = serveWorkout(workoutOf(next.per_set.length, false));
+    const user = userEvent.setup();
+    const { router } = await renderLog();
+    await screen.findByRole("button", { name: "Finish pull-up" });
+    expect(exerciseRow(), "one exercise needs no switch").toBeNull();
+
+    await user.click(screen.getByRole("button", { name: "Add exercise" }));
+    await user.click(
+      within(
+        await screen.findByRole("dialog", { name: "Choose an exercise" }),
+      ).getByRole("button", { name: "Bar dip" }),
+    );
+
+    await waitFor(() => expect(writes).toHaveLength(1));
+    const [put] = writes;
+    const id = put!.path.replace("workout-exercises/", "");
+    expect(id, "the client makes the workout exercise's id").toMatch(uuid);
+    expect(
+      put,
+      "Bar dip joins this workout after Pull-up, and is created",
+    ).toEqual({
+      method: "PUT",
+      path: `workout-exercises/${id}`,
+      body: { workout_id: workoutId, exercise_id: barDip.id, position: 1 },
+      status: 201,
+    });
+    expect(
+      await screen.findByRole("heading", { level: 1, name: "Bar dip" }),
+    ).toBeInTheDocument();
+    await waitFor(() =>
+      expect(
+        rows().map((r) => r.textContent),
+        "Bar dip's planned sets from its prefill, set 1 current",
+      ).toEqual(
+        dip.next_target.per_set.map(
+          (n, i) => `Set ${i + 1}${n}reps${i === 0 ? "Now" : ""}`,
+        ),
+      ),
+    );
+    expect(
+      screen.getByText(`Workout · target ${dip.next_target.total} reps`),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("spinbutton", { name: /^Set 1 reps/ }),
+      "Bar dip's set 1 starts at its target",
+    ).toHaveAttribute("aria-valuenow", String(dip.next_target.per_set[0]));
+    expect(
+      router.currentRoute.value.query,
+      "the new exercise is the one chosen",
+    ).toEqual({ exercise: id });
+    expect(
+      within(exerciseRow()!).getByRole("radio", { name: "Bar dip" }),
+    ).toBeChecked();
+  });
+
+  it("offers only the exercises not yet in the workout", async () => {
+    serveWorkout(workoutOf(next.per_set.length, true));
+    const user = userEvent.setup();
+    await renderLog(`/workouts/${workoutId}/log?exercise=${entryId}`);
+    await user.click(
+      await screen.findByRole("button", { name: "Add exercise" }),
+    );
+    const dialog = await screen.findByRole("dialog", {
+      name: "Choose an exercise",
+    });
+    expect(
+      within(dialog)
+        .getAllByRole("listitem")
+        .map((o) => o.textContent?.trim()),
+      "Pull-up and Bar dip are in the workout already",
+    ).toEqual(["Plank"]);
+
+    await user.click(within(dialog).getByRole("button", { name: "Plank" }));
+    await user.click(
+      within(
+        await screen.findByRole("radiogroup", { name: "Exercise" }),
+      ).getByRole("radio", { name: "Pull-up" }),
+    );
+    await screen.findByRole("button", { name: "Finish workout" });
+    expect(
+      screen.queryByRole("button", { name: "Add exercise" }),
+      "every exercise is in the workout, so none is left to add",
+    ).toBeNull();
+  });
+
+  it("shows Finish, Add another set and Add exercise once the plan is logged", async () => {
+    serveWorkout(workoutOf(next.per_set.length - 1, false));
+    const user = userEvent.setup();
+    await renderLog();
+    expect(
+      screen.queryByRole("button", { name: "Add exercise" }),
+      "not while a planned set is left",
+    ).toBeNull();
+    await user.click(
+      await screen.findByRole("button", {
+        name: `Log set ${next.per_set.length} · ${next.per_set.at(-1)} reps`,
+      }),
+    );
+    const bar = (await screen.findByRole("button", { name: "Finish pull-up" }))
+      .parentElement!;
+    expect(
+      within(bar)
+        .getAllByRole("button")
+        .map((b) => b.textContent?.trim()),
+      "Finish first, then the two ways to go on",
+    ).toEqual(["Finish pull-up", "Add another set", "Add exercise"]);
+  });
+
+  it("switches between the workout's exercises", async () => {
+    serveWorkout(workoutOf(2, true));
+    const user = userEvent.setup();
+    const { router } = await renderLog();
+    const choice = await screen.findByRole("radiogroup", { name: "Exercise" });
+    expect(
+      screen.getByRole("heading", { level: 1, name: "Bar dip" }),
+    ).toBeInTheDocument();
+    expect(
+      within(choice)
+        .getAllByRole("radio")
+        .map((r) => [r.textContent?.trim(), r.getAttribute("aria-checked")]),
+      "in position order, the latest selected",
+    ).toEqual([
+      ["Pull-up", "false"],
+      ["Bar dip", "true"],
+    ]);
+
+    await user.click(within(choice).getByRole("radio", { name: "Pull-up" }));
+    await screen.findByRole("heading", { level: 1, name: "Pull-up" });
+    await waitFor(() =>
+      expect(
+        rows()
+          .slice(0, 3)
+          .map((r) => r.textContent),
+        "Pull-up's logged sets, and its next set current",
+      ).toEqual([
+        `Set 1${next.per_set[0]}repsSaved`,
+        `Set 2${next.per_set[1]}repsSaved`,
+        `Set 3${next.per_set[2]}repsNow`,
+      ]),
+    );
+    expect(
+      screen.getByRole("spinbutton", { name: /^Set 3 reps/ }),
+      "Pull-up goes on at set 3's target",
+    ).toHaveAttribute("aria-valuenow", String(next.per_set[2]));
+    expect(
+      router.currentRoute.value.query,
+      "the choice is in the query string",
+    ).toEqual({ exercise: entryId });
+
+    // A reload: the same address in a new app.
+    const address = router.currentRoute.value.fullPath;
+    cleanup();
+    await renderLog(address);
+    expect(
+      within(
+        await screen.findByRole("radiogroup", { name: "Exercise" }),
+      ).getByRole("radio", { name: "Pull-up" }),
+      "a reload keeps the choice",
+    ).toBeChecked();
+    expect(
+      screen.getByRole("heading", { level: 1, name: "Pull-up" }),
+    ).toBeInTheDocument();
+  });
+
+  it("leaves a correction open on one exercise behind on another", async () => {
+    const writes = serveWorkout(workoutOf(2, true));
+    const user = userEvent.setup();
+    await renderLog(`/workouts/${workoutId}/log?exercise=${entryId}`);
+    await user.click(await screen.findByRole("button", { name: /^Set 1/ }));
+    await user.click(
+      within(screen.getByRole("radiogroup", { name: "Exercise" })).getByRole(
+        "radio",
+        { name: "Bar dip" },
+      ),
+    );
+    await user.click(
+      await screen.findByRole("button", {
+        name: `Log set 1 · ${dip.next_target.per_set[0]} reps`,
+      }),
+    );
+    await waitFor(() => expect(writes).toHaveLength(1));
+    expect(
+      writes[0]!.path,
+      "a new set, not Pull-up's set 1 moved to Bar dip",
+    ).not.toBe(`sets/${loggedSet(entryId, 0, 0).id}`);
+    expect(writes[0]!.body).toMatchObject({
+      workout_exercise_id: dipEntryId,
+      position: 0,
+    });
+  });
+
+  it("finishes a workout of two exercises with Finish workout", async () => {
+    const patches: Patch[] = [];
+    const workout = workoutOf(next.per_set.length, true);
+    workout.exercises[1]!.sets = dip.next_target.per_set.map((reps, i) =>
+      loggedSet(dipEntryId, i, reps),
+    );
+    const writes = serveWorkout(workout, patches);
+    const user = userEvent.setup();
+    const { router } = await renderLog();
+    expect(screen.queryByRole("button", { name: "Finish bar dip" })).toBeNull();
+    await user.click(
+      await screen.findByRole("button", { name: "Finish workout" }),
+    );
+    await waitFor(() => expect(router.currentRoute.value.name).toBe("workout"));
+    expect(patches, "one PATCH ends the whole workout").toEqual([
+      { id: workoutId, body: { ended_at: "2026-12-13T08:24:10.000Z" } },
+    ]);
+    expect(writes, "nothing else is written").toEqual([]);
+  });
+
+  it("keeps a set of another exercise that syncs while it is not shown", async () => {
+    const writes = serveWorkout(workoutOf(2, true));
+    const user = userEvent.setup();
+    const { queryClient } = await renderLog(
+      `/workouts/${workoutId}/log?exercise=${entryId}`,
+    );
+    const log3 = await screen.findByRole("button", {
+      name: `Log set 3 · ${next.per_set[2]} reps`,
+    });
+    goOffline();
+    await user.click(log3);
+    const choice = screen.getByRole("radiogroup", { name: "Exercise" });
+    await user.click(within(choice).getByRole("radio", { name: "Bar dip" }));
+    await screen.findByRole("heading", { level: 1, name: "Bar dip" });
+
+    // Back online, the workout refetches before the server has Pull-up's set 3.
+    let answer = () => {};
+    const held = new Promise<void>((resolve) => (answer = resolve));
+    server.use(
+      http.put("*/api/v1/sets/:id", async () => {
+        await held;
+      }),
+    );
+    goOnline();
+    await queryClient.refetchQueries({ queryKey: ["workouts"] });
+    answer();
+    await waitFor(() => expect(writes).toHaveLength(1));
+    await user.click(within(choice).getByRole("radio", { name: "Pull-up" }));
+    await waitFor(() =>
+      expect(
+        rows()[2],
+        "set 3 synced while Bar dip was shown, and Pull-up still has it",
+      ).toHaveTextContent(/^Set 3\d+repsSaved$/),
+    );
+  });
+
+  it("adds an exercise offline and sends it before its sets", async () => {
+    const writes = serveWorkout(workoutOf(next.per_set.length, false));
+    const user = userEvent.setup();
+    const { queryClient } = await renderLog();
+    await screen.findByRole("button", { name: "Finish pull-up" });
+    goOffline();
+    await user.click(screen.getByRole("button", { name: "Add exercise" }));
+    await user.click(
+      within(
+        await screen.findByRole("dialog", { name: "Choose an exercise" }),
+      ).getByRole("button", { name: "Bar dip" }),
+    );
+    await user.click(
+      await screen.findByRole("button", {
+        name: `Log set 1 · ${dip.next_target.per_set[0]} reps`,
+      }),
+    );
+    expect(rows()[0]).toHaveTextContent(/^Set 1\d+repsWaiting to sync$/);
+    expect(writes, "nothing leaves while offline").toEqual([]);
+
+    // Back online, the workout refetches before the server has the workout exercise.
+    let answer = () => {};
+    const held = new Promise<void>((resolve) => (answer = resolve));
+    server.use(
+      http.put("*/api/v1/workout-exercises/:id", async () => {
+        await held;
+      }),
+    );
+    goOnline();
+    await queryClient.refetchQueries({ queryKey: ["workouts"] });
+    expect(
+      screen.getByRole("heading", { level: 1, name: "Bar dip" }),
+      "a workout exercise still in the outbox stays on screen",
+    ).toBeInTheDocument();
+    // The workout's refetch after the exercise is sent answers only once the test lets it.
+    let reply = () => {};
+    const replied = new Promise<void>((resolve) => (reply = resolve));
+    server.use(
+      http.get("*/api/v1/workouts/:id", async () => {
+        await replied;
+      }),
+    );
+    answer();
+    await waitFor(() => expect(writes.length).toBeGreaterThanOrEqual(1));
+    expect(
+      screen.getByRole("heading", { level: 1, name: "Bar dip" }),
+      "sent, it stays under its name until the server's copy arrives",
+    ).toBeInTheDocument();
+    reply();
+    await waitFor(() =>
+      expect(rows()[0]).toHaveTextContent(/^Set 1\d+repsSaved$/),
+    );
+    expect(
+      writes.map((w) => [w.path.split("/")[0], w.status]),
+      "the workout exercise first, then its set, each once",
+    ).toEqual([
+      ["workout-exercises", 201],
+      ["sets", 201],
+    ]);
+    expect(
+      screen.getByRole("heading", { level: 1, name: "Bar dip" }),
+    ).toBeInTheDocument();
   });
 });

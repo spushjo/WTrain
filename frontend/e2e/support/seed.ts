@@ -41,6 +41,10 @@ export const nextSession: {
   last_value: number;
   per_set: number[];
 } = reference.analytics.next_session;
+// NS-2's target for one fixture exercise as of then, by its key: what its prefill plans.
+export function nextTarget(key: string): { total: number; per_set: number[] } {
+  return reference.analytics.exercises[key].next_target;
+}
 
 // Logs the browser in as the owner and writes the fixture through the API as the app would:
 // the profile zone, POST each exercise, then the PUTs of every workout, workout exercise and set.

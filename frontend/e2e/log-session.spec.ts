@@ -1,6 +1,6 @@
 import { expect, type Request, test } from "@playwright/test";
 import { checkA11y } from "./support/axe";
-import { nextSession, seedHistory } from "./support/seed";
+import { nextSession, nextTarget, seedHistory } from "./support/seed";
 import { serveFreshBinary } from "./support/server";
 import { completeSetup } from "./support/setup";
 
@@ -161,4 +161,135 @@ test("logs the suggested session and sees the summary", async ({
     "the summary: 40 reps after 39, and 40 beats the best",
   ).toHaveText([/^Pull-up\s*40 reps, \+1 vs last time\s*New best$/]);
   await checkA11y(page);
+});
+
+// F-020: Bar dip added after Pull-up's plan; one workout, one summary and one History row.
+test.describe("several exercises", () => {
+  // Its own binary: the journey above already trained Pull-up today. Each row of a set
+  // logged with added load also names it, as the fixture's Bar dip carries 5 kg.
+  const fresh = serveFreshBinary();
+
+  test("two exercises make one workout", async ({ page, request }) => {
+    const owner = await completeSetup(request, fresh().owner);
+    await seedHistory(page, owner);
+    const entryPuts: Request[] = [];
+    const patches: Request[] = [];
+    page.on("request", (r) => {
+      if (
+        r.method() === "PUT" &&
+        r.url().includes("/api/v1/workout-exercises/")
+      )
+        entryPuts.push(r);
+      if (r.method() === "PATCH") patches.push(r);
+    });
+    const dip = nextTarget("bar-dip");
+    const sets = page.getByRole("list", { name: "Sets" });
+    const logPlan = async (plan: number[]) => {
+      for (const [i, reps] of plan.entries()) {
+        await page
+          .getByRole("button", { name: `Log set ${i + 1} · ${reps} reps` })
+          .click();
+        await expect(sets.getByRole("listitem").nth(i)).toHaveText(
+          new RegExp(`Set ${i + 1}\\s*${reps}\\s*reps.*Saved`),
+        );
+      }
+    };
+
+    await page.goto("./");
+    await page
+      .getByRole("region", { name: "Next: Pull-up" })
+      .getByRole("button", { name: "Start pull-up" })
+      .click();
+    await expect(
+      page.getByRole("heading", { level: 1, name: "Pull-up" }),
+    ).toBeVisible();
+    const workoutId = /workouts\/([^/?]+)\/log/.exec(page.url())![1];
+    await logPlan(nextSession.per_set);
+    await expect(
+      page.getByRole("button"),
+      "the plan is logged: finish, one more set, or the next exercise",
+    ).toContainText(["Finish pull-up", "Add another set", "Add exercise"]);
+
+    await page.getByRole("button", { name: "Add exercise" }).click();
+    const picker = page.getByRole("dialog", { name: "Choose an exercise" });
+    await expect(
+      picker.getByRole("button", { name: "Pull-up", exact: true }),
+      "Pull-up is in the workout already",
+    ).toHaveCount(0);
+    await picker.getByRole("button", { name: "Bar dip" }).click();
+    await expect(
+      page.getByRole("heading", { level: 1, name: "Bar dip" }),
+    ).toBeVisible();
+    expect(
+      entryPuts.map((r) => r.postDataJSON()),
+      "Start put Pull-up at 0; Bar dip joins the same workout at 1",
+    ).toEqual([
+      { workout_id: workoutId, exercise_id: expect.any(String), position: 0 },
+      { workout_id: workoutId, exercise_id: expect.any(String), position: 1 },
+    ]);
+    expect((await entryPuts[1]!.response())!.status()).toBe(201);
+    await expect(
+      sets.getByRole("listitem"),
+      "Bar dip's own plan from its next_target, its load on the set now",
+    ).toHaveText(
+      dip.per_set.map(
+        (n, i) =>
+          new RegExp(`^Set ${i + 1}\\s*${n}\\s*reps${i ? "$" : ".*Now$"}`),
+      ),
+    );
+    const choice = page.getByRole("radiogroup", { name: "Exercise" });
+    await expect(choice.getByRole("radio")).toHaveText(["Pull-up", "Bar dip"]);
+    await expect(choice.getByRole("radio", { name: "Bar dip" })).toBeChecked();
+    await checkA11y(page);
+
+    await choice.getByRole("radio", { name: "Pull-up" }).click();
+    await expect(
+      page.getByRole("heading", { level: 1, name: "Pull-up" }),
+    ).toBeVisible();
+    await page.reload();
+    await expect(
+      choice.getByRole("radio", { name: "Pull-up" }),
+      "a reload keeps the exercise chosen",
+    ).toBeChecked();
+    await expect(sets.getByRole("listitem")).toHaveText(
+      nextSession.per_set.map(
+        (n, i) => new RegExp(`^Set ${i + 1}\\s*${n}\\s*reps\\s*Saved$`),
+      ),
+    );
+    await choice.getByRole("radio", { name: "Bar dip" }).click();
+    await logPlan(dip.per_set);
+    await checkA11y(page);
+    await page.getByRole("button", { name: "Finish workout" }).click();
+
+    await expect(
+      page.getByRole("list", { name: "Bar dip sets" }).getByRole("listitem"),
+      "the Workout screen holds both exercises",
+    ).toHaveCount(dip.per_set.length);
+    await expect(
+      page.getByRole("list", { name: "Pull-up sets" }).getByRole("listitem"),
+    ).toHaveCount(nextSession.per_set.length);
+    expect(patches, "Finish workout sends one PATCH").toHaveLength(1);
+    expect(Object.keys(patches[0]!.postDataJSON())).toEqual(["ended_at"]);
+    // M-10 against the fixture: Pull-up 40 after 39 beats its best; Bar dip 50 after 49 does not (51).
+    await expect(
+      page
+        .getByRole("region", { name: "Compared with last time" })
+        .getByRole("listitem"),
+    ).toHaveText([
+      new RegExp(
+        `^Pull-up\\s*${nextSession.total} reps, \\+1 vs last time\\s*New best$`,
+      ),
+      new RegExp(`^Bar dip\\s*${dip.total} reps, \\+1 vs last time$`),
+    ]);
+    await checkA11y(page);
+
+    await page.goto("./history");
+    const today = page
+      .getByRole("main")
+      .getByRole("listitem")
+      .filter({ has: page.getByRole("link", { name: "Sunday, December 13" }) });
+    await expect(today, "one row for the day").toHaveCount(1);
+    await expect(today).toContainText(`Pull-up · ${nextSession.total} reps`);
+    await expect(today).toContainText(`Bar dip · ${dip.total} reps`);
+  });
 });
