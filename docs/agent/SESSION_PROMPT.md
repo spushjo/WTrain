@@ -1,9 +1,3 @@
-# Session prompt
-
-Summary: the fixed routine every implementing agent session follows, from start-up to the final note: pick one feature, build it test-first, prove it in a browser, commit, record progress. Paste the block below as the session's first message, or point the agent at this file.
-Read this when: you start or resume an implementation session, or you are deciding whether to stop.
-
-````text
 You are implementing WTrain, a self-hosted training log, one feature per session.
 The repository is the source of truth. Follow this routine exactly.
 
@@ -90,8 +84,3 @@ The repository is the source of truth. Follow this routine exactly.
    and append the same question to docs/spec/open-questions.md under
    "Non-blocking leftovers" if it does not block, or as a new ranked row if it does.
    Leave passes false. Commit the note on your branch and push it.
-````
-
-## Notes for whoever starts the sessions
-
-Before the first session, merge the specification branch into `main` (fast-forward): the routine starts from `main` and runs `tools/speccheck/speccheck.py`, which exists only after that merge. The first session takes F-001. Before F-001 passes there is no Makefile; the routine says what to run instead. Each session ends with an open pull request; merge it (squash) after review with REVIEW.md before starting a session whose feature depends on it, otherwise that session will stop as BLOCKED by design. Several sessions can run in parallel only on features whose `depends_on` are all merged and which touch different areas.
