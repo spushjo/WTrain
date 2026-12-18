@@ -24,11 +24,12 @@ type Target struct {
 	Reason Reason
 }
 
-// Ranked is one trained, active exercise in NS-1's order.
+// Ranked is one trained, active exercise in NS-1's order, with its latest session that has a value.
 type Ranked struct {
 	Exercise    Exercise
 	DaysSince   int
-	startedAtMS int64 // of the latest session with a value, NS-1's first tie-break
+	Last        Point
+	startedAtMS int64 // of Last, NS-1's first tie-break
 }
 
 // Suggestion is NS-1 and NS-2 together: the exercise to train next and its target.
@@ -50,7 +51,7 @@ func NextSession(h History, asOf Date) (Suggestion, bool) {
 	}
 	first := ranking[0]
 	points, _ := Points(h.Sessions[first.Exercise.ID])
-	s.Exercise, s.DaysSinceLast, s.LastValue = first.Exercise, first.DaysSince, points[len(points)-1].Value
+	s.Exercise, s.DaysSinceLast, s.LastValue = first.Exercise, first.DaysSince, first.Last.Value
 	s.Target, _ = NextTarget(first.Exercise, points, first.DaysSince)
 	return s, true
 }
@@ -67,7 +68,10 @@ func PickNextExercise(h History, asOf Date) (ranking []Ranked, notTrainedYet []E
 			notTrainedYet = append(notTrainedYet, e)
 			continue
 		}
-		ranking = append(ranking, Ranked{Exercise: e, DaysSince: asOf.Sub(latest.LocalDate), startedAtMS: latest.StartedAtMS})
+		ranking = append(ranking, Ranked{
+			Exercise: e, DaysSince: asOf.Sub(latest.LocalDate), startedAtMS: latest.StartedAtMS,
+			Last: Point{WorkoutID: latest.WorkoutID, LocalDate: latest.LocalDate, Value: latest.Value},
+		})
 	}
 	slices.SortFunc(ranking, func(a, b Ranked) int {
 		return cmp.Or(cmp.Compare(b.DaysSince, a.DaysSince), cmp.Compare(a.startedAtMS, b.startedAtMS), cmp.Compare(a.Exercise.NameKey, b.Exercise.NameKey))

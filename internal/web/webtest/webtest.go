@@ -4,6 +4,7 @@ package webtest
 import (
 	"context"
 	"encoding/json"
+	"fmt"
 	"net/http"
 	"net/http/httptest"
 	"strings"
@@ -14,12 +15,16 @@ import (
 
 	"gorm.io/gorm"
 
+	"github.com/spushjo/wtrain/internal/analytics"
 	"github.com/spushjo/wtrain/internal/database/dbtest"
+	"github.com/spushjo/wtrain/internal/database/model"
+	"github.com/spushjo/wtrain/internal/service/analyticssvc"
 	"github.com/spushjo/wtrain/internal/service/authsvc"
 	"github.com/spushjo/wtrain/internal/service/exercisesvc"
 	"github.com/spushjo/wtrain/internal/service/profilesvc"
 	"github.com/spushjo/wtrain/internal/service/tokensvc"
 	"github.com/spushjo/wtrain/internal/service/workoutsvc"
+	"github.com/spushjo/wtrain/internal/uuidv7"
 	"github.com/spushjo/wtrain/internal/web"
 	"github.com/spushjo/wtrain/internal/web/middleware"
 )
@@ -75,6 +80,7 @@ func New(t *testing.T, configure ...func(*web.Options)) *Server {
 		Tokens:        tokensvc.New(db, clock.Now),
 		Exercises:     exercisesvc.New(db, clock.Now),
 		Workouts:      workoutsvc.New(db, clock.Now),
+		Analytics:     analyticssvc.New(db, clock.Now),
 		Throttle:      middleware.NewLoginThrottle(clock.Now),
 		CookieSecure:  "auto",
 	}
@@ -193,4 +199,54 @@ func (s *Server) Token(t *testing.T, cookie *http.Cookie, csrf, name string, sco
 func (s *Server) Bearer(token string, req *http.Request) *httptest.ResponseRecorder {
 	req.Header.Set("Authorization", "Bearer "+token)
 	return s.Do(req)
+}
+
+// StoreSynthetic writes n synthetic workouts of the owner straight into the database, as replaying them
+// through the API would take minutes; it returns the id of a bilateral reps exercise.
+func (s *Server) StoreSynthetic(t *testing.T, owner string, n int) string {
+	t.Helper()
+	exercises, workouts := analytics.SyntheticHistory(n)
+	ids := map[string]string{}
+	var rows []model.Exercise
+	for i, e := range exercises {
+		ids[e.ID] = uuidv7.New()
+		rows = append(rows, model.Exercise{
+			ID: ids[e.ID], UserID: owner, Name: fmt.Sprintf("Exercise %02d", i), NameKey: e.NameKey,
+			Laterality: string(e.Laterality), Measure: string(e.Measure), LoadMode: "bodyweight", DefaultSets: 5, DefaultRestS: 120,
+		})
+	}
+	var ws []model.Workout
+	var entries []model.WorkoutExercise
+	var sets []model.SetEntry
+	for _, w := range workouts {
+		wid := uuidv7.New()
+		ws = append(ws, model.Workout{ID: wid, UserID: owner, StartedAtMs: w.StartedAtMS, TimeZone: w.TimeZone})
+		for _, we := range w.Exercises {
+			eid := uuidv7.New()
+			entries = append(entries, model.WorkoutExercise{ID: eid, UserID: owner, WorkoutID: wid, ExerciseID: ids[we.ExerciseID], Position: we.Position})
+			for pos, set := range we.Sets {
+				row := model.SetEntry{
+					ID: uuidv7.New(), UserID: owner, WorkoutExerciseID: eid, Position: pos, Kind: string(set.Kind),
+					DurationMs: set.DurationMS, LoadG: set.LoadG, Side: string(set.Side),
+				}
+				if set.Reps != nil {
+					row.Reps = new(int(*set.Reps))
+				}
+				sets = append(sets, row)
+			}
+		}
+	}
+	err := s.DB.Transaction(func(tx *gorm.DB) error {
+		for _, batch := range []any{&rows, &ws, &entries, &sets} {
+			if err := tx.CreateInBatches(batch, 500).Error; err != nil {
+				return err
+			}
+		}
+		return nil
+	})
+	if err != nil {
+		t.Fatalf("store %d synthetic workouts: %v", n, err)
+	}
+	t.Logf("stored %d workouts, %d workout exercises and %d sets", len(ws), len(entries), len(sets))
+	return ids[exercises[0].ID]
 }

@@ -56,7 +56,7 @@ Every metric has a target and a measurement that runs as code, either a test in 
 | Logging effort | One tap to log a prefilled set; at most three taps to change the count and log | e2e `log-session.spec.ts` counts the interactions (F-017) |
 | Logging latency | `PUT /api/v1/sets/{id}` under 50 ms at p95 on the CI runner with the 5 000-workout fixture | `TestPutSetLatency` in `make test-go` (07-testing-strategy.md, "Performance checks"; F-017) |
 | No lost sets | 0 sets lost across an offline session and reconnect, and 0 duplicates after repeated replays | e2e `log-offline.spec.ts` and Vitest outbox tests (F-031) |
-| Dashboard speed | `GET /api/v1/analytics/dashboard` and `GET /api/v1/suggestions/next` under 200 ms each with 5 000 workouts | `TestAnalyticsLatency/dashboard` (F-041) and `TestAnalyticsLatency/suggestion` (F-044) in `make test-go` |
+| Dashboard speed | `GET /api/v1/analytics/dashboard` and `GET /api/v1/suggestions/next` under 200 ms each with 5 000 workouts | `TestAnalyticsLatency/dashboard` (F-041) and `TestAnalyticsLatency/suggestion` (F-041) in `make test-go` |
 | Correct analytics | Every metric equals `reference.json` for every exercise | Golden tests in `internal/analytics` (F-040) and `make reference-check` |
 | Accessibility | 0 axe violations on every screen and story | Storybook a11y tests and e2e axe checks (F-005, every UI feature) |
 | Install | From running `install.sh` as root to a healthy service and a working login in under 120 s on a fresh Debian container | `make install-test`, nightly and on installer changes (F-051) |

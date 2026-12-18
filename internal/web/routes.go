@@ -193,5 +193,23 @@ func Routes(o Options) []Route {
 			Handler: controller.DeleteSet(o.Workouts),
 			Summary: "Remove a logged set",
 		},
+		{
+			Method: http.MethodGet, Path: "/api/v1/analytics/dashboard", Scope: ScopeRead,
+			Handler:  controller.Dashboard(o.Analytics),
+			Response: apitypes.Dashboard{},
+			Summary:  "The next session, insight cards, days since, consistency and weekly workouts as of an instant",
+		},
+		{
+			Method: http.MethodGet, Path: "/api/v1/analytics/exercises/{id}", Scope: ScopeRead,
+			Handler:  controller.ExerciseAnalytics(o.Analytics),
+			Response: apitypes.ExerciseAnalytics{},
+			Summary:  "One exercise's sessions, records, trend, plateau, gaps, weekly volume and next target as of an instant",
+		},
+		{
+			Method: http.MethodGet, Path: "/api/v1/suggestions/next", Scope: ScopeRead,
+			Handler:  controller.Suggestion(o.Analytics),
+			Response: apitypes.NextSuggestion{},
+			Summary:  "The exercise to train next and its target as of an instant, or null while nothing is trained",
+		},
 	}
 }

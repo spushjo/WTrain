@@ -12,6 +12,90 @@
     }
   ],
   "paths": {
+    "/api/v1/analytics/dashboard": {
+      "get": {
+        "summary": "The next session, insight cards, days since, consistency and weekly workouts as of an instant",
+        "security": [
+          {
+            "session": []
+          },
+          {
+            "bearer": [
+              "read"
+            ]
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Dashboard"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error envelope",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/analytics/exercises/{id}": {
+      "get": {
+        "summary": "One exercise's sessions, records, trend, plateau, gaps, weekly volume and next target as of an instant",
+        "security": [
+          {
+            "session": []
+          },
+          {
+            "bearer": [
+              "read"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExerciseAnalytics"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error envelope",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/auth/login": {
       "post": {
         "summary": "Log in and start a browser session",
@@ -640,6 +724,43 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/SetEntry"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error envelope",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/suggestions/next": {
+      "get": {
+        "summary": "The exercise to train next and its target as of an instant, or null while nothing is trained",
+        "security": [
+          {
+            "session": []
+          },
+          {
+            "bearer": [
+              "read"
+            ]
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NextSuggestion"
                 }
               }
             }
@@ -1347,6 +1468,63 @@
           "new_password"
         ]
       },
+      "ConsistencySummary": {
+        "type": "object",
+        "properties": {
+          "last4_per_week": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "examples": [
+              1.5
+            ]
+          },
+          "longest_gap_days": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "examples": [
+              17
+            ]
+          },
+          "longest_gap_from": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "examples": [
+              "2026-11-13"
+            ]
+          },
+          "longest_gap_to": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "examples": [
+              "2026-11-30"
+            ]
+          },
+          "prev4_per_week": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "examples": [
+              3
+            ]
+          }
+        },
+        "required": [
+          "last4_per_week",
+          "prev4_per_week",
+          "longest_gap_days",
+          "longest_gap_from",
+          "longest_gap_to"
+        ]
+      },
       "CreateTokenRequest": {
         "type": "object",
         "properties": {
@@ -1396,6 +1574,109 @@
         "required": [
           "api_token",
           "token"
+        ]
+      },
+      "Dashboard": {
+        "type": "object",
+        "properties": {
+          "as_of": {
+            "type": "string",
+            "examples": [
+              "2026-12-13T09:00:00.000Z"
+            ]
+          },
+          "consistency": {
+            "$ref": "#/components/schemas/ConsistencySummary"
+          },
+          "days_since": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DaysSince"
+            }
+          },
+          "first_run": {
+            "$ref": "#/components/schemas/FirstRun"
+          },
+          "insights": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Insight"
+            }
+          },
+          "local_date": {
+            "type": "string",
+            "examples": [
+              "2026-12-13"
+            ]
+          },
+          "next_session": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/NextSession"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "weekly": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WeekWorkouts"
+            }
+          }
+        },
+        "required": [
+          "as_of",
+          "local_date",
+          "next_session",
+          "insights",
+          "days_since",
+          "consistency",
+          "weekly",
+          "first_run"
+        ]
+      },
+      "DaysSince": {
+        "type": "object",
+        "properties": {
+          "days": {
+            "type": "integer",
+            "examples": [
+              9
+            ]
+          },
+          "exercise_id": {
+            "type": "string",
+            "examples": [
+              "019a0f3f-0000-7000-8000-000000000001"
+            ]
+          },
+          "last_local_date": {
+            "type": "string",
+            "examples": [
+              "2026-12-04"
+            ]
+          },
+          "last_value": {
+            "type": "integer",
+            "examples": [
+              39
+            ]
+          },
+          "name": {
+            "type": "string",
+            "examples": [
+              "Pull-up"
+            ]
+          }
+        },
+        "required": [
+          "exercise_id",
+          "name",
+          "days",
+          "last_local_date",
+          "last_value"
         ]
       },
       "ErrorBody": {
@@ -1545,6 +1826,75 @@
           "updated_at"
         ]
       },
+      "ExerciseAnalytics": {
+        "type": "object",
+        "properties": {
+          "days_since": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "examples": [
+              9
+            ]
+          },
+          "exercise": {
+            "$ref": "#/components/schemas/Exercise"
+          },
+          "gaps": {
+            "$ref": "#/components/schemas/ExerciseGaps"
+          },
+          "next_target": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/NextSession"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "plateau": {
+            "$ref": "#/components/schemas/PlateauNow"
+          },
+          "prs": {
+            "$ref": "#/components/schemas/PersonalRecords"
+          },
+          "series": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SeriesPoint"
+            }
+          },
+          "skipped_sessions": {
+            "type": "integer",
+            "examples": [
+              0
+            ]
+          },
+          "trend": {
+            "$ref": "#/components/schemas/Trend"
+          },
+          "weekly": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ExerciseWeek"
+            }
+          }
+        },
+        "required": [
+          "exercise",
+          "series",
+          "skipped_sessions",
+          "prs",
+          "trend",
+          "plateau",
+          "gaps",
+          "weekly",
+          "days_since",
+          "next_target"
+        ]
+      },
       "ExerciseCreate": {
         "type": "object",
         "properties": {
@@ -1592,6 +1942,38 @@
           "laterality",
           "measure",
           "load_mode"
+        ]
+      },
+      "ExerciseGaps": {
+        "type": "object",
+        "properties": {
+          "aggregate": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/GapAggregate"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "event_count": {
+            "type": "integer",
+            "examples": [
+              4
+            ]
+          },
+          "events": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GapEvent"
+            }
+          }
+        },
+        "required": [
+          "events",
+          "event_count",
+          "aggregate"
         ]
       },
       "ExerciseList": {
@@ -1678,6 +2060,48 @@
           "name"
         ]
       },
+      "ExerciseWeek": {
+        "type": "object",
+        "properties": {
+          "load_volume_g": {
+            "type": "integer",
+            "examples": [
+              50000
+            ]
+          },
+          "monday": {
+            "type": "string",
+            "examples": [
+              "2026-11-30"
+            ]
+          },
+          "reps": {
+            "type": "integer",
+            "examples": [
+              76
+            ]
+          },
+          "sets": {
+            "type": "integer",
+            "examples": [
+              10
+            ]
+          },
+          "week": {
+            "type": "string",
+            "examples": [
+              "2026-W49"
+            ]
+          }
+        },
+        "required": [
+          "week",
+          "monday",
+          "reps",
+          "sets",
+          "load_volume_g"
+        ]
+      },
       "FieldError": {
         "type": "object",
         "properties": {
@@ -1704,6 +2128,113 @@
           "field",
           "code",
           "params"
+        ]
+      },
+      "FirstRun": {
+        "type": "object",
+        "properties": {
+          "has_exercises": {
+            "type": "boolean",
+            "examples": [
+              true
+            ]
+          },
+          "has_workouts": {
+            "type": "boolean",
+            "examples": [
+              true
+            ]
+          }
+        },
+        "required": [
+          "has_exercises",
+          "has_workouts"
+        ]
+      },
+      "GapAggregate": {
+        "type": "object",
+        "properties": {
+          "median_pct_after_long_gap": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "examples": [
+              -8.7
+            ]
+          },
+          "median_pct_after_normal_gap": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "examples": [
+              4.2
+            ]
+          }
+        },
+        "required": [
+          "median_pct_after_long_gap",
+          "median_pct_after_normal_gap"
+        ]
+      },
+      "GapEvent": {
+        "type": "object",
+        "properties": {
+          "days": {
+            "type": "integer",
+            "examples": [
+              17
+            ]
+          },
+          "delta": {
+            "type": "integer",
+            "examples": [
+              -1
+            ]
+          },
+          "delta_pct": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "examples": [
+              -2.6
+            ]
+          },
+          "from": {
+            "type": "string",
+            "examples": [
+              "2026-11-13"
+            ]
+          },
+          "to": {
+            "type": "string",
+            "examples": [
+              "2026-11-30"
+            ]
+          },
+          "value_after": {
+            "type": "integer",
+            "examples": [
+              37
+            ]
+          },
+          "value_before": {
+            "type": "integer",
+            "examples": [
+              38
+            ]
+          }
+        },
+        "required": [
+          "from",
+          "to",
+          "days",
+          "value_before",
+          "value_after",
+          "delta",
+          "delta_pct"
         ]
       },
       "Health": {
@@ -1739,6 +2270,190 @@
           "version",
           "schema_version",
           "database"
+        ]
+      },
+      "Insight": {
+        "type": "object",
+        "properties": {
+          "detail_key": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "examples": [
+              "insight.long_break.detail"
+            ]
+          },
+          "headline_key": {
+            "type": "string",
+            "examples": [
+              "insight.plateau.headline"
+            ]
+          },
+          "kind": {
+            "type": "string",
+            "examples": [
+              "plateau"
+            ]
+          },
+          "link": {
+            "$ref": "#/components/schemas/InsightLink"
+          },
+          "params": {
+            "$ref": "#/components/schemas/InsightParams"
+          },
+          "priority": {
+            "type": "integer",
+            "examples": [
+              4
+            ]
+          }
+        },
+        "required": [
+          "kind",
+          "priority",
+          "headline_key",
+          "detail_key",
+          "params",
+          "link"
+        ]
+      },
+      "InsightLink": {
+        "type": "object",
+        "properties": {
+          "params": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "route": {
+            "type": "string",
+            "examples": [
+              "exercise"
+            ]
+          }
+        },
+        "required": [
+          "route",
+          "params"
+        ]
+      },
+      "InsightParams": {
+        "type": "object",
+        "properties": {
+          "count": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "examples": [
+              3
+            ]
+          },
+          "days": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "examples": [
+              15
+            ]
+          },
+          "exercise": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "examples": [
+              "Bar dip"
+            ]
+          },
+          "exercise_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "examples": [
+              "019a0f3f-0000-7000-8000-000000000002"
+            ]
+          },
+          "items": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/RecentBest"
+            }
+          },
+          "last4_per_week": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "examples": [
+              1.5
+            ]
+          },
+          "last_value": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "examples": [
+              49
+            ]
+          },
+          "longest_gap_days": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "examples": [
+              17
+            ]
+          },
+          "longest_gap_from": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "examples": [
+              "2026-11-13"
+            ]
+          },
+          "longest_gap_to": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "examples": [
+              "2026-11-30"
+            ]
+          },
+          "prev4_per_week": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "examples": [
+              3
+            ]
+          }
+        },
+        "required": [
+          "exercise_id",
+          "exercise",
+          "days",
+          "last_value",
+          "count",
+          "items",
+          "last4_per_week",
+          "prev4_per_week",
+          "longest_gap_days",
+          "longest_gap_from",
+          "longest_gap_to"
         ]
       },
       "LoginRequest": {
@@ -1855,6 +2570,101 @@
           "per_set",
           "reason_key",
           "not_trained_yet"
+        ]
+      },
+      "NextSuggestion": {
+        "type": "object",
+        "properties": {
+          "suggestion": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/NextSession"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "suggestion"
+        ]
+      },
+      "PREvent": {
+        "type": "object",
+        "properties": {
+          "first_session": {
+            "type": "boolean",
+            "examples": [
+              false
+            ]
+          },
+          "local_date": {
+            "type": "string",
+            "examples": [
+              "2026-12-04"
+            ]
+          },
+          "value": {
+            "type": "integer",
+            "examples": [
+              39
+            ]
+          }
+        },
+        "required": [
+          "local_date",
+          "value",
+          "first_session"
+        ]
+      },
+      "PersonalRecords": {
+        "type": "object",
+        "properties": {
+          "current": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/PREvent"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "events": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PREvent"
+            }
+          }
+        },
+        "required": [
+          "events",
+          "current"
+        ]
+      },
+      "PlateauNow": {
+        "type": "object",
+        "properties": {
+          "since_local_date": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "examples": [
+              "2026-11-06"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "examples": [
+              "plateau"
+            ]
+          }
+        },
+        "required": [
+          "status",
+          "since_local_date"
         ]
       },
       "Prefill": {
@@ -2080,6 +2890,76 @@
           }
         }
       },
+      "RecentBest": {
+        "type": "object",
+        "properties": {
+          "exercise": {
+            "type": "string",
+            "examples": [
+              "Pistol squat"
+            ]
+          },
+          "exercise_id": {
+            "type": "string",
+            "examples": [
+              "019a0f3f-0000-7000-8000-000000000003"
+            ]
+          },
+          "local_date": {
+            "type": "string",
+            "examples": [
+              "2026-12-09"
+            ]
+          },
+          "value": {
+            "type": "integer",
+            "examples": [
+              22
+            ]
+          }
+        },
+        "required": [
+          "exercise_id",
+          "exercise",
+          "value",
+          "local_date"
+        ]
+      },
+      "SeriesPoint": {
+        "type": "object",
+        "properties": {
+          "is_pr": {
+            "type": "boolean",
+            "examples": [
+              true
+            ]
+          },
+          "local_date": {
+            "type": "string",
+            "examples": [
+              "2026-12-04"
+            ]
+          },
+          "value": {
+            "type": "integer",
+            "examples": [
+              39
+            ]
+          },
+          "workout_id": {
+            "type": "string",
+            "examples": [
+              "019a0f40-0000-7000-8000-000000000001"
+            ]
+          }
+        },
+        "required": [
+          "workout_id",
+          "local_date",
+          "value",
+          "is_pr"
+        ]
+      },
       "SetEntry": {
         "type": "object",
         "properties": {
@@ -2269,6 +3149,116 @@
           "side",
           "rir",
           "completed_at"
+        ]
+      },
+      "Trend": {
+        "type": "object",
+        "properties": {
+          "p25_per_week": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "examples": [
+              0.714
+            ]
+          },
+          "p75_per_week": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "examples": [
+              1.4
+            ]
+          },
+          "relative_pct_per_week": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "examples": [
+              3.29
+            ]
+          },
+          "reliability": {
+            "type": "string",
+            "examples": [
+              "established"
+            ]
+          },
+          "sessions": {
+            "type": "integer",
+            "examples": [
+              13
+            ]
+          },
+          "shown": {
+            "type": "boolean",
+            "examples": [
+              true
+            ]
+          },
+          "slope_per_week": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "examples": [
+              1.151
+            ]
+          },
+          "span_days": {
+            "type": "integer",
+            "examples": [
+              67
+            ]
+          }
+        },
+        "required": [
+          "shown",
+          "reliability",
+          "sessions",
+          "span_days",
+          "slope_per_week",
+          "p25_per_week",
+          "p75_per_week",
+          "relative_pct_per_week"
+        ]
+      },
+      "WeekWorkouts": {
+        "type": "object",
+        "properties": {
+          "complete": {
+            "type": "boolean",
+            "examples": [
+              false
+            ]
+          },
+          "monday": {
+            "type": "string",
+            "examples": [
+              "2026-12-07"
+            ]
+          },
+          "week": {
+            "type": "string",
+            "examples": [
+              "2026-W50"
+            ]
+          },
+          "workouts": {
+            "type": "integer",
+            "examples": [
+              3
+            ]
+          }
+        },
+        "required": [
+          "week",
+          "monday",
+          "workouts",
+          "complete"
         ]
       },
       "Workout": {

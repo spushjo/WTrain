@@ -81,7 +81,7 @@ func Consistency(weeks []Week, workouts []WorkoutDay, asOf Date) ConsistencyResu
 	var r ConsistencyResult
 	var complete []Week
 	for _, w := range weeks {
-		if w.Monday.AddDays(7).Sub(asOf) <= 0 {
+		if w.Complete(asOf) {
 			complete = append(complete, w)
 			if w.Workouts == 0 {
 				r.WeeksWithZeroWorkouts = append(r.WeeksWithZeroWorkouts, w.Monday)
