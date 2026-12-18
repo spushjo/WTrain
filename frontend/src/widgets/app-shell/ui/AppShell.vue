@@ -3,9 +3,11 @@ import { computed, nextTick, onUnmounted, useTemplateRef } from "vue";
 import { useI18n } from "vue-i18n";
 import { START_LOCATION, useRoute, useRouter } from "vue-router";
 import { useTheme } from "@/features/switch-theme";
+import { useOutbox } from "@/shared/api";
 import { useAnnouncer } from "@/shared/lib";
 import { VisuallyHidden } from "@/shared/ui";
 import { sectionOf } from "../model/sections";
+import ConnectionBanner from "./ConnectionBanner.vue";
 import NavBar from "./NavBar.vue";
 
 const { t } = useI18n();
@@ -14,6 +16,7 @@ const router = useRouter();
 const main = useTemplateRef<HTMLElement>("main");
 const { message, announce } = useAnnouncer();
 const section = computed(() => sectionOf(route.name));
+const outbox = useOutbox();
 useTheme();
 
 // The first load leaves focus at the top, where "Skip to content" is (05, "Accessibility").
@@ -42,6 +45,7 @@ onUnmounted(stopFollowing);
       class="app-shell__main"
       :class="{ 'app-shell__main--focused': route.meta.focused }"
     >
+      <ConnectionBanner :status="outbox.status" />
       <RouterView />
     </main>
     <VisuallyHidden aria-live="polite">{{ message }}</VisuallyHidden>

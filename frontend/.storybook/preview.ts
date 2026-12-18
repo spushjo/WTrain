@@ -1,5 +1,6 @@
 import { type Preview, setup } from "@storybook/vue3-vite";
 import { QueryClient, VueQueryPlugin } from "@tanstack/vue-query";
+import { createPinia } from "pinia";
 import { createMemoryHistory, createRouter } from "vue-router";
 import { i18n } from "../src/shared/i18n";
 import "../src/app/styles/index.css";
@@ -14,6 +15,7 @@ const routes = ["today", "history", "exercises", "settings"].map((name) => ({
 // Feature components take their copy from the shared catalogue, as in the app.
 setup((app) => {
   app.use(i18n);
+  app.use(createPinia());
   app.use(createRouter({ history: createMemoryHistory(), routes }));
   app.use(VueQueryPlugin, { queryClient: new QueryClient() });
 });
