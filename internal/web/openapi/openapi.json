@@ -1247,6 +1247,53 @@
         }
       }
     },
+    "/api/v1/workouts/{id}/summary": {
+      "get": {
+        "summary": "Each exercise of a workout against its session before: value, change, previous best and new best",
+        "security": [
+          {
+            "session": []
+          },
+          {
+            "bearer": [
+              "read"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WorkoutSummaryReport"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error envelope",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/healthz": {
       "get": {
         "summary": "Report that the service and its database are up",
@@ -2967,6 +3014,74 @@
           "is_pr"
         ]
       },
+      "SessionVsLast": {
+        "type": "object",
+        "properties": {
+          "delta": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "examples": [
+              1
+            ]
+          },
+          "exercise_id": {
+            "type": "string",
+            "examples": [
+              "019a0f3f-0000-7000-8000-000000000001"
+            ]
+          },
+          "is_pr": {
+            "type": "boolean",
+            "examples": [
+              true
+            ]
+          },
+          "name": {
+            "type": "string",
+            "examples": [
+              "Pull-up"
+            ]
+          },
+          "previous_best": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "examples": [
+              39
+            ]
+          },
+          "previous_value": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "examples": [
+              39
+            ]
+          },
+          "value": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "examples": [
+              40
+            ]
+          }
+        },
+        "required": [
+          "exercise_id",
+          "name",
+          "value",
+          "previous_value",
+          "delta",
+          "previous_best",
+          "is_pr"
+        ]
+      },
       "SetEntry": {
         "type": "object",
         "properties": {
@@ -3536,6 +3651,27 @@
         "required": [
           "started_at",
           "time_zone"
+        ]
+      },
+      "WorkoutSummaryReport": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SessionVsLast"
+            }
+          },
+          "workout_id": {
+            "type": "string",
+            "examples": [
+              "019a0f40-0000-7000-8000-000000000001"
+            ]
+          }
+        },
+        "required": [
+          "workout_id",
+          "items"
         ]
       }
     },

@@ -148,6 +148,11 @@ func TestUserScoping(t *testing.T) {
 		svc := analyticssvc.New(db, now)
 		_, err = svc.Exercise(ctx, other, pullUp.ID, nil)
 		wantNotFound(t, err, "reading the analytics of the owner's exercise as another user")
+		_, err = svc.WorkoutSummary(ctx, other, workoutID)
+		wantNotFound(t, err, "reading the summary of the owner's workout as another user")
+		if s, err := svc.WorkoutSummary(ctx, owner, workoutID); err != nil || len(s.Items) != 1 {
+			t.Errorf("the owner's summary has %+v (err %v), want the Pull-up", s.Items, err)
+		}
 		if d, err := svc.Dashboard(ctx, other, nil); err != nil || d.HasNext || d.HasExercises || d.HasWorkouts {
 			t.Errorf("another user's dashboard has next %v, exercises %v, workouts %v (err %v), want none of the owner's", d.HasNext, d.HasExercises, d.HasWorkouts, err)
 		}

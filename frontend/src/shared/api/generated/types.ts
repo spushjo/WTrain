@@ -234,6 +234,21 @@ export interface WorkoutPatch {
   notes?: string;
 }
 
+export interface SessionVsLast {
+  exercise_id: string;
+  name: string;
+  value: number | null;
+  previous_value: number | null;
+  delta: number | null;
+  previous_best: number | null;
+  is_pr: boolean;
+}
+
+export interface WorkoutSummaryReport {
+  workout_id: string;
+  items: SessionVsLast[];
+}
+
 export interface WorkoutExercisePut {
   workout_id: string;
   exercise_id: string;

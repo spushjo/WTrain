@@ -6,7 +6,12 @@ import { useRoute } from "vue-router";
 import { exerciseAnalyticsQuery, NextTarget } from "@/entities/analytics";
 import { useStartWorkout } from "@/features/start-workout";
 import { type ExerciseAnalytics, messageKeyOf } from "@/shared/api";
-import { formatLocalShortDate, formatSigned, formatValue } from "@/shared/lib";
+import {
+  formatChange,
+  formatLocalShortDate,
+  formatSigned,
+  formatValue,
+} from "@/shared/lib";
 import {
   AppButton,
   AppPanel,
@@ -43,10 +48,7 @@ const reps = (v: number) =>
     reps: (s) => ({ value: s, unit: t("exercise_progress.reps") }),
     time: (s) => ({ value: s, unit: undefined }),
   });
-const signed = (delta: number) =>
-  timed.value
-    ? `${formatSigned(delta, 0).charAt(0)}${value(Math.abs(delta))}`
-    : formatSigned(delta, 0);
+const signed = (delta: number) => formatChange(delta, measure.value);
 
 const meta = computed(() => {
   const e = data.value?.exercise;

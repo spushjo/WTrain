@@ -29,7 +29,9 @@ import {
   PageHeader,
   TextInput,
 } from "@/shared/ui";
+import { workoutSummaryQuery } from "../api/summary";
 import { instantFromLocal, localInput, parseMass } from "../model/edit";
+import SessionSummary, { type SessionSummaryRow } from "./SessionSummary.vue";
 import WorkoutSets, { type WorkoutSetRow } from "./WorkoutSets.vue";
 
 const { t } = useI18n();
@@ -42,6 +44,30 @@ const workout = useQuery(computed(() => workoutQuery(workoutId.value)));
 const profile = useQuery(profileQuery);
 const queries = [workout, profile];
 const units = computed(() => profile.data.value?.unit_system ?? "metric");
+const summary = useQuery(computed(() => workoutSummaryQuery(workoutId.value)));
+
+// M-10 for each exercise that has a value; a timed exercise's work sets carry durations (I-07).
+const summaryRows = computed<SessionSummaryRow[]>(() => {
+  const entries = workout.data.value?.exercises ?? [];
+  return (summary.data.value?.items ?? []).flatMap((item, i) => {
+    if (item.value === null) return [];
+    const timed = entries.some(
+      (e) =>
+        e.exercise_id === item.exercise_id &&
+        e.sets.some((s) => s.duration_ms !== null),
+    );
+    return [
+      {
+        id: `${item.exercise_id}-${i}`,
+        name: item.name,
+        measure: timed ? "time" : "reps",
+        value: item.value,
+        delta: item.delta,
+        isPR: item.is_pr,
+      },
+    ];
+  });
+});
 
 // The workout's own zone dates it; the zone is named when it is not the profile's (05, "Workout").
 const title = computed(() => {
@@ -297,6 +323,19 @@ async function remove(): Promise<void> {
       <FormMessage v-if="failed" variant="error">{{
         t(messageKeyOf(failed))
       }}</FormMessage>
+      <AppPanel
+        v-if="!summary.isSuccess.value || summaryRows.length > 0"
+        :title="t('workout.summary')"
+      >
+        <AppSkeleton v-if="summary.isPending.value" />
+        <ErrorState
+          v-else-if="summary.isError.value"
+          :error="summary.error.value"
+          :busy="summary.isFetching.value"
+          @retry="summary.refetch()"
+        />
+        <SessionSummary v-else :rows="summaryRows" />
+      </AppPanel>
       <AppPanel
         v-for="entry in workout.data.value.exercises"
         :key="entry.id"

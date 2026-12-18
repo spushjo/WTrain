@@ -1,5 +1,10 @@
 package analytics
 
+import (
+	"cmp"
+	"slices"
+)
+
 // PREvent is a session whose value beat every earlier one; the first session is the baseline (M-02).
 type PREvent struct {
 	Point
@@ -49,4 +54,44 @@ func SessionVersusLast(points []Point, i int) Comparison {
 	}
 	c.IsPR = c.Value > c.PreviousBest
 	return c
+}
+
+// WorkoutComparison is M-10 for one session of a workout; Comparison is zero when the session has no value.
+type WorkoutComparison struct {
+	ExerciseID string
+	Defined    bool
+	Comparison
+}
+
+// WorkoutVersusLast is M-10 for every session of the workout, in its position order.
+func WorkoutVersusLast(h History, workoutID string) []WorkoutComparison {
+	type placed struct {
+		session Session
+		WorkoutComparison
+	}
+	var found []placed
+	for id, sessions := range h.Sessions {
+		var points []Point
+		for _, s := range sessions {
+			if s.Defined {
+				points = append(points, Point{WorkoutID: s.WorkoutID, LocalDate: s.LocalDate, Value: s.Value, WorkSets: s.WorkSets})
+			}
+			if s.WorkoutID != workoutID {
+				continue
+			}
+			p := placed{session: s, WorkoutComparison: WorkoutComparison{ExerciseID: id, Defined: s.Defined}}
+			if s.Defined {
+				p.Comparison = SessionVersusLast(points, len(points)-1)
+			}
+			found = append(found, p)
+		}
+	}
+	slices.SortFunc(found, func(a, b placed) int {
+		return cmp.Or(cmp.Compare(a.session.Position, b.session.Position), cmp.Compare(a.session.ID, b.session.ID))
+	})
+	out := make([]WorkoutComparison, len(found))
+	for i, p := range found {
+		out[i] = p.WorkoutComparison
+	}
+	return out
 }
