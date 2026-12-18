@@ -141,13 +141,13 @@ The frontend follows Feature-Sliced Design (ADR-0019). This table is the slice m
 | `app` | `main.ts`, `App.vue`; `router/` (route table, session and setup guards); `providers/` (TanStack Query, Pinia, vue-i18n); `styles/` (`index.css`, `fonts.css`, `base.css`); `sw/` (`sw.ts` the service worker, `routes.ts` what it caches, `takeover.ts` when a new release takes over, `register.ts` its registration from `main.ts`) | F-002 (F-005 styles, F-008 providers and guard, F-032 `sw/`) | |
 | `pages/login` | `ui/LoginPage.vue` with its form | F-008 | router |
 | `pages/setup` | `ui/SetupPage.vue` | F-009 | router |
-| `pages/today` | `ui/TodayPage.vue`, `SinceList`, `WeekBars`, `FirstRunChecklist`, the hero panel; `api/` dashboard and active-workout queries | F-008 placeholder, F-015, F-042 | router |
+| `pages/today` | `ui/TodayPage.vue` with the hero panel, `SinceList`, `WeekBars` (with its table view), `FirstRunChecklist`; its queries come from `entities/analytics` and `entities/workout` | F-008 placeholder, F-015, F-042 | router |
 | `pages/log` | `ui/LogPage.vue`, `SetList`, `RestTimer`, the set form (steppers, side, RIR); `model/` `prefill.ts` (set-list rows, the stepper's start value, load and side, and the load to send), `queued.ts` (the outbox's sets over the server's, F-031), `useRestTimer.ts` and its Pinia store; `api/prefill.ts` (the prefill query) | F-015 (F-016 prefill, F-017 set form, F-018 timer, F-027 timed, loaded and one-sided) | router |
 | `pages/workout` | `ui/WorkoutPage.vue` with its edit mode, `WorkoutSets`, the summary panel; `model/edit.ts` (start time in the workout's zone, bodyweight in profile units) | F-019 (F-045 summary) | router |
 | `pages/history` | `ui/HistoryPage.vue`, `WorkoutList` | F-011 placeholder, F-046 | router |
 | `pages/exercises` | `ui/ExercisesPage.vue` | F-011 placeholder, F-012 | router |
 | `pages/exercise-form` | `ui/ExerciseFormPage.vue` (new and edit) | F-012 | router |
-| `pages/exercise-progress` | `ui/ExerciseProgressPage.vue`, `ProgressChart`, `TrendNote` | F-043 | router |
+| `pages/exercise-progress` | `ui/ExerciseProgressPage.vue`, `ProgressChart`, `TrendNote` | F-042 placeholder, F-043 | router |
 | `pages/settings` | `ui/SettingsPage.vue` | F-009 (profile fields, password), F-011 (theme, language) | router |
 | `pages/security` | `ui/SecurityPage.vue`, `TokenList`; `api/` sessions and tokens queries and mutations, and the logout of this device | F-010 | router |
 | `pages/data` | `ui/DataPage.vue` | F-026 (F-050 backup download) | router |
@@ -156,15 +156,15 @@ The frontend follows Feature-Sliced Design (ADR-0019). This table is the slice m
 | `features/edit-profile` | `ui/ProfileFields.vue` (time zone, units), `TimeZoneSelect`; `lib/zones.ts` (the zone list) | F-009 | setup, settings |
 | `features/change-password` | `ui/ChangePasswordForm.vue`, `api/changePassword.ts` | F-009 | setup, settings |
 | `features/switch-theme` | `model/theme.ts` (`applyTheme` and the `wtrain.theme` copy), `model/useTheme.ts`, `ui/ThemeSwitch.vue` | F-011 | `widgets/app-shell`, settings |
-| `features/pick-exercise` | `ui/ExercisePicker.vue` (dialog sorted by days since), `model/order.ts` (`byDaysSince`, also the Today hero's choice until F-042) | F-015 | today, log |
+| `features/pick-exercise` | `ui/ExercisePicker.vue` (dialog sorted by days since), `model/order.ts` (`byDaysSince`, the picker's order) | F-015 | today, log |
 | `features/start-workout` | `model/useStartWorkout.ts` (creates the workout and its first exercise through the outbox, then opens `log`) (F-015), `ui/StartWorkoutButton.vue` (the first feature with a second page that starts a workout, I15-7) | F-015 | today, exercise-progress |
 | `entities/owner` | `api/` `meQuery` (with the `wtrain.me` copy and `forgetMe`), profile query and mutation | F-008 (F-009 profile, F-032 the `wtrain.me` copy) | `app`, pages, features |
 | `entities/exercise` | `api/` exercise queries and mutations; `lib/` laterality and measure words | F-012 | pages, features |
 | `entities/workout` | `api/` workout list, detail, active and summary queries; workout and workout-exercise writes through the outbox | F-015 (F-019, F-045, F-046 queries) | pages, features |
 | `entities/set` | `api/` set writes and deletes through the outbox | F-017 | log, workout |
-| `entities/analytics` | `api/` dashboard, exercise analytics and next-session queries (all send `as_of`); `ui/TargetSets.vue`, `InsightList.vue` | F-042 (F-043 the exercise analytics query), the first features that read F-041's endpoints (I41-8) | today, exercise-progress |
+| `entities/analytics` | `api/` dashboard (`dashboardQuery`, F-042), exercise analytics and next-session queries (all send `as_of`, none keys on it, I32-2); `ui/TargetSets.vue`, `InsightList.vue` | F-042 (F-043 the exercise analytics query), the first features that read F-041's endpoints (I41-8) | today, exercise-progress |
 | `shared/api` | `client.ts` (with `isNetworkError` and the `queryDefaults` every query client uses, F-032), `queryKeys.ts`, `outbox.ts` (`createOutbox`, no Vue) and `useOutbox.ts` (the app's one outbox in a Pinia store, and `enqueue`), `generated/` | F-006 `generated/`, F-008 `client.ts` and `queryKeys.ts`, F-015 `outbox.ts`, F-031 the durable outbox | all |
-| `shared/lib` | `basePath.ts`, `units.ts`, `format.ts`, `uuidv7.ts`, `useForm.ts`, `useOnline.ts`, `useAnnouncer.ts` | each file by the first feature that needs it: F-002 `basePath.ts`, F-007 `format.ts`, F-008 `useForm.ts`, F-011 `useAnnouncer.ts`, F-015 `uuidv7.ts`, F-019 `units.ts` (mass; F-027 adds `formatValue`, `formatMass` and `loadStep`, I19-3), F-031 `useOnline.ts` | all |
+| `shared/lib` | `basePath.ts`, `units.ts`, `format.ts`, `uuidv7.ts`, `useForm.ts`, `useOnline.ts`, `useAnnouncer.ts` | each file by the first feature that needs it: F-002 `basePath.ts`, F-007 `format.ts` (F-042 adds `formatLocalShortDate` and `formatLocalLongDate` for local dates), F-008 `useForm.ts`, F-011 `useAnnouncer.ts`, F-015 `uuidv7.ts`, F-019 `units.ts` (mass; F-027 adds `formatValue`, `formatMass` and `loadStep`, I19-3), F-031 `useOnline.ts` | all |
 | `shared/ui` | `tokens.css`, `tailwind.css`; one folder per kit component: `AppButton`, `AppPanel`, `AppBadge`, `PageHeader`, `StatValue`, `StatGrid`, `DataTable`, `NumberStepper`, `SegmentedControl`, `ActionBar`, `VisuallyHidden`, then the form, state and dialog components of 05's second table | F-005 (the rest with the feature 05 names) | all |
 | `shared/i18n` | `index.ts`, `keys.test.ts` | F-007 | all |
 
