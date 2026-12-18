@@ -37,3 +37,9 @@ export function daysSinceLocalDate(
   const today = new Intl.DateTimeFormat("en-CA", { timeZone }).format(now);
   return Math.round((Date.parse(today) - Date.parse(localDate)) / 86_400_000);
 }
+
+// A change with its sign, minus as U+2212 like 03-analytics.md's copy; zero reads "+0".
+export function formatSigned(value: number, digits: number): string {
+  const magnitude = Math.abs(value).toFixed(digits);
+  return value < 0 ? `\u2212${magnitude}` : `+${magnitude}`;
+}

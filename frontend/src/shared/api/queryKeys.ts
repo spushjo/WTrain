@@ -16,4 +16,5 @@ export const queryKeys = {
   workout: (id: string) => ["workouts", "one", id] as const,
   // Without as_of: each visit asks as of its own clock, and offline the last answer stands (I32-2).
   dashboard: ["analytics", "dashboard"] as const,
+  exerciseAnalytics: (id: string) => ["analytics", "exercise", id] as const,
 };

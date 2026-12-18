@@ -6,6 +6,7 @@ import {
   formatLocalShortDate,
   formatLongDate,
   formatShortDate,
+  formatSigned,
   formatTime,
 } from "./format";
 
@@ -61,5 +62,13 @@ describe("format", () => {
     } finally {
       process.env.TZ = machineZone;
     }
+  });
+
+  // 03-analytics.md's generated copy: "+1.2 reps a week", "typically −8.7%", a change of "+0".
+  it("signs a rate with + or a true minus, rounded as the copy writes it", () => {
+    expect(formatSigned(1.151, 1), "a rising trend").toBe("+1.2");
+    expect(formatSigned(-8.7, 1), "a fall reads with U+2212").toBe("\u22128.7");
+    expect(formatSigned(-1, 0), "a whole-number drop").toBe("\u22121");
+    expect(formatSigned(0, 0), "no change still carries a sign").toBe("+0");
   });
 });

@@ -10,6 +10,7 @@ const props = defineProps<{
   next: NextSession;
   measure: string;
   hero?: boolean;
+  label?: string;
 }>();
 const { t } = useI18n();
 
@@ -44,7 +45,7 @@ const reason = computed(() => {
   <div class="next-target">
     <StatValue
       :hero="hero"
-      :label="t('today.target_label')"
+      :label="label ?? t('today.target_label')"
       :value="target.value"
       :unit="target.unit"
       :delta="reason"

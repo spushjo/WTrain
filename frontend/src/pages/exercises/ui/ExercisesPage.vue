@@ -83,7 +83,11 @@ function history(e: Exercise): string {
         >
           <div class="exercises-page__text">
             <p class="exercises-page__name">
-              {{ e.name }}
+              <RouterLink
+                class="exercises-page__link"
+                :to="{ name: 'exercise', params: { id: e.id } }"
+                >{{ e.name }}</RouterLink
+              >
               <AppBadge v-if="e.archived">{{
                 t("exercises.archived")
               }}</AppBadge>
@@ -133,6 +137,10 @@ function history(e: Exercise): string {
 
 .exercises-page__name {
   @apply flex flex-wrap items-center gap-2 font-bold text-ink;
+}
+
+.exercises-page__link {
+  @apply inline-flex min-h-6 items-center text-ink underline-offset-4 hover:underline;
 }
 
 .exercises-page__detail {
