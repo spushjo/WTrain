@@ -1663,6 +1663,80 @@
       "passes": true
     },
     {
+      "id": "F-020",
+      "title": "Log several exercises in one workout",
+      "milestone": "M3",
+      "depends_on": [
+        "F-019",
+        "F-031"
+      ],
+      "user_story": "As the owner, I want to add the next exercise to the workout I'm in, so that one training session is one workout in my history.",
+      "acceptance": [
+        {
+          "given": "the Log screen of an active workout with Pull-up",
+          "when": "the owner presses \"Add exercise\" and picks Bar dip",
+          "then": "the client generates a UUIDv7 id and sends `PUT /api/v1/workout-exercises/{id}` into the same workout with position 1; it returns 201 and the Log screen shows Bar dip with its prefilled sets"
+        },
+        {
+          "given": "the exercise picker opened from the Log screen",
+          "when": "it lists exercises",
+          "then": "exercises already in the workout are not offered, so a workout never holds one exercise twice from this screen"
+        },
+        {
+          "given": "a workout with Pull-up and Bar dip",
+          "when": "the Log screen opens",
+          "then": "a `segmented` \"Exercise\" row lists Pull-up and Bar dip in position order with Bar dip selected, and choosing Pull-up shows its logged sets and continues at its next set; the choice is kept in the query string, so a reload keeps it"
+        },
+        {
+          "given": "a workout with one exercise and its last planned set logged",
+          "when": "the action bar shows",
+          "then": "it reads \"Finish {name}\" as before (F-019), with \"Add another set\" and \"Add exercise\" as secondary buttons"
+        },
+        {
+          "given": "a workout with two exercises and the current exercise's last planned set logged",
+          "when": "the owner presses \"Finish workout\"",
+          "then": "the client sends one `PATCH /api/v1/workouts/{id}` with `ended_at`, the Workout screen opens with both exercises and the summary compares each with last time"
+        },
+        {
+          "given": "the same journey offline",
+          "when": "the exercise is added and its sets logged",
+          "then": "the workout exercise PUT and the set PUTs wait in the outbox in order and replay when the network returns (ADR-0007)"
+        },
+        {
+          "given": "a workout logged with Pull-up then Bar dip",
+          "when": "History opens",
+          "then": "it shows one row for the day with both exercises and their totals"
+        }
+      ],
+      "tests_first": [
+        {
+          "layer": "vue-component",
+          "file": "frontend/src/pages/log/ui/LogPage.test.ts",
+          "name": "adds a second exercise to the same workout"
+        },
+        {
+          "layer": "vue-component",
+          "file": "frontend/src/pages/log/ui/LogPage.test.ts",
+          "name": "switches between the workout's exercises"
+        },
+        {
+          "layer": "e2e",
+          "file": "frontend/e2e/log-session.spec.ts",
+          "name": "two exercises make one workout"
+        }
+      ],
+      "spec_refs": [
+        "docs/spec/05-ux-and-design.md#log-session",
+        "docs/spec/05-ux-and-design.md#log-a-session-including-offline",
+        "docs/spec/04-api.md#workout-exercises",
+        "docs/spec/01-domain-model.md#workout_exercise",
+        "docs/spec/open-questions.md",
+        "docs/adr/0007-offline-outbox-and-pwa.md",
+        "docs/spec/06-architecture.md#frontend-slices"
+      ],
+      "passes": false
+    },
+    {
       "id": "F-041",
       "title": "Analytics endpoints: dashboard, exercise and next-session suggestion",
       "milestone": "M4",
@@ -2005,80 +2079,6 @@
         "docs/spec/06-architecture.md#frontend-slices"
       ],
       "passes": true
-    },
-    {
-      "id": "F-020",
-      "title": "Log several exercises in one workout",
-      "milestone": "M3",
-      "depends_on": [
-        "F-019",
-        "F-031"
-      ],
-      "user_story": "As the owner, I want to add the next exercise to the workout I'm in, so that one training session is one workout in my history.",
-      "acceptance": [
-        {
-          "given": "the Log screen of an active workout with Pull-up",
-          "when": "the owner presses \"Add exercise\" and picks Bar dip",
-          "then": "the client generates a UUIDv7 id and sends `PUT /api/v1/workout-exercises/{id}` into the same workout with position 1; it returns 201 and the Log screen shows Bar dip with its prefilled sets"
-        },
-        {
-          "given": "the exercise picker opened from the Log screen",
-          "when": "it lists exercises",
-          "then": "exercises already in the workout are not offered, so a workout never holds one exercise twice from this screen"
-        },
-        {
-          "given": "a workout with Pull-up and Bar dip",
-          "when": "the Log screen opens",
-          "then": "a `segmented` \"Exercise\" row lists Pull-up and Bar dip in position order with Bar dip selected, and choosing Pull-up shows its logged sets and continues at its next set; the choice is kept in the query string, so a reload keeps it"
-        },
-        {
-          "given": "a workout with one exercise and its last planned set logged",
-          "when": "the action bar shows",
-          "then": "it reads \"Finish {name}\" as before (F-019), with \"Add another set\" and \"Add exercise\" as secondary buttons"
-        },
-        {
-          "given": "a workout with two exercises and the current exercise's last planned set logged",
-          "when": "the owner presses \"Finish workout\"",
-          "then": "the client sends one `PATCH /api/v1/workouts/{id}` with `ended_at`, the Workout screen opens with both exercises and the summary compares each with last time"
-        },
-        {
-          "given": "the same journey offline",
-          "when": "the exercise is added and its sets logged",
-          "then": "the workout exercise PUT and the set PUTs wait in the outbox in order and replay when the network returns (ADR-0007)"
-        },
-        {
-          "given": "a workout logged with Pull-up then Bar dip",
-          "when": "History opens",
-          "then": "it shows one row for the day with both exercises and their totals"
-        }
-      ],
-      "tests_first": [
-        {
-          "layer": "vue-component",
-          "file": "frontend/src/pages/log/ui/LogPage.test.ts",
-          "name": "adds a second exercise to the same workout"
-        },
-        {
-          "layer": "vue-component",
-          "file": "frontend/src/pages/log/ui/LogPage.test.ts",
-          "name": "switches between the workout's exercises"
-        },
-        {
-          "layer": "e2e",
-          "file": "frontend/e2e/log-session.spec.ts",
-          "name": "two exercises make one workout"
-        }
-      ],
-      "spec_refs": [
-        "docs/spec/05-ux-and-design.md#log-session",
-        "docs/spec/05-ux-and-design.md#log-a-session-including-offline",
-        "docs/spec/04-api.md#workout-exercises",
-        "docs/spec/01-domain-model.md#workout_exercise",
-        "docs/spec/open-questions.md",
-        "docs/adr/0007-offline-outbox-and-pwa.md",
-        "docs/spec/06-architecture.md#frontend-slices"
-      ],
-      "passes": false
     },
     {
       "id": "F-026",
