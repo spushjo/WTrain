@@ -2143,7 +2143,7 @@
         "docs/spec/04-api.md#export-and-backup",
         "docs/spec/05-ux-and-design.md#settings-security-data"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "F-050",
