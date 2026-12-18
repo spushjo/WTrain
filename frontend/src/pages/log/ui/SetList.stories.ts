@@ -17,6 +17,7 @@ const meta = {
   component: SetList,
   args: {
     onSelect: fn(),
+    onRetry: fn(),
     measure: "reps",
     loadMode: "bodyweight",
     unitSystem: "metric",
@@ -55,6 +56,33 @@ export const Logging: Story = {
       within(list).getAllByRole("button"),
       "only logged sets can be tapped",
     ).toHaveLength(2);
+  },
+};
+
+// A set the server refused (400): kept in its row as "Not saved" with Retry (F-031, ADR-0007).
+export const NotSaved: Story = {
+  args: {
+    rows: [row(0, 8, "failed"), row(1, 8, "saved"), row(2, null, "current")],
+  },
+  play: async ({ canvasElement, args }) => {
+    const list = light(canvasElement).getByRole("list", { name: "Sets" });
+    const [refused] = within(list).getAllByRole("listitem");
+    await expect(refused).toHaveTextContent("Set 18repsNot savedRetry");
+    await userEvent.click(
+      within(refused!).getByRole("button", { name: "Retry set 1" }),
+    );
+    await expect(args.onRetry).toHaveBeenCalledWith(0);
+    await expect(
+      args.onSelect,
+      "Retry does not open the set for correction",
+    ).not.toHaveBeenCalled();
+    await userEvent.click(
+      within(refused!).getByRole("button", { name: /^Set 1/ }),
+    );
+    await expect(
+      args.onSelect,
+      "it can still be corrected",
+    ).toHaveBeenCalledWith(0);
   },
 };
 

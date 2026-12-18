@@ -30,6 +30,7 @@ export default mergeConfig(
             name: "component",
             environment: "jsdom",
             include: ["src/**/ui/**/*.test.ts"],
+            setupFiles: ["tools/vitest/indexeddb.ts"],
             exclude: ["src/shared/ui/*.test.ts"],
           },
         },

@@ -16,7 +16,13 @@ import {
   vi,
 } from "vitest";
 import { createMemoryHistory, createRouter } from "vue-router";
-import type { Exercise, Prefill, SetEntry, Workout } from "@/shared/api";
+import {
+  type Exercise,
+  type Prefill,
+  type SetEntry,
+  useOutbox,
+  type Workout,
+} from "@/shared/api";
 import { i18n } from "@/shared/i18n";
 import reference from "../../../../../tools/reference/expected/reference.json";
 import { useRestTimer } from "../model/useRestTimer";
@@ -28,7 +34,14 @@ beforeEach(() => {
   vi.useFakeTimers({ toFake: ["Date", "setInterval", "clearInterval"] });
   vi.setSystemTime(new Date("2026-12-13T08:24:10.000Z"));
 });
-afterEach(() => {
+// A write still queued when a test ends would reach the next test's server.
+let outbox: ReturnType<typeof useOutbox> | undefined;
+afterEach(async () => {
+  if (outbox)
+    await vi.waitFor(() =>
+      expect(outbox!.status.pending, "every write was sent").toEqual([]),
+    );
+  outbox = undefined;
   vi.useRealTimers();
   server.resetHandlers();
   cleanup();
@@ -210,17 +223,14 @@ async function renderLog() {
   });
   await router.push("/workouts/019a0f40-0000-7000-8000-000000000001/log");
   const pinia = createPinia();
+  const queryClient = new QueryClient();
   render(LogPage, {
     global: {
-      plugins: [
-        i18n,
-        router,
-        pinia,
-        [VueQueryPlugin, { queryClient: new QueryClient() }],
-      ],
+      plugins: [i18n, router, pinia, [VueQueryPlugin, { queryClient }]],
     },
   });
-  return { router, timer: useRestTimer(pinia) };
+  outbox = useOutbox(pinia);
+  return { router, queryClient, timer: useRestTimer(pinia) };
 }
 
 // Logs every planned set at its target in one tap each.
@@ -249,6 +259,138 @@ async function stepperAt8(user: ReturnType<typeof userEvent.setup>) {
   );
   await user.keyboard("8");
 }
+
+// The browser's view of the network, which the outbox and TanStack Query both follow.
+function goOffline() {
+  vi.spyOn(navigator, "onLine", "get").mockReturnValue(false);
+  window.dispatchEvent(new Event("offline"));
+}
+function goOnline() {
+  vi.spyOn(navigator, "onLine", "get").mockReturnValue(true);
+  window.dispatchEvent(new Event("online"));
+}
+afterEach(() => {
+  vi.restoreAllMocks();
+});
+
+const envelope = (code: string) => ({
+  error: { code, message_key: `api.error.${code}`, fields: [] },
+});
+
+describe("LogPage offline", () => {
+  it("keeps sets logged offline as Waiting to sync and sends them in order", async () => {
+    const puts = serve();
+    const user = userEvent.setup();
+    await renderLog();
+    await screen.findByRole("list", { name: "Sets" });
+    goOffline();
+    for (const n of [1, 2])
+      await user.click(
+        await screen.findByRole("button", {
+          name: `Log set ${n} · ${next.per_set[n - 1]} reps`,
+        }),
+      );
+    expect(
+      rows()
+        .slice(0, 3)
+        .map((r) => r.textContent),
+      "both sets show at once, waiting, and set 3 is next",
+    ).toEqual([
+      `Set 1${next.per_set[0]}repsWaiting to sync`,
+      `Set 2${next.per_set[1]}repsWaiting to sync`,
+      `Set 3${next.per_set[2]}repsNow`,
+    ]);
+    expect(puts, "nothing leaves while offline").toEqual([]);
+
+    goOnline();
+    await waitFor(() =>
+      expect(rows()[1]).toHaveTextContent(/^Set 2\d+repsSaved$/),
+    );
+    expect(rows()[0]).toHaveTextContent(/^Set 1\d+repsSaved$/);
+    expect(
+      puts.map((p) => [p.body.position, p.status]),
+      "sent once each, in the order logged",
+    ).toEqual([
+      [0, 201],
+      [1, 201],
+    ]);
+  });
+
+  it("keeps a set waiting to sync when the workout refetches without it", async () => {
+    const puts = serve();
+    let answer = () => {};
+    const held = new Promise<void>((resolve) => (answer = resolve));
+    // Returning nothing passes the PUT on to serve()'s handler once it is let go.
+    server.use(
+      http.put("*/api/v1/sets/:id", async () => {
+        await held;
+      }),
+    );
+    const user = userEvent.setup();
+    const { queryClient } = await renderLog();
+    await user.click(
+      await screen.findByRole("button", {
+        name: `Log set 1 · ${next.per_set[0]} reps`,
+      }),
+    );
+    await queryClient.refetchQueries();
+    expect(
+      rows()[0],
+      "the server has not got it yet, but the outbox has",
+    ).toHaveTextContent(/^Set 1\d+repsWaiting to sync$/);
+    answer();
+    await waitFor(() =>
+      expect(rows()[0]).toHaveTextContent(/^Set 1\d+repsSaved$/),
+    );
+    expect(puts.map((p) => p.status)).toEqual([201]);
+  });
+
+  it("shows a set refused with 400 as Not saved, sends the next, and retries it", async () => {
+    const puts = serve();
+    let refuse = true;
+    server.use(
+      http.put("*/api/v1/sets/:id", () => {
+        if (!refuse) return;
+        refuse = false;
+        return HttpResponse.json(envelope("bad_request"), { status: 400 });
+      }),
+    );
+    const user = userEvent.setup();
+    await renderLog();
+    await user.click(
+      await screen.findByRole("button", {
+        name: `Log set 1 · ${next.per_set[0]} reps`,
+      }),
+    );
+    await waitFor(() => expect(rows()[0]).toHaveTextContent(/Not saved/));
+    await user.click(
+      await screen.findByRole("button", {
+        name: `Log set 2 · ${next.per_set[1]} reps`,
+      }),
+    );
+    await waitFor(() =>
+      expect(rows()[1]).toHaveTextContent(/^Set 2\d+repsSaved$/),
+    );
+    expect(
+      rows()[0],
+      "the refused set stays in the list, not saved (ADR-0007)",
+    ).toHaveTextContent(/^Set 1\d+repsNot saved/);
+
+    await user.click(
+      within(rows()[0]!).getByRole("button", { name: "Retry set 1" }),
+    );
+    await waitFor(() =>
+      expect(rows()[0]).toHaveTextContent(/^Set 1\d+repsSaved$/),
+    );
+    expect(
+      puts.map((p) => [p.body.position, p.status]),
+      "set 2 went while set 1 waited for Retry",
+    ).toEqual([
+      [1, 201],
+      [0, 201],
+    ]);
+  });
+});
 
 describe("LogPage", () => {
   it("opens with the targets of the prefill", async () => {

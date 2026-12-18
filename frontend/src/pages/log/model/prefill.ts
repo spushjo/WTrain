@@ -1,5 +1,6 @@
-import type { Prefill, PrefillSet, SetEntry } from "@/shared/api";
+import type { Prefill, PrefillSet } from "@/shared/api";
 import { gramsOf, massValue } from "@/shared/lib";
+import type { LoggedSet, QueueState } from "./queued";
 
 // value is reps, or seconds for a timed exercise: what the stepper and the list show.
 export interface SetRow {
@@ -7,7 +8,7 @@ export interface SetRow {
   value: number | null;
   loadG: number | null;
   side: string;
-  status: "saved" | "pending" | "current" | "upcoming";
+  status: "saved" | QueueState | "current" | "upcoming";
 }
 
 export interface SetStart {
@@ -28,9 +29,9 @@ export function measured(
 // current is null while the owner is about to finish. A set not logged shows its target.
 export function setRows(
   prefill: Prefill,
-  logged: SetEntry[],
+  logged: LoggedSet[],
   current: number | null,
-  waiting: (set: SetEntry) => boolean,
+  queued: (set: LoggedSet) => QueueState | null,
 ): SetRow[] {
   const next = logged.reduce((n, s) => Math.max(n, s.position + 1), 0);
   const planned = Math.max(prefill.sets.length, next, (current ?? -1) + 1);
@@ -38,8 +39,7 @@ export function setRows(
     const set = logged.find((s) => s.position === position);
     let status: SetRow["status"] = "upcoming";
     if (position === current) status = "current";
-    else if (set && waiting(set)) status = "pending";
-    else if (set) status = "saved";
+    else if (set) status = queued(set) ?? "saved";
     const shown = set ?? prefill.sets[position];
     return {
       position,
@@ -55,7 +55,7 @@ export function setRows(
 // default the exercise's laterality gives (I-05).
 export function startSet(
   prefill: Prefill | undefined,
-  logged: SetEntry[],
+  logged: LoggedSet[],
   position: number,
   side: string,
 ): SetStart {

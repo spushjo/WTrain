@@ -142,6 +142,7 @@
     "set_index": "Set {n}",
     "status_saved": "Saved",
     "status_pending": "Waiting to sync",
+    "status_failed": "Not saved",
     "status_now": "Now",
     "stepper_label": "Set {n} reps",
     "stepper_label_time": "Set {n} time",
@@ -178,7 +179,9 @@
     "rest_label": "Rest after set {n}",
     "rest_add": "+30 s",
     "rest_skip": "Skip",
-    "rest_done": "Rest over"
+    "rest_done": "Rest over",
+    "retry": "Retry",
+    "retry_set": "Retry set {n}"
   },
   "workout": {
     "eyebrow": "Workout",
