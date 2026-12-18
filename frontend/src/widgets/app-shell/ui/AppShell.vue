@@ -45,7 +45,8 @@ onUnmounted(stopFollowing);
       class="app-shell__main"
       :class="{ 'app-shell__main--focused': route.meta.focused }"
     >
-      <ConnectionBanner :status="outbox.status" />
+      <!-- Signed-in screens only: login says offline itself (05, "Log session"). -->
+      <ConnectionBanner v-if="route.name !== 'login'" :status="outbox.status" />
       <RouterView />
     </main>
     <VisuallyHidden aria-live="polite">{{ message }}</VisuallyHidden>
