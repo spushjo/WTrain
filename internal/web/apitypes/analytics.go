@@ -175,3 +175,20 @@ type ExerciseWeek struct {
 	Sets        int    `json:"sets" example:"10"`
 	LoadVolumeG int64  `json:"load_volume_g" example:"50000"`
 }
+
+// WorkoutSummaryReport is M-10 for every exercise of one workout, in position order (04-api.md, "Shapes").
+type WorkoutSummaryReport struct {
+	WorkoutID string          `json:"workout_id" example:"019a0f40-0000-7000-8000-000000000001"`
+	Items     []SessionVsLast `json:"items"`
+}
+
+// SessionVsLast is one exercise of a workout against its session before; null where there is nothing to compare.
+type SessionVsLast struct {
+	ExerciseID    string `json:"exercise_id" example:"019a0f3f-0000-7000-8000-000000000001"`
+	Name          string `json:"name" example:"Pull-up"`
+	Value         *int64 `json:"value" example:"40"`
+	PreviousValue *int64 `json:"previous_value" example:"39"`
+	Delta         *int64 `json:"delta" example:"1"`
+	PreviousBest  *int64 `json:"previous_best" example:"39"`
+	IsPR          bool   `json:"is_pr" example:"true"`
+}

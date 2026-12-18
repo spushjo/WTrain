@@ -236,6 +236,21 @@ export const WorkoutPatchSchema = z.object({
   notes: z.string().max(2000).optional(),
 });
 
+export const SessionVsLastSchema = z.object({
+  exercise_id: z.string(),
+  name: z.string(),
+  value: z.int().nullable(),
+  previous_value: z.int().nullable(),
+  delta: z.int().nullable(),
+  previous_best: z.int().nullable(),
+  is_pr: z.boolean(),
+});
+
+export const WorkoutSummaryReportSchema = z.object({
+  workout_id: z.string(),
+  items: z.array(SessionVsLastSchema),
+});
+
 export const WorkoutExercisePutSchema = z.object({
   workout_id: z.string(),
   exercise_id: z.string(),

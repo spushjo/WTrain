@@ -172,6 +172,12 @@ func Routes(o Options) []Route {
 			Summary: "Delete a workout with its exercises and sets",
 		},
 		{
+			Method: http.MethodGet, Path: "/api/v1/workouts/{id}/summary", Scope: ScopeRead,
+			Handler:  controller.WorkoutSummary(o.Analytics),
+			Response: apitypes.WorkoutSummaryReport{},
+			Summary:  "Each exercise of a workout against its session before: value, change, previous best and new best",
+		},
+		{
 			Method: http.MethodPut, Path: "/api/v1/workout-exercises/{id}", Scope: ScopeWrite, Status: http.StatusCreated,
 			Handler: controller.PutWorkoutExercise(o.Workouts),
 			Request: apitypes.WorkoutExercisePut{}, Response: apitypes.WorkoutExercise{},

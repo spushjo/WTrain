@@ -192,3 +192,22 @@ func exerciseAnalyticsBody(p analyticssvc.ExerciseProgress) apitypes.ExerciseAna
 	}
 	return body
 }
+
+// WorkoutSummary answers GET /api/v1/workouts/{id}/summary.
+func WorkoutSummary(svc *analyticssvc.Service) gin.HandlerFunc {
+	return func(c *gin.Context) {
+		s, err := svc.WorkoutSummary(c.Request.Context(), middleware.PrincipalOf(c).UserID, c.Param("id"))
+		if err != nil {
+			apierr.Write(c, err)
+			return
+		}
+		body := apitypes.WorkoutSummaryReport{WorkoutID: s.WorkoutID, Items: make([]apitypes.SessionVsLast, len(s.Items))}
+		for i, item := range s.Items {
+			body.Items[i] = apitypes.SessionVsLast{
+				ExerciseID: item.ExerciseID, Name: item.Name, Value: item.Value, PreviousValue: item.PreviousValue,
+				Delta: item.Delta, PreviousBest: item.PreviousBest, IsPR: item.IsPR,
+			}
+		}
+		c.JSON(http.StatusOK, body)
+	}
+}
