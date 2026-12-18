@@ -9,6 +9,7 @@ import "../src/app/styles/index.css";
 const routes = Object.entries({
   today: "/",
   history: "/history",
+  workout: "/workouts/:id",
   exercises: "/exercises",
   "exercise-new": "/exercises/new",
   exercise: "/exercises/:id",

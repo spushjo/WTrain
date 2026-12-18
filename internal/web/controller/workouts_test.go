@@ -2,9 +2,13 @@ package controller_test
 
 import (
 	"context"
+	"encoding/base64"
 	"encoding/json"
 	"net/http"
+	"net/url"
 	"reflect"
+	"slices"
+	"sort"
 	"strings"
 	"testing"
 	"time"
@@ -335,6 +339,139 @@ func TestDeleteWorkout(t *testing.T) {
 		}
 		if code, errCode, _ := o.send(http.MethodDelete, workoutPath, ""); code != http.StatusNotFound {
 			t.Errorf("a second DELETE answered %d %s, want 404 not_found", code, errCode)
+		}
+	})
+}
+
+// workoutPage is the answer of GET /api/v1/workouts.
+type workoutPage struct {
+	Items []struct {
+		ID        string  `json:"id"`
+		StartedAt string  `json:"started_at"`
+		TimeZone  string  `json:"time_zone"`
+		LocalDate string  `json:"local_date"`
+		EndedAt   *string `json:"ended_at"`
+		Exercises []struct {
+			ExerciseID   string `json:"exercise_id"`
+			Name         string `json:"name"`
+			SessionValue *int64 `json:"session_value"`
+			WorkSets     int    `json:"work_sets"`
+		} `json:"exercises"`
+	} `json:"items"`
+	NextCursor *string `json:"next_cursor"`
+}
+
+func (p workoutPage) dates() []string {
+	dates := []string{}
+	for _, w := range p.Items {
+		dates = append(dates, w.LocalDate)
+	}
+	return dates
+}
+
+// fixtureWorkoutDates are the local dates of the fixture's workouts, newest first, from every exercise's dates.
+func (f fixtureOwner) fixtureWorkoutDates() []string {
+	seen := map[string]bool{}
+	dates := []string{}
+	for _, e := range f.ref.Exercises {
+		for _, d := range e.Dates {
+			if !seen[d] {
+				seen[d] = true
+				dates = append(dates, d)
+			}
+		}
+	}
+	sort.Sort(sort.Reverse(sort.StringSlice(dates)))
+	return dates
+}
+
+func TestListWorkouts(t *testing.T) {
+	t.Run("fixture_is_27_newest_first", func(t *testing.T) {
+		f := seededOwner(t)
+		page := decode[workoutPage](t, mustGet(t, f.owner, "api/v1/workouts?limit=30"))
+		want := f.fixtureWorkoutDates()
+		if got := page.dates(); !slices.Equal(got, want) || page.NextCursor != nil {
+			t.Errorf("GET workouts?limit=30 lists %v (next_cursor %v), want the fixture's %d workouts newest first %v and next_cursor null",
+				got, page.NextCursor, len(want), want)
+		}
+		first := page.Items[len(page.Items)-1]
+		if len(first.Exercises) != 2 || first.Exercises[0].ExerciseID != f.ids["pull-up"] || first.Exercises[0].Name != "Pull-up" ||
+			first.Exercises[0].SessionValue == nil || *first.Exercises[0].SessionValue != f.ref.Exercises["pull-up"].Values[0] ||
+			first.Exercises[0].WorkSets != f.ref.Exercises["pull-up"].WorkSets[0] {
+			t.Errorf("the first workout lists %+v, want Pull-up first with the reference's first value and work sets", first.Exercises)
+		}
+	})
+
+	t.Run("cursor_pages_through_the_fixture", func(t *testing.T) {
+		f := seededOwner(t)
+		first := decode[workoutPage](t, mustGet(t, f.owner, "api/v1/workouts?limit=20"))
+		if len(first.Items) != 20 || first.NextCursor == nil {
+			t.Fatalf("the first page of 20 has %d items and next_cursor %v, want 20 and a cursor", len(first.Items), first.NextCursor)
+		}
+		second := decode[workoutPage](t, mustGet(t, f.owner, "api/v1/workouts?limit=20&cursor="+url.QueryEscape(*first.NextCursor)))
+		got, want := append(first.dates(), second.dates()...), f.fixtureWorkoutDates()
+		if !slices.Equal(got, want) || second.NextCursor != nil {
+			t.Errorf("two pages of 20 list %v (next_cursor %v), want every fixture workout once, newest first %v, then null", got, second.NextCursor, want)
+		}
+	})
+
+	t.Run("filters_by_exercise_and_local_dates", func(t *testing.T) {
+		f := seededOwner(t)
+		page := decode[workoutPage](t, mustGet(t, f.owner, "api/v1/workouts?exercise_id="+f.ids["pull-up"]+"&from=2026-11-01&to=2026-11-30"))
+		var want []string
+		for _, d := range f.ref.Exercises["pull-up"].Dates {
+			if strings.HasPrefix(d, "2026-11-") {
+				want = append([]string{d}, want...)
+			}
+		}
+		if got := page.dates(); !slices.Equal(got, want) {
+			t.Errorf("Pull-up in November lists %v, want the reference's %v", got, want)
+		}
+	})
+
+	t.Run("no_workouts_is_an_empty_list", func(t *testing.T) {
+		o := newOwner(t)
+		if raw := mustGet(t, o, "api/v1/workouts"); !reflect.DeepEqual(jsonValue(t, string(raw)), jsonValue(t, `{"items":[],"next_cursor":null}`)) {
+			t.Errorf("GET workouts without workouts answered %s, want an empty items array and next_cursor null", raw)
+		}
+	})
+
+	t.Run("invalid_cursor_is_400", func(t *testing.T) {
+		o := newOwner(t)
+		for _, cursor := range []string{
+			"not-base64!",
+			base64.RawURLEncoding.EncodeToString([]byte("not json")),
+			base64.RawURLEncoding.EncodeToString([]byte(`{"t":1797150000000}`)),
+			base64.RawURLEncoding.EncodeToString([]byte(`{"t":"soon","id":"019a0f40-0000-7000-8000-000000000001"}`)),
+		} {
+			if code, errCode, _ := o.send(http.MethodGet, "api/v1/workouts?cursor="+url.QueryEscape(cursor), ""); code != http.StatusBadRequest || errCode != "bad_request" {
+				t.Errorf("cursor %q answered %d %s, want 400 bad_request (04-api.md, \"Pagination\")", cursor, code, errCode)
+			}
+		}
+	})
+
+	t.Run("invalid_query_is_a_field_error", func(t *testing.T) {
+		o := newOwner(t)
+		for query, field := range map[string]string{
+			"limit=0":                "limit",
+			"limit=201":              "limit",
+			"limit=ten":              "limit",
+			"exercise_id=pull-up":    "exercise_id",
+			"from=2026-11-31":        "from",
+			"to=30.11.2026":          "to",
+			"from=2026-11-01&to=nov": "to",
+		} {
+			code, errCode, raw := o.send(http.MethodGet, "api/v1/workouts?"+query, "")
+			env := decode[struct {
+				Error struct {
+					Fields []struct {
+						Field string `json:"field"`
+					} `json:"fields"`
+				} `json:"error"`
+			}](t, raw)
+			if code != http.StatusBadRequest || errCode != "validation_failed" || len(env.Error.Fields) != 1 || env.Error.Fields[0].Field != field {
+				t.Errorf("GET workouts?%s answered %d %s %s, want 400 validation_failed on %s", query, code, errCode, raw, field)
+			}
 		}
 	})
 }

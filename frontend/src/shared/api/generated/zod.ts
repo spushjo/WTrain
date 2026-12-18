@@ -192,6 +192,27 @@ export const PrefillSchema = z.object({
   target: NextSessionSchema.nullable(),
 });
 
+export const WorkoutSummaryExerciseSchema = z.object({
+  exercise_id: z.string(),
+  name: z.string(),
+  session_value: z.int().nullable(),
+  work_sets: z.int(),
+});
+
+export const WorkoutSummarySchema = z.object({
+  id: z.string(),
+  started_at: z.string(),
+  time_zone: z.string(),
+  local_date: z.string(),
+  ended_at: z.string().nullable(),
+  exercises: z.array(WorkoutSummaryExerciseSchema),
+});
+
+export const WorkoutListSchema = z.object({
+  items: z.array(WorkoutSummarySchema),
+  next_cursor: z.string().nullable(),
+});
+
 export const WorkoutExerciseSchema = z.object({
   id: z.string(),
   workout_id: z.string(),

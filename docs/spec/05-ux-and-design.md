@@ -35,7 +35,7 @@ Every path is relative to the installation base path (06-architecture.md, "Servi
 | `/settings/data` | `data` | `pages/data/ui/DataPage.vue` | export endpoints, `GET /api/v1/backup` | F-026, F-050 |
 | `/:pathMatch(.*)*` | `not-found` | `pages/not-found/ui/NotFoundPage.vue` | none | F-011 |
 
-A "placeholder" in the Feature column is a view with only the `h1` and the empty state "Coming soon." (`common.coming_soon`), registered so that navigation and redirects work before the owning feature replaces it. The navigation highlights Today for `today` and `log`, History for `history` and `workout`, Exercises for the three `exercise*` routes, and Settings for `settings`, `security` and `data`.
+A "placeholder" in the Feature column is a view with only the `h1` and the empty state "Coming soon.", registered so that navigation and redirects work before the owning feature replaces it. F-046 replaced the last one and removed its key, `common.coming_soon`. The navigation highlights Today for `today` and `log`, History for `history` and `workout`, Exercises for the three `exercise*` routes, and Settings for `settings`, `security` and `data`.
 
 ## User flows
 
@@ -235,6 +235,16 @@ Layout, top to bottom: the page header (eyebrow "Workout", the long date as titl
 
 A reverse-chronological list of workouts (`GET /api/v1/workouts`, 30 per page, "Load more" button, no infinite scroll), grouped by month with the month as a sticky subheading. Each row: the date, the exercise names, and each exercise's total. A filter row above the list has an exercise select and a date range; filters are reflected in the query string. Empty: "No workouts yet. Workouts you log appear here." with a link to Today.
 
+Layout, top to bottom: the page header; the filter row, a `search` landmark named "Filter workouts" with "Exercise" (a native select: "All exercises", then every exercise by name, archived ones included because they have history), "From" and "To" (native date inputs; the two share a row under `md`, the three share one from `md`); then the `workout-list`, one section per month named by its `h2`, "December 2026", which sticks to the top of the viewport while its rows scroll. Each row's date is its local date written long ("Friday, December 11") as a link to the Workout screen, above one line per exercise in position order, "{name} · {value} reps" (`m:ss` for a timed exercise), or the name alone when the exercise has no work set. The query string uses the API's names, `exercise_id`, `from` and `to`, and leaves out an empty filter. "Load more" shows while `next_cursor` is set; the next page joins its month under the same heading, and focus moves to the first workout it brought, since the button is gone or busy. A failed next page shows the error state in its place, whose "Try again" asks for the same page. With a filter set and nothing found, "No workouts match these filters." shows instead of the empty state, without the link (I46-2). Totals read their measure from the exercise list (I46-4).
+
+| Element | Copy | Key |
+| --- | --- | --- |
+| Header | History | `history.title` |
+| Filters | Filter workouts · Exercise · All exercises · From · To | `history.filters`, `history.exercise`, `history.all_exercises`, `history.from`, `history.to` |
+| Row | {name} · {value} reps | `history.total`, `history.total_time` |
+| Paging | Load more | `history.load_more` |
+| Empty, no match | No workouts yet. Workouts you log appear here. · Go to Today · No workouts match these filters. | `history.empty`, `history.go_today`, `history.no_match` |
+
 ### Exercises
 
 The catalogue: a list sorted by name with, for each exercise, its name as a link to Exercise progress (F-043), the days since last trained, the session count, and the laterality and measure in words ("One side at a time · reps"), and "Edit" to its form (I12-7). "New exercise" is the primary header action. "Show archived", a checkbox, toggles `include_archived`, and an archived row carries the "Archived" badge. Empty: "No exercises yet." with "New exercise". `session_count` and `last_trained_local_date` are 0 and null until F-015 writes the first workouts.
@@ -390,7 +400,7 @@ The first table lists the blocks proven in the mockups. The feature that builds 
 | Block | Purpose | Component | Slice | Feature |
 | --- | --- | --- | --- | --- |
 | `form-field` | Label, control slot, hint, error message; `--invalid` | `FormField.vue` | `shared/ui` | F-008 |
-| `text-input` | Text, password, search and `datetime-local` inputs; `--invalid`; `--multiline`, a textarea (F-019) | `TextInput.vue` | `shared/ui` | F-008 |
+| `text-input` | Text, password, search, `date` (F-046) and `datetime-local` inputs; `--invalid`; `--multiline`, a textarea (F-019) | `TextInput.vue` | `shared/ui` | F-008 |
 | `select-input` | Native select styled to tokens, and the searchable time-zone combobox (Reka UI `Combobox`): `__input`, `__content`, `__empty`, `__option` | `SelectInput.vue`, `TimeZoneSelect.vue` | `shared/ui`; `TimeZoneSelect` in `features/edit-profile` | F-009 `TimeZoneSelect`, F-011 `SelectInput` (language) |
 | `form-message` | Inline form-level message; `--error`, `--success` | `FormMessage.vue` | `shared/ui` | F-008 |
 | `login` | The login screen: `__panel` (the centred panel, at most 24 rem), `__brand` (wordmark), `__title`, `__form`, `__password` (input and "Show" toggle) | `LoginPage.vue` | `pages/login` | F-008 |
@@ -403,7 +413,7 @@ The first table lists the blocks proven in the mockups. The feature that builds 
 | `toast` | Short confirmation after an action, `role="status"`; `--error` | `AppToast.vue` | `shared/ui` | the first feature that shows one (I11-1) |
 | `checklist` | First-run checklist rows with status words: `__item`, `__task` (the row's link or button), `__status`, `__status--done` | `FirstRunChecklist.vue` | `pages/today` | F-042 |
 | `exercise-picker` | Dialog list of exercises sorted by days since | `ExercisePicker.vue` | `features/pick-exercise` | F-015 |
-| `workout-list` | History rows grouped by month | `WorkoutList.vue` | `pages/history` | F-046 |
+| `workout-list` | History rows grouped by month: `__month` (a month's section), `__heading` (its sticky `h2`), `__items`, `__item`, `__link` (the date), `__exercises`, `__exercise` | `WorkoutList.vue` | `pages/history` | F-046 |
 | `checkbox-group` | Native checkboxes in a `fieldset` with its legend and an error described on the group: `__legend`, `__options`, `__option`, `__input`, `__error`, `--invalid` | `CheckboxGroup.vue` | `shared/ui` | F-010 |
 | `token-list` | API tokens and sessions with revoke: `__item`, `__text`, `__title`, `__name`, `__detail`, `__action`, `__empty`; each row's action is described by its name | `TokenList.vue` | `pages/security` | F-010 |
 

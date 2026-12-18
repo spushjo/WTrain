@@ -1,7 +1,11 @@
 package controller
 
 import (
+	"encoding/base64"
+	"encoding/json"
 	"net/http"
+	"strconv"
+	"time"
 
 	"github.com/gin-gonic/gin"
 
@@ -30,6 +34,108 @@ func PutWorkout(workouts *workoutsvc.Service) gin.HandlerFunc {
 			return
 		}
 		c.JSON(putStatus(created), workoutBody(w))
+	}
+}
+
+// ListWorkouts answers GET /api/v1/workouts: a page of the history, newest first (04-api.md, "Pagination").
+func ListWorkouts(workouts *workoutsvc.Service) gin.HandlerFunc {
+	return func(c *gin.Context) {
+		filter, err := listFilter(c)
+		if err != nil {
+			apierr.Write(c, err)
+			return
+		}
+		page, err := workouts.List(c.Request.Context(), middleware.PrincipalOf(c).UserID, filter)
+		if err != nil {
+			apierr.Write(c, err)
+			return
+		}
+		body := apitypes.WorkoutList{Items: make([]apitypes.WorkoutSummary, 0, len(page.Items))}
+		for _, w := range page.Items {
+			body.Items = append(body.Items, summaryBody(w))
+		}
+		if page.Next != nil {
+			body.NextCursor = new(encodeCursor(*page.Next))
+		}
+		c.JSON(http.StatusOK, body)
+	}
+}
+
+// cursorKey is the JSON a cursor encodes: the start and id of the last workout of a page.
+type cursorKey struct {
+	T  *int64 `json:"t"`
+	ID string `json:"id"`
+}
+
+func encodeCursor(k workoutsvc.Cursor) string {
+	raw, _ := json.Marshal(cursorKey{T: &k.StartedAtMs, ID: k.ID})
+	return base64.RawURLEncoding.EncodeToString(raw)
+}
+
+func decodeCursor(s string) (*workoutsvc.Cursor, bool) {
+	raw, err := base64.RawURLEncoding.DecodeString(s)
+	var k cursorKey
+	if err != nil || json.Unmarshal(raw, &k) != nil || k.T == nil || !apitypes.IsClientID(k.ID) {
+		return nil, false
+	}
+	return &workoutsvc.Cursor{StartedAtMs: *k.T, ID: k.ID}, true
+}
+
+// listFilter reads the query of GET /api/v1/workouts; field errors come in field name order.
+func listFilter(c *gin.Context) (workoutsvc.ListFilter, error) {
+	f := workoutsvc.ListFilter{Limit: 50, ExerciseID: c.Query("exercise_id"), From: c.Query("from"), To: c.Query("to")}
+	var fields []apitypes.FieldError
+	invalid := func(field string) {
+		fields = append(fields, apitypes.FieldError{Field: field, Code: "invalid_format", Params: map[string]string{}})
+	}
+	if f.ExerciseID != "" && !apitypes.IsClientID(f.ExerciseID) {
+		invalid("exercise_id")
+	}
+	if !isLocalDate(f.From) {
+		invalid("from")
+	}
+	if raw, ok := c.GetQuery("limit"); ok {
+		switch n, err := strconv.Atoi(raw); {
+		case err != nil:
+			invalid("limit")
+		case n < 1 || n > 200:
+			fields = append(fields, apitypes.FieldError{Field: "limit", Code: "out_of_range", Params: map[string]string{"min": "1", "max": "200"}})
+		default:
+			f.Limit = n
+		}
+	}
+	if !isLocalDate(f.To) {
+		invalid("to")
+	}
+	if len(fields) > 0 {
+		return f, apierr.Validation(fields...)
+	}
+	if raw, ok := c.GetQuery("cursor"); ok {
+		after, ok := decodeCursor(raw)
+		if !ok {
+			return f, apierr.BadRequest("cursor is not a cursor this API gave.")
+		}
+		f.After = after
+	}
+	return f, nil
+}
+
+// isLocalDate accepts an empty value, which leaves that end of the range open.
+func isLocalDate(s string) bool {
+	_, err := time.Parse(time.DateOnly, s)
+	return s == "" || err == nil
+}
+
+func summaryBody(w workoutsvc.Summary) apitypes.WorkoutSummary {
+	exercises := make([]apitypes.WorkoutSummaryExercise, 0, len(w.Exercises))
+	for _, e := range w.Exercises {
+		exercises = append(exercises, apitypes.WorkoutSummaryExercise{
+			ExerciseID: e.ExerciseID, Name: e.Name, SessionValue: e.SessionValue, WorkSets: e.WorkSets,
+		})
+	}
+	return apitypes.WorkoutSummary{
+		ID: w.ID, StartedAt: apitypes.Instant(w.StartedAtMs), TimeZone: w.TimeZone, LocalDate: w.LocalDate,
+		EndedAt: instantOrNull(w.EndedAtMs), Exercises: exercises,
 	}
 }
 

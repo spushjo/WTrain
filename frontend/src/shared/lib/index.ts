@@ -3,6 +3,7 @@ export {
   daysSinceLocalDate,
   formatDuration,
   formatLocalLongDate,
+  formatLocalMonth,
   formatLocalShortDate,
   formatLongDate,
   formatShortDate,

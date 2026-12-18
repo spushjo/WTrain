@@ -1,7 +1,7 @@
 <script setup lang="ts">
 withDefaults(
   defineProps<{
-    type?: "text" | "password" | "search" | "datetime-local";
+    type?: "text" | "password" | "search" | "date" | "datetime-local";
     invalid?: boolean;
     // A textarea for free text such as a workout's notes (R5-14).
     multiline?: boolean;

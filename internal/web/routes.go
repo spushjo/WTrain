@@ -143,6 +143,12 @@ func Routes(o Options) []Route {
 			Summary:  "The next sets of an exercise to fill in: its target, a repeat after a long gap, or its defaults",
 		},
 		{
+			Method: http.MethodGet, Path: "/api/v1/workouts", Scope: ScopeRead,
+			Handler:  controller.ListWorkouts(o.Workouts),
+			Response: apitypes.WorkoutList{},
+			Summary:  "A page of the history, newest first, filtered by exercise and local dates",
+		},
+		{
 			Method: http.MethodGet, Path: "/api/v1/workouts/active", Scope: ScopeRead,
 			Handler:  controller.ActiveWorkout(o.Workouts),
 			Response: apitypes.ActiveWorkout{},

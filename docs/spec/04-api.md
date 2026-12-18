@@ -147,7 +147,7 @@ Workouts, workout exercises and sets are created and replaced with `PUT /…/{id
 
 | Method | Path | Scope | Request | Response | Errors | Feature |
 | --- | --- | --- | --- | --- | --- | --- |
-| GET | `/api/v1/workouts` | read | query `limit`, `cursor`, `exercise_id`, `from`, `to` (local dates, inclusive) | `200 {items: WorkoutSummary[], next_cursor}` newest first | 400, 401, 403 | F-046 |
+| GET | `/api/v1/workouts` | read | query `limit`, `cursor`, `exercise_id`, `from`, `to` (local dates, inclusive, each workout's in its own zone) | `200 WorkoutList` newest first | 400 (`bad_request` for a cursor; field errors `invalid_format` on `exercise_id`, `from`, `to` or a non-integer `limit`, `out_of_range` on `limit`), 401, 403 | F-046 |
 | GET | `/api/v1/workouts/active` | read | none | `200 {workout: Workout \| null}`: the newest workout with `ended_at = null` started in the last 12 hours | 401, 403 | F-015 |
 | PUT | `/api/v1/workouts/{id}` | write | `WorkoutPut` | `201 Workout` or `200 Workout` | 400, 401, 403, 404 | F-015 |
 | GET | `/api/v1/workouts/{id}` | read | none | `200 Workout` | 401, 403, 404 | F-015 |
@@ -214,6 +214,7 @@ Each shape is a Go struct in `internal/web/apitypes` with `json` and `example` t
 | `WorkoutPatch` | optional `started_at`, `ended_at`, `bodyweight_g`, `notes`; a field left out keeps its value, and the time zone is fixed when the workout is created |
 | `Workout` | `id`, `started_at`, `time_zone`, `local_date`, `ended_at`, `bodyweight_g`, `notes`, `exercises` (`WorkoutExercise[]` in position order), `created_at`, `updated_at` |
 | `WorkoutSummary` | `id`, `started_at`, `time_zone`, `local_date`, `ended_at`, `exercises` (array of `{exercise_id, name, session_value, work_sets}`, `work_sets` being the number of work sets) |
+| `WorkoutList` | `items` (`WorkoutSummary[]`, newest first by `started_at` then `id`), `next_cursor` (null on the last page); an `exercise_id` of no exercise of the owner matches nothing and is not an error |
 | `WorkoutExercisePut` | `workout_id`, `exercise_id`, `position`, optional `rest_target_s`, `notes` |
 | `WorkoutExercise` | `id`, `workout_id`, `exercise_id`, `exercise_name`, `position`, `rest_target_s`, `notes`, `sets` (`SetEntry[]` in position order), `session_value` (M-01, or null) |
 | `SetPut` | `workout_exercise_id`, `position`, `kind`, `reps`, `duration_ms`, `load_g`, `side`, `rir`, `completed_at` (all keys required, values may be null where the dictionary allows) |

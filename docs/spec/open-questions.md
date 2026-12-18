@@ -543,3 +543,13 @@ The confirmation sweep found that every fix of the first sweep holds, and six mo
 | I45-5 | F-045, 07 | `log-session.spec.ts` logged set 2 two under target and corrected set 1 one over, a session of 39, while 07's journey ends on 40, "+1 vs last time" and "New best". | Set 1 is corrected two over, so the corrections cancel and the session totals `next_session`'s 40. Set 2 still takes three taps (two minus, then Log), the 00 metric. |
 | I45-6 | F-045, ADR-0007 | Offline, Finish opens the Workout screen while the sets and the PATCH wait in the outbox, and the service worker does not cache the summary. | Non-blocking: the panel shows `common.offline_uncached` and loads when the network returns; it may then miss sets still queued until the next visit. |
 
+
+### Implementation (F-046)
+
+| Item | Feature | Gap | Default to follow |
+| --- | --- | --- | --- |
+| I46-1 | F-046, 04 | `from` and `to` are local dates, and a workout's local date is the one of its own zone (ADR-0005), so SQL alone cannot filter them. | The service bounds `started_at_ms` by the dates widened by the zone range (14 hours ahead, 12 behind), then checks each workout's own local date while reading rows newest first, until it has `limit` plus one. A page still holds `limit` workouts when the filter skips some. |
+| I46-2 | F-046, 05 | 05 gives the empty state only for no workouts at all; with filters set, "No workouts yet." would be wrong. | "No workouts match these filters." without the link to Today. There is no "Clear filters" button: "All exercises" and empty dates do it. |
+| I46-3 | F-046, 04 | The query parameters other than `cursor` had no error codes, and an `exercise_id` that is no exercise of the owner was open. | `invalid_format` on `exercise_id`, `from`, `to` and a non-integer `limit`, `out_of_range` on `limit` outside 1 to 200, as field errors of `validation_failed`; a cursor is `bad_request` as 04 says. An unknown exercise matches nothing, so another user's exercise reads as empty, not 404. `from` after `to` is an empty page. |
+| I46-4 | F-046, 04 | `WorkoutSummary` carries no measure, which a timed total needs to read `m:ss`. | The screen reads each measure from `GET /exercises?include_archived=true`, which the exercise filter loads anyway; 04 is unchanged. |
+| I46-5 | F-046, ADR-0007 | The service worker does not cache `GET /workouts`. | Non-blocking: History offline shows `common.offline_uncached` until it has loaded once online in that page's life; TanStack Query keeps a loaded list while the tab is open. |

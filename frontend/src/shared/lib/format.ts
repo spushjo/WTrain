@@ -21,6 +21,8 @@ export const formatLocalShortDate = (localDate: string) =>
   formatShortDate(localDate, "UTC");
 export const formatLocalLongDate = (localDate: string) =>
   formatLongDate(localDate, "UTC");
+export const formatLocalMonth = (localDate: string) =>
+  inZone({ month: "long", year: "numeric" })(localDate, "UTC");
 
 // m:ss, as 05 writes rest targets and timed sets (160 s is 2:40).
 export function formatDuration(seconds: number): string {
