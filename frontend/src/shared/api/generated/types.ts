@@ -444,3 +444,47 @@ export interface ExerciseAnalytics {
 export interface NextSuggestion {
   suggestion: NextSession | null;
 }
+
+export interface ExportExercise {
+  id: string;
+  name: string;
+  laterality: string;
+  measure: string;
+  load_mode: string;
+  default_sets: number;
+  default_rest_s: number;
+  archived_at: string | null;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface ExportWorkoutExercise {
+  id: string;
+  exercise_id: string;
+  position: number;
+  rest_target_s: number | null;
+  notes: string;
+  sets: SetEntry[];
+  created_at: string;
+  updated_at: string;
+}
+
+export interface ExportWorkout {
+  id: string;
+  started_at: string;
+  time_zone: string;
+  ended_at: string | null;
+  bodyweight_g: number | null;
+  notes: string;
+  exercises: ExportWorkoutExercise[];
+  created_at: string;
+  updated_at: string;
+}
+
+export interface FullExport {
+  format: string;
+  exported_at: string;
+  profile: Profile;
+  exercises: ExportExercise[];
+  workouts: ExportWorkout[];
+}

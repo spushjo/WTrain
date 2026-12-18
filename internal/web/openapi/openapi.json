@@ -524,6 +524,73 @@
         }
       }
     },
+    "/api/v1/export/full.json": {
+      "get": {
+        "summary": "Download the profile, exercises, workouts and sets as stored, as one JSON file",
+        "security": [
+          {
+            "session": []
+          },
+          {
+            "bearer": [
+              "read"
+            ]
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FullExport"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error envelope",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/export/sets.csv": {
+      "get": {
+        "summary": "Download every set as CSV, one line per set in workout order",
+        "security": [
+          {
+            "session": []
+          },
+          {
+            "bearer": [
+              "read"
+            ]
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "default": {
+            "description": "Error envelope",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/openapi.json": {
       "get": {
         "summary": "This OpenAPI 3.1 document",
@@ -2186,6 +2253,228 @@
           "load_volume_g"
         ]
       },
+      "ExportExercise": {
+        "type": "object",
+        "properties": {
+          "archived_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "examples": [
+              "2026-12-13T08:20:00.000Z"
+            ]
+          },
+          "created_at": {
+            "type": "string",
+            "examples": [
+              "2026-12-13T08:20:00.000Z"
+            ]
+          },
+          "default_rest_s": {
+            "type": "integer",
+            "examples": [
+              120
+            ]
+          },
+          "default_sets": {
+            "type": "integer",
+            "examples": [
+              5
+            ]
+          },
+          "id": {
+            "type": "string",
+            "examples": [
+              "019a0f3f-0000-7000-8000-000000000001"
+            ]
+          },
+          "laterality": {
+            "type": "string",
+            "examples": [
+              "bilateral"
+            ]
+          },
+          "load_mode": {
+            "type": "string",
+            "examples": [
+              "bodyweight"
+            ]
+          },
+          "measure": {
+            "type": "string",
+            "examples": [
+              "reps"
+            ]
+          },
+          "name": {
+            "type": "string",
+            "examples": [
+              "Pull-up"
+            ]
+          },
+          "updated_at": {
+            "type": "string",
+            "examples": [
+              "2026-12-13T08:20:00.000Z"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "laterality",
+          "measure",
+          "load_mode",
+          "default_sets",
+          "default_rest_s",
+          "archived_at",
+          "created_at",
+          "updated_at"
+        ]
+      },
+      "ExportWorkout": {
+        "type": "object",
+        "properties": {
+          "bodyweight_g": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "examples": [
+              78500
+            ]
+          },
+          "created_at": {
+            "type": "string",
+            "examples": [
+              "2026-12-13T06:20:00.000Z"
+            ]
+          },
+          "ended_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "examples": [
+              "2026-12-13T07:05:00.000Z"
+            ]
+          },
+          "exercises": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ExportWorkoutExercise"
+            }
+          },
+          "id": {
+            "type": "string",
+            "examples": [
+              "019a0f40-0000-7000-8000-000000000001"
+            ]
+          },
+          "notes": {
+            "type": "string",
+            "examples": [
+              "Felt strong"
+            ]
+          },
+          "started_at": {
+            "type": "string",
+            "examples": [
+              "2026-12-13T06:20:00.000Z"
+            ]
+          },
+          "time_zone": {
+            "type": "string",
+            "examples": [
+              "Europe/Istanbul"
+            ]
+          },
+          "updated_at": {
+            "type": "string",
+            "examples": [
+              "2026-12-13T06:20:00.000Z"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "started_at",
+          "time_zone",
+          "ended_at",
+          "bodyweight_g",
+          "notes",
+          "exercises",
+          "created_at",
+          "updated_at"
+        ]
+      },
+      "ExportWorkoutExercise": {
+        "type": "object",
+        "properties": {
+          "created_at": {
+            "type": "string",
+            "examples": [
+              "2026-12-13T06:20:00.000Z"
+            ]
+          },
+          "exercise_id": {
+            "type": "string",
+            "examples": [
+              "019a0f3f-0000-7000-8000-000000000001"
+            ]
+          },
+          "id": {
+            "type": "string",
+            "examples": [
+              "019a0f41-0000-7000-8000-000000000001"
+            ]
+          },
+          "notes": {
+            "type": "string",
+            "examples": [
+              "Narrow grip"
+            ]
+          },
+          "position": {
+            "type": "integer",
+            "examples": [
+              0
+            ]
+          },
+          "rest_target_s": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "examples": [
+              90
+            ]
+          },
+          "sets": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SetEntry"
+            }
+          },
+          "updated_at": {
+            "type": "string",
+            "examples": [
+              "2026-12-13T06:20:00.000Z"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "exercise_id",
+          "position",
+          "rest_target_s",
+          "notes",
+          "sets",
+          "created_at",
+          "updated_at"
+        ]
+      },
       "FieldError": {
         "type": "object",
         "properties": {
@@ -2233,6 +2522,45 @@
         "required": [
           "has_exercises",
           "has_workouts"
+        ]
+      },
+      "FullExport": {
+        "type": "object",
+        "properties": {
+          "exercises": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ExportExercise"
+            }
+          },
+          "exported_at": {
+            "type": "string",
+            "examples": [
+              "2026-12-13T08:20:00.000Z"
+            ]
+          },
+          "format": {
+            "type": "string",
+            "examples": [
+              "wtrain.export.v1"
+            ]
+          },
+          "profile": {
+            "$ref": "#/components/schemas/Profile"
+          },
+          "workouts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ExportWorkout"
+            }
+          }
+        },
+        "required": [
+          "format",
+          "exported_at",
+          "profile",
+          "exercises",
+          "workouts"
         ]
       },
       "GapAggregate": {

@@ -223,5 +223,16 @@ func Routes(o Options) []Route {
 			Response: apitypes.NextSuggestion{},
 			Summary:  "The exercise to train next and its target as of an instant, or null while nothing is trained",
 		},
+		{
+			Method: http.MethodGet, Path: "/api/v1/export/sets.csv", Scope: ScopeRead,
+			Handler: controller.ExportSetsCSV(o.Exports),
+			Summary: "Download every set as CSV, one line per set in workout order",
+		},
+		{
+			Method: http.MethodGet, Path: "/api/v1/export/full.json", Scope: ScopeRead,
+			Handler:  controller.ExportFullJSON(o.Exports),
+			Response: apitypes.FullExport{},
+			Summary:  "Download the profile, exercises, workouts and sets as stored, as one JSON file",
+		},
 	}
 }

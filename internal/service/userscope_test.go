@@ -1,8 +1,10 @@
 package service_test
 
 import (
+	"bytes"
 	"context"
 	"errors"
+	"strings"
 	"testing"
 	"time"
 
@@ -10,6 +12,7 @@ import (
 	"github.com/spushjo/wtrain/internal/service/analyticssvc"
 	"github.com/spushjo/wtrain/internal/service/authsvc"
 	"github.com/spushjo/wtrain/internal/service/exercisesvc"
+	"github.com/spushjo/wtrain/internal/service/exportsvc"
 	"github.com/spushjo/wtrain/internal/service/tokensvc"
 	"github.com/spushjo/wtrain/internal/service/workoutsvc"
 	"github.com/spushjo/wtrain/internal/web/apierr"
@@ -164,6 +167,40 @@ func TestUserScoping(t *testing.T) {
 		}
 		if s, err := svc.Suggestion(ctx, owner, nil); err != nil || !s.HasNext || s.Exercise.ID != pullUp.ID {
 			t.Errorf("the owner is suggested %+v (err %v), want the Pull-up trained yesterday", s.Exercise, err)
+		}
+	})
+
+	t.Run("exportsvc/other_users_rows_are_not_exported", func(t *testing.T) {
+		db := dbtest.InitDB(t)
+		owner, other := dbtest.CreateUser(t, db, "owner"), dbtest.CreateUser(t, db, "coach")
+		pullUp, err := exercisesvc.New(db, now).Create(ctx, owner, exercisesvc.Create{Name: "Pull-up", Laterality: "bilateral", Measure: "reps", LoadMode: "bodyweight"})
+		if err != nil {
+			t.Fatalf("create: %v", err)
+		}
+		workouts := workoutsvc.New(db, now)
+		workoutID, entryID := "019a0f40-0000-7000-8000-000000000001", "019a0f41-0000-7000-8000-000000000001"
+		if _, _, err := workouts.PutWorkout(ctx, owner, workoutID, workoutsvc.Put{StartedAtMs: now().UnixMilli(), TimeZone: "UTC"}); err != nil {
+			t.Fatalf("put workout: %v", err)
+		}
+		if _, _, err := workouts.PutExercise(ctx, owner, entryID, workoutsvc.ExercisePut{WorkoutID: workoutID, ExerciseID: pullUp.ID}); err != nil {
+			t.Fatalf("put workout exercise: %v", err)
+		}
+		set := workoutsvc.SetPut{WorkoutExerciseID: entryID, Kind: "work", Reps: new(8), Side: "none"}
+		if _, _, err := workouts.PutSet(ctx, owner, "019a0f42-0000-7000-8000-000000000001", set); err != nil {
+			t.Fatalf("put set: %v", err)
+		}
+		svc := exportsvc.New(db, now)
+		var csv bytes.Buffer
+		_, write, err := svc.SetsCSV(ctx, other)
+		if err == nil {
+			err = write(&csv)
+		}
+		if err != nil || strings.Count(csv.String(), "\n") != 1 {
+			t.Errorf("another user's CSV is %q (err %v), want the header alone: the set is the owner's", csv.String(), err)
+		}
+		full, err := svc.Full(ctx, other)
+		if err != nil || full.User.ID != other || len(full.Exercises)+len(full.Workouts) != 0 {
+			t.Errorf("another user's export is of %s with %d exercises and %d workouts (err %v), want their own and empty", full.User.ID, len(full.Exercises), len(full.Workouts), err)
 		}
 	})
 }

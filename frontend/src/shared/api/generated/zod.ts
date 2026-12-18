@@ -446,3 +446,47 @@ export const ExerciseAnalyticsSchema = z.object({
 export const NextSuggestionSchema = z.object({
   suggestion: NextSessionSchema.nullable(),
 });
+
+export const ExportExerciseSchema = z.object({
+  id: z.string(),
+  name: z.string(),
+  laterality: z.string(),
+  measure: z.string(),
+  load_mode: z.string(),
+  default_sets: z.int(),
+  default_rest_s: z.int(),
+  archived_at: z.string().nullable(),
+  created_at: z.string(),
+  updated_at: z.string(),
+});
+
+export const ExportWorkoutExerciseSchema = z.object({
+  id: z.string(),
+  exercise_id: z.string(),
+  position: z.int(),
+  rest_target_s: z.int().nullable(),
+  notes: z.string(),
+  sets: z.array(SetEntrySchema),
+  created_at: z.string(),
+  updated_at: z.string(),
+});
+
+export const ExportWorkoutSchema = z.object({
+  id: z.string(),
+  started_at: z.string(),
+  time_zone: z.string(),
+  ended_at: z.string().nullable(),
+  bodyweight_g: z.int().nullable(),
+  notes: z.string(),
+  exercises: z.array(ExportWorkoutExerciseSchema),
+  created_at: z.string(),
+  updated_at: z.string(),
+});
+
+export const FullExportSchema = z.object({
+  format: z.string(),
+  exported_at: z.string(),
+  profile: ProfileSchema,
+  exercises: z.array(ExportExerciseSchema),
+  workouts: z.array(ExportWorkoutSchema),
+});

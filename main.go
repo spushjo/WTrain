@@ -27,6 +27,7 @@ import (
 	"github.com/spushjo/wtrain/internal/service/analyticssvc"
 	"github.com/spushjo/wtrain/internal/service/authsvc"
 	"github.com/spushjo/wtrain/internal/service/exercisesvc"
+	"github.com/spushjo/wtrain/internal/service/exportsvc"
 	"github.com/spushjo/wtrain/internal/service/profilesvc"
 	"github.com/spushjo/wtrain/internal/service/tokensvc"
 	"github.com/spushjo/wtrain/internal/service/workoutsvc"
@@ -137,7 +138,7 @@ func runCLI(ctx context.Context, args, environ []string, stdout, stderr io.Write
 		return exitFailed
 	}
 	if err := serve(ctx, cfg, db, auth, profilesvc.New(gdb, time.Now), tokensvc.New(gdb, time.Now), exercisesvc.New(gdb, time.Now), workoutsvc.New(gdb, time.Now),
-		analyticssvc.New(gdb, time.Now), log); err != nil {
+		analyticssvc.New(gdb, time.Now), exportsvc.New(gdb, time.Now), log); err != nil {
 		log.Error("server", "err", err)
 		return exitFailed
 	}
@@ -299,7 +300,7 @@ func openAndMigrate(ctx context.Context, cfg config.Config, log *slog.Logger) (*
 }
 
 func serve(ctx context.Context, cfg config.Config, db *sql.DB, auth *authsvc.Service, profiles *profilesvc.Service,
-	tokens *tokensvc.Service, exercises *exercisesvc.Service, workouts *workoutsvc.Service, analytics *analyticssvc.Service, log *slog.Logger,
+	tokens *tokensvc.Service, exercises *exercisesvc.Service, workouts *workoutsvc.Service, analytics *analyticssvc.Service, exports *exportsvc.Service, log *slog.Logger,
 ) error {
 	schema, err := database.SchemaVersion(ctx, db)
 	if err != nil {
@@ -320,6 +321,7 @@ func serve(ctx context.Context, cfg config.Config, db *sql.DB, auth *authsvc.Ser
 		Exercises:      exercises,
 		Workouts:       workouts,
 		Analytics:      analytics,
+		Exports:        exports,
 		Throttle:       middleware.NewLoginThrottle(time.Now),
 		CookieSecure:   cfg.CookieSecure,
 		TrustedProxies: cfg.TrustedProxies,
