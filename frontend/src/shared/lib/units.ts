@@ -1,4 +1,4 @@
-import { formatDuration } from "./format";
+import { formatDuration, formatSigned } from "./format";
 
 // 01-domain-model.md, "Conventions": mass is stored in grams and shown in kg or lb with one decimal.
 const gramsPerPound = 453.59237;
@@ -41,4 +41,13 @@ export function formatValue<T>(
   return measure === "time"
     ? as.time(formatDuration(value))
     : as.reps(count.format(value));
+}
+
+// A change between two session values: + or a true minus, then the size, m:ss when timed.
+export function formatChange(delta: number, measure: string): string {
+  const size = formatValue(Math.abs(delta), measure, {
+    reps: (s) => s,
+    time: (s) => s,
+  });
+  return `${formatSigned(delta, 0).charAt(0)}${size}`;
 }
