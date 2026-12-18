@@ -1660,7 +1660,7 @@
         "docs/spec/05-ux-and-design.md#screens",
         "docs/spec/06-architecture.md#frontend-slices"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "F-041",
