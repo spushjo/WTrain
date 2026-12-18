@@ -79,7 +79,8 @@
     "password_changed": "Password changed. Your other devices have been logged out.",
     "security_link": "Sessions and API tokens",
     "language": "Language",
-    "language_en_us": "English (US)"
+    "language_en_us": "English (US)",
+    "data_link": "Download your data"
   },
   "security": {
     "title": "Security",
@@ -108,6 +109,14 @@
     "revoked": "Revoked",
     "expired": "Expired",
     "no_tokens": "No API tokens yet."
+  },
+  "data": {
+    "title": "Data",
+    "exports_title": "Exports",
+    "sets_csv": "Download all sets (CSV)",
+    "sets_csv_hint": "One line per set with its date, exercise, reps, time and load, for any spreadsheet.",
+    "full_json": "Download everything (JSON)",
+    "full_json_hint": "Your profile, exercises, workouts and sets as stored, for scripts and other apps."
   },
   "setup": {
     "step": "Step {step} of 2",

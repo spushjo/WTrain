@@ -13,6 +13,7 @@ const signedInRoutes = [
   "./exercises/new",
   "./settings",
   "./settings/security",
+  "./settings/data",
   "./no/such/page",
 ];
 test("every route in both themes at 390 and 1280", async ({

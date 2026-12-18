@@ -7,18 +7,20 @@ withDefaults(
     type?: "button" | "submit";
     // A destination makes the button a link that looks the same.
     to?: RouteLocationRaw;
+    // A URL outside the app, such as a download, makes it a plain link.
+    href?: string;
     large?: boolean;
     block?: boolean;
     busy?: boolean;
     disabled?: boolean;
   }>(),
-  { variant: "secondary", type: "button", to: undefined },
+  { variant: "secondary", type: "button", to: undefined, href: undefined },
 );
 </script>
 
 <template>
   <component
-    :is="to ? RouterLink : 'button'"
+    :is="to ? RouterLink : href ? 'a' : 'button'"
     class="button"
     :class="{
       'button--primary': variant === 'primary',
@@ -29,8 +31,9 @@ withDefaults(
       'button--busy': busy,
     }"
     :to="to"
-    :type="to ? undefined : type"
-    :disabled="to ? undefined : disabled || busy"
+    v-bind="href ? { href } : {}"
+    :type="to || href ? undefined : type"
+    :disabled="to || href ? undefined : disabled || busy"
     :aria-busy="busy || undefined"
   >
     <slot />
