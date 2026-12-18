@@ -190,6 +190,27 @@ export interface Prefill {
   target: NextSession | null;
 }
 
+export interface WorkoutSummaryExercise {
+  exercise_id: string;
+  name: string;
+  session_value: number | null;
+  work_sets: number;
+}
+
+export interface WorkoutSummary {
+  id: string;
+  started_at: string;
+  time_zone: string;
+  local_date: string;
+  ended_at: string | null;
+  exercises: WorkoutSummaryExercise[];
+}
+
+export interface WorkoutList {
+  items: WorkoutSummary[];
+  next_cursor: string | null;
+}
+
 export interface WorkoutExercise {
   id: string;
   workout_id: string;

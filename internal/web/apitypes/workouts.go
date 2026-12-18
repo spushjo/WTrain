@@ -41,6 +41,30 @@ type Workout struct {
 	UpdatedAt   string            `json:"updated_at" example:"2026-12-13T06:20:00.000Z"`
 }
 
+// WorkoutList is a page of GET /api/v1/workouts, newest first; next_cursor is null on the last page.
+type WorkoutList struct {
+	Items      []WorkoutSummary `json:"items"`
+	NextCursor *string          `json:"next_cursor" example:"eyJ0IjoxNzk3MTUwMDAwMDAwLCJpZCI6IjAxOWEwZjQwLTAwMDAtNzAwMC04MDAwLTAwMDAwMDAwMDAwMSJ9"`
+}
+
+// WorkoutSummary is one row of the history: the workout and each exercise's total (04-api.md, "Shapes").
+type WorkoutSummary struct {
+	ID        string                   `json:"id" example:"019a0f40-0000-7000-8000-000000000001"`
+	StartedAt string                   `json:"started_at" example:"2026-12-13T06:20:00.000Z"`
+	TimeZone  string                   `json:"time_zone" example:"Europe/Istanbul"`
+	LocalDate string                   `json:"local_date" example:"2026-12-13"`
+	EndedAt   *string                  `json:"ended_at" example:"2026-12-13T07:05:00.000Z"`
+	Exercises []WorkoutSummaryExercise `json:"exercises"`
+}
+
+// WorkoutSummaryExercise is one exercise of a listed workout: its M-01 value and its number of work sets.
+type WorkoutSummaryExercise struct {
+	ExerciseID   string `json:"exercise_id" example:"019a0f3f-0000-7000-8000-000000000001"`
+	Name         string `json:"name" example:"Pull-up"`
+	SessionValue *int64 `json:"session_value" example:"40"`
+	WorkSets     int    `json:"work_sets" example:"5"`
+}
+
 // ActiveWorkout is the answer of GET /api/v1/workouts/active.
 type ActiveWorkout struct {
 	Workout *Workout `json:"workout"`

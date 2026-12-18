@@ -120,6 +120,9 @@ func TestUserScoping(t *testing.T) {
 		if active, err := workouts.Active(ctx, other); err != nil || active != nil {
 			t.Errorf("another user's active workout is %v (err %v), want none of the owner's", active, err)
 		}
+		if page, err := workouts.List(ctx, other, workoutsvc.ListFilter{Limit: 50, ExerciseID: pullUp.ID}); err != nil || len(page.Items) != 0 {
+			t.Errorf("another user's history filtered by the owner's exercise lists %d workouts (err %v), want none", len(page.Items), err)
+		}
 		if w, err := workouts.Get(ctx, owner, workoutID); err != nil || len(w.Exercises) != 1 || len(w.Exercises[0].Sets) != 1 {
 			t.Errorf("the owner's workout has %+v (err %v) after another user's deletes, want its exercise and set kept", w.Exercises, err)
 		}

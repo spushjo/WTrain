@@ -1005,6 +1005,43 @@
         }
       }
     },
+    "/api/v1/workouts": {
+      "get": {
+        "summary": "A page of the history, newest first, filtered by exercise and local dates",
+        "security": [
+          {
+            "session": []
+          },
+          {
+            "bearer": [
+              "read"
+            ]
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WorkoutList"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error envelope",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/workouts/active": {
       "get": {
         "summary": "The newest unfinished workout started in the last 12 hours, or null",
@@ -3583,6 +3620,30 @@
           "position"
         ]
       },
+      "WorkoutList": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WorkoutSummary"
+            }
+          },
+          "next_cursor": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "examples": [
+              "eyJ0IjoxNzk3MTUwMDAwMDAwLCJpZCI6IjAxOWEwZjQwLTAwMDAtNzAwMC04MDAwLTAwMDAwMDAwMDAwMSJ9"
+            ]
+          }
+        },
+        "required": [
+          "items",
+          "next_cursor"
+        ]
+      },
       "WorkoutPatch": {
         "type": "object",
         "properties": {
@@ -3651,6 +3712,96 @@
         "required": [
           "started_at",
           "time_zone"
+        ]
+      },
+      "WorkoutSummary": {
+        "type": "object",
+        "properties": {
+          "ended_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "examples": [
+              "2026-12-13T07:05:00.000Z"
+            ]
+          },
+          "exercises": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WorkoutSummaryExercise"
+            }
+          },
+          "id": {
+            "type": "string",
+            "examples": [
+              "019a0f40-0000-7000-8000-000000000001"
+            ]
+          },
+          "local_date": {
+            "type": "string",
+            "examples": [
+              "2026-12-13"
+            ]
+          },
+          "started_at": {
+            "type": "string",
+            "examples": [
+              "2026-12-13T06:20:00.000Z"
+            ]
+          },
+          "time_zone": {
+            "type": "string",
+            "examples": [
+              "Europe/Istanbul"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "started_at",
+          "time_zone",
+          "local_date",
+          "ended_at",
+          "exercises"
+        ]
+      },
+      "WorkoutSummaryExercise": {
+        "type": "object",
+        "properties": {
+          "exercise_id": {
+            "type": "string",
+            "examples": [
+              "019a0f3f-0000-7000-8000-000000000001"
+            ]
+          },
+          "name": {
+            "type": "string",
+            "examples": [
+              "Pull-up"
+            ]
+          },
+          "session_value": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "examples": [
+              40
+            ]
+          },
+          "work_sets": {
+            "type": "integer",
+            "examples": [
+              5
+            ]
+          }
+        },
+        "required": [
+          "exercise_id",
+          "name",
+          "session_value",
+          "work_sets"
         ]
       },
       "WorkoutSummaryReport": {
