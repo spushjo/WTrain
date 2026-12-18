@@ -102,11 +102,12 @@ type ExerciseAnalytics struct {
 	NextTarget      *NextSession    `json:"next_target"`
 }
 
-// SeriesPoint is a session with a value (M-01); is_pr marks a PR after the first session (M-02).
+// SeriesPoint is a session with a value (M-01) and its work sets; is_pr marks a PR after the first session (M-02).
 type SeriesPoint struct {
 	WorkoutID string `json:"workout_id" example:"019a0f40-0000-7000-8000-000000000001"`
 	LocalDate string `json:"local_date" example:"2026-12-04"`
 	Value     int64  `json:"value" example:"39"`
+	WorkSets  int    `json:"work_sets" example:"5"`
 	IsPR      bool   `json:"is_pr" example:"true"`
 }
 

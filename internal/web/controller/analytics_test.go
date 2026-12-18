@@ -25,6 +25,7 @@ type analyticsReference struct {
 	Exercises map[string]struct {
 		Name     string   `json:"name"`
 		Values   []int64  `json:"values"`
+		WorkSets []int    `json:"work_sets"`
 		Dates    []string `json:"dates"`
 		PREvents []struct {
 			Date         string `json:"date"`
@@ -142,6 +143,7 @@ type exerciseAnalytics struct {
 	Series []struct {
 		LocalDate string `json:"local_date"`
 		Value     int64  `json:"value"`
+		WorkSets  int    `json:"work_sets"`
 		IsPR      bool   `json:"is_pr"`
 	} `json:"series"`
 	Trend struct {
@@ -200,6 +202,10 @@ func TestExerciseAnalytics(t *testing.T) {
 			if p.LocalDate != ref.Dates[i] || p.Value != ref.Values[i] || p.IsPR != celebrated[p.LocalDate] {
 				t.Errorf("series point %d is %+v, want %s value %d is_pr %v (M-01, M-02: the baseline is no PR)",
 					i, p, ref.Dates[i], ref.Values[i], celebrated[ref.Dates[i]])
+			}
+			if p.WorkSets != ref.WorkSets[i] {
+				t.Errorf("series point %d (%s) counts %d work sets, want %d: the Sessions table's Sets column (05)",
+					i, p.LocalDate, p.WorkSets, ref.WorkSets[i])
 			}
 		}
 

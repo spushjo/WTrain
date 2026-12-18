@@ -332,6 +332,7 @@ export interface SeriesPoint {
   workout_id: string;
   local_date: string;
   value: number;
+  work_sets: number;
   is_pr: boolean;
 }
 

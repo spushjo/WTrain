@@ -2946,6 +2946,12 @@
               39
             ]
           },
+          "work_sets": {
+            "type": "integer",
+            "examples": [
+              5
+            ]
+          },
           "workout_id": {
             "type": "string",
             "examples": [
@@ -2957,6 +2963,7 @@
           "workout_id",
           "local_date",
           "value",
+          "work_sets",
           "is_pr"
         ]
       },
