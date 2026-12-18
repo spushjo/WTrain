@@ -2,14 +2,14 @@
 import { useQuery } from "@tanstack/vue-query";
 import { computed, ref } from "vue";
 import { useI18n } from "vue-i18n";
-import { dashboardQuery, InsightList, TargetSets } from "@/entities/analytics";
+import { dashboardQuery, InsightList, NextTarget } from "@/entities/analytics";
 import { exercisesQuery } from "@/entities/exercise";
 import { profileQuery } from "@/entities/owner";
 import { activeWorkoutQuery } from "@/entities/workout";
 import { ExercisePicker } from "@/features/pick-exercise";
 import { useStartWorkout } from "@/features/start-workout";
-import { type NextSession, messageKeyOf } from "@/shared/api";
-import { formatLocalLongDate, formatTime, formatValue } from "@/shared/lib";
+import { messageKeyOf } from "@/shared/api";
+import { formatLocalLongDate, formatTime } from "@/shared/lib";
 import {
   AppButton,
   AppPanel,
@@ -18,7 +18,6 @@ import {
   ErrorState,
   FormMessage,
   PageHeader,
-  StatValue,
 } from "@/shared/ui";
 import FirstRunChecklist from "./FirstRunChecklist.vue";
 import SinceList from "./SinceList.vue";
@@ -68,33 +67,6 @@ const activeMeta = computed(() => {
     exercises: w.exercises.map((e) => e.exercise_name).join(", "),
   });
 });
-
-// 05, "Today": the hero number, its unit and the reason line, in m:ss for a timed exercise.
-function target(n: NextSession) {
-  const sets = n.per_set.length;
-  return formatValue(n.target_total, measureOf(n.exercise_id), {
-    reps: (value) => ({ value, unit: t("today.target_unit", { sets }) }),
-    time: (value) => ({ value, unit: t("today.target_unit_time", { sets }) }),
-  });
-}
-
-function reason(n: NextSession): string {
-  const measure = measureOf(n.exercise_id);
-  const last = formatValue(n.last_value, measure, {
-    reps: (v) => v,
-    time: (v) => v,
-  });
-  switch (n.reason_key) {
-    case "ns.reason.best_of_last3":
-      return t("ns.reason.best_of_last3", { last });
-    case "ns.reason.reentry":
-      return t("ns.reason.reentry", { last });
-    default:
-      return measure === "time"
-        ? t("ns.reason.last_plus_one_time", { last })
-        : t("ns.reason.last_plus_one", { last });
-  }
-}
 
 function retry() {
   void active.refetch();
@@ -155,15 +127,9 @@ function retry() {
             )
           "
         >
-          <StatValue
+          <NextTarget
             hero
-            :label="t('today.target_label')"
-            :value="target(next).value"
-            :unit="target(next).unit"
-            :delta="reason(next)"
-          />
-          <TargetSets
-            :targets="next.per_set"
+            :next="next"
             :measure="measureOf(next.exercise_id)"
           />
           <FormMessage v-if="error">{{ t(messageKeyOf(error)) }}</FormMessage>
