@@ -14,6 +14,9 @@ export const queryKeys = {
   workouts: ["workouts"] as const,
   activeWorkout: ["workouts", "active"] as const,
   workout: (id: string) => ["workouts", "one", id] as const,
+  // Under "workouts": any workout write refreshes History.
+  workoutList: (filters: Record<string, string>) =>
+    ["workouts", "list", filters] as const,
   // Under its workout: whatever refreshes the workout refreshes the comparison too.
   workoutSummary: (id: string) => ["workouts", "one", id, "summary"] as const,
   // Without as_of: each visit asks as of its own clock, and offline the last answer stands (I32-2).

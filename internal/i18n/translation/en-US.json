@@ -34,7 +34,6 @@
     "document_title": "{page} · WTrain"
   },
   "common": {
-    "coming_soon": "Coming soon.",
     "loading": "Loading…",
     "offline_uncached": "You're offline and this hasn't been loaded before.",
     "retry": "Try again"
@@ -290,7 +289,18 @@
     "dark": "Dark"
   },
   "history": {
-    "title": "History"
+    "title": "History",
+    "filters": "Filter workouts",
+    "exercise": "Exercise",
+    "all_exercises": "All exercises",
+    "from": "From",
+    "to": "To",
+    "empty": "No workouts yet. Workouts you log appear here.",
+    "go_today": "Go to Today",
+    "no_match": "No workouts match these filters.",
+    "total": "{name} · {value} reps",
+    "total_time": "{name} · {value}",
+    "load_more": "Load more"
   },
   "exercises": {
     "title": "Exercises",
