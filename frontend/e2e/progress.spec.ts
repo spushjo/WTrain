@@ -46,6 +46,16 @@ test("Pull-up shows 13 points, PRs and the trend sentence", async ({
     "the next-session card within 1 s of navigation",
   ).toBeVisible({ timeout: 1_000 });
 
+  // 05, "Exercise progress": opened from the insight cards and from the Exercises list.
+  await page
+    .getByRole("link", { name: "Bar dip: no new best in the last 3 sessions." })
+    .click();
+  await expect(
+    page.getByRole("heading", { level: 1 }),
+    "the plateau card opens its exercise's progress",
+  ).toHaveText("Bar dip");
+  await expect(page).toHaveURL(new RegExp(`/exercises/${ids["bar-dip"]}$`));
+
   await page
     .getByRole("navigation")
     .getByRole("link", { name: "Exercises" })
