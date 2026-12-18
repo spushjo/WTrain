@@ -22,6 +22,7 @@ var testDist = fstest.MapFS{
 	"index.html":               {Data: []byte(`<!doctype html><html><head><base href="/"><title>WTrain</title></head><body></body></html>`)},
 	"assets/index-B4x9Qz1a.js": {Data: []byte(`console.log("wtrain")`)},
 	"favicon.svg":              {Data: []byte(`<svg xmlns="http://www.w3.org/2000/svg"/>`)},
+	"manifest.webmanifest":     {Data: []byte(`{"name":"WTrain"}`)},
 }
 
 // migratedDataDir is a data directory whose wtrain.db is at schema version 2, held open as a server holds it.

@@ -102,7 +102,7 @@ format-check: ## gofumpt and Prettier must have nothing to reformat
 	@out="$$($(GOFUMPT) -l .)"; if [ -n "$$out" ]; then echo "gofumpt would reformat:"; echo "$$out"; exit 1; fi
 	cd frontend && npm run format:check
 
-typecheck: ## vue-tsc over the app and the Node-side config and e2e files
+typecheck: ## vue-tsc over the app, the service worker and the Node-side config and e2e files
 	cd frontend && npm run typecheck
 
 e2e: build ## Playwright against the built binary on a temp data dir

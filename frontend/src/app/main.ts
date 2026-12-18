@@ -5,6 +5,7 @@ import { i18n } from "@/shared/i18n";
 import App from "./App.vue";
 import { queryClient } from "./providers/query";
 import { router } from "./router";
+import { registerServiceWorker } from "./sw/register";
 import "./styles/index.css";
 
 createApp(App)
@@ -13,3 +14,6 @@ createApp(App)
   .use(VueQueryPlugin, { queryClient })
   .use(router)
   .mount("#app");
+
+if (import.meta.env.PROD && "serviceWorker" in navigator)
+  registerServiceWorker(router, queryClient);

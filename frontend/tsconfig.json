@@ -17,5 +17,6 @@
       "@/*": ["./src/*"]
     }
   },
-  "include": ["src/**/*.ts", "src/**/*.vue", ".storybook/**/*.ts"]
+  "include": ["src/**/*.ts", "src/**/*.vue", ".storybook/**/*.ts"],
+  "exclude": ["src/app/sw/sw.ts"]
 }

@@ -28,8 +28,14 @@ const picking = ref(false);
 
 // Until F-042 brings the dashboard's suggestion, the hero offers the picker's first exercise.
 const first = computed(() => byDaysSince(exercises.data.value?.items ?? [])[0]);
-const failed = computed(() => active.error.value ?? exercises.error.value);
 const workout = computed(() => active.data.value?.workout ?? null);
+// Resume needs only the active workout, so it shows offline without the exercise list (ADR-0007).
+const loading = computed(
+  () => active.isPending.value || (!workout.value && exercises.isPending.value),
+);
+const failed = computed(
+  () => active.error.value ?? (workout.value ? null : exercises.error.value),
+);
 const activeMeta = computed(() => {
   const w = workout.value;
   const zone = profile.data.value?.time_zone;
@@ -49,12 +55,12 @@ function retry() {
 <template>
   <div class="today-page">
     <PageHeader :title="t('today.title')" />
-    <AppPanel v-if="active.isPending.value || exercises.isPending.value" hero>
+    <AppPanel v-if="loading" hero>
       <AppSkeleton />
     </AppPanel>
     <AppPanel v-else-if="failed" hero>
       <ErrorState
-        :message="t(messageKeyOf(failed))"
+        :error="failed"
         :busy="active.isFetching.value || exercises.isFetching.value"
         @retry="retry"
       />

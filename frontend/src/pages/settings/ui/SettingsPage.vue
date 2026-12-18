@@ -81,7 +81,7 @@ function changeTheme(choice: string) {
       <AppSkeleton v-if="profile.isPending.value" />
       <ErrorState
         v-else-if="profile.isError.value"
-        :message="t(messageKeyOf(profile.error.value))"
+        :error="profile.error.value"
         :busy="profile.isFetching.value"
         @retry="profile.refetch()"
       />

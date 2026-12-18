@@ -148,3 +148,41 @@ test("an unknown path shows Page not found with a way back", async ({
     page.getByRole("heading", { level: 1, name: "Today" }),
   ).toBeVisible();
 });
+
+// F-032: installable, with a worker scoped to the installation's base path (ADR-0007).
+test("is installable: a web manifest and a service worker at the base path", async ({
+  page,
+}) => {
+  await page.goto("./login");
+  const href = await page
+    .locator('link[rel="manifest"]')
+    .evaluate((link: HTMLLinkElement) => link.href);
+  const response = await page.request.get(href);
+  expect(response.headers()["content-type"]).toBe("application/manifest+json");
+  const manifest = await response.json();
+  const accent = await page.evaluate(() =>
+    getComputedStyle(document.documentElement)
+      .getPropertyValue("--wt-accent")
+      .trim(),
+  );
+  expect(manifest.name).toBe("WTrain");
+  expect(
+    manifest.theme_color,
+    "the theme colour is the light theme's --wt-accent",
+  ).toBe(accent);
+  expect(manifest.icons.map((i: { sizes: string }) => i.sizes)).toEqual([
+    "192x192",
+    "512x512",
+  ]);
+  for (const icon of manifest.icons) {
+    const image = await page.request.get(new URL(icon.src, href).href);
+    expect(image.status(), `icon ${icon.src}`).toBe(200);
+    expect(image.headers()["content-type"]).toBe("image/png");
+  }
+  expect(
+    await page.evaluate(
+      async () => (await navigator.serviceWorker.ready).scope,
+    ),
+    "the worker's scope is the base path, so another installation on the host is not its",
+  ).toBe(wtrain().url);
+});

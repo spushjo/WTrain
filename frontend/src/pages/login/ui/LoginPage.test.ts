@@ -4,7 +4,15 @@ import { cleanup, render, screen } from "@testing-library/vue";
 import userEvent from "@testing-library/user-event";
 import { http, HttpResponse } from "msw";
 import { setupServer } from "msw/node";
-import { afterAll, afterEach, beforeAll, describe, expect, it } from "vitest";
+import {
+  afterAll,
+  afterEach,
+  beforeAll,
+  describe,
+  expect,
+  it,
+  vi,
+} from "vitest";
 import { createMemoryHistory, createRouter } from "vue-router";
 import type { ErrorEnvelope } from "@/shared/api";
 import { i18n } from "@/shared/i18n";
@@ -24,7 +32,7 @@ function envelope(code: string): ErrorEnvelope {
   };
 }
 
-async function renderAndSubmit() {
+async function renderLogin() {
   const router = createRouter({
     history: createMemoryHistory(),
     routes: [
@@ -34,6 +42,10 @@ async function renderAndSubmit() {
   });
   await router.push("/login");
   render(LoginPage, { global: { plugins: [i18n, router, VueQueryPlugin] } });
+}
+
+async function renderAndSubmit() {
+  await renderLogin();
   const user = userEvent.setup();
   await user.type(screen.getByLabelText("Username"), "owner");
   await user.type(screen.getByLabelText("Password"), "not-the-password");
@@ -45,6 +57,7 @@ describe("LoginPage", () => {
   afterEach(() => {
     cleanup();
     server.resetHandlers();
+    vi.restoreAllMocks();
   });
   afterAll(() => server.close());
 
@@ -80,5 +93,14 @@ describe("LoginPage", () => {
     expect(await screen.findByRole("alert")).toHaveTextContent(
       "Too many attempts. Try again in 600 seconds.",
     );
+  });
+
+  it("says it is offline when opened without signal", async () => {
+    vi.spyOn(navigator, "onLine", "get").mockReturnValue(false);
+    await renderLogin();
+    expect(
+      screen.getByRole("alert"),
+      "a start offline without a kept Me lands here and must say why (05)",
+    ).toHaveTextContent("You're offline. Connect to the internet to log in.");
   });
 });

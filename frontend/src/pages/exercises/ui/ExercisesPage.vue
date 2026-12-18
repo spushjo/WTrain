@@ -4,7 +4,7 @@ import { computed, ref } from "vue";
 import { useI18n } from "vue-i18n";
 import { exercisesQuery, methodWords } from "@/entities/exercise";
 import { profileQuery } from "@/entities/owner";
-import { type Exercise, messageKeyOf } from "@/shared/api";
+import type { Exercise } from "@/shared/api";
 import { daysSinceLocalDate } from "@/shared/lib";
 import {
   AppBadge,
@@ -59,7 +59,7 @@ function history(e: Exercise): string {
       <AppSkeleton v-if="exercises.isPending.value" />
       <ErrorState
         v-else-if="exercises.isError.value"
-        :message="t(messageKeyOf(exercises.error.value))"
+        :error="exercises.error.value"
         :busy="exercises.isFetching.value"
         @retry="exercises.refetch()"
       />

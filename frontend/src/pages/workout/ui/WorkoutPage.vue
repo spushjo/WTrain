@@ -289,9 +289,7 @@ async function remove(): Promise<void> {
     <AppSkeleton v-if="queries.some((q) => q.isPending.value)" />
     <ErrorState
       v-else-if="queries.some((q) => q.isError.value)"
-      :message="
-        t(messageKeyOf(queries.find((q) => q.isError.value)?.error.value))
-      "
+      :error="queries.find((q) => q.isError.value)?.error.value"
       :busy="queries.some((q) => q.isFetching.value)"
       @retry="queries.forEach((q) => q.refetch())"
     />

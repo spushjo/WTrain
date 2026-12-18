@@ -107,3 +107,155 @@ test("logs two sets offline and syncs them once", async ({
   ]);
   await checkA11y(page);
 });
+
+// F-032: a relaunch at the gym without signal opens from the service worker's cache (ADR-0007).
+test.describe("after a reload", () => {
+  // Its own binary: the journey above leaves its workout open, and Today must offer a start.
+  const fresh = serveFreshBinary();
+
+  test("reload while offline shows the shell", async ({
+    page,
+    context,
+    request,
+  }) => {
+    const owner = await completeSetup(request, fresh().owner);
+    await seedHistory(page, owner);
+    // The server counts a workout as active for 12 hours of its own clock (04), so this runs on real time.
+    await page.clock.setSystemTime(new Date());
+    await page.goto("./");
+    // The worker controls the page from its first visit, so the reads below are cached on the way.
+    await page.waitForFunction(
+      () => navigator.serviceWorker.controller !== null,
+    );
+    await page
+      .getByRole("region", { name: "Pick an exercise to start" })
+      .getByRole("button", { name: "Start pull-up" })
+      .click();
+    await expect(
+      page.getByRole("heading", { level: 1, name: "Pull-up" }),
+    ).toBeVisible();
+    const workoutId = /workouts\/([^/]+)\/log/.exec(page.url())![1];
+    const sets = page.getByRole("list", { name: "Sets" });
+    const banner = page.getByRole("main");
+    // The plan depends on the days since the fixture, so take the reps from the buttons.
+    const logSet = async (n: number) => {
+      const button = page.getByRole("button", {
+        name: new RegExp(`^Log set ${n} · \\d+ reps$`),
+      });
+      const reps = Number(/(\d+) reps$/.exec(await button.innerText())![1]);
+      await button.click();
+      return reps;
+    };
+
+    await context.setOffline(true);
+    const first = await logSet(1);
+    const second = await logSet(2);
+    const waiting = [
+      new RegExp(`^Set 1\\s*${first}\\s*reps\\s*Waiting to sync$`),
+      new RegExp(`^Set 2\\s*${second}\\s*reps\\s*Waiting to sync$`),
+    ];
+    await expect(sets.getByRole("listitem").nth(1)).toHaveText(waiting[1]!);
+
+    // A row says Waiting to sync at once; IndexedDB stores the write a moment later (I32-5).
+    await expect
+      .poll(() =>
+        page.evaluate(
+          () =>
+            new Promise<number>((resolve, reject) => {
+              const open = indexedDB.open("wtrain-outbox");
+              open.onerror = () => reject(open.error);
+              open.onsuccess = () => {
+                const count = open.result
+                  .transaction("entries")
+                  .objectStore("entries")
+                  .count();
+                count.onsuccess = () => {
+                  open.result.close();
+                  resolve(count.result);
+                };
+              };
+            }),
+        ),
+      )
+      .toBe(2);
+    await page.reload();
+    await expect(
+      page.getByRole("heading", { level: 1, name: "Pull-up" }),
+      "the shell, the kept Me and the cached workout open the Log screen",
+    ).toBeVisible();
+    await expect(sets.getByRole("listitem").nth(0)).toHaveText(waiting[0]!);
+    await expect(sets.getByRole("listitem").nth(1)).toHaveText(waiting[1]!);
+    await expect(
+      banner.getByText(
+        "Offline — 2 sets waiting to sync. Keep logging; nothing is lost.",
+      ),
+    ).toBeVisible();
+    await expect(
+      sets.getByRole("listitem").nth(2),
+      "the cached prefill plans the next set",
+    ).toHaveText(/^Set 3.*Now$/);
+    expect(
+      await page.evaluate(async () => {
+        await document.fonts.ready;
+        return [...document.fonts]
+          .filter((f) => f.status === "loaded")
+          .map((f) => `${f.family} ${f.weight}`)
+          .sort();
+      }),
+      "the fonts come from the precache",
+    ).toEqual([
+      "Atkinson Hyperlegible Next 400",
+      "Atkinson Hyperlegible Next 700",
+      "Barlow Condensed 600",
+    ]);
+    await checkA11y(page);
+
+    await page.goto("./");
+    await expect(
+      page
+        .getByRole("region", { name: "Workout in progress" })
+        .getByRole("link", { name: "Resume" }),
+      "Today resumes from the cached active workout",
+    ).toHaveAttribute("href", new RegExp(`workouts/${workoutId}/log$`));
+    await checkA11y(page);
+
+    await page
+      .getByRole("navigation", { name: "Main" })
+      .getByRole("link", { name: "Exercises" })
+      .click();
+    await expect(
+      page.getByText("You're offline and this hasn't been loaded before."),
+      "the exercise list is not on ADR-0007's cached list",
+    ).toBeVisible();
+
+    await context.setOffline(false);
+    await expect(
+      banner.getByText(/waiting to sync|Syncing/),
+      "the queued sets sync once the network returns",
+    ).toHaveCount(0);
+    const stored = await page.request.get(`api/v1/workouts/${workoutId}`);
+    expect(
+      (await stored.json()).exercises[0].sets.map(
+        (s: { position: number; reps: number }) => [s.position, s.reps],
+      ),
+      "the server holds each set exactly once",
+    ).toEqual([
+      [0, first],
+      [1, second],
+    ]);
+  });
+});
+
+test("an offline start without a kept owner asks to log in online", async ({
+  page,
+  context,
+}) => {
+  await page.goto("./login");
+  await page.waitForFunction(() => navigator.serviceWorker.controller !== null);
+  await context.setOffline(true);
+  await page.goto("./");
+  await expect(page).toHaveURL(/\/login\?next=/);
+  await expect(page.getByRole("alert")).toHaveText(
+    "You're offline. Connect to the internet to log in.",
+  );
+});

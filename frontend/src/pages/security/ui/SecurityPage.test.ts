@@ -225,6 +225,30 @@ describe("SecurityPage", () => {
     await expect.poll(() => deleted).toBe(sessions[0].id);
   });
 
+  it("logs out this device and forgets the owner kept for offline starts", async () => {
+    serve();
+    server.use(
+      http.post(
+        "*/api/v1/auth/logout",
+        () => new HttpResponse(null, { status: 204 }),
+      ),
+    );
+    localStorage.setItem("wtrain.me", JSON.stringify({ user: profile }));
+    await renderSecurity();
+    const list = await screen.findByRole("list", { name: "Sessions" });
+    const [thisDevice] = await within(list).findAllByRole("listitem");
+
+    const user = userEvent.setup();
+    await user.click(
+      within(thisDevice!).getByRole("button", { name: "Log out" }),
+    );
+    await expect
+      .poll(() => localStorage.getItem("wtrain.me"), {
+        message: "a logged-out device must not open the app offline (05)",
+      })
+      .toBeNull();
+  });
+
   it("revokes a token and shows it as revoked", async () => {
     const tokens = [{ ...created }];
     serve(tokens);

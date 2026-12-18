@@ -138,7 +138,7 @@ async function setArchived(archived: boolean) {
     <AppSkeleton v-if="id !== null && existing.isPending.value" />
     <ErrorState
       v-else-if="existing.isError.value"
-      :message="t(messageKeyOf(existing.error.value))"
+      :error="existing.error.value"
       :busy="existing.isFetching.value"
       @retry="existing.refetch()"
     />

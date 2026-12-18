@@ -2,7 +2,7 @@ import "@testing-library/jest-dom/vitest";
 import { QueryClient, VueQueryPlugin } from "@tanstack/vue-query";
 import { cleanup, render, screen, waitFor } from "@testing-library/vue";
 import { createPinia } from "pinia";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { defineComponent, h } from "vue";
 import { createMemoryHistory, createRouter } from "vue-router";
 import { i18n } from "@/shared/i18n";
@@ -17,6 +17,7 @@ async function renderShell(path: string) {
     history: createMemoryHistory(),
     routes: [
       { path: "/", name: "today", component: page("Today") },
+      { path: "/login", name: "login", component: page("Log in to WTrain") },
       { path: "/history", name: "history", component: page("History") },
       { path: "/exercises", name: "exercises", component: page("Exercises") },
       { path: "/settings", name: "settings", component: page("Settings") },
@@ -43,7 +44,27 @@ async function renderShell(path: string) {
 }
 
 describe("AppShell", () => {
-  afterEach(cleanup);
+  afterEach(() => {
+    cleanup();
+    vi.restoreAllMocks();
+  });
+
+  it("shows the sync banner on signed-in screens but not on login", async () => {
+    vi.spyOn(navigator, "onLine", "get").mockReturnValue(false);
+    const offline = /^Offline — /;
+    const { router } = await renderShell("/");
+    expect(
+      await screen.findByText(offline),
+      "offline on a signed-in screen (05, Log session)",
+    ).toBeVisible();
+
+    await router.push("/login");
+    await screen.findByRole("heading", { name: "Log in to WTrain" });
+    expect(
+      screen.queryByText(offline),
+      "the login screen has no sets to keep and says offline itself",
+    ).not.toBeInTheDocument();
+  });
 
   it("moves focus to the h1 on route change", async () => {
     const { router, container } = await renderShell("/");

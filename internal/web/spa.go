@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"io/fs"
 	"net/http"
+	"path"
 	"strings"
 
 	"github.com/gin-gonic/gin"
@@ -56,6 +57,10 @@ func serveDistFile(c *gin.Context, dist fs.FS, name string) {
 		c.Header("Cache-Control", "public, max-age=31536000, immutable")
 	} else {
 		c.Header("Cache-Control", "no-cache")
+	}
+	// Go's MIME table lacks .webmanifest, and a sniffed text/plain manifest is not installable (R4-28).
+	if path.Ext(name) == ".webmanifest" {
+		c.Header("Content-Type", "application/manifest+json")
 	}
 	http.ServeFileFS(c.Writer, c.Request, dist, name)
 }
