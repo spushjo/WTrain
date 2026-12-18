@@ -1,5 +1,5 @@
-import { expect, type Page, test } from "@playwright/test";
-import { checkA11y } from "./support/axe";
+import { expect, test } from "@playwright/test";
+import { sweep } from "./support/axe";
 import { serveFreshBinary } from "./support/server";
 import { completeSetup } from "./support/setup";
 
@@ -15,27 +15,6 @@ const signedInRoutes = [
   "./settings/security",
   "./no/such/page",
 ];
-const widths = [390, 1280];
-const themes = ["light", "dark"] as const;
-
-// The owner's theme is `system`, so the emulated OS preference picks the palette.
-async function sweep(page: Page, path: string) {
-  for (const width of widths) {
-    for (const theme of themes) {
-      await page.setViewportSize({ width, height: 800 });
-      await page.emulateMedia({ colorScheme: theme });
-      await page.goto(path);
-      await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
-      await page.waitForLoadState("networkidle");
-      await expect(
-        page.locator("html"),
-        `${path} at ${width} px follows the ${theme} OS preference`,
-      ).toHaveAttribute("data-theme", theme);
-      await checkA11y(page);
-    }
-  }
-}
-
 test("every route in both themes at 390 and 1280", async ({
   page,
   request,
@@ -65,7 +44,11 @@ test("every route in both themes at 390 and 1280", async ({
   });
   expect(created.status(), "create an exercise").toBe(201);
   const { id } = await created.json();
-  for (const path of [...signedInRoutes, `./exercises/${id}/edit`])
+  for (const path of [
+    ...signedInRoutes,
+    `./exercises/${id}`,
+    `./exercises/${id}/edit`,
+  ])
     await sweep(page, path);
 
   // A workout in progress gives Today its Resume hero and the log and workout routes a workout to open.

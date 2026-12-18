@@ -28,7 +28,7 @@ Every path is relative to the installation base path (06-architecture.md, "Servi
 | `/history` | `history` | `pages/history/ui/HistoryPage.vue` | `GET /api/v1/workouts` | F-011 (placeholder), F-046 |
 | `/exercises` | `exercises` | `pages/exercises/ui/ExercisesPage.vue` | `GET /api/v1/exercises` | F-011 (placeholder), F-012 |
 | `/exercises/new` | `exercise-new` | `pages/exercise-form/ui/ExerciseFormPage.vue` | `POST /api/v1/exercises` | F-012 |
-| `/exercises/:id` | `exercise` | `pages/exercise-progress/ui/ExerciseProgressPage.vue` | `GET /api/v1/analytics/exercises/{id}` | F-043 |
+| `/exercises/:id` | `exercise` | `pages/exercise-progress/ui/ExerciseProgressPage.vue` | `GET /api/v1/analytics/exercises/{id}` | F-042 (placeholder, the target of insight links), F-043 |
 | `/exercises/:id/edit` | `exercise-edit` | `pages/exercise-form/ui/ExerciseFormPage.vue` | `PATCH /api/v1/exercises/{id}` | F-012 |
 | `/settings` | `settings` | `pages/settings/ui/SettingsPage.vue` | `GET`/`PATCH /api/v1/profile`, `PUT /api/v1/auth/password` | F-009, F-011 |
 | `/settings/security` | `security` | `pages/security/ui/SecurityPage.vue` | sessions and tokens endpoints | F-010 |
@@ -125,7 +125,7 @@ Mockup: `docs/mockups/dashboard.html`. Data: `GET /api/v1/analytics/dashboard` a
 
 Phone layout, top to bottom: page header (eyebrow with the long date, title "Today"); the hero panel; "Since last trained"; "What changed"; "Workouts per week". Desktop: the hero and "Since last trained" in the wide column (7 of 12), "What changed" and "Workouts per week" in the narrow column (5 of 12).
 
-The hero panel shows `next_session`: title "Next: {name}", a meta line "{days} days since last time", the target total as the hero number with "reps in {n} sets", a reason line, the per-set targets as `target-sets`, and two buttons: "Start {name, lowercased}" (primary) and "Choose another" (secondary, opens the exercise picker dialog sorted by days since). When an active workout exists, the hero is replaced by "Workout in progress" with the exercise names, the start time and "Resume" (primary, to `log`); it needs only the active workout, so offline it shows from the cache even when the exercise list was never loaded (F-032). When `next_session` is null but exercises exist, the hero shows "Pick an exercise to start" with the picker.
+The hero panel shows `next_session`: title "Next: {name}", a meta line "{days} days since last time", the target total as the hero number with "reps in {n} sets", a reason line, the per-set targets as `target-sets`, and two buttons: "Start {name, lowercased}" (primary) and "Choose another" (secondary, opens the exercise picker dialog sorted by days since). When an active workout exists, the hero is replaced by "Workout in progress" with the exercise names, the start time and "Resume" (primary, to `log`); it needs only the active workout, so offline it shows from the cache even when the exercise list was never loaded (F-032). When `next_session` is null but exercises exist, the hero shows "Pick an exercise to start" with "Choose another", which opens the picker. For a timed exercise the hero number, the reason's `{last}` and each `target-sets` cell read `m:ss`, and the unit is "seconds in {n} sets" (`today.target_unit_time`).
 
 The reason line comes from `next_session.reason_key`:
 
@@ -136,20 +136,20 @@ The reason line comes from `next_session.reason_key`:
 | `ns.reason.best_of_last3` | Last time {last}. Matches your best of the last 3 sessions. | `ns.reason.best_of_last3` |
 | `ns.reason.reentry` | Last time {last}. It has been a while, so repeat it. | `ns.reason.reentry` |
 
-"Since last trained" lists `days_since` in the order the API returns (days descending): the name, a `badge--neutral` "next" on the suggested exercise, "Last: {short date}, {value} reps" (from `last_local_date` and `last_value`) and the days as a large number with the unit "days" ("day" for 1, "today" for 0). "All exercises" links to `exercises`. Exercises listed in `next_session.not_trained_yet` appear at the end with "Not trained yet" instead of a number.
+"Since last trained" lists `days_since` in the order the API returns (days descending): the name, a `badge--neutral` "next" on the suggested exercise, "Last: {short date}, {value} reps" (from `last_local_date` and `last_value`) and the days as a large number with the unit "days" ("day" for 1; for 0 only the word "today", without a number; `today.since_days`). "All exercises" links to `exercises`. Exercises listed in `next_session.not_trained_yet` appear at the end with "Not trained yet" instead of a number.
 
-"What changed" renders `insights` (cards 2 to 5; card 1 is the hero) in the order returned, as `insight-list` items with an icon, a headline and a detail line, each a link built from `link.route` and `link.params`. Keys, parameters and copy per `kind` are in 03-analytics.md, "Insight cards". When no card qualifies, the panel is not rendered.
+"What changed" renders `insights` (cards 2 to 5; card 1 is the hero) in the order returned, as `insight-list` items with an icon, a headline and a detail line. The headline is a link built from `link.route` and `link.params`, and the detail line is its accessible description (`aria-describedby`), so the link's name stays the headline. `{value}` and `{last_value}` read `m:ss` for a timed exercise, whose measure Today takes from the exercise list. Keys, parameters and copy per `kind` are in 03-analytics.md, "Insight cards". When no card qualifies, the panel is not rendered.
 
-"Workouts per week" is a bar chart of `weekly` (12 ISO weeks, oldest first): one bar per week, the current incomplete week drawn as an outlined bar, a hairline grid, the y axis in whole workouts, x labels on every other week. The note below the chart reads "This week so far: {n}. The outlined bar is a week that isn't over yet." "Show as table" toggles a `data-table` with Week (`Week of Dec 7`) and Workouts.
+"Workouts per week" is a bar chart of `weekly` (12 ISO weeks, oldest first): one bar per week, the current incomplete week drawn as an outlined bar, a hairline grid, the y axis in whole workouts, x labels on every other week. Every week has a bar, a week without workouts a bar of zero height, and each bar's `<title>` reads "Week of {date}: {n} workouts" ("… so far" for the current week). The SVG's own title reads "Workouts per week from the week of {from} to the week of {to}: {first} in the first week, {last} so far in this one." The note below the chart reads "This week so far: {n}. The outlined bar is a week that isn't over yet." "Show as table", a button in the panel header, toggles a `data-table` with Week (`Week of Dec 7`) and Workouts in place of the chart and its note, and then reads "Show as chart".
 
-First run. When `first_run.has_workouts` is false the hero and the analytics panels are replaced by a checklist panel titled "Get started" with two rows: "Add an exercise" (to `exercise-new`; ticked when `has_exercises`), "Log your first workout" (to the exercise picker; disabled until an exercise exists). Each row is a link with a status word ("Done" or "To do"), not a coloured dot.
+First run. When `first_run.has_workouts` is false the hero and the analytics panels are replaced by a checklist panel titled "Get started" with two rows: "Add an exercise" (to `exercise-new`; ticked when `has_exercises`), "Log your first workout" (a button that opens the exercise picker; disabled until an exercise exists). Each row is a link or button with a status word ("Done" or "To do"), not a coloured dot; the word is the control's accessible description. Until the first workout, the checklist is the only way to start one from Today.
 
 | Element | Copy | Key |
 | --- | --- | --- |
 | Hero title | Next: {name} | `today.next_title` |
 | Hero meta | {days} days since last time | `today.days_since_meta` |
 | Hero label | Target for today | `today.target_label` |
-| Hero unit | reps in {sets} sets | `today.target_unit` |
+| Hero unit | reps in {sets} sets · seconds in {sets} sets | `today.target_unit`, `today.target_unit_time` |
 | Buttons | Start {name} · Choose another | `today.start`, `today.choose_another` |
 | Resume title | Workout in progress | `today.active_title` |
 | Resume meta | Started {time} · {exercises} | `today.active_meta` |
@@ -158,12 +158,17 @@ First run. When `first_run.has_workouts` is false the hero and the analytics pan
 | Hero without exercises | Add an exercise to start logging. · New exercise | `today.no_exercises`, `exercises.new` |
 | Exercise picker | Choose an exercise · Cancel | `pick_exercise.title`, `pick_exercise.cancel` |
 | Since title | Since last trained | `today.since_title` |
-| Since row | Last: {date}, {value} reps | `today.since_last` |
+| Since row | Last: {date}, {value} reps · Last: {date}, {value} | `today.since_last`, `today.since_last_time` |
+| Since days unit | today · day · days | `today.since_days` |
+| Since badge and link | next · All exercises | `today.next_badge`, `today.all_exercises` |
+| Target cells | Target per set (list label) · Set {n} | `target_sets.label`, `target_sets.set` |
 | Not trained | Not trained yet | `today.not_trained` |
 | Changed title | What changed | `today.changed_title` |
 | Weekly title | Workouts per week | `today.weekly_title` |
 | Weekly note | This week so far: {n}. The outlined bar is a week that isn't over yet. | `today.weekly_note` |
-| Checklist | Get started · Add an exercise · Log your first workout | `today.checklist_*` |
+| Weekly chart | the titles above · Show as table · Show as chart | `today.weekly_chart`, `today.weekly_bar`, `today.weekly_bar_so_far`, `today.show_table`, `today.show_chart` |
+| Weekly table | Week · Workouts · Week of {date} | `today.weekly_week`, `today.weekly_workouts`, `today.week_of` |
+| Checklist | Get started · Add an exercise · Log your first workout · Done · To do | `today.checklist_title`, `today.checklist_add`, `today.checklist_log`, `today.checklist_done`, `today.checklist_todo` |
 
 ### Log session
 
@@ -356,7 +361,7 @@ The first table lists the blocks proven in the mockups. The feature that builds 
 | `stat-grid` | none | `StatGrid.vue` | `shared/ui` | F-005 | Exercise progress header |
 | `target-sets` | `__set`, `__index`, `__reps` | `TargetSets.vue` | `entities/analytics` | F-042 | Hero, Next time |
 | `since-list` | `__item`, `__name`, `__last`, `__days`, `__days-unit` | `SinceList.vue` | `pages/today` | F-042 | Today |
-| `insight-list` | `__item`, `__item--pr`, `__item--trend-down`, `__icon`, `__text`, `__headline`, `__detail` | `InsightList.vue` | `entities/analytics` | F-042 | Today, Breaks |
+| `insight-list` | `__item`, `__item--pr`, `__item--trend-down`, `__icon`, `__text`, `__headline` (the card's link), `__detail` | `InsightList.vue` | `entities/analytics` | F-042 | Today, Breaks |
 | `week-bars` | `__svg`, `__grid`, `__axis`, `__bar`, `__bar--incomplete`, `__value`, `__note` | `WeekBars.vue` | `pages/today` | F-042 | Today |
 | `chart` | `__legend`, `__key`, `__swatch`, `__swatch--pr`, `__swatch--gap`, `__svg`, `__svg--narrow`, `__svg--wide`, `__grid`, `__axis`, `__gap`, `__line`, `__dot`, `__dot--pr`, `__label` | `ProgressChart.vue` | `pages/exercise-progress` | F-043 | Exercise progress |
 | `trend-note` | `__text`, `__meta` | `TrendNote.vue` | `pages/exercise-progress` | F-043 | Exercise progress |
@@ -382,7 +387,7 @@ The first table lists the blocks proven in the mockups. The feature that builds 
 | `dialog` | Modal dialog (Reka UI `Dialog`): `__overlay`, `__content`, `__title`, `__body`, `__actions` | `AppDialog.vue` | `shared/ui` | F-015, its first user (I12-1) |
 | `workout-sets` | One exercise's sets on the Workout screen: `__list`, `__item`, `__index`, `__value`, and in Edit compact steppers with `__add` | `WorkoutSets.vue` | `pages/workout` | F-019 |
 | `toast` | Short confirmation after an action, `role="status"`; `--error` | `AppToast.vue` | `shared/ui` | the first feature that shows one (I11-1) |
-| `checklist` | First-run checklist rows with status words | `FirstRunChecklist.vue` | `pages/today` | F-042 |
+| `checklist` | First-run checklist rows with status words: `__item`, `__task` (the row's link or button), `__status`, `__status--done` | `FirstRunChecklist.vue` | `pages/today` | F-042 |
 | `exercise-picker` | Dialog list of exercises sorted by days since | `ExercisePicker.vue` | `features/pick-exercise` | F-015 |
 | `workout-list` | History rows grouped by month | `WorkoutList.vue` | `pages/history` | F-046 |
 | `checkbox-group` | Native checkboxes in a `fieldset` with its legend and an error described on the group: `__legend`, `__options`, `__option`, `__input`, `__error`, `--invalid` | `CheckboxGroup.vue` | `shared/ui` | F-010 |

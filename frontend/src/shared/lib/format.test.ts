@@ -2,6 +2,8 @@ import { describe, expect, it } from "vitest";
 import {
   daysSinceLocalDate,
   formatDuration,
+  formatLocalLongDate,
+  formatLocalShortDate,
   formatLongDate,
   formatShortDate,
   formatTime,
@@ -44,5 +46,20 @@ describe("format", () => {
       "today was taken in UTC instead of the profile zone",
     ).toBe(3);
     expect(daysSinceLocalDate("2026-12-11", zone, now), "today").toBe(0);
+  });
+
+  it("formats a local date as the day it names, in any machine zone", () => {
+    // 05's Today copy: Dec 4 in "Last: Dec 4, 39 reps", Sunday, December 13 in the eyebrow.
+    const machineZone = process.env.TZ;
+    process.env.TZ = "America/Los_Angeles";
+    try {
+      expect(
+        formatLocalShortDate("2026-12-04"),
+        "a local date read as UTC midnight lands on the day before west of UTC",
+      ).toBe("Dec 4");
+      expect(formatLocalLongDate("2026-12-13")).toBe("Sunday, December 13");
+    } finally {
+      process.env.TZ = machineZone;
+    }
   });
 });

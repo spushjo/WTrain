@@ -502,3 +502,17 @@ The confirmation sweep found that every fix of the first sweep holds, and six mo
 | I41-7 | F-041, R3-21 | Field names inside `ExerciseAnalytics`. | As R3-21, with 04's conventions: `local_date` for dates, `prs.events[]` as `{local_date, value, first_session}`, `prs.current` the last event, `weekly[].reps` the sum of session values (seconds for a timed exercise). `{suggestion}` is the shape `NextSuggestion`. 04 lists them. |
 | I41-8 | F-041, F-042, R3-17 | 06 had F-041 create `entities/analytics`, though no screen reads it until F-042. R3-17 also says cached reads omit `as_of`, while 06 says every analytics query sends it. | F-042 creates the slice with its first query, and F-043 adds the exercise query. F-042 settles `as_of` against R3-17. 06 now says so. |
 | I41-9 | F-041 | `TestAnalyticsLatency` took about 135 ms when GORM scanned the 52 000 set rows. | The set query reads its rows with `Rows()` and a plain `Scan`, giving about 90 ms for each endpoint on this machine. It still goes through GORM, so no raw SQL is involved (rule 7). |
+
+### Implementation (F-042)
+
+| Item | Feature | Gap | Default to follow |
+| --- | --- | --- | --- |
+| I42-1 | F-042, F-043 | Plateau and long-break cards link to the `exercise` route, which F-043 owns. Without it the router cannot resolve the link and Today fails to render. | F-042 registers `/exercises/:id` as a placeholder ("Exercise progress", "Coming soon."), as 05 does for routes ahead of their feature. F-043 replaces the page. |
+| I42-2 | F-042, I41-8, I32-2 | I41-8 left `as_of` on cached reads to F-042. | As I32-2: `dashboardQuery` sends the device's `as_of`, its query key leaves it out, and the service worker caches by path. Each visit refetches, as queries are stale at once. |
+| I42-3 | F-042 | 05 gives "day" for 1 and "today" for 0 days in "Since last trained" without saying whether 0 keeps its number. | 0 shows only "today"; "0 today" would read oddly. 05 now says so. |
+| I42-4 | F-042 | 05 renders a timed hero as `m:ss` followed by "seconds in {n} sets", which reads "2:45 seconds in 3 sets". | Kept as 05 writes it (`today.target_unit_time`). Non-blocking: the owner may prefer "in {n} sets" for a timed target. |
+| I42-5 | F-042 | A card's detail line and a checklist row's status word sit inside the link, so they join its accessible name ("Add an exerciseTo do"). | The headline or task is the link's name; the detail or status word is a sibling that the link names with `aria-describedby`. 05 now says so. |
+| I42-6 | F-042 | With exercises but no workout, the checklist replaces the hero, so Today has no Start button until the first workout. | "Log your first workout" opens the picker, which starts the workout. `start-workout.spec.ts` now starts there. |
+| I42-7 | F-042 | The mockup draws no bar for a week without workouts, but the criterion asks for 12 bars. | Every week has a bar with its `<title>`; an empty week's bar has zero height. 05 gives the titles' copy. |
+| I42-8 | F-042, 03 | 03 names `insight.new_pr.detail` as the card's `detail_key`, but its text is the items joined, each as `insight.new_pr.item`. | The catalogue has no `insight.new_pr.detail`; the client builds the line from `params.items`. The dead-key test would reject an unused key. |
+| I42-9 | F-042, ADR-0019 | Steiger's `fsd/inconsistent-naming` reads `entities/analytics` as a plural among singular slice names. | The rule is off for `entities/` in `steiger.config.ts`; ADR-0019 notes the exception. |

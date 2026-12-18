@@ -16,6 +16,12 @@ export const formatLongDate = inZone({
 });
 export const formatTime = inZone({ hour: "numeric", minute: "2-digit" });
 
+// A local date (YYYY-MM-DD) already names its day: Date parses it as UTC midnight, so read it in UTC.
+export const formatLocalShortDate = (localDate: string) =>
+  formatShortDate(localDate, "UTC");
+export const formatLocalLongDate = (localDate: string) =>
+  formatLongDate(localDate, "UTC");
+
 // m:ss, as 05 writes rest targets and timed sets (160 s is 2:40).
 export function formatDuration(seconds: number): string {
   const s = seconds % 60;

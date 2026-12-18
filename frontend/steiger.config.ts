@@ -12,4 +12,9 @@ export default defineConfig([
     files: ["./src/app/providers/**"],
     rules: { "fsd/segments-by-purpose": "off" },
   },
+  {
+    // "analytics" is a mass noun, not the plural of a slice name (06, "Frontend slices", F-042).
+    files: ["./src/entities/**"],
+    rules: { "fsd/inconsistent-naming": "off" },
+  },
 ]);

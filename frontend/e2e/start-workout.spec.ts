@@ -29,25 +29,29 @@ test("start a workout from Today, reload it, and resume it", async ({
     expect(created.status(), `create ${name}`).toBe(201);
   }
 
+  // Exercises but no workout yet: Today's checklist starts the first one (F-042).
   await page.goto("./");
-  const hero = page.getByRole("region", { name: "Pick an exercise to start" });
-  await expect(hero).toBeVisible();
+  const checklist = page.getByRole("region", { name: "Get started" });
+  await expect(checklist).toBeVisible();
   await checkA11y(page);
 
-  const chooseAnother = hero.getByRole("button", { name: "Choose another" });
-  await chooseAnother.click();
+  const logFirst = checklist.getByRole("button", {
+    name: "Log your first workout",
+  });
+  await logFirst.click();
   const picker = page.getByRole("dialog", { name: "Choose an exercise" });
   await expect(picker.getByRole("button", { name: "Pull-up" })).toBeVisible();
   await checkA11y(page);
   await page.keyboard.press("Escape");
   await expect(picker, "Escape closes the picker").toBeHidden();
-  await expect(chooseAnother, "focus returns to what opened it").toBeFocused();
+  await expect(logFirst, "focus returns to what opened it").toBeFocused();
 
   const puts: Request[] = [];
   page.on("request", (r) => {
     if (r.method() === "PUT") puts.push(r);
   });
-  await hero.getByRole("button", { name: "Start bar dip" }).click();
+  await logFirst.click();
+  await picker.getByRole("button", { name: "Bar dip" }).click();
   await expect(page).toHaveURL(new RegExp(`/workouts/${uuid}/log$`));
   await expect(
     page.getByRole("heading", { level: 1, name: "Bar dip" }),

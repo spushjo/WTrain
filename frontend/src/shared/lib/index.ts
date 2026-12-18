@@ -2,6 +2,8 @@ export { basePath } from "./basePath";
 export {
   daysSinceLocalDate,
   formatDuration,
+  formatLocalLongDate,
+  formatLocalShortDate,
   formatLongDate,
   formatShortDate,
   formatTime,
