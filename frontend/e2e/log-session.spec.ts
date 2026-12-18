@@ -6,8 +6,9 @@ import { completeSetup } from "./support/setup";
 
 const wtrain = serveFreshBinary();
 
-// 07's journey up to what F-016 to F-019 build; F-045 adds the summary after Finish.
-test("log sets in one tap, rest between them, correct one and finish", async ({
+// 07's journey: set 2 logged 2 under its target and set 1 corrected 2 over, so the session
+// still totals next_session's 40, one more than last time and a new best (M-10).
+test("logs the suggested session and sees the summary", async ({
   page,
   request,
 }) => {
@@ -87,11 +88,12 @@ test("log sets in one tap, rest between them, correct one and finish", async ({
 
   await sets.getByRole("button", { name: /^Set 1/ }).click();
   await page.getByRole("button", { name: "One rep more" }).click();
+  await page.getByRole("button", { name: "One rep more" }).click();
   await page
-    .getByRole("button", { name: `Log set 1 · ${first! + 1} reps` })
+    .getByRole("button", { name: `Log set 1 · ${first! + 2} reps` })
     .click();
   await expect(sets.getByRole("listitem").nth(0)).toHaveText(
-    new RegExp(`Set 1\\s*${first! + 1}\\s*reps\\s*Saved`),
+    new RegExp(`Set 1\\s*${first! + 2}\\s*reps\\s*Saved`),
   );
 
   expect(puts, "three PUTs, one per tap of the primary button").toHaveLength(3);
@@ -110,7 +112,7 @@ test("log sets in one tap, rest between them, correct one and finish", async ({
 
   await page.reload();
   await expect(sets.getByRole("listitem").nth(0)).toHaveText(
-    new RegExp(`Set 1\\s*${first! + 1}\\s*reps\\s*Saved`),
+    new RegExp(`Set 1\\s*${first! + 2}\\s*reps\\s*Saved`),
   );
   await expect(sets.getByRole("listitem").nth(1)).toHaveText(
     new RegExp(`Set 2\\s*${second! - 2}\\s*reps\\s*Saved`),
@@ -144,7 +146,7 @@ test("log sets in one tap, rest between them, correct one and finish", async ({
     page.getByRole("list", { name: "Pull-up sets" }).getByRole("listitem"),
     "the Workout screen opens with the sets just logged",
   ).toHaveText([
-    new RegExp(`^Set 1\\s*${first! + 1} reps$`),
+    new RegExp(`^Set 1\\s*${first! + 2} reps$`),
     new RegExp(`^Set 2\\s*${second! - 2} reps$`),
     ...nextSession.per_set
       .slice(2)
@@ -153,5 +155,10 @@ test("log sets in one tap, rest between them, correct one and finish", async ({
   expect(patches, "Finish sends one PATCH").toHaveLength(1);
   expect(Object.keys(patches[0]!.postDataJSON())).toEqual(["ended_at"]);
   expect((await patches[0]!.response())!.status()).toBe(200);
+  const summary = page.getByRole("region", { name: "Compared with last time" });
+  await expect(
+    summary.getByRole("listitem"),
+    "the summary: 40 reps after 39, and 40 beats the best",
+  ).toHaveText([/^Pull-up\s*40 reps, \+1 vs last time\s*New best$/]);
   await checkA11y(page);
 });

@@ -531,3 +531,15 @@ The confirmation sweep found that every fix of the first sweep holds, and six mo
 | I43-8 | F-043, I15-7 | I15-7 left `StartWorkoutButton` to the second page that starts a workout. | Not built: "Log it now" uses `useStartWorkout` with `AppButton`, as Today does; a button component would only wrap those two. |
 | I43-9 | F-043, ADR-0007 | The service worker does not cache `GET /analytics/exercises/{id}`, which ADR-0007 does not list. | Unchanged: offline without a cached answer the screen shows `common.offline_uncached`. Non-blocking: the owner may want the screen offline. |
 | I43-10 | F-043, 05 | "Next time" reuses Today's target block, whose label is "Target for today"; the mockup reads "Target". The Change column of a timed exercise has no stated format. | `NextTarget` takes a `label`; the screen passes "Target". A timed change is signed `m:ss` ("+0:10"). |
+
+### Implementation (F-045)
+
+| Item | Feature | Gap | Default to follow |
+| --- | --- | --- | --- |
+| I45-1 | F-045, 05 | 05 says the Workout screen "opens with the summary panel on top" after finishing, and 03 says M-10 shows on the workout detail screen too. Whether a later visit shows it was open. | Every visit shows it: the screen has no way to know it was opened by Finish, and History (F-046) links to the same screen. |
+| I45-2 | F-045, 03, 04 | 03 does not say what M-10 gives for a session with no work sets, whose M-01 value is undefined. | `value`, `previous_value`, `delta` and `previous_best` are null and `is_pr` false: nothing is compared. The screen leaves such an exercise out, and the whole panel when none has a value. |
+| I45-3 | F-045, 05 | The panel's title, the first-session copy and the timed change had no copy. | "Compared with last time"; a first session reads "{value} reps" with a neutral "First session" badge; a timed change is signed `m:ss` as on Exercise progress (I43-10), now `formatChange` in `shared/lib/units.ts`. |
+| I45-4 | F-045, 04 | `WorkoutSummaryReport` carries no measure, which the screen needs to write `m:ss`. | The screen reads it from the workout it already shows: a timed exercise's work sets carry `duration_ms` (I-07). 04 is unchanged. |
+| I45-5 | F-045, 07 | `log-session.spec.ts` logged set 2 two under target and corrected set 1 one over, a session of 39, while 07's journey ends on 40, "+1 vs last time" and "New best". | Set 1 is corrected two over, so the corrections cancel and the session totals `next_session`'s 40. Set 2 still takes three taps (two minus, then Log), the 00 metric. |
+| I45-6 | F-045, ADR-0007 | Offline, Finish opens the Workout screen while the sets and the PATCH wait in the outbox, and the service worker does not cache the summary. | Non-blocking: the panel shows `common.offline_uncached` and loads when the network returns; it may then miss sets still queued until the next visit. |
+

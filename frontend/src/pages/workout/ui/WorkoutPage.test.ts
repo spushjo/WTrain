@@ -7,9 +7,17 @@ import { setupServer } from "msw/node";
 import { createPinia } from "pinia";
 import { afterAll, afterEach, beforeAll, describe, expect, it } from "vitest";
 import { createMemoryHistory, createRouter } from "vue-router";
-import type { Exercise, Profile, SetEntry, Workout } from "@/shared/api";
+import type {
+  Exercise,
+  Profile,
+  SessionVsLast,
+  SetEntry,
+  Workout,
+  WorkoutSummaryReport,
+} from "@/shared/api";
 import { i18n } from "@/shared/i18n";
 import history from "../../../../../testdata/history/history.json";
+import reference from "../../../../../tools/reference/expected/reference.json";
 import WorkoutPage from "./WorkoutPage.vue";
 
 const server = setupServer();
@@ -74,6 +82,34 @@ function workoutOf(fixture: (typeof history.workouts)[number]): Workout {
 
 const lisbonWorkout = () => workoutOf(lisbon);
 
+// Bar dip's last session in the fixture, 49 after 50.
+const barDipDay = history.workouts.find(
+  (w) => w.started_at === "2026-12-11T15:30:00.000Z",
+)!;
+
+// M-10 of an exercise's last session as GET /workouts/{id}/summary answers it, from reference.json.
+function lastSessionVsLast(
+  key: keyof typeof reference.analytics.exercises,
+): SessionVsLast {
+  const e = reference.analytics.exercises[key];
+  return {
+    exercise_id: idOf(key),
+    name: e.name,
+    value: e.last_vs_previous.last,
+    previous_value: e.last_vs_previous.previous,
+    delta: e.last_vs_previous.delta,
+    previous_best: e.last_vs_previous.previous_pr,
+    is_pr: e.last_vs_previous.last_is_pr,
+  };
+}
+
+function summaryOf(
+  workout: Workout,
+  items: SessionVsLast[],
+): WorkoutSummaryReport {
+  return { workout_id: workout.id, items };
+}
+
 function profileIn(timeZone: string): Profile {
   return {
     id: "019a0f3c-8f2e-7b1a-9c3d-5e6f7a8b9c0d",
@@ -93,7 +129,13 @@ type Sent = { method: string; path: string; body: unknown };
 function serve(
   workout: Workout,
   profile: Profile,
-  { refuse }: { refuse?: Record<string, unknown> } = {},
+  {
+    refuse,
+    summary = summaryOf(workout, []),
+  }: {
+    refuse?: Record<string, unknown>;
+    summary?: WorkoutSummaryReport | "error";
+  } = {},
 ): Sent[] {
   let stored: Workout | null = structuredClone(workout);
   const sent: Sent[] = [];
@@ -113,6 +155,22 @@ function serve(
   server.use(
     http.get("*/api/v1/workouts/:id", () =>
       stored ? HttpResponse.json(stored) : notFound(),
+    ),
+    http.get("*/api/v1/workouts/:id/summary", () =>
+      summary === "error"
+        ? HttpResponse.json(
+            {
+              error: {
+                code: "internal",
+                message: "Something went wrong.",
+                message_key: "api.error.internal",
+                fields: [],
+                request_id: "",
+              },
+            },
+            { status: 500 },
+          )
+        : HttpResponse.json(summary),
     ),
     http.get("*/api/v1/profile", () => HttpResponse.json(profile)),
     http.get("*/api/v1/exercises", () =>
@@ -192,7 +250,14 @@ async function renderWorkout(id = lisbon.id) {
         i18n,
         router,
         createPinia(),
-        [VueQueryPlugin, { queryClient: new QueryClient() }],
+        [
+          VueQueryPlugin,
+          {
+            queryClient: new QueryClient({
+              defaultOptions: { queries: { retry: false } },
+            }),
+          },
+        ],
       ],
     },
   });
@@ -480,5 +545,146 @@ describe("WorkoutPage", () => {
           .map((r) => r.textContent),
       ).toEqual(["Set 10:54", "Set 20:53", "Set 30:53", "Set 40:53"]),
     );
+  });
+
+  describe("summary", () => {
+    function summaryItems(): string[] {
+      const panel = screen.getByRole("region", {
+        name: "Compared with last time",
+      });
+      // Each item's parts: the name, the change and the badge.
+      return within(panel)
+        .getAllByRole("listitem")
+        .map((r) =>
+          Array.from(r.children, (c) => c.textContent?.trim()).join(" "),
+        );
+    }
+
+    it("reads 40 reps, +1 vs last time with New best", async () => {
+      const workout = lisbonWorkout();
+      // The criterion's Pull-up: 8, 8, 8, 8, 8 after the fixture's 39, its best.
+      serve(workout, profileIn("Europe/Istanbul"), {
+        summary: summaryOf(workout, [
+          {
+            exercise_id: idOf("pull-up"),
+            name: "Pull-up",
+            value: 40,
+            previous_value: 39,
+            delta: 1,
+            previous_best: 39,
+            is_pr: true,
+          },
+        ]),
+      });
+      await renderWorkout();
+      await screen.findByRole("region", { name: "Compared with last time" });
+      await waitFor(() =>
+        expect(summaryItems(), "the change and the new best").toEqual([
+          "Pull-up 40 reps, +1 vs last time New best",
+        ]),
+      );
+    });
+
+    it("words a timed change in m:ss, after the one-sided exercise before it", async () => {
+      const workout = workoutOf(plankDay);
+      serve(workout, profileIn("Europe/Istanbul"), {
+        summary: summaryOf(workout, [
+          lastSessionVsLast("pistol-squat"),
+          lastSessionVsLast("plank"),
+        ]),
+      });
+      await renderWorkout(plankDay.id);
+      await screen.findByRole("region", { name: "Compared with last time" });
+      const pistol = reference.analytics.exercises["pistol-squat"];
+      await waitFor(() =>
+        expect(summaryItems(), "reference.json's M-10 for 2026-12-09").toEqual([
+          `Pistol squat ${pistol.last.value} reps, +${pistol.last_vs_previous.delta} vs last time New best`,
+          // Plank's 160 s after 150 s.
+          "Plank 2:40, +0:10 vs last time New best",
+        ]),
+      );
+    });
+
+    it("states a fall with a true minus and no badge", async () => {
+      const workout = workoutOf(barDipDay);
+      serve(workout, profileIn("Europe/Istanbul"), {
+        summary: summaryOf(workout, [lastSessionVsLast("bar-dip")]),
+      });
+      await renderWorkout(barDipDay.id);
+      await screen.findByRole("region", { name: "Compared with last time" });
+      const barDip = reference.analytics.exercises["bar-dip"];
+      await waitFor(() =>
+        expect(summaryItems(), "49 after 50 is no new best").toEqual([
+          `Bar dip ${barDip.last.value} reps, \u2212${-barDip.last_vs_previous.delta} vs last time`,
+        ]),
+      );
+    });
+
+    it("says First session when nothing came before", async () => {
+      const workout = lisbonWorkout();
+      serve(workout, profileIn("Europe/Istanbul"), {
+        summary: summaryOf(workout, [
+          {
+            exercise_id: idOf("pull-up"),
+            name: "Pull-up",
+            value: 30,
+            previous_value: null,
+            delta: null,
+            previous_best: null,
+            is_pr: false,
+          },
+        ]),
+      });
+      await renderWorkout();
+      await screen.findByRole("region", { name: "Compared with last time" });
+      await waitFor(() =>
+        expect(summaryItems(), "a baseline, not a change").toEqual([
+          "Pull-up 30 reps First session",
+        ]),
+      );
+    });
+
+    it("leaves out an exercise with no value, and the panel when none has one", async () => {
+      const workout = lisbonWorkout();
+      serve(workout, profileIn("Europe/Istanbul"), {
+        summary: summaryOf(workout, [
+          {
+            exercise_id: idOf("pull-up"),
+            name: "Pull-up",
+            value: null,
+            previous_value: null,
+            delta: null,
+            previous_best: null,
+            is_pr: false,
+          },
+        ]),
+      });
+      await renderWorkout();
+      await screen.findByRole("list", { name: "Pull-up sets" });
+      await waitFor(() =>
+        expect(
+          screen.queryByRole("region", { name: "Compared with last time" }),
+          "nothing to compare, nothing shown once the summary is in",
+        ).not.toBeInTheDocument(),
+      );
+    });
+
+    it("keeps the workout on screen when the summary fails", async () => {
+      serve(lisbonWorkout(), profileIn("Europe/Istanbul"), {
+        summary: "error",
+      });
+      await renderWorkout();
+      const panel = await screen.findByRole("region", {
+        name: "Compared with last time",
+      });
+      expect(
+        await within(panel).findByRole("button", { name: "Try again" }),
+        "the summary panel offers a retry",
+      ).toBeInTheDocument();
+      expect(
+        screen.getByRole("list", { name: "Pull-up sets" }),
+        "the sets still show",
+      ).toBeInTheDocument();
+    });
   });
 });

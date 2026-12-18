@@ -277,7 +277,11 @@
     "increment_time": "Five seconds more",
     "add_set": "Add set",
     "delete": "Delete workout",
-    "delete_confirm": "Delete this workout? Its sets are deleted too. This can't be undone."
+    "delete_confirm": "Delete this workout? Its sets are deleted too. This can't be undone.",
+    "summary": "Compared with last time",
+    "summary_change": "{value}, {delta} vs last time",
+    "new_best": "New best",
+    "first_session": "First session"
   },
   "theme": {
     "legend": "Theme",

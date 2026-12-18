@@ -143,7 +143,7 @@ The frontend follows Feature-Sliced Design (ADR-0019). This table is the slice m
 | `pages/setup` | `ui/SetupPage.vue` | F-009 | router |
 | `pages/today` | `ui/TodayPage.vue` with the hero panel, `SinceList`, `WeekBars` (with its table view), `FirstRunChecklist`; its queries come from `entities/analytics` and `entities/workout` | F-008 placeholder, F-015, F-042 | router |
 | `pages/log` | `ui/LogPage.vue`, `SetList`, `RestTimer`, the set form (steppers, side, RIR); `model/` `prefill.ts` (set-list rows, the stepper's start value, load and side, and the load to send), `queued.ts` (the outbox's sets over the server's, F-031), `useRestTimer.ts` and its Pinia store; `api/prefill.ts` (the prefill query) | F-015 (F-016 prefill, F-017 set form, F-018 timer, F-027 timed, loaded and one-sided) | router |
-| `pages/workout` | `ui/WorkoutPage.vue` with its edit mode, `WorkoutSets`, the summary panel; `model/edit.ts` (start time in the workout's zone, bodyweight in profile units) | F-019 (F-045 summary) | router |
+| `pages/workout` | `ui/WorkoutPage.vue` with its edit mode, `WorkoutSets`, the summary panel `SessionSummary`; `model/edit.ts` (start time in the workout's zone, bodyweight in profile units); `api/summary.ts` (`GET /workouts/{id}/summary`, keyed under the workout) | F-019 (F-045 summary) | router |
 | `pages/history` | `ui/HistoryPage.vue`, `WorkoutList` | F-011 placeholder, F-046 | router |
 | `pages/exercises` | `ui/ExercisesPage.vue` | F-011 placeholder, F-012 | router |
 | `pages/exercise-form` | `ui/ExerciseFormPage.vue` (new and edit) | F-012 | router |
