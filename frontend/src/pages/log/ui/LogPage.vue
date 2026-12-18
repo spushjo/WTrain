@@ -3,17 +3,24 @@ import { useQuery, useQueryClient } from "@tanstack/vue-query";
 import { computed, ref, watch } from "vue";
 import { useI18n } from "vue-i18n";
 import { useRoute, useRouter } from "vue-router";
-import { exerciseQuery } from "@/entities/exercise";
+import { exerciseQuery, exercisesQuery } from "@/entities/exercise";
 import { profileQuery } from "@/entities/owner";
 import { putSet } from "@/entities/set";
-import { patchWorkout, workoutQuery } from "@/entities/workout";
 import {
+  patchWorkout,
+  putWorkoutExercise,
+  workoutQuery,
+} from "@/entities/workout";
+import { ExercisePicker } from "@/features/pick-exercise";
+import {
+  type Exercise,
   messageKeyOf,
   queryKeys,
   type SetEntry,
   type SetPut,
   useOutbox,
   type Workout,
+  type WorkoutExercise,
 } from "@/shared/api";
 import {
   formatDuration,
@@ -44,10 +51,13 @@ import {
   startSet,
 } from "../model/prefill";
 import {
+  asEntry,
   asSaved,
   type LoggedSet,
+  queuedEntries,
   queuedSets,
   withQueued,
+  withQueuedEntries,
 } from "../model/queued";
 import { useRestTimer } from "../model/useRestTimer";
 import RestTimer from "./RestTimer.vue";
@@ -62,8 +72,50 @@ const outbox = useOutbox();
 
 const workoutId = computed(() => String(route.params.id));
 const workout = useQuery(computed(() => workoutQuery(workoutId.value)));
-// The latest exercise is the one being logged; switching between exercises comes later (05, "Log session").
-const entry = computed(() => workout.data.value?.exercises.at(-1));
+const exercises = useQuery(exercisesQuery(false));
+// An exercise added offline shows from the outbox until the server has it (ADR-0007).
+const added = computed(() => queuedEntries(outbox.status, workoutId.value));
+const nameOf = (exerciseId: string) =>
+  exercises.data.value?.items.find((e) => e.id === exerciseId)?.name ?? "";
+const entries = computed(() =>
+  withQueuedEntries(workout.data.value?.exercises ?? [], added.value, nameOf),
+);
+// The query string names the exercise being logged, else the latest added (05, "Log session").
+const entry = computed(
+  () =>
+    entries.value.find((e) => e.id === route.query.exercise) ??
+    entries.value.at(-1),
+);
+const chosen = computed({
+  get: () => entry.value?.id ?? "",
+  set: (id: string) => void router.replace({ query: { exercise: id } }),
+});
+const entryOptions = computed(() =>
+  entries.value.map((e) => ({ value: e.id, label: e.exercise_name })),
+);
+// The picker offers each exercise once per workout.
+const offered = computed(() =>
+  (exercises.data.value?.items ?? []).filter(
+    (e) => !entries.value.some((x) => x.exercise_id === e.id),
+  ),
+);
+const picking = ref(false);
+// Read while there is signal, so an exercise switched to or added without it opens from the cache (I20-4).
+watch(
+  () => exercises.data.value?.items ?? [],
+  (list) =>
+    list.forEach((e) => {
+      void queryClient.prefetchQuery({
+        ...prefillQuery(e.id),
+        staleTime: Infinity,
+      });
+      void queryClient.prefetchQuery({
+        ...exerciseQuery(e.id),
+        staleTime: Infinity,
+      });
+    }),
+  { immediate: true },
+);
 const exercise = useQuery(
   computed(() => ({
     ...exerciseQuery(entry.value?.exercise_id ?? ""),
@@ -95,8 +147,14 @@ const unilateral = computed(
 const measure = computed(() => exercise.data.value?.measure ?? "reps");
 
 // The outbox's sets over the server's: a set logged offline or refused still has its row (ADR-0007).
+const queuedAll = computed(() =>
+  queuedSets(
+    outbox.status,
+    entries.value.map((e) => e.id),
+  ),
+);
 const queued = computed(() =>
-  entry.value ? queuedSets(outbox.status, entry.value.id) : [],
+  queuedAll.value.filter((q) => q.workout_exercise_id === entry.value?.id),
 );
 const logged = computed(() =>
   withQueued(entry.value?.sets ?? [], queued.value),
@@ -152,6 +210,15 @@ watch(
   beginNext,
 );
 const rir = ref("skip");
+// Another exercise continues at its own next set.
+watch(
+  () => entry.value?.id,
+  () => {
+    editing.value = null;
+    adding.value = false;
+    rir.value = "skip";
+  },
+);
 const failed = ref<unknown>(null);
 
 const sideOptions = computed(() => [
@@ -258,19 +325,34 @@ async function logSet(): Promise<void> {
   }
 }
 
-// A set that left the outbox, even one queued before a reload, is refetched; one sent unrefused
+// A write that left the outbox, even one queued before a reload, is refetched; one sent unrefused
 // stays cached until the server's copy arrives, and a refused one keeps its row from the outbox.
-watch(queued, (now, before) => {
+function leftOutbox<T extends { seq: number; state: string }>(
+  now: readonly T[],
+  before: readonly T[],
+): { left: T[]; sent: T[] } {
   const left = before.filter(
     (b) =>
       b.state === "pending" &&
       !now.some((n) => n.seq === b.seq && n.state === "pending"),
   );
+  return { left, sent: left.filter((b) => !now.some((n) => n.seq === b.seq)) };
+}
+
+watch(added, (now, before) => {
+  const { left, sent } = leftOutbox(now, before);
+  if (left.length === 0) return;
+  sent.forEach((e) => keepEntry(asEntry(e, nameOf(e.exercise_id))));
+  void queryClient.invalidateQueries({
+    queryKey: queryKeys.workout(workoutId.value),
+  });
+});
+
+watch(queuedAll, (now, before) => {
+  const { left, sent } = leftOutbox(now, before);
   if (left.length === 0) return;
   const at = new Date().toISOString();
-  left
-    .filter((b) => !now.some((n) => n.seq === b.seq))
-    .forEach((set) => keep(asSaved(set, at)));
+  sent.forEach((set) => keep(asSaved(set, at)));
   void queryClient.invalidateQueries({
     queryKey: queryKeys.workout(workoutId.value),
   });
@@ -287,6 +369,25 @@ function retry(position: number): void {
 function addSet(): void {
   adding.value = true;
   beginNext();
+}
+
+// Shown at once from the outbox and the cache, as a set is; its sets follow it in order (ADR-0007).
+async function addExercise(exercise: Exercise): Promise<void> {
+  const id = uuidv7();
+  const body = {
+    workout_id: workoutId.value,
+    exercise_id: exercise.id,
+    position: entries.value.reduce((n, e) => Math.max(n, e.position + 1), 0),
+  };
+  keepEntry(asEntry({ ...body, id }, exercise.name));
+  const saved = putWorkoutExercise(id, body);
+  chosen.value = id;
+  failed.value = null;
+  try {
+    await saved;
+  } catch (error) {
+    failed.value = error;
+  }
 }
 
 // Waits for the PATCH online, as starting waits for its PUTs (I15-8); the rest ends with the workout (I18-4).
@@ -310,6 +411,18 @@ async function finish(): Promise<void> {
   } finally {
     busy.value = false;
   }
+}
+
+// Puts the workout exercise into the cached workout unless it is there.
+function keepEntry(kept: WorkoutExercise): void {
+  queryClient.setQueryData<Workout>(
+    queryKeys.workout(workoutId.value),
+    (w) =>
+      w &&
+      (w.exercises.some((e) => e.id === kept.id)
+        ? w
+        : { ...w, exercises: [...w.exercises, kept] }),
+  );
 }
 
 // Puts the set into the cached workout, replacing the one with its id.
@@ -358,6 +471,12 @@ function keep(set: SetEntry): void {
       @retry="queries.forEach((q) => q.refetch())"
     />
     <template v-else>
+      <SegmentedControl
+        v-if="entries.length > 1"
+        v-model="chosen"
+        :legend="t('log.exercise_legend')"
+        :options="entryOptions"
+      />
       <SetList
         :rows="rows"
         :measure="measure"
@@ -436,19 +555,34 @@ function keep(set: SetEntry): void {
             :busy="busy"
             @click="finish"
             >{{
-              t("log.finish_exercise", {
-                name: entry?.exercise_name.toLocaleLowerCase(),
-              })
+              entries.length > 1
+                ? t("log.finish_workout")
+                : t("log.finish_exercise", {
+                    name: entry?.exercise_name.toLocaleLowerCase(),
+                  })
             }}</AppButton
           >
           <AppButton variant="secondary" large block @click="addSet">{{
             t("log.add_set")
           }}</AppButton>
+          <AppButton
+            v-if="offered.length > 0"
+            variant="secondary"
+            large
+            block
+            @click="picking = true"
+            >{{ t("log.add_exercise") }}</AppButton
+          >
         </template>
         <AppButton v-else variant="primary" large block @click="logSet">{{
           logLabel
         }}</AppButton>
       </ActionBar>
+      <ExercisePicker
+        v-model:open="picking"
+        :exercises="offered"
+        @pick="addExercise"
+      />
     </template>
   </div>
 </template>
