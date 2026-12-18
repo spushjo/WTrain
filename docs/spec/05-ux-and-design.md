@@ -179,7 +179,7 @@ The rest timer appears after the first logged set and counts down from `Prefill.
 
 The primary button reads "Log set {n} · {value} reps". After the last planned set it reads "Finish {name}" and a secondary button "Add another set" appears. Finishing sends `PATCH /api/v1/workouts/{id}` with `ended_at` and navigates to `workout`.
 
-Offline. When `navigator.onLine` is false or the last request failed with a network error, the `connection-banner--offline` shows under the header: "Offline — {n} sets waiting to sync. Keep logging; nothing is lost." When connectivity returns, it switches to `connection-banner--syncing` "Syncing {n} sets…" and disappears when the outbox is empty. If a replayed request fails with a 4xx other than those ADR-0007 handles itself (401, 403 `csrf_failed`, 404 on a `DELETE`), the banner becomes an error: "{n} sets couldn't be saved. Review" with a link to the workout, and the affected rows show "Not saved" with a "Retry" action (F-031).
+Offline. When `navigator.onLine` is false or the last request failed with a network error, the `connection-banner--offline` shows at the top of the main column, above the page header, on every signed-in screen: "Offline — {n} sets waiting to sync. Keep logging; nothing is lost." When connectivity returns, it switches to `connection-banner--syncing` "Syncing {n} sets…" while the outbox replays, and disappears when the outbox is empty; an ordinary online write never shows it (R3-10). If a replayed request fails with a 4xx other than those ADR-0007 handles itself (401, 403 `csrf_failed`, 404 on a `DELETE`), the banner becomes `connection-banner--failed`: "{n} sets couldn't be saved." with "Review", which opens the screen the write was made on, and the affected rows show "Not saved" with a "Retry" action (F-031, I31-4). When the session has ended and a fresh one cannot be had, `connection-banner--signed-out` links to the login screen: "Signed out — log in again to sync {n} sets. Nothing is lost." (R3-9). `{n}` counts every queued write (I31-6). The banner has no live role; a change of state is announced once through the polite live region (I31-8).
 
 | Element | Copy | Key |
 | --- | --- | --- |
@@ -187,6 +187,7 @@ Offline. When `navigator.onLine` is false or the last request failed with a netw
 | Eyebrow | Workout · target {total} reps | `log.eyebrow`, `log.eyebrow_time` |
 | Finish | Finish | `log.finish` |
 | Set status | Saved · Waiting to sync · Now · Not saved | `log.status_saved`, `log.status_pending`, `log.status_now`, `log.status_failed` |
+| Retry a set not saved (F-031) | Retry · Retry set {n} (accessible name) | `log.retry`, `log.retry_set` |
 | Stepper label | Set {n} reps | `log.stepper_label` |
 | Stepper hint | Last time {total} in total | `log.stepper_hint` |
 | Stepper buttons (accessible names) | One rep fewer · One rep more | `log.decrement`, `log.increment` |
@@ -203,7 +204,8 @@ Offline. When `navigator.onLine` is false or the last request failed with a netw
 | Secondary | Add another set | `log.add_set` |
 | Offline | Offline — {n} sets waiting to sync. Keep logging; nothing is lost. | `sync.offline` |
 | Syncing | Syncing {n} sets… | `sync.syncing` |
-| Failed | {n} sets couldn't be saved. Review | `sync.failed` |
+| Failed | {n} sets couldn't be saved. · Review | `sync.failed`, `sync.review` |
+| Signed out (R3-9) | Signed out — log in again to sync {n} sets. Nothing is lost. | `sync.reauth` |
 
 Plural forms ("1 set", "{n} sets") use vue-i18n pluralization in every key that takes `{n}`.
 
@@ -359,12 +361,12 @@ The first table lists the blocks proven in the mockups. The feature that builds 
 | `chart` | `__legend`, `__key`, `__swatch`, `__swatch--pr`, `__swatch--gap`, `__svg`, `__svg--narrow`, `__svg--wide`, `__grid`, `__axis`, `__gap`, `__line`, `__dot`, `__dot--pr`, `__label` | `ProgressChart.vue` | `pages/exercise-progress` | F-043 | Exercise progress |
 | `trend-note` | `__text`, `__meta` | `TrendNote.vue` | `pages/exercise-progress` | F-043 | Exercise progress |
 | `data-table` | `__head`, `__head--numeric`, `__row`, `__row--gap`, `__cell`, `__cell--numeric`, `__cell--date` | `DataTable.vue` | `shared/ui` | F-005 | Sessions, chart table views |
-| `set-list` | `__item`, `__item--current`, `__item--pending`, `__item--upcoming`, `__row` (a button for a logged set), `__index`, `__value`, `__unit`, `__status`, `__icon` | `SetList.vue` | `pages/log` | F-017 | Log session |
+| `set-list` | `__item`, `__item--current`, `__item--pending`, `__item--upcoming`, `__item--failed` (F-031, status in `negative`), `__row` (a button for a logged set), `__index`, `__value`, `__unit`, `__detail`, `__status`, `__icon`, `__action` (F-031, the Retry `AppButton`) | `SetList.vue` | `pages/log` | F-017 | Log session |
 | `stepper` | `__label`, `__target`, `__control`, `__button`, `__value`, `__unit`, `--compact` | `NumberStepper.vue` | `shared/ui` | F-005 | Log session, workout edit, exercise form |
 | `segmented` | `__legend`, `__options`, `__option`, `__option--selected` | `SegmentedControl.vue` | `shared/ui` | F-005 | RIR, side, units, theme, exercise form |
 | `rest-timer` | `__label`, `__time`, `__actions`, `__button`, `--done` | `RestTimer.vue` | `pages/log` | F-018 | Log session |
 | `action-bar` | `__secondary` | `ActionBar.vue` | `shared/ui` | F-005 | Log session |
-| `connection-banner` | `__icon`, `--offline`, `--syncing` | `ConnectionBanner.vue` | `widgets/app-shell` | F-031 | Every signed-in route |
+| `connection-banner` | `__icon`, `__link`, `--offline`, `--syncing`, `--signed-out`, `--failed` | `ConnectionBanner.vue` | `widgets/app-shell` | F-031 | Every signed-in route |
 | `visually-hidden` | none | `VisuallyHidden.vue` | `shared/ui` | F-005 | Text for screen readers only |
 
 | Block | Purpose | Component | Slice | Feature |
