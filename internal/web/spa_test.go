@@ -83,6 +83,16 @@ func TestSPA(t *testing.T) {
 		}
 	})
 
+	t.Run("web_manifest_is_manifest_json", func(t *testing.T) {
+		rec := get(t, spaHandler(t), testBase+"manifest.webmanifest")
+		if rec.Code != http.StatusOK || rec.Body.String() != `{"name":"WTrain"}` {
+			t.Fatalf("GET manifest.webmanifest = %d %q, want 200 with the file from dist", rec.Code, rec.Body.String())
+		}
+		if ct := rec.Header().Get("Content-Type"); ct != "application/manifest+json" {
+			t.Errorf("web manifest Content-Type = %q, want application/manifest+json so browsers offer to install (R4-28)", ct)
+		}
+	})
+
 	t.Run("path_outside_base_is_404", func(t *testing.T) {
 		h := spaHandler(t)
 		for _, path := range []string{"/other/", "/healthz", "/k3d9x2qvx/", "/"} {
