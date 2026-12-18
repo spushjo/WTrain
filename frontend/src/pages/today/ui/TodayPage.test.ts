@@ -1,5 +1,9 @@
 import "@testing-library/jest-dom/vitest";
-import { QueryClient, VueQueryPlugin } from "@tanstack/vue-query";
+import {
+  onlineManager,
+  QueryClient,
+  VueQueryPlugin,
+} from "@tanstack/vue-query";
 import { cleanup, render, screen, waitFor, within } from "@testing-library/vue";
 import userEvent from "@testing-library/user-event";
 import { http, HttpResponse } from "msw";
@@ -7,7 +11,13 @@ import { setupServer } from "msw/node";
 import { createPinia } from "pinia";
 import { afterAll, afterEach, beforeAll, describe, expect, it } from "vitest";
 import { createMemoryHistory, createRouter } from "vue-router";
-import type { Exercise, Profile, Workout } from "@/shared/api";
+import {
+  type Exercise,
+  type Profile,
+  queryDefaults,
+  queryKeys,
+  type Workout,
+} from "@/shared/api";
 import { i18n } from "@/shared/i18n";
 import TodayPage from "./TodayPage.vue";
 
@@ -16,6 +26,7 @@ beforeAll(() => server.listen({ onUnhandledFrame: "error" }));
 afterEach(() => {
   server.resetHandlers();
   cleanup();
+  onlineManager.setOnline(true);
 });
 afterAll(() => server.close());
 
@@ -104,7 +115,11 @@ function serve(workout: Workout | null, items: Exercise[]): Write[] {
   return writes;
 }
 
-async function renderToday() {
+async function renderToday(
+  queryClient = new QueryClient({
+    defaultOptions: { queries: queryDefaults },
+  }),
+) {
   const router = createRouter({
     history: createMemoryHistory(),
     routes: [
@@ -124,12 +139,7 @@ async function renderToday() {
   await router.push("/");
   render(TodayPage, {
     global: {
-      plugins: [
-        i18n,
-        router,
-        createPinia(),
-        [VueQueryPlugin, { queryClient: new QueryClient() }],
-      ],
+      plugins: [i18n, router, createPinia(), [VueQueryPlugin, { queryClient }]],
     },
   });
   return router;
@@ -157,6 +167,45 @@ describe("TodayPage", () => {
       screen.queryByRole("button", { name: /^Start / }),
       "a second workout cannot be started over the active one",
     ).not.toBeInTheDocument();
+  });
+
+  it("shows Resume offline though the exercise list was never loaded", async () => {
+    serve(active, [pullUp]);
+    server.use(http.get("*/api/v1/exercises", () => HttpResponse.error()));
+    onlineManager.setOnline(false);
+    const queryClient = new QueryClient({
+      defaultOptions: { queries: queryDefaults },
+    });
+    await renderToday(queryClient);
+    await waitFor(() =>
+      expect(
+        queryClient
+          .getQueryCache()
+          .find({ queryKey: queryKeys.exerciseList(false) })?.state.status,
+      ).toBe("error"),
+    );
+    const hero = screen.getByRole("region", { name: "Workout in progress" });
+    expect(
+      within(hero).getByRole("link", { name: "Resume" }),
+      "a relaunch offline mid-workout resumes from the cached active workout (ADR-0007)",
+    ).toHaveAttribute("href", `/workouts/${active.id}/log`);
+  });
+
+  it("says it is offline when the active workout was never loaded", async () => {
+    serve(null, [pullUp]);
+    server.use(
+      http.get("*/api/v1/workouts/active", () => HttpResponse.error()),
+      http.get("*/api/v1/exercises", () => HttpResponse.error()),
+    );
+    onlineManager.setOnline(false);
+    await renderToday();
+    expect(
+      await screen.findByText(
+        "You're offline and this hasn't been loaded before.",
+      ),
+      "05's offline state, not a loading skeleton that never ends",
+    ).toBeVisible();
+    expect(screen.getByRole("button", { name: "Try again" })).toBeVisible();
   });
 
   it("starts the first exercise with two PUTs, then opens the log", async () => {

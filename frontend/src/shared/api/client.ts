@@ -24,6 +24,19 @@ export function messageKeyOf(error: unknown): string {
   return error instanceof ApiError ? error.messageKey : "api.error.internal";
 }
 
+// fetch rejects with a TypeError when no answer came back: offline, or the connection dropped.
+export function isNetworkError(error: unknown): boolean {
+  return error instanceof TypeError;
+}
+
+// Reads run even offline, so the service worker can answer from its cache (R4-27); a read that
+// gets no answer fails at once with the offline state instead of waiting for the network.
+export const queryDefaults = {
+  networkMode: "offlineFirst",
+  retry: (failures: number, error: unknown) =>
+    !isNetworkError(error) && failures < 3,
+} as const;
+
 let csrfToken: string | null = null;
 
 // The token of the current session, from Me; every write sends it as X-CSRF-Token.

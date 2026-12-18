@@ -145,7 +145,7 @@ async function copy() {
       <AppSkeleton v-if="sessions.isPending.value" />
       <ErrorState
         v-else-if="sessions.isError.value"
-        :message="t(messageKeyOf(sessions.error.value))"
+        :error="sessions.error.value"
         :busy="sessions.isFetching.value"
         @retry="sessions.refetch()"
       />
@@ -211,7 +211,7 @@ async function copy() {
       <AppSkeleton v-if="tokens.isPending.value" />
       <ErrorState
         v-else-if="tokens.isError.value"
-        :message="t(messageKeyOf(tokens.error.value))"
+        :error="tokens.error.value"
         :busy="tokens.isFetching.value"
         @retry="tokens.refetch()"
       />

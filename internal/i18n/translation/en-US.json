@@ -36,6 +36,7 @@
   "common": {
     "coming_soon": "Coming soon.",
     "loading": "Loading…",
+    "offline_uncached": "You're offline and this hasn't been loaded before.",
     "retry": "Try again"
   },
   "nav": {
