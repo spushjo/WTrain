@@ -1744,7 +1744,7 @@
         "docs/spec/03-analytics.md#golden-test-contract",
         "docs/spec/07-testing-strategy.md#performance-checks"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "F-042",
