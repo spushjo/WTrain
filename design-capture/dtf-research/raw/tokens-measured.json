@@ -1,0 +1,858 @@
+{
+ "font": {
+  "family": {
+   "base": {
+    "$type": "fontFamily",
+    "$value": [
+     "Roboto",
+     "system-ui",
+     "-apple-system",
+     "Segoe UI",
+     "Ubuntu",
+     "Cantarell",
+     "Noto Sans",
+     "sans-serif"
+    ],
+    "$description": "Only family in use. Roboto is served from Google Fonts; WTrain should self-host its own choice.",
+    "$extensions": {
+     "source": "getComputedStyle(body).fontFamily on every page; @font-face list in tokens-raw.json"
+    }
+   }
+  },
+  "weight": {
+   "regular": {
+    "$type": "fontWeight",
+    "$value": 400,
+    "$extensions": {
+     "source": "raw/scales-data.json (frequency inventory of all 168 page captures, scripts/scales.py)"
+    }
+   },
+   "medium": {
+    "$type": "fontWeight",
+    "$value": 500,
+    "$description": "Names, titles, buttons.",
+    "$extensions": {
+     "source": "raw/scales-data.json (frequency inventory of all 168 page captures, scripts/scales.py)"
+    }
+   },
+   "bold": {
+    "$type": "fontWeight",
+    "$value": 700,
+    "$description": "Inline bold and h3 only.",
+    "$extensions": {
+     "source": "raw/scales-data.json (frequency inventory of all 168 page captures, scripts/scales.py)"
+    }
+   }
+  }
+ },
+ "typography": {
+  "title": {
+   "$type": "typography",
+   "$value": {
+    "fontFamily": "{font.family.base}",
+    "fontSize": "20px",
+    "lineHeight": "26px",
+    "fontWeight": 500,
+    "letterSpacing": "0px"
+   },
+   "$description": "Feed card and article title (dtf does not enlarge the article title).",
+   "$extensions": {
+    "source": "raw/scales-data.json (frequency inventory of all 168 page captures, scripts/scales.py); components/post-card.md (title part)"
+   }
+  },
+  "heading": {
+   "$type": "typography",
+   "$value": {
+    "fontFamily": "{font.family.base}",
+    "fontSize": "18px",
+    "lineHeight": "24px",
+    "fontWeight": 500,
+    "letterSpacing": "0px"
+   },
+   "$description": "Article h2.",
+   "$extensions": {
+    "source": "raw/scales-data.json (frequency inventory of all 168 page captures, scripts/scales.py); components/article-typography.md"
+   }
+  },
+  "heading-small": {
+   "$type": "typography",
+   "$value": {
+    "fontFamily": "{font.family.base}",
+    "fontSize": "16px",
+    "lineHeight": "24px",
+    "fontWeight": 700,
+    "letterSpacing": "0px"
+   },
+   "$description": "h3 such as \"Статьи по теме\".",
+   "$extensions": {
+    "source": "raw/components/article-typography@extra--light.json (h3.block-header)"
+   }
+  },
+  "quote": {
+   "$type": "typography",
+   "$value": {
+    "fontFamily": "{font.family.base}",
+    "fontSize": "22px",
+    "lineHeight": "30px",
+    "fontWeight": 400,
+    "letterSpacing": "0px"
+   },
+   "$description": "Pull quote; 4 px brand bar on the left.",
+   "$extensions": {
+    "source": "raw/components/article-typography@extra--light.json (blockquote.block-quote--text-big)"
+   }
+  },
+  "body": {
+   "$type": "typography",
+   "$value": {
+    "fontFamily": "{font.family.base}",
+    "fontSize": "17px",
+    "lineHeight": "26px",
+    "fontWeight": 400,
+    "letterSpacing": "0px"
+   },
+   "$description": "Body text, navigation labels, lead.",
+   "$extensions": {
+    "source": "raw/scales-data.json (frequency inventory of all 168 page captures, scripts/scales.py) (22% of text samples)"
+   }
+  },
+  "body-strong": {
+   "$type": "typography",
+   "$value": {
+    "fontFamily": "{font.family.base}",
+    "fontSize": "17px",
+    "lineHeight": "26px",
+    "fontWeight": 500,
+    "letterSpacing": "0px"
+   },
+   "$description": "Show-more buttons, settings labels.",
+   "$extensions": {
+    "source": "raw/scales-data.json (frequency inventory of all 168 page captures, scripts/scales.py)"
+   }
+  },
+  "label": {
+   "$type": "typography",
+   "$value": {
+    "fontFamily": "{font.family.base}",
+    "fontSize": "15px",
+    "lineHeight": "22px",
+    "fontWeight": 500,
+    "letterSpacing": "0px"
+   },
+   "$description": "Author names, widget titles, counts in pills.",
+   "$extensions": {
+    "source": "raw/scales-data.json (frequency inventory of all 168 page captures, scripts/scales.py) (33% of text samples)"
+   }
+  },
+  "body-small": {
+   "$type": "typography",
+   "$value": {
+    "fontFamily": "{font.family.base}",
+    "fontSize": "15px",
+    "lineHeight": "22px",
+    "fontWeight": 400,
+    "letterSpacing": "0px"
+   },
+   "$description": "Tabs, counters, widget comment text.",
+   "$extensions": {
+    "source": "raw/scales-data.json (frequency inventory of all 168 page captures, scripts/scales.py) (17%)"
+   }
+  },
+  "comment-compact": {
+   "$type": "typography",
+   "$value": {
+    "fontFamily": "{font.family.base}",
+    "fontSize": "15px",
+    "lineHeight": "19px",
+    "fontWeight": 400,
+    "letterSpacing": "0px"
+   },
+   "$description": "Pinned comment preview.",
+   "$extensions": {
+    "source": "raw/scales-data.json (frequency inventory of all 168 page captures, scripts/scales.py)"
+   }
+  },
+  "meta": {
+   "$type": "typography",
+   "$value": {
+    "fontFamily": "{font.family.base}",
+    "fontSize": "13px",
+    "lineHeight": "18px",
+    "fontWeight": 400,
+    "letterSpacing": "0px"
+   },
+   "$description": "Time, topic, secondary meta line.",
+   "$extensions": {
+    "source": "raw/scales-data.json (frequency inventory of all 168 page captures, scripts/scales.py) (12%)"
+   }
+  },
+  "meta-strong": {
+   "$type": "typography",
+   "$value": {
+    "fontFamily": "{font.family.base}",
+    "fontSize": "13px",
+    "lineHeight": "18px",
+    "fontWeight": 500,
+    "letterSpacing": "0px"
+   },
+   "$description": "Compact names in widgets.",
+   "$extensions": {
+    "source": "raw/scales-data.json (frequency inventory of all 168 page captures, scripts/scales.py)"
+   }
+  },
+  "button-s": {
+   "$type": "typography",
+   "$value": {
+    "fontFamily": "{font.family.base}",
+    "fontSize": "13px",
+    "lineHeight": "13px",
+    "fontWeight": 500,
+    "letterSpacing": "0px"
+   },
+   "$description": "Small chip buttons, 28 px tall.",
+   "$extensions": {
+    "source": "raw/scales-data.json (frequency inventory of all 168 page captures, scripts/scales.py); button--size-s"
+   }
+  },
+  "button-m": {
+   "$type": "typography",
+   "$value": {
+    "fontFamily": "{font.family.base}",
+    "fontSize": "15px",
+    "lineHeight": "15px",
+    "fontWeight": 500,
+    "letterSpacing": "0px"
+   },
+   "$description": "Medium buttons, 34 px tall.",
+   "$extensions": {
+    "source": "raw/scales-data.json (frequency inventory of all 168 page captures, scripts/scales.py); button--size-m"
+   }
+  },
+  "button-l": {
+   "$type": "typography",
+   "$value": {
+    "fontFamily": "{font.family.base}",
+    "fontSize": "17px",
+    "lineHeight": "17px",
+    "fontWeight": 500,
+    "letterSpacing": "0px"
+   },
+   "$description": "Large buttons, 42 px tall (header).",
+   "$extensions": {
+    "source": "raw/scales-data.json (frequency inventory of all 168 page captures, scripts/scales.py); button--size-l"
+   }
+  },
+  "dialog-title": {
+   "$type": "typography",
+   "$value": {
+    "fontFamily": "{font.family.base}",
+    "fontSize": "22px",
+    "lineHeight": "30px",
+    "fontWeight": 500,
+    "letterSpacing": "0px"
+   },
+   "$description": "Sign-in modal title.",
+   "$extensions": {
+    "source": "raw/components/modal--light.json (auth-page-layout__title)"
+   }
+  }
+ },
+ "space": {
+  "2": {
+   "$type": "dimension",
+   "$value": "2px",
+   "$description": "Icon to count, tight gaps.",
+   "$extensions": {
+    "source": "raw/scales-data.json (frequency inventory of all 168 page captures, scripts/scales.py); value 2 px"
+   }
+  },
+  "4": {
+   "$type": "dimension",
+   "$value": "4px",
+   "$description": "Between nav items and list rows; most frequent gap.",
+   "$extensions": {
+    "source": "raw/scales-data.json (frequency inventory of all 168 page captures, scripts/scales.py); value 4 px"
+   }
+  },
+  "6": {
+   "$type": "dimension",
+   "$value": "6px",
+   "$description": "Pill side padding (floating pill).",
+   "$extensions": {
+    "source": "raw/scales-data.json (frequency inventory of all 168 page captures, scripts/scales.py); value 6 px"
+   }
+  },
+  "8": {
+   "$type": "dimension",
+   "$value": "8px",
+   "$description": "Between islands; reaction pill padding; second most frequent.",
+   "$extensions": {
+    "source": "raw/scales-data.json (frequency inventory of all 168 page captures, scripts/scales.py); value 8 px"
+   }
+  },
+  "10": {
+   "$type": "dimension",
+   "$value": "10px",
+   "$description": "Nav item right padding, logo padding.",
+   "$extensions": {
+    "source": "raw/scales-data.json (frequency inventory of all 168 page captures, scripts/scales.py); value 10 px"
+   }
+  },
+  "12": {
+   "$type": "dimension",
+   "$value": "12px",
+   "$description": "Nav item left padding, below titles, icon to label.",
+   "$extensions": {
+    "source": "raw/scales-data.json (frequency inventory of all 168 page captures, scripts/scales.py); value 12 px"
+   }
+  },
+  "16": {
+   "$type": "dimension",
+   "$value": "16px",
+   "$description": "Widget padding, phone side padding, between widgets.",
+   "$extensions": {
+    "source": "raw/scales-data.json (frequency inventory of all 168 page captures, scripts/scales.py); value 16 px"
+   }
+  },
+  "20": {
+   "$type": "dimension",
+   "$value": "20px",
+   "$description": "Card padding (author line, title, footer).",
+   "$extensions": {
+    "source": "raw/scales-data.json (frequency inventory of all 168 page captures, scripts/scales.py); value 20 px"
+   }
+  },
+  "24": {
+   "$type": "dimension",
+   "$value": "24px",
+   "$description": "Media inset per side (592 = 640 - 2 x 24), half nav item height.",
+   "$extensions": {
+    "source": "raw/scales-data.json (frequency inventory of all 168 page captures, scripts/scales.py); value 24 px"
+   }
+  },
+  "35": {
+   "$type": "dimension",
+   "$value": "35px",
+   "$description": "Extra right padding of text blocks in cards and articles.",
+   "$extensions": {
+    "source": "raw/scales-data.json (frequency inventory of all 168 page captures, scripts/scales.py); value 35 px"
+   }
+  }
+ },
+ "radius": {
+  "xs": {
+   "$type": "dimension",
+   "$value": "2px",
+   "$extensions": {
+    "source": "raw/components/article-typography@extra--light.json (quote bar)"
+   }
+  },
+  "sm": {
+   "$type": "dimension",
+   "$value": "4px",
+   "$description": "Video slider bars.",
+   "$extensions": {
+    "source": "raw/scales-data.json (frequency inventory of all 168 page captures, scripts/scales.py)"
+   }
+  },
+  "media": {
+   "$type": "dimension",
+   "$value": "10px",
+   "$description": "Images and video in cards.",
+   "$extensions": {
+    "source": "raw/scales-data.json (frequency inventory of all 168 page captures, scripts/scales.py); .andropov-media--rounded"
+   }
+  },
+  "md": {
+   "$type": "dimension",
+   "$value": "12px",
+   "$description": "Bordered media, previews.",
+   "$extensions": {
+    "source": "raw/scales-data.json (frequency inventory of all 168 page captures, scripts/scales.py); skeleton blocks, theme preview"
+   }
+  },
+  "island": {
+   "$type": "dimension",
+   "$value": "24px",
+   "$description": "Cards, widgets, popovers, modals. Rendered as 28.656px where `corner-shape: superellipse(1.3)` is supported (--smooth-corners-scale 1.194).",
+   "$extensions": {
+    "source": "tokens-raw.json --layout-border-radius"
+   }
+  },
+  "island-rendered": {
+   "$type": "dimension",
+   "$value": "28.656px",
+   "$description": "What Chromium actually paints for island corners.",
+   "$extensions": {
+    "source": "getComputedStyle(.content).borderTopLeftRadius on / (Chromium with corner-shape support)"
+   }
+  },
+  "pill": {
+   "$type": "dimension",
+   "$value": "9999px",
+   "$description": "Every pill control uses radius equal to its height.",
+   "$extensions": {
+    "source": "raw/scales-data.json (frequency inventory of all 168 page captures, scripts/scales.py) (30px reaction pills, 42px l buttons, 50px tab bar: radius = height)"
+   }
+  },
+  "round": {
+   "$type": "dimension",
+   "$value": "50%",
+   "$description": "Avatars, icon buttons.",
+   "$extensions": {
+    "source": "raw/scales-data.json (frequency inventory of all 168 page captures, scripts/scales.py)"
+   }
+  }
+ },
+ "size": {
+  "header": {
+   "$type": "dimension",
+   "$value": "60px",
+   "$description": "Desktop header; 102px on phones (42 promo strip + 60).",
+   "$extensions": {
+    "source": "raw/layout/*--1440.json header height"
+   }
+  },
+  "nav-item": {
+   "$type": "dimension",
+   "$value": "48px",
+   "$description": "Left navigation item height (202 wide).",
+   "$extensions": {
+    "source": "components/nav-item.md"
+   }
+  },
+  "tabbar": {
+   "$type": "dimension",
+   "$value": "50px",
+   "$description": "Floating tab bar height; items 59.7 x 50.",
+   "$extensions": {
+    "source": "components/mobile-tabbar.md"
+   }
+  },
+  "navbar": {
+   "$type": "dimension",
+   "$value": "56px",
+   "$description": "Tab strip height.",
+   "$extensions": {
+    "source": "components/mobile-tabs.md"
+   }
+  },
+  "button-s": {
+   "$type": "dimension",
+   "$value": "28px",
+   "$extensions": {
+    "source": "raw/scales-data.json (frequency inventory of all 168 page captures, scripts/scales.py); button--size-s"
+   }
+  },
+  "button-m": {
+   "$type": "dimension",
+   "$value": "34px",
+   "$extensions": {
+    "source": "raw/scales-data.json (frequency inventory of all 168 page captures, scripts/scales.py); button--size-m"
+   }
+  },
+  "button-l": {
+   "$type": "dimension",
+   "$value": "42px",
+   "$extensions": {
+    "source": "components/header.md"
+   }
+  },
+  "button-xl": {
+   "$type": "dimension",
+   "$value": "48px",
+   "$extensions": {
+    "source": "components/modal.md (300 x 48 sign-in buttons)"
+   }
+  },
+  "icon-button": {
+   "$type": "dimension",
+   "$value": "32px",
+   "$extensions": {
+    "source": "components/mobile-tabs.md (sort icon button)"
+   }
+  },
+  "field": {
+   "$type": "dimension",
+   "$value": "48px",
+   "$extensions": {
+    "source": "components/modal.md and search.md (field 48-50 px, radius 24)"
+   }
+  },
+  "reaction-pill": {
+   "$type": "dimension",
+   "$value": "30px",
+   "$extensions": {
+    "source": "components/post-card.md"
+   }
+  },
+  "avatar-lg": {
+   "$type": "dimension",
+   "$value": "90px",
+   "$extensions": {
+    "source": "components/avatar-badge.md (profile)"
+   }
+  },
+  "avatar-md": {
+   "$type": "dimension",
+   "$value": "40px",
+   "$extensions": {
+    "source": "components/post-card.md"
+   }
+  },
+  "avatar-sm": {
+   "$type": "dimension",
+   "$value": "36px",
+   "$extensions": {
+    "source": "components/comments.md"
+   }
+  },
+  "avatar-xs": {
+   "$type": "dimension",
+   "$value": "28px",
+   "$extensions": {
+    "source": "components/nav-item.md (topic avatars)"
+   }
+  },
+  "icon-sm": {
+   "$type": "dimension",
+   "$value": "16px",
+   "$extensions": {
+    "source": "icons.md"
+   }
+  },
+  "icon-md": {
+   "$type": "dimension",
+   "$value": "20px",
+   "$extensions": {
+    "source": "icons.md"
+   }
+  },
+  "icon-lg": {
+   "$type": "dimension",
+   "$value": "24px",
+   "$extensions": {
+    "source": "icons.md"
+   }
+  },
+  "icon-tabbar": {
+   "$type": "dimension",
+   "$value": "28px",
+   "$extensions": {
+    "source": "icons.md"
+   }
+  },
+  "column-main": {
+   "$type": "dimension",
+   "$value": "640px",
+   "$extensions": {
+    "source": "layout.md"
+   }
+  },
+  "column-nav": {
+   "$type": "dimension",
+   "$value": "220px",
+   "$extensions": {
+    "source": "layout.md"
+   }
+  },
+  "column-rail": {
+   "$type": "dimension",
+   "$value": "320px",
+   "$extensions": {
+    "source": "layout.md"
+   }
+  },
+  "frame": {
+   "$type": "dimension",
+   "$value": "1280px",
+   "$extensions": {
+    "source": "layout.md"
+   }
+  }
+ },
+ "duration": {
+  "instant": {
+   "$type": "duration",
+   "$value": "0ms",
+   "$description": "Hover and pressed colour, opacity and shadow changes.",
+   "$extensions": {
+    "source": "stylesheet walk: no transition on .button, nav items, links, counters; motion/clips/hover-*.webm"
+   }
+  },
+  "fast": {
+   "$type": "duration",
+   "$value": "100ms",
+   "$description": "Field focus, radio, image fade.",
+   "$extensions": {
+    "source": "motion/motion.md: 43 transition declarations; field focus, radios"
+   }
+  },
+  "base": {
+   "$type": "duration",
+   "$value": "150ms",
+   "$extensions": {
+    "source": "motion/motion.md: 36 declarations; modal-enter, popover close, reveal"
+   }
+  },
+  "popover": {
+   "$type": "duration",
+   "$value": "180ms",
+   "$extensions": {
+    "source": "getAnimations(): modal-toggle-enter on .popover__surface"
+   }
+  },
+  "overlay": {
+   "$type": "duration",
+   "$value": "200ms",
+   "$extensions": {
+    "source": "getAnimations(): underlay-in; --modal-transition-duration"
+   }
+  },
+  "playful": {
+   "$type": "duration",
+   "$value": "300ms",
+   "$extensions": {
+    "source": "--tabbar-bounce-animation in .tabbar scope"
+   }
+  },
+  "pulse": {
+   "$type": "duration",
+   "$value": "1000ms",
+   "$extensions": {
+    "source": "skeleton-loading 1s linear alternate infinite"
+   }
+  }
+ },
+ "easing": {
+  "standard": {
+   "$type": "cubicBezier",
+   "$value": [
+    0.25,
+    0.1,
+    0.25,
+    1
+   ],
+   "$extensions": {
+    "source": "CSS `ease` on modal-enter, underlay-in, revealContentFooter"
+   }
+  },
+  "emphasized-out": {
+   "$type": "cubicBezier",
+   "$value": [
+    0.22,
+    1,
+    0.36,
+    1
+   ],
+   "$extensions": {
+    "source": "--modal-toggle-ease (popovers, nav group collapse)"
+   }
+  },
+  "overshoot": {
+   "$type": "cubicBezier",
+   "$value": [
+    0.34,
+    1.56,
+    0.64,
+    1
+   ],
+   "$extensions": {
+    "source": ".tabbar__icon transform transition"
+   }
+  },
+  "linear": {
+   "$type": "cubicBezier",
+   "$value": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "$extensions": {
+    "source": "40 linear declarations (colour and opacity fades)"
+   }
+  },
+  "lightbox": {
+   "$type": "cubicBezier",
+   "$value": [
+    0.4,
+    0,
+    0.22,
+    1
+   ],
+   "$extensions": {
+    "source": "getAnimations(): PhotoSwipe zoom"
+   }
+  }
+ },
+ "opacity": {
+  "hover": {
+   "$type": "number",
+   "$value": 0.72,
+   "$extensions": {
+    "source": "components/*.md: icon buttons, links, chips on hover and pressed"
+   }
+  },
+  "disabled": {
+   "$type": "number",
+   "$value": 0.5,
+   "$extensions": {
+    "source": "components/modal.md (primary button disabled)"
+   }
+  }
+ },
+ "blur": {
+  "overlay": {
+   "$type": "dimension",
+   "$value": "15px",
+   "$extensions": {
+    "source": "getComputedStyle(.modal-overlay).backdropFilter"
+   }
+  },
+  "glass": {
+   "$type": "dimension",
+   "$value": "17px",
+   "$extensions": {
+    "source": "getComputedStyle(.tabbar, .content-footer--floating).backdropFilter"
+   }
+  },
+  "control": {
+   "$type": "dimension",
+   "$value": "20px",
+   "$extensions": {
+    "source": "getComputedStyle(.modal-window__close).backdropFilter"
+   }
+  }
+ },
+ "z-index": {
+  "feed": {
+   "$type": "number",
+   "$value": 1,
+   "$extensions": {
+    "source": "tokens-raw.json --layout-z-feed"
+   }
+  },
+  "feed-sorting": {
+   "$type": "number",
+   "$value": 2,
+   "$extensions": {
+    "source": "tokens-raw.json --layout-z-feed-sorting = calc(1 + 1)"
+   }
+  },
+  "navbar": {
+   "$type": "number",
+   "$value": 2,
+   "$extensions": {
+    "source": "tokens-raw.json --layout-z-navbar"
+   }
+  },
+  "floating-player": {
+   "$type": "number",
+   "$value": 2,
+   "$extensions": {
+    "source": "tokens-raw.json --layout-z-floating-player = calc(calc(1 + 2) - 1)"
+   }
+  },
+  "floating-updates": {
+   "$type": "number",
+   "$value": 3,
+   "$extensions": {
+    "source": "tokens-raw.json --layout-z-floating-updates = calc(1 + 2)"
+   }
+  },
+  "tabbar": {
+   "$type": "number",
+   "$value": 2,
+   "$extensions": {
+    "source": "raw/layout/*--390.json (.tabbar z-index)"
+   }
+  },
+  "scroll-to-top": {
+   "$type": "number",
+   "$value": 8,
+   "$extensions": {
+    "source": "raw/layout/*.json (.scroll-to-top z-index)"
+   }
+  },
+  "header": {
+   "$type": "number",
+   "$value": 10,
+   "$extensions": {
+    "source": "tokens-raw.json --layout-z-header"
+   }
+  },
+  "modal-overlay": {
+   "$type": "number",
+   "$value": 11,
+   "$extensions": {
+    "source": "tokens-raw.json --layout-z-modal-overlay = calc(10 + 1)"
+   }
+  },
+  "alerts": {
+   "$type": "number",
+   "$value": 12,
+   "$extensions": {
+    "source": "tokens-raw.json --layout-z-alerts = calc(10 + 2)"
+   }
+  }
+ },
+ "color-measured": {
+  "tabbar-active": {
+   "$type": "color",
+   "$value": "#19A3FF",
+   "$description": "Active tab bar icon (fails 3:1 on white glass, 2.72:1).",
+   "$extensions": {
+    "source": "getComputedStyle(.tabbar__item--active).color at 390 px",
+    "modes": {
+     "light": "#19A3FF",
+     "dark": "#19A3FF"
+    }
+   }
+  },
+  "reaction-hover": {
+   "$type": "color",
+   "$value": "#E9E9E9",
+   "$extensions": {
+    "source": "components/post-card.md hover diff on .reaction-item",
+    "modes": {
+     "light": "#E9E9E9",
+     "dark": "#2C2C2D"
+    }
+   }
+  },
+  "field-rest": {
+   "$type": "color",
+   "$value": "#F5F5F5",
+   "$description": "Filled text field background at rest.",
+   "$extensions": {
+    "source": "components/modal.md (label.field__wrapper at rest)",
+    "modes": {
+     "light": "#F5F5F5"
+    }
+   }
+  },
+  "focus-ring-field": {
+   "$type": "color",
+   "$value": "#E6EFFD",
+   "$extensions": {
+    "source": "components/modal.md (3 px box-shadow on focused field)",
+    "modes": {
+     "light": "#E6EFFD",
+     "dark": "rgba(255, 255, 255, .06)"
+    }
+   }
+  },
+  "promo-strip": {
+   "$type": "color",
+   "$value": "#E8F6FF",
+   "$extensions": {
+    "source": "components/header.md (390 px promo strip)",
+    "modes": {
+     "light": "#E8F6FF",
+     "dark": "#313335"
+    }
+   }
+  }
+ }
+}

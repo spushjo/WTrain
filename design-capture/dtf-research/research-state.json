@@ -2382,104 +2382,104 @@
   {
    "id": "motion:hover-nav",
    "item": "hover-nav",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "instant background change, no transition; clip hover-nav.webm"
   },
   {
    "id": "motion:hover-button",
    "item": "hover-button",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "instant; clip hover-button.webm"
   },
   {
    "id": "motion:hover-card",
    "item": "hover-card",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "card has no hover; parts instant; hover popover 180 ms; clip hover-card.webm"
   },
   {
    "id": "motion:show-more-post",
    "item": "show-more-post",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "expands without height animation; floating footer reveal 150 ms; clip show-more-post.webm"
   },
   {
    "id": "motion:show-more-headlines",
    "item": "show-more-headlines",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "items appear without animation; clip show-more-headlines.webm"
   },
   {
    "id": "motion:nav-group-collapse",
    "item": "nav-group-collapse",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "max-height/opacity/transform 180 ms cubic-bezier(.22,1,.36,1); clip nav-group-collapse.webm"
   },
   {
    "id": "motion:dropdown-open-close",
    "item": "dropdown-open-close",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "modal-toggle-enter 180 ms, close 150 ms; Escape does not close; clip dropdown-open-close.webm"
   },
   {
    "id": "motion:signin-modal-open-close",
    "item": "signin-modal-open-close",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "underlay 200 ms, window 150 ms scale .9 to 1; Escape does not close; clip signin-modal-open-close.webm"
   },
   {
    "id": "motion:search-open",
    "item": "search-open",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "underlay 200 ms; spinner while loading; Escape closes; clip search-open.webm"
   },
   {
    "id": "motion:image-lightbox",
    "item": "image-lightbox",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "PhotoSwipe 333 ms cubic-bezier(.4,0,.22,1); clip image-lightbox.webm"
   },
   {
    "id": "motion:header-scroll",
    "item": "header-scroll",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "header never hides (390 and 1440 tracked); clips header-scroll.webm, header-scroll@1440.webm"
   },
   {
    "id": "motion:bottombar-scroll",
    "item": "bottombar-scroll",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "tab bar never hides; clip bottombar-scroll.webm"
   },
   {
    "id": "motion:infinite-scroll",
    "item": "infinite-scroll",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "no entrance animation; thumbnails fade 200 ms; clip infinite-scroll.webm"
   },
   {
    "id": "motion:action-pill-appear",
    "item": "action-pill-appear",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "pill present from load, static on scroll; scroll-to-top fades 180 ms; clips action-pill-appear(.webm, @390)"
   },
   {
    "id": "motion:theme-switch",
    "item": "theme-switch",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "works logged out; instant palette swap between two frames; clip theme-switch.webm"
   },
   {
    "id": "motion:stylesheet-transitions",
    "item": "stylesheet-transitions",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "110 transition declarations catalogued (durations, easings, properties, every selector) in motion/motion.md"
   },
   {
    "id": "motion:stylesheet-keyframes",
    "item": "stylesheet-keyframes",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "39 @keyframes and 69 animation declarations catalogued in motion/motion.md"
   }
  ],
  "other": [
@@ -2492,56 +2492,56 @@
   {
    "id": "doc:design-tokens",
    "item": "design-tokens",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "187 DTCG tokens with light/dark modes and sources (gen_tokens.py + gen_tokens_measured.py)"
   },
   {
    "id": "doc:scales",
    "item": "scales",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "scales.md from all 168 inventories"
   },
   {
    "id": "doc:layout",
    "item": "layout",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "layout.md: per-viewport table, fixed/sticky, diagrams, scroll behaviour"
   },
   {
    "id": "doc:icons",
    "item": "icons",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "icons.md: style from sprite attributes + 4x pixel stroke measurement"
   },
   {
    "id": "doc:accessibility",
    "item": "accessibility",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "accessibility.md from a11y.mjs survey, tab walk, reduced motion"
   },
   {
    "id": "doc:contact-sheets",
    "item": "contact-sheets",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "21 PNG sheets in components/_sheets"
   },
   {
    "id": "doc:readme",
    "item": "readme",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "README.md"
   },
   {
    "id": "doc:gaps",
    "item": "gaps",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "gaps.md"
   },
   {
    "id": "doc:index",
    "item": "index",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "INDEX.md"
   },
   {
    "id": "doc:verification",

@@ -22,8 +22,20 @@ Focus: no custom focus style. Every focus-visible state measured so far is Chrom
 
 Icon buttons and links: opacity 1 to .72 on hover and pressed. Secondary (white) button: shadow lift (`--theme-shadow-button-secondary-hover`), pressed uses the flatter `-pressed` shadow. Primary button: background #0B5DD7 to #2664BF (accent-strong) on hover, #2A6DD1 (accent-strongest) pressed. Nav item: transparent to white (content background) pill on hover; pressed shows a ripple overlay (`.ripple-effect`, 450 ms ease-out, currentColor at .07 opacity). Group heading: chevron fades in (opacity 0 to 1) on hover/focus.
 
-## Open hypotheses
+## Hypotheses, now settled
 
-- Spacing grid: tokens use 8, 12, 16, 20, 24 px; nav items 48 px tall with 4 px between (52 px pitch). Hypothesis: a 4 px base grid with 8 px preferred steps (confidence medium, to be settled in scales.md from the inventory).
-- Radius: 24 px islands (cards, widgets), pill buttons (fully rounded via `button--rounded`), 8 to 12 px media. To confirm from inventory.
-- Table of contents: no TOC block found in the chosen long-read. Possibly not a dtf feature in the classic editor. To search once more before calling it a gap.
+- Spacing grid: settled as a 4 px base with 2/6/10 px half-steps (70.9% of 61k spacing samples on 4 px; 8 px fits only 24.7%; 2 px fits 93.7% but is too fine to be a design intent). Confidence medium-high. See scales.md.
+- Radius: settled. Islands 24 px declared, 28.656 px rendered via superellipse smoothing; pills use radius = height; media 10 px, bordered media and previews 12 px.
+- Table of contents: not a dtf feature. None in 13 sampled articles, no TOC CSS. Figure captions also absent in the sample. Recorded in gaps.md.
+
+## Later findings (after the first notes)
+
+- Hover and press have no transitions anywhere on buttons, nav items, links, counters or tiles; only fields (100 ms linear), the reaction icon transform (200 ms) and tab colour (150 ms) transition. Overlays carry all the motion (popover 180 ms `cubic-bezier(.22,1,.36,1)`, modal 150 ms + 200 ms underlay).
+- Header and tab bar never hide on scroll (positions tracked every 40 ms at 390 and 1440 px). The floating action pill on articles is present from load and static.
+- Theme switching on /settings/appearance works logged out and swaps instantly (between two screencast frames).
+- Escape does not close the sign-in modal or the date dropdown; it closes search and the image lightbox.
+- Header text buttons are links wrapping buttons: two tab stops each. Reactions are divs (not focusable). No landmarks, no h1 on the home page, 69 unnamed controls, `user-scalable=no`.
+- Icons: one external sprite of 207 symbols, drawn as outlined strokes (fills, evenodd), optical stroke about 2 px at 20 to 28 px and about 1.4 px at 16 px, round caps and joins, currentColor.
+- Active tab: primary colour plus a 3 px accent underline; active tab bar icon #19A3FF (fails 3:1 on white glass).
+- Reduced motion removes modal/popover entrances but not the skeleton pulse.
+- Infrastructure: dtf deployed a new JS build mid-capture and the 1.5 MB bundle was sometimes aborted through the proxy, leaving the SPA unhydrated; lib.mjs now waits for `body.app-loaded` and reloads once.

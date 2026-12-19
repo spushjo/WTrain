@@ -1,0 +1,295 @@
+{
+ "seed": 1797707135,
+ "generated": "2026-12-19 19:05:54 UTC",
+ "candidates": 995,
+ "excluded_redraws": [
+  "comp:search:section:Text colour light"
+ ],
+ "picks": [
+  {
+   "id": "comp:header@390:logo:Padding",
+   "source": "components/header.md",
+   "location": "table `header@390`, row `logo`, column Padding",
+   "group": "table:header@390",
+   "element_key": "header@390:logo",
+   "category": "size",
+   "theme": "light",
+   "viewport": 390,
+   "field": "Padding",
+   "value": "0px 16px",
+   "how": {
+    "kind": "part",
+    "table": "header@390",
+    "part": "logo",
+    "url": "/"
+   },
+   "n": 1
+  },
+  {
+   "id": "comp:action-pill@390:button:Font",
+   "source": "components/action-pill.md",
+   "location": "table `action-pill@390`, row `button`, column Font",
+   "group": "table:action-pill@390",
+   "element_key": "action-pill@390:button",
+   "category": "typography",
+   "theme": "light",
+   "viewport": 390,
+   "field": "Font",
+   "value": "15px/22px 400",
+   "how": {
+    "kind": "part",
+    "table": "action-pill@390",
+    "part": "button",
+    "url": "/id573499/5480257-obzor-igr-luchshie-i-hudshie-iz-projdennyh-igr"
+   },
+   "n": 2
+  },
+  {
+   "id": "comp:headline-card:widget:Text colour dark",
+   "source": "components/headline-card.md",
+   "location": "table `headline-card`, row `widget`, column Text colour dark",
+   "group": "table:headline-card",
+   "element_key": "headline-card:widget",
+   "category": "colour",
+   "theme": "dark",
+   "viewport": 1440,
+   "field": "Text colour dark",
+   "value": "#C9CCCF",
+   "how": {
+    "kind": "part",
+    "table": "headline-card",
+    "part": "widget",
+    "url": "/"
+   },
+   "n": 3
+  },
+  {
+   "id": "token:color/background/warning:light",
+   "source": "design-tokens.json",
+   "location": "color/background/warning ($extensions.modes.light)",
+   "group": "token:color",
+   "element_key": "token:color/background/warning",
+   "category": "colour",
+   "theme": "light",
+   "viewport": 1440,
+   "field": "value",
+   "value": "#FFF8E0",
+   "how": {
+    "kind": "cssvar",
+    "var": "--theme-color-background-warning",
+    "url": "/"
+   },
+   "pack_source": "assets/index-*.css custom property --theme-color-background-warning, resolved with getComputedStyle(:root) on / at 1440 px, colorScheme light/dark",
+   "n": 4
+  },
+  {
+   "id": "comp:header:logo:Size (px)",
+   "source": "components/header.md",
+   "location": "table `header`, row `logo`, column Size (px)",
+   "group": "table:header",
+   "element_key": "header:logo",
+   "category": "size",
+   "theme": "light",
+   "viewport": 1440,
+   "field": "Size (px)",
+   "value": "90×60",
+   "how": {
+    "kind": "part",
+    "table": "header",
+    "part": "logo",
+    "url": "/"
+   },
+   "n": 5
+  },
+  {
+   "id": "comp:post-card:card:Text colour dark",
+   "source": "components/post-card.md",
+   "location": "table `post-card`, row `card`, column Text colour dark",
+   "group": "table:post-card",
+   "element_key": "post-card:card",
+   "category": "colour",
+   "theme": "dark",
+   "viewport": 1440,
+   "field": "Text colour dark",
+   "value": "#C9CCCF",
+   "how": {
+    "kind": "part",
+    "table": "post-card",
+    "part": "card",
+    "url": "/"
+   },
+   "n": 6
+  },
+  {
+   "id": "comp:action-pill:scrollToTop:Padding",
+   "source": "components/action-pill.md",
+   "location": "table `action-pill`, row `scrollToTop`, column Padding",
+   "group": "table:action-pill",
+   "element_key": "action-pill:scrollToTop",
+   "category": "size",
+   "theme": "light",
+   "viewport": 1440,
+   "field": "Padding",
+   "value": "0px 0px 24px 0px",
+   "how": {
+    "kind": "part",
+    "table": "action-pill",
+    "part": "scrollToTop",
+    "url": "/id573499/5480257-obzor-igr-luchshie-i-hudshie-iz-projdennyh-igr"
+   },
+   "n": 7
+  },
+  {
+   "id": "comp:post-card:pinnedCommentText:Size (px)",
+   "source": "components/post-card.md",
+   "location": "table `post-card`, row `pinnedCommentText`, column Size (px)",
+   "group": "table:post-card",
+   "element_key": "post-card:pinnedCommentText",
+   "category": "size",
+   "theme": "light",
+   "viewport": 1440,
+   "field": "Size (px)",
+   "value": "562×38",
+   "how": {
+    "kind": "part",
+    "table": "post-card",
+    "part": "pinnedCommentText",
+    "url": "/"
+   },
+   "n": 8
+  },
+  {
+   "id": "comp:skeleton-loader:skeletonCircle:Background dark",
+   "source": "components/skeleton-loader.md",
+   "location": "table `skeleton-loader`, row `skeletonCircle`, column Background dark",
+   "group": "table:skeleton-loader",
+   "element_key": "skeleton-loader:skeletonCircle",
+   "category": "colour",
+   "theme": "dark",
+   "viewport": 1440,
+   "field": "Background dark",
+   "value": "#353436",
+   "how": {
+    "kind": "part",
+    "table": "skeleton-loader",
+    "part": "skeletonCircle",
+    "url": "/"
+   },
+   "n": 9
+  },
+  {
+   "id": "comp:feed-tabs@topic:tab:Text colour light",
+   "source": "components/feed-tabs.md",
+   "location": "table `feed-tabs@topic`, row `tab`, column Text colour light",
+   "group": "table:feed-tabs@topic",
+   "element_key": "feed-tabs@topic:tab",
+   "category": "colour",
+   "theme": "light",
+   "viewport": 1440,
+   "field": "Text colour light",
+   "value": "#000000",
+   "how": {
+    "kind": "part",
+    "table": "feed-tabs@topic",
+    "part": "tab",
+    "url": "/games"
+   },
+   "n": 10
+  },
+  {
+   "id": "comp:right-rail-widget:section:Font",
+   "source": "components/right-rail-widget.md",
+   "location": "table `right-rail-widget`, row `section`, column Font",
+   "group": "table:right-rail-widget",
+   "element_key": "right-rail-widget:section",
+   "category": "typography",
+   "theme": "light",
+   "viewport": 1440,
+   "field": "Font",
+   "value": "17px/26px 400",
+   "how": {
+    "kind": "part",
+    "table": "right-rail-widget",
+    "part": "section",
+    "url": "/"
+   },
+   "n": 11
+  },
+  {
+   "id": "comp:article-typography:quote:Padding",
+   "source": "components/article-typography.md",
+   "location": "table `article-typography`, row `quote`, column Padding",
+   "group": "table:article-typography",
+   "element_key": "article-typography:quote",
+   "category": "size",
+   "theme": "light",
+   "viewport": 1440,
+   "field": "Padding",
+   "value": "0px 35px 0px 20px",
+   "how": {
+    "kind": "part",
+    "table": "article-typography",
+    "part": "quote",
+    "url": "/id573499/5480257-obzor-igr-luchshie-i-hudshie-iz-projdennyh-igr"
+   },
+   "n": 12
+  },
+  {
+   "id": "comp:article-typography:quoteText:Font",
+   "source": "components/article-typography.md",
+   "location": "table `article-typography`, row `quoteText`, column Font",
+   "group": "table:article-typography",
+   "element_key": "article-typography:quoteText",
+   "category": "typography",
+   "theme": "light",
+   "viewport": 1440,
+   "field": "Font",
+   "value": "22px/30px 400",
+   "how": {
+    "kind": "part",
+    "table": "article-typography",
+    "part": "quoteText",
+    "url": "/id573499/5480257-obzor-igr-luchshie-i-hudshie-iz-projdennyh-igr"
+   },
+   "n": 13
+  },
+  {
+   "id": "comp:action-pill:scrollNext:Size (px)",
+   "source": "components/action-pill.md",
+   "location": "table `action-pill`, row `scrollNext`, column Size (px)",
+   "group": "table:action-pill",
+   "element_key": "action-pill:scrollNext",
+   "category": "size",
+   "theme": "light",
+   "viewport": 1440,
+   "field": "Size (px)",
+   "value": "32×932",
+   "how": {
+    "kind": "part",
+    "table": "action-pill",
+    "part": "scrollNext",
+    "url": "/id573499/5480257-obzor-igr-luchshie-i-hudshie-iz-projdennyh-igr"
+   },
+   "n": 14
+  },
+  {
+   "id": "comp:comments:text:Font",
+   "source": "components/comments.md",
+   "location": "table `comments`, row `text`, column Font",
+   "group": "table:comments",
+   "element_key": "comments:text",
+   "category": "typography",
+   "theme": "light",
+   "viewport": 1440,
+   "field": "Font",
+   "value": "17px/26px 400",
+   "how": {
+    "kind": "part",
+    "table": "comments",
+    "part": "text",
+    "url": "/games/5475500-igry-s-zimney-atmosferoy"
+   },
+   "n": 15
+  }
+ ]
+}

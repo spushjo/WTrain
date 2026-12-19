@@ -2,7 +2,7 @@
 
 Measured on long read at 1440 and 390 px. Contact sheet: [_sheets/action-pill.png](_sheets/action-pill.png). Cropped states: [action-pill/](action-pill/) (file names are `<state>--<theme>--<target>.webp`, captured at device scale 2). Raw records: raw/components/action-pill*.json.
 
-On article pages a floating pill (`content-footer--floating`) holds the article's counters: 167×40 at 1440, radius 50, padding 0 6, frosted glass: background rgba(255,255,255,.5) (dark rgba(59,59,59,.26)) with `backdrop-filter: blur(17px)` and a two-layer inset hairline (#DADADA at 31% plus a white 1 px top-left highlight). Inside: 28 px counter buttons with 20 px icons and 15/22 counts. It is present from load and does not move with scrolling (tracked in motion). A separate scroll-to-top button fades in at the left edge after scrolling (180 ms ease). On 390 px the pill sits 8 px above the bottom tab bar, centred.
+On article pages a floating pill (`content-footer--floating`) holds the article's counters: 167×40 at 1440, radius 50, padding 0 6, frosted glass: background rgba(255,255,255,.5) (dark rgba(59,59,59,.26)) with `backdrop-filter: blur(17px)` and a two-layer inset hairline (#DADADA at 31% plus a white 1 px top-left highlight). Inside: 28 px counter buttons with 20 px icons and 15/22 counts. It is present from load and does not move with scrolling (tracked in motion). A separate scroll-to-top control fades in after scrolling (180 ms ease). On 390 px the pill sits 10 px above the bottom tab bar, centred. The scroll-to-top control is a 52 px wide, full-height fixed strip at the left screen edge.
 
 ## State coverage
 
