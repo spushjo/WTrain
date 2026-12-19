@@ -2,9 +2,11 @@
 package webtest
 
 import (
+	"bytes"
 	"context"
 	"encoding/json"
 	"fmt"
+	"log/slog"
 	"net/http"
 	"net/http/httptest"
 	"strings"
@@ -96,6 +98,51 @@ func New(t *testing.T, configure ...func(*web.Options)) *Server {
 		t.Fatalf("build the server: %v", err)
 	}
 	return &Server{Handler: h, DB: db, Clock: clock, Password: password}
+}
+
+// Log is what the default logger wrote as JSON lines while CaptureLog's test ran.
+type Log struct {
+	mu  sync.Mutex
+	buf bytes.Buffer
+}
+
+func (l *Log) Write(p []byte) (int, error) {
+	l.mu.Lock()
+	defer l.mu.Unlock()
+	return l.buf.Write(p)
+}
+
+// String is every line written so far.
+func (l *Log) String() string {
+	l.mu.Lock()
+	defer l.mu.Unlock()
+	return l.buf.String()
+}
+
+// Lines are the written lines whose msg is msg, decoded.
+func (l *Log) Lines(t *testing.T, msg string) []map[string]any {
+	t.Helper()
+	var lines []map[string]any
+	for raw := range strings.Lines(l.String()) {
+		var line map[string]any
+		if err := json.Unmarshal([]byte(raw), &line); err != nil {
+			t.Fatalf("a log line is not JSON (err %v): %s", err, raw)
+		}
+		if line["msg"] == msg {
+			lines = append(lines, line)
+		}
+	}
+	return lines
+}
+
+// CaptureLog sends the default logger to a Log, as main.go's JSON handler would, until the test ends.
+func CaptureLog(t *testing.T) *Log {
+	t.Helper()
+	previous := slog.Default()
+	l := &Log{}
+	slog.SetDefault(slog.New(slog.NewJSONHandler(l, &slog.HandlerOptions{Level: slog.LevelDebug})))
+	t.Cleanup(func() { slog.SetDefault(previous) })
+	return l
 }
 
 // Request is a request to path under the base path, with a JSON body when body is not empty.

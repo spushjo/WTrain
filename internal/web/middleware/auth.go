@@ -94,7 +94,7 @@ func Authenticate(auth *authsvc.Service, cookies Cookies) gin.HandlerFunc {
 				apierr.Write(c, err)
 				return
 			}
-			c.Set(principalKey, Principal{UserID: token.UserID, Scopes: token.Scopes})
+			c.Set(principalKey, Principal{UserID: token.UserID, Scopes: token.Scopes, TokenPrefix: token.Prefix})
 			return
 		}
 		cookie, err := c.Cookie(SessionCookie)
@@ -116,9 +116,10 @@ func Authenticate(auth *authsvc.Service, cookies Cookies) gin.HandlerFunc {
 
 // Principal is who a request acts for: a browser session, which has every scope, or an API token's scopes.
 type Principal struct {
-	UserID  string
-	Session *authsvc.Session
-	Scopes  []string
+	UserID      string
+	Session     *authsvc.Session
+	Scopes      []string
+	TokenPrefix string
 }
 
 // PrincipalOf is the principal Authenticate admitted.

@@ -237,8 +237,8 @@ func (s *Service) ResetPassword(ctx context.Context, userID string) (string, err
 
 // Token is an authenticated API token with the scopes it was created with.
 type Token struct {
-	ID, UserID string
-	Scopes     []string
+	ID, UserID, Prefix string
+	Scopes             []string
 }
 
 // AuthenticateToken finds the live API token of a bearer value and records its use at most once a minute (R5-6).
@@ -259,7 +259,7 @@ func (s *Service) AuthenticateToken(ctx context.Context, token string) (Token, e
 			return Token{}, fmt.Errorf("record token use: %w", err)
 		}
 	}
-	return Token{ID: row.ID, UserID: row.UserID, Scopes: strings.Split(row.Scopes, ",")}, nil
+	return Token{ID: row.ID, UserID: row.UserID, Prefix: row.TokenPrefix, Scopes: strings.Split(row.Scopes, ",")}, nil
 }
 
 // ListSessions is every live session of the user, most recently seen first.

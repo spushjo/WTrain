@@ -23,6 +23,7 @@ var Statuses = map[string]int{
 	"session_required":    http.StatusForbidden,
 	"not_found":           http.StatusNotFound,
 	"conflict":            http.StatusConflict,
+	"payload_too_large":   http.StatusRequestEntityTooLarge,
 	"rate_limited":        http.StatusTooManyRequests,
 	"internal":            http.StatusInternalServerError,
 	"unavailable":         http.StatusServiceUnavailable,
@@ -44,6 +45,7 @@ var (
 	CSRFFailed         = &Error{Code: "csrf_failed", Message: "The X-CSRF-Token header is missing or does not match the session."}
 	SessionRequired    = &Error{Code: "session_required", Message: "This endpoint needs a browser session; API tokens are refused."}
 	NotFound           = &Error{Code: "not_found", Message: "No such route or resource."}
+	PayloadTooLarge    = &Error{Code: "payload_too_large", Message: "The request body is over 1 MiB."}
 	RateLimited        = &Error{Code: "rate_limited", Message: "Too many failed logins; wait before trying again."}
 	Internal           = &Error{Code: "internal", Message: "Something went wrong; the server log has the details."}
 	Unavailable        = &Error{Code: "unavailable", Message: "The database is not reachable."}

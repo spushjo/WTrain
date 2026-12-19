@@ -17,6 +17,34 @@ test("serves the shell at the base path", async ({ page }) => {
   await checkA11y(page);
 });
 
+test("runs under the server's Content-Security-Policy", async ({ page }) => {
+  const refused: string[] = [];
+  page.on("console", (message) => {
+    if (message.text().includes("Content Security Policy"))
+      refused.push(message.text());
+  });
+  await page.emulateMedia({ colorScheme: "dark" });
+  const response = await page.goto("./login");
+  expect(
+    response?.headers()["content-security-policy"],
+    "index.html must carry 06's policy with a nonce",
+  ).toMatch(/script-src 'self' 'nonce-[A-Z2-7]+'/);
+  await expect(
+    page.locator("html"),
+    "the inline theme script must run with the policy's nonce",
+  ).toHaveAttribute("data-theme", "dark");
+  await expect(
+    page.getByRole("heading", { level: 1, name: "Log in to WTrain" }),
+  ).toBeVisible();
+  await page.getByLabel("Username").fill(wtrain().owner.username);
+  await page.getByLabel("Password").fill(wtrain().owner.password);
+  await page.getByRole("button", { name: "Log in" }).click();
+  await expect(page.getByRole("heading", { level: 1 })).not.toHaveText(
+    "Log in to WTrain",
+  );
+  expect(refused, "the browser refused something the app loads").toEqual([]);
+});
+
 test("styles the shell with the design tokens and self-hosted fonts", async ({
   page,
 }) => {

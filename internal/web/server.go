@@ -58,6 +58,8 @@ func New(o Options) (http.Handler, error) {
 	if err := engine.SetTrustedProxies(o.TrustedProxies); err != nil {
 		return nil, err
 	}
+	// AccessLog wraps Recover, so a recovered panic still gets its access line, with status 500.
+	engine.Use(middleware.RequestID, middleware.AccessLog, middleware.Recover, middleware.SecurityHeaders, middleware.BodyLimit)
 	authenticate := middleware.Authenticate(o.Auth, sessionCookies(o))
 	base := engine.Group(strings.TrimSuffix(o.BasePath, "/"))
 	for _, r := range Routes(o) {
@@ -67,10 +69,10 @@ func New(o Options) (http.Handler, error) {
 	return engine, nil
 }
 
-// handlers puts authentication, CSRF and the scope check before every non-public route and binds every
-// declared Request, so no route can forget any of them.
+// handlers names the route for the access log, puts authentication, CSRF and the scope check before every
+// non-public route and binds every declared Request, so no route can forget any of them.
 func handlers(r Route, authenticate gin.HandlerFunc) []gin.HandlerFunc {
-	var chain []gin.HandlerFunc
+	chain := []gin.HandlerFunc{middleware.Route(r.Path)}
 	if r.Scope != ScopePublic {
 		chain = append(chain, authenticate, middleware.CSRF, middleware.RequireScope(string(r.Scope)))
 	}
