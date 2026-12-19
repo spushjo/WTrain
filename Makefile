@@ -153,5 +153,6 @@ install-test: RELEASE_PLATFORMS := linux/amd64
 install-test: release-artifacts ## install.sh in a debian:13-slim container with systemd: tampered, install, upgrade (needs Docker)
 	sh deploy/install-test.sh
 
-docker: ## docker build for the current platform
+docker: ## docker build for the current platform, then deploy/docker-test.sh: the image's checks and docker compose up
 	docker build --build-arg VERSION=$(VERSION) --build-arg COMMIT=$(COMMIT) -t wtrain:$(VERSION) .
+	sh deploy/docker-test.sh wtrain:$(VERSION)

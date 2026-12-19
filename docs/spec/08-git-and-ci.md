@@ -117,7 +117,7 @@ The Makefile is the single entry point. Each CI job runs exactly one of these ta
 | `mutation` | `gremlins unleash` (v0.8.0) per package in `MUTATION_PKGS` | `mutation` | nightly |
 | `a11y` | `build`, then Playwright + axe-core over every page in both themes at 390 and 1280 px (`e2e/a11y.spec.ts`, the `a11y` Playwright project, which `e2e` leaves out) | `a11y` | nightly and PR when `frontend/` changed |
 | `release-artifacts` | cross-compile the release matrix, tar/zip (the Linux tarballs with `deploy/systemd/`'s units), write `SHA256SUMS` | `release` | tag |
-| `docker` | `docker build` for the current platform | `docker` | PR when `Dockerfile` changed, tag |
+| `docker` | `docker build` for the current platform, then `deploy/docker-test.sh`: the image's `WTRAIN_DATA_DIR`, volume, port and health check; its files against `gcr.io/distroless/static-debian12:nonroot` (only `/wtrain` and `/data` added); a non-root user; under 30 MB gzip-compressed; then `docker compose up --wait` of a copy of `docker-compose.yml` in `bin/docker-test` (with an override for the image under test and a free port) must become healthy within 120 s, create `./data/wtrain.db` on the host, answer `/healthz` from the host, print the owner's password and run the server as non-root | `docker` | PR when `Dockerfile`, `.dockerignore`, `docker-compose.yml` or `deploy/docker-test.sh` changed, tag |
 | `install-test` | `release-artifacts` for linux/amd64, then `deploy/install-test.sh`: builds an older release, one schema behind, from the parent of the newest commit that added a migration (so it needs the full history); starts a `debian:13-slim` container with systemd; serves the releases and `SHA256SUMS` from a local HTTP server; runs `install.sh` with `WTRAIN_RELEASE_URL` pointed at a tampered copy (it must refuse and leave nothing behind), then at the older release (checks the env file, the data directory, the enabled units, and logs in with the printed credentials), then `install.sh --upgrade` at the release under test (checks the env file is unchanged, the binary replaced, a pre-migration backup exists, the login still works) and starts `wtrain-backup.service` once; fails if the first install takes more than 120 s to a working login | `install-test` | nightly and PR when `install.sh` or `deploy/` changed |
 | `fixture-db` | `VERSION=N`: write `testdata/migrations/vN.db` from the current migrations plus `testdata/history/history.json` written through the services | none | at release |
 | `clean` | removes `bin/`, `internal/web/dist/*` except `.gitkeep`, caches | none | local |
@@ -163,9 +163,9 @@ jobs:
   build-storybook:  { steps: [checkout, setup-node, npm ci, make build-storybook] }
   e2e:              { steps: [checkout, setup-go, setup-node, make deps, playwright install chromium, make e2e, upload test-results on failure] }
   vulncheck:        { steps: [checkout, setup-go, make vulncheck] }
-  changes:          { steps: [checkout, git diff against the base: did frontend/, the Dockerfile, install.sh or deploy/ change?] }
+  changes:          { steps: [checkout, git diff against the base: did frontend/, the Dockerfile or docker-compose.yml, install.sh or deploy/ change?] }
   a11y:             { needs: changes, if: frontend changed, steps: [..., make a11y] }
-  docker:           { needs: changes, if: Dockerfile changed, steps: [checkout, make docker] }
+  docker:           { needs: changes, if: Dockerfile or docker-compose.yml changed, steps: [checkout, make docker] }
   install-test:     { needs: changes, if: install.sh or deploy/ changed, steps: [checkout with full history, setup-go, setup-node, make deps, make install-test] }
   verify:           { needs: [all of the above except the conditional ones], steps: [echo ok] }
 ```
