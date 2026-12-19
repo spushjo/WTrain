@@ -53,7 +53,7 @@ jobs:
           cache-dependency-path: frontend/package-lock.json
       - run: make deps
       - run: make release-artifacts VERSION="$GITHUB_REF_NAME"
-      - run: npx --yes git-cliff@2.14.2 --latest --strip header --output "$RUNNER_TEMP/changelog.md"
+      - run: npx --yes git-cliff@2.14.2 --config .github/cliff.toml --latest --strip header --output "$RUNNER_TEMP/changelog.md"
       - name: Publish the GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}

@@ -138,7 +138,7 @@ F-004 creates the CI jobs and the `verify` entries for the targets whose tooling
 
 ## CI workflow outline
 
-`.github/workflows/ci.yml`, on `pull_request` and on `push` to `main`. Permissions `contents: read`. Every job checks out, sets up Go from `go.mod` and Node from `.nvmrc` with caches, runs `make deps` where it needs it, then runs its one target.
+`.github/workflows/ci.yml`, on `pull_request` and on `push` to `main`. Permissions `contents: read`. Every job checks out, sets up Go from `go.mod` and Node from the workflow's `NODE_VERSION` with caches, runs `make deps` where it needs it, then runs its one target.
 
 ```yaml
 name: ci
