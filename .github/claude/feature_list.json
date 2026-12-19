@@ -6,7 +6,6 @@
       "title": "PostgreSQL as an alternative store",
       "milestone": "M6",
       "depends_on": [
-        "F-055"
       ],
       "user_story": "As the owner, I want to run WTrain against a PostgreSQL server I already operate, so that it fits my existing backups and hosting.",
       "acceptance": [
@@ -45,7 +44,6 @@
       "title": "Copy data from SQLite to PostgreSQL",
       "milestone": "M6",
       "depends_on": [
-        "F-060"
       ],
       "user_story": "As the owner, I want to move my existing data into PostgreSQL with one command, so that switching stores loses nothing.",
       "acceptance": [
