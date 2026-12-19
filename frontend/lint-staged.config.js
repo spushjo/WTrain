@@ -5,7 +5,7 @@ import { dirname } from "node:path";
 const gofumpt = "go run mvdan.cc/gofumpt@v0.12.0 -d";
 
 export default {
-  "*.{ts,vue}": ["prettier --write", "eslint --fix"],
+  "*.{js,ts,vue}": "eslint --fix",
   "*.{css,vue}": "stylelint",
   "../**/*.go": (files) => [
     `${gofumpt} ${files.join(" ")}`,

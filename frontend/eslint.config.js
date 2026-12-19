@@ -1,4 +1,4 @@
-import prettier from "eslint-config-prettier";
+import stylistic from "@stylistic/eslint-plugin";
 import { defineConfig, globalIgnores } from "eslint/config";
 import vue from "eslint-plugin-vue";
 import vueA11y from "eslint-plugin-vuejs-accessibility";
@@ -52,5 +52,33 @@ export default defineConfig([
       ],
     },
   },
-  prettier,
+  stylistic.configs.customize({
+    quotes: "double",
+    semi: true,
+    arrowParens: true,
+    braceStyle: "1tbs",
+    quoteProps: "as-needed",
+  }),
+  {
+    // The layout the code was written in: binary operators end a line; ternaries and type unions start one.
+    rules: {
+      "@stylistic/quotes": [
+        "error",
+        "double",
+        { avoidEscape: true, allowTemplateLiterals: "always" },
+      ],
+      "@stylistic/operator-linebreak": [
+        "error",
+        "after",
+        { overrides: { "?": "before", ":": "before", "|": "before" } },
+      ],
+      "@stylistic/list-style": "off",
+      "vue/html-indent": "error",
+      "vue/max-attributes-per-line": "off",
+      "vue/singleline-html-element-content-newline": "off",
+      "vue/multiline-html-element-content-newline": "off",
+      "vue/html-closing-bracket-newline": "off",
+      "vue/html-self-closing": "off",
+    },
+  },
 ]);

@@ -59,7 +59,7 @@ defineExpose({
             :id="linkId(w.id)"
             class="workout-list__link"
             :to="{ name: 'workout', params: { id: w.id } }"
-            >{{ formatLocalLongDate(w.local_date) }}</RouterLink
+          >{{ formatLocalLongDate(w.local_date) }}</RouterLink
           >
           <ul class="workout-list__exercises">
             <li

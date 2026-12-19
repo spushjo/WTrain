@@ -71,7 +71,7 @@ Installed by `npm install` in `frontend/` through husky (`"prepare": "cd .. && h
 
 | Hook | Runs | Budget |
 | --- | --- | --- |
-| `pre-commit` | lint-staged: Prettier and ESLint `--fix` on staged `*.{ts,vue}`, Stylelint on staged `*.{css,vue}`, `gofumpt -d` (it exits 1 when it would reformat; `-l` exits 0) and `go vet` on the packages of staged `*.go` | under 10 s |
+| `pre-commit` | lint-staged: ESLint `--fix` on staged `*.{js,ts,vue}`, Stylelint on staged `*.{css,vue}`, `gofumpt -d` (it exits 1 when it would reformat; `-l` exits 0) and `go vet` on the packages of staged `*.go` | under 10 s |
 | `commit-msg` | commitlint | under 1 s |
 | `pre-push` | `make test-go test-fe` | under 2 min |
 
@@ -92,13 +92,12 @@ The Makefile is the single entry point. Each CI job runs exactly one of these ta
 | `reference` | `python3 tools/reference/make_history.py` then `python3 tools/reference/reference.py` (regenerates the fixture, the JSON and the doc blocks) | none | local |
 | `reference-check` | `python3 tools/reference/make_history.py --check` and `python3 tools/reference/reference.py --check` | `reference-check` | PR |
 | `spec-check` | `python3 tools/speccheck/speccheck.py --mermaid` (feature list against its schema, anchors and links, endpoint and field coverage, the dependency graph, `reference.py --check`, token table, Mermaid rendering with mermaid-cli 12.2.0) | `spec-check` | PR |
-| `lint-go` | `golangci-lint run` (pinned v2.16.0) | `lint-go` | PR |
-| `lint-fe` | `eslint .` in `frontend/` (TS, Vue templates, a11y, no `.only`), then `npx steiger ./src` (Feature-Sliced Design structure and imports, ADR-0019) | `lint-fe` | PR |
+| `lint-go` | `golangci-lint run` (pinned v2.16.0; its gofumpt and goimports formatters fail it on unformatted code) | `lint-go` | PR |
+| `lint-fe` | `eslint .` in `frontend/` (TS, Vue templates, a11y, no `.only`, and the layout through ESLint Stylistic, ADR-0021), then `npx steiger ./src` (Feature-Sliced Design structure and imports, ADR-0019) | `lint-fe` | PR |
 | `lint-css` | `stylelint "src/**/*.{css,vue}"` and `node tools/check-styles.mjs` (component styles, ADR-0020) | `lint-css` | PR |
 | `lint-sh` | `shellcheck --severity=style install.sh deploy/**/*.sh` and `actionlint` | `lint-sh` | PR |
 | `lint` | `lint-go lint-fe lint-css lint-sh` | none (aggregate) | local |
-| `format` | `gofumpt -w`, `prettier --write` | none | local |
-| `format-check` | `gofumpt -l` must print nothing, `prettier --check` | `format-check` | PR |
+| `format` | `golangci-lint fmt`, `eslint . --fix` (`lint` checks the same rules) | none | local |
 | `typecheck` | `vue-tsc --noEmit` | `typecheck` | PR |
 | `test-go` | `go test -shuffle=on -count=1 ./...` | `test-go` | PR |
 | `race` | `go test -race -shuffle=on -count=1 ./...` (CI installs gcc for this job only) | `race` | PR |
@@ -110,7 +109,7 @@ The Makefile is the single entry point. Each CI job runs exactly one of these ta
 | `build-storybook` | `storybook build` (compile-checks every story) | `build-storybook` | PR |
 | `e2e` | `build`, then Playwright against `bin/wtrain` on a temp data dir (chromium, desktop and Pixel 7 projects) | `e2e` | PR |
 | `migration-test` | Go migration upgrade tests from every `testdata/migrations/v*.db` (also part of `test-go`; separate target for focused runs) | none | local |
-| `verify` | `gen-check reference-check spec-check lint format-check typecheck test build build-storybook e2e` | `verify` (needs all PR jobs; the required check) | PR |
+| `verify` | `gen-check reference-check spec-check lint typecheck test build build-storybook e2e` | `verify` (needs all PR jobs; the required check) | PR |
 | `vulncheck` | `govulncheck ./...` (pinned v1.11.0) | `vulncheck` | PR and nightly |
 | `audit-fe` | `npm audit --omit=dev --audit-level=high` | `audit-fe` | nightly (needs the network) |
 | `fuzz-long` | each `Fuzz*` target for 10 min | `fuzz-long` | nightly |
@@ -153,7 +152,6 @@ jobs:
   lint-fe:          { steps: [checkout, setup-node, npm ci, make lint-fe] }
   lint-css:         { steps: [checkout, setup-node, npm ci, make lint-css] }
   lint-sh:          { steps: [checkout, setup-go, make lint-sh] }
-  format-check:     { steps: [checkout, setup-go, setup-node, make deps, make format-check] }
   typecheck:        { steps: [checkout, setup-node, npm ci, make typecheck] }
   test-go:          { steps: [checkout, setup-go, make test-go] }
   race:             { steps: [checkout, setup-go, make race] }

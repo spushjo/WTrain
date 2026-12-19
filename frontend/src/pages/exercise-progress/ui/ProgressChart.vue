@@ -162,16 +162,16 @@ const hide = () => (active.value = null);
   <figure class="chart">
     <div class="chart__legend" aria-hidden="true">
       <span class="chart__key"
-        ><span class="chart__swatch"></span
-        >{{ t("exercise_progress.legend_total") }}</span
+      ><span class="chart__swatch"></span
+      >{{ t("exercise_progress.legend_total") }}</span
       >
       <span class="chart__key"
-        ><span class="chart__swatch chart__swatch--pr"></span
-        >{{ t("exercise_progress.legend_pr") }}</span
+      ><span class="chart__swatch chart__swatch--pr"></span
+      >{{ t("exercise_progress.legend_pr") }}</span
       >
       <span class="chart__key"
-        ><span class="chart__swatch chart__swatch--gap"></span
-        >{{ t("exercise_progress.legend_gap") }}</span
+      ><span class="chart__swatch chart__swatch--gap"></span
+      >{{ t("exercise_progress.legend_gap") }}</span
       >
     </div>
     <div

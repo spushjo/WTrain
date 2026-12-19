@@ -75,7 +75,7 @@ describe("LoginPage", () => {
     expect(message, "focus must move to the form message").toHaveFocus();
     expect(
       message.compareDocumentPosition(screen.getByLabelText("Username")) &
-        Node.DOCUMENT_POSITION_FOLLOWING,
+      Node.DOCUMENT_POSITION_FOLLOWING,
       "the message sits above the fields",
     ).not.toBe(0);
   });

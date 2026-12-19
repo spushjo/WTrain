@@ -6,7 +6,6 @@ PYTHON ?= python3
 VERSION ?= dev
 COMMIT ?= $(shell git rev-parse --short HEAD 2>/dev/null)
 GOLANGCI_LINT := go run github.com/golangci/golangci-lint/v2/cmd/golangci-lint@v2.16.0
-GOFUMPT := go run mvdan.cc/gofumpt@v0.12.0
 ACTIONLINT := go run github.com/rhysd/actionlint/cmd/actionlint@v1.7.12
 GOVULNCHECK := go run golang.org/x/vuln/cmd/govulncheck@v1.11.0
 GO_BUILD_FLAGS = -trimpath -ldflags "-s -w -X main.version=$(VERSION) -X main.commit=$(COMMIT)"
@@ -26,7 +25,7 @@ fuzz-all = for pkg in $$(go list ./...); do \
 		done; \
 	done
 
-.PHONY: help deps dist-stub gen gen-check dev build-fe build build-storybook test test-go test-fe race fuzz-smoke fuzz-long migration-test lint lint-go lint-fe lint-css lint-sh format format-check typecheck e2e a11y reference-check spec-check verify vulncheck audit-fe release-artifacts install-test docker
+.PHONY: help deps dist-stub gen gen-check dev build-fe build build-storybook test test-go test-fe race fuzz-smoke fuzz-long migration-test lint lint-go lint-fe lint-css lint-sh format typecheck e2e a11y reference-check spec-check verify vulncheck audit-fe release-artifacts install-test docker
 
 help: ## List the targets
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*## "} {printf "  %-16s %s\n", $$1, $$2}'
@@ -96,13 +95,9 @@ lint-sh: ## shellcheck over the shell scripts and hooks, then actionlint over th
 	shellcheck --severity=style $(SH_FILES)
 	$(ACTIONLINT)
 
-format: ## Rewrite Go with gofumpt and the frontend with Prettier
-	$(GOFUMPT) -w .
+format: ## Rewrite Go with golangci-lint fmt and the frontend with eslint --fix (lint checks both)
+	$(GOLANGCI_LINT) fmt
 	cd frontend && npm run format
-
-format-check: ## gofumpt and Prettier must have nothing to reformat
-	@out="$$($(GOFUMPT) -l .)"; if [ -n "$$out" ]; then echo "gofumpt would reformat:"; echo "$$out"; exit 1; fi
-	cd frontend && npm run format:check
 
 typecheck: ## vue-tsc over the app, the service worker and the Node-side config and e2e files
 	cd frontend && npm run typecheck
@@ -120,7 +115,7 @@ reference-check: ## The fixture and reference.json match their scripts
 spec-check: ## Scripted checks of the spec package, Mermaid included
 	$(PYTHON) tools/speccheck/speccheck.py --mermaid
 
-verify: gen-check reference-check spec-check lint format-check typecheck test build build-storybook e2e ## The gate before every push meant for review
+verify: gen-check reference-check spec-check lint typecheck test build build-storybook e2e ## The gate before every push meant for review
 
 vulncheck: dist-stub ## govulncheck v1.11.0 over the Go code
 	$(GOVULNCHECK) ./...

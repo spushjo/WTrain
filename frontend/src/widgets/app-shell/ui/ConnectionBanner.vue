@@ -68,14 +68,14 @@ watch(kind, (now) => {
       v-if="kind === 'signed_out'"
       class="connection-banner__link"
       :to="{ path: '/login', query: { next: route.fullPath } }"
-      >{{ text }}</RouterLink
+    >{{ text }}</RouterLink
     >
     <span v-else>{{ text }}</span>
     <RouterLink
       v-if="kind === 'failed'"
       class="connection-banner__link"
       :to="status.failed[0]!.origin"
-      >{{ t("sync.review") }}</RouterLink
+    >{{ t("sync.review") }}</RouterLink
     >
   </div>
 </template>

@@ -236,7 +236,7 @@ describe("TodayPage", () => {
       ).toHaveTextContent(
         new RegExp(
           `^${d.name}\\s*${d.exercise_id === next.exercise_id ? "next\\s*" : ""}` +
-            `${last[d.exercise_id]}\\s*${d.days}\\s*days$`,
+          `${last[d.exercise_id]}\\s*${d.days}\\s*days$`,
         ),
       ),
     );

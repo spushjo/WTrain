@@ -13,7 +13,7 @@ defineProps<{
   <div class="stat" :class="{ 'stat--hero': hero }">
     <span class="stat__label">{{ label }}</span>
     <span class="stat__value"
-      >{{ value }}<span v-if="unit" class="stat__unit">{{ unit }}</span></span
+    >{{ value }}<span v-if="unit" class="stat__unit">{{ unit }}</span></span
     >
     <span
       v-if="delta"
@@ -22,7 +22,7 @@ defineProps<{
         'stat__delta--positive': trend === 'positive',
         'stat__delta--negative': trend === 'negative',
       }"
-      >{{ delta }}</span
+    >{{ delta }}</span
     >
   </div>
 </template>

@@ -74,7 +74,7 @@ WTrain is a self-hosted training log for one owner: one Go binary serving a Vue 
 
 A fresh clone has no `internal/web/dist/`, so `go build ./...` fails on the embed pattern. Run `make deps` once (Go modules, `npm ci`, hooks); every Go target depends on `make dist-stub`. `npm test` includes headless-Chromium projects, so run `npx playwright install chromium` once in `frontend/`.
 
-    make verify   # gen-check reference-check spec-check lint format-check typecheck test build build-storybook e2e
+    make verify   # gen-check reference-check spec-check lint typecheck test build build-storybook e2e
 
 That is the gate before every push meant for review. CI additionally runs `race` and `fuzz-smoke` on every PR, `a11y` when `frontend/` changed, `install-test` when the installer changed, and the nightly jobs. Run `make race` when you touch concurrency, `make fuzz-smoke` when you touch `textkey`, and `make help` for every target.
 

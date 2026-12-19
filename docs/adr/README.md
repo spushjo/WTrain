@@ -13,7 +13,7 @@ Read this when: a spec document cites an ADR, or you are about to change somethi
 | [0006](0006-styling-with-tailwind-apply-and-bem.md) | Superseded by ADR-0020. Style with BEM blocks composed from Tailwind token utilities, one CSS file per block |
 | [0007](0007-offline-outbox-and-pwa.md) | Offline logging through an IndexedDB outbox and an installable PWA |
 | [0008](0008-client-generated-ids-and-idempotent-put.md) | Client-generated UUIDv7 ids and idempotent PUT for workout data |
-| [0009](0009-eslint-and-prettier-over-oxc.md) | ESLint with eslint-plugin-vue and Prettier, not oxlint and oxfmt |
+| [0009](0009-eslint-and-prettier-over-oxc.md) | ESLint with eslint-plugin-vue, not oxlint; its Prettier half is superseded by ADR-0021 |
 | [0010](0010-authentication.md) | Single-owner authentication: argon2id passwords, server sessions with CSRF, scoped API tokens, a private base path |
 | 0011 | Withdrawn before any implementation: it covered the spreadsheet import, which was dropped (assumptions A-01). The number is not reused. |
 | [0012](0012-analytics-computed-on-read-with-a-reference-oracle.md) | Compute analytics on read in pure Go, checked against an independent Python reference |
@@ -25,3 +25,4 @@ Read this when: a spec document cites an ADR, or you are about to change somethi
 | [0018](0018-visual-direction.md) | Visual direction: a high-contrast gym tool with one accent |
 | [0019](0019-feature-sliced-design-frontend.md) | Organise the frontend with Feature-Sliced Design |
 | [0020](0020-component-scoped-styles.md) | Keep each component's styles in its own `<style scoped>` block (supersedes 0006) |
+| [0021](0021-eslint-stylistic-over-prettier.md) | Format the frontend with ESLint Stylistic, not Prettier (supersedes half of 0009) |

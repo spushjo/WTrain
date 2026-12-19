@@ -58,7 +58,7 @@ export const Download: Story = {
   play: async ({ canvasElement }) => {
     const link = within(
       canvasElement.querySelector<HTMLElement>('[data-theme="light"]') ??
-        canvasElement,
+      canvasElement,
     ).getByRole("link", { name: "Log set 3 · 8 reps" });
     await expect(
       link,
@@ -74,7 +74,7 @@ export const Link: Story = {
   play: async ({ canvasElement }) => {
     const frame = within(
       canvasElement.querySelector<HTMLElement>('[data-theme="light"]') ??
-        canvasElement,
+      canvasElement,
     );
     await expect(
       frame.getByRole("link", { name: "Log set 3 · 8 reps" }),

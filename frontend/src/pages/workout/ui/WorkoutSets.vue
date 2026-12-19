@@ -64,7 +64,7 @@ function value(set: WorkoutSetRow): string {
       class="workout-sets__add"
       variant="secondary"
       @click="emit('add')"
-      >{{ t("workout.add_set") }}</AppButton
+    >{{ t("workout.add_set") }}</AppButton
     >
     <ol
       v-else

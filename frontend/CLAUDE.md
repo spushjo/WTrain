@@ -52,7 +52,7 @@ Vue 3.5 + TypeScript 6.0 (strict) + Vite 8, one single-page app built into `../i
 ## Commands
 
 - `npm run dev`: Vite on :5173 proxying `/api` and `/healthz` to the Go server on :8484 (start it with `make dev` from the root).
-- `npm run typecheck` (`vue-tsc --noEmit`), `npm run lint` (ESLint, then Steiger), `npm run lint:css` (Stylelint over `.css` and `.vue`, then `check-styles.mjs`), `npm run format:check`, `npm test` (all Vitest projects), `npm run build`, `npm run storybook`, `npm run build-storybook`, `npm run e2e` (needs `make build` first).
+- `npm run typecheck` (`vue-tsc --noEmit`), `npm run lint` (ESLint, then Steiger), `npm run lint:css` (Stylelint over `.css` and `.vue`, then `check-styles.mjs`), `npm run format` (`eslint --fix`), `npm test` (all Vitest projects), `npm run build`, `npm run storybook`, `npm run build-storybook`, `npm run e2e` (needs `make build` first).
 - `npx playwright install chromium` once per machine, or the Storybook and e2e projects fail.
 - Node 26 (`.nvmrc`). `make gen` regenerates `src/shared/api/generated/`; never fix a type error there by editing the file.
 - The binary serves the frontend embedded at build time: after a frontend change, run `make build` before checking it through the Go server.

@@ -65,15 +65,15 @@ function side(row: SetRow): string | null {
           t("log.set_index", { n: row.position + 1 })
         }}</span>
         <span class="set-list__value"
-          ><template v-if="row.value !== null && measure === 'time'">{{
-            formatDuration(row.value)
-          }}</template
-          ><template v-else-if="row.value !== null"
-            >{{ row.value
-            }}<span class="set-list__unit">{{
-              t("log.reps_unit")
-            }}</span></template
-          ></span
+        ><template v-if="row.value !== null && measure === 'time'">{{
+          formatDuration(row.value)
+        }}</template
+        ><template v-else-if="row.value !== null"
+        >{{ row.value
+        }}<span class="set-list__unit">{{
+          t("log.reps_unit")
+        }}</span></template
+        ></span
         >
         <span v-if="load(row.loadG)" class="set-list__detail">{{
           load(row.loadG)
@@ -110,7 +110,7 @@ function side(row: SetRow): string | null {
         variant="secondary"
         :aria-label="t('log.retry_set', { n: row.position + 1 })"
         @click="emit('retry', row.position)"
-        >{{ t("log.retry") }}</AppButton
+      >{{ t("log.retry") }}</AppButton
       >
     </li>
   </ol>

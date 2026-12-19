@@ -26,7 +26,7 @@ function last(item: DaysSince): string {
     <li v-for="item in items" :key="item.exercise_id" class="since-list__item">
       <span>
         <span class="since-list__name"
-          >{{ item.name }}
+        >{{ item.name }}
           <AppBadge v-if="item.exercise_id === nextId">{{
             t("today.next_badge")
           }}</AppBadge></span
@@ -34,10 +34,10 @@ function last(item: DaysSince): string {
         <span class="since-list__last">{{ last(item) }}</span>
       </span>
       <span class="since-list__days"
-        ><template v-if="item.days > 0">{{ item.days }}</template
-        ><span class="since-list__days-unit">{{
-          t("today.since_days", item.days)
-        }}</span></span
+      ><template v-if="item.days > 0">{{ item.days }}</template
+      ><span class="since-list__days-unit">{{
+        t("today.since_days", item.days)
+      }}</span></span
       >
     </li>
     <li

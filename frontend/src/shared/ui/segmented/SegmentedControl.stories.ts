@@ -32,7 +32,7 @@ export const Default: Story = {
   play: async ({ canvasElement }) => {
     const frame = within(
       canvasElement.querySelector<HTMLElement>('[data-theme="light"]') ??
-        canvasElement,
+      canvasElement,
     );
     const group = frame.getByRole("radiogroup", {
       name: "Reps left in the tank (optional)",

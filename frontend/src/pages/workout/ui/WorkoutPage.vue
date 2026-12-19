@@ -418,7 +418,7 @@ async function remove(): Promise<void> {
         class="workout-page__delete"
         variant="ghost"
         @click="confirming = true"
-        >{{ t("workout.delete") }}</AppButton
+      >{{ t("workout.delete") }}</AppButton
       >
     </template>
     <AppDialog v-model:open="confirming" :title="t('workout.delete')">

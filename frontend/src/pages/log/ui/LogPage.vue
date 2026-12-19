@@ -459,7 +459,7 @@ function keep(set: SetEntry): void {
           :busy="busy"
           :disabled="!workout.data.value"
           @click="finish"
-          >{{ t("log.finish") }}</AppButton
+        >{{ t("log.finish") }}</AppButton
         >
       </template>
     </PageHeader>
@@ -554,13 +554,13 @@ function keep(set: SetEntry): void {
             block
             :busy="busy"
             @click="finish"
-            >{{
-              entries.length > 1
-                ? t("log.finish_workout")
-                : t("log.finish_exercise", {
-                    name: entry?.exercise_name.toLocaleLowerCase(),
-                  })
-            }}</AppButton
+          >{{
+            entries.length > 1
+              ? t("log.finish_workout")
+              : t("log.finish_exercise", {
+                name: entry?.exercise_name.toLocaleLowerCase(),
+              })
+          }}</AppButton
           >
           <AppButton variant="secondary" large block @click="addSet">{{
             t("log.add_set")
@@ -571,7 +571,7 @@ function keep(set: SetEntry): void {
             large
             block
             @click="picking = true"
-            >{{ t("log.add_exercise") }}</AppButton
+          >{{ t("log.add_exercise") }}</AppButton
           >
         </template>
         <AppButton v-else variant="primary" large block @click="logSet">{{

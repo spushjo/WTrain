@@ -1,6 +1,6 @@
 # ADR-0009: ESLint with eslint-plugin-vue and Prettier, not oxlint and oxfmt
 
-Status: Accepted. Date: 2026-12-13.
+Status: Accepted; the Prettier half superseded by ADR-0021 on 2026-12-19. Date: 2026-12-13.
 
 Summary: Frontend linting uses ESLint 10 with eslint-plugin-vue, typescript-eslint and the Vue accessibility plugin, and formatting uses Prettier, because the Oxc tools do not yet cover Vue templates.
 Read this when: you change lint or format tooling, or a reviewer suggests switching to the Oxc tools for speed.
