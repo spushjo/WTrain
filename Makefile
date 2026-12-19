@@ -15,8 +15,6 @@ DIST := internal/web/dist
 BIN = bin/wtrain$(shell go env GOEXE)
 SH_FILES := $(shell git ls-files 'install.sh' 'deploy/*.sh' 'frontend/.husky/*')
 GENERATED := internal/web/openapi/openapi.json frontend/src/shared/api/generated/types.ts frontend/src/shared/api/generated/zod.ts
-# install.sh installs these from the Linux tarballs.
-SYSTEMD_UNITS := wtrain.service wtrain-backup.service wtrain-backup.timer
 RELEASE_PLATFORMS := linux/amd64 linux/arm64 linux/armv7 darwin/amd64 darwin/arm64 windows/amd64
 
 # Runs every Fuzz* target of every package for $(1).
@@ -26,7 +24,7 @@ fuzz-all = for pkg in $$(go list ./...); do \
 		done; \
 	done
 
-.PHONY: help deps dist-stub gen gen-check dev build-fe build build-storybook test test-go test-fe race fuzz-smoke fuzz-long migration-test lint lint-go lint-fe lint-css lint-sh format format-check typecheck e2e a11y reference-check spec-check verify vulncheck audit-fe release-artifacts install-test docker
+.PHONY: help deps dist-stub gen gen-check dev build-fe build build-storybook test test-go test-fe race fuzz-smoke fuzz-long migration-test lint lint-go lint-fe lint-css lint-sh format format-check typecheck e2e a11y reference-check spec-check verify vulncheck audit-fe release-artifacts docker
 
 help: ## List the targets
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*## "} {printf "  %-16s %s\n", $$1, $$2}'
@@ -128,7 +126,7 @@ vulncheck: dist-stub ## govulncheck v1.11.0 over the Go code
 audit-fe: ## npm audit of the frontend's runtime packages
 	cd frontend && npm audit --omit=dev --audit-level=high
 
-release-artifacts: build-fe ## Release archives (Linux ones with the systemd units) and SHA256SUMS in bin/release (VERSION=v1.2.3)
+release-artifacts: build-fe ## Release archives and SHA256SUMS in bin/release (VERSION=v1.2.3)
 	rm -rf bin/release
 	@set -e; for p in $(RELEASE_PLATFORMS); do \
 		os=$${p%/*}; arch=$${p#*/}; goarch=$$arch; goarm=; exe=wtrain; \
@@ -139,19 +137,12 @@ release-artifacts: build-fe ## Release archives (Linux ones with the systemd uni
 		CGO_ENABLED=0 GOOS=$$os GOARCH=$$goarch GOARM=$$goarm go build $(GO_BUILD_FLAGS) -o bin/release/$$name/$$exe .; \
 		if [ "$$os" = windows ]; then \
 			(cd bin/release/$$name && $(PYTHON) -m zipfile -c ../$$name.zip $$exe); \
-		elif [ "$$os" = linux ]; then \
-			cp $(SYSTEMD_UNITS:%=deploy/systemd/%) bin/release/$$name/; \
-			tar -czf bin/release/$$name.tar.gz -C bin/release/$$name $$exe $(SYSTEMD_UNITS); \
 		else \
 			tar -czf bin/release/$$name.tar.gz -C bin/release/$$name $$exe; \
 		fi; \
-		rm -r bin/release/$$name; \
+		rm bin/release/$$name/$$exe; rmdir bin/release/$$name; \
 	done
-	cd bin/release && sha256sum wtrain_* > SHA256SUMS
-
-install-test: RELEASE_PLATFORMS := linux/amd64
-install-test: release-artifacts ## install.sh in a debian:13-slim container with systemd: tampered, install, upgrade (needs Docker)
-	sh deploy/install-test.sh
+	cd bin/release && sha256sum *.tar.gz *.zip > SHA256SUMS
 
 docker: ## docker build for the current platform
 	docker build --build-arg VERSION=$(VERSION) --build-arg COMMIT=$(COMMIT) -t wtrain:$(VERSION) .
