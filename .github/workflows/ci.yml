@@ -227,6 +227,7 @@ jobs:
     outputs:
       docker: ${{ steps.diff.outputs.docker }}
       frontend: ${{ steps.diff.outputs.frontend }}
+      installer: ${{ steps.diff.outputs.installer }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -244,6 +245,11 @@ jobs:
             echo "frontend=false" >> "$GITHUB_OUTPUT"
           else
             echo "frontend=true" >> "$GITHUB_OUTPUT"
+          fi
+          if git diff --quiet "$BASE" HEAD -- install.sh deploy/; then
+            echo "installer=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "installer=true" >> "$GITHUB_OUTPUT"
           fi
 
   a11y:
@@ -277,6 +283,25 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - run: make docker
+
+  install-test:
+    needs: changes
+    if: needs.changes.outputs.installer == 'true'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # the older release is built from history
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: make deps
+      - run: make install-test
 
   verify:
     needs:
