@@ -1,5 +1,6 @@
 import { createRouter, createWebHistory } from "vue-router";
 import { meQuery } from "@/entities/owner";
+import { DataPage } from "@/pages/data";
 import { ExerciseFormPage } from "@/pages/exercise-form";
 import { ExerciseProgressPage } from "@/pages/exercise-progress";
 import { ExercisesPage } from "@/pages/exercises";
@@ -65,6 +66,7 @@ export const router = createRouter({
     },
     { path: "/settings", name: "settings", component: SettingsPage },
     { path: "/settings/security", name: "security", component: SecurityPage },
+    { path: "/settings/data", name: "data", component: DataPage },
     {
       path: "/:pathMatch(.*)*",
       name: "not-found",

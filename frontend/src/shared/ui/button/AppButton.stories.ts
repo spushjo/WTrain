@@ -47,6 +47,27 @@ export const Disabled: Story = {
   },
 };
 
+// A file to download, such as "Download all sets (CSV)" (05, "Settings, Security, Data").
+export const Download: Story = {
+  args: { variant: "secondary", href: "api/v1/export/sets.csv" },
+  render: (args) => ({
+    components: { AppButton },
+    setup: () => ({ args }),
+    template: `<AppButton v-bind="args" download>Log set 3 · 8 reps</AppButton>`,
+  }),
+  play: async ({ canvasElement }) => {
+    const link = within(
+      canvasElement.querySelector<HTMLElement>('[data-theme="light"]') ??
+        canvasElement,
+    ).getByRole("link", { name: "Log set 3 · 8 reps" });
+    await expect(
+      link,
+      "a button with a URL must be a link to it",
+    ).toHaveAttribute("href", "api/v1/export/sets.csv");
+    await expect(link).toHaveAttribute("download");
+  },
+};
+
 // A navigation action that looks like a button, such as "New exercise" (05, "Exercises").
 export const Link: Story = {
   args: { variant: "primary", to: { name: "exercises" } },
