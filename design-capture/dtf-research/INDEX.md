@@ -1,10 +1,11 @@
 # Index
 
-Every file in the pack (1436 files, 49.3 MB). Images, clips and sheets are git-ignored and travel in the hand-over zip.
+Every file in the pack (1439 files, 49.5 MB). Images, clips and sheets are git-ignored and travel in the hand-over zip.
 
 | File | Size | What it is |
 |---|---:|---|
 | [.gitignore](.gitignore) | 0 KB | Keeps images and clips out of the public repository |
+| [INDEX.md](INDEX.md) | 233 KB | This list |
 | [README.md](README.md) | 7 KB | Start here: principles, top tokens, read-first list, file map |
 | [accessibility.md](accessibility.md) | 7 KB | Focus, keyboard, structure, targets, contrast; where WTrain must beat dtf |
 | [design-tokens.json](design-tokens.json) | 56 KB | Curated W3C DTCG tokens, light and dark, each with its source |
@@ -15,6 +16,7 @@ Every file in the pack (1436 files, 49.3 MB). Images, clips and sheets are git-i
 | [research-state.json](research-state.json) | 61 KB | Status of every page, component state, motion item and document |
 | [scales.md](scales.md) | 27 KB | Frequency inventories, inferred scales, grid fits, contrast |
 | [tokens-raw.json](tokens-raw.json) | 166 KB | Every CSS custom property per theme scope, @font-face names/weights, @media queries |
+| [verification.md](verification.md) | 12 KB | Independent re-measurement of 15 random values |
 | [components/_sheets/action-pill.png](components/_sheets/action-pill.png) | 165 KB | Contact sheet: every captured state of one component, both themes |
 | [components/_sheets/article-typography.png](components/_sheets/article-typography.png) | 705 KB | Contact sheet: every captured state of one component, both themes |
 | [components/_sheets/avatar-badge.png](components/_sheets/avatar-badge.png) | 310 KB | Contact sheet: every captured state of one component, both themes |
@@ -49,7 +51,7 @@ Every file in the pack (1436 files, 49.3 MB). Images, clips and sheets are git-i
 | [components/action-pill/default--light--scroll-to-top.webp](components/action-pill/default--light--scroll-to-top.webp) | 1 KB | State crop <state>--<theme>--<target> at device scale 2 |
 | [components/action-pill/hover--dark--scroll-to-top.webp](components/action-pill/hover--dark--scroll-to-top.webp) | 1 KB | State crop <state>--<theme>--<target> at device scale 2 |
 | [components/action-pill/hover--light--scroll-to-top.webp](components/action-pill/hover--light--scroll-to-top.webp) | 1 KB | State crop <state>--<theme>--<target> at device scale 2 |
-| [components/article-typography.md](components/article-typography.md) | 10 KB | Component: anatomy, state coverage, generated measurements |
+| [components/article-typography.md](components/article-typography.md) | 12 KB | Component: anatomy, state coverage, generated measurements |
 | [components/article-typography/default--dark--1.webp](components/article-typography/default--dark--1.webp) | 7 KB | State crop <state>--<theme>--<target> at device scale 2 |
 | [components/article-typography/default--dark--embed.webp](components/article-typography/default--dark--embed.webp) | 3 KB | State crop <state>--<theme>--<target> at device scale 2 |
 | [components/article-typography/default--dark--link.webp](components/article-typography/default--dark--link.webp) | 1 KB | State crop <state>--<theme>--<target> at device scale 2 |
@@ -201,7 +203,7 @@ Every file in the pack (1436 files, 49.3 MB). Images, clips and sheets are git-i
 | [components/feed-tabs/selected--dark--topic-1.webp](components/feed-tabs/selected--dark--topic-1.webp) | 1 KB | State crop <state>--<theme>--<target> at device scale 2 |
 | [components/feed-tabs/selected--light--profile-1.webp](components/feed-tabs/selected--light--profile-1.webp) | 1 KB | State crop <state>--<theme>--<target> at device scale 2 |
 | [components/feed-tabs/selected--light--topic-1.webp](components/feed-tabs/selected--light--topic-1.webp) | 1 KB | State crop <state>--<theme>--<target> at device scale 2 |
-| [components/header.md](components/header.md) | 11 KB | Component: anatomy, state coverage, generated measurements |
+| [components/header.md](components/header.md) | 12 KB | Component: anatomy, state coverage, generated measurements |
 | [components/header/default--dark--1.webp](components/header/default--dark--1.webp) | 5 KB | State crop <state>--<theme>--<target> at device scale 2 |
 | [components/header/default--dark--distribution-link.webp](components/header/default--dark--distribution-link.webp) | 3 KB | State crop <state>--<theme>--<target> at device scale 2 |
 | [components/header/default--dark--login-button.webp](components/header/default--dark--login-button.webp) | 2 KB | State crop <state>--<theme>--<target> at device scale 2 |
@@ -1044,7 +1046,7 @@ Every file in the pack (1436 files, 49.3 MB). Images, clips and sheets are git-i
 | [raw/a11y-reduced-motion.json](raw/a11y-reduced-motion.json) | 2 KB | Animations seen opening modal/search with and without reduced motion |
 | [raw/a11y.json](raw/a11y.json) | 73 KB | Target sizes, tab walk, structure, reduced-motion survey |
 | [raw/components-md/action-pill.generated.md](raw/components-md/action-pill.generated.md) | 8 KB | Generated measurement tables included in components/*.md |
-| [raw/components-md/article-typography.generated.md](raw/components-md/article-typography.generated.md) | 8 KB | Generated measurement tables included in components/*.md |
+| [raw/components-md/article-typography.generated.md](raw/components-md/article-typography.generated.md) | 10 KB | Generated measurement tables included in components/*.md |
 | [raw/components-md/avatar-badge.generated.md](raw/components-md/avatar-badge.generated.md) | 5 KB | Generated measurement tables included in components/*.md |
 | [raw/components-md/comments.generated.md](raw/components-md/comments.generated.md) | 7 KB | Generated measurement tables included in components/*.md |
 | [raw/components-md/cookie-banner.generated.md](raw/components-md/cookie-banner.generated.md) | 4 KB | Generated measurement tables included in components/*.md |
@@ -1070,7 +1072,7 @@ Every file in the pack (1436 files, 49.3 MB). Images, clips and sheets are git-i
 | [raw/components/action-pill@390--light.json](raw/components/action-pill@390--light.json) | 20 KB | Component probe record: parts, states, diffs (one theme) |
 | [raw/components/article-typography--dark.json](raw/components/article-typography--dark.json) | 118 KB | Component probe record: parts, states, diffs (one theme) |
 | [raw/components/article-typography--light.json](raw/components/article-typography--light.json) | 116 KB | Component probe record: parts, states, diffs (one theme) |
-| [raw/components/article-typography@extra--light.json](raw/components/article-typography@extra--light.json) | 37 KB | Component probe record: parts, states, diffs (one theme) |
+| [raw/components/article-typography@extra--light.json](raw/components/article-typography@extra--light.json) | 38 KB | Component probe record: parts, states, diffs (one theme) |
 | [raw/components/article-typography@news--dark.json](raw/components/article-typography@news--dark.json) | 36 KB | Component probe record: parts, states, diffs (one theme) |
 | [raw/components/article-typography@news--light.json](raw/components/article-typography@news--light.json) | 35 KB | Component probe record: parts, states, diffs (one theme) |
 | [raw/components/avatar-badge--dark.json](raw/components/avatar-badge--dark.json) | 60 KB | Component probe record: parts, states, diffs (one theme) |
@@ -1438,5 +1440,6 @@ Every file in the pack (1436 files, 49.3 MB). Images, clips and sheets are git-i
 | [scripts/smoke.mjs](scripts/smoke.mjs) | 1 KB | Playwright capture script |
 | [scripts/tokens-raw.mjs](scripts/tokens-raw.mjs) | 3 KB | Playwright capture script |
 | [scripts/tree.mjs](scripts/tree.mjs) | 1 KB | Playwright capture script |
+| [scripts/verify/measure.mjs](scripts/verify/measure.mjs) | 13 KB | Verifier scripts (independent re-measurement) |
 | [scripts/verify/pick.py](scripts/verify/pick.py) | 8 KB | Verifier scripts (independent re-measurement) |
 | [scripts/verify/picks.json](scripts/verify/picks.json) | 8 KB | Verifier scripts (independent re-measurement) |

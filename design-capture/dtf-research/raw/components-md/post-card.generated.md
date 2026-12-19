@@ -4,22 +4,22 @@
 
 | Part | n | Size (px) | Padding | Margin | Gap | Border | Radius | Background (light / dark) | Text colour (light / dark) | Font size/line weight | Shadow | Other |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| card | 3 | 640×703.03, 640×717, 640×886.66 | 0px 0px 6px 0px |  |  |  | 28.656px 28.656px 0px 0px | #FFFFFF / #232324 | #000000 / #C9CCCF | 17px/26px 400 |  | transition all |
+| card | 3 | 640×703.03, 640×717, 640×886.66 | 0px 0px 6px 0px |  |  |  | 28.656px 28.656px 0px 0px | #FFFFFF / #232324 | #000000 / #C9CCCF | 17px/26px 400 | transparent 0px -1px 0px 0px | transition all |
 | header | 3 | 640×72 | 20px 20px 12px 20px |  |  |  |  | transparent / transparent | #000000 / #C9CCCF | 17px/26px 400 |  | transition all |
-| author | 3 | 135.75×40, 163.13×40, 208.14×40 |  | 0px 12px 0px 0px | 0px 12px |  |  | transparent / transparent | #000000 / #C9CCCF | 15px/22px 400 |  | transition all |
+| author | 3 | 135.75×40, 163.13×40, 208.14×40 |  | 0px 12px 0px 0px | 0px 12px, 0px 10px |  |  | transparent / transparent | #000000 / #C9CCCF | 15px/22px 400 |  | transition all |
 | avatar | 3 | 40×40 |  |  |  |  |  | transparent / transparent | #000000 / #C9CCCF | 15px/22px 400 |  | cursor pointer; transition all |
 | avatarSticker | 3 | 22×22 |  |  |  | 1px solid #FFFFFF | 50% | transparent / transparent | #000000 / #C9CCCF | 15px/22px 400 |  | position absolute; cursor pointer; transition all |
 | authorName | 3 | 107.13×22, 117.02×22, 63.75×22 |  |  |  |  |  | transparent / transparent | #000000 / #C9CCCF | 15px/22px 500 |  | cursor pointer; transition all |
 | authorDetails | 3 | 111.13×18, 156.14×18, 85.75×18 |  |  |  |  |  | transparent / transparent | #595959 / #969C9D | 13px/18px 400 |  | transition all |
 | topic | 3 | 32.14×18, 38.78×18, 97.77×18 |  |  |  |  |  | transparent / transparent | #000000 / #C9CCCF | 13px/18px 400 |  | cursor pointer; transition all |
 | time | 3 | 32.38×15 |  |  |  |  |  | transparent / transparent | #595959 / #969C9D | 13px/18px 400 |  | cursor pointer; transition all |
-| chips | 3 | 100.33×28, 82.31×28 | 0px 10px 1px 0px |  |  |  | 28px | #F2F2F2 / #333333 | #000000 / #C9CCCF | 13px/13px 500 |  | cursor pointer; transition all |
+| chips | 3 | 100.33×28, 82.31×28 | 0px 10px 1px 0px, 0px 10px 1px 10px |  |  |  | 28px | #F2F2F2 / #333333 | #000000 / #C9CCCF | 13px/13px 500 |  | cursor pointer; transition all |
 | body | 3 | 640×477.03, 640×541, 640×660.66 | 0px 0px 6px 0px |  |  |  |  | transparent / transparent | #000000 / #C9CCCF | 17px/26px 400 |  | position relative; transition all |
-| title | 3 | 640×32, 640×64 | 0px 20px 12px 20px |  |  |  |  | transparent / transparent | #000000 / #C9CCCF | 20px/26px 500 |  | transition all |
+| title | 3 | 640×32, 640×64 | 0px 20px 12px 20px, 0px 20px 6px 20px |  |  |  |  | transparent / transparent | #000000 / #C9CCCF | 20px/26px 500 |  | transition all |
 | titleLink | 3 | 292.97×24, 391.5×24, 550.77×50 |  |  |  |  |  | transparent / transparent | #000000 / #C9CCCF | 20px/26px 500 |  | cursor pointer; transition all |
 | lead | 3 | 585×104, 585×130, 585×78 |  |  |  |  |  | transparent / transparent | #000000 / #C9CCCF | 17px/26px 400 |  | transition all |
 | leadLink | 2 | 172.03×20, 191.14×20 |  |  |  |  |  | transparent / transparent | #0B5DD7 / #418AF4 | 17px/26px 400 |  | cursor pointer; transition all |
-| blockWrapper | 3 | 640×130, 640×394.66, 640×78 |  | 0px 0px 20px 0px |  |  |  | transparent / transparent | #000000 / #C9CCCF | 17px/26px 400 |  | transition all |
+| blockWrapper | 3 | 640×130, 640×394.66, 640×78 |  | 0px 0px 20px 0px, 12px 0px 0px 0px, 0px 0px 12px 0px |  |  |  | transparent / transparent | #000000 / #C9CCCF | 17px/26px 400 |  | transition all |
 | media | 3 | 592×295.03, 592×333, 592×394.66 |  |  |  |  | 10px | transparent / transparent | #000000 / #C9CCCF | 17px/26px 400 |  | cursor zoom-in; transition all |
 | readMore | 3 | 192.52×26 |  |  |  |  |  | transparent / transparent | #0B5DD7 / #418AF4 | 17px/26px 400 |  | cursor pointer; transition all |
 | reactionsRow | 3 | 600×30 |  |  | 8px |  |  | transparent / transparent | #000000 / #C9CCCF | 17px/26px 400 |  | transition all |

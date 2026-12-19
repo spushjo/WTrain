@@ -97,8 +97,12 @@ for name, group in sorted(recs.items()):
                     v = o.get(k)
                     if v not in (None, '', 'none', '1', 'auto', 'static', 'normal'): other.append(f'{k} {short(v, 40)}')
                 if o.get('transition') and o['transition'] not in ('all 0s ease 0s', 'none 0s ease 0s'): other.append('transition ' + short(o['transition'], 80))
-                L.append('| {p} | {n} | {sz} | {pad} | {mar} | {gap} | {b} | {r} | {bg} | {c} | {f} | {sh} | {ot} |'.format(p=part, n=len(s), sz=', '.join(sizes[:3]), pad=px4(o, 'padding'), mar=px4(o, 'margin'), gap='' if o.get('gap') in ('normal', None) else o['gap'], b=border(o), r=rad(o),
-                    bg=distinct(s, dk, part, 'backgroundColor'), c=distinct(s, dk, part, 'color'), f=font(o), sh=short(o.get('boxShadow'), 70) if o.get('boxShadow') != 'none' else '', ot='; '.join(other)))
+                # every column lists the distinct values over all samples (several selectors match differing children)
+                def allv(fn):
+                    vals = [v for v in dict.fromkeys(fn(x) for x in s) if v]
+                    return ', '.join(vals)
+                L.append('| {p} | {n} | {sz} | {pad} | {mar} | {gap} | {b} | {r} | {bg} | {c} | {f} | {sh} | {ot} |'.format(p=part, n=len(s), sz=', '.join(sizes[:3]), pad=allv(lambda x: px4(x, 'padding')), mar=allv(lambda x: px4(x, 'margin')), gap=allv(lambda x: '' if x.get('gap') in ('normal', None) else x['gap']), b=allv(border), r=allv(rad),
+                    bg=distinct(s, dk, part, 'backgroundColor'), c=distinct(s, dk, part, 'color'), f=allv(font), sh=allv(lambda x: short(x.get('boxShadow'), 70) if x.get('boxShadow') not in ('none', None) else ''), ot='; '.join(other)))
         st = d.get('states', {})
         rows = []
         for label, info in st.items():

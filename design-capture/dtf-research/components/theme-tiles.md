@@ -25,7 +25,7 @@ Five preview tiles (classic, contrast, gta, games, dtf) in a row with 8 px gaps:
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | tile | 5 | 194.66×143.55, 194.67×143.55 |  |  | 8px |  |  | transparent / transparent | #000000 / #FFFFFF | 17px/19.55px 400 |  | cursor pointer; transition all |
 | preview | 5 | 194.66×116, 194.67×116 |  |  |  |  | 12px | #F2F2F2, #F5F5F5, #F8E6FF, #EDF2F7, #F4FAFF / #161617, #121212, #180D2B, #191427, #1B1C1D | #000000 / #FFFFFF | 17px/19.55px 400 |  | position relative; cursor pointer; transition all |
-| previewInner | 5 | 174.66×116, 174.67×116, 194.66×36 | 0px 0px 0px 12px |  |  |  |  | #D9F0FF, #FFFFFF, #F5F5F5, transparent / #26282B, #232324, #121212, #000000, transparent | #000000 / #C9CCCF, #FFFFFF | 17px/19.55px 400 |  | cursor pointer; transition all |
+| previewInner | 5 | 174.66×116, 174.67×116, 194.66×36 | 0px 0px 0px 12px, 12px 12px 0px 12px | 20px 0px 0px 20px | 7px |  | 6px 0px 0px 0px | #D9F0FF, #FFFFFF, #F5F5F5, transparent / #26282B, #232324, #121212, #000000, transparent | #000000 / #C9CCCF, #FFFFFF | 17px/19.55px 400 |  | cursor pointer; transition all |
 | label | 5 | 194.66×19.55, 194.67×19.55 |  |  |  |  |  | transparent / transparent | #000000, #595959 / #C9CCCF, #969C9D | 17px/19.55px 400 |  | cursor pointer; transition all |
 
 | Target | State | Change in light (default → state) | Dark (→ state) |

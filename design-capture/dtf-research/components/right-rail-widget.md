@@ -33,8 +33,8 @@ Hover changes only the post link (opacity .72); the widget title and comment tex
 | commentAuthor | 2 | 49.58×18, 71.94×18 |  |  |  |  |  | transparent / transparent | #000000 / #C9CCCF | 13px/18px 500 |  | cursor pointer; transition all |
 | commentPost | 2 | 179.91×18, 222×18 |  |  |  |  |  | transparent / transparent | #000000 / #C9CCCF | 13px/18px 500 |  | cursor pointer; transition all |
 | commentText | 2 | 268×66 | 0px 35px 0px 0px | 8px 0px 4px 0px |  |  |  | transparent / transparent | #000000 / #C9CCCF | 15px/22px 400 |  | cursor pointer; transition all |
-| reactionsPreview | 2 | 110.84×26, 130.84×26 |  | 5px 0px | 2px |  | 100px | transparent / transparent | #595959 / #969C9D | 13px/18px 400 |  | position relative; cursor pointer; transition all |
-| adSkeleton | 3 | 200×10, 56×56 |  | 2px 0px 0px 0px |  |  | 12px | #E5E5E5 / #353436 | #000000 / #C9CCCF | 17px/26px 400 |  | transition all |
+| reactionsPreview | 2 | 110.84×26, 130.84×26 |  | 5px 0px, 5px 0px 0px 0px | 2px |  | 100px | transparent / transparent | #595959 / #969C9D | 13px/18px 400 |  | position relative; cursor pointer; transition all |
+| adSkeleton | 3 | 200×10, 56×56 |  | 2px 0px 0px 0px, 0px 0px 10px 0px |  |  | 12px, 100px | #E5E5E5 / #353436 | #000000 / #C9CCCF | 17px/26px 400 |  | transition all |
 
 | Target | State | Change in light (default → state) | Dark (→ state) |
 | --- | --- | --- | --- |

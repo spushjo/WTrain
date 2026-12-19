@@ -2546,8 +2546,8 @@
   {
    "id": "doc:verification",
    "item": "verification",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "fresh subagent, seed 1797707135: 13/15 match; 1 generator bug fixed, 1 content change"
   }
  ]
 }

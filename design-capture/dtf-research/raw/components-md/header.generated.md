@@ -13,8 +13,8 @@
 | searchButton | 1 | 40×40 |  |  |  |  |  | transparent / transparent | #000000 / #FFFFFF | 17px/19.55px 400 |  | cursor pointer; transition all |
 | writeButton | 1 | 136.39×42 | 0px 16px 0px 0px |  |  |  | 42px | #FFFFFF / #2C2C2D | #000000 / #C9CCCF | 17px/17px 500 | #000000/0.04 0px 0px 2px 0px, #000000/0.1 0px 1px 2px 0px, #000000/0.0… | cursor pointer; transition all |
 | loginButton | 1 | 80.27×42 | 0px 16px |  |  |  | 42px | #0B5DD7 / #418AF4 | #FFFFFF / #FFFFFF | 17px/17px 500 |  | cursor pointer; transition all |
-| buttonIcon | 2 | 24×24 |  |  |  |  |  | transparent / transparent | #000000 / #FFFFFF, #C9CCCF | 17px/19.55px 400 |  | cursor pointer; transition all |
-| buttons | 3 | 136.39×42, 40×40, 80.27×42 |  |  |  |  |  | transparent, #FFFFFF, #0B5DD7 / transparent, #2C2C2D, #418AF4 | #000000, #FFFFFF / #FFFFFF, #C9CCCF | 17px/19.55px 400 |  | cursor pointer; transition all |
+| buttonIcon | 2 | 24×24 |  | 0px 8px 0px 12px |  |  |  | transparent / transparent | #000000 / #FFFFFF, #C9CCCF | 17px/19.55px 400, 17px/17px 500 |  | cursor pointer; transition all |
+| buttons | 3 | 136.39×42, 40×40, 80.27×42 | 0px 16px 0px 0px, 0px 16px |  |  |  | 42px | transparent, #FFFFFF, #0B5DD7 / transparent, #2C2C2D, #418AF4 | #000000, #FFFFFF / #FFFFFF, #C9CCCF | 17px/19.55px 400, 17px/17px 500 | #000000/0.04 0px 0px 2px 0px, #000000/0.1 0px 1px 2px 0px, #000000/0.0… | cursor pointer; transition all |
 
 | Target | State | Change in light (default → state) | Dark (→ state) |
 | --- | --- | --- | --- |

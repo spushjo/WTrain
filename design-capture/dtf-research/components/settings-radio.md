@@ -28,7 +28,7 @@ Radios in a white island (bottom corners 28.656 px): section label 17/26 w500 wi
 | section | 2 | 600×154, 600×345.09 |  |  |  |  |  | transparent / transparent | #000000 / #C9CCCF | 17px/26px 400 |  | transition all |
 | label | 2 | 129.91×26, 160.5×26 |  | 0px 0px 8px 0px |  |  |  | transparent / transparent | #000000 / #C9CCCF | 17px/26px 500 |  | transition all |
 | radio | 3 | 108.16×32 |  |  |  |  |  | transparent / transparent | #000000 / #C9CCCF | 17px/26px 400 |  | position relative; cursor pointer; transition all |
-| control | 3 | 18×18 |  |  |  | 1px solid #000000/0.03 | 100% | #F2F2F2, #0B5DD7 / #1C1C1C, #418AF4 | #000000 / #C9CCCF | 17px/26px 400 |  | position absolute; cursor pointer; transition background-color 0.1s linear, border-color 0.1s linear, box-shadow 0.1s linear |
+| control | 3 | 18×18 |  |  |  | 1px solid #000000/0.03, 1px solid #0B5DD7 | 100% | #F2F2F2, #0B5DD7 / #1C1C1C, #418AF4 | #000000 / #C9CCCF | 17px/26px 400 |  | position absolute; cursor pointer; transition background-color 0.1s linear, border-color 0.1s linear, box-shadow 0.1s linear |
 | caption | 3 | 108.16×32, 81.84×32, 87.77×32 | 4px 0px 4px 26px |  |  |  |  | transparent / transparent | #000000 / #C9CCCF | 16px/24px 400 |  | cursor pointer; transition all |
 | checked | 1 | 18×18 |  |  |  | 1px solid #0B5DD7 | 100% | #0B5DD7 / #418AF4 | #000000 / #C9CCCF | 17px/26px 400 |  | position absolute; cursor pointer; transition background-color linear, border-color linear, box-shadow 0.1s linear |
 

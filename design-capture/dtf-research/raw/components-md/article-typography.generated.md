@@ -5,20 +5,20 @@
 | Part | n | Size (px) | Padding | Margin | Gap | Border | Radius | Background (light / dark) | Text colour (light / dark) | Font size/line weight | Shadow | Other |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | header | 4 | 600×72, 640×72 | 20px 20px 12px 20px |  |  |  |  | transparent / transparent | #000000 / #C9CCCF | 17px/26px 400 |  | transition all |
-| h1 | 4 | 600×30, 600×54, 600×78 | 0px 20px 6px 20px |  |  |  |  | transparent / transparent | #000000 / #C9CCCF | 20px/26px 500 |  | transition all |
+| h1 | 4 | 600×30, 600×54, 600×78 | 0px 20px 6px 20px |  |  |  |  | transparent / transparent | #000000 / #C9CCCF | 20px/26px 500, 18px/24px 500 |  | transition all |
 | h2 | 4 | 640×24 | 0px 35px 0px 20px |  |  |  |  | transparent / transparent | #000000 / #C9CCCF | 18px/24px 500 |  | transition all |
 | body | 4 | 585×156, 585×26, 585×52 |  |  |  |  |  | transparent / transparent | #000000 / #C9CCCF | 17px/26px 400 |  | transition all |
 | link | 4 | 46.94×20, 76.56×20, 90.34×20 |  |  |  |  |  | transparent / transparent | #0B5DD7 / #418AF4 | 17px/26px 400 |  | cursor pointer; transition all |
-| blockWrapper | 4 | 640×21.59, 640×24, 640×333 |  | 0px 0px 12px 0px |  |  |  | transparent / transparent | #000000 / #C9CCCF | 17px/26px 400 |  | transition all |
+| blockWrapper | 4 | 640×21.59, 640×24, 640×333 |  | 0px 0px 12px 0px, 20px 0px, 20px 0px 12px 0px |  |  |  | transparent / transparent | #000000 / #C9CCCF | 17px/26px 400 |  | transition all |
 | mediaFigure | 4 | 640×21.59, 640×333 |  | 20px 0px |  |  |  | transparent / transparent | #000000 / #C9CCCF | 17px/26px 400 |  | transition all |
 | media | 4 | 583×399.55, 592×333 |  |  |  |  | 10px | transparent / transparent | #000000 / #C9CCCF | 17px/26px 400 |  | transition all |
 | caption | 0 | not visible (`.block-media figcaption, [class*="caption"]`) | | | | | | | | | | |
 | delimiter | 2 | 640×21.59 |  |  |  |  |  | transparent / transparent | #000000 / #C9CCCF | 17px/26px 400 |  | transition all |
 | quote | 1 | 640×60 | 0px 35px 0px 20px |  | 8px 12px |  |  | transparent / transparent | #000000 / #C9CCCF | 22px/30px 400 |  | transition all |
-| quoteText | 3 | 4×52, 569×22, 569×30 |  | 4px 0px |  |  | 2px | #1793E6, transparent / #197ABA, transparent | #000000 / #C9CCCF | 22px/30px 400 |  | transition all |
+| quoteText | 3 | 4×52, 569×22, 569×30 |  | 4px 0px |  |  | 2px | #1793E6, transparent / #197ABA, transparent | #000000 / #C9CCCF | 22px/30px 400, 15px/22px 400 |  | transition all |
 | embed | 4 | 640×510.5, 640×533, 640×535.75 | 0px 20px |  |  |  |  | transparent / transparent | #000000 / #C9CCCF | 17px/26px 400 |  | transition all |
 | embedInner | 4 | 600×510.5, 600×533, 600×535.75 |  |  |  |  |  | transparent / transparent | #000000 / #C9CCCF | 17px/26px 400 |  | transition all |
-| footer | 4 | 166.59×40, 640×54 | 0px 6px |  | 8px |  | 50px | #FFFFFF/0.5, transparent / #3B3B3B/0.26, transparent | #000000 / #FFFFFF, #C9CCCF | 17px/26px 400 | #DADADA/0.31 0px 0px 0px 1px inset, #FFFFFF/0.1 1px 1px 0px 0px inset,… | backdropFilter blur(17px); transition all |
+| footer | 4 | 166.59×40, 640×54 | 0px 6px, 0px 20px |  | 8px, max(10px, min(14.2857% - 37.1429px, 20px)) |  | 50px | #FFFFFF/0.5, transparent / #3B3B3B/0.26, transparent | #000000 / #FFFFFF, #C9CCCF | 17px/26px 400 | #DADADA/0.31 0px 0px 0px 1px inset, #FFFFFF/0.1 1px 1px 0px 0px inset,… | backdropFilter blur(17px); transition all |
 | tags | 0 | not visible (`.content-tags, [class*="tag"]`) | | | | | | | | | | |
 
 | Target | State | Change in light (default → state) | Dark (→ state) |
@@ -29,17 +29,34 @@
 | embed | hover | a.author__avatar: filter none → brightness(1.1) | filter → brightness(1.1) |
 | embed | focus-visible (Tab from previous focusable, :focus-visible=true) | a.author__avatar: outlineStyle none → auto, outlineColor #000000 → #101010, outlineWidth 3px → 1px, outlineOffset 0px → 1px | outlineStyle → auto, outlineColor → #EEEEEE, outlineWidth → 1px, outlineOffset → 1px |
 
+### Measurements: `article-typography@extra` (several articles (see each part url) at 1440 px, light; dark colours alongside)
+
+Notes: supplementary probe for caption, quote author, list, delimiter, tags across several articles
+
+| Part | n | Size (px) | Padding | Margin | Gap | Border | Radius | Background (light / dark) | Text colour (light / dark) | Font size/line weight | Shadow | Other |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| quote | 1 | 640×60 | 0px 35px 0px 20px |  | 8px 12px |  |  | transparent / ? | #000000 / ? | 22px/30px 400 |  | transition all |
+| quoteAuthor | 1 | 569×22 |  |  |  |  |  | transparent / ? | #000000 / ? | 15px/22px 400 |  | transition all |
+| quoteText | 1 | 569×30 |  |  |  |  |  | transparent / ? | #000000 / ? | 22px/30px 400 |  | transition all |
+| quoteLine | 1 | 4×52 |  | 4px 0px |  |  | 2px | #1793E6 / ? | #000000 / ? | 22px/30px 400 |  | transition all |
+| delimiter | 2 | 640×21.6 |  |  |  |  |  | transparent / ? | #000000 / ? | 17px/26px 400 |  | transition all |
+| tags | 3 | 46.9×20, 76.6×20, 90.3×20 |  |  |  |  |  | transparent / ? | #0B5DD7 / ? | 17px/26px 400 |  | cursor pointer; transition all |
+| strong | 2 | 570.7×46, 86.5×20 |  |  |  |  |  | transparent / ? | #000000 / ? | 17px/26px 700 |  | transition all |
+| listItem | 3 | 567×104, 567×130 | 0px 0px 0px 3px | 8px 0px 8px 18px |  |  |  | transparent / ? | #000000 / ? | 17px/26px 400 |  | transition all |
+| h3 | 1 | 640×24 | 0px 35px 0px 20px |  |  |  |  | transparent / ? | #000000 / ? | 16px/24px 700 |  | transition all |
+| spoiler | 1 | 266×398.9 |  |  |  |  | 10px | transparent / ? | #000000 / ? | 17px/26px 400 |  | position absolute; cursor pointer; transition all |
+
 ### Measurements: `article-typography@news` (/gameindustry/5483169-valve-izmenila-pravila-festivaley-demoversiy-v-steam at 1440 px, light; dark colours alongside)
 
 | Part | n | Size (px) | Padding | Margin | Gap | Border | Radius | Background (light / dark) | Text colour (light / dark) | Font size/line weight | Shadow | Other |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| h1 | 3 | 600×54, 640×58 | 0px 20px 6px 20px |  |  |  |  | transparent / transparent | #000000 / #C9CCCF | 20px/26px 500 |  | transition all |
+| h1 | 3 | 600×54, 640×58 | 0px 20px 6px 20px |  |  |  |  | transparent / transparent | #000000 / #C9CCCF | 20px/26px 500, 18px/24px 500 |  | transition all |
 | body | 3 | 545×52, 585×26 |  |  |  |  |  | transparent / transparent | #000000 / #C9CCCF | 17px/26px 400 |  | transition all |
 | list | 0 | not visible (`.block-list ul, .block-list ol`) | | | | | | | | | | |
 | listItem | 3 | 567×104, 567×130 | 0px 0px 0px 3px | 8px 0px 8px 18px |  |  |  | transparent / transparent | #000000 / #C9CCCF | 17px/26px 400 |  | transition all |
 | link | 3 | 49.11×20, 57.98×20, 76.28×20 |  |  |  |  |  | transparent / transparent | #0B5DD7 / #418AF4 | 17px/26px 400 |  | cursor pointer; transition all |
 | caption | 0 | not visible (`[class*="caption"]`) | | | | | | | | | | |
-| footer | 3 | 166.59×40, 640×54 | 0px 6px |  | 8px |  | 50px | #FFFFFF/0.5, transparent / #3B3B3B/0.26, transparent | #000000 / #FFFFFF, #C9CCCF | 17px/26px 400 | #DADADA/0.31 0px 0px 0px 1px inset, #FFFFFF/0.1 1px 1px 0px 0px inset,… | backdropFilter blur(17px); transition all |
+| footer | 3 | 166.59×40, 640×54 | 0px 6px, 0px 20px |  | 8px, max(10px, min(14.2857% - 37.1429px, 20px)) |  | 50px | #FFFFFF/0.5, transparent / #3B3B3B/0.26, transparent | #000000 / #FFFFFF, #C9CCCF | 17px/26px 400 | #DADADA/0.31 0px 0px 0px 1px inset, #FFFFFF/0.1 1px 1px 0px 0px inset,… | backdropFilter blur(17px); transition all |
 | commentsTitle | 1 | 640×45 | 15px 20px 0px 20px |  | 12px |  |  | transparent / transparent | #000000 / #C9CCCF | 17px/26px 400 |  | transition all |
 
 Crops: [default--dark--1.webp](article-typography/default--dark--1.webp), [default--dark--embed.webp](article-typography/default--dark--embed.webp), [default--dark--link.webp](article-typography/default--dark--link.webp), [default--dark--news-1.webp](article-typography/default--dark--news-1.webp), [default--light--1.webp](article-typography/default--light--1.webp), [default--light--embed.webp](article-typography/default--light--embed.webp), [default--light--link.webp](article-typography/default--light--link.webp), [default--light--news-1.webp](article-typography/default--light--news-1.webp), [focus-visible--dark--embed.webp](article-typography/focus-visible--dark--embed.webp), [focus-visible--dark--link.webp](article-typography/focus-visible--dark--link.webp), [focus-visible--light--embed.webp](article-typography/focus-visible--light--embed.webp), [focus-visible--light--link.webp](article-typography/focus-visible--light--link.webp), [hover--dark--embed.webp](article-typography/hover--dark--embed.webp), [hover--dark--link.webp](article-typography/hover--dark--link.webp), [hover--light--embed.webp](article-typography/hover--light--embed.webp), [hover--light--link.webp](article-typography/hover--light--link.webp), [pressed--dark--link.webp](article-typography/pressed--dark--link.webp), [pressed--light--link.webp](article-typography/pressed--light--link.webp), [sample-delimiter--dark--1.webp](article-typography/sample-delimiter--dark--1.webp), [sample-delimiter--light--1.webp](article-typography/sample-delimiter--light--1.webp), [sample-embed--dark--1.webp](article-typography/sample-embed--dark--1.webp), [sample-embed--light--1.webp](article-typography/sample-embed--light--1.webp), [sample-h2--dark--1.webp](article-typography/sample-h2--dark--1.webp), [sample-h2--light--1.webp](article-typography/sample-h2--light--1.webp), [sample-media--dark--1.webp](article-typography/sample-media--dark--1.webp), [sample-media--light--1.webp](article-typography/sample-media--light--1.webp), [sample-paragraph--dark--1.webp](article-typography/sample-paragraph--dark--1.webp), [sample-paragraph--light--1.webp](article-typography/sample-paragraph--light--1.webp), [sample-quote--dark--1.webp](article-typography/sample-quote--dark--1.webp), [sample-quote--light--1.webp](article-typography/sample-quote--light--1.webp)

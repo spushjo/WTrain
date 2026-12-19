@@ -28,7 +28,7 @@ Group headings ("Сервисы", "Игры", "Темы", "DTF") are 202×22 but
 | aside | 1 | 220×940 |  |  |  |  |  | transparent / transparent | #000000 / #C9CCCF | 17px/26px 400 |  | position sticky; transition all |
 | item | 6 | 202×48 | 0px 10px 0px 12px |  |  |  | 24px | #FFFFFF, transparent / #232324, transparent | #000000 / #C9CCCF | 17px/26px 400 |  | position relative; cursor pointer; transition all |
 | itemIcon | 6 | 24×24 |  | 0px 12px 0px 0px |  |  |  | transparent / transparent | #0B5DD7, #595959 / #418AF4, #969C9D | 17px/26px 400 |  | cursor pointer; transition all |
-| itemLabel | 6 | 24×24, 60.69×26, 84.03×26 |  |  |  |  |  | transparent / transparent | #000000, #595959 / #C9CCCF, #969C9D | 17px/26px 400 |  | cursor pointer; transition all |
+| itemLabel | 6 | 24×24, 60.69×26, 84.03×26 |  | 0px 12px 0px 0px |  |  |  | transparent / transparent | #000000, #595959 / #C9CCCF, #969C9D | 17px/26px 400 |  | cursor pointer; transition all |
 | groupHeading | 4 | 202×22 | 0px 6px 0px 12px | 0px 0px 4px 0px | 4px |  |  | transparent / transparent | #595959 / #969C9D | 15px/22px 400 |  | cursor pointer; transition all |
 | groupHeadingChevron | 6 | 16×16 |  | 1px 0px 0px 0px |  |  |  | transparent / transparent | #595959 / #969C9D | 15px/22px 400 |  | opacity 0; position relative; cursor pointer; transition opacity 0.15s |
 | group | 5 | 202×130, 202×182, 202×308 |  |  | 4px normal |  |  | transparent / transparent | #000000 / #C9CCCF | 17px/26px 400 |  | transition all |
