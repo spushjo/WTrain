@@ -16,7 +16,7 @@ End-to-end check, as a user would do it:
 
 ## Checklist
 - [ ] `make verify` passes locally
-- [ ] Spec documents updated if behaviour or contract changed (and `.github/claude/progress.md` notes any scope change)
+- [ ] Spec documents updated if behaviour or contract changed
 - [ ] Migration + upgrade test included if the schema changed
 - [ ] `make gen` output committed if API structs or routes changed
 - [ ] No test was weakened, skipped or deleted to get green

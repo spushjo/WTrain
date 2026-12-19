@@ -7,8 +7,7 @@ WTrain is a self-hosted training log for one owner: one Go binary serving a Vue 
 ## How work is organised
 
 - `.github/claude/feature_list.json` is the ordered backlog. Take the first feature whose `passes` is false and whose `depends_on` all pass. One feature per session, one pull request per feature. The routine is in `.github/claude/SESSION_PROMPT.md`; follow it exactly.
-- You may change only the `passes` field of `.github/claude/feature_list.json`, and only to `true` after the proof the session prompt requires. Never edit ids, order, criteria or tests there; if a feature is wrong, record it in `.github/claude/progress.md` and `docs/spec/open-questions.md`.
-- `.github/claude/progress.md` gets one dated note per session (template at its top).
+- You may change only the `passes` field of `.github/claude/feature_list.json`, and only to `true` after the proof the session prompt requires. Never edit ids, order, criteria or tests there; if a feature is wrong, record it in `docs/spec/open-questions.md`.
 - Where code and spec disagree, the spec wins unless it is clearly wrong; then fix the spec in the same pull request and say why.
 
 ## Stack
@@ -87,5 +86,5 @@ That is the gate before every push meant for review. CI additionally runs `race`
 1. Every acceptance criterion of the feature has a test seen red then green; the `tests_first` tests exist with the given names.
 2. A user-facing change has browser proof: its e2e journey or a Playwright check against `bin/wtrain`, plus Storybook stories for new components.
 3. `make verify` passes; the diff is focused; spec and code agree.
-4. `.github/claude/progress.md` has the session note; `passes` is set to `true` in the same PR only when 1 to 3 hold.
+4. `passes` is set to `true` in the same PR only when 1 to 3 hold.
 5. Nothing blocking under `.github/claude/REVIEW.md`.

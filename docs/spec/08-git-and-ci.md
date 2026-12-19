@@ -53,7 +53,7 @@ End-to-end check, as a user would do it:
 
 ## Checklist
 - [ ] `make verify` passes locally
-- [ ] Spec documents updated if behaviour or contract changed (and `.github/claude/progress.md` notes any scope change)
+- [ ] Spec documents updated if behaviour or contract changed
 - [ ] Migration + upgrade test included if the schema changed
 - [ ] `make gen` output committed if API structs or routes changed
 - [ ] No test was weakened, skipped or deleted to get green
@@ -184,4 +184,4 @@ A pull request is done when all of these hold:
 3. `make verify` passes locally and the `verify` check is green.
 4. Spec documents, generated types, translations (every key used and present), migrations and their upgrade tests are updated in the same pull request.
 5. No test, lint rule or hook was weakened, skipped or bypassed.
-6. `.github/claude/feature_list.json` changes only the `passes` flag of the delivered feature, and `.github/claude/progress.md` has the session note.
+6. `.github/claude/feature_list.json` changes only the `passes` flag of the delivered feature, and PR has the session note.

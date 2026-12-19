@@ -75,7 +75,7 @@ flowchart LR
 │   ├── tools/check-styles.mjs   component-style enforcement (ADR-0020)
 │   └── tools/icons/             icon.svg and render.mjs, which draws it with the tokens and Barlow Condensed
 ├── .github/claude/              agent files: CLAUDE.md (operational guide), SESSION_PROMPT.md, the backlog
-│                                (feature_list.json and its schema), progress.md, REVIEW.md, frontend.md
+│                                (feature_list.json and its schema), REVIEW.md, frontend.md
 └── docs/                        spec/, adr/, mockups/
 ```
 
