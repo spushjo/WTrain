@@ -626,3 +626,11 @@ The confirmation sweep found that every fix of the first sweep holds, and six mo
 | I53-2 | F-053, 06 | Whether `admin reset-password` also revokes API tokens. | No: 06 names sessions only, and a token is revoked on its own in Settings or by its expiry. For the reviewer: revoking every token on a reset is a one-line change if a forgotten password should also be treated as a leak. |
 | I53-3 | F-053, 06 | Whether `admin reset-password` needs the server stopped, as `restore` does. | No: it writes through SQLite like the server (WAL, `busy_timeout`), and the server finds a deleted session at its next request and answers 401. Checked against `bin/wtrain` with the server running (see the pull request). |
 | I53-4 | F-053 | `TestUnknownCommandExits2` (F-003) and the second-`admin init` check of `TestAdminInit` (F-008) cover what F-053's `TestCLI` names. | Both moved into `TestCLI`: `unknown_command_exits_2` now also runs `admin nope` and `admin` and wants the usage with every admin command; `admin_init_with_an_owner_exits_1_and_changes_nothing` compares the owner's row and sessions before and after. |
+
+### Release cleanup (chore/release-cleanup)
+
+| Item | Feature | Gap | Default to follow |
+| --- | --- | --- | --- |
+| IRC-1 | F-001, F-053 | Their `tests_first` name `main_test.go`, which moved to `cmd/wtrain/main_test.go` with the CLI. Agents may change only `passes` in the backlog. | The test names are unchanged; read the paths as `cmd/wtrain/`. F-015's `internal/database/schema_test.go` was already stale (it lives in `internal/database/migrations/`). For the reviewer: correct the paths in the backlog. |
+| IRC-2 | F-017 | Its `tests_first` `TestSeedHistory/writes_the_whole_fixture` and `seed.spec.ts` are deleted: they tested the seeding helpers, which every seeded service test and journey already exercises against `reference.json`. | F-017 stays passing. A wrong fixture write fails `exportsvc`'s `fixture_has_254_lines`, the analytics service and handler tests, and the seeded journeys. |
+| IRC-3 | none | Code Review for Claude Code reads a `REVIEW.md` at the repository root, which moved to `docs/agent/REVIEW.md`. | `.claude/CLAUDE.md`, which every review reads, now points at `docs/agent/REVIEW.md`. For the owner: if the managed review stops applying the severity rules, copy or link the file back to the root. |

@@ -17,6 +17,14 @@ Notes for the next session: <anything surprising: a flaky test, a gotcha, a tool
 
 ---
 
+## 2026-12-19 Release cleanup (chore, no feature): DONE
+
+Branch / PR: chore/release-cleanup / https://github.com/spushjo/WTrain/compare/main...chore/release-cleanup (pushed; opened from this link, as `gh` is missing here).
+Done: the owner asked for the repository to be tidied before 1.0, so this session took no backlog feature (F-055 is next). The root now holds only README, the Go module, Makefile, Docker and installer files and tool configs. The CLI and its tests moved to `cmd/wtrain/`. `CLAUDE.md` moved to `.claude/`; the backlog, its schema, this file, `REVIEW.md` and the frontend guide (`docs/agent/frontend.md`) moved to `docs/agent/`. `cliff.toml` moved to `.github/` and `.nvmrc` to `frontend/`, and a README was added. Prettier and `eslint-config-prettier` gave way to `@stylistic/eslint-plugin` (the owner chose it over ESLint's core formatting rules, which ESLint 11 removes; ADR-0021). `make format-check` and its CI job are gone, since `make lint` fails on unformatted Go and TS alike.
+Tests: deleted `skip_test.go` (now a golangci-lint `forbidigo` rule), `seed.spec.ts` and `TestSeedHistory` (they tested seeding helpers), `shared/ui/index.test.ts` (export names), `shared/ui/tailwind.test.ts` (Tailwind's own behaviour) and `TestVerifyBackup` (an unexported helper that restore's `refuses_a_damaged_file` covers). Every remaining test goes through a package's exported API, HTTP, the CLI or the UI. Red seen: yes. The forbidigo rule fails on planted `t.Skip`, `t.Skipf` and `t.SkipNow`, and the analytics clock ban still fails on a planted `time.Now()`. `golangci-lint run` fails on a planted unformatted file (gofumpt). `make verify` (Vitest 359 tests, e2e 31 journeys), `make docker` and `make install-test` green; the last builds the older release from its root-level CLI and upgrades to `cmd/wtrain`.
+Spec changes: 06 (layout, pinned versions, build line), 08 (targets, hooks, CI outline, skip enforcement), 09 and PLAN.md (paths), ADR-0021 (supersedes the Prettier half of ADR-0009). open-questions.md, "Release cleanup": IRC-1 to IRC-3.
+Notes for the next session: the backlog's `tests_first` for F-001, F-053 and F-017 name moved or deleted files (IRC-1, IRC-2); speccheck checks only test names, so nothing fails on it. Code Review for Claude Code reads a root `REVIEW.md` (IRC-3). Claude Code loads `.claude/CLAUDE.md` on its own but not `docs/agent/frontend.md`, so read that by hand for frontend work, as the session prompt says.
+
 ## 2026-12-19 F-054 Security headers, logging and request limits: DONE
 
 Branch / PR: feat/F-054-security-headers-logging / https://github.com/spushjo/WTrain/compare/main...feat/F-054-security-headers-logging (pushed; opened from this link, as `gh` is missing here).
