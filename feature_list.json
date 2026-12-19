@@ -2298,7 +2298,7 @@
         "docs/spec/06-architecture.md#packaging-and-installation",
         "docs/spec/08-git-and-ci.md#releases"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "F-053",
