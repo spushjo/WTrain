@@ -90,6 +90,13 @@ export async function goto(page, url, { wait = 'load', timeout = 45000 } = {}) {
   await sleep(1200);
       if (!(await styled())) throw new Error('UNSTYLED ' + full);
     }
+    // The 1.5 MB app bundle is occasionally aborted through the proxy; then the SPA never hydrates
+    // (no body.app-loaded, header buttons missing). Wait for hydration and reload once if needed.
+    const hydrated = () => page.waitForSelector('body.app-loaded', { timeout: 10000 }).then(() => true).catch(() => false);
+    if (!(await hydrated())) {
+      await sleep(2000); await page.reload({ waitUntil: 'domcontentloaded', timeout }).catch(() => {});
+      if (!(await hydrated())) throw new Error('NOT HYDRATED ' + full);
+    }
   }
   await sleep(800);
   return res;

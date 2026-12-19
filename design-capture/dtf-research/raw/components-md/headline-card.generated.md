@@ -14,12 +14,12 @@
 
 | Target | State | Change in light (default → state) | Dark (→ state) |
 | --- | --- | --- | --- |
-| title | hover | no computed change | no computed change |
+| title | hover | a.news-widget__title: opacity 1 → 0.72 | opacity → 0.72 |
 | title | focus-visible (Tab from previous focusable, :focus-visible=true) | a.news-widget__title: outlineStyle none → auto, outlineColor #000000 → #101010, outlineWidth 3px → 1px, outlineOffset 0px → 1px | outlineStyle → auto, outlineColor → #EEEEEE, outlineWidth → 1px, outlineOffset → 1px |
-| title | pressed | no computed change | no computed change |
-| counter | hover | no computed change | no computed change |
+| title | pressed | a.news-widget__title: opacity 1 → 0.72 | opacity → 0.72 |
+| counter | hover | button.content-footer-button: color #000000 → #0B5DD7; div.content-footer-button__icon: color #000000 → #0B5DD7, backgroundColor transparent → #0B5DD7/0.1; svg.icon: color #000000 → #0B5DD7, fill #000000 → #0B5DD7; use: color #000000 → #0B5DD7, fill #000000 → #0B5DD7; div.content-footer-button__label: color #000000 → #0B5DD7 | color → #418AF4; color → #418AF4, backgroundColor → #418AF4/0.1; color → #418AF4, fill → #418AF4; color → #418AF4, fill → #418AF4; color → #418AF4 |
 | counter | focus-visible (Tab from previous focusable, :focus-visible=true) | a.comments-counter: outlineStyle none → auto, outlineColor #595959 → #101010, outlineWidth 3px → 1px, outlineOffset 0px → 1px | outlineStyle → auto, outlineColor → #EEEEEE, outlineWidth → 1px, outlineOffset → 1px |
-| counter | pressed | no computed change | no computed change |
+| counter | pressed | button.content-footer-button: color #000000 → #0B5DD7; div.content-footer-button__icon: color #000000 → #0B5DD7, backgroundColor transparent → #0B5DD7/0.1; svg.icon: color #000000 → #0B5DD7, fill #000000 → #0B5DD7; use: color #000000 → #0B5DD7, fill #000000 → #0B5DD7; div.content-footer-button__label: color #000000 → #0B5DD7 | color → #418AF4; color → #418AF4, backgroundColor → #418AF4/0.1; color → #418AF4, fill → #418AF4; color → #418AF4, fill → #418AF4; color → #418AF4 |
 | show-more | hover | button.news-widget__show-more: opacity 1 → 0.72 | opacity → 0.72 |
 | show-more | focus-visible (Tab from previous focusable, :focus-visible=true) | button.news-widget__show-more: outlineStyle none → auto, outlineColor #000000 → #101010, outlineWidth 3px → 1px | outlineStyle → auto, outlineColor → #EEEEEE, outlineWidth → 1px |
 | show-more | pressed | button.news-widget__show-more: opacity 1 → 0.72 | opacity → 0.72 |

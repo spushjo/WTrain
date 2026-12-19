@@ -1,0 +1,3400 @@
+{
+ "note": "Attributes of the SVG sprite symbols only (no path data). Source: /assets/spritemap.7d041e8c.svg",
+ "symbols": [
+  {
+   "id": "sprite-appstore",
+   "viewBox": "0 0 16 16",
+   "shapes": 2,
+   "fills": [
+    "url(#1f86__a)",
+    "#fff"
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": []
+  },
+  {
+   "id": "sprite-playstation",
+   "viewBox": "0 0 16 16",
+   "shapes": 2,
+   "fills": [
+    "#1d5fc5",
+    "#fff"
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": []
+  },
+  {
+   "id": "sprite-steam",
+   "viewBox": "0 0 16 16",
+   "shapes": 2,
+   "fills": [
+    "url(#1c4c__a)",
+    "#fff"
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": []
+  },
+  {
+   "id": "sprite-achievement",
+   "viewBox": "0 0 24 24",
+   "shapes": 1,
+   "fills": [
+    null
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": [
+    "evenodd"
+   ]
+  },
+  {
+   "id": "sprite-adult",
+   "viewBox": "0 0 24 24",
+   "shapes": 1,
+   "fills": [
+    null
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": []
+  },
+  {
+   "id": "sprite-ai_assistant_static",
+   "viewBox": "0 0 16 16",
+   "shapes": 2,
+   "fills": [
+    "url(#f807__b)",
+    "#fff"
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": [
+    "evenodd"
+   ]
+  },
+  {
+   "id": "sprite-alert",
+   "viewBox": "0 0 24 24",
+   "shapes": 2,
+   "fills": [
+    "currentColor"
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": [
+    "evenodd"
+   ]
+  },
+  {
+   "id": "sprite-app_gallery",
+   "viewBox": "0 0 24 24",
+   "shapes": 2,
+   "fills": [
+    "#c8102e",
+    "#fff"
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": []
+  },
+  {
+   "id": "sprite-app_icon",
+   "viewBox": "0 0 20 20",
+   "shapes": 2,
+   "fills": [
+    null,
+    "#fff"
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": []
+  },
+  {
+   "id": "sprite-apple",
+   "viewBox": "0 0 24 24",
+   "shapes": 1,
+   "fills": [
+    null
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": [
+    "evenodd"
+   ]
+  },
+  {
+   "id": "sprite-arrow_down_outline",
+   "viewBox": "0 0 20 20",
+   "shapes": 1,
+   "fills": [
+    "currentColor"
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": [
+    "evenodd"
+   ]
+  },
+  {
+   "id": "sprite-arrow_left",
+   "viewBox": "0 0 24 24",
+   "shapes": 1,
+   "fills": [
+    null
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": []
+  },
+  {
+   "id": "sprite-arrow_right",
+   "viewBox": "0 0 24 24",
+   "shapes": 1,
+   "fills": [
+    null
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": []
+  },
+  {
+   "id": "sprite-arrow_up_outline",
+   "viewBox": "0 0 20 20",
+   "shapes": 1,
+   "fills": [
+    "currentColor"
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": [
+    "evenodd"
+   ]
+  },
+  {
+   "id": "sprite-arrow_up_right",
+   "viewBox": "0 0 20 20",
+   "shapes": 1,
+   "fills": [
+    null
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": []
+  },
+  {
+   "id": "sprite-arrow_up",
+   "viewBox": "0 0 24 24",
+   "shapes": 1,
+   "fills": [
+    null
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": []
+  },
+  {
+   "id": "sprite-audio",
+   "viewBox": "0 0 24 24",
+   "shapes": 1,
+   "fills": [
+    null
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": []
+  },
+  {
+   "id": "sprite-back",
+   "viewBox": "0 0 24 24",
+   "shapes": 1,
+   "fills": [
+    null
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": [
+    "evenodd"
+   ]
+  },
+  {
+   "id": "sprite-badge_plus_static",
+   "viewBox": "0 0 20 20",
+   "shapes": 18,
+   "fills": [
+    "#0039d8",
+    "#0d47a1",
+    "#b6e4fc",
+    "#4387e8",
+    "#a4d9f4",
+    "#4391ef",
+    "#5cbfea",
+    "#6cb8f2",
+    "#1a92ff",
+    "#50acff",
+    "#81b6f7",
+    "#2277f2",
+    "#3f93ef",
+    "#7882ff",
+    "#77d8ff",
+    "#218bea",
+    "#b2def9",
+    "#fff"
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": [
+    "evenodd"
+   ]
+  },
+  {
+   "id": "sprite-badge_pro_static",
+   "viewBox": "0 0 89 88",
+   "shapes": 2,
+   "fills": [
+    "url(#3c3a__a)",
+    "#fff"
+   ],
+   "strokes": [
+    "url(#efac__b)",
+    null
+   ],
+   "sw": [
+    "1.5"
+   ],
+   "caps": [],
+   "joins": [],
+   "rules": [
+    "evenodd"
+   ]
+  },
+  {
+   "id": "sprite-badge_tick",
+   "viewBox": "0 0 24 24",
+   "shapes": 1,
+   "fills": [
+    null
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": [
+    "evenodd"
+   ]
+  },
+  {
+   "id": "sprite-ban",
+   "viewBox": "0 0 24 24",
+   "shapes": 1,
+   "fills": [
+    null
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": []
+  },
+  {
+   "id": "sprite-barcode",
+   "viewBox": "0 0 24 24",
+   "shapes": 1,
+   "fills": [
+    null
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": []
+  },
+  {
+   "id": "sprite-bell_strike",
+   "viewBox": "0 0 20 20",
+   "shapes": 1,
+   "fills": [
+    null
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": []
+  },
+  {
+   "id": "sprite-bell_thin",
+   "viewBox": "0 0 28 28",
+   "shapes": 1,
+   "fills": [
+    null
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": []
+  },
+  {
+   "id": "sprite-bell",
+   "viewBox": "0 0 24 24",
+   "shapes": 1,
+   "fills": [
+    null
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": []
+  },
+  {
+   "id": "sprite-bolt",
+   "viewBox": "0 0 20 20",
+   "shapes": 3,
+   "fills": [
+    "#ffca28",
+    "url(#0892__a)"
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": []
+  },
+  {
+   "id": "sprite-bookmark_active",
+   "viewBox": "0 0 24 24",
+   "shapes": 1,
+   "fills": [
+    null
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": [
+    "evenodd"
+   ]
+  },
+  {
+   "id": "sprite-bookmark",
+   "viewBox": "0 0 24 24",
+   "shapes": 1,
+   "fills": [
+    "currentColor"
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": [
+    "evenodd"
+   ]
+  },
+  {
+   "id": "sprite-chart",
+   "viewBox": "0 0 24 24",
+   "shapes": 1,
+   "fills": [
+    null
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": [
+    "evenodd"
+   ]
+  },
+  {
+   "id": "sprite-chatgpt",
+   "viewBox": "0 0 20 20",
+   "shapes": 1,
+   "fills": [
+    "currentColor"
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": []
+  },
+  {
+   "id": "sprite-chevron_down_big",
+   "viewBox": "0 0 20 20",
+   "shapes": 1,
+   "fills": [
+    null
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": []
+  },
+  {
+   "id": "sprite-chevron_down",
+   "viewBox": "0 0 24 24",
+   "shapes": 1,
+   "fills": [
+    "currentColor"
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": [
+    "evenodd"
+   ]
+  },
+  {
+   "id": "sprite-chevron_left_big",
+   "viewBox": "0 0 24 24",
+   "shapes": 1,
+   "fills": [
+    null
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": []
+  },
+  {
+   "id": "sprite-chevron_left",
+   "viewBox": "0 0 24 24",
+   "shapes": 1,
+   "fills": [
+    "currentColor"
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": [
+    "evenodd"
+   ]
+  },
+  {
+   "id": "sprite-chevron_right",
+   "viewBox": "0 0 24 24",
+   "shapes": 1,
+   "fills": [
+    null
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": []
+  },
+  {
+   "id": "sprite-chevron_up_big",
+   "viewBox": "0 0 20 20",
+   "shapes": 1,
+   "fills": [
+    null
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": [
+    "evenodd"
+   ]
+  },
+  {
+   "id": "sprite-chevron_up",
+   "viewBox": "0 0 24 24",
+   "shapes": 1,
+   "fills": [
+    null
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": []
+  },
+  {
+   "id": "sprite-circle_attention",
+   "viewBox": "0 0 24 24",
+   "shapes": 2,
+   "fills": [
+    "#f0303d",
+    "#fff"
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": []
+  },
+  {
+   "id": "sprite-circle_cross",
+   "viewBox": "0 0 24 24",
+   "shapes": 4,
+   "fills": [
+    "#f01",
+    "#fff",
+    "#000"
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": [
+    "evenodd"
+   ]
+  },
+  {
+   "id": "sprite-circle_tick",
+   "viewBox": "0 0 24 24",
+   "shapes": 4,
+   "fills": [
+    "#0a1",
+    "#fff",
+    "#000",
+    "none"
+   ],
+   "strokes": [
+    null,
+    "#fff"
+   ],
+   "sw": [
+    "2"
+   ],
+   "caps": [
+    "round"
+   ],
+   "joins": [
+    "round"
+   ],
+   "rules": []
+  },
+  {
+   "id": "sprite-claude",
+   "viewBox": "0 0 256 257",
+   "shapes": 1,
+   "fills": [
+    "#d97757"
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": []
+  },
+  {
+   "id": "sprite-clock",
+   "viewBox": "0 0 24 24",
+   "shapes": 1,
+   "fills": [
+    null
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": [
+    "evenodd"
+   ]
+  },
+  {
+   "id": "sprite-code",
+   "viewBox": "0 0 20 20",
+   "shapes": 1,
+   "fills": [
+    null
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": []
+  },
+  {
+   "id": "sprite-comment",
+   "viewBox": "0 0 20 20",
+   "shapes": 1,
+   "fills": [
+    null
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": []
+  },
+  {
+   "id": "sprite-copy",
+   "viewBox": "0 0 24 24",
+   "shapes": 1,
+   "fills": [
+    null
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": []
+  },
+  {
+   "id": "sprite-courses_thin",
+   "viewBox": "0 0 28 28",
+   "shapes": 3,
+   "fills": [
+    null
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": []
+  },
+  {
+   "id": "sprite-courses",
+   "viewBox": "0 0 24 24",
+   "shapes": 1,
+   "fills": [
+    null
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": [
+    "evenodd"
+   ]
+  },
+  {
+   "id": "sprite-cross",
+   "viewBox": "0 0 22 22",
+   "shapes": 1,
+   "fills": [
+    null
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": [
+    "evenodd"
+   ]
+  },
+  {
+   "id": "sprite-delete_thread",
+   "viewBox": "0 0 24 24",
+   "shapes": 1,
+   "fills": [
+    null
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": [
+    "evenodd"
+   ]
+  },
+  {
+   "id": "sprite-delete",
+   "viewBox": "0 0 24 24",
+   "shapes": 1,
+   "fills": [
+    null
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": [
+    "evenodd"
+   ]
+  },
+  {
+   "id": "sprite-diamond_flat",
+   "viewBox": "0 0 12 12",
+   "shapes": 2,
+   "fills": [
+    "#1693e5",
+    "#f2f9ff"
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": [
+    "evenodd"
+   ]
+  },
+  {
+   "id": "sprite-diamond",
+   "viewBox": "0 0 12 12",
+   "shapes": 19,
+   "fills": [
+    "#0039d8",
+    "#0d47a1",
+    "#b6e4fc",
+    "#4387e8",
+    "#a4d9f4",
+    "#4391ef",
+    "#5cbfea",
+    "#6cb8f2",
+    "#1a92ff",
+    "#50acff",
+    "#81b6f7",
+    "#2277f2",
+    "#3f93ef",
+    "#7882ff",
+    "#77d8ff",
+    "#218bea",
+    "#b2def9",
+    "#fff"
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": [
+    "evenodd"
+   ]
+  },
+  {
+   "id": "sprite-discount",
+   "viewBox": "0 0 16 16",
+   "shapes": 2,
+   "fills": [
+    "#0b5dd7",
+    "#fff"
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": []
+  },
+  {
+   "id": "sprite-discovery",
+   "viewBox": "0 0 24 24",
+   "shapes": 1,
+   "fills": [
+    null
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": []
+  },
+  {
+   "id": "sprite-dots",
+   "viewBox": "0 0 24 24",
+   "shapes": 1,
+   "fills": [
+    "currentColor"
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": [
+    "evenodd"
+   ]
+  },
+  {
+   "id": "sprite-double_tick",
+   "viewBox": "0 0 16 16",
+   "shapes": 1,
+   "fills": [
+    "currentColor"
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": [
+    "evenodd"
+   ]
+  },
+  {
+   "id": "sprite-download",
+   "viewBox": "0 0 24 24",
+   "shapes": 1,
+   "fills": [
+    null
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": []
+  },
+  {
+   "id": "sprite-enter",
+   "viewBox": "0 0 24 24",
+   "shapes": 1,
+   "fills": [
+    null
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": []
+  },
+  {
+   "id": "sprite-eye_filled",
+   "viewBox": "0 0 20 20",
+   "shapes": 1,
+   "fills": [
+    null
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": [
+    "evenodd"
+   ]
+  },
+  {
+   "id": "sprite-eye",
+   "viewBox": "0 0 24 24",
+   "shapes": 1,
+   "fills": [
+    null
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": [
+    "evenodd"
+   ]
+  },
+  {
+   "id": "sprite-eyes",
+   "viewBox": "0 0 24 24",
+   "shapes": 1,
+   "fills": [
+    null
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": []
+  },
+  {
+   "id": "sprite-feed",
+   "viewBox": "0 0 24 24",
+   "shapes": 1,
+   "fills": [
+    null
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": [
+    "evenodd"
+   ]
+  },
+  {
+   "id": "sprite-file",
+   "viewBox": "0 0 20 20",
+   "shapes": 1,
+   "fills": [
+    null
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": [
+    "evenodd"
+   ]
+  },
+  {
+   "id": "sprite-filter",
+   "viewBox": "0 0 24 24",
+   "shapes": 1,
+   "fills": [
+    null
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": [
+    "evenodd"
+   ]
+  },
+  {
+   "id": "sprite-flag",
+   "viewBox": "0 0 24 24",
+   "shapes": 1,
+   "fills": [
+    null
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": [
+    "evenodd"
+   ]
+  },
+  {
+   "id": "sprite-flash",
+   "viewBox": "0 0 16 16",
+   "shapes": 1,
+   "fills": [
+    null
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": []
+  },
+  {
+   "id": "sprite-fullscreen_off",
+   "viewBox": "0 0 20 20",
+   "shapes": 1,
+   "fills": [
+    null
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": []
+  },
+  {
+   "id": "sprite-fullscreen_on",
+   "viewBox": "0 0 20 20",
+   "shapes": 1,
+   "fills": [
+    null
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": []
+  },
+  {
+   "id": "sprite-game",
+   "viewBox": "0 0 60 60",
+   "shapes": 2,
+   "fills": [
+    null
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": [
+    "evenodd"
+   ]
+  },
+  {
+   "id": "sprite-gif",
+   "viewBox": "0 0 20 20",
+   "shapes": 1,
+   "fills": [
+    "currentColor"
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": [
+    "evenodd"
+   ]
+  },
+  {
+   "id": "sprite-gift_filled",
+   "viewBox": "0 0 16 16",
+   "shapes": 2,
+   "fills": [
+    null,
+    "#fff"
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": [
+    "evenodd"
+   ]
+  },
+  {
+   "id": "sprite-gift",
+   "viewBox": "0 0 20 20",
+   "shapes": 1,
+   "fills": [
+    null
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": [
+    "evenodd"
+   ]
+  },
+  {
+   "id": "sprite-google_day",
+   "viewBox": "0 0 24 24",
+   "shapes": 4,
+   "fills": [
+    "#fbbb00",
+    "#518ef8",
+    "#28b446",
+    "#f14336"
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": []
+  },
+  {
+   "id": "sprite-google_play_bw",
+   "viewBox": "0 0 12 12",
+   "shapes": 1,
+   "fills": [
+    null
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": []
+  },
+  {
+   "id": "sprite-google_play",
+   "viewBox": "0 0 24 24",
+   "shapes": 4,
+   "fills": [
+    "#ea4335",
+    "#fbbc04",
+    "#4285f4",
+    "#34a853"
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": []
+  },
+  {
+   "id": "sprite-google",
+   "viewBox": "0 0 24 24",
+   "shapes": 2,
+   "fills": [
+    null
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": []
+  },
+  {
+   "id": "sprite-headphones",
+   "viewBox": "0 0 20 20",
+   "shapes": 1,
+   "fills": [
+    null
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": []
+  },
+  {
+   "id": "sprite-heart",
+   "viewBox": "0 0 24 24",
+   "shapes": 1,
+   "fills": [
+    null
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": []
+  },
+  {
+   "id": "sprite-home_thin",
+   "viewBox": "0 0 28 28",
+   "shapes": 1,
+   "fills": [
+    null
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": []
+  },
+  {
+   "id": "sprite-home",
+   "viewBox": "0 0 24 24",
+   "shapes": 1,
+   "fills": [
+    "currentColor"
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": [
+    "evenodd"
+   ]
+  },
+  {
+   "id": "sprite-image",
+   "viewBox": "0 0 24 24",
+   "shapes": 2,
+   "fills": [
+    null
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": [
+    "evenodd"
+   ]
+  },
+  {
+   "id": "sprite-info",
+   "viewBox": "0 0 24 24",
+   "shapes": 2,
+   "fills": [
+    "currentColor"
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": [
+    "evenodd"
+   ]
+  },
+  {
+   "id": "sprite-like_filled",
+   "viewBox": "0 0 16 16",
+   "shapes": 2,
+   "fills": [
+    null,
+    "#fff"
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": []
+  },
+  {
+   "id": "sprite-like",
+   "viewBox": "0 0 20 20",
+   "shapes": 1,
+   "fills": [
+    null
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": []
+  },
+  {
+   "id": "sprite-link",
+   "viewBox": "0 0 24 24",
+   "shapes": 1,
+   "fills": [
+    null
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": [
+    "evenodd"
+   ]
+  },
+  {
+   "id": "sprite-lock",
+   "viewBox": "0 0 20 20",
+   "shapes": 1,
+   "fills": [
+    null
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": [
+    "evenodd"
+   ]
+  },
+  {
+   "id": "sprite-login_filled",
+   "viewBox": "0 0 24 24",
+   "shapes": 1,
+   "fills": [
+    null
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": []
+  },
+  {
+   "id": "sprite-login_thin",
+   "viewBox": "0 0 28 28",
+   "shapes": 1,
+   "fills": [
+    null
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": []
+  },
+  {
+   "id": "sprite-login",
+   "viewBox": "0 0 24 24",
+   "shapes": 1,
+   "fills": [
+    null
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": [
+    "evenodd"
+   ]
+  },
+  {
+   "id": "sprite-logout",
+   "viewBox": "0 0 24 24",
+   "shapes": 1,
+   "fills": [
+    "currentColor"
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": [
+    "evenodd"
+   ]
+  },
+  {
+   "id": "sprite-mail",
+   "viewBox": "0 0 24 24",
+   "shapes": 1,
+   "fills": [
+    null
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": [
+    "evenodd"
+   ]
+  },
+  {
+   "id": "sprite-marketplace_thin",
+   "viewBox": "0 0 28 28",
+   "shapes": 2,
+   "fills": [
+    null
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": []
+  },
+  {
+   "id": "sprite-marketplace",
+   "viewBox": "0 0 24 24",
+   "shapes": 1,
+   "fills": [
+    null
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": []
+  },
+  {
+   "id": "sprite-maximize",
+   "viewBox": "0 0 24 24",
+   "shapes": 1,
+   "fills": [
+    null
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": []
+  },
+  {
+   "id": "sprite-mention_clear",
+   "viewBox": "0 0 20 20",
+   "shapes": 1,
+   "fills": [
+    null
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": []
+  },
+  {
+   "id": "sprite-messenger_thin",
+   "viewBox": "0 0 28 28",
+   "shapes": 4,
+   "fills": [
+    null
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": []
+  },
+  {
+   "id": "sprite-messenger",
+   "viewBox": "0 0 20 20",
+   "shapes": 2,
+   "fills": [
+    null
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": []
+  },
+  {
+   "id": "sprite-minimize",
+   "viewBox": "0 0 24 24",
+   "shapes": 1,
+   "fills": [
+    null
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": []
+  },
+  {
+   "id": "sprite-minus",
+   "viewBox": "0 0 20 20",
+   "shapes": 1,
+   "fills": [
+    null
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": []
+  },
+  {
+   "id": "sprite-more_vertical",
+   "viewBox": "0 0 20 20",
+   "shapes": 1,
+   "fills": [
+    "currentColor"
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": [
+    "evenodd"
+   ]
+  },
+  {
+   "id": "sprite-move",
+   "viewBox": "0 0 24 24",
+   "shapes": 1,
+   "fills": [
+    null
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": []
+  },
+  {
+   "id": "sprite-mute",
+   "viewBox": "0 0 24 24",
+   "shapes": 1,
+   "fills": [
+    null
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": []
+  },
+  {
+   "id": "sprite-my_feed",
+   "viewBox": "0 0 24 24",
+   "shapes": 1,
+   "fills": [
+    null
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": [
+    "evenodd"
+   ]
+  },
+  {
+   "id": "sprite-neuro",
+   "viewBox": "0 0 28 28",
+   "shapes": 2,
+   "fills": [
+    null
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": []
+  },
+  {
+   "id": "sprite-new_static",
+   "viewBox": "0 0 24 24",
+   "shapes": 3,
+   "fills": [
+    "url(#06f8__a)",
+    "url(#62c1__b)",
+    "url(#4d42__c)"
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": []
+  },
+  {
+   "id": "sprite-no_theme",
+   "viewBox": "0 0 24 24",
+   "shapes": 1,
+   "fills": [
+    null
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": []
+  },
+  {
+   "id": "sprite-noad",
+   "viewBox": "0 0 20 20",
+   "shapes": 3,
+   "fills": [
+    null
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": [
+    "evenodd"
+   ]
+  },
+  {
+   "id": "sprite-nowrap",
+   "viewBox": "0 0 24 24",
+   "shapes": 1,
+   "fills": [
+    null
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": []
+  },
+  {
+   "id": "sprite-palette",
+   "viewBox": "0 0 24 24",
+   "shapes": 1,
+   "fills": [
+    null
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": []
+  },
+  {
+   "id": "sprite-pause_small",
+   "viewBox": "0 0 8 8",
+   "shapes": 1,
+   "fills": [
+    "#0b5dd7"
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": []
+  },
+  {
+   "id": "sprite-pause",
+   "viewBox": "0 0 20 20",
+   "shapes": 1,
+   "fills": [
+    null
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": []
+  },
+  {
+   "id": "sprite-pen_solid",
+   "viewBox": "0 0 12 12",
+   "shapes": 1,
+   "fills": [
+    null
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": [
+    "evenodd"
+   ]
+  },
+  {
+   "id": "sprite-pen_square",
+   "viewBox": "0 0 20 20",
+   "shapes": 2,
+   "fills": [
+    null
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": [
+    "evenodd"
+   ]
+  },
+  {
+   "id": "sprite-pen",
+   "viewBox": "0 0 24 24",
+   "shapes": 1,
+   "fills": [
+    "currentColor"
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": [
+    "evenodd"
+   ]
+  },
+  {
+   "id": "sprite-pin_filled",
+   "viewBox": "0 0 16 16",
+   "shapes": 1,
+   "fills": [
+    "currentColor"
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": [
+    "evenodd"
+   ]
+  },
+  {
+   "id": "sprite-pin",
+   "viewBox": "0 0 24 24",
+   "shapes": 1,
+   "fills": [
+    null
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": [
+    "evenodd"
+   ]
+  },
+  {
+   "id": "sprite-plane",
+   "viewBox": "0 0 20 20",
+   "shapes": 1,
+   "fills": [
+    null
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": [
+    "evenodd"
+   ]
+  },
+  {
+   "id": "sprite-play_small",
+   "viewBox": "0 0 8 8",
+   "shapes": 1,
+   "fills": [
+    "#0b5dd7"
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": [
+    "evenodd"
+   ]
+  },
+  {
+   "id": "sprite-play",
+   "viewBox": "0 0 20 20",
+   "shapes": 1,
+   "fills": [
+    null
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": [
+    "evenodd"
+   ]
+  },
+  {
+   "id": "sprite-playback_speed",
+   "viewBox": "0 0 20 20",
+   "shapes": 3,
+   "fills": [
+    "currentColor",
+    "#fff"
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": []
+  },
+  {
+   "id": "sprite-plus",
+   "viewBox": "0 0 20 20",
+   "shapes": 1,
+   "fills": [
+    null
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": []
+  },
+  {
+   "id": "sprite-pointer",
+   "viewBox": "0 0 20 20",
+   "shapes": 1,
+   "fills": [
+    null
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": []
+  },
+  {
+   "id": "sprite-pro_outline",
+   "viewBox": "0 0 24 24",
+   "shapes": 2,
+   "fills": [
+    null
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": []
+  },
+  {
+   "id": "sprite-promo",
+   "viewBox": "0 0 24 24",
+   "shapes": 1,
+   "fills": [
+    "currentColor"
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": [
+    "evenodd"
+   ]
+  },
+  {
+   "id": "sprite-qr",
+   "viewBox": "0 0 20 20",
+   "shapes": 1,
+   "fills": [
+    null
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": []
+  },
+  {
+   "id": "sprite-quiz_colorized_static",
+   "viewBox": "0 0 24 24",
+   "shapes": 5,
+   "fills": [
+    "#d0ff00",
+    "#fff",
+    "none"
+   ],
+   "strokes": [
+    null,
+    "#d60f16",
+    "#007bff"
+   ],
+   "sw": [
+    "2"
+   ],
+   "caps": [
+    "round"
+   ],
+   "joins": [
+    "round"
+   ],
+   "rules": []
+  },
+  {
+   "id": "sprite-quiz",
+   "viewBox": "0 0 24 24",
+   "shapes": 1,
+   "fills": [
+    null
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": []
+  },
+  {
+   "id": "sprite-rating_outline",
+   "viewBox": "0 0 24 24",
+   "shapes": 1,
+   "fills": [
+    null
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": [
+    "evenodd"
+   ]
+  },
+  {
+   "id": "sprite-reaction_add",
+   "viewBox": "0 0 20 20",
+   "shapes": 1,
+   "fills": [
+    null
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": []
+  },
+  {
+   "id": "sprite-reaction_like",
+   "viewBox": "0 0 20 20",
+   "shapes": 1,
+   "fills": [
+    null
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": []
+  },
+  {
+   "id": "sprite-refresh",
+   "viewBox": "0 0 20 20",
+   "shapes": 1,
+   "fills": [
+    "currentColor"
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": [
+    "evenodd"
+   ]
+  },
+  {
+   "id": "sprite-reply_to",
+   "viewBox": "0 0 14 14",
+   "shapes": 1,
+   "fills": [
+    null
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": [
+    "evenodd"
+   ]
+  },
+  {
+   "id": "sprite-reply",
+   "viewBox": "0 0 20 20",
+   "shapes": 1,
+   "fills": [
+    null
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": []
+  },
+  {
+   "id": "sprite-repost",
+   "viewBox": "0 0 20 20",
+   "shapes": 1,
+   "fills": [
+    null
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": []
+  },
+  {
+   "id": "sprite-rocket_filled",
+   "viewBox": "0 0 24 24",
+   "shapes": 1,
+   "fills": [
+    null
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": [
+    "evenodd"
+   ]
+  },
+  {
+   "id": "sprite-rocket",
+   "viewBox": "0 0 24 24",
+   "shapes": 1,
+   "fills": [
+    null
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": [
+    "evenodd"
+   ]
+  },
+  {
+   "id": "sprite-rouble",
+   "viewBox": "0 0 24 24",
+   "shapes": 1,
+   "fills": [
+    null
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": []
+  },
+  {
+   "id": "sprite-ru_store",
+   "viewBox": "0 0 24 24",
+   "shapes": 2,
+   "fills": [
+    "#07f",
+    "#fff"
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": [
+    "evenodd"
+   ]
+  },
+  {
+   "id": "sprite-rules",
+   "viewBox": "0 0 24 24",
+   "shapes": 2,
+   "fills": [
+    "currentColor"
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": [
+    "evenodd"
+   ]
+  },
+  {
+   "id": "sprite-save",
+   "viewBox": "0 0 24 24",
+   "shapes": 1,
+   "fills": [
+    null
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": []
+  },
+  {
+   "id": "sprite-search_enhanced",
+   "viewBox": "0 0 24 24",
+   "shapes": 2,
+   "fills": [
+    null
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": []
+  },
+  {
+   "id": "sprite-search_thin",
+   "viewBox": "0 0 28 28",
+   "shapes": 1,
+   "fills": [
+    null
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": []
+  },
+  {
+   "id": "sprite-search_tick",
+   "viewBox": "0 0 24 24",
+   "shapes": 1,
+   "fills": [
+    null
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": []
+  },
+  {
+   "id": "sprite-search",
+   "viewBox": "0 0 24 24",
+   "shapes": 1,
+   "fills": [
+    null
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": []
+  },
+  {
+   "id": "sprite-settings",
+   "viewBox": "0 0 24 24",
+   "shapes": 2,
+   "fills": [
+    "currentColor"
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": [
+    "evenodd"
+   ]
+  },
+  {
+   "id": "sprite-share",
+   "viewBox": "0 0 24 24",
+   "shapes": 1,
+   "fills": [
+    null
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": []
+  },
+  {
+   "id": "sprite-sidebar_open",
+   "viewBox": "0 0 20 20",
+   "shapes": 2,
+   "fills": [
+    null
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": []
+  },
+  {
+   "id": "sprite-sidebar_toggle",
+   "viewBox": "0 0 20 20",
+   "shapes": 2,
+   "fills": [
+    null
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": []
+  },
+  {
+   "id": "sprite-sort",
+   "viewBox": "0 0 24 24",
+   "shapes": 1,
+   "fills": [
+    null
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": []
+  },
+  {
+   "id": "sprite-spoiler",
+   "viewBox": "0 0 24 24",
+   "shapes": 2,
+   "fills": [
+    null
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": [
+    "evenodd"
+   ]
+  },
+  {
+   "id": "sprite-star_filled",
+   "viewBox": "0 0 16 16",
+   "shapes": 1,
+   "fills": [
+    null
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": []
+  },
+  {
+   "id": "sprite-star",
+   "viewBox": "0 0 20 20",
+   "shapes": 2,
+   "fills": [
+    null
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": [
+    "evenodd"
+   ]
+  },
+  {
+   "id": "sprite-steam_stroke_thin",
+   "viewBox": "0 0 28 28",
+   "shapes": 2,
+   "fills": [
+    null
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": []
+  },
+  {
+   "id": "sprite-stop_filled",
+   "viewBox": "0 0 20 20",
+   "shapes": 1,
+   "fills": [
+    "#fff"
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": []
+  },
+  {
+   "id": "sprite-subs",
+   "viewBox": "0 0 24 24",
+   "shapes": 5,
+   "fills": [
+    "none",
+    "currentColor"
+   ],
+   "strokes": [
+    "currentColor",
+    null
+   ],
+   "sw": [
+    "2"
+   ],
+   "caps": [
+    "round"
+   ],
+   "joins": [
+    "round"
+   ],
+   "rules": [
+    "evenodd"
+   ]
+  },
+  {
+   "id": "sprite-success",
+   "viewBox": "0 0 140 140",
+   "shapes": 2,
+   "fills": [
+    "#e5f7e7",
+    "#30b03d"
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": []
+  },
+  {
+   "id": "sprite-summary",
+   "viewBox": "0 0 20 20",
+   "shapes": 1,
+   "fills": [
+    null
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": []
+  },
+  {
+   "id": "sprite-telegram",
+   "viewBox": "0 0 20 20",
+   "shapes": 1,
+   "fills": [
+    "#23a0dc"
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": []
+  },
+  {
+   "id": "sprite-tick_redaction",
+   "viewBox": "0 0 24 24",
+   "shapes": 1,
+   "fills": [
+    null
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": [
+    "evenodd"
+   ]
+  },
+  {
+   "id": "sprite-tick",
+   "viewBox": "0 0 24 24",
+   "shapes": 1,
+   "fills": [
+    null
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": []
+  },
+  {
+   "id": "sprite-triangle_down",
+   "viewBox": "0 0 6 8",
+   "shapes": 1,
+   "fills": [
+    null
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": []
+  },
+  {
+   "id": "sprite-triangle_up",
+   "viewBox": "0 0 6 8",
+   "shapes": 1,
+   "fills": [
+    null
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": []
+  },
+  {
+   "id": "sprite-typograph",
+   "viewBox": "0 0 24 24",
+   "shapes": 2,
+   "fills": [
+    null,
+    "#0a1"
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": []
+  },
+  {
+   "id": "sprite-unsubscribe",
+   "viewBox": "0 0 20 20",
+   "shapes": 1,
+   "fills": [
+    null
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": []
+  },
+  {
+   "id": "sprite-version",
+   "viewBox": "0 0 24 24",
+   "shapes": 1,
+   "fills": [
+    null
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": []
+  },
+  {
+   "id": "sprite-vk",
+   "viewBox": "0 0 24 24",
+   "shapes": 2,
+   "fills": [
+    "#07f",
+    "#fff"
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": []
+  },
+  {
+   "id": "sprite-volume_half",
+   "viewBox": "0 0 20 20",
+   "shapes": 1,
+   "fills": [
+    "currentColor"
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": []
+  },
+  {
+   "id": "sprite-volume_max",
+   "viewBox": "0 0 20 20",
+   "shapes": 2,
+   "fills": [
+    null
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": []
+  },
+  {
+   "id": "sprite-volume_min",
+   "viewBox": "0 0 20 20",
+   "shapes": 1,
+   "fills": [
+    null
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": []
+  },
+  {
+   "id": "sprite-vpn",
+   "viewBox": "0 0 22 22",
+   "shapes": 1,
+   "fills": [
+    "none"
+   ],
+   "strokes": [
+    "currentColor"
+   ],
+   "sw": [
+    "1.5"
+   ],
+   "caps": [
+    "round"
+   ],
+   "joins": [
+    "round"
+   ],
+   "rules": []
+  },
+  {
+   "id": "sprite-wrap",
+   "viewBox": "0 0 24 24",
+   "shapes": 1,
+   "fills": [
+    null
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": []
+  },
+  {
+   "id": "sprite-yandex",
+   "viewBox": "0 0 24 24",
+   "shapes": 2,
+   "fills": [
+    "#fc3f1d",
+    "#fff"
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": []
+  },
+  {
+   "id": "sprite-category_ai",
+   "viewBox": "0 0 16 16",
+   "shapes": 2,
+   "fills": [
+    "#b861ff",
+    "#fece49"
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": [
+    "evenodd"
+   ]
+  },
+  {
+   "id": "sprite-category_b2b",
+   "viewBox": "0 0 16 16",
+   "shapes": 1,
+   "fills": [
+    "#bd560d"
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": []
+  },
+  {
+   "id": "sprite-category_banks",
+   "viewBox": "0 0 16 16",
+   "shapes": 3,
+   "fills": [
+    "#fece49",
+    "#57717d",
+    "#64b5f6"
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": [
+    "evenodd"
+   ]
+  },
+  {
+   "id": "sprite-category_city",
+   "viewBox": "0 0 16 16",
+   "shapes": 3,
+   "fills": [
+    "#fece49",
+    "#57717d",
+    "#fff"
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": []
+  },
+  {
+   "id": "sprite-category_cloud",
+   "viewBox": "0 0 16 16",
+   "shapes": 2,
+   "fills": [
+    "#dfdfdf",
+    "#64c80c"
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": []
+  },
+  {
+   "id": "sprite-category_communication",
+   "viewBox": "0 0 16 16",
+   "shapes": 2,
+   "fills": [
+    "#64c80c"
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": []
+  },
+  {
+   "id": "sprite-category_construction",
+   "viewBox": "0 0 16 16",
+   "shapes": 1,
+   "fills": [
+    "#f7931a"
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": []
+  },
+  {
+   "id": "sprite-category_content",
+   "viewBox": "0 0 16 16",
+   "shapes": 1,
+   "fills": [
+    "#f52b3f"
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": []
+  },
+  {
+   "id": "sprite-category_crypto",
+   "viewBox": "0 0 16 16",
+   "shapes": 3,
+   "fills": [
+    "none"
+   ],
+   "strokes": [
+    "#f7931a"
+   ],
+   "sw": [
+    "2"
+   ],
+   "caps": [
+    "round"
+   ],
+   "joins": [],
+   "rules": []
+  },
+  {
+   "id": "sprite-category_design",
+   "viewBox": "0 0 16 16",
+   "shapes": 3,
+   "fills": [
+    "#3d7fcf",
+    "#64b5f6",
+    "#fff"
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": []
+  },
+  {
+   "id": "sprite-category_dev",
+   "viewBox": "0 0 16 16",
+   "shapes": 2,
+   "fills": [
+    "#64b5f6",
+    "#fff"
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": []
+  },
+  {
+   "id": "sprite-category_education",
+   "viewBox": "0 0 16 16",
+   "shapes": 2,
+   "fills": [
+    "#9775ff",
+    "#fff"
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": [
+    "evenodd"
+   ]
+  },
+  {
+   "id": "sprite-category_finance",
+   "viewBox": "0 0 16 16",
+   "shapes": 4,
+   "fills": [
+    "#bd560d",
+    "#43a047",
+    "#fff"
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": []
+  },
+  {
+   "id": "sprite-category_health",
+   "viewBox": "0 0 16 16",
+   "shapes": 3,
+   "fills": [
+    "#f52b3f",
+    "#fece49",
+    "#fff"
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": []
+  },
+  {
+   "id": "sprite-category_hr",
+   "viewBox": "0 0 16 16",
+   "shapes": 1,
+   "fills": [
+    "#fece49"
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": []
+  },
+  {
+   "id": "sprite-category_invest",
+   "viewBox": "0 0 16 16",
+   "shapes": 3,
+   "fills": [
+    "#64c80c",
+    "#57717d",
+    "#fff"
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": [
+    "evenodd"
+   ]
+  },
+  {
+   "id": "sprite-category_law",
+   "viewBox": "0 0 16 16",
+   "shapes": 3,
+   "fills": [
+    "#bd560d",
+    "#fff"
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": []
+  },
+  {
+   "id": "sprite-category_logistics",
+   "viewBox": "0 0 16 16",
+   "shapes": 2,
+   "fills": [
+    "#64b5f6",
+    "#57717d"
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": [
+    "evenodd"
+   ]
+  },
+  {
+   "id": "sprite-category_manufacture",
+   "viewBox": "0 0 16 16",
+   "shapes": 4,
+   "fills": [
+    "#57717d",
+    "#dfdfdf",
+    "#fff"
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": []
+  },
+  {
+   "id": "sprite-category_marketing",
+   "viewBox": "0 0 16 16",
+   "shapes": 1,
+   "fills": [
+    "#64c80c"
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": [
+    "evenodd"
+   ]
+  },
+  {
+   "id": "sprite-category_marketplaces",
+   "viewBox": "0 0 16 16",
+   "shapes": 2,
+   "fills": [
+    "#57717d",
+    "#43a047"
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": []
+  },
+  {
+   "id": "sprite-category_migration",
+   "viewBox": "0 0 16 16",
+   "shapes": 1,
+   "fills": [
+    "#f52b3f"
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": [
+    "evenodd"
+   ]
+  },
+  {
+   "id": "sprite-category_realestate",
+   "viewBox": "0 0 16 16",
+   "shapes": 1,
+   "fills": [
+    "#3d7fcf"
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": []
+  },
+  {
+   "id": "sprite-category_retail",
+   "viewBox": "0 0 16 16",
+   "shapes": 2,
+   "fills": [
+    "none",
+    "#fece49"
+   ],
+   "strokes": [
+    "#bd560d",
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": []
+  },
+  {
+   "id": "sprite-category_seo",
+   "viewBox": "0 0 16 16",
+   "shapes": 2,
+   "fills": [
+    "#3d7fcf",
+    "#fff"
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": [
+    "evenodd"
+   ]
+  },
+  {
+   "id": "sprite-category_telegram",
+   "viewBox": "0 0 16 16",
+   "shapes": 1,
+   "fills": [
+    "#23a0dc"
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": [
+    "evenodd"
+   ]
+  },
+  {
+   "id": "sprite-category_travel",
+   "viewBox": "0 0 16 17",
+   "shapes": 2,
+   "fills": [
+    "#bd560d",
+    "#43a047"
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": []
+  },
+  {
+   "id": "sprite-comment_filled",
+   "viewBox": "0 0 16 16",
+   "shapes": 2,
+   "fills": [
+    null,
+    "#fff"
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": []
+  },
+  {
+   "id": "sprite-donate",
+   "viewBox": "0 0 16 16",
+   "shapes": 2,
+   "fills": [
+    null,
+    "#fff"
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": []
+  },
+  {
+   "id": "sprite-lock_full",
+   "viewBox": "0 0 24 24",
+   "shapes": 1,
+   "fills": [
+    null
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": [
+    "evenodd"
+   ]
+  },
+  {
+   "id": "sprite-mention",
+   "viewBox": "0 0 16 16",
+   "shapes": 2,
+   "fills": [
+    null,
+    "#fff"
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": []
+  },
+  {
+   "id": "sprite-reply_filled",
+   "viewBox": "0 0 16 16",
+   "shapes": 2,
+   "fills": [
+    null,
+    "#fff"
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": []
+  },
+  {
+   "id": "sprite-sad",
+   "viewBox": "0 0 24 24",
+   "shapes": 2,
+   "fills": [
+    null
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": []
+  },
+  {
+   "id": "sprite-tick_filled",
+   "viewBox": "0 0 16 16",
+   "shapes": 2,
+   "fills": [
+    null,
+    "#fff"
+   ],
+   "strokes": [
+    null
+   ],
+   "sw": [],
+   "caps": [],
+   "joins": [],
+   "rules": []
+  }
+ ]
+}

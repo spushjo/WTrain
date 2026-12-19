@@ -1,0 +1,849 @@
+{
+ "url": "/games",
+ "vp": 1024,
+ "theme": "dark",
+ "status": 200,
+ "measuredHeight": 8000,
+ "inv": {
+  "color": {
+   "text rgb(201, 204, 207)": {
+    "n": 104,
+    "ex": [
+     "div.distribution__text",
+     "span.cMWXWUTs",
+     "span.AgauHX5u"
+    ]
+   },
+   "text rgb(255, 255, 255)": {
+    "n": 3,
+    "ex": [
+     "button.button.button--size-l",
+     "button.button.button--size-m",
+     "div.andropov-video-player__time"
+    ]
+   },
+   "text rgb(150, 156, 157)": {
+    "n": 59,
+    "ex": [
+     "span.",
+     "span.HxI9YlyL",
+     "p.sidebar-apps-promo__text"
+    ]
+   },
+   "text rgb(51, 160, 62)": {
+    "n": 1,
+    "ex": [
+     "span.HxI9YlyL"
+    ]
+   },
+   "text rgb(65, 138, 244)": {
+    "n": 11,
+    "ex": [
+     "a.",
+     "button.link-button.link-button--default"
+    ]
+   }
+  },
+  "background": {
+   "rgb(150, 156, 157)": {
+    "n": 4,
+    "ex": [
+     "div.dot-loader__item",
+     "span.sidebar-apps-promo__qr"
+    ]
+   },
+   "rgb(255, 255, 255)": {
+    "n": 3,
+    "ex": [
+     "button.banner-close.banner-close--1",
+     "div.andropov-video-player-slider__bar.andropov-video-player-slider__bar--default"
+    ]
+   },
+   "rgb(38, 40, 43)": {
+    "n": 1,
+    "ex": [
+     "div.header"
+    ]
+   },
+   "rgb(44, 44, 45)": {
+    "n": 1,
+    "ex": [
+     "button.button.button--size-l"
+    ]
+   },
+   "rgb(65, 138, 244)": {
+    "n": 2,
+    "ex": [
+     "button.button.button--size-l",
+     "button.button.button--size-m"
+    ]
+   },
+   "linear-gradient(to right, rgb(51, 160, 62) 0px, rgb(106, 234, 119) 10%, rgb(51, 160, 62) 20%)": {
+    "n": 1,
+    "ex": [
+     "span.HxI9YlyL"
+    ]
+   },
+   "rgb(35, 35, 36)": {
+    "n": 18,
+    "ex": [
+     "a._1jPJHnAB",
+     "div.subsite-card",
+     "div.navbar"
+    ]
+   },
+   "rgb(53, 52, 54)": {
+    "n": 24,
+    "ex": [
+     "div.subsite-cover",
+     "div.subsite-avatar.subsite-card__avatar",
+     "div.skeleton-circle"
+    ]
+   },
+   "rgb(51, 51, 51)": {
+    "n": 45,
+    "ex": [
+     "button.button.button--size-m",
+     "button.button.button--size-s",
+     "div.reaction-item"
+    ]
+   },
+   "rgb(0, 0, 0)": {
+    "n": 1,
+    "ex": [
+     "video."
+    ]
+   },
+   "linear-gradient(0deg, rgba(0, 0, 0, 0.9) 15%, rgba(0, 0, 0, 0))": {
+    "n": 1,
+    "ex": [
+     "div.andropov-video-player__panel"
+    ]
+   },
+   "rgba(255, 255, 255, 0.3)": {
+    "n": 2,
+    "ex": [
+     "div.andropov-video-player-slider__track"
+    ]
+   },
+   "rgba(255, 255, 255, 0.4)": {
+    "n": 1,
+    "ex": [
+     "div.andropov-video-player-slider__bar.andropov-video-player-slider__bar--helper"
+    ]
+   }
+  },
+  "border": {
+   "top 1px solid rgb(35, 35, 36)": {
+    "n": 10,
+    "ex": [
+     "a.author__avatar-sticker"
+    ]
+   },
+   "right 1px solid rgb(35, 35, 36)": {
+    "n": 10,
+    "ex": [
+     "a.author__avatar-sticker"
+    ]
+   },
+   "bottom 1px solid rgb(35, 35, 36)": {
+    "n": 10,
+    "ex": [
+     "a.author__avatar-sticker"
+    ]
+   },
+   "left 1px solid rgb(35, 35, 36)": {
+    "n": 10,
+    "ex": [
+     "a.author__avatar-sticker"
+    ]
+   }
+  },
+  "type": {
+   "Roboto 15px/22px w400 lsnormal": {
+    "n": 40,
+    "ex": [
+     "div.distribution__text",
+     "span.",
+     "p.sidebar-apps-promo__text"
+    ]
+   },
+   "Roboto 17px/17px w500 lsnormal": {
+    "n": 1,
+    "ex": [
+     "button.button.button--size-l"
+    ]
+   },
+   "Roboto 17px/26px w400 lsnormal": {
+    "n": 45,
+    "ex": [
+     "span.cMWXWUTs",
+     "span.AgauHX5u",
+     "p."
+    ]
+   },
+   "Roboto 13px/16px w400 lsnormal": {
+    "n": 2,
+    "ex": [
+     "span.HxI9YlyL"
+    ]
+   },
+   "Roboto 15px/15px w500 lsnormal": {
+    "n": 2,
+    "ex": [
+     "button.button.button--size-m"
+    ]
+   },
+   "Roboto 20px/26px w500 lsnormal": {
+    "n": 11,
+    "ex": [
+     "h1.",
+     "a."
+    ]
+   },
+   "Roboto 15px/22px w500 lsnormal": {
+    "n": 51,
+    "ex": [
+     "span.",
+     "a.author__name",
+     "span._1c6ot4vq"
+    ]
+   },
+   "Roboto 13px/18px w400 lsnormal": {
+    "n": 22,
+    "ex": [
+     "a.content-header__topic",
+     "time.",
+     "p.cookie-consent-banner__text"
+    ]
+   },
+   "Roboto 13px/13px w500 lsnormal": {
+    "n": 2,
+    "ex": [
+     "button.button.button--size-s"
+    ]
+   },
+   "Roboto 13px/18px w500 lsnormal": {
+    "n": 1,
+    "ex": [
+     "div.andropov-video-player__time"
+    ]
+   },
+   "Roboto 17px/26px w700 lsnormal": {
+    "n": 1,
+    "ex": [
+     "b."
+    ]
+   }
+  },
+  "spacing": {
+   "margin 4px": {
+    "n": 18,
+    "ex": [
+     "div.dot-loader__item",
+     "button.MaoZbL6q",
+     "div.subsite-card__name"
+    ]
+   },
+   "margin 70px": {
+    "n": 4,
+    "ex": [
+     "div.header__layout",
+     "div.layout"
+    ]
+   },
+   "padding 10px": {
+    "n": 35,
+    "ex": [
+     "div.header__left",
+     "a.header__logo",
+     "div.RfG81WK4"
+    ]
+   },
+   "padding 34px": {
+    "n": 1,
+    "ex": [
+     "div.header__main"
+    ]
+   },
+   "margin 10px": {
+    "n": 18,
+    "ex": [
+     "div.distribution.header__main-distribution",
+     "img.distribution__image",
+     "div.andropov-media.andropov-media--rounded"
+    ]
+   },
+   "margin 109.984px": {
+    "n": 1,
+    "ex": [
+     "div.distribution.header__main-distribution"
+    ]
+   },
+   "padding 16px": {
+    "n": 8,
+    "ex": [
+     "button.button.button--size-l",
+     "div.RfG81WK4",
+     "div.view"
+    ]
+   },
+   "padding 8px": {
+    "n": 74,
+    "ex": [
+     "div.RfG81WK4",
+     "button.scroll-next-button",
+     "div.andropov-video-player-slider.andropov-video-player__progress-slider"
+    ]
+   },
+   "padding 12px": {
+    "n": 62,
+    "ex": [
+     "a._1jPJHnAB",
+     "button.MaoZbL6q",
+     "button._1jPJHnAB"
+    ]
+   },
+   "margin 12px": {
+    "n": 52,
+    "ex": [
+     "svg.icon.icon--feed",
+     "svg.icon.icon--clock",
+     "svg.icon.icon--my_feed"
+    ]
+   },
+   "padding 6px": {
+    "n": 29,
+    "ex": [
+     "button.MaoZbL6q",
+     "div.content.content--short",
+     "div.content__body"
+    ]
+   },
+   "margin 1px": {
+    "n": 4,
+    "ex": [
+     "span.h6EBfzHf"
+    ]
+   },
+   "margin -2px": {
+    "n": 2,
+    "ex": [
+     "svg.icon.icon--arrow_up_right"
+    ]
+   },
+   "padding 20px": {
+    "n": 142,
+    "ex": [
+     "span.HxI9YlyL",
+     "div.subsite-card__body",
+     "div.navbar"
+    ]
+   },
+   "margin -20px": {
+    "n": 2,
+    "ex": [
+     "span.HxI9YlyL"
+    ]
+   },
+   "margin 28px": {
+    "n": 2,
+    "ex": [
+     "div.sidebar-apps-promo",
+     "p.Mb79zeAm"
+    ]
+   },
+   "margin 14px": {
+    "n": 2,
+    "ex": [
+     "p.sidebar-apps-promo__text",
+     "div.subsite-card__description"
+    ]
+   },
+   "margin -10px": {
+    "n": 1,
+    "ex": [
+     "div.sidebar-apps-promo__stores"
+    ]
+   },
+   "padding 4px": {
+    "n": 21,
+    "ex": [
+     "a.sidebar-apps-promo__store",
+     "button.icon-button",
+     "div.content-repost-label"
+    ]
+   },
+   "margin -32px": {
+    "n": 1,
+    "ex": [
+     "div.subsite-avatar.subsite-card__avatar"
+    ]
+   },
+   "margin 339.328px": {
+    "n": 1,
+    "ex": [
+     "div.subsite-header-controls__inner"
+    ]
+   },
+   "padding 14px": {
+    "n": 13,
+    "ex": [
+     "button.button.button--size-m",
+     "div.content__reactions"
+    ]
+   },
+   "margin -4px": {
+    "n": 10,
+    "ex": [
+     "div.subsite-card__nickname",
+     "a.comments-counter.content-footer__item"
+    ]
+   },
+   "margin 6px": {
+    "n": 13,
+    "ex": [
+     "div.subsite-card__nickname",
+     "a.noshrink",
+     "a.app-source-icon"
+    ]
+   },
+   "margin 522.031px": {
+    "n": 1,
+    "ex": [
+     "div.navbar__right"
+    ]
+   },
+   "padding 2px": {
+    "n": 8,
+    "ex": [
+     "div.content-modified"
+    ]
+   },
+   "margin 342.562px": {
+    "n": 1,
+    "ex": [
+     "div.content-header__actions"
+    ]
+   },
+   "padding 1px": {
+    "n": 6,
+    "ex": [
+     "button.button.button--size-s",
+     "div.andropov-video-player__panel"
+    ]
+   },
+   "margin 5px": {
+    "n": 2,
+    "ex": [
+     "svg.icon.icon--summary"
+    ]
+   },
+   "margin 8px": {
+    "n": 4,
+    "ex": [
+     "svg.icon.icon--summary",
+     "div.andropov-video-player-slider.andropov-video-player__progress-slider",
+     "div.content-repost-label"
+    ]
+   },
+   "padding 35px": {
+    "n": 16,
+    "ex": [
+     "div.block-text",
+     "div.skeleton-content__block",
+     "div.content-repost-label"
+    ]
+   },
+   "margin 20px": {
+    "n": 19,
+    "ex": [
+     "figure.block-wrapper.block-wrapper--media",
+     "div.content__read-more",
+     "div.skeleton-content__block"
+    ]
+   },
+   "margin -8px": {
+    "n": 1,
+    "ex": [
+     "div.andropov-video-player-slider.andropov-video-player__progress-slider"
+    ]
+   },
+   "margin 2px": {
+    "n": 8,
+    "ex": [
+     "svg.icon.icon--chevron_down"
+    ]
+   },
+   "margin 309.547px": {
+    "n": 1,
+    "ex": [
+     "div.content-stats-wrapper.content-footer__stats"
+    ]
+   },
+   "padding 18px": {
+    "n": 4,
+    "ex": [
+     "div.skeleton-content"
+    ]
+   },
+   "margin 22px": {
+    "n": 2,
+    "ex": [
+     "div.skeleton-content__header"
+    ]
+   },
+   "margin 349.375px": {
+    "n": 1,
+    "ex": [
+     "div.content-header__actions"
+    ]
+   },
+   "margin 322.453px": {
+    "n": 6,
+    "ex": [
+     "div.content-stats-wrapper.content-footer__stats"
+    ]
+   },
+   "margin 330.891px": {
+    "n": 1,
+    "ex": [
+     "div.content-stats-wrapper.content-footer__stats"
+    ]
+   },
+   "margin 346.266px": {
+    "n": 1,
+    "ex": [
+     "div.content-stats-wrapper.content-footer__stats"
+    ]
+   },
+   "margin 34.2344px": {
+    "n": 1,
+    "ex": [
+     "button.button.button--size-m"
+    ]
+   }
+  },
+  "gap": {
+   "8px": {
+    "n": 70,
+    "ex": [
+     "div.header__main",
+     "div.header__right",
+     "div.subsite-card__header"
+    ]
+   },
+   "26px": {
+    "n": 1,
+    "ex": [
+     "div.RfG81WK4"
+    ]
+   },
+   "4px": {
+    "n": 132,
+    "ex": [
+     "div.hb8GwPwf",
+     "div._9anicfAq",
+     "button.MaoZbL6q"
+    ]
+   },
+   "6px": {
+    "n": 4,
+    "ex": [
+     "div.sidebar-apps-promo__stores",
+     "div.subsite-card__name"
+    ]
+   },
+   "12px": {
+    "n": 30,
+    "ex": [
+     "div.layout-column",
+     "div.author.author--with-sticker",
+     "div.content-stats-wrapper.content-footer__stats"
+    ]
+   },
+   "16px": {
+    "n": 2,
+    "ex": [
+     "div.tabs"
+    ]
+   },
+   "1px": {
+    "n": 2,
+    "ex": [
+     "div.content-list"
+    ]
+   },
+   "max(10px, min(14.2857% - 37.1429px, 20px))": {
+    "n": 18,
+    "ex": [
+     "div.content-footer"
+    ]
+   },
+   "2px": {
+    "n": 90,
+    "ex": [
+     "button.content-footer-button.content-footer-button--default"
+    ]
+   }
+  },
+  "radius": {
+   "50%": {
+    "n": 62,
+    "ex": [
+     "div.dot-loader__item",
+     "button.banner-close.banner-close--1",
+     "div.andropov-media.andropov-media--rounded"
+    ]
+   },
+   "42px": {
+    "n": 3,
+    "ex": [
+     "button.button.button--size-l"
+    ]
+   },
+   "24px": {
+    "n": 27,
+    "ex": [
+     "a._1jPJHnAB",
+     "button._1jPJHnAB"
+    ]
+   },
+   "28.656px": {
+    "n": 1,
+    "ex": [
+     "div.subsite-card"
+    ]
+   },
+   "34px": {
+    "n": 3,
+    "ex": [
+     "button.button.button--size-m"
+    ]
+   },
+   "28.656px 0px": {
+    "n": 1,
+    "ex": [
+     "div.navbar"
+    ]
+   },
+   "100%": {
+    "n": 46,
+    "ex": [
+     "button.icon-button",
+     "div.content-footer-button__icon"
+    ]
+   },
+   "28px": {
+    "n": 2,
+    "ex": [
+     "button.button.button--size-s"
+    ]
+   },
+   "10px": {
+    "n": 15,
+    "ex": [
+     "div.andropov-media.andropov-media--rounded",
+     "div.andropov-media__thumbnail"
+    ]
+   },
+   "4px": {
+    "n": 36,
+    "ex": [
+     "div.andropov-video-player-slider__track",
+     "div.andropov-video-player-slider__bar.andropov-video-player-slider__bar--helper",
+     "div.andropov-video-player-slider__bar.andropov-video-player-slider__bar--default"
+    ]
+   },
+   "30px": {
+    "n": 82,
+    "ex": [
+     "div.reaction-item",
+     "div.reaction-item__overlay",
+     "div.reaction-item.reaction-item--icon-only"
+    ]
+   },
+   "100px": {
+    "n": 20,
+    "ex": [
+     "div.skeleton-bar"
+    ]
+   },
+   "25px": {
+    "n": 1,
+    "ex": [
+     "div.cookie-consent-banner"
+    ]
+   }
+  },
+  "shadow": {
+   "rgb(248, 248, 248) 0px 0px 0px 1px inset": {
+    "n": 1,
+    "ex": [
+     "button.banner-close.banner-close--1"
+    ]
+   },
+   "rgb(38, 40, 43) 0px -1px 0px 0px": {
+    "n": 1,
+    "ex": [
+     "div.header"
+    ]
+   },
+   "rgba(255, 255, 255, 0.02) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0.14) 0px 1px 3px 0px": {
+    "n": 1,
+    "ex": [
+     "button.button.button--size-l"
+    ]
+   },
+   "rgb(35, 35, 36) 0px 0px 0px 3px": {
+    "n": 1,
+    "ex": [
+     "div.subsite-avatar.subsite-card__avatar"
+    ]
+   },
+   "rgb(53, 52, 54) 0px -1px 0px 0px inset": {
+    "n": 1,
+    "ex": [
+     "div.navbar"
+    ]
+   },
+   "rgba(0, 0, 0, 0) 0px -1px 0px 0px": {
+    "n": 9,
+    "ex": [
+     "div.content.content--short"
+    ]
+   },
+   "rgba(255, 255, 255, 0.07) 0px 0px 25px 0px": {
+    "n": 1,
+    "ex": [
+     "div.cookie-consent-banner"
+    ]
+   }
+  },
+  "opacity": {
+   "0": {
+    "n": 29,
+    "ex": [
+     "span.h6EBfzHf",
+     "span.sPsHQ8tA",
+     "svg.icon.icon--arrow_up_right"
+    ]
+   },
+   "0.8": {
+    "n": 2,
+    "ex": [
+     "div.dot-loader__item"
+    ]
+   },
+   "0.778954": {
+    "n": 1,
+    "ex": [
+     "div.dot-loader__item"
+    ]
+   },
+   "0.908148": {
+    "n": 2,
+    "ex": [
+     "div.skeleton-content__wrapper"
+    ]
+   }
+  },
+  "backdrop": {
+   "blur(20px)": {
+    "n": 1,
+    "ex": [
+     "button.banner-close.banner-close--1"
+    ]
+   }
+  },
+  "transition": {
+   "opacity 0.15s": {
+    "n": 6,
+    "ex": [
+     "span.h6EBfzHf",
+     "svg.icon.icon--arrow_up_right"
+    ]
+   },
+   "opacity 0.25s ease-in-out, filter 0.25s ease-in-out, transform 0.25s ease-in-out": {
+    "n": 8,
+    "ex": [
+     "span.sPsHQ8tA"
+    ]
+   },
+   "opacity 0.2s": {
+    "n": 60,
+    "ex": [
+     "img.",
+     "div.andropov-media__thumbnail",
+     "video."
+    ]
+   },
+   "color 0.15s": {
+    "n": 1,
+    "ex": [
+     "a.tabs__tab--active"
+    ]
+   },
+   "opacity 0.1s ease-in-out": {
+    "n": 32,
+    "ex": [
+     "div.andropov-video-player__overlay",
+     "img."
+    ]
+   },
+   "transform 0.2s": {
+    "n": 9,
+    "ex": [
+     "div.reaction-item__icon"
+    ]
+   }
+  },
+  "zindex": {
+   "1 absolute": {
+    "n": 2,
+    "ex": [
+     "button.banner-close.banner-close--1",
+     "div.andropov-video-player__overlay"
+    ]
+   },
+   "10 sticky": {
+    "n": 1,
+    "ex": [
+     "div.bar"
+    ]
+   },
+   "0 relative": {
+    "n": 1,
+    "ex": [
+     "div.scrollable__viewport"
+    ]
+   },
+   "1 relative": {
+    "n": 56,
+    "ex": [
+     "div.subsite-card",
+     "div.content-list",
+     "div.andropov-video-player.andropov-video-player--with-controls"
+    ]
+   },
+   "4 relative": {
+    "n": 1,
+    "ex": [
+     "div.subsite-card__header"
+    ]
+   },
+   "3 relative": {
+    "n": 1,
+    "ex": [
+     "div.subsite-avatar.subsite-card__avatar"
+    ]
+   },
+   "2 fixed": {
+    "n": 1,
+    "ex": [
+     "div.cookie-consent-banner"
+    ]
+   }
+  }
+ }
+}

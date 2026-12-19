@@ -4,7 +4,7 @@
  "url": "/",
  "width": 1440,
  "theme": "light",
- "measured": "2026-12-19T18:16:05.670Z",
+ "measured": "2026-12-19T18:42:11.394Z",
  "parts": {
   "bar": {
    "selector": ".bar--top",
@@ -12,7 +12,7 @@
    "samples": [
     {
      "cls": "bar bar--top",
-     "text": "Как работает мультибанкинг\nНаписать\nВойти",
+     "text": "Освоить ChatGPT за девять уроков\nНаписать\nВойти",
      "box": {
       "w": 1440,
       "h": 60,
@@ -90,7 +90,7 @@
    "samples": [
     {
      "cls": "header",
-     "text": "Как работает мультибанкинг\nНаписать\nВойти",
+     "text": "Освоить ChatGPT за девять уроков\nНаписать\nВойти",
      "box": {
       "w": 1440,
       "h": 60,
@@ -168,7 +168,7 @@
    "samples": [
     {
      "cls": "header__layout",
-     "text": "Как работает мультибанкинг\nНаписать\nВойти",
+     "text": "Освоить ChatGPT за девять уроков\nНаписать\nВойти",
      "box": {
       "w": 1280,
       "h": 60,
@@ -324,11 +324,11 @@
    "samples": [
     {
      "cls": "distribution__link",
-     "text": "Как работает мультибанкинг",
+     "text": "Освоить ChatGPT за девять уроков",
      "box": {
-      "w": 203.89,
+      "w": 281.75,
       "h": 60,
-      "x": 766.1
+      "x": 688.3
      },
      "display": "flex",
      "position": "static",
@@ -402,11 +402,11 @@
    "samples": [
     {
      "cls": "distribution__text",
-     "text": "Как работает мультибанкинг",
+     "text": "Освоить ChatGPT за девять уроков",
      "box": {
-      "w": 203.89,
+      "w": 247.75,
       "h": 22,
-      "x": 766.1
+      "x": 722.3
      },
      "display": "block",
      "position": "static",
@@ -1199,6 +1199,7 @@
      }
     ]
    },
+   "pointerHits": true,
    "hover": {
     "diff": [
      {
@@ -1343,6 +1344,7 @@
      }
     ]
    },
+   "pointerHits": true,
    "hover": {
     "diff": [
      {
@@ -1428,6 +1430,7 @@
      }
     ]
    },
+   "pointerHits": true,
    "hover": {
     "diff": [
      {
@@ -1459,7 +1462,7 @@
    "selector": ".distribution__link",
    "default": {
     "el": "a.distribution__link",
-    "w": 203.9,
+    "w": 281.8,
     "h": 60,
     "color": "rgb(0, 0, 0)",
     "backgroundColor": "rgba(0, 0, 0, 0)",
@@ -1483,13 +1486,42 @@
     "scale": "none",
     "borderTopLeftRadius": "0px",
     "paddingLeft": "0px",
-    "width": "203.891px",
+    "width": "281.75px",
     "height": "60px"
    },
    "defaultChildren": [
     {
+     "el": "img.distribution__image",
+     "w": 24,
+     "h": 24,
+     "color": "rgb(0, 0, 0)",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "backgroundImage": "none",
+     "borderTopColor": "rgb(0, 0, 0)",
+     "borderBottomColor": "rgb(0, 0, 0)",
+     "borderTopWidth": "0px",
+     "boxShadow": "none",
+     "opacity": "1",
+     "transform": "none",
+     "outlineStyle": "none",
+     "outlineColor": "rgb(0, 0, 0)",
+     "outlineWidth": "3px",
+     "outlineOffset": "0px",
+     "textDecorationLine": "none",
+     "textDecorationColor": "rgb(0, 0, 0)",
+     "fill": "rgb(0, 0, 0)",
+     "stroke": "none",
+     "filter": "none",
+     "backdropFilter": "none",
+     "scale": "none",
+     "borderTopLeftRadius": "0px",
+     "paddingLeft": "0px",
+     "width": "24px",
+     "height": "24px"
+    },
+    {
      "el": "div.distribution__text",
-     "w": 203.9,
+     "w": 247.8,
      "h": 22,
      "color": "rgb(0, 0, 0)",
      "backgroundColor": "rgba(0, 0, 0, 0)",
@@ -1513,7 +1545,7 @@
      "scale": "none",
      "borderTopLeftRadius": "0px",
      "paddingLeft": "0px",
-     "width": "203.891px",
+     "width": "247.75px",
      "height": "22px"
     }
    ],
@@ -1547,6 +1579,7 @@
      }
     ]
    },
+   "pointerHits": true,
    "hover": {
     "diff": [
      {

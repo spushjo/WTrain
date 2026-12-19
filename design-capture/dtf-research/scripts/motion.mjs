@@ -22,8 +22,10 @@ export const MOTION = {
   'show-more-post': { url: '/', action: async (p) => { const b = await p.$('.content__read-more .link-button'); await b.scrollIntoViewIfNeeded(); await sleep(400); await b.click(); await sleep(2500); } },
   'show-more-headlines': { url: '/', action: async (p) => { await sleep(300); await p.click('.news-widget__show-more'); await sleep(2500); } },
   'nav-group-collapse': { url: '/', action: async (p) => { const h = p.locator('.aside--left button.MaoZbL6q').first(); await h.click(); await sleep(1200); await h.click(); await sleep(1200); } },
-  'dropdown-open-close': { url: '/', action: async (p) => { await p.click('.feed-sorting .dropdown__label'); await sleep(1200); await p.keyboard.press('Escape'); await sleep(1000); } },
-  'signin-modal-open-close': { url: '/', action: async (p) => { await p.click('.header__right .button--type-primary'); await sleep(1500); await p.keyboard.press('Escape'); await sleep(1200); } },
+  'dropdown-open-close': { url: '/', action: async (p, rec) => { await p.click('.feed-sorting .dropdown__label'); await sleep(1200); await p.keyboard.press('Escape'); await sleep(700);
+    rec.escapeClosed = !(await p.locator('.popover').first().isVisible().catch(() => false)); if (!rec.escapeClosed) { await p.mouse.click(1300, 700); await sleep(1000); rec.closedBy = 'click outside'; } } },
+  'signin-modal-open-close': { url: '/', action: async (p, rec) => { await p.click('.header__right .button--type-primary'); await sleep(1500); await p.keyboard.press('Escape'); await sleep(700);
+    rec.escapeClosed = !(await p.locator('.modal-window').first().isVisible().catch(() => false)); if (!rec.escapeClosed) { await p.click('.modal-window__close'); await sleep(1200); rec.closedBy = 'close button'; } } },
   'search-open': { url: '/', action: async (p) => { await p.click('.quick-search-button'); await sleep(700); await p.keyboard.type('Elden Ring', { delay: 70 }); await sleep(2200); await p.keyboard.press('Escape'); await sleep(900); } },
   'image-lightbox': { url: '/', action: async (p) => { const i = await p.$('.content--short .andropov-image--zoom'); await i.scrollIntoViewIfNeeded(); await sleep(300); await i.click(); await sleep(1800); await p.keyboard.press('Escape'); await sleep(1300); } },
   'header-scroll': { url: '/', width: 390, action: async (p) => { await wheel(p, 900, 12, 70); await sleep(900); await wheel(p, -400, 8, 70); await sleep(900); await wheel(p, 600, 8, 70); await sleep(700); } },
@@ -50,8 +52,10 @@ for (const key of only) {
     cdp.on('Page.screencastFrame', async (f) => { const ts = f.metadata.timestamp; if (t0 === null) t0 = ts; const name = `f${String(n++).padStart(4, '0')}.jpg`; fs.writeFileSync(path.join(dir, name), Buffer.from(f.data, 'base64')); rec.frames.push({ name, t: +(ts - t0).toFixed(4) }); await cdp.send('Page.screencastFrameAck', { sessionId: f.sessionId }).catch(() => {}); });
     await cdp.send('Page.startScreencast', { format: 'jpeg', quality: 85, maxWidth: width, maxHeight: 2000, everyNthFrame: 1 });
     let sampling = true; const start = Date.now();
-    const sampler = (async () => { const seen = new Set(); while (sampling) { for (const a of await anims(page).catch(() => [])) { const k = a.type + a.name + a.target + a.duration; if (!seen.has(k)) { seen.add(k); rec.samples.push({ atMs: Date.now() - start, ...a }); } } await sleep(40); } })();
-    await sleep(400); await m.action(page); await sleep(300);
+    rec.track = [];
+    const track = () => page.evaluate(() => ({ y: Math.round(scrollY), els: ['.header', '.tabbar', '.content-footer--floating', '.feed-sorting'].map((sel) => { const e = document.querySelector(sel); if (!e) return null; const r = e.getBoundingClientRect(); const cs = getComputedStyle(e); return [sel, Math.round(r.top), cs.transform === 'none' ? '' : cs.transform, +(+cs.opacity).toFixed(2)]; }).filter(Boolean) }));
+    const sampler = (async () => { const seen = new Set(); while (sampling) { const tr = await track().catch(() => null); if (tr) rec.track.push({ atMs: Date.now() - start, ...tr }); for (const a of await anims(page).catch(() => [])) { const k = a.type + a.name + a.target + a.duration; if (!seen.has(k)) { seen.add(k); rec.samples.push({ atMs: Date.now() - start, ...a }); } } await sleep(40); } })();
+    await sleep(400); await m.action(page, rec); await sleep(300);
     sampling = false; await sampler; await cdp.send('Page.stopScreencast');
     rec.durationS = (Date.now() - start) / 1000;
   } catch (e) { rec.error = e.message.split('\n')[0]; console.log('ERR', key, rec.error); }

@@ -4,7 +4,7 @@
  "url": "/",
  "width": 1440,
  "theme": "light",
- "measured": "2026-12-19T18:21:10.649Z",
+ "measured": "2026-12-19T18:36:53.660Z",
  "parts": {
   "card": {
    "selector": ".content--short",
@@ -896,7 +896,7 @@
   },
   "avatarSticker": {
    "selector": ".author__avatar-sticker",
-   "found": 8,
+   "found": 7,
    "samples": [
     {
      "cls": "author__avatar-sticker",
@@ -909,7 +909,7 @@
      "display": "block",
      "position": "absolute",
      "top": "20px",
-     "bottom": "9147.27px",
+     "bottom": "9097.27px",
      "zIndex": "auto",
      "boxSizing": "border-box",
      "paddingTop": "0px",
@@ -981,7 +981,7 @@
      "display": "block",
      "position": "absolute",
      "top": "1872.69px",
-     "bottom": "7294.58px",
+     "bottom": "7244.58px",
      "zIndex": "auto",
      "boxSizing": "border-box",
      "paddingTop": "0px",
@@ -1053,7 +1053,7 @@
      "display": "block",
      "position": "absolute",
      "top": "2590.69px",
-     "bottom": "6576.58px",
+     "bottom": "6526.58px",
      "zIndex": "auto",
      "boxSizing": "border-box",
      "paddingTop": "0px",
@@ -1562,7 +1562,7 @@
   },
   "topic": {
    "selector": ".content-header__topic",
-   "found": 8,
+   "found": 7,
    "samples": [
     {
      "cls": "content-header__topic",
@@ -3936,7 +3936,7 @@
    "samples": [
     {
      "cls": "reactions-row",
-     "text": "1\n3\n5\n2\n0\n6\n2\n2\n1\n1\n1\n1",
+     "text": "1\n4\n2\n2\n0\n6\n3\n2\n1\n1\n1\n1",
      "box": {
       "w": 600,
       "h": 30,
@@ -4008,7 +4008,7 @@
     },
     {
      "cls": "reactions-row",
-     "text": "1\n4\n5\n6\n9\n8\n6\n6\n1\n1\n1\n1\n1\n1\n1",
+     "text": "1\n4\n9\n7\n7\n8\n6\n5\n1\n1\n1\n1\n1\n1\n1",
      "box": {
       "w": 600,
       "h": 30,
@@ -4080,7 +4080,7 @@
     },
     {
      "cls": "reactions-row",
-     "text": "1\n1\n0\n2\n1\n1\n8\n5\n4\n1\n1\n1\n1\n1\n1\n1\n1",
+     "text": "1\n1\n8\n2\n1\n1\n9\n5\n4\n1\n1\n1\n1\n1\n1\n1\n1",
      "box": {
       "w": 600,
       "h": 30,
@@ -4154,11 +4154,11 @@
   },
   "reaction": {
    "selector": ".content--short .reaction-item:not(.reaction-item--icon-only)",
-   "found": 124,
+   "found": 122,
    "samples": [
     {
      "cls": "reaction-item",
-     "text": "1\n3\n5",
+     "text": "1\n4\n2",
      "box": {
       "w": 65.59,
       "h": 30,
@@ -4602,7 +4602,7 @@
    "samples": [
     {
      "cls": "content-footer",
-     "text": "117\n139\n37K",
+     "text": "124\n148\n39K",
      "box": {
       "w": 640,
       "h": 54,
@@ -4674,7 +4674,7 @@
     },
     {
      "cls": "content-footer",
-     "text": "145\n11\n20K",
+     "text": "153\n13\n21K",
      "box": {
       "w": 640,
       "h": 54,
@@ -4746,7 +4746,7 @@
     },
     {
      "cls": "content-footer",
-     "text": "136\n24\n23K",
+     "text": "150\n25\n25K",
      "box": {
       "w": 640,
       "h": 54,
@@ -4824,7 +4824,7 @@
    "samples": [
     {
      "cls": "content-footer-button content-footer-button--default",
-     "text": "117",
+     "text": "124",
      "box": {
       "w": 55.3,
       "h": 28,
@@ -4896,7 +4896,7 @@
     },
     {
      "cls": "content-footer-button content-footer-button--default content-footer__item",
-     "text": "139",
+     "text": "148",
      "box": {
       "w": 55.3,
       "h": 28,
@@ -5046,7 +5046,7 @@
    "samples": [
     {
      "cls": "content-footer-button__label",
-     "text": "117",
+     "text": "124",
      "box": {
       "w": 25.3,
       "h": 22,
@@ -5118,7 +5118,7 @@
     },
     {
      "cls": "content-footer-button__label",
-     "text": "139",
+     "text": "148",
      "box": {
       "w": 25.3,
       "h": 22,
@@ -5190,7 +5190,7 @@
     },
     {
      "cls": "content-footer-button__label",
-     "text": "37K",
+     "text": "39K",
      "box": {
       "w": 26.28,
       "h": 22,
@@ -5268,7 +5268,7 @@
    "samples": [
     {
      "cls": "content-footer-button content-footer-button--default content-stats-item",
-     "text": "37K",
+     "text": "39K",
      "box": {
       "w": 56.28,
       "h": 28,
@@ -5340,7 +5340,7 @@
     },
     {
      "cls": "content-footer-button content-footer-button--default content-stats-item",
-     "text": "20K",
+     "text": "21K",
      "box": {
       "w": 56.28,
       "h": 28,
@@ -5412,7 +5412,7 @@
     },
     {
      "cls": "content-footer-button content-footer-button--default content-stats-item",
-     "text": "23K",
+     "text": "25K",
      "box": {
       "w": 56.28,
       "h": 28,
@@ -5486,7 +5486,7 @@
   },
   "pinnedComment": {
    "selector": ".content-comment",
-   "found": 7,
+   "found": 6,
    "samples": [
     {
      "cls": "content-comment",
@@ -5708,7 +5708,7 @@
   },
   "pinnedCommentText": {
    "selector": ".content-comment__text",
-   "found": 7,
+   "found": 6,
    "samples": [
     {
      "cls": "content-comment__text",
@@ -6008,7 +6008,7 @@
   },
   "editorialIcon": {
    "selector": ".content-title__editorial-icon",
-   "found": 3,
+   "found": 2,
    "samples": [
     {
      "cls": "content-title__editorial-icon",
@@ -6089,78 +6089,6 @@
       "w": 22,
       "h": 22,
       "x": 601.6
-     },
-     "display": "inline-block",
-     "position": "relative",
-     "top": "0px",
-     "bottom": "0px",
-     "zIndex": "1",
-     "boxSizing": "border-box",
-     "paddingTop": "0px",
-     "paddingRight": "0px",
-     "paddingBottom": "0px",
-     "paddingLeft": "0px",
-     "marginTop": "-4px",
-     "marginRight": "0px",
-     "marginBottom": "0px",
-     "marginLeft": "0px",
-     "gap": "normal",
-     "rowGap": "normal",
-     "columnGap": "normal",
-     "borderTopWidth": "0px",
-     "borderTopStyle": "none",
-     "borderTopColor": "rgb(23, 147, 230)",
-     "borderBottomWidth": "0px",
-     "borderBottomColor": "rgb(23, 147, 230)",
-     "borderLeftWidth": "0px",
-     "borderRightWidth": "0px",
-     "borderTopLeftRadius": "0px",
-     "borderTopRightRadius": "0px",
-     "borderBottomRightRadius": "0px",
-     "borderBottomLeftRadius": "0px",
-     "backgroundColor": "rgba(0, 0, 0, 0)",
-     "backgroundImage": "none",
-     "color": "rgb(23, 147, 230)",
-     "fontFamily": "Roboto, system-ui, -apple-system, \"Segoe UI\", Roboto, Ubuntu, Cantarell, \"Noto Sans\", sans-serif",
-     "fontSize": "20px",
-     "fontWeight": "500",
-     "lineHeight": "26px",
-     "letterSpacing": "normal",
-     "textTransform": "none",
-     "fontFeatureSettings": "normal",
-     "fontVariantNumeric": "normal",
-     "boxShadow": "none",
-     "opacity": "1",
-     "backdropFilter": "none",
-     "transition": "all",
-     "transform": "none",
-     "cursor": "pointer",
-     "outlineColor": "rgb(23, 147, 230)",
-     "outlineStyle": "none",
-     "outlineWidth": "3px",
-     "outlineOffset": "0px",
-     "maxWidth": "none",
-     "gridTemplateColumns": "none",
-     "flexDirection": "row",
-     "justifyContent": "normal",
-     "alignItems": "normal",
-     "textDecorationLine": "none",
-     "textDecorationColor": "rgb(23, 147, 230)",
-     "textUnderlineOffset": "auto",
-     "textDecorationThickness": "auto",
-     "fill": "rgb(0, 0, 0)",
-     "stroke": "none",
-     "strokeWidth": "1px",
-     "strokeLinecap": "butt",
-     "strokeLinejoin": "miter"
-    },
-    {
-     "cls": "content-title__editorial-icon",
-     "text": "",
-     "box": {
-      "w": 22,
-      "h": 22,
-      "x": 647.5
      },
      "display": "inline-block",
      "position": "relative",
@@ -6495,6 +6423,7 @@
      "height": "20px"
     }
    ],
+   "pointerHits": true,
    "hover": {
     "diff": []
    }
@@ -6561,6 +6490,7 @@
      }
     ]
    },
+   "pointerHits": true,
    "hover": {
     "diff": []
    },
@@ -6685,6 +6615,7 @@
      }
     ]
    },
+   "pointerHits": true,
    "hover": {
     "diff": [
      {
@@ -6744,6 +6675,7 @@
     "height": "22px"
    },
    "defaultChildren": [],
+   "pointerHits": true,
    "hover": {
     "diff": [
      {
@@ -6905,6 +6837,7 @@
      }
     ]
    },
+   "pointerHits": true,
    "hover": {
     "diff": [
      {
@@ -7205,6 +7138,7 @@
    "focus-visible": {
     "diff": []
    },
+   "pointerHits": true,
    "hover": {
     "diff": [
      {
@@ -7389,6 +7323,7 @@
    "focus-visible": {
     "diff": []
    },
+   "pointerHits": true,
    "hover": {
     "diff": [
      {
@@ -7591,6 +7526,7 @@
      }
     ]
    },
+   "pointerHits": true,
    "hover": {
     "diff": [
      {
@@ -8012,6 +7948,7 @@
      "inset": "auto auto auto auto"
     }
    ],
+   "pointerHits": true,
    "hover": {
     "diff": []
    }
@@ -8223,6 +8160,7 @@
      "height": "38px"
     }
    ],
+   "pointerHits": true,
    "hover": {
     "diff": []
    },

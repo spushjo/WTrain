@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T18:23:49.338Z",
+ "updated": "2026-12-19T18:46:25.485Z",
  "legend": "status: todo | done | blocked (blocked needs a note with the reason)",
  "pages": [
   {
@@ -55,64 +55,64 @@
    "page": "home-popular",
    "viewport": 1024,
    "theme": "light",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "HTTP 200; full page 1024x8000 of 18515"
   },
   {
    "id": "page:home-popular:1024:dark",
    "page": "home-popular",
    "viewport": 1024,
    "theme": "dark",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "HTTP 200; full page 1024x8000 of 18517"
   },
   {
    "id": "page:home-popular:768:light",
    "page": "home-popular",
    "viewport": 768,
    "theme": "light",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "HTTP 200; full page 768x8000 of 18631"
   },
   {
    "id": "page:home-popular:768:dark",
    "page": "home-popular",
    "viewport": 768,
    "theme": "dark",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "HTTP 200; full page 768x8000 of 18631"
   },
   {
    "id": "page:home-popular:390:light",
    "page": "home-popular",
    "viewport": 390,
    "theme": "light",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "HTTP 200; full page 390x6752 of 17534"
   },
   {
    "id": "page:home-popular:390:dark",
    "page": "home-popular",
    "viewport": 390,
    "theme": "dark",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "HTTP 200; full page 390x6752 of 17534"
   },
   {
    "id": "page:home-popular:360:light",
    "page": "home-popular",
    "viewport": 360,
    "theme": "light",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "HTTP 200; full page 360x6752 of 17518"
   },
   {
    "id": "page:home-popular:360:dark",
    "page": "home-popular",
    "viewport": 360,
    "theme": "dark",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "HTTP 200; full page 360x6752 of 17518"
   },
   {
    "id": "page:new:1920:light",
@@ -167,64 +167,64 @@
    "page": "new",
    "viewport": 1024,
    "theme": "light",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "HTTP 200; full page 1024x8000 of 15442"
   },
   {
    "id": "page:new:1024:dark",
    "page": "new",
    "viewport": 1024,
    "theme": "dark",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "HTTP 200; full page 1024x8000 of 15442"
   },
   {
    "id": "page:new:768:light",
    "page": "new",
    "viewport": 768,
    "theme": "light",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "HTTP 200; full page 768x8000 of 15556"
   },
   {
    "id": "page:new:768:dark",
    "page": "new",
    "viewport": 768,
    "theme": "dark",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "HTTP 200; full page 768x8000 of 15556"
   },
   {
    "id": "page:new:390:light",
    "page": "new",
    "viewport": 390,
    "theme": "light",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "HTTP 200; full page 390x6752 of 14777"
   },
   {
    "id": "page:new:390:dark",
    "page": "new",
    "viewport": 390,
    "theme": "dark",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "HTTP 200; full page 390x6752 of 14952"
   },
   {
    "id": "page:new:360:light",
    "page": "new",
    "viewport": 360,
    "theme": "light",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "HTTP 200; full page 360x6752 of 14798"
   },
   {
    "id": "page:new:360:dark",
    "page": "new",
    "viewport": 360,
    "theme": "dark",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "HTTP 200; full page 360x6752 of 7554"
   },
   {
    "id": "page:longread:1920:light",
@@ -279,64 +279,64 @@
    "page": "longread",
    "viewport": 1024,
    "theme": "light",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "HTTP 200; full page 1024x8000 of 57321"
   },
   {
    "id": "page:longread:1024:dark",
    "page": "longread",
    "viewport": 1024,
    "theme": "dark",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "HTTP 200; full page 1024x8000 of 57321"
   },
   {
    "id": "page:longread:768:light",
    "page": "longread",
    "viewport": 768,
    "theme": "light",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "HTTP 200; full page 768x8000 of 57413"
   },
   {
    "id": "page:longread:768:dark",
    "page": "longread",
    "viewport": 768,
    "theme": "dark",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "HTTP 200; full page 768x8000 of 57413"
   },
   {
    "id": "page:longread:390:light",
    "page": "longread",
    "viewport": 390,
    "theme": "light",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "HTTP 200; full page 390x6752 of 63306"
   },
   {
    "id": "page:longread:390:dark",
    "page": "longread",
    "viewport": 390,
    "theme": "dark",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "HTTP 200; full page 390x6752 of 63306"
   },
   {
    "id": "page:longread:360:light",
    "page": "longread",
    "viewport": 360,
    "theme": "light",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "HTTP 200; full page 360x6752 of 65606"
   },
   {
    "id": "page:longread:360:dark",
    "page": "longread",
    "viewport": 360,
    "theme": "dark",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "HTTP 200; full page 360x6752 of 65606"
   },
   {
    "id": "page:news:1920:light",
@@ -391,64 +391,64 @@
    "page": "news",
    "viewport": 1024,
    "theme": "light",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "HTTP 200; full page 1024x8000 of 13466"
   },
   {
    "id": "page:news:1024:dark",
    "page": "news",
    "viewport": 1024,
    "theme": "dark",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "HTTP 200; full page 1024x8000 of 13066"
   },
   {
    "id": "page:news:768:light",
    "page": "news",
    "viewport": 768,
    "theme": "light",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "HTTP 200; full page 768x8000 of 13237"
   },
   {
    "id": "page:news:768:dark",
    "page": "news",
    "viewport": 768,
    "theme": "dark",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "HTTP 200; full page 768x8000 of 13558"
   },
   {
    "id": "page:news:390:light",
    "page": "news",
    "viewport": 390,
    "theme": "light",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "HTTP 200; full page 390x6752 of 14049"
   },
   {
    "id": "page:news:390:dark",
    "page": "news",
    "viewport": 390,
    "theme": "dark",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "HTTP 200; full page 390x6752 of 14049"
   },
   {
    "id": "page:news:360:light",
    "page": "news",
    "viewport": 360,
    "theme": "light",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "HTTP 200; full page 360x6752 of 14264"
   },
   {
    "id": "page:news:360:dark",
    "page": "news",
    "viewport": 360,
    "theme": "dark",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "HTTP 200; full page 360x6752 of 14264"
   },
   {
    "id": "page:comments-expanded:1920:light",
@@ -495,72 +495,72 @@
    "page": "comments-expanded",
    "viewport": 1280,
    "theme": "dark",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "HTTP 200; full page 1280x8000 from y=12366 of 27952; expanders left 0"
   },
   {
    "id": "page:comments-expanded:1024:light",
    "page": "comments-expanded",
    "viewport": 1024,
    "theme": "light",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "HTTP 200; full page 1024x8000 from y=12366 of 28673; expanders left 0"
   },
   {
    "id": "page:comments-expanded:1024:dark",
    "page": "comments-expanded",
    "viewport": 1024,
    "theme": "dark",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "HTTP 200; full page 1024x8000 from y=12366 of 28673; expanders left 0"
   },
   {
    "id": "page:comments-expanded:768:light",
    "page": "comments-expanded",
    "viewport": 768,
    "theme": "light",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "HTTP 200; full page 768x8000 from y=12408 of 28765; expanders left 0"
   },
   {
    "id": "page:comments-expanded:768:dark",
    "page": "comments-expanded",
    "viewport": 768,
    "theme": "dark",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "HTTP 200; full page 768x8000 from y=12408 of 28765; expanders left 0"
   },
   {
    "id": "page:comments-expanded:390:light",
    "page": "comments-expanded",
    "viewport": 390,
    "theme": "light",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "HTTP 200; full page 390x6752 from y=13848 of 29814; expanders left 0"
   },
   {
    "id": "page:comments-expanded:390:dark",
    "page": "comments-expanded",
    "viewport": 390,
    "theme": "dark",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "HTTP 200; full page 390x3320 from y=11657 of 14977; expanders left 0"
   },
   {
    "id": "page:comments-expanded:360:light",
    "page": "comments-expanded",
    "viewport": 360,
    "theme": "light",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "HTTP 200; full page 360x6752 from y=14461 of 30403; expanders left 0"
   },
   {
    "id": "page:comments-expanded:360:dark",
    "page": "comments-expanded",
    "viewport": 360,
    "theme": "dark",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "HTTP 200; full page 360x6752 from y=14461 of 30403; expanders left 0"
   },
   {
    "id": "page:topic-games:1920:light",
@@ -607,72 +607,72 @@
    "page": "topic-games",
    "viewport": 1280,
    "theme": "dark",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "HTTP 200; full page 1280x8000 of 18239"
   },
   {
    "id": "page:topic-games:1024:light",
    "page": "topic-games",
    "viewport": 1024,
    "theme": "light",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "HTTP 200; full page 1024x8000 of 18239"
   },
   {
    "id": "page:topic-games:1024:dark",
    "page": "topic-games",
    "viewport": 1024,
    "theme": "dark",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "HTTP 200; full page 1024x8000 of 18239"
   },
   {
    "id": "page:topic-games:768:light",
    "page": "topic-games",
    "viewport": 768,
    "theme": "light",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "HTTP 200; full page 768x8000 of 18331"
   },
   {
    "id": "page:topic-games:768:dark",
    "page": "topic-games",
    "viewport": 768,
    "theme": "dark",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "HTTP 200; full page 768x8000 of 18331"
   },
   {
    "id": "page:topic-games:390:light",
    "page": "topic-games",
    "viewport": 390,
    "theme": "light",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "HTTP 200; full page 390x6752 of 9334"
   },
   {
    "id": "page:topic-games:390:dark",
    "page": "topic-games",
    "viewport": 390,
    "theme": "dark",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "HTTP 200; full page 390x6752 of 9334"
   },
   {
    "id": "page:topic-games:360:light",
    "page": "topic-games",
    "viewport": 360,
    "theme": "light",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "HTTP 200; full page 360x6752 of 9409"
   },
   {
    "id": "page:topic-games:360:dark",
    "page": "topic-games",
    "viewport": 360,
    "theme": "dark",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "HTTP 200; full page 360x6752 of 9409"
   },
   {
    "id": "page:profile:1920:light",
@@ -719,72 +719,72 @@
    "page": "profile",
    "viewport": 1280,
    "theme": "dark",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "HTTP 200; full page 1280x8000 of 16892"
   },
   {
    "id": "page:profile:1024:light",
    "page": "profile",
    "viewport": 1024,
    "theme": "light",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "HTTP 200; full page 1024x8000 of 16892"
   },
   {
    "id": "page:profile:1024:dark",
    "page": "profile",
    "viewport": 1024,
    "theme": "dark",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "HTTP 200; full page 1024x8000 of 16892"
   },
   {
    "id": "page:profile:768:light",
    "page": "profile",
    "viewport": 768,
    "theme": "light",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "HTTP 200; full page 768x8000 of 16984"
   },
   {
    "id": "page:profile:768:dark",
    "page": "profile",
    "viewport": 768,
    "theme": "dark",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "HTTP 200; full page 768x8000 of 16984"
   },
   {
    "id": "page:profile:390:light",
    "page": "profile",
    "viewport": 390,
    "theme": "light",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "HTTP 200; full page 390x6752 of 15597"
   },
   {
    "id": "page:profile:390:dark",
    "page": "profile",
    "viewport": 390,
    "theme": "dark",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "HTTP 200; full page 390x6752 of 15597"
   },
   {
    "id": "page:profile:360:light",
    "page": "profile",
    "viewport": 360,
    "theme": "light",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "HTTP 200; full page 360x6752 of 15323"
   },
   {
    "id": "page:profile:360:dark",
    "page": "profile",
    "viewport": 360,
    "theme": "dark",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "HTTP 200; full page 360x6752 of 15323"
   },
   {
    "id": "page:discovery:1920:light",
@@ -831,72 +831,72 @@
    "page": "discovery",
    "viewport": 1280,
    "theme": "dark",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "HTTP 200; full page 1280x8000 of 10240"
   },
   {
    "id": "page:discovery:1024:light",
    "page": "discovery",
    "viewport": 1024,
    "theme": "light",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "HTTP 200; full page 1024x8000 of 10240"
   },
   {
    "id": "page:discovery:1024:dark",
    "page": "discovery",
    "viewport": 1024,
    "theme": "dark",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "HTTP 200; full page 1024x8000 of 19108"
   },
   {
    "id": "page:discovery:768:light",
    "page": "discovery",
    "viewport": 768,
    "theme": "light",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "HTTP 200; full page 768x8000 of 10282"
   },
   {
    "id": "page:discovery:768:dark",
    "page": "discovery",
    "viewport": 768,
    "theme": "dark",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "HTTP 200; full page 768x8000 of 10282"
   },
   {
    "id": "page:discovery:390:light",
    "page": "discovery",
    "viewport": 390,
    "theme": "light",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "HTTP 200; full page 390x6752 of 9459"
   },
   {
    "id": "page:discovery:390:dark",
    "page": "discovery",
    "viewport": 390,
    "theme": "dark",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "HTTP 200; full page 390x6752 of 9509"
   },
   {
    "id": "page:discovery:360:light",
    "page": "discovery",
    "viewport": 360,
    "theme": "light",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "HTTP 200; full page 360x6752 of 9475"
   },
   {
    "id": "page:discovery:360:dark",
    "page": "discovery",
    "viewport": 360,
    "theme": "dark",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "HTTP 200; full page 360x6752 of 9475"
   },
   {
    "id": "page:settings-appearance:1920:light",
@@ -943,72 +943,72 @@
    "page": "settings-appearance",
    "viewport": 1280,
    "theme": "dark",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "HTTP 200; full page 1280x1000 of 1000"
   },
   {
    "id": "page:settings-appearance:1024:light",
    "page": "settings-appearance",
    "viewport": 1024,
    "theme": "light",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "HTTP 200; full page 1024x1000 of 1000"
   },
   {
    "id": "page:settings-appearance:1024:dark",
    "page": "settings-appearance",
    "viewport": 1024,
    "theme": "dark",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "HTTP 200; full page 1024x1000 of 1000"
   },
   {
    "id": "page:settings-appearance:768:light",
    "page": "settings-appearance",
    "viewport": 768,
    "theme": "light",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "HTTP 200; full page 768x1000 of 1000"
   },
   {
    "id": "page:settings-appearance:768:dark",
    "page": "settings-appearance",
    "viewport": 768,
    "theme": "dark",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "HTTP 200; full page 768x1000 of 1000"
   },
   {
    "id": "page:settings-appearance:390:light",
    "page": "settings-appearance",
    "viewport": 390,
    "theme": "light",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "HTTP 200; full page 390x939 of 939"
   },
   {
    "id": "page:settings-appearance:390:dark",
    "page": "settings-appearance",
    "viewport": 390,
    "theme": "dark",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "HTTP 200; full page 390x939 of 939"
   },
   {
    "id": "page:settings-appearance:360:light",
    "page": "settings-appearance",
    "viewport": 360,
    "theme": "light",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "HTTP 200; full page 360x939 of 939"
   },
   {
    "id": "page:settings-appearance:360:dark",
    "page": "settings-appearance",
    "viewport": 360,
    "theme": "dark",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "HTTP 200; full page 360x939 of 939"
   },
   {
    "id": "page:search:1920:light",
@@ -1055,72 +1055,72 @@
    "page": "search",
    "viewport": 1280,
    "theme": "dark",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "HTTP 200; viewport 1280x1000 of 9649"
   },
   {
    "id": "page:search:1024:light",
    "page": "search",
    "viewport": 1024,
    "theme": "light",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "HTTP 200; viewport 1024x1000 of 9649"
   },
   {
    "id": "page:search:1024:dark",
    "page": "search",
    "viewport": 1024,
    "theme": "dark",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "HTTP 200; viewport 1024x1000 of 9604"
   },
   {
    "id": "page:search:768:light",
    "page": "search",
    "viewport": 768,
    "theme": "light",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "HTTP 200; viewport 768x1000 of 7522"
   },
   {
    "id": "page:search:768:dark",
    "page": "search",
    "viewport": 768,
    "theme": "dark",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "HTTP 200; viewport 768x1000 of 7522"
   },
   {
    "id": "page:search:390:light",
    "page": "search",
    "viewport": 390,
    "theme": "light",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "HTTP 200; viewport 390x844 of 6791"
   },
   {
    "id": "page:search:390:dark",
    "page": "search",
    "viewport": 390,
    "theme": "dark",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "HTTP 200; viewport 390x844 of 844"
   },
   {
    "id": "page:search:360:light",
    "page": "search",
    "viewport": 360,
    "theme": "light",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "HTTP 200; viewport 360x844 of 6722"
   },
   {
    "id": "page:search:360:dark",
    "page": "search",
    "viewport": 360,
    "theme": "dark",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "HTTP 200; viewport 360x844 of 6722"
   },
   {
    "id": "page:signin-modal:1920:light",
@@ -1167,72 +1167,72 @@
    "page": "signin-modal",
    "viewport": 1280,
    "theme": "dark",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "HTTP 200; viewport 1280x1000 of 9649"
   },
   {
    "id": "page:signin-modal:1024:light",
    "page": "signin-modal",
    "viewport": 1024,
    "theme": "light",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "HTTP 200; viewport 1024x1000 of 9649"
   },
   {
    "id": "page:signin-modal:1024:dark",
    "page": "signin-modal",
    "viewport": 1024,
    "theme": "dark",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "HTTP 200; viewport 1024x1000 of 9599"
   },
   {
    "id": "page:signin-modal:768:light",
    "page": "signin-modal",
    "viewport": 768,
    "theme": "light",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "HTTP 200; viewport 768x1000 of 1162"
   },
   {
    "id": "page:signin-modal:768:dark",
    "page": "signin-modal",
    "viewport": 768,
    "theme": "dark",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "HTTP 200; viewport 768x1000 of 1162"
   },
   {
    "id": "page:signin-modal:390:light",
    "page": "signin-modal",
    "viewport": 390,
    "theme": "light",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "HTTP 200; viewport 390x844 of 1122"
   },
   {
    "id": "page:signin-modal:390:dark",
    "page": "signin-modal",
    "viewport": 390,
    "theme": "dark",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "HTTP 200; viewport 390x844 of 1122"
   },
   {
    "id": "page:signin-modal:360:light",
    "page": "signin-modal",
    "viewport": 360,
    "theme": "light",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "HTTP 200; viewport 360x844 of 1122"
   },
   {
    "id": "page:signin-modal:360:dark",
    "page": "signin-modal",
    "viewport": 360,
    "theme": "dark",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "HTTP 200; viewport 360x844 of 1122"
   },
   {
    "id": "page:404:1920:light",
@@ -1287,64 +1287,64 @@
    "page": "404",
    "viewport": 1024,
    "theme": "light",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "HTTP 404; full page 1024x8000 of 18478"
   },
   {
    "id": "page:404:1024:dark",
    "page": "404",
    "viewport": 1024,
    "theme": "dark",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "HTTP 404; full page 1024x8000 of 18513"
   },
   {
    "id": "page:404:768:light",
    "page": "404",
    "viewport": 768,
    "theme": "light",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "HTTP 404; full page 768x8000 of 18609"
   },
   {
    "id": "page:404:768:dark",
    "page": "404",
    "viewport": 768,
    "theme": "dark",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "HTTP 404; full page 768x8000 of 9731"
   },
   {
    "id": "page:404:390:light",
    "page": "404",
    "viewport": 390,
    "theme": "light",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "HTTP 404; full page 390x6752 of 17204"
   },
   {
    "id": "page:404:390:dark",
    "page": "404",
    "viewport": 390,
    "theme": "dark",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "HTTP 404; full page 390x6752 of 17204"
   },
   {
    "id": "page:404:360:light",
    "page": "404",
    "viewport": 360,
    "theme": "light",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "HTTP 404; full page 360x6752 of 17188"
   },
   {
    "id": "page:404:360:dark",
    "page": "404",
    "viewport": 360,
    "theme": "dark",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "HTTP 404; full page 360x2027 of 2027"
   }
  ],
  "components": [
@@ -1352,1030 +1352,1030 @@
    "id": "comp:header:default",
    "component": "header",
    "state": "default",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "desktop and 390 px, both themes"
   },
   {
    "id": "comp:header:hover",
    "component": "header",
    "state": "hover",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "search, write, sign-in, promo link"
   },
   {
    "id": "comp:header:focus-visible",
    "component": "header",
    "state": "focus-visible",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "Chromium default focus ring (outline auto 1px, #101010 light / #EEEEEE dark); dtf defines no focus style"
   },
   {
    "id": "comp:header:pressed",
    "component": "header",
    "state": "pressed",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "all four targets"
   },
   {
    "id": "comp:header:selected",
    "component": "header",
    "state": "selected",
-   "status": "todo",
-   "note": ""
+   "status": "blocked",
+   "note": "the header has no selected or active state for logged-out visitors"
   },
   {
    "id": "comp:header:disabled",
    "component": "header",
    "state": "disabled",
-   "status": "todo",
-   "note": ""
+   "status": "blocked",
+   "note": "no disabled variant exists for this component in the logged-out UI"
   },
   {
    "id": "comp:header:loading",
    "component": "header",
    "state": "loading",
-   "status": "todo",
-   "note": ""
+   "status": "blocked",
+   "note": "buttons support `.button--loading` (spinner via ::after, 500 ms spin) but nothing in the header triggers it logged out; rule recorded in raw/css-states.json"
   },
   {
    "id": "comp:nav-item:default",
    "component": "nav-item",
    "state": "default",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "items, group headings, show-all"
   },
   {
    "id": "comp:nav-item:hover",
    "component": "nav-item",
    "state": "hover",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "surface pill, instant"
   },
   {
    "id": "comp:nav-item:focus-visible",
    "component": "nav-item",
    "state": "focus-visible",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "Chromium default focus ring (outline auto 1px, #101010 light / #EEEEEE dark); dtf defines no focus style"
   },
   {
    "id": "comp:nav-item:pressed",
    "component": "nav-item",
    "state": "pressed",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "surface pill plus ripple"
   },
   {
    "id": "comp:nav-item:selected",
    "component": "nav-item",
    "state": "selected",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "active item: surface background + accent icon (`e2dEwfuq`)"
   },
   {
    "id": "comp:nav-item:disabled",
    "component": "nav-item",
    "state": "disabled",
-   "status": "todo",
-   "note": ""
+   "status": "blocked",
+   "note": "no disabled variant exists for this component in the logged-out UI"
   },
   {
    "id": "comp:nav-item:loading",
    "component": "nav-item",
    "state": "loading",
-   "status": "todo",
-   "note": ""
+   "status": "blocked",
+   "note": "this component has no loading state of its own"
   },
   {
    "id": "comp:feed-tabs:default",
    "component": "feed-tabs",
    "state": "default",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "date selector, topic sort, profile tabs"
   },
   {
    "id": "comp:feed-tabs:hover",
    "component": "feed-tabs",
    "state": "hover",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "date selector and sort; profile tabs show no hover change"
   },
   {
    "id": "comp:feed-tabs:focus-visible",
    "component": "feed-tabs",
    "state": "focus-visible",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "Chromium default focus ring (outline auto 1px, #101010 light / #EEEEEE dark); dtf defines no focus style"
   },
   {
    "id": "comp:feed-tabs:pressed",
    "component": "feed-tabs",
    "state": "pressed",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "date selector, sort"
   },
   {
    "id": "comp:feed-tabs:selected",
    "component": "feed-tabs",
    "state": "selected",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "active tab: primary colour + 3 px accent underline"
   },
   {
    "id": "comp:feed-tabs:disabled",
    "component": "feed-tabs",
    "state": "disabled",
-   "status": "todo",
-   "note": ""
+   "status": "blocked",
+   "note": "no disabled variant exists for this component in the logged-out UI"
   },
   {
    "id": "comp:feed-tabs:loading",
    "component": "feed-tabs",
    "state": "loading",
-   "status": "todo",
-   "note": ""
+   "status": "blocked",
+   "note": "switching tabs replaces the feed with skeleton cards; covered in skeleton-loader.md"
   },
   {
    "id": "comp:headline-card:default",
    "component": "headline-card",
    "state": "default",
-   "status": "todo",
+   "status": "done",
    "note": ""
   },
   {
    "id": "comp:headline-card:hover",
    "component": "headline-card",
    "state": "hover",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "title opacity .72, counter accent"
   },
   {
    "id": "comp:headline-card:focus-visible",
    "component": "headline-card",
    "state": "focus-visible",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "Chromium default focus ring (outline auto 1px, #101010 light / #EEEEEE dark); dtf defines no focus style"
   },
   {
    "id": "comp:headline-card:pressed",
    "component": "headline-card",
    "state": "pressed",
-   "status": "todo",
+   "status": "done",
    "note": ""
   },
   {
    "id": "comp:headline-card:selected",
    "component": "headline-card",
    "state": "selected",
-   "status": "todo",
-   "note": ""
+   "status": "blocked",
+   "note": "list items have no selected state"
   },
   {
    "id": "comp:headline-card:disabled",
    "component": "headline-card",
    "state": "disabled",
-   "status": "todo",
-   "note": ""
+   "status": "blocked",
+   "note": "no disabled variant exists for this component in the logged-out UI"
   },
   {
    "id": "comp:headline-card:loading",
    "component": "headline-card",
    "state": "loading",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "dot loader while \"show more\" fetches (extra `loading` in the record)"
   },
   {
    "id": "comp:post-card:default",
    "component": "post-card",
    "state": "default",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "three cards, every part"
   },
   {
    "id": "comp:post-card:hover",
    "component": "post-card",
    "state": "hover",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "chips, author, read more, reactions, footer counters; card, title and media have none"
   },
   {
    "id": "comp:post-card:focus-visible",
    "component": "post-card",
    "state": "focus-visible",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "Chromium default focus ring (outline auto 1px, #101010 light / #EEEEEE dark); dtf defines no focus style; reactions are not focusable"
   },
   {
    "id": "comp:post-card:pressed",
    "component": "post-card",
    "state": "pressed",
-   "status": "todo",
+   "status": "done",
    "note": ""
   },
   {
    "id": "comp:post-card:selected",
    "component": "post-card",
    "state": "selected",
-   "status": "todo",
-   "note": ""
+   "status": "blocked",
+   "note": "a chosen reaction or bookmark needs a logged-in vote, which the brief forbids; the CSS state for an active reaction is in raw/css-states.json"
   },
   {
    "id": "comp:post-card:disabled",
    "component": "post-card",
    "state": "disabled",
-   "status": "todo",
-   "note": ""
+   "status": "blocked",
+   "note": "no disabled variant exists for this component in the logged-out UI"
   },
   {
    "id": "comp:post-card:loading",
    "component": "post-card",
    "state": "loading",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "loading card = skeleton card, see skeleton-loader.md"
   },
   {
    "id": "comp:right-rail-widget:default",
    "component": "right-rail-widget",
    "state": "default",
-   "status": "todo",
+   "status": "done",
    "note": ""
   },
   {
    "id": "comp:right-rail-widget:hover",
    "component": "right-rail-widget",
    "state": "hover",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "post link .72 opacity; other parts none"
   },
   {
    "id": "comp:right-rail-widget:focus-visible",
    "component": "right-rail-widget",
    "state": "focus-visible",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "probed title and comment text are not tab stops (no change on Tab); links inside use the UA ring"
   },
   {
    "id": "comp:right-rail-widget:pressed",
    "component": "right-rail-widget",
    "state": "pressed",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "no visible change"
   },
   {
    "id": "comp:right-rail-widget:selected",
    "component": "right-rail-widget",
    "state": "selected",
-   "status": "todo",
-   "note": ""
+   "status": "blocked",
+   "note": "no selected state"
   },
   {
    "id": "comp:right-rail-widget:disabled",
    "component": "right-rail-widget",
    "state": "disabled",
-   "status": "todo",
-   "note": ""
+   "status": "blocked",
+   "note": "no disabled variant exists for this component in the logged-out UI"
   },
   {
    "id": "comp:right-rail-widget:loading",
    "component": "right-rail-widget",
    "state": "loading",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "ad slots stay as skeleton bars (ads blocked in this capture)"
   },
   {
    "id": "comp:article-typography:default",
    "component": "article-typography",
    "state": "default",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "h1, h2, h3, body, bold, link, quote with author, list, separator, media, tags"
   },
   {
    "id": "comp:article-typography:hover",
    "component": "article-typography",
    "state": "hover",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "links: accent-strong; embeds: none"
   },
   {
    "id": "comp:article-typography:focus-visible",
    "component": "article-typography",
    "state": "focus-visible",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "Chromium default focus ring (outline auto 1px, #101010 light / #EEEEEE dark); dtf defines no focus style"
   },
   {
    "id": "comp:article-typography:pressed",
    "component": "article-typography",
    "state": "pressed",
-   "status": "todo",
+   "status": "done",
    "note": ""
   },
   {
    "id": "comp:article-typography:selected",
    "component": "article-typography",
    "state": "selected",
-   "status": "todo",
-   "note": ""
+   "status": "blocked",
+   "note": "text has no selected state"
   },
   {
    "id": "comp:article-typography:disabled",
    "component": "article-typography",
    "state": "disabled",
-   "status": "todo",
-   "note": ""
+   "status": "blocked",
+   "note": "no disabled variant exists for this component in the logged-out UI"
   },
   {
    "id": "comp:article-typography:loading",
    "component": "article-typography",
    "state": "loading",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "media show the skeleton pulse until loaded, see skeleton-loader.md"
   },
   {
    "id": "comp:action-pill:default",
    "component": "action-pill",
    "state": "default",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "1440 and 390 px"
   },
   {
    "id": "comp:action-pill:hover",
    "component": "action-pill",
    "state": "hover",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "counter buttons turn accent with 10% circle; scroll-to-top"
   },
   {
    "id": "comp:action-pill:focus-visible",
    "component": "action-pill",
    "state": "focus-visible",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "Chromium default focus ring (outline auto 1px, #101010 light / #EEEEEE dark); dtf defines no focus style"
   },
   {
    "id": "comp:action-pill:pressed",
    "component": "action-pill",
    "state": "pressed",
-   "status": "todo",
+   "status": "done",
    "note": ""
   },
   {
    "id": "comp:action-pill:selected",
    "component": "action-pill",
    "state": "selected",
-   "status": "todo",
-   "note": ""
+   "status": "blocked",
+   "note": "a bookmarked state needs a logged-in action, which the brief forbids"
   },
   {
    "id": "comp:action-pill:disabled",
    "component": "action-pill",
    "state": "disabled",
-   "status": "todo",
-   "note": ""
+   "status": "blocked",
+   "note": "no disabled variant exists for this component in the logged-out UI"
   },
   {
    "id": "comp:action-pill:loading",
    "component": "action-pill",
    "state": "loading",
-   "status": "todo",
-   "note": ""
+   "status": "blocked",
+   "note": "this component has no loading state of its own"
   },
   {
    "id": "comp:comments:default",
    "component": "comments",
    "state": "default",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "thread, nesting, reply box"
   },
   {
    "id": "comp:comments:hover",
    "component": "comments",
    "state": "hover",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "reply action, expander, dots, author name"
   },
   {
    "id": "comp:comments:focus-visible",
    "component": "comments",
    "state": "focus-visible",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "Chromium default focus ring (outline auto 1px, #101010 light / #EEEEEE dark); dtf defines no focus style"
   },
   {
    "id": "comp:comments:pressed",
    "component": "comments",
    "state": "pressed",
-   "status": "todo",
+   "status": "done",
    "note": ""
   },
   {
    "id": "comp:comments:selected",
    "component": "comments",
    "state": "selected",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "reply box focused state (`comments-form--focused`) recorded as replyFocused"
   },
   {
    "id": "comp:comments:disabled",
    "component": "comments",
    "state": "disabled",
-   "status": "todo",
-   "note": ""
+   "status": "blocked",
+   "note": "the send button is hidden, not disabled, until text is entered; typing would be a draft we chose not to create"
   },
   {
    "id": "comp:comments:loading",
    "component": "comments",
    "state": "loading",
-   "status": "todo",
-   "note": ""
+   "status": "blocked",
+   "note": "thread expansion was instant from cache in our runs; no loader observed"
   },
   {
    "id": "comp:avatar-badge:default",
    "component": "avatar-badge",
    "state": "default",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "all sizes"
   },
   {
    "id": "comp:avatar-badge:hover",
    "component": "avatar-badge",
    "state": "hover",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "brightness 1.1; showcase popover"
   },
   {
    "id": "comp:avatar-badge:focus-visible",
    "component": "avatar-badge",
    "state": "focus-visible",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "Chromium default focus ring (outline auto 1px, #101010 light / #EEEEEE dark); dtf defines no focus style"
   },
   {
    "id": "comp:avatar-badge:pressed",
    "component": "avatar-badge",
    "state": "pressed",
-   "status": "todo",
+   "status": "done",
    "note": ""
   },
   {
    "id": "comp:avatar-badge:selected",
    "component": "avatar-badge",
    "state": "selected",
-   "status": "todo",
-   "note": ""
+   "status": "blocked",
+   "note": "avatars have no selected state"
   },
   {
    "id": "comp:avatar-badge:disabled",
    "component": "avatar-badge",
    "state": "disabled",
-   "status": "todo",
-   "note": ""
+   "status": "blocked",
+   "note": "no disabled variant exists for this component in the logged-out UI"
   },
   {
    "id": "comp:avatar-badge:loading",
    "component": "avatar-badge",
    "state": "loading",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "image placeholder #E5E5E5 circle with skeleton pulse"
   },
   {
    "id": "comp:tooltip-popover:default",
    "component": "tooltip-popover",
    "state": "default",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "seven popovers"
   },
   {
    "id": "comp:tooltip-popover:hover",
    "component": "tooltip-popover",
    "state": "hover",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "opening on hover (showcase, reactions, author) and row hover"
   },
   {
    "id": "comp:tooltip-popover:focus-visible",
    "component": "tooltip-popover",
    "state": "focus-visible",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "Chromium default focus ring (outline auto 1px, #101010 light / #EEEEEE dark); dtf defines no focus style"
   },
   {
    "id": "comp:tooltip-popover:pressed",
    "component": "tooltip-popover",
    "state": "pressed",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "row press: scaleOption keyframes .98"
   },
   {
    "id": "comp:tooltip-popover:selected",
    "component": "tooltip-popover",
    "state": "selected",
-   "status": "todo",
-   "note": ""
+   "status": "blocked",
+   "note": "no selected rows in these popovers"
   },
   {
    "id": "comp:tooltip-popover:disabled",
    "component": "tooltip-popover",
    "state": "disabled",
-   "status": "todo",
-   "note": ""
+   "status": "blocked",
+   "note": "no disabled variant exists for this component in the logged-out UI"
   },
   {
    "id": "comp:tooltip-popover:loading",
    "component": "tooltip-popover",
    "state": "loading",
-   "status": "todo",
-   "note": ""
+   "status": "blocked",
+   "note": "this component has no loading state of its own"
   },
   {
    "id": "comp:dropdown:default",
    "component": "dropdown",
    "state": "default",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "date and comments-sort dropdowns"
   },
   {
    "id": "comp:dropdown:hover",
    "component": "dropdown",
    "state": "hover",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "option row #F2F2F2"
   },
   {
    "id": "comp:dropdown:focus-visible",
    "component": "dropdown",
    "state": "focus-visible",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "Chromium default focus ring (outline auto 1px, #101010 light / #EEEEEE dark); dtf defines no focus style on the trigger; options are not keyboard-navigable"
   },
   {
    "id": "comp:dropdown:pressed",
    "component": "dropdown",
    "state": "pressed",
-   "status": "todo",
+   "status": "done",
    "note": ""
   },
   {
    "id": "comp:dropdown:selected",
    "component": "dropdown",
    "state": "selected",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "current option: #F2F2F2 row background"
   },
   {
    "id": "comp:dropdown:disabled",
    "component": "dropdown",
    "state": "disabled",
-   "status": "todo",
-   "note": ""
+   "status": "blocked",
+   "note": "no disabled variant exists for this component in the logged-out UI"
   },
   {
    "id": "comp:dropdown:loading",
    "component": "dropdown",
    "state": "loading",
-   "status": "todo",
-   "note": ""
+   "status": "blocked",
+   "note": "this component has no loading state of its own"
   },
   {
    "id": "comp:modal:default",
    "component": "modal",
    "state": "default",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "open state, both themes"
   },
   {
    "id": "comp:modal:hover",
    "component": "modal",
    "state": "hover",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "field, social buttons, close"
   },
   {
    "id": "comp:modal:focus-visible",
    "component": "modal",
    "state": "focus-visible",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "field focus ring is custom (accent border + 3 px ring); buttons use the UA ring"
   },
   {
    "id": "comp:modal:pressed",
    "component": "modal",
    "state": "pressed",
-   "status": "todo",
+   "status": "done",
    "note": ""
   },
   {
    "id": "comp:modal:selected",
    "component": "modal",
    "state": "selected",
-   "status": "todo",
-   "note": ""
+   "status": "blocked",
+   "note": "no selected state"
   },
   {
    "id": "comp:modal:disabled",
    "component": "modal",
    "state": "disabled",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "primary button disabled (opacity .5) while the field is empty"
   },
   {
    "id": "comp:modal:loading",
    "component": "modal",
    "state": "loading",
-   "status": "todo",
-   "note": ""
+   "status": "blocked",
+   "note": "loading appears only after submitting, which the brief forbids"
   },
   {
    "id": "comp:toast:default",
    "component": "toast",
    "state": "default",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "copy-link toast"
   },
   {
    "id": "comp:toast:hover",
    "component": "toast",
    "state": "hover",
-   "status": "todo",
-   "note": ""
+   "status": "blocked",
+   "note": "toast has no hover style"
   },
   {
    "id": "comp:toast:focus-visible",
    "component": "toast",
    "state": "focus-visible",
-   "status": "todo",
-   "note": ""
+   "status": "blocked",
+   "note": "toast is not focusable"
   },
   {
    "id": "comp:toast:pressed",
    "component": "toast",
    "state": "pressed",
-   "status": "todo",
-   "note": ""
+   "status": "blocked",
+   "note": "not interactive"
   },
   {
    "id": "comp:toast:selected",
    "component": "toast",
    "state": "selected",
-   "status": "todo",
-   "note": ""
+   "status": "blocked",
+   "note": "not applicable"
   },
   {
    "id": "comp:toast:disabled",
    "component": "toast",
    "state": "disabled",
-   "status": "todo",
-   "note": ""
+   "status": "blocked",
+   "note": "not applicable"
   },
   {
    "id": "comp:toast:loading",
    "component": "toast",
    "state": "loading",
-   "status": "todo",
-   "note": ""
+   "status": "blocked",
+   "note": "not applicable"
   },
   {
    "id": "comp:cookie-banner:default",
    "component": "cookie-banner",
    "state": "default",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "1440 and 390"
   },
   {
    "id": "comp:cookie-banner:hover",
    "component": "cookie-banner",
    "state": "hover",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "button and link"
   },
   {
    "id": "comp:cookie-banner:focus-visible",
    "component": "cookie-banner",
    "state": "focus-visible",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "Chromium default focus ring (outline auto 1px, #101010 light / #EEEEEE dark); dtf defines no focus style"
   },
   {
    "id": "comp:cookie-banner:pressed",
    "component": "cookie-banner",
    "state": "pressed",
-   "status": "todo",
+   "status": "done",
    "note": ""
   },
   {
    "id": "comp:cookie-banner:selected",
    "component": "cookie-banner",
    "state": "selected",
-   "status": "todo",
-   "note": ""
+   "status": "blocked",
+   "note": "not applicable"
   },
   {
    "id": "comp:cookie-banner:disabled",
    "component": "cookie-banner",
    "state": "disabled",
-   "status": "todo",
-   "note": ""
+   "status": "blocked",
+   "note": "no disabled variant exists for this component in the logged-out UI"
   },
   {
    "id": "comp:cookie-banner:loading",
    "component": "cookie-banner",
    "state": "loading",
-   "status": "todo",
-   "note": ""
+   "status": "blocked",
+   "note": "this component has no loading state of its own"
   },
   {
    "id": "comp:settings-radio:default",
    "component": "settings-radio",
    "state": "default",
-   "status": "todo",
+   "status": "done",
    "note": ""
   },
   {
    "id": "comp:settings-radio:hover",
    "component": "settings-radio",
    "state": "hover",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "control ring"
   },
   {
    "id": "comp:settings-radio:focus-visible",
    "component": "settings-radio",
    "state": "focus-visible",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "focus lands on the hidden input; the visible control shows no custom ring"
   },
   {
    "id": "comp:settings-radio:pressed",
    "component": "settings-radio",
    "state": "pressed",
-   "status": "todo",
+   "status": "done",
    "note": ""
   },
   {
    "id": "comp:settings-radio:selected",
    "component": "settings-radio",
    "state": "selected",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "checked radio"
   },
   {
    "id": "comp:settings-radio:disabled",
    "component": "settings-radio",
    "state": "disabled",
-   "status": "todo",
-   "note": ""
+   "status": "blocked",
+   "note": "no disabled variant exists for this component in the logged-out UI"
   },
   {
    "id": "comp:settings-radio:loading",
    "component": "settings-radio",
    "state": "loading",
-   "status": "todo",
-   "note": ""
+   "status": "blocked",
+   "note": "this component has no loading state of its own"
   },
   {
    "id": "comp:theme-tiles:default",
    "component": "theme-tiles",
    "state": "default",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "five tiles"
   },
   {
    "id": "comp:theme-tiles:hover",
    "component": "theme-tiles",
    "state": "hover",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "no change measured"
   },
   {
    "id": "comp:theme-tiles:focus-visible",
    "component": "theme-tiles",
    "state": "focus-visible",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "Chromium default focus ring (outline auto 1px, #101010 light / #EEEEEE dark); dtf defines no focus style"
   },
   {
    "id": "comp:theme-tiles:pressed",
    "component": "theme-tiles",
    "state": "pressed",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "no change measured"
   },
   {
    "id": "comp:theme-tiles:selected",
    "component": "theme-tiles",
    "state": "selected",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "accent border, primary label"
   },
   {
    "id": "comp:theme-tiles:disabled",
    "component": "theme-tiles",
    "state": "disabled",
-   "status": "todo",
-   "note": ""
+   "status": "blocked",
+   "note": "premium themes are marked with a gem icon but stay clickable"
   },
   {
    "id": "comp:theme-tiles:loading",
    "component": "theme-tiles",
    "state": "loading",
-   "status": "todo",
-   "note": ""
+   "status": "blocked",
+   "note": "this component has no loading state of its own"
   },
   {
    "id": "comp:search:default",
    "component": "search",
    "state": "default",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "open empty"
   },
   {
    "id": "comp:search:hover",
    "component": "search",
    "state": "hover",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "result row"
   },
   {
    "id": "comp:search:focus-visible",
    "component": "search",
    "state": "focus-visible",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "field focused on open; result rows not keyboard-navigable"
   },
   {
    "id": "comp:search:pressed",
    "component": "search",
    "state": "pressed",
-   "status": "todo",
+   "status": "done",
    "note": ""
   },
   {
    "id": "comp:search:selected",
    "component": "search",
    "state": "selected",
-   "status": "todo",
-   "note": ""
+   "status": "blocked",
+   "note": "no highlighted result state"
   },
   {
    "id": "comp:search:disabled",
    "component": "search",
    "state": "disabled",
-   "status": "todo",
-   "note": ""
+   "status": "blocked",
+   "note": "no disabled variant exists for this component in the logged-out UI"
   },
   {
    "id": "comp:search:loading",
    "component": "search",
    "state": "loading",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "spinner while results load"
   },
   {
    "id": "comp:mobile-tabbar:default",
    "component": "mobile-tabbar",
    "state": "default",
-   "status": "todo",
+   "status": "done",
    "note": ""
   },
   {
    "id": "comp:mobile-tabbar:hover",
    "component": "mobile-tabbar",
    "state": "hover",
-   "status": "todo",
-   "note": ""
+   "status": "blocked",
+   "note": "touch device: hover styles are gated by (hover:hover) and never apply"
   },
   {
    "id": "comp:mobile-tabbar:focus-visible",
    "component": "mobile-tabbar",
    "state": "focus-visible",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "Chromium default focus ring (outline auto 1px, #101010 light / #EEEEEE dark); dtf defines no focus style"
   },
   {
    "id": "comp:mobile-tabbar:pressed",
    "component": "mobile-tabbar",
    "state": "pressed",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "bounce + ripple"
   },
   {
    "id": "comp:mobile-tabbar:selected",
    "component": "mobile-tabbar",
    "state": "selected",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "active item #19A3FF"
   },
   {
    "id": "comp:mobile-tabbar:disabled",
    "component": "mobile-tabbar",
    "state": "disabled",
-   "status": "todo",
-   "note": ""
+   "status": "blocked",
+   "note": "no disabled variant exists for this component in the logged-out UI"
   },
   {
    "id": "comp:mobile-tabbar:loading",
    "component": "mobile-tabbar",
    "state": "loading",
-   "status": "todo",
-   "note": ""
+   "status": "blocked",
+   "note": "this component has no loading state of its own"
   },
   {
    "id": "comp:mobile-tabs:default",
    "component": "mobile-tabs",
    "state": "default",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "390 and 360"
   },
   {
    "id": "comp:mobile-tabs:hover",
    "component": "mobile-tabs",
    "state": "hover",
-   "status": "todo",
-   "note": ""
+   "status": "blocked",
+   "note": "touch device: hover gated by (hover:hover)"
   },
   {
    "id": "comp:mobile-tabs:focus-visible",
    "component": "mobile-tabs",
    "state": "focus-visible",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "Chromium default focus ring (outline auto 1px, #101010 light / #EEEEEE dark); dtf defines no focus style"
   },
   {
    "id": "comp:mobile-tabs:pressed",
    "component": "mobile-tabs",
    "state": "pressed",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "no visible change"
   },
   {
    "id": "comp:mobile-tabs:selected",
    "component": "mobile-tabs",
    "state": "selected",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "active tab"
   },
   {
    "id": "comp:mobile-tabs:disabled",
    "component": "mobile-tabs",
    "state": "disabled",
-   "status": "todo",
-   "note": ""
+   "status": "blocked",
+   "note": "no disabled variant exists for this component in the logged-out UI"
   },
   {
    "id": "comp:mobile-tabs:loading",
    "component": "mobile-tabs",
    "state": "loading",
-   "status": "todo",
-   "note": ""
+   "status": "blocked",
+   "note": "switching tabs shows skeleton cards, see skeleton-loader.md"
   },
   {
    "id": "comp:skeleton-loader:default",
    "component": "skeleton-loader",
    "state": "default",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "skeleton card, dot loader"
   },
   {
    "id": "comp:skeleton-loader:hover",
    "component": "skeleton-loader",
    "state": "hover",
-   "status": "todo",
-   "note": ""
+   "status": "blocked",
+   "note": "not interactive"
   },
   {
    "id": "comp:skeleton-loader:focus-visible",
    "component": "skeleton-loader",
    "state": "focus-visible",
-   "status": "todo",
-   "note": ""
+   "status": "blocked",
+   "note": "not focusable"
   },
   {
    "id": "comp:skeleton-loader:pressed",
    "component": "skeleton-loader",
    "state": "pressed",
-   "status": "todo",
-   "note": ""
+   "status": "blocked",
+   "note": "not interactive"
   },
   {
    "id": "comp:skeleton-loader:selected",
    "component": "skeleton-loader",
    "state": "selected",
-   "status": "todo",
-   "note": ""
+   "status": "blocked",
+   "note": "not applicable"
   },
   {
    "id": "comp:skeleton-loader:disabled",
    "component": "skeleton-loader",
    "state": "disabled",
-   "status": "todo",
-   "note": ""
+   "status": "blocked",
+   "note": "not applicable"
   },
   {
    "id": "comp:skeleton-loader:loading",
    "component": "skeleton-loader",
    "state": "loading",
-   "status": "todo",
-   "note": ""
+   "status": "done",
+   "note": "pulse timing measured with getAnimations"
   }
  ],
  "motion": [

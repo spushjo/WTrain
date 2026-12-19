@@ -4,7 +4,7 @@
  "url": "/",
  "width": 1440,
  "theme": "light",
- "measured": "2026-12-19T18:22:33.707Z",
+ "measured": "2026-12-19T18:38:05.268Z",
  "parts": {
   "rail": {
    "selector": ".aside--right",
@@ -12,10 +12,10 @@
    "samples": [
     {
      "cls": "aside aside--right",
-     "text": "Популярные комментарии\ndixi\nв посте\nЧуда не будет:",
+     "text": "Популярные комментарии\ntax1pacman\nв посте\nОфигеть ",
      "box": {
       "w": 320,
-      "h": 9589.27,
+      "h": 9539.27,
       "x": 1040
      },
      "display": "flex",
@@ -90,7 +90,7 @@
    "samples": [
     {
      "cls": "sticky-stack-sidebar-section",
-     "text": "Популярные комментарии\ndixi\nв посте\nЧуда не будет:",
+     "text": "Популярные комментарии\ntax1pacman\nв посте\nОфигеть ",
      "box": {
       "w": 300,
       "h": 533,
@@ -168,7 +168,7 @@
    "samples": [
     {
      "cls": "widget-item widget-popular-comments",
-     "text": "Популярные комментарии\ndixi\nв посте\nЧуда не будет:",
+     "text": "Популярные комментарии\ntax1pacman\nв посте\nОфигеть ",
      "box": {
       "w": 300,
       "h": 369,
@@ -324,7 +324,7 @@
    "samples": [
     {
      "cls": "comment-item comment-item--compact",
-     "text": "dixi\nв посте\nЧуда не будет: Micron предупреждает, ",
+     "text": "tax1pacman\nв посте\nОфигеть водка бустанул фпс.\n\nБу",
      "box": {
       "w": 268,
       "h": 155,
@@ -396,7 +396,7 @@
     },
     {
      "cls": "comment-item comment-item--compact",
-     "text": "MCMLXXXIX\nв посте\nЗатестил Vodka 0.7.7 и пропал на",
+     "text": "Shisoika\nв посте\nВ разработке находится спин-офф с",
      "box": {
       "w": 268,
       "h": 155,
@@ -474,9 +474,9 @@
    "samples": [
     {
      "cls": "author__name",
-     "text": "dixi",
+     "text": "tax1pacman",
      "box": {
-      "w": 20.5,
+      "w": 71.94,
       "h": 18,
       "x": 1112
      },
@@ -546,9 +546,9 @@
     },
     {
      "cls": "author__name",
-     "text": "MCMLXXXIX",
+     "text": "Shisoika",
      "box": {
-      "w": 74.88,
+      "w": 49.58,
       "h": 18,
       "x": 1112
      },
@@ -624,9 +624,9 @@
    "samples": [
     {
      "cls": "comment-header__post-title",
-     "text": "Чуда не будет: Micron предупреждает, что дефицит о",
+     "text": "Офигеть водка бустанул фпс.",
      "box": {
-      "w": 222,
+      "w": 179.91,
       "h": 18,
       "x": 1112
      },
@@ -696,7 +696,7 @@
     },
     {
      "cls": "comment-header__post-title",
-     "text": "Затестил Vodka 0.7.7 и пропал на 10 часов.",
+     "text": "В разработке находится спин-офф сериала «Извне» («",
      "box": {
       "w": 222,
       "h": 18,
@@ -774,7 +774,7 @@
    "samples": [
     {
      "cls": "comment-text",
-     "text": "а каких еще новостей можно ожидать от производител",
+     "text": "Будет интересно сравнить в производительности пира",
      "box": {
       "w": 268,
       "h": 66,
@@ -846,7 +846,7 @@
     },
     {
      "cls": "comment-text",
-     "text": "Открытый мир действительно топ, остальное к сожале",
+     "text": "Господи, как было интересно в начале и какой сон с",
      "box": {
       "w": 268,
       "h": 66,
@@ -924,7 +924,7 @@
    "samples": [
     {
      "cls": "comment-reactions-preview",
-     "text": "25 реакций",
+     "text": "52 реакции",
      "box": {
       "w": 130.84,
       "h": 26,
@@ -996,9 +996,9 @@
     },
     {
      "cls": "comment-reactions-preview",
-     "text": "98 реакций",
+     "text": "18 реакций",
      "box": {
-      "w": 130.84,
+      "w": 110.84,
       "h": 26,
       "x": 1066
      },
@@ -1332,6 +1332,7 @@
    "focus-visible": {
     "diff": []
    },
+   "pointerHits": true,
    "hover": {
     "diff": []
    },
@@ -1401,7 +1402,7 @@
      "height": "36px"
     },
     {
-     "el": "a.author__avatar.author__avatar--online",
+     "el": "a.author__avatar",
      "w": 36,
      "h": 36,
      "color": "rgb(0, 0, 0)",
@@ -1464,7 +1465,7 @@
      "h": 36,
      "color": "rgb(0, 0, 0)",
      "backgroundColor": "rgba(0, 0, 0, 0)",
-     "backgroundImage": "url(\"data:image/png;base64,/9j/4AAQSkZJRgABAQIAJQAlAAD/2wBDAAMCAgICAgMCAgIDAwMDBAYEBAQEBAgGBgUGCQgKCgkICQkKDA8MCgsOCwkJDRENDg8QEBEQCgwSExIQEw8QEBD/2wBDAQMDAwQDBAgEBAgQCwkLEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBD/wAARCAAKAAoDAREAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAABQYI/8QAJBAAAgIBAwIHAAAAAAAAAAAAAQIDBAUGCBEAEgcUITFBUVL/xAAZAQABBQAAAAAAAAAAAAAAAAAIAwQFBgf/xAAoEQACAQIFAwMFAAAAAAAAAAABAgMRIQAEBRIxBhNBBxSBIjJCYZH/2gAMAwEAAhEDEQA/AKezqGz4j2Bfy3m7OpbISfMZ91td+npg7GSvAEHbG6L2qijjghmc/Yxaxquvvq0udnnKFGISLei7gLLyQaVBr5NguCVfsdLjsRoPbcRxha9633vY1U8knnhf0hFur3W0okp4XTk2ax8CiKpkpMYzNdhUcJOWA4JdQG5H662DI67rMmVjeSL6ioJt5oK4Sk9OuiZXMk0wjc3KbwNpPK08bTb4w/uUx2PrboMHiq1GvFSzElaTI1kiVYrjFgC0yAcSEj3LA9OdZyGUl1WOSSJS1rlQT/aYjOg8zM/R08rOS0YYKamqin4nkfFMboq1KlatDWrVYoooo1SONECqigcAAD0AA+OrwAAKDA4ySPI5dySSbnH/2Q==\")",
+     "backgroundImage": "url(\"data:image/png;base64,/9j/4AAQSkZJRgABAQIAOwA7AAD/2wBDAAIBAQEBAQIBAQECAgICAgQDAgICAgUEBAMEBgUGBgYFBgYGBwkIBgcJBwYGCAsICQoKCgoKBggLDAsKDAkKCgr/2wBDAQICAgICAgUDAwUKBwYHCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgr/wAARCAAKAAoDASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAAAwcJ/8QAIxAAAgECBgIDAAAAAAAAAAAAAQIDBBEABQYHEiEiURMxYf/EABUBAQEAAAAAAAAAAAAAAAAAAAQH/8QAHREAAgEEAwAAAAAAAAAAAAAAAQMRAAIEIRIicf/aAAwDAQACEQMRAD8AzJ3d3R1ZlJrM20vHQ1ul1zOkE9UHUzgvHdo+fLko8ewBxu1z2MEN7dqZx8yRVYV/IB3UkA+/3Em1E7itngDkIbXS/Rt9dYWClpTAhNNGSUFyUHrBTmMDLvaoBznpYWCCL+0ETx2dCa//2Q==\")",
      "borderTopColor": "rgb(0, 0, 0)",
      "borderBottomColor": "rgb(0, 0, 0)",
      "borderTopWidth": "0px",
@@ -1576,7 +1577,7 @@
     },
     {
      "el": "a.author__name",
-     "w": 20.5,
+     "w": 71.9,
      "h": 18,
      "color": "rgb(0, 0, 0)",
      "backgroundColor": "rgba(0, 0, 0, 0)",
@@ -1600,10 +1601,11 @@
      "scale": "none",
      "borderTopLeftRadius": "0px",
      "paddingLeft": "0px",
-     "width": "20.5px",
+     "width": "71.9375px",
      "height": "18px"
     }
    ],
+   "pointerHits": true,
    "hover": {
     "diff": []
    }
@@ -1678,6 +1680,7 @@
    "focus-visible": {
     "diff": []
    },
+   "pointerHits": true,
    "hover": {
     "diff": []
    },
@@ -1689,7 +1692,7 @@
    "selector": ".widget-item .comment-header__post-title",
    "default": {
     "el": "a.comment-header__post-title",
-    "w": 222,
+    "w": 179.9,
     "h": 18,
     "color": "rgb(0, 0, 0)",
     "backgroundColor": "rgba(0, 0, 0, 0)",
@@ -1713,10 +1716,11 @@
     "scale": "none",
     "borderTopLeftRadius": "0px",
     "paddingLeft": "0px",
-    "width": "222px",
+    "width": "179.906px",
     "height": "18px"
    },
    "defaultChildren": [],
+   "pointerHits": true,
    "hover": {
     "diff": [
      {

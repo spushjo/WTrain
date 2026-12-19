@@ -4,7 +4,7 @@
  "url": "/",
  "width": 390,
  "theme": "light",
- "measured": "2026-12-19T18:16:42.956Z",
+ "measured": "2026-12-19T18:42:54.823Z",
  "parts": {
   "bar": {
    "selector": ".bar--top",
@@ -12,7 +12,7 @@
    "samples": [
     {
      "cls": "bar bar--top",
-     "text": "Как хорошо вы распознаёте ИИ?",
+     "text": "Курс: как использовать ChatGPT на 100%",
      "box": {
       "w": 390,
       "h": 102,
@@ -90,7 +90,7 @@
    "samples": [
     {
      "cls": "header__distribution",
-     "text": "Как хорошо вы распознаёте ИИ?",
+     "text": "Курс: как использовать ChatGPT на 100%",
      "box": {
       "w": 390,
       "h": 42,

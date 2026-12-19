@@ -4,7 +4,7 @@
  "url": "/",
  "width": 1440,
  "theme": "light",
- "measured": "2026-12-19T18:20:15.912Z",
+ "measured": "2026-12-19T18:36:14.747Z",
  "parts": {
   "widget": {
    "selector": ".news-widget",
@@ -534,7 +534,7 @@
    "samples": [
     {
      "cls": "content-footer-button content-footer-button--small",
-     "text": "75",
+     "text": "78",
      "box": {
       "w": 38.63,
       "h": 22,
@@ -606,7 +606,7 @@
     },
     {
      "cls": "content-footer-button content-footer-button--small",
-     "text": "150",
+     "text": "152",
      "box": {
       "w": 45.92,
       "h": 22,
@@ -678,9 +678,9 @@
     },
     {
      "cls": "content-footer-button content-footer-button--small",
-     "text": "99",
+     "text": "100",
      "box": {
-      "w": 38.63,
+      "w": 45.92,
       "h": 22,
       "x": 481.6
      },
@@ -978,7 +978,7 @@
    "samples": [
     {
      "cls": "content-footer-button__label",
-     "text": "75",
+     "text": "78",
      "box": {
       "w": 14.63,
       "h": 18,
@@ -1050,7 +1050,7 @@
     },
     {
      "cls": "content-footer-button__label",
-     "text": "150",
+     "text": "152",
      "box": {
       "w": 21.92,
       "h": 18,
@@ -1122,9 +1122,9 @@
     },
     {
      "cls": "content-footer-button__label",
-     "text": "99",
+     "text": "100",
      "box": {
-      "w": 14.63,
+      "w": 21.92,
       "h": 18,
       "x": 505.6
      },
@@ -1336,11 +1336,32 @@
      }
     ]
    },
+   "pointerHits": true,
    "hover": {
-    "diff": []
+    "diff": [
+     {
+      "el": "a.news-widget__title",
+      "changes": {
+       "opacity": [
+        "1",
+        "0.72"
+       ]
+      }
+     }
+    ]
    },
    "pressed": {
-    "diff": []
+    "diff": [
+     {
+      "el": "a.news-widget__title",
+      "changes": {
+       "opacity": [
+        "1",
+        "0.72"
+       ]
+      }
+     }
+    ]
    }
   },
   "counter": {
@@ -1551,11 +1572,288 @@
      }
     ]
    },
+   "pointerHits": true,
    "hover": {
-    "diff": []
+    "diff": [
+     {
+      "el": "button.content-footer-button.content-footer-button--small",
+      "changes": {
+       "color": [
+        "rgb(0, 0, 0)",
+        "rgb(11, 93, 215)"
+       ],
+       "borderTopColor": [
+        "rgb(0, 0, 0)",
+        "rgb(11, 93, 215)"
+       ],
+       "borderBottomColor": [
+        "rgb(0, 0, 0)",
+        "rgb(11, 93, 215)"
+       ],
+       "outlineColor": [
+        "rgb(0, 0, 0)",
+        "rgb(11, 93, 215)"
+       ],
+       "textDecorationColor": [
+        "rgb(0, 0, 0)",
+        "rgb(11, 93, 215)"
+       ]
+      }
+     },
+     {
+      "el": "div.content-footer-button__icon",
+      "changes": {
+       "color": [
+        "rgb(0, 0, 0)",
+        "rgb(11, 93, 215)"
+       ],
+       "backgroundColor": [
+        "rgba(0, 0, 0, 0)",
+        "rgba(11, 93, 215, 0.1)"
+       ],
+       "borderTopColor": [
+        "rgb(0, 0, 0)",
+        "rgb(11, 93, 215)"
+       ],
+       "borderBottomColor": [
+        "rgb(0, 0, 0)",
+        "rgb(11, 93, 215)"
+       ],
+       "outlineColor": [
+        "rgb(0, 0, 0)",
+        "rgb(11, 93, 215)"
+       ],
+       "textDecorationColor": [
+        "rgb(0, 0, 0)",
+        "rgb(11, 93, 215)"
+       ]
+      }
+     },
+     {
+      "el": "svg.icon.icon--comment",
+      "changes": {
+       "color": [
+        "rgb(0, 0, 0)",
+        "rgb(11, 93, 215)"
+       ],
+       "borderTopColor": [
+        "rgb(0, 0, 0)",
+        "rgb(11, 93, 215)"
+       ],
+       "borderBottomColor": [
+        "rgb(0, 0, 0)",
+        "rgb(11, 93, 215)"
+       ],
+       "outlineColor": [
+        "rgb(0, 0, 0)",
+        "rgb(11, 93, 215)"
+       ],
+       "textDecorationColor": [
+        "rgb(0, 0, 0)",
+        "rgb(11, 93, 215)"
+       ],
+       "fill": [
+        "rgb(0, 0, 0)",
+        "rgb(11, 93, 215)"
+       ]
+      }
+     },
+     {
+      "el": "use.",
+      "changes": {
+       "color": [
+        "rgb(0, 0, 0)",
+        "rgb(11, 93, 215)"
+       ],
+       "borderTopColor": [
+        "rgb(0, 0, 0)",
+        "rgb(11, 93, 215)"
+       ],
+       "borderBottomColor": [
+        "rgb(0, 0, 0)",
+        "rgb(11, 93, 215)"
+       ],
+       "outlineColor": [
+        "rgb(0, 0, 0)",
+        "rgb(11, 93, 215)"
+       ],
+       "textDecorationColor": [
+        "rgb(0, 0, 0)",
+        "rgb(11, 93, 215)"
+       ],
+       "fill": [
+        "rgb(0, 0, 0)",
+        "rgb(11, 93, 215)"
+       ]
+      }
+     },
+     {
+      "el": "div.content-footer-button__label",
+      "changes": {
+       "color": [
+        "rgb(0, 0, 0)",
+        "rgb(11, 93, 215)"
+       ],
+       "borderTopColor": [
+        "rgb(0, 0, 0)",
+        "rgb(11, 93, 215)"
+       ],
+       "borderBottomColor": [
+        "rgb(0, 0, 0)",
+        "rgb(11, 93, 215)"
+       ],
+       "outlineColor": [
+        "rgb(0, 0, 0)",
+        "rgb(11, 93, 215)"
+       ],
+       "textDecorationColor": [
+        "rgb(0, 0, 0)",
+        "rgb(11, 93, 215)"
+       ]
+      }
+     }
+    ]
    },
    "pressed": {
-    "diff": []
+    "diff": [
+     {
+      "el": "button.content-footer-button.content-footer-button--small",
+      "changes": {
+       "color": [
+        "rgb(0, 0, 0)",
+        "rgb(11, 93, 215)"
+       ],
+       "borderTopColor": [
+        "rgb(0, 0, 0)",
+        "rgb(11, 93, 215)"
+       ],
+       "borderBottomColor": [
+        "rgb(0, 0, 0)",
+        "rgb(11, 93, 215)"
+       ],
+       "outlineColor": [
+        "rgb(0, 0, 0)",
+        "rgb(11, 93, 215)"
+       ],
+       "textDecorationColor": [
+        "rgb(0, 0, 0)",
+        "rgb(11, 93, 215)"
+       ]
+      }
+     },
+     {
+      "el": "div.content-footer-button__icon",
+      "changes": {
+       "color": [
+        "rgb(0, 0, 0)",
+        "rgb(11, 93, 215)"
+       ],
+       "backgroundColor": [
+        "rgba(0, 0, 0, 0)",
+        "rgba(11, 93, 215, 0.1)"
+       ],
+       "borderTopColor": [
+        "rgb(0, 0, 0)",
+        "rgb(11, 93, 215)"
+       ],
+       "borderBottomColor": [
+        "rgb(0, 0, 0)",
+        "rgb(11, 93, 215)"
+       ],
+       "outlineColor": [
+        "rgb(0, 0, 0)",
+        "rgb(11, 93, 215)"
+       ],
+       "textDecorationColor": [
+        "rgb(0, 0, 0)",
+        "rgb(11, 93, 215)"
+       ]
+      }
+     },
+     {
+      "el": "svg.icon.icon--comment",
+      "changes": {
+       "color": [
+        "rgb(0, 0, 0)",
+        "rgb(11, 93, 215)"
+       ],
+       "borderTopColor": [
+        "rgb(0, 0, 0)",
+        "rgb(11, 93, 215)"
+       ],
+       "borderBottomColor": [
+        "rgb(0, 0, 0)",
+        "rgb(11, 93, 215)"
+       ],
+       "outlineColor": [
+        "rgb(0, 0, 0)",
+        "rgb(11, 93, 215)"
+       ],
+       "textDecorationColor": [
+        "rgb(0, 0, 0)",
+        "rgb(11, 93, 215)"
+       ],
+       "fill": [
+        "rgb(0, 0, 0)",
+        "rgb(11, 93, 215)"
+       ]
+      }
+     },
+     {
+      "el": "use.",
+      "changes": {
+       "color": [
+        "rgb(0, 0, 0)",
+        "rgb(11, 93, 215)"
+       ],
+       "borderTopColor": [
+        "rgb(0, 0, 0)",
+        "rgb(11, 93, 215)"
+       ],
+       "borderBottomColor": [
+        "rgb(0, 0, 0)",
+        "rgb(11, 93, 215)"
+       ],
+       "outlineColor": [
+        "rgb(0, 0, 0)",
+        "rgb(11, 93, 215)"
+       ],
+       "textDecorationColor": [
+        "rgb(0, 0, 0)",
+        "rgb(11, 93, 215)"
+       ],
+       "fill": [
+        "rgb(0, 0, 0)",
+        "rgb(11, 93, 215)"
+       ]
+      }
+     },
+     {
+      "el": "div.content-footer-button__label",
+      "changes": {
+       "color": [
+        "rgb(0, 0, 0)",
+        "rgb(11, 93, 215)"
+       ],
+       "borderTopColor": [
+        "rgb(0, 0, 0)",
+        "rgb(11, 93, 215)"
+       ],
+       "borderBottomColor": [
+        "rgb(0, 0, 0)",
+        "rgb(11, 93, 215)"
+       ],
+       "outlineColor": [
+        "rgb(0, 0, 0)",
+        "rgb(11, 93, 215)"
+       ],
+       "textDecorationColor": [
+        "rgb(0, 0, 0)",
+        "rgb(11, 93, 215)"
+       ]
+      }
+     }
+    ]
    }
   },
   "show-more": {
@@ -1704,6 +2002,7 @@
      }
     ]
    },
+   "pointerHits": true,
    "hover": {
     "diff": [
      {

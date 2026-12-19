@@ -8,6 +8,9 @@ for f in sorted(glob.glob(os.path.join(root, 'raw', 'motion', '*.json'))):
     r = json.load(open(f)); key = r['key']; clip = f'clips/{key}.webm'
     seen = collections.OrderedDict()
     for a in r.get('samples', []):
+        # ambient animations that run on every page regardless of the action (skeleton pulse, loaders,
+        # overlay scrollbar, promo shine, media fade-in while lazy images load) are listed once in motion.md instead
+        if re.search(r'skeleton|dot-loader|os-scrollbar|HxI9YlyL|animated-image|spinner|andropov-video|^img\.|^video\.', a['target'] or '') or re.search(r'skeleton-loading|loader-pulse|_0qEj0pw2', a['name'] or ''): continue
         props = a['name'] or ','.join(sorted({k for kf in a.get('keyframes', []) for k in kf if k not in ('offset', 'easing')}))
         if a['type'] == 'CSSAnimation': props = f"@keyframes {a['name']}: " + ','.join(sorted({k for kf in a.get('keyframes', []) for k in kf if k not in ('offset', 'easing')}))
         k = (a['target'] or '?', props, a['duration'], a['easing'], a['delay'], a.get('iterations'))

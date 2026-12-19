@@ -1,0 +1,3813 @@
+{
+ "targets": [
+  {
+   "width": 390,
+   "url": "/",
+   "tag": "a",
+   "cls": "distribution__link",
+   "host": "distribution__link",
+   "label": "Курс: как использовать ChatGPT",
+   "w": 358,
+   "h": 42,
+   "ariaLabel": null
+  },
+  {
+   "width": 390,
+   "url": "/",
+   "tag": "a",
+   "cls": "header__logo",
+   "host": "header__logo",
+   "label": "",
+   "w": 102,
+   "h": 60,
+   "ariaLabel": null
+  },
+  {
+   "width": 390,
+   "url": "/",
+   "tag": "a",
+   "cls": "tabs__tab.tabs__tab--active",
+   "host": "tabs__tab",
+   "label": "Популярное",
+   "w": 85.2,
+   "h": 56,
+   "ariaLabel": null
+  },
+  {
+   "width": 390,
+   "url": "/",
+   "tag": "a",
+   "cls": "tabs__tab",
+   "host": "tabs__tab",
+   "label": "Свежее",
+   "w": 53.6,
+   "h": 56,
+   "ariaLabel": null
+  },
+  {
+   "width": 390,
+   "url": "/",
+   "tag": "button",
+   "cls": "icon-button",
+   "host": "icon-button",
+   "label": "",
+   "w": 32,
+   "h": 32,
+   "ariaLabel": null
+  },
+  {
+   "width": 390,
+   "url": "/",
+   "tag": "a",
+   "cls": "news-widget__title",
+   "host": "news-widget__title",
+   "label": "По «Моей геройской академии» а",
+   "w": 314.8,
+   "h": 72,
+   "ariaLabel": null
+  },
+  {
+   "width": 390,
+   "url": "/",
+   "tag": "a",
+   "cls": "comments-counter.news-widget__comments-counter",
+   "host": "comments-counter",
+   "label": "81",
+   "w": 38.6,
+   "h": 22,
+   "ariaLabel": null
+  },
+  {
+   "width": 390,
+   "url": "/",
+   "tag": "button",
+   "cls": "content-footer-button.content-footer-button--small",
+   "host": "content-footer-button",
+   "label": "81",
+   "w": 38.6,
+   "h": 22,
+   "ariaLabel": null
+  },
+  {
+   "width": 390,
+   "url": "/",
+   "tag": "a",
+   "cls": "news-widget__title",
+   "host": "news-widget__title",
+   "label": "Вышел первый эпизод Astartes I",
+   "w": 345.3,
+   "h": 72,
+   "ariaLabel": null
+  },
+  {
+   "width": 390,
+   "url": "/",
+   "tag": "a",
+   "cls": "comments-counter.news-widget__comments-counter",
+   "host": "comments-counter",
+   "label": "154",
+   "w": 45.9,
+   "h": 22,
+   "ariaLabel": null
+  },
+  {
+   "width": 390,
+   "url": "/",
+   "tag": "button",
+   "cls": "content-footer-button.content-footer-button--small",
+   "host": "content-footer-button",
+   "label": "154",
+   "w": 45.9,
+   "h": 22,
+   "ariaLabel": null
+  },
+  {
+   "width": 390,
+   "url": "/",
+   "tag": "a",
+   "cls": "news-widget__title",
+   "host": "news-widget__title",
+   "label": "«Пламя решимости, разожжённое ",
+   "w": 321.2,
+   "h": 72,
+   "ariaLabel": null
+  },
+  {
+   "width": 390,
+   "url": "/",
+   "tag": "a",
+   "cls": "comments-counter.news-widget__comments-counter",
+   "host": "comments-counter",
+   "label": "101",
+   "w": 45.9,
+   "h": 22,
+   "ariaLabel": null
+  },
+  {
+   "width": 390,
+   "url": "/",
+   "tag": "button",
+   "cls": "content-footer-button.content-footer-button--small",
+   "host": "content-footer-button",
+   "label": "101",
+   "w": 45.9,
+   "h": 22,
+   "ariaLabel": null
+  },
+  {
+   "width": 390,
+   "url": "/",
+   "tag": "a",
+   "cls": "news-widget__title",
+   "host": "news-widget__title",
+   "label": "Valve не будет проводить сторо",
+   "w": 318.4,
+   "h": 72,
+   "ariaLabel": null
+  },
+  {
+   "width": 390,
+   "url": "/",
+   "tag": "a",
+   "cls": "comments-counter.news-widget__comments-counter",
+   "host": "comments-counter",
+   "label": "164",
+   "w": 45.9,
+   "h": 22,
+   "ariaLabel": null
+  },
+  {
+   "width": 390,
+   "url": "/",
+   "tag": "button",
+   "cls": "content-footer-button.content-footer-button--small",
+   "host": "content-footer-button",
+   "label": "164",
+   "w": 45.9,
+   "h": 22,
+   "ariaLabel": null
+  },
+  {
+   "width": 390,
+   "url": "/",
+   "tag": "button",
+   "cls": "news-widget__show-more",
+   "host": "news-widget__show-more",
+   "label": "Показать ещё",
+   "w": 137,
+   "h": 26,
+   "ariaLabel": null
+  },
+  {
+   "width": 390,
+   "url": "/",
+   "tag": "a",
+   "cls": "author__avatar",
+   "host": "author__avatar",
+   "label": "",
+   "w": 40,
+   "h": 40,
+   "ariaLabel": null
+  },
+  {
+   "width": 390,
+   "url": "/",
+   "tag": "a",
+   "cls": "author__avatar-sticker",
+   "host": "author__avatar-sticker",
+   "label": "",
+   "w": 22,
+   "h": 22,
+   "ariaLabel": null
+  },
+  {
+   "width": 390,
+   "url": "/",
+   "tag": "a",
+   "cls": "author__name",
+   "host": "author__name",
+   "label": "Артём Литвинов",
+   "w": 117,
+   "h": 22,
+   "ariaLabel": null
+  },
+  {
+   "width": 390,
+   "url": "/",
+   "tag": "a",
+   "cls": "content-header__topic",
+   "host": "content-header__topic",
+   "label": "Кино и сериалы",
+   "w": 97.8,
+   "h": 18,
+   "ariaLabel": null
+  },
+  {
+   "width": 390,
+   "url": "/",
+   "tag": "a",
+   "cls": "noshrink",
+   "host": "noshrink",
+   "label": "16:27",
+   "w": 32.4,
+   "h": 18,
+   "ariaLabel": null
+  },
+  {
+   "width": 390,
+   "url": "/",
+   "tag": "button",
+   "cls": "button.button--size-s",
+   "host": "button",
+   "label": "",
+   "w": 28,
+   "h": 28,
+   "ariaLabel": null
+  },
+  {
+   "width": 390,
+   "url": "/",
+   "tag": "button",
+   "cls": "button.button--size-s",
+   "host": "button",
+   "label": "",
+   "w": 28,
+   "h": 28,
+   "ariaLabel": null
+  },
+  {
+   "width": 390,
+   "url": "/",
+   "tag": "a",
+   "cls": "",
+   "host": "",
+   "label": "«Лучше звоните Солу». Психолог",
+   "w": 327.7,
+   "h": 102,
+   "ariaLabel": null
+  },
+  {
+   "width": 390,
+   "url": "/",
+   "tag": "a",
+   "cls": "",
+   "host": "block-text",
+   "label": "разбор «Во все тяжкие»",
+   "w": 191.1,
+   "h": 20,
+   "ariaLabel": null
+  },
+  {
+   "width": 390,
+   "url": "/",
+   "tag": "button",
+   "cls": "link-button.link-button--default",
+   "host": "link-button",
+   "label": "Показать полностью",
+   "w": 192.5,
+   "h": 26,
+   "ariaLabel": null
+  },
+  {
+   "width": 390,
+   "url": "/",
+   "tag": "a",
+   "cls": "comments-counter.content-footer__item",
+   "host": "comments-counter",
+   "label": "129",
+   "w": 55.3,
+   "h": 28,
+   "ariaLabel": null
+  },
+  {
+   "width": 390,
+   "url": "/",
+   "tag": "button",
+   "cls": "content-footer-button.content-footer-button--default",
+   "host": "content-footer-button",
+   "label": "129",
+   "w": 55.3,
+   "h": 28,
+   "ariaLabel": null
+  },
+  {
+   "width": 390,
+   "url": "/",
+   "tag": "button",
+   "cls": "content-footer-button.content-footer-button--default",
+   "host": "content-footer-button",
+   "label": "157",
+   "w": 55.3,
+   "h": 28,
+   "ariaLabel": null
+  },
+  {
+   "width": 390,
+   "url": "/",
+   "tag": "button",
+   "cls": "content-footer-button.content-footer-button--default",
+   "host": "content-footer-button",
+   "label": "",
+   "w": 28,
+   "h": 28,
+   "ariaLabel": null
+  },
+  {
+   "width": 390,
+   "url": "/",
+   "tag": "button",
+   "cls": "content-footer-button.content-footer-button--default",
+   "host": "content-footer-button",
+   "label": "",
+   "w": 28,
+   "h": 28,
+   "ariaLabel": null
+  },
+  {
+   "width": 390,
+   "url": "/",
+   "tag": "button",
+   "cls": "content-footer-button.content-footer-button--default",
+   "host": "content-footer-button",
+   "label": "41K",
+   "w": 56.3,
+   "h": 28,
+   "ariaLabel": null
+  },
+  {
+   "width": 390,
+   "url": "/",
+   "tag": "a",
+   "cls": "content-comment",
+   "host": "content-comment",
+   "label": "Всё равно считаю арку с братом",
+   "w": 390,
+   "h": 50,
+   "ariaLabel": null
+  },
+  {
+   "width": 390,
+   "url": "/",
+   "tag": "a",
+   "cls": "author__avatar",
+   "host": "author__avatar",
+   "label": "",
+   "w": 40,
+   "h": 40,
+   "ariaLabel": null
+  },
+  {
+   "width": 390,
+   "url": "/",
+   "tag": "a",
+   "cls": "author__name",
+   "host": "author__name",
+   "label": "Raven SD",
+   "w": 63.8,
+   "h": 22,
+   "ariaLabel": null
+  },
+  {
+   "width": 390,
+   "url": "/",
+   "tag": "a",
+   "cls": "noshrink",
+   "host": "noshrink",
+   "label": "17:13",
+   "w": 32.4,
+   "h": 18,
+   "ariaLabel": null
+  },
+  {
+   "width": 390,
+   "url": "/",
+   "tag": "button",
+   "cls": "button.button--size-s",
+   "host": "button",
+   "label": "",
+   "w": 28,
+   "h": 28,
+   "ariaLabel": null
+  },
+  {
+   "width": 390,
+   "url": "/",
+   "tag": "button",
+   "cls": "button.button--size-s",
+   "host": "button",
+   "label": "",
+   "w": 28,
+   "h": 28,
+   "ariaLabel": null
+  },
+  {
+   "width": 390,
+   "url": "/",
+   "tag": "a",
+   "cls": "",
+   "host": "",
+   "label": "Начал играть в 007 First Light",
+   "w": 293,
+   "h": 24,
+   "ariaLabel": null
+  },
+  {
+   "width": 390,
+   "url": "/",
+   "tag": "button",
+   "cls": "link-button.link-button--default",
+   "host": "link-button",
+   "label": "Показать полностью",
+   "w": 192.5,
+   "h": 26,
+   "ariaLabel": null
+  },
+  {
+   "width": 390,
+   "url": "/",
+   "tag": "a",
+   "cls": "comments-counter.content-footer__item",
+   "host": "comments-counter",
+   "label": "162",
+   "w": 55.3,
+   "h": 28,
+   "ariaLabel": null
+  },
+  {
+   "width": 390,
+   "url": "/",
+   "tag": "button",
+   "cls": "content-footer-button.content-footer-button--default",
+   "host": "content-footer-button",
+   "label": "162",
+   "w": 55.3,
+   "h": 28,
+   "ariaLabel": null
+  },
+  {
+   "width": 390,
+   "url": "/",
+   "tag": "button",
+   "cls": "content-footer-button.content-footer-button--default",
+   "host": "content-footer-button",
+   "label": "13",
+   "w": 46.9,
+   "h": 28,
+   "ariaLabel": null
+  },
+  {
+   "width": 390,
+   "url": "/",
+   "tag": "button",
+   "cls": "content-footer-button.content-footer-button--default",
+   "host": "content-footer-button",
+   "label": "",
+   "w": 28,
+   "h": 28,
+   "ariaLabel": null
+  },
+  {
+   "width": 390,
+   "url": "/",
+   "tag": "button",
+   "cls": "content-footer-button.content-footer-button--default",
+   "host": "content-footer-button",
+   "label": "",
+   "w": 28,
+   "h": 28,
+   "ariaLabel": null
+  },
+  {
+   "width": 390,
+   "url": "/",
+   "tag": "button",
+   "cls": "content-footer-button.content-footer-button--default",
+   "host": "content-footer-button",
+   "label": "22K",
+   "w": 56.3,
+   "h": 28,
+   "ariaLabel": null
+  },
+  {
+   "width": 390,
+   "url": "/",
+   "tag": "a",
+   "cls": "content-comment",
+   "host": "content-comment",
+   "label": "Подтверждаю, другие игры ругаю",
+   "w": 390,
+   "h": 50,
+   "ariaLabel": null
+  },
+  {
+   "width": 390,
+   "url": "/",
+   "tag": "a",
+   "cls": "write-button",
+   "host": "write-button",
+   "label": "",
+   "w": 48,
+   "h": 48,
+   "ariaLabel": null
+  },
+  {
+   "width": 390,
+   "url": "/",
+   "tag": "button",
+   "cls": "button.button--size-xl",
+   "host": "button",
+   "label": "",
+   "w": 48,
+   "h": 48,
+   "ariaLabel": null
+  },
+  {
+   "width": 390,
+   "url": "/",
+   "tag": "a",
+   "cls": "tabbar__item.tabbar__item--active",
+   "host": "tabbar__item",
+   "label": "",
+   "w": 59.7,
+   "h": 50,
+   "ariaLabel": null
+  },
+  {
+   "width": 390,
+   "url": "/",
+   "tag": "a",
+   "cls": "tabbar__item",
+   "host": "tabbar__item",
+   "label": "",
+   "w": 59.7,
+   "h": 50,
+   "ariaLabel": null
+  },
+  {
+   "width": 390,
+   "url": "/",
+   "tag": "a",
+   "cls": "tabbar__item",
+   "host": "tabbar__item",
+   "label": "",
+   "w": 59.7,
+   "h": 50,
+   "ariaLabel": null
+  },
+  {
+   "width": 390,
+   "url": "/",
+   "tag": "a",
+   "cls": "tabbar__item",
+   "host": "tabbar__item",
+   "label": "",
+   "w": 59.7,
+   "h": 50,
+   "ariaLabel": null
+  },
+  {
+   "width": 390,
+   "url": "/",
+   "tag": "a",
+   "cls": "tabbar__item",
+   "host": "tabbar__item",
+   "label": "",
+   "w": 59.7,
+   "h": 50,
+   "ariaLabel": null
+  },
+  {
+   "width": 390,
+   "url": "/",
+   "tag": "a",
+   "cls": "tabbar__item",
+   "host": "tabbar__item",
+   "label": "",
+   "w": 59.7,
+   "h": 50,
+   "ariaLabel": null
+  },
+  {
+   "width": 390,
+   "url": "/",
+   "tag": "a",
+   "cls": "",
+   "host": "cookie-consent-banner__text",
+   "label": "куки",
+   "w": 27.7,
+   "h": 15,
+   "ariaLabel": null
+  },
+  {
+   "width": 390,
+   "url": "/",
+   "tag": "button",
+   "cls": "button.button--size-m",
+   "host": "button",
+   "label": "OK",
+   "w": 47.8,
+   "h": 34,
+   "ariaLabel": null
+  },
+  {
+   "width": 390,
+   "url": "/id573499/5480257-obzor-igr-luchshie-i-hudshie-iz-projdennyh-igr",
+   "tag": "a",
+   "cls": "distribution__link",
+   "host": "distribution__link",
+   "label": "Как работает мультибанкинг",
+   "w": 358,
+   "h": 42,
+   "ariaLabel": null
+  },
+  {
+   "width": 390,
+   "url": "/id573499/5480257-obzor-igr-luchshie-i-hudshie-iz-projdennyh-igr",
+   "tag": "a",
+   "cls": "header__logo",
+   "host": "header__logo",
+   "label": "",
+   "w": 102,
+   "h": 60,
+   "ariaLabel": null
+  },
+  {
+   "width": 390,
+   "url": "/id573499/5480257-obzor-igr-luchshie-i-hudshie-iz-projdennyh-igr",
+   "tag": "button",
+   "cls": "button.button--size-l",
+   "host": "button",
+   "label": "",
+   "w": 42,
+   "h": 42,
+   "ariaLabel": null
+  },
+  {
+   "width": 390,
+   "url": "/id573499/5480257-obzor-igr-luchshie-i-hudshie-iz-projdennyh-igr",
+   "tag": "a",
+   "cls": "author__avatar",
+   "host": "author__avatar",
+   "label": "",
+   "w": 40,
+   "h": 40,
+   "ariaLabel": null
+  },
+  {
+   "width": 390,
+   "url": "/id573499/5480257-obzor-igr-luchshie-i-hudshie-iz-projdennyh-igr",
+   "tag": "a",
+   "cls": "author__name",
+   "host": "author__name",
+   "label": "Dasteet",
+   "w": 51.7,
+   "h": 22,
+   "ariaLabel": null
+  },
+  {
+   "width": 390,
+   "url": "/id573499/5480257-obzor-igr-luchshie-i-hudshie-iz-projdennyh-igr",
+   "tag": "a",
+   "cls": "noshrink",
+   "host": "noshrink",
+   "label": "09:28",
+   "w": 32.4,
+   "h": 18,
+   "ariaLabel": null
+  },
+  {
+   "width": 390,
+   "url": "/id573499/5480257-obzor-igr-luchshie-i-hudshie-iz-projdennyh-igr",
+   "tag": "button",
+   "cls": "button.button--size-s",
+   "host": "button",
+   "label": "",
+   "w": 28,
+   "h": 28,
+   "ariaLabel": null
+  },
+  {
+   "width": 390,
+   "url": "/id573499/5480257-obzor-igr-luchshie-i-hudshie-iz-projdennyh-igr",
+   "tag": "button",
+   "cls": "button.button--size-s",
+   "host": "button",
+   "label": "Подписаться",
+   "w": 100.3,
+   "h": 28,
+   "ariaLabel": null
+  },
+  {
+   "width": 390,
+   "url": "/id573499/5480257-obzor-igr-luchshie-i-hudshie-iz-projdennyh-igr",
+   "tag": "button",
+   "cls": "andropov-video-player__button",
+   "host": "andropov-video-player__button",
+   "label": "",
+   "w": 44,
+   "h": 44,
+   "ariaLabel": null
+  },
+  {
+   "width": 390,
+   "url": "/id573499/5480257-obzor-igr-luchshie-i-hudshie-iz-projdennyh-igr",
+   "tag": "button",
+   "cls": "andropov-video-player__button",
+   "host": "andropov-video-player__button",
+   "label": "",
+   "w": 44,
+   "h": 44,
+   "ariaLabel": null
+  },
+  {
+   "width": 390,
+   "url": "/id573499/5480257-obzor-igr-luchshie-i-hudshie-iz-projdennyh-igr",
+   "tag": "button",
+   "cls": "andropov-video-player__button",
+   "host": "andropov-video-player__button",
+   "label": "",
+   "w": 44,
+   "h": 44,
+   "ariaLabel": null
+  },
+  {
+   "width": 390,
+   "url": "/id573499/5480257-obzor-igr-luchshie-i-hudshie-iz-projdennyh-igr",
+   "tag": "button",
+   "cls": "content-footer-button.content-footer-button--default",
+   "host": "content-footer-button",
+   "label": "505",
+   "w": 55.3,
+   "h": 28,
+   "ariaLabel": null
+  },
+  {
+   "width": 390,
+   "url": "/id573499/5480257-obzor-igr-luchshie-i-hudshie-iz-projdennyh-igr",
+   "tag": "a",
+   "cls": "comments-counter.content-footer__item",
+   "host": "comments-counter",
+   "label": "323",
+   "w": 55.3,
+   "h": 28,
+   "ariaLabel": null
+  },
+  {
+   "width": 390,
+   "url": "/id573499/5480257-obzor-igr-luchshie-i-hudshie-iz-projdennyh-igr",
+   "tag": "button",
+   "cls": "content-footer-button.content-footer-button--default",
+   "host": "content-footer-button",
+   "label": "323",
+   "w": 55.3,
+   "h": 28,
+   "ariaLabel": null
+  },
+  {
+   "width": 390,
+   "url": "/id573499/5480257-obzor-igr-luchshie-i-hudshie-iz-projdennyh-igr",
+   "tag": "button",
+   "cls": "content-footer-button.content-footer-button--default",
+   "host": "content-footer-button",
+   "label": "",
+   "w": 28,
+   "h": 28,
+   "ariaLabel": null
+  },
+  {
+   "width": 390,
+   "url": "/id573499/5480257-obzor-igr-luchshie-i-hudshie-iz-projdennyh-igr",
+   "tag": "a",
+   "cls": "tabbar__item",
+   "host": "tabbar__item",
+   "label": "",
+   "w": 59.7,
+   "h": 50,
+   "ariaLabel": null
+  },
+  {
+   "width": 390,
+   "url": "/id573499/5480257-obzor-igr-luchshie-i-hudshie-iz-projdennyh-igr",
+   "tag": "a",
+   "cls": "tabbar__item",
+   "host": "tabbar__item",
+   "label": "",
+   "w": 59.7,
+   "h": 50,
+   "ariaLabel": null
+  },
+  {
+   "width": 390,
+   "url": "/id573499/5480257-obzor-igr-luchshie-i-hudshie-iz-projdennyh-igr",
+   "tag": "a",
+   "cls": "tabbar__item",
+   "host": "tabbar__item",
+   "label": "",
+   "w": 59.7,
+   "h": 50,
+   "ariaLabel": null
+  },
+  {
+   "width": 390,
+   "url": "/id573499/5480257-obzor-igr-luchshie-i-hudshie-iz-projdennyh-igr",
+   "tag": "a",
+   "cls": "tabbar__item",
+   "host": "tabbar__item",
+   "label": "",
+   "w": 59.7,
+   "h": 50,
+   "ariaLabel": null
+  },
+  {
+   "width": 390,
+   "url": "/id573499/5480257-obzor-igr-luchshie-i-hudshie-iz-projdennyh-igr",
+   "tag": "a",
+   "cls": "tabbar__item",
+   "host": "tabbar__item",
+   "label": "",
+   "w": 59.7,
+   "h": 50,
+   "ariaLabel": null
+  },
+  {
+   "width": 390,
+   "url": "/id573499/5480257-obzor-igr-luchshie-i-hudshie-iz-projdennyh-igr",
+   "tag": "a",
+   "cls": "tabbar__item",
+   "host": "tabbar__item",
+   "label": "",
+   "w": 59.7,
+   "h": 50,
+   "ariaLabel": null
+  },
+  {
+   "width": 390,
+   "url": "/id573499/5480257-obzor-igr-luchshie-i-hudshie-iz-projdennyh-igr",
+   "tag": "a",
+   "cls": "",
+   "host": "cookie-consent-banner__text",
+   "label": "куки",
+   "w": 27.7,
+   "h": 15,
+   "ariaLabel": null
+  },
+  {
+   "width": 390,
+   "url": "/id573499/5480257-obzor-igr-luchshie-i-hudshie-iz-projdennyh-igr",
+   "tag": "button",
+   "cls": "button.button--size-m",
+   "host": "button",
+   "label": "OK",
+   "w": 47.8,
+   "h": 34,
+   "ariaLabel": null
+  },
+  {
+   "width": 390,
+   "url": "/games/5475500-igry-s-zimney-atmosferoy",
+   "tag": "a",
+   "cls": "distribution__link",
+   "host": "distribution__link",
+   "label": "Как хорошо вы распознаёте ИИ?",
+   "w": 358,
+   "h": 42,
+   "ariaLabel": null
+  },
+  {
+   "width": 390,
+   "url": "/games/5475500-igry-s-zimney-atmosferoy",
+   "tag": "a",
+   "cls": "header__logo",
+   "host": "header__logo",
+   "label": "",
+   "w": 102,
+   "h": 60,
+   "ariaLabel": null
+  },
+  {
+   "width": 390,
+   "url": "/games/5475500-igry-s-zimney-atmosferoy",
+   "tag": "button",
+   "cls": "button.button--size-l",
+   "host": "button",
+   "label": "",
+   "w": 42,
+   "h": 42,
+   "ariaLabel": null
+  },
+  {
+   "width": 390,
+   "url": "/games/5475500-igry-s-zimney-atmosferoy",
+   "tag": "a",
+   "cls": "author__avatar",
+   "host": "author__avatar",
+   "label": "",
+   "w": 40,
+   "h": 40,
+   "ariaLabel": null
+  },
+  {
+   "width": 390,
+   "url": "/games/5475500-igry-s-zimney-atmosferoy",
+   "tag": "a",
+   "cls": "author__avatar-sticker",
+   "host": "author__avatar-sticker",
+   "label": "",
+   "w": 22,
+   "h": 22,
+   "ariaLabel": null
+  },
+  {
+   "width": 390,
+   "url": "/games/5475500-igry-s-zimney-atmosferoy",
+   "tag": "a",
+   "cls": "author__name",
+   "host": "author__name",
+   "label": "Donatov.Net",
+   "w": 82.3,
+   "h": 22,
+   "ariaLabel": null
+  },
+  {
+   "width": 390,
+   "url": "/games/5475500-igry-s-zimney-atmosferoy",
+   "tag": "a",
+   "cls": "content-header__topic",
+   "host": "content-header__topic",
+   "label": "Игры",
+   "w": 32.1,
+   "h": 18,
+   "ariaLabel": null
+  },
+  {
+   "width": 390,
+   "url": "/games/5475500-igry-s-zimney-atmosferoy",
+   "tag": "a",
+   "cls": "noshrink",
+   "host": "noshrink",
+   "label": "1ч",
+   "w": 14.4,
+   "h": 18,
+   "ariaLabel": null
+  },
+  {
+   "width": 390,
+   "url": "/games/5475500-igry-s-zimney-atmosferoy",
+   "tag": "button",
+   "cls": "button.button--size-s",
+   "host": "button",
+   "label": "",
+   "w": 28,
+   "h": 28,
+   "ariaLabel": null
+  },
+  {
+   "width": 390,
+   "url": "/games/5475500-igry-s-zimney-atmosferoy",
+   "tag": "button",
+   "cls": "button.button--size-s",
+   "host": "button",
+   "label": "Подписаться",
+   "w": 100.3,
+   "h": 28,
+   "ariaLabel": null
+  },
+  {
+   "width": 390,
+   "url": "/games/5475500-igry-s-zimney-atmosferoy",
+   "tag": "button",
+   "cls": "content-footer-button.content-footer-button--default",
+   "host": "content-footer-button",
+   "label": "20",
+   "w": 46.9,
+   "h": 28,
+   "ariaLabel": null
+  },
+  {
+   "width": 390,
+   "url": "/games/5475500-igry-s-zimney-atmosferoy",
+   "tag": "a",
+   "cls": "comments-counter.content-footer__item",
+   "host": "comments-counter",
+   "label": "24",
+   "w": 46.9,
+   "h": 28,
+   "ariaLabel": null
+  },
+  {
+   "width": 390,
+   "url": "/games/5475500-igry-s-zimney-atmosferoy",
+   "tag": "button",
+   "cls": "content-footer-button.content-footer-button--default",
+   "host": "content-footer-button",
+   "label": "24",
+   "w": 46.9,
+   "h": 28,
+   "ariaLabel": null
+  },
+  {
+   "width": 390,
+   "url": "/games/5475500-igry-s-zimney-atmosferoy",
+   "tag": "button",
+   "cls": "content-footer-button.content-footer-button--default",
+   "host": "content-footer-button",
+   "label": "",
+   "w": 28,
+   "h": 28,
+   "ariaLabel": null
+  },
+  {
+   "width": 390,
+   "url": "/games/5475500-igry-s-zimney-atmosferoy",
+   "tag": "a",
+   "cls": "tabbar__item",
+   "host": "tabbar__item",
+   "label": "",
+   "w": 59.7,
+   "h": 50,
+   "ariaLabel": null
+  },
+  {
+   "width": 390,
+   "url": "/games/5475500-igry-s-zimney-atmosferoy",
+   "tag": "a",
+   "cls": "tabbar__item",
+   "host": "tabbar__item",
+   "label": "",
+   "w": 59.7,
+   "h": 50,
+   "ariaLabel": null
+  },
+  {
+   "width": 390,
+   "url": "/games/5475500-igry-s-zimney-atmosferoy",
+   "tag": "a",
+   "cls": "tabbar__item",
+   "host": "tabbar__item",
+   "label": "",
+   "w": 59.7,
+   "h": 50,
+   "ariaLabel": null
+  },
+  {
+   "width": 390,
+   "url": "/games/5475500-igry-s-zimney-atmosferoy",
+   "tag": "a",
+   "cls": "tabbar__item",
+   "host": "tabbar__item",
+   "label": "",
+   "w": 59.7,
+   "h": 50,
+   "ariaLabel": null
+  },
+  {
+   "width": 390,
+   "url": "/games/5475500-igry-s-zimney-atmosferoy",
+   "tag": "a",
+   "cls": "tabbar__item",
+   "host": "tabbar__item",
+   "label": "",
+   "w": 59.7,
+   "h": 50,
+   "ariaLabel": null
+  },
+  {
+   "width": 390,
+   "url": "/games/5475500-igry-s-zimney-atmosferoy",
+   "tag": "a",
+   "cls": "tabbar__item",
+   "host": "tabbar__item",
+   "label": "",
+   "w": 59.7,
+   "h": 50,
+   "ariaLabel": null
+  },
+  {
+   "width": 390,
+   "url": "/games/5475500-igry-s-zimney-atmosferoy",
+   "tag": "a",
+   "cls": "",
+   "host": "cookie-consent-banner__text",
+   "label": "куки",
+   "w": 27.7,
+   "h": 15,
+   "ariaLabel": null
+  },
+  {
+   "width": 390,
+   "url": "/games/5475500-igry-s-zimney-atmosferoy",
+   "tag": "button",
+   "cls": "button.button--size-m",
+   "host": "button",
+   "label": "OK",
+   "w": 47.8,
+   "h": 34,
+   "ariaLabel": null
+  },
+  {
+   "width": 390,
+   "url": "/settings/appearance",
+   "tag": "a",
+   "cls": "distribution__link",
+   "host": "distribution__link",
+   "label": "Новогодняя распродажа в Steam",
+   "w": 358,
+   "h": 42,
+   "ariaLabel": null
+  },
+  {
+   "width": 390,
+   "url": "/settings/appearance",
+   "tag": "a",
+   "cls": "header__logo",
+   "host": "header__logo",
+   "label": "",
+   "w": 102,
+   "h": 60,
+   "ariaLabel": null
+  },
+  {
+   "width": 390,
+   "url": "/settings/appearance",
+   "tag": "button",
+   "cls": "button.button--size-l",
+   "host": "button",
+   "label": "",
+   "w": 42,
+   "h": 42,
+   "ariaLabel": null
+  },
+  {
+   "width": 390,
+   "url": "/settings/appearance",
+   "tag": "input",
+   "cls": "radio__input",
+   "host": "radio__input",
+   "label": "",
+   "w": 108.2,
+   "h": 32,
+   "ariaLabel": null
+  },
+  {
+   "width": 390,
+   "url": "/settings/appearance",
+   "tag": "input",
+   "cls": "radio__input",
+   "host": "radio__input",
+   "label": "",
+   "w": 108.2,
+   "h": 32,
+   "ariaLabel": null
+  },
+  {
+   "width": 390,
+   "url": "/settings/appearance",
+   "tag": "input",
+   "cls": "radio__input",
+   "host": "radio__input",
+   "label": "",
+   "w": 108.2,
+   "h": 32,
+   "ariaLabel": null
+  },
+  {
+   "width": 390,
+   "url": "/settings/appearance",
+   "tag": "button",
+   "cls": "b3kUJqmM.zvEjzVpg",
+   "host": "b3kUJqmM",
+   "label": "Классика",
+   "w": 175,
+   "h": 143.5,
+   "ariaLabel": null
+  },
+  {
+   "width": 390,
+   "url": "/settings/appearance",
+   "tag": "button",
+   "cls": "b3kUJqmM",
+   "host": "b3kUJqmM",
+   "label": "Контрастная",
+   "w": 175,
+   "h": 143.5,
+   "ariaLabel": null
+  },
+  {
+   "width": 390,
+   "url": "/settings/appearance",
+   "tag": "button",
+   "cls": "b3kUJqmM",
+   "host": "b3kUJqmM",
+   "label": "GTA",
+   "w": 175,
+   "h": 143.5,
+   "ariaLabel": null
+  },
+  {
+   "width": 390,
+   "url": "/settings/appearance",
+   "tag": "button",
+   "cls": "b3kUJqmM",
+   "host": "b3kUJqmM",
+   "label": "Игры",
+   "w": 175,
+   "h": 143.5,
+   "ariaLabel": null
+  },
+  {
+   "width": 390,
+   "url": "/settings/appearance",
+   "tag": "button",
+   "cls": "b3kUJqmM",
+   "host": "b3kUJqmM",
+   "label": "DTF",
+   "w": 175,
+   "h": 143.5,
+   "ariaLabel": null
+  },
+  {
+   "width": 390,
+   "url": "/settings/appearance",
+   "tag": "a",
+   "cls": "tabbar__item",
+   "host": "tabbar__item",
+   "label": "",
+   "w": 59.7,
+   "h": 50,
+   "ariaLabel": null
+  },
+  {
+   "width": 390,
+   "url": "/settings/appearance",
+   "tag": "a",
+   "cls": "tabbar__item",
+   "host": "tabbar__item",
+   "label": "",
+   "w": 59.7,
+   "h": 50,
+   "ariaLabel": null
+  },
+  {
+   "width": 390,
+   "url": "/settings/appearance",
+   "tag": "a",
+   "cls": "tabbar__item",
+   "host": "tabbar__item",
+   "label": "",
+   "w": 59.7,
+   "h": 50,
+   "ariaLabel": null
+  },
+  {
+   "width": 390,
+   "url": "/settings/appearance",
+   "tag": "a",
+   "cls": "tabbar__item",
+   "host": "tabbar__item",
+   "label": "",
+   "w": 59.7,
+   "h": 50,
+   "ariaLabel": null
+  },
+  {
+   "width": 390,
+   "url": "/settings/appearance",
+   "tag": "a",
+   "cls": "tabbar__item",
+   "host": "tabbar__item",
+   "label": "",
+   "w": 59.7,
+   "h": 50,
+   "ariaLabel": null
+  },
+  {
+   "width": 390,
+   "url": "/settings/appearance",
+   "tag": "a",
+   "cls": "tabbar__item",
+   "host": "tabbar__item",
+   "label": "",
+   "w": 59.7,
+   "h": 50,
+   "ariaLabel": null
+  },
+  {
+   "width": 390,
+   "url": "/settings/appearance",
+   "tag": "a",
+   "cls": "",
+   "host": "cookie-consent-banner__text",
+   "label": "куки",
+   "w": 27.7,
+   "h": 15,
+   "ariaLabel": null
+  },
+  {
+   "width": 390,
+   "url": "/settings/appearance",
+   "tag": "button",
+   "cls": "button.button--size-m",
+   "host": "button",
+   "label": "OK",
+   "w": 47.8,
+   "h": 34,
+   "ariaLabel": null
+  },
+  {
+   "width": 360,
+   "url": "/",
+   "tag": "a",
+   "cls": "distribution__link",
+   "host": "distribution__link",
+   "label": "Как работает мультибанкинг",
+   "w": 328,
+   "h": 42,
+   "ariaLabel": null
+  },
+  {
+   "width": 360,
+   "url": "/",
+   "tag": "a",
+   "cls": "header__logo",
+   "host": "header__logo",
+   "label": "",
+   "w": 102,
+   "h": 60,
+   "ariaLabel": null
+  },
+  {
+   "width": 360,
+   "url": "/",
+   "tag": "a",
+   "cls": "tabs__tab.tabs__tab--active",
+   "host": "tabs__tab",
+   "label": "Популярное",
+   "w": 85.2,
+   "h": 56,
+   "ariaLabel": null
+  },
+  {
+   "width": 360,
+   "url": "/",
+   "tag": "a",
+   "cls": "tabs__tab",
+   "host": "tabs__tab",
+   "label": "Свежее",
+   "w": 53.6,
+   "h": 56,
+   "ariaLabel": null
+  },
+  {
+   "width": 360,
+   "url": "/",
+   "tag": "button",
+   "cls": "icon-button",
+   "host": "icon-button",
+   "label": "",
+   "w": 32,
+   "h": 32,
+   "ariaLabel": null
+  },
+  {
+   "width": 360,
+   "url": "/",
+   "tag": "a",
+   "cls": "news-widget__title",
+   "host": "news-widget__title",
+   "label": "По «Моей геройской академии» а",
+   "w": 314.8,
+   "h": 72,
+   "ariaLabel": null
+  },
+  {
+   "width": 360,
+   "url": "/",
+   "tag": "a",
+   "cls": "comments-counter.news-widget__comments-counter",
+   "host": "comments-counter",
+   "label": "81",
+   "w": 38.6,
+   "h": 22,
+   "ariaLabel": null
+  },
+  {
+   "width": 360,
+   "url": "/",
+   "tag": "button",
+   "cls": "content-footer-button.content-footer-button--small",
+   "host": "content-footer-button",
+   "label": "81",
+   "w": 38.6,
+   "h": 22,
+   "ariaLabel": null
+  },
+  {
+   "width": 360,
+   "url": "/",
+   "tag": "a",
+   "cls": "news-widget__title",
+   "host": "news-widget__title",
+   "label": "Вышел первый эпизод Astartes I",
+   "w": 321.5,
+   "h": 72,
+   "ariaLabel": null
+  },
+  {
+   "width": 360,
+   "url": "/",
+   "tag": "a",
+   "cls": "comments-counter.news-widget__comments-counter",
+   "host": "comments-counter",
+   "label": "154",
+   "w": 45.9,
+   "h": 22,
+   "ariaLabel": null
+  },
+  {
+   "width": 360,
+   "url": "/",
+   "tag": "button",
+   "cls": "content-footer-button.content-footer-button--small",
+   "host": "content-footer-button",
+   "label": "154",
+   "w": 45.9,
+   "h": 22,
+   "ariaLabel": null
+  },
+  {
+   "width": 360,
+   "url": "/",
+   "tag": "a",
+   "cls": "news-widget__title",
+   "host": "news-widget__title",
+   "label": "«Пламя решимости, разожжённое ",
+   "w": 321.2,
+   "h": 72,
+   "ariaLabel": null
+  },
+  {
+   "width": 360,
+   "url": "/",
+   "tag": "a",
+   "cls": "comments-counter.news-widget__comments-counter",
+   "host": "comments-counter",
+   "label": "101",
+   "w": 45.9,
+   "h": 22,
+   "ariaLabel": null
+  },
+  {
+   "width": 360,
+   "url": "/",
+   "tag": "button",
+   "cls": "content-footer-button.content-footer-button--small",
+   "host": "content-footer-button",
+   "label": "101",
+   "w": 45.9,
+   "h": 22,
+   "ariaLabel": null
+  },
+  {
+   "width": 360,
+   "url": "/",
+   "tag": "a",
+   "cls": "news-widget__title",
+   "host": "news-widget__title",
+   "label": "Valve не будет проводить сторо",
+   "w": 318.4,
+   "h": 72,
+   "ariaLabel": null
+  },
+  {
+   "width": 360,
+   "url": "/",
+   "tag": "a",
+   "cls": "comments-counter.news-widget__comments-counter",
+   "host": "comments-counter",
+   "label": "164",
+   "w": 45.9,
+   "h": 22,
+   "ariaLabel": null
+  },
+  {
+   "width": 360,
+   "url": "/",
+   "tag": "button",
+   "cls": "content-footer-button.content-footer-button--small",
+   "host": "content-footer-button",
+   "label": "164",
+   "w": 45.9,
+   "h": 22,
+   "ariaLabel": null
+  },
+  {
+   "width": 360,
+   "url": "/",
+   "tag": "button",
+   "cls": "news-widget__show-more",
+   "host": "news-widget__show-more",
+   "label": "Показать ещё",
+   "w": 137,
+   "h": 26,
+   "ariaLabel": null
+  },
+  {
+   "width": 360,
+   "url": "/",
+   "tag": "a",
+   "cls": "author__avatar",
+   "host": "author__avatar",
+   "label": "",
+   "w": 40,
+   "h": 40,
+   "ariaLabel": null
+  },
+  {
+   "width": 360,
+   "url": "/",
+   "tag": "a",
+   "cls": "author__avatar-sticker",
+   "host": "author__avatar-sticker",
+   "label": "",
+   "w": 22,
+   "h": 22,
+   "ariaLabel": null
+  },
+  {
+   "width": 360,
+   "url": "/",
+   "tag": "a",
+   "cls": "author__name",
+   "host": "author__name",
+   "label": "Артём Литвинов",
+   "w": 117,
+   "h": 22,
+   "ariaLabel": null
+  },
+  {
+   "width": 360,
+   "url": "/",
+   "tag": "a",
+   "cls": "content-header__topic",
+   "host": "content-header__topic",
+   "label": "Кино и сериалы",
+   "w": 97.8,
+   "h": 18,
+   "ariaLabel": null
+  },
+  {
+   "width": 360,
+   "url": "/",
+   "tag": "a",
+   "cls": "noshrink",
+   "host": "noshrink",
+   "label": "16:27",
+   "w": 32.4,
+   "h": 18,
+   "ariaLabel": null
+  },
+  {
+   "width": 360,
+   "url": "/",
+   "tag": "button",
+   "cls": "button.button--size-s",
+   "host": "button",
+   "label": "",
+   "w": 28,
+   "h": 28,
+   "ariaLabel": null
+  },
+  {
+   "width": 360,
+   "url": "/",
+   "tag": "button",
+   "cls": "button.button--size-s",
+   "host": "button",
+   "label": "",
+   "w": 28,
+   "h": 28,
+   "ariaLabel": null
+  },
+  {
+   "width": 360,
+   "url": "/",
+   "tag": "a",
+   "cls": "",
+   "host": "",
+   "label": "«Лучше звоните Солу». Психолог",
+   "w": 327.7,
+   "h": 102,
+   "ariaLabel": null
+  },
+  {
+   "width": 360,
+   "url": "/",
+   "tag": "a",
+   "cls": "",
+   "host": "block-text",
+   "label": "разбор «Во все тяжкие»",
+   "w": 191.1,
+   "h": 20,
+   "ariaLabel": null
+  },
+  {
+   "width": 360,
+   "url": "/",
+   "tag": "button",
+   "cls": "link-button.link-button--default",
+   "host": "link-button",
+   "label": "Показать полностью",
+   "w": 192.5,
+   "h": 26,
+   "ariaLabel": null
+  },
+  {
+   "width": 360,
+   "url": "/",
+   "tag": "a",
+   "cls": "comments-counter.content-footer__item",
+   "host": "comments-counter",
+   "label": "129",
+   "w": 55.3,
+   "h": 28,
+   "ariaLabel": null
+  },
+  {
+   "width": 360,
+   "url": "/",
+   "tag": "button",
+   "cls": "content-footer-button.content-footer-button--default",
+   "host": "content-footer-button",
+   "label": "129",
+   "w": 55.3,
+   "h": 28,
+   "ariaLabel": null
+  },
+  {
+   "width": 360,
+   "url": "/",
+   "tag": "button",
+   "cls": "content-footer-button.content-footer-button--default",
+   "host": "content-footer-button",
+   "label": "157",
+   "w": 55.3,
+   "h": 28,
+   "ariaLabel": null
+  },
+  {
+   "width": 360,
+   "url": "/",
+   "tag": "button",
+   "cls": "content-footer-button.content-footer-button--default",
+   "host": "content-footer-button",
+   "label": "",
+   "w": 28,
+   "h": 28,
+   "ariaLabel": null
+  },
+  {
+   "width": 360,
+   "url": "/",
+   "tag": "button",
+   "cls": "content-footer-button.content-footer-button--default",
+   "host": "content-footer-button",
+   "label": "",
+   "w": 28,
+   "h": 28,
+   "ariaLabel": null
+  },
+  {
+   "width": 360,
+   "url": "/",
+   "tag": "button",
+   "cls": "content-footer-button.content-footer-button--default",
+   "host": "content-footer-button",
+   "label": "41K",
+   "w": 56.3,
+   "h": 28,
+   "ariaLabel": null
+  },
+  {
+   "width": 360,
+   "url": "/",
+   "tag": "a",
+   "cls": "content-comment",
+   "host": "content-comment",
+   "label": "Всё равно считаю арку с братом",
+   "w": 360,
+   "h": 50,
+   "ariaLabel": null
+  },
+  {
+   "width": 360,
+   "url": "/",
+   "tag": "a",
+   "cls": "author__avatar",
+   "host": "author__avatar",
+   "label": "",
+   "w": 40,
+   "h": 40,
+   "ariaLabel": null
+  },
+  {
+   "width": 360,
+   "url": "/",
+   "tag": "a",
+   "cls": "author__name",
+   "host": "author__name",
+   "label": "Raven SD",
+   "w": 63.8,
+   "h": 22,
+   "ariaLabel": null
+  },
+  {
+   "width": 360,
+   "url": "/",
+   "tag": "a",
+   "cls": "noshrink",
+   "host": "noshrink",
+   "label": "17:13",
+   "w": 32.4,
+   "h": 18,
+   "ariaLabel": null
+  },
+  {
+   "width": 360,
+   "url": "/",
+   "tag": "button",
+   "cls": "button.button--size-s",
+   "host": "button",
+   "label": "",
+   "w": 28,
+   "h": 28,
+   "ariaLabel": null
+  },
+  {
+   "width": 360,
+   "url": "/",
+   "tag": "button",
+   "cls": "button.button--size-s",
+   "host": "button",
+   "label": "",
+   "w": 28,
+   "h": 28,
+   "ariaLabel": null
+  },
+  {
+   "width": 360,
+   "url": "/",
+   "tag": "a",
+   "cls": "",
+   "host": "",
+   "label": "Начал играть в 007 First Light",
+   "w": 293,
+   "h": 24,
+   "ariaLabel": null
+  },
+  {
+   "width": 360,
+   "url": "/",
+   "tag": "button",
+   "cls": "link-button.link-button--default",
+   "host": "link-button",
+   "label": "Показать полностью",
+   "w": 192.5,
+   "h": 26,
+   "ariaLabel": null
+  },
+  {
+   "width": 360,
+   "url": "/",
+   "tag": "a",
+   "cls": "comments-counter.content-footer__item",
+   "host": "comments-counter",
+   "label": "163",
+   "w": 55.3,
+   "h": 28,
+   "ariaLabel": null
+  },
+  {
+   "width": 360,
+   "url": "/",
+   "tag": "button",
+   "cls": "content-footer-button.content-footer-button--default",
+   "host": "content-footer-button",
+   "label": "163",
+   "w": 55.3,
+   "h": 28,
+   "ariaLabel": null
+  },
+  {
+   "width": 360,
+   "url": "/",
+   "tag": "button",
+   "cls": "content-footer-button.content-footer-button--default",
+   "host": "content-footer-button",
+   "label": "13",
+   "w": 46.9,
+   "h": 28,
+   "ariaLabel": null
+  },
+  {
+   "width": 360,
+   "url": "/",
+   "tag": "button",
+   "cls": "content-footer-button.content-footer-button--default",
+   "host": "content-footer-button",
+   "label": "",
+   "w": 28,
+   "h": 28,
+   "ariaLabel": null
+  },
+  {
+   "width": 360,
+   "url": "/",
+   "tag": "button",
+   "cls": "content-footer-button.content-footer-button--default",
+   "host": "content-footer-button",
+   "label": "",
+   "w": 28,
+   "h": 28,
+   "ariaLabel": null
+  },
+  {
+   "width": 360,
+   "url": "/",
+   "tag": "button",
+   "cls": "content-footer-button.content-footer-button--default",
+   "host": "content-footer-button",
+   "label": "22K",
+   "w": 56.3,
+   "h": 28,
+   "ariaLabel": null
+  },
+  {
+   "width": 360,
+   "url": "/",
+   "tag": "a",
+   "cls": "content-comment",
+   "host": "content-comment",
+   "label": "Подтверждаю, другие игры ругаю",
+   "w": 360,
+   "h": 50,
+   "ariaLabel": null
+  },
+  {
+   "width": 360,
+   "url": "/",
+   "tag": "a",
+   "cls": "write-button",
+   "host": "write-button",
+   "label": "",
+   "w": 48,
+   "h": 48,
+   "ariaLabel": null
+  },
+  {
+   "width": 360,
+   "url": "/",
+   "tag": "button",
+   "cls": "button.button--size-xl",
+   "host": "button",
+   "label": "",
+   "w": 48,
+   "h": 48,
+   "ariaLabel": null
+  },
+  {
+   "width": 360,
+   "url": "/",
+   "tag": "a",
+   "cls": "tabbar__item.tabbar__item--active",
+   "host": "tabbar__item",
+   "label": "",
+   "w": 54.7,
+   "h": 50,
+   "ariaLabel": null
+  },
+  {
+   "width": 360,
+   "url": "/",
+   "tag": "a",
+   "cls": "tabbar__item",
+   "host": "tabbar__item",
+   "label": "",
+   "w": 54.7,
+   "h": 50,
+   "ariaLabel": null
+  },
+  {
+   "width": 360,
+   "url": "/",
+   "tag": "a",
+   "cls": "tabbar__item",
+   "host": "tabbar__item",
+   "label": "",
+   "w": 54.7,
+   "h": 50,
+   "ariaLabel": null
+  },
+  {
+   "width": 360,
+   "url": "/",
+   "tag": "a",
+   "cls": "tabbar__item",
+   "host": "tabbar__item",
+   "label": "",
+   "w": 54.7,
+   "h": 50,
+   "ariaLabel": null
+  },
+  {
+   "width": 360,
+   "url": "/",
+   "tag": "a",
+   "cls": "tabbar__item",
+   "host": "tabbar__item",
+   "label": "",
+   "w": 54.7,
+   "h": 50,
+   "ariaLabel": null
+  },
+  {
+   "width": 360,
+   "url": "/",
+   "tag": "a",
+   "cls": "tabbar__item",
+   "host": "tabbar__item",
+   "label": "",
+   "w": 54.7,
+   "h": 50,
+   "ariaLabel": null
+  },
+  {
+   "width": 360,
+   "url": "/",
+   "tag": "a",
+   "cls": "",
+   "host": "cookie-consent-banner__text",
+   "label": "куки",
+   "w": 27.7,
+   "h": 15,
+   "ariaLabel": null
+  },
+  {
+   "width": 360,
+   "url": "/",
+   "tag": "button",
+   "cls": "button.button--size-m",
+   "host": "button",
+   "label": "OK",
+   "w": 47.8,
+   "h": 34,
+   "ariaLabel": null
+  },
+  {
+   "width": 360,
+   "url": "/id573499/5480257-obzor-igr-luchshie-i-hudshie-iz-projdennyh-igr",
+   "tag": "a",
+   "cls": "distribution__link",
+   "host": "distribution__link",
+   "label": "Новогодняя распродажа в Steam",
+   "w": 328,
+   "h": 42,
+   "ariaLabel": null
+  },
+  {
+   "width": 360,
+   "url": "/id573499/5480257-obzor-igr-luchshie-i-hudshie-iz-projdennyh-igr",
+   "tag": "a",
+   "cls": "header__logo",
+   "host": "header__logo",
+   "label": "",
+   "w": 102,
+   "h": 60,
+   "ariaLabel": null
+  },
+  {
+   "width": 360,
+   "url": "/id573499/5480257-obzor-igr-luchshie-i-hudshie-iz-projdennyh-igr",
+   "tag": "button",
+   "cls": "button.button--size-l",
+   "host": "button",
+   "label": "",
+   "w": 42,
+   "h": 42,
+   "ariaLabel": null
+  },
+  {
+   "width": 360,
+   "url": "/id573499/5480257-obzor-igr-luchshie-i-hudshie-iz-projdennyh-igr",
+   "tag": "a",
+   "cls": "author__avatar",
+   "host": "author__avatar",
+   "label": "",
+   "w": 40,
+   "h": 40,
+   "ariaLabel": null
+  },
+  {
+   "width": 360,
+   "url": "/id573499/5480257-obzor-igr-luchshie-i-hudshie-iz-projdennyh-igr",
+   "tag": "a",
+   "cls": "author__name",
+   "host": "author__name",
+   "label": "Dasteet",
+   "w": 51.7,
+   "h": 22,
+   "ariaLabel": null
+  },
+  {
+   "width": 360,
+   "url": "/id573499/5480257-obzor-igr-luchshie-i-hudshie-iz-projdennyh-igr",
+   "tag": "a",
+   "cls": "noshrink",
+   "host": "noshrink",
+   "label": "09:28",
+   "w": 32.4,
+   "h": 18,
+   "ariaLabel": null
+  },
+  {
+   "width": 360,
+   "url": "/id573499/5480257-obzor-igr-luchshie-i-hudshie-iz-projdennyh-igr",
+   "tag": "button",
+   "cls": "button.button--size-s",
+   "host": "button",
+   "label": "",
+   "w": 28,
+   "h": 28,
+   "ariaLabel": null
+  },
+  {
+   "width": 360,
+   "url": "/id573499/5480257-obzor-igr-luchshie-i-hudshie-iz-projdennyh-igr",
+   "tag": "button",
+   "cls": "button.button--size-s",
+   "host": "button",
+   "label": "Подписаться",
+   "w": 100.3,
+   "h": 28,
+   "ariaLabel": null
+  },
+  {
+   "width": 360,
+   "url": "/id573499/5480257-obzor-igr-luchshie-i-hudshie-iz-projdennyh-igr",
+   "tag": "button",
+   "cls": "andropov-video-player__button",
+   "host": "andropov-video-player__button",
+   "label": "",
+   "w": 44,
+   "h": 44,
+   "ariaLabel": null
+  },
+  {
+   "width": 360,
+   "url": "/id573499/5480257-obzor-igr-luchshie-i-hudshie-iz-projdennyh-igr",
+   "tag": "button",
+   "cls": "andropov-video-player__button",
+   "host": "andropov-video-player__button",
+   "label": "",
+   "w": 44,
+   "h": 44,
+   "ariaLabel": null
+  },
+  {
+   "width": 360,
+   "url": "/id573499/5480257-obzor-igr-luchshie-i-hudshie-iz-projdennyh-igr",
+   "tag": "button",
+   "cls": "andropov-video-player__button",
+   "host": "andropov-video-player__button",
+   "label": "",
+   "w": 44,
+   "h": 44,
+   "ariaLabel": null
+  },
+  {
+   "width": 360,
+   "url": "/id573499/5480257-obzor-igr-luchshie-i-hudshie-iz-projdennyh-igr",
+   "tag": "button",
+   "cls": "content-footer-button.content-footer-button--default",
+   "host": "content-footer-button",
+   "label": "505",
+   "w": 55.3,
+   "h": 28,
+   "ariaLabel": null
+  },
+  {
+   "width": 360,
+   "url": "/id573499/5480257-obzor-igr-luchshie-i-hudshie-iz-projdennyh-igr",
+   "tag": "a",
+   "cls": "comments-counter.content-footer__item",
+   "host": "comments-counter",
+   "label": "323",
+   "w": 55.3,
+   "h": 28,
+   "ariaLabel": null
+  },
+  {
+   "width": 360,
+   "url": "/id573499/5480257-obzor-igr-luchshie-i-hudshie-iz-projdennyh-igr",
+   "tag": "button",
+   "cls": "content-footer-button.content-footer-button--default",
+   "host": "content-footer-button",
+   "label": "323",
+   "w": 55.3,
+   "h": 28,
+   "ariaLabel": null
+  },
+  {
+   "width": 360,
+   "url": "/id573499/5480257-obzor-igr-luchshie-i-hudshie-iz-projdennyh-igr",
+   "tag": "button",
+   "cls": "content-footer-button.content-footer-button--default",
+   "host": "content-footer-button",
+   "label": "",
+   "w": 28,
+   "h": 28,
+   "ariaLabel": null
+  },
+  {
+   "width": 360,
+   "url": "/id573499/5480257-obzor-igr-luchshie-i-hudshie-iz-projdennyh-igr",
+   "tag": "a",
+   "cls": "tabbar__item",
+   "host": "tabbar__item",
+   "label": "",
+   "w": 54.7,
+   "h": 50,
+   "ariaLabel": null
+  },
+  {
+   "width": 360,
+   "url": "/id573499/5480257-obzor-igr-luchshie-i-hudshie-iz-projdennyh-igr",
+   "tag": "a",
+   "cls": "tabbar__item",
+   "host": "tabbar__item",
+   "label": "",
+   "w": 54.7,
+   "h": 50,
+   "ariaLabel": null
+  },
+  {
+   "width": 360,
+   "url": "/id573499/5480257-obzor-igr-luchshie-i-hudshie-iz-projdennyh-igr",
+   "tag": "a",
+   "cls": "tabbar__item",
+   "host": "tabbar__item",
+   "label": "",
+   "w": 54.7,
+   "h": 50,
+   "ariaLabel": null
+  },
+  {
+   "width": 360,
+   "url": "/id573499/5480257-obzor-igr-luchshie-i-hudshie-iz-projdennyh-igr",
+   "tag": "a",
+   "cls": "tabbar__item",
+   "host": "tabbar__item",
+   "label": "",
+   "w": 54.7,
+   "h": 50,
+   "ariaLabel": null
+  },
+  {
+   "width": 360,
+   "url": "/id573499/5480257-obzor-igr-luchshie-i-hudshie-iz-projdennyh-igr",
+   "tag": "a",
+   "cls": "tabbar__item",
+   "host": "tabbar__item",
+   "label": "",
+   "w": 54.7,
+   "h": 50,
+   "ariaLabel": null
+  },
+  {
+   "width": 360,
+   "url": "/id573499/5480257-obzor-igr-luchshie-i-hudshie-iz-projdennyh-igr",
+   "tag": "a",
+   "cls": "tabbar__item",
+   "host": "tabbar__item",
+   "label": "",
+   "w": 54.7,
+   "h": 50,
+   "ariaLabel": null
+  },
+  {
+   "width": 360,
+   "url": "/id573499/5480257-obzor-igr-luchshie-i-hudshie-iz-projdennyh-igr",
+   "tag": "a",
+   "cls": "",
+   "host": "cookie-consent-banner__text",
+   "label": "куки",
+   "w": 27.7,
+   "h": 15,
+   "ariaLabel": null
+  },
+  {
+   "width": 360,
+   "url": "/id573499/5480257-obzor-igr-luchshie-i-hudshie-iz-projdennyh-igr",
+   "tag": "button",
+   "cls": "button.button--size-m",
+   "host": "button",
+   "label": "OK",
+   "w": 47.8,
+   "h": 34,
+   "ariaLabel": null
+  },
+  {
+   "width": 360,
+   "url": "/games/5475500-igry-s-zimney-atmosferoy",
+   "tag": "a",
+   "cls": "distribution__link",
+   "host": "distribution__link",
+   "label": "Новогодняя распродажа в Steam",
+   "w": 328,
+   "h": 42,
+   "ariaLabel": null
+  },
+  {
+   "width": 360,
+   "url": "/games/5475500-igry-s-zimney-atmosferoy",
+   "tag": "a",
+   "cls": "header__logo",
+   "host": "header__logo",
+   "label": "",
+   "w": 102,
+   "h": 60,
+   "ariaLabel": null
+  },
+  {
+   "width": 360,
+   "url": "/games/5475500-igry-s-zimney-atmosferoy",
+   "tag": "button",
+   "cls": "button.button--size-l",
+   "host": "button",
+   "label": "",
+   "w": 42,
+   "h": 42,
+   "ariaLabel": null
+  },
+  {
+   "width": 360,
+   "url": "/games/5475500-igry-s-zimney-atmosferoy",
+   "tag": "a",
+   "cls": "author__avatar",
+   "host": "author__avatar",
+   "label": "",
+   "w": 40,
+   "h": 40,
+   "ariaLabel": null
+  },
+  {
+   "width": 360,
+   "url": "/games/5475500-igry-s-zimney-atmosferoy",
+   "tag": "a",
+   "cls": "author__avatar-sticker",
+   "host": "author__avatar-sticker",
+   "label": "",
+   "w": 22,
+   "h": 22,
+   "ariaLabel": null
+  },
+  {
+   "width": 360,
+   "url": "/games/5475500-igry-s-zimney-atmosferoy",
+   "tag": "a",
+   "cls": "author__name",
+   "host": "author__name",
+   "label": "Donatov.Net",
+   "w": 82.3,
+   "h": 22,
+   "ariaLabel": null
+  },
+  {
+   "width": 360,
+   "url": "/games/5475500-igry-s-zimney-atmosferoy",
+   "tag": "a",
+   "cls": "content-header__topic",
+   "host": "content-header__topic",
+   "label": "Игры",
+   "w": 32.1,
+   "h": 18,
+   "ariaLabel": null
+  },
+  {
+   "width": 360,
+   "url": "/games/5475500-igry-s-zimney-atmosferoy",
+   "tag": "a",
+   "cls": "noshrink",
+   "host": "noshrink",
+   "label": "1ч",
+   "w": 14.4,
+   "h": 18,
+   "ariaLabel": null
+  },
+  {
+   "width": 360,
+   "url": "/games/5475500-igry-s-zimney-atmosferoy",
+   "tag": "button",
+   "cls": "button.button--size-s",
+   "host": "button",
+   "label": "",
+   "w": 28,
+   "h": 28,
+   "ariaLabel": null
+  },
+  {
+   "width": 360,
+   "url": "/games/5475500-igry-s-zimney-atmosferoy",
+   "tag": "button",
+   "cls": "button.button--size-s",
+   "host": "button",
+   "label": "Подписаться",
+   "w": 100.3,
+   "h": 28,
+   "ariaLabel": null
+  },
+  {
+   "width": 360,
+   "url": "/games/5475500-igry-s-zimney-atmosferoy",
+   "tag": "button",
+   "cls": "content-footer-button.content-footer-button--default",
+   "host": "content-footer-button",
+   "label": "20",
+   "w": 46.9,
+   "h": 28,
+   "ariaLabel": null
+  },
+  {
+   "width": 360,
+   "url": "/games/5475500-igry-s-zimney-atmosferoy",
+   "tag": "a",
+   "cls": "comments-counter.content-footer__item",
+   "host": "comments-counter",
+   "label": "23",
+   "w": 46.9,
+   "h": 28,
+   "ariaLabel": null
+  },
+  {
+   "width": 360,
+   "url": "/games/5475500-igry-s-zimney-atmosferoy",
+   "tag": "button",
+   "cls": "content-footer-button.content-footer-button--default",
+   "host": "content-footer-button",
+   "label": "23",
+   "w": 46.9,
+   "h": 28,
+   "ariaLabel": null
+  },
+  {
+   "width": 360,
+   "url": "/games/5475500-igry-s-zimney-atmosferoy",
+   "tag": "button",
+   "cls": "content-footer-button.content-footer-button--default",
+   "host": "content-footer-button",
+   "label": "",
+   "w": 28,
+   "h": 28,
+   "ariaLabel": null
+  },
+  {
+   "width": 360,
+   "url": "/games/5475500-igry-s-zimney-atmosferoy",
+   "tag": "a",
+   "cls": "tabbar__item",
+   "host": "tabbar__item",
+   "label": "",
+   "w": 54.7,
+   "h": 50,
+   "ariaLabel": null
+  },
+  {
+   "width": 360,
+   "url": "/games/5475500-igry-s-zimney-atmosferoy",
+   "tag": "a",
+   "cls": "tabbar__item",
+   "host": "tabbar__item",
+   "label": "",
+   "w": 54.7,
+   "h": 50,
+   "ariaLabel": null
+  },
+  {
+   "width": 360,
+   "url": "/games/5475500-igry-s-zimney-atmosferoy",
+   "tag": "a",
+   "cls": "tabbar__item",
+   "host": "tabbar__item",
+   "label": "",
+   "w": 54.7,
+   "h": 50,
+   "ariaLabel": null
+  },
+  {
+   "width": 360,
+   "url": "/games/5475500-igry-s-zimney-atmosferoy",
+   "tag": "a",
+   "cls": "tabbar__item",
+   "host": "tabbar__item",
+   "label": "",
+   "w": 54.7,
+   "h": 50,
+   "ariaLabel": null
+  },
+  {
+   "width": 360,
+   "url": "/games/5475500-igry-s-zimney-atmosferoy",
+   "tag": "a",
+   "cls": "tabbar__item",
+   "host": "tabbar__item",
+   "label": "",
+   "w": 54.7,
+   "h": 50,
+   "ariaLabel": null
+  },
+  {
+   "width": 360,
+   "url": "/games/5475500-igry-s-zimney-atmosferoy",
+   "tag": "a",
+   "cls": "tabbar__item",
+   "host": "tabbar__item",
+   "label": "",
+   "w": 54.7,
+   "h": 50,
+   "ariaLabel": null
+  },
+  {
+   "width": 360,
+   "url": "/games/5475500-igry-s-zimney-atmosferoy",
+   "tag": "a",
+   "cls": "",
+   "host": "cookie-consent-banner__text",
+   "label": "куки",
+   "w": 27.7,
+   "h": 15,
+   "ariaLabel": null
+  },
+  {
+   "width": 360,
+   "url": "/games/5475500-igry-s-zimney-atmosferoy",
+   "tag": "button",
+   "cls": "button.button--size-m",
+   "host": "button",
+   "label": "OK",
+   "w": 47.8,
+   "h": 34,
+   "ariaLabel": null
+  },
+  {
+   "width": 360,
+   "url": "/settings/appearance",
+   "tag": "a",
+   "cls": "distribution__link",
+   "host": "distribution__link",
+   "label": "Новогодняя распродажа в Steam",
+   "w": 328,
+   "h": 42,
+   "ariaLabel": null
+  },
+  {
+   "width": 360,
+   "url": "/settings/appearance",
+   "tag": "a",
+   "cls": "header__logo",
+   "host": "header__logo",
+   "label": "",
+   "w": 102,
+   "h": 60,
+   "ariaLabel": null
+  },
+  {
+   "width": 360,
+   "url": "/settings/appearance",
+   "tag": "button",
+   "cls": "button.button--size-l",
+   "host": "button",
+   "label": "",
+   "w": 42,
+   "h": 42,
+   "ariaLabel": null
+  },
+  {
+   "width": 360,
+   "url": "/settings/appearance",
+   "tag": "input",
+   "cls": "radio__input",
+   "host": "radio__input",
+   "label": "",
+   "w": 108.2,
+   "h": 32,
+   "ariaLabel": null
+  },
+  {
+   "width": 360,
+   "url": "/settings/appearance",
+   "tag": "input",
+   "cls": "radio__input",
+   "host": "radio__input",
+   "label": "",
+   "w": 108.2,
+   "h": 32,
+   "ariaLabel": null
+  },
+  {
+   "width": 360,
+   "url": "/settings/appearance",
+   "tag": "input",
+   "cls": "radio__input",
+   "host": "radio__input",
+   "label": "",
+   "w": 108.2,
+   "h": 32,
+   "ariaLabel": null
+  },
+  {
+   "width": 360,
+   "url": "/settings/appearance",
+   "tag": "button",
+   "cls": "b3kUJqmM.zvEjzVpg",
+   "host": "b3kUJqmM",
+   "label": "Классика",
+   "w": 160,
+   "h": 143.5,
+   "ariaLabel": null
+  },
+  {
+   "width": 360,
+   "url": "/settings/appearance",
+   "tag": "button",
+   "cls": "b3kUJqmM",
+   "host": "b3kUJqmM",
+   "label": "Контрастная",
+   "w": 160,
+   "h": 143.5,
+   "ariaLabel": null
+  },
+  {
+   "width": 360,
+   "url": "/settings/appearance",
+   "tag": "button",
+   "cls": "b3kUJqmM",
+   "host": "b3kUJqmM",
+   "label": "GTA",
+   "w": 160,
+   "h": 143.5,
+   "ariaLabel": null
+  },
+  {
+   "width": 360,
+   "url": "/settings/appearance",
+   "tag": "button",
+   "cls": "b3kUJqmM",
+   "host": "b3kUJqmM",
+   "label": "Игры",
+   "w": 160,
+   "h": 143.5,
+   "ariaLabel": null
+  },
+  {
+   "width": 360,
+   "url": "/settings/appearance",
+   "tag": "button",
+   "cls": "b3kUJqmM",
+   "host": "b3kUJqmM",
+   "label": "DTF",
+   "w": 160,
+   "h": 143.5,
+   "ariaLabel": null
+  },
+  {
+   "width": 360,
+   "url": "/settings/appearance",
+   "tag": "a",
+   "cls": "tabbar__item",
+   "host": "tabbar__item",
+   "label": "",
+   "w": 54.7,
+   "h": 50,
+   "ariaLabel": null
+  },
+  {
+   "width": 360,
+   "url": "/settings/appearance",
+   "tag": "a",
+   "cls": "tabbar__item",
+   "host": "tabbar__item",
+   "label": "",
+   "w": 54.7,
+   "h": 50,
+   "ariaLabel": null
+  },
+  {
+   "width": 360,
+   "url": "/settings/appearance",
+   "tag": "a",
+   "cls": "tabbar__item",
+   "host": "tabbar__item",
+   "label": "",
+   "w": 54.7,
+   "h": 50,
+   "ariaLabel": null
+  },
+  {
+   "width": 360,
+   "url": "/settings/appearance",
+   "tag": "a",
+   "cls": "tabbar__item",
+   "host": "tabbar__item",
+   "label": "",
+   "w": 54.7,
+   "h": 50,
+   "ariaLabel": null
+  },
+  {
+   "width": 360,
+   "url": "/settings/appearance",
+   "tag": "a",
+   "cls": "tabbar__item",
+   "host": "tabbar__item",
+   "label": "",
+   "w": 54.7,
+   "h": 50,
+   "ariaLabel": null
+  },
+  {
+   "width": 360,
+   "url": "/settings/appearance",
+   "tag": "a",
+   "cls": "tabbar__item",
+   "host": "tabbar__item",
+   "label": "",
+   "w": 54.7,
+   "h": 50,
+   "ariaLabel": null
+  },
+  {
+   "width": 360,
+   "url": "/settings/appearance",
+   "tag": "a",
+   "cls": "",
+   "host": "cookie-consent-banner__text",
+   "label": "куки",
+   "w": 27.7,
+   "h": 15,
+   "ariaLabel": null
+  },
+  {
+   "width": 360,
+   "url": "/settings/appearance",
+   "tag": "button",
+   "cls": "button.button--size-m",
+   "host": "button",
+   "label": "OK",
+   "w": 47.8,
+   "h": 34,
+   "ariaLabel": null
+  }
+ ],
+ "tabWalk": [
+  {
+   "tag": "button",
+   "cls": "xyOaXyd-.mKGpm5HX",
+   "label": "",
+   "fv": true,
+   "outline": "auto 1px rgb(16, 16, 16) offset 0px",
+   "shadow": "rgb(248, 248, 248) 0px 0px 0px 1px inset",
+   "bg": "rgb(255, 255, 255)",
+   "w": 24,
+   "h": 24,
+   "inView": false
+  },
+  {
+   "tag": "a",
+   "cls": "header__logo",
+   "label": "",
+   "fv": true,
+   "outline": "auto 1px rgb(16, 16, 16) offset 1px",
+   "shadow": "none",
+   "bg": "rgba(0, 0, 0, 0)",
+   "w": 90,
+   "h": 60,
+   "inView": true
+  },
+  {
+   "tag": "a",
+   "cls": "distribution__link",
+   "label": "Курс: как использовать ChatGPT",
+   "fv": true,
+   "outline": "auto 1px rgb(16, 16, 16) offset 1px",
+   "shadow": "none",
+   "bg": "rgba(0, 0, 0, 0)",
+   "w": 324,
+   "h": 60,
+   "inView": true
+  },
+  {
+   "tag": "button",
+   "cls": "quick-search-button",
+   "label": "",
+   "fv": true,
+   "outline": "auto 1px rgb(16, 16, 16) offset 0px",
+   "shadow": "none",
+   "bg": "rgba(0, 0, 0, 0)",
+   "w": 40,
+   "h": 40,
+   "inView": true
+  },
+  {
+   "tag": "a",
+   "cls": "",
+   "label": "Написать",
+   "fv": true,
+   "outline": "auto 1px rgb(16, 16, 16) offset 1px",
+   "shadow": "none",
+   "bg": "rgba(0, 0, 0, 0)",
+   "w": 136,
+   "h": 42,
+   "inView": true
+  },
+  {
+   "tag": "button",
+   "cls": "button.button--size-l",
+   "label": "Написать",
+   "fv": true,
+   "outline": "auto 1px rgb(16, 16, 16) offset 0px",
+   "shadow": "rgba(0, 0, 0, 0.04) 0px 0px 2px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px 0px, rgba(0, 0, 0, 0.06) 0px -1px 0px 0px inset",
+   "bg": "rgb(255, 255, 255)",
+   "w": 136,
+   "h": 42,
+   "inView": true
+  },
+  {
+   "tag": "a",
+   "cls": "",
+   "label": "Войти",
+   "fv": true,
+   "outline": "auto 1px rgb(16, 16, 16) offset 1px",
+   "shadow": "none",
+   "bg": "rgba(0, 0, 0, 0)",
+   "w": 80,
+   "h": 42,
+   "inView": true
+  },
+  {
+   "tag": "button",
+   "cls": "button.button--size-l",
+   "label": "Войти",
+   "fv": true,
+   "outline": "auto 1px rgb(16, 16, 16) offset 0px",
+   "shadow": "none",
+   "bg": "rgb(11, 93, 215)",
+   "w": 80,
+   "h": 42,
+   "inView": true
+  },
+  {
+   "tag": "a",
+   "cls": "_1jPJHnAB.e2dEwfuq",
+   "label": "Популярное",
+   "fv": true,
+   "outline": "auto 1px rgb(16, 16, 16) offset 1px",
+   "shadow": "none",
+   "bg": "rgb(255, 255, 255)",
+   "w": 202,
+   "h": 48,
+   "inView": true
+  },
+  {
+   "tag": "a",
+   "cls": "_1jPJHnAB",
+   "label": "Свежее",
+   "fv": true,
+   "outline": "auto 1px rgb(16, 16, 16) offset 1px",
+   "shadow": "none",
+   "bg": "rgba(0, 0, 0, 0)",
+   "w": 202,
+   "h": 48,
+   "inView": true
+  },
+  {
+   "tag": "a",
+   "cls": "_1jPJHnAB",
+   "label": "Моя лента",
+   "fv": true,
+   "outline": "auto 1px rgb(16, 16, 16) offset 1px",
+   "shadow": "none",
+   "bg": "rgba(0, 0, 0, 0)",
+   "w": 202,
+   "h": 48,
+   "inView": true
+  },
+  {
+   "tag": "a",
+   "cls": "_1jPJHnAB",
+   "label": "Видео",
+   "fv": true,
+   "outline": "auto 1px rgb(16, 16, 16) offset 1px",
+   "shadow": "none",
+   "bg": "rgba(0, 0, 0, 0)",
+   "w": 202,
+   "h": 48,
+   "inView": true
+  },
+  {
+   "tag": "a",
+   "cls": "_1jPJHnAB",
+   "label": "Сообщения",
+   "fv": true,
+   "outline": "auto 1px rgb(16, 16, 16) offset 1px",
+   "shadow": "none",
+   "bg": "rgba(0, 0, 0, 0)",
+   "w": 202,
+   "h": 48,
+   "inView": true
+  },
+  {
+   "tag": "a",
+   "cls": "_1jPJHnAB",
+   "label": "Рейтинг",
+   "fv": true,
+   "outline": "auto 1px rgb(16, 16, 16) offset 1px",
+   "shadow": "none",
+   "bg": "rgba(0, 0, 0, 0)",
+   "w": 202,
+   "h": 48,
+   "inView": true
+  },
+  {
+   "tag": "button",
+   "cls": "MaoZbL6q.bI5jzMdg",
+   "label": "Сервисы",
+   "fv": true,
+   "outline": "auto 1px rgb(16, 16, 16) offset 0px",
+   "shadow": "none",
+   "bg": "rgba(0, 0, 0, 0)",
+   "w": 202,
+   "h": 22,
+   "inView": true
+  },
+  {
+   "tag": "a",
+   "cls": "_1jPJHnAB",
+   "label": "Курс ИИ",
+   "fv": true,
+   "outline": "auto 1px rgb(16, 16, 16) offset 1px",
+   "shadow": "none",
+   "bg": "rgba(0, 0, 0, 0)",
+   "w": 202,
+   "h": 48,
+   "inView": true
+  },
+  {
+   "tag": "a",
+   "cls": "_1jPJHnAB",
+   "label": "Обучение",
+   "fv": true,
+   "outline": "auto 1px rgb(16, 16, 16) offset 1px",
+   "shadow": "none",
+   "bg": "rgba(0, 0, 0, 0)",
+   "w": 202,
+   "h": 48,
+   "inView": true
+  },
+  {
+   "tag": "a",
+   "cls": "_1jPJHnAB",
+   "label": "Маркет\nЦифровые товары",
+   "fv": true,
+   "outline": "auto 1px rgb(16, 16, 16) offset 1px",
+   "shadow": "none",
+   "bg": "rgba(0, 0, 0, 0)",
+   "w": 202,
+   "h": 48,
+   "inView": true
+  },
+  {
+   "tag": "button",
+   "cls": "MaoZbL6q.bI5jzMdg",
+   "label": "Игры",
+   "fv": true,
+   "outline": "auto 1px rgb(16, 16, 16) offset 0px",
+   "shadow": "none",
+   "bg": "rgba(0, 0, 0, 0)",
+   "w": 202,
+   "h": 22,
+   "inView": true
+  },
+  {
+   "tag": "a",
+   "cls": "_1jPJHnAB",
+   "label": "Викторина",
+   "fv": true,
+   "outline": "auto 1px rgb(16, 16, 16) offset 1px",
+   "shadow": "none",
+   "bg": "rgba(0, 0, 0, 0)",
+   "w": 202,
+   "h": 48,
+   "inView": true
+  },
+  {
+   "tag": "a",
+   "cls": "_1jPJHnAB",
+   "label": "Терминал",
+   "fv": true,
+   "outline": "auto 1px rgb(16, 16, 16) offset 1px",
+   "shadow": "none",
+   "bg": "rgba(0, 0, 0, 0)",
+   "w": 202,
+   "h": 48,
+   "inView": true
+  },
+  {
+   "tag": "button",
+   "cls": "MaoZbL6q.bI5jzMdg",
+   "label": "Темы",
+   "fv": true,
+   "outline": "auto 1px rgb(16, 16, 16) offset 0px",
+   "shadow": "none",
+   "bg": "rgba(0, 0, 0, 0)",
+   "w": 202,
+   "h": 22,
+   "inView": true
+  },
+  {
+   "tag": "a",
+   "cls": "_1jPJHnAB",
+   "label": "Игры",
+   "fv": true,
+   "outline": "auto 1px rgb(16, 16, 16) offset 1px",
+   "shadow": "none",
+   "bg": "rgba(0, 0, 0, 0)",
+   "w": 202,
+   "h": 48,
+   "inView": true
+  },
+  {
+   "tag": "a",
+   "cls": "_1jPJHnAB",
+   "label": "Гайды",
+   "fv": true,
+   "outline": "auto 1px rgb(16, 16, 16) offset 1px",
+   "shadow": "none",
+   "bg": "rgba(0, 0, 0, 0)",
+   "w": 202,
+   "h": 48,
+   "inView": true
+  },
+  {
+   "tag": "a",
+   "cls": "_1jPJHnAB",
+   "label": "Офтоп",
+   "fv": true,
+   "outline": "auto 1px rgb(16, 16, 16) offset 1px",
+   "shadow": "none",
+   "bg": "rgba(0, 0, 0, 0)",
+   "w": 202,
+   "h": 48,
+   "inView": true
+  },
+  {
+   "tag": "a",
+   "cls": "_1jPJHnAB",
+   "label": "Инди",
+   "fv": true,
+   "outline": "auto 1px rgb(16, 16, 16) offset 1px",
+   "shadow": "none",
+   "bg": "rgba(0, 0, 0, 0)",
+   "w": 202,
+   "h": 48,
+   "inView": true
+  },
+  {
+   "tag": "a",
+   "cls": "_1jPJHnAB",
+   "label": "Творчество",
+   "fv": true,
+   "outline": "auto 1px rgb(16, 16, 16) offset 1px",
+   "shadow": "none",
+   "bg": "rgba(0, 0, 0, 0)",
+   "w": 202,
+   "h": 48,
+   "inView": true
+  },
+  {
+   "tag": "a",
+   "cls": "_1jPJHnAB",
+   "label": "Кино и сериалы",
+   "fv": true,
+   "outline": "auto 1px rgb(16, 16, 16) offset 1px",
+   "shadow": "none",
+   "bg": "rgba(0, 0, 0, 0)",
+   "w": 202,
+   "h": 48,
+   "inView": true
+  },
+  {
+   "tag": "a",
+   "cls": "_1jPJHnAB",
+   "label": "НейроИскусство",
+   "fv": true,
+   "outline": "auto 1px rgb(16, 16, 16) offset 1px",
+   "shadow": "none",
+   "bg": "rgba(0, 0, 0, 0)",
+   "w": 202,
+   "h": 48,
+   "inView": true
+  },
+  {
+   "tag": "a",
+   "cls": "_1jPJHnAB",
+   "label": "Ночной музпостинг",
+   "fv": true,
+   "outline": "auto 1px rgb(16, 16, 16) offset 1px",
+   "shadow": "none",
+   "bg": "rgba(0, 0, 0, 0)",
+   "w": 202,
+   "h": 48,
+   "inView": true
+  },
+  {
+   "tag": "a",
+   "cls": "_1jPJHnAB",
+   "label": "Софт",
+   "fv": true,
+   "outline": "auto 1px rgb(16, 16, 16) offset 1px",
+   "shadow": "none",
+   "bg": "rgba(0, 0, 0, 0)",
+   "w": 202,
+   "h": 48,
+   "inView": true
+  },
+  {
+   "tag": "a",
+   "cls": "_1jPJHnAB",
+   "label": "Скриншоты",
+   "fv": true,
+   "outline": "auto 1px rgb(16, 16, 16) offset 1px",
+   "shadow": "none",
+   "bg": "rgba(0, 0, 0, 0)",
+   "w": 202,
+   "h": 48,
+   "inView": true
+  },
+  {
+   "tag": "button",
+   "cls": "_1jPJHnAB",
+   "label": "Показать все",
+   "fv": true,
+   "outline": "auto 1px rgb(16, 16, 16) offset 0px",
+   "shadow": "none",
+   "bg": "rgba(0, 0, 0, 0)",
+   "w": 202,
+   "h": 48,
+   "inView": true
+  },
+  {
+   "tag": "button",
+   "cls": "MaoZbL6q.bI5jzMdg",
+   "label": "DTF",
+   "fv": true,
+   "outline": "auto 1px rgb(16, 16, 16) offset 0px",
+   "shadow": "none",
+   "bg": "rgba(0, 0, 0, 0)",
+   "w": 202,
+   "h": 22,
+   "inView": true
+  },
+  {
+   "tag": "a",
+   "cls": "_1jPJHnAB",
+   "label": "Granger\n1990 - 2025",
+   "fv": true,
+   "outline": "auto 1px rgb(16, 16, 16) offset 1px",
+   "shadow": "none",
+   "bg": "rgba(0, 0, 0, 0)",
+   "w": 202,
+   "h": 48,
+   "inView": true
+  },
+  {
+   "tag": "a",
+   "cls": "_1jPJHnAB",
+   "label": "О проекте",
+   "fv": true,
+   "outline": "auto 1px rgb(16, 16, 16) offset 1px",
+   "shadow": "none",
+   "bg": "rgba(0, 0, 0, 0)",
+   "w": 202,
+   "h": 48,
+   "inView": true
+  },
+  {
+   "tag": "a",
+   "cls": "_1jPJHnAB",
+   "label": "Правила",
+   "fv": true,
+   "outline": "auto 1px rgb(16, 16, 16) offset 1px",
+   "shadow": "none",
+   "bg": "rgba(0, 0, 0, 0)",
+   "w": 202,
+   "h": 48,
+   "inView": true
+  },
+  {
+   "tag": "a",
+   "cls": "_1jPJHnAB",
+   "label": "Реклама",
+   "fv": true,
+   "outline": "auto 1px rgb(16, 16, 16) offset 1px",
+   "shadow": "none",
+   "bg": "rgba(0, 0, 0, 0)",
+   "w": 202,
+   "h": 48,
+   "inView": true
+  },
+  {
+   "tag": "a",
+   "cls": "_1jPJHnAB",
+   "label": "Оформление",
+   "fv": true,
+   "outline": "auto 1px rgb(16, 16, 16) offset 1px",
+   "shadow": "none",
+   "bg": "rgba(0, 0, 0, 0)",
+   "w": 202,
+   "h": 48,
+   "inView": true
+  },
+  {
+   "tag": "a",
+   "cls": "sidebar-apps-promo__qr-link",
+   "label": "",
+   "fv": true,
+   "outline": "auto 1px rgb(16, 16, 16) offset 1px",
+   "shadow": "none",
+   "bg": "rgba(0, 0, 0, 0)",
+   "w": 72,
+   "h": 72,
+   "inView": true
+  },
+  {
+   "tag": "a",
+   "cls": "sidebar-apps-promo__store",
+   "label": "",
+   "fv": true,
+   "outline": "auto 1px rgb(16, 16, 16) offset 1px",
+   "shadow": "none",
+   "bg": "rgba(0, 0, 0, 0)",
+   "w": 32,
+   "h": 32,
+   "inView": true
+  },
+  {
+   "tag": "a",
+   "cls": "sidebar-apps-promo__store",
+   "label": "",
+   "fv": true,
+   "outline": "auto 1px rgb(16, 16, 16) offset 1px",
+   "shadow": "none",
+   "bg": "rgba(0, 0, 0, 0)",
+   "w": 32,
+   "h": 32,
+   "inView": true
+  },
+  {
+   "tag": "a",
+   "cls": "sidebar-apps-promo__store",
+   "label": "",
+   "fv": true,
+   "outline": "auto 1px rgb(16, 16, 16) offset 1px",
+   "shadow": "none",
+   "bg": "rgba(0, 0, 0, 0)",
+   "w": 32,
+   "h": 32,
+   "inView": true
+  },
+  {
+   "tag": "a",
+   "cls": "sidebar-apps-promo__store",
+   "label": "",
+   "fv": true,
+   "outline": "auto 1px rgb(16, 16, 16) offset 1px",
+   "shadow": "none",
+   "bg": "rgba(0, 0, 0, 0)",
+   "w": 32,
+   "h": 32,
+   "inView": true
+  },
+  {
+   "tag": "a",
+   "cls": "",
+   "label": "рекомендации.",
+   "fv": true,
+   "outline": "auto 1px rgb(16, 16, 16) offset 1px",
+   "shadow": "none",
+   "bg": "rgba(0, 0, 0, 0)",
+   "w": 108,
+   "h": 18,
+   "inView": true
+  }
+ ],
+ "structure": {
+  "lang": "ru",
+  "landmarks": {
+   "header": 0,
+   "nav": 0,
+   "main": 0
+  },
+  "h1": 0,
+  "skipLink": false,
+  "imgsNoAlt": 124,
+  "imgs": 171,
+  "iconButtonsNoName": 69,
+  "viewportMeta": "width=device-width, height=device-height, initial-scale=1.0, viewport-fit=cover, user-scalable=no"
+ },
+ "reducedMotion": {
+  "no-preference": [
+   {
+    "name": "loader-pulse",
+    "target": "dot-loader__item",
+    "dur": 1000
+   },
+   {
+    "name": "loader-pulse",
+    "target": "dot-loader__item",
+    "dur": 1000
+   },
+   {
+    "name": "loader-pulse",
+    "target": "dot-loader__item",
+    "dur": 1000
+   },
+   {
+    "name": "_0qEj0pw2",
+    "target": "HxI9YlyL boC1UoOg",
+    "dur": 3000
+   },
+   {
+    "name": "skeleton-loading",
+    "target": "skeleton-content__wrapper",
+    "dur": 1000
+   },
+   {
+    "name": "skeleton-loading",
+    "target": "animated-image",
+    "dur": 1000
+   },
+   {
+    "name": "skeleton-loading",
+    "target": "animated-image",
+    "dur": 1000
+   },
+   {
+    "name": "skeleton-loading",
+    "target": "animated-image",
+    "dur": 1000
+   },
+   {
+    "name": "skeleton-loading",
+    "target": "animated-image",
+    "dur": 1000
+   },
+   {
+    "name": "skeleton-loading",
+    "target": "animated-image",
+    "dur": 1000
+   },
+   {
+    "name": "skeleton-loading",
+    "target": "animated-image",
+    "dur": 1000
+   },
+   {
+    "name": "skeleton-loading",
+    "target": "animated-image",
+    "dur": 1000
+   },
+   {
+    "name": "skeleton-loading",
+    "target": "animated-image",
+    "dur": 1000
+   },
+   {
+    "name": "skeleton-loading",
+    "target": "animated-image",
+    "dur": 1000
+   },
+   {
+    "name": "skeleton-loading",
+    "target": "skeleton-content__wrapper",
+    "dur": 1000
+   },
+   {
+    "name": "skeleton-loading",
+    "target": "animated-image",
+    "dur": 1000
+   },
+   {
+    "name": "skeleton-loading",
+    "target": "animated-image",
+    "dur": 1000
+   },
+   {
+    "name": "skeleton-loading",
+    "target": "animated-image",
+    "dur": 1000
+   },
+   {
+    "name": "skeleton-loading",
+    "target": "animated-image",
+    "dur": 1000
+   },
+   {
+    "name": "skeleton-loading",
+    "target": "animated-image",
+    "dur": 1000
+   },
+   {
+    "name": "skeleton-loading",
+    "target": "animated-image",
+    "dur": 1000
+   },
+   {
+    "name": "skeleton-loading",
+    "target": "animated-image",
+    "dur": 1000
+   },
+   {
+    "name": "skeleton-loading",
+    "target": "animated-image",
+    "dur": 1000
+   },
+   {
+    "name": "skeleton-loading",
+    "target": "animated-image",
+    "dur": 1000
+   },
+   {
+    "name": "skeleton-loading",
+    "target": "animated-image",
+    "dur": 1000
+   },
+   {
+    "name": "skeleton-loading",
+    "target": "animated-image",
+    "dur": 1000
+   },
+   {
+    "name": "skeleton-loading",
+    "target": "animated-image",
+    "dur": 1000
+   },
+   {
+    "name": "skeleton-loading",
+    "target": "animated-image",
+    "dur": 1000
+   },
+   {
+    "name": "skeleton-loading",
+    "target": "animated-image",
+    "dur": 1000
+   },
+   {
+    "name": "skeleton-loading",
+    "target": "animated-image",
+    "dur": 1000
+   },
+   {
+    "name": "skeleton-loading",
+    "target": "animated-image",
+    "dur": 1000
+   },
+   {
+    "name": "skeleton-loading",
+    "target": "animated-image",
+    "dur": 1000
+   },
+   {
+    "name": "skeleton-loading",
+    "target": "animated-image",
+    "dur": 1000
+   },
+   {
+    "name": "skeleton-loading",
+    "target": "animated-image",
+    "dur": 1000
+   },
+   {
+    "name": "skeleton-loading",
+    "target": "animated-image",
+    "dur": 1000
+   },
+   {
+    "name": "skeleton-loading",
+    "target": "animated-image",
+    "dur": 1000
+   },
+   {
+    "name": "skeleton-loading",
+    "target": "animated-image",
+    "dur": 1000
+   },
+   {
+    "name": "skeleton-loading",
+    "target": "animated-image",
+    "dur": 1000
+   },
+   {
+    "name": "skeleton-loading",
+    "target": "animated-image",
+    "dur": 1000
+   },
+   {
+    "name": "skeleton-loading",
+    "target": "animated-image",
+    "dur": 1000
+   },
+   {
+    "name": "skeleton-loading",
+    "target": "animated-image",
+    "dur": 1000
+   },
+   {
+    "name": "skeleton-loading",
+    "target": "animated-image",
+    "dur": 1000
+   },
+   {
+    "name": "skeleton-loading",
+    "target": "animated-image",
+    "dur": 1000
+   },
+   {
+    "name": "skeleton-loading",
+    "target": "animated-image",
+    "dur": 1000
+   },
+   {
+    "name": "skeleton-loading",
+    "target": "skeleton-content__wrapper",
+    "dur": 1000
+   },
+   {
+    "name": "skeleton-loading",
+    "target": "animated-image",
+    "dur": 1000
+   },
+   {
+    "name": "skeleton-loading",
+    "target": "animated-image",
+    "dur": 1000
+   },
+   {
+    "name": "skeleton-loading",
+    "target": "animated-image",
+    "dur": 1000
+   },
+   {
+    "name": "skeleton-loading",
+    "target": "animated-image",
+    "dur": 1000
+   },
+   {
+    "name": "skeleton-loading",
+    "target": "animated-image",
+    "dur": 1000
+   },
+   {
+    "name": "skeleton-loading",
+    "target": "animated-image",
+    "dur": 1000
+   },
+   {
+    "name": "skeleton-loading",
+    "target": "animated-image",
+    "dur": 1000
+   },
+   {
+    "target": "os-scrollbar-handle",
+    "dur": "auto"
+   },
+   {
+    "target": "os-scrollbar-handle",
+    "dur": "auto"
+   }
+  ],
+  "reduce": [
+   {
+    "name": "opacity",
+    "target": "",
+    "dur": 100
+   },
+   {
+    "name": "loader-pulse",
+    "target": "dot-loader__item",
+    "dur": 1000
+   },
+   {
+    "name": "loader-pulse",
+    "target": "dot-loader__item",
+    "dur": 1000
+   },
+   {
+    "name": "loader-pulse",
+    "target": "dot-loader__item",
+    "dur": 1000
+   },
+   {
+    "name": "_0qEj0pw2",
+    "target": "HxI9YlyL boC1UoOg",
+    "dur": 3000
+   },
+   {
+    "name": "skeleton-loading",
+    "target": "skeleton-content__wrapper",
+    "dur": 1000
+   },
+   {
+    "name": "skeleton-loading",
+    "target": "animated-image",
+    "dur": 1000
+   },
+   {
+    "name": "skeleton-loading",
+    "target": "animated-image",
+    "dur": 1000
+   },
+   {
+    "name": "skeleton-loading",
+    "target": "animated-image",
+    "dur": 1000
+   },
+   {
+    "name": "skeleton-loading",
+    "target": "animated-image",
+    "dur": 1000
+   },
+   {
+    "name": "skeleton-loading",
+    "target": "animated-image",
+    "dur": 1000
+   },
+   {
+    "name": "skeleton-loading",
+    "target": "animated-image",
+    "dur": 1000
+   },
+   {
+    "name": "skeleton-loading",
+    "target": "animated-image",
+    "dur": 1000
+   },
+   {
+    "name": "skeleton-loading",
+    "target": "animated-image",
+    "dur": 1000
+   },
+   {
+    "name": "skeleton-loading",
+    "target": "animated-image",
+    "dur": 1000
+   },
+   {
+    "name": "skeleton-loading",
+    "target": "skeleton-content__wrapper",
+    "dur": 1000
+   },
+   {
+    "name": "skeleton-loading",
+    "target": "animated-image",
+    "dur": 1000
+   },
+   {
+    "name": "skeleton-loading",
+    "target": "animated-image",
+    "dur": 1000
+   },
+   {
+    "name": "skeleton-loading",
+    "target": "animated-image",
+    "dur": 1000
+   },
+   {
+    "name": "skeleton-loading",
+    "target": "animated-image",
+    "dur": 1000
+   },
+   {
+    "name": "skeleton-loading",
+    "target": "animated-image",
+    "dur": 1000
+   },
+   {
+    "name": "skeleton-loading",
+    "target": "animated-image",
+    "dur": 1000
+   },
+   {
+    "name": "skeleton-loading",
+    "target": "animated-image",
+    "dur": 1000
+   },
+   {
+    "name": "skeleton-loading",
+    "target": "animated-image",
+    "dur": 1000
+   },
+   {
+    "name": "skeleton-loading",
+    "target": "animated-image",
+    "dur": 1000
+   },
+   {
+    "name": "skeleton-loading",
+    "target": "animated-image",
+    "dur": 1000
+   },
+   {
+    "name": "skeleton-loading",
+    "target": "animated-image",
+    "dur": 1000
+   },
+   {
+    "name": "skeleton-loading",
+    "target": "animated-image",
+    "dur": 1000
+   },
+   {
+    "name": "skeleton-loading",
+    "target": "animated-image",
+    "dur": 1000
+   },
+   {
+    "name": "skeleton-loading",
+    "target": "animated-image",
+    "dur": 1000
+   },
+   {
+    "name": "skeleton-loading",
+    "target": "animated-image",
+    "dur": 1000
+   },
+   {
+    "name": "skeleton-loading",
+    "target": "animated-image",
+    "dur": 1000
+   },
+   {
+    "name": "skeleton-loading",
+    "target": "animated-image",
+    "dur": 1000
+   },
+   {
+    "name": "skeleton-loading",
+    "target": "animated-image",
+    "dur": 1000
+   },
+   {
+    "name": "skeleton-loading",
+    "target": "animated-image",
+    "dur": 1000
+   },
+   {
+    "name": "skeleton-loading",
+    "target": "animated-image",
+    "dur": 1000
+   },
+   {
+    "name": "skeleton-loading",
+    "target": "animated-image",
+    "dur": 1000
+   },
+   {
+    "name": "skeleton-loading",
+    "target": "animated-image",
+    "dur": 1000
+   },
+   {
+    "name": "skeleton-loading",
+    "target": "animated-image",
+    "dur": 1000
+   },
+   {
+    "name": "skeleton-loading",
+    "target": "animated-image",
+    "dur": 1000
+   },
+   {
+    "name": "skeleton-loading",
+    "target": "animated-image",
+    "dur": 1000
+   },
+   {
+    "name": "skeleton-loading",
+    "target": "animated-image",
+    "dur": 1000
+   },
+   {
+    "name": "skeleton-loading",
+    "target": "animated-image",
+    "dur": 1000
+   },
+   {
+    "name": "skeleton-loading",
+    "target": "animated-image",
+    "dur": 1000
+   },
+   {
+    "name": "skeleton-loading",
+    "target": "animated-image",
+    "dur": 1000
+   },
+   {
+    "name": "skeleton-loading",
+    "target": "skeleton-content__wrapper",
+    "dur": 1000
+   },
+   {
+    "name": "skeleton-loading",
+    "target": "animated-image",
+    "dur": 1000
+   },
+   {
+    "name": "skeleton-loading",
+    "target": "animated-image",
+    "dur": 1000
+   },
+   {
+    "name": "skeleton-loading",
+    "target": "animated-image",
+    "dur": 1000
+   },
+   {
+    "name": "skeleton-loading",
+    "target": "animated-image",
+    "dur": 1000
+   },
+   {
+    "name": "skeleton-loading",
+    "target": "animated-image",
+    "dur": 1000
+   },
+   {
+    "name": "skeleton-loading",
+    "target": "animated-image",
+    "dur": 1000
+   },
+   {
+    "name": "skeleton-loading",
+    "target": "animated-image",
+    "dur": 1000
+   },
+   {
+    "target": "os-scrollbar-handle",
+    "dur": "auto"
+   },
+   {
+    "target": "os-scrollbar-handle",
+    "dur": "auto"
+   }
+  ]
+ }
+}

@@ -1,0 +1,534 @@
+{
+ "url": "/id573499/5480257-obzor-igr-luchshie-i-hudshie-iz-projdennyh-igr",
+ "vp": 390,
+ "theme": "dark",
+ "status": 200,
+ "measuredHeight": 6752,
+ "inv": {
+  "color": {
+   "text rgb(201, 204, 207)": {
+    "n": 40,
+    "ex": [
+     "div.distribution__text",
+     "a.author__name",
+     "button.button.button--size-s"
+    ]
+   },
+   "text rgb(150, 156, 157)": {
+    "n": 1,
+    "ex": [
+     "time."
+    ]
+   },
+   "text rgb(255, 255, 255)": {
+    "n": 3,
+    "ex": [
+     "div.andropov-video-player__time",
+     "div.content-footer-button__label"
+    ]
+   },
+   "text rgb(65, 138, 244)": {
+    "n": 1,
+    "ex": [
+     "a."
+    ]
+   }
+  },
+  "background": {
+   "rgb(38, 40, 43)": {
+    "n": 1,
+    "ex": [
+     "div.header"
+    ]
+   },
+   "rgb(49, 51, 53)": {
+    "n": 1,
+    "ex": [
+     "div.header__distribution"
+    ]
+   },
+   "rgb(35, 35, 36)": {
+    "n": 3,
+    "ex": [
+     "div.syV7-RMm",
+     "div.content",
+     "div.cookie-consent-banner"
+    ]
+   },
+   "rgb(53, 52, 54)": {
+    "n": 4,
+    "ex": [
+     "div.skeleton-bar"
+    ]
+   },
+   "rgb(51, 51, 51)": {
+    "n": 3,
+    "ex": [
+     "button.button.button--size-s",
+     "button.button.button--size-m"
+    ]
+   },
+   "rgb(0, 0, 0)": {
+    "n": 1,
+    "ex": [
+     "video."
+    ]
+   },
+   "linear-gradient(0deg, rgba(0, 0, 0, 0.9) 15%, rgba(0, 0, 0, 0))": {
+    "n": 1,
+    "ex": [
+     "div.andropov-video-player__panel"
+    ]
+   },
+   "rgba(255, 255, 255, 0.3)": {
+    "n": 1,
+    "ex": [
+     "div.andropov-video-player-slider__track"
+    ]
+   },
+   "rgba(255, 255, 255, 0.4)": {
+    "n": 1,
+    "ex": [
+     "div.andropov-video-player-slider__bar.andropov-video-player-slider__bar--helper"
+    ]
+   },
+   "rgb(255, 255, 255)": {
+    "n": 1,
+    "ex": [
+     "div.andropov-video-player-slider__bar.andropov-video-player-slider__bar--default"
+    ]
+   },
+   "rgba(59, 59, 59, 0.26)": {
+    "n": 2,
+    "ex": [
+     "div.content-footer.content-footer--floating",
+     "div.tabbar"
+    ]
+   },
+   "linear-gradient(to top, rgb(35, 35, 36), rgba(0, 0, 0, 0))": {
+    "n": 1,
+    "ex": [
+     "div.bar.bar--bottom"
+    ]
+   }
+  },
+  "border": {},
+  "type": {
+   "Roboto 15px/22px w400 lsnormal": {
+    "n": 3,
+    "ex": [
+     "div.distribution__text",
+     "div.content-footer-button__label"
+    ]
+   },
+   "Roboto 15px/22px w500 lsnormal": {
+    "n": 1,
+    "ex": [
+     "a.author__name"
+    ]
+   },
+   "Roboto 13px/18px w400 lsnormal": {
+    "n": 3,
+    "ex": [
+     "time.",
+     "p.cookie-consent-banner__text",
+     "a."
+    ]
+   },
+   "Roboto 13px/13px w500 lsnormal": {
+    "n": 1,
+    "ex": [
+     "button.button.button--size-s"
+    ]
+   },
+   "Roboto 20px/26px w500 lsnormal": {
+    "n": 1,
+    "ex": [
+     "span."
+    ]
+   },
+   "Roboto 17px/26px w400 lsnormal": {
+    "n": 26,
+    "ex": [
+     "p."
+    ]
+   },
+   "Roboto 13px/18px w500 lsnormal": {
+    "n": 1,
+    "ex": [
+     "div.andropov-video-player__time"
+    ]
+   },
+   "Roboto 18px/24px w500 lsnormal": {
+    "n": 8,
+    "ex": [
+     "span."
+    ]
+   },
+   "Roboto 15px/15px w500 lsnormal": {
+    "n": 1,
+    "ex": [
+     "button.button.button--size-m"
+    ]
+   }
+  },
+  "spacing": {
+   "padding 102px": {
+    "n": 1,
+    "ex": [
+     "div."
+    ]
+   },
+   "padding 50px": {
+    "n": 1,
+    "ex": [
+     "div."
+    ]
+   },
+   "padding 16px": {
+    "n": 67,
+    "ex": [
+     "div.header__distribution",
+     "a.header__logo",
+     "div.P342uUl5"
+    ]
+   },
+   "margin 10px": {
+    "n": 2,
+    "ex": [
+     "img.distribution__image",
+     "div.skeleton-bar"
+    ]
+   },
+   "padding 12px": {
+    "n": 15,
+    "ex": [
+     "div.syV7-RMm",
+     "div.content-header",
+     "div.andropov-video-player__controls-item"
+    ]
+   },
+   "margin 12px": {
+    "n": 65,
+    "ex": [
+     "div.syV7-RMm",
+     "div.JniOJG1z",
+     "div.author"
+    ]
+   },
+   "padding 10px": {
+    "n": 3,
+    "ex": [
+     "div.P342uUl5",
+     "button.button.button--size-s"
+    ]
+   },
+   "margin 2px": {
+    "n": 1,
+    "ex": [
+     "div.skeleton-bar"
+    ]
+   },
+   "margin 14px": {
+    "n": 1,
+    "ex": [
+     "div.skeleton-bar"
+    ]
+   },
+   "padding 8px": {
+    "n": 8,
+    "ex": [
+     "div.content",
+     "div.andropov-video-player-slider.andropov-video-player__progress-slider",
+     "div.bar.bar--bottom"
+    ]
+   },
+   "margin 8px": {
+    "n": 2,
+    "ex": [
+     "div.content",
+     "div.andropov-video-player-slider.andropov-video-player__progress-slider"
+    ]
+   },
+   "padding 2px": {
+    "n": 4,
+    "ex": [
+     "div.content-modified"
+    ]
+   },
+   "margin 4px": {
+    "n": 1,
+    "ex": [
+     "div.content-modified"
+    ]
+   },
+   "margin 104px": {
+    "n": 1,
+    "ex": [
+     "div.content-header__actions"
+    ]
+   },
+   "padding 1px": {
+    "n": 6,
+    "ex": [
+     "button.button.button--size-s",
+     "div.andropov-video-player__panel"
+    ]
+   },
+   "padding 4px": {
+    "n": 1,
+    "ex": [
+     "div.content__body"
+    ]
+   },
+   "padding 6px": {
+    "n": 3,
+    "ex": [
+     "h1.content-title.content-title--low-indent",
+     "div.content-footer.content-footer--floating"
+    ]
+   },
+   "padding 31px": {
+    "n": 34,
+    "ex": [
+     "div.block-text",
+     "h2.block-header"
+    ]
+   },
+   "margin 20px": {
+    "n": 28,
+    "ex": [
+     "figure.block-wrapper.block-wrapper--media",
+     "figure.block-wrapper.block-wrapper--header"
+    ]
+   },
+   "margin -8px": {
+    "n": 1,
+    "ex": [
+     "div.andropov-video-player-slider.andropov-video-player__progress-slider"
+    ]
+   },
+   "padding 14px": {
+    "n": 2,
+    "ex": [
+     "button.button.button--size-m"
+    ]
+   },
+   "margin 146.234px": {
+    "n": 1,
+    "ex": [
+     "button.button.button--size-m"
+    ]
+   }
+  },
+  "gap": {
+   "10px": {
+    "n": 1,
+    "ex": [
+     "div.author"
+    ]
+   },
+   "4px": {
+    "n": 2,
+    "ex": [
+     "div.author__main"
+    ]
+   },
+   "8px": {
+    "n": 6,
+    "ex": [
+     "div.content-header__actions",
+     "div.content-footer.content-footer--floating",
+     "div.cookie-consent-banner"
+    ]
+   },
+   "2px": {
+    "n": 6,
+    "ex": [
+     "button.content-footer-button.content-footer-button--default"
+    ]
+   }
+  },
+  "radius": {
+   "42px": {
+    "n": 1,
+    "ex": [
+     "button.button.button--size-l"
+    ]
+   },
+   "10px": {
+    "n": 18,
+    "ex": [
+     "div.syV7-RMm",
+     "div.andropov-media.andropov-media--rounded",
+     "div.andropov-media__thumbnail"
+    ]
+   },
+   "12px": {
+    "n": 1,
+    "ex": [
+     "div.skeleton-bar"
+    ]
+   },
+   "100px": {
+    "n": 2,
+    "ex": [
+     "div.skeleton-bar"
+    ]
+   },
+   "9px": {
+    "n": 1,
+    "ex": [
+     "div.skeleton-bar"
+    ]
+   },
+   "50%": {
+    "n": 2,
+    "ex": [
+     "div.andropov-media.andropov-media--rounded",
+     "div.andropov-media__thumbnail"
+    ]
+   },
+   "28px": {
+    "n": 2,
+    "ex": [
+     "button.button.button--size-s"
+    ]
+   },
+   "4px": {
+    "n": 3,
+    "ex": [
+     "div.andropov-video-player-slider__track",
+     "div.andropov-video-player-slider__bar.andropov-video-player-slider__bar--helper",
+     "div.andropov-video-player-slider__bar.andropov-video-player-slider__bar--default"
+    ]
+   },
+   "50px": {
+    "n": 2,
+    "ex": [
+     "div.content-footer.content-footer--floating",
+     "div.tabbar"
+    ]
+   },
+   "100%": {
+    "n": 3,
+    "ex": [
+     "div.content-footer-button__icon"
+    ]
+   },
+   "25px": {
+    "n": 1,
+    "ex": [
+     "div.cookie-consent-banner"
+    ]
+   },
+   "34px": {
+    "n": 1,
+    "ex": [
+     "button.button.button--size-m"
+    ]
+   }
+  },
+  "shadow": {
+   "rgb(38, 40, 43) 0px -1px 0px 0px": {
+    "n": 1,
+    "ex": [
+     "div.header"
+    ]
+   },
+   "rgba(255, 255, 255, 0.01) 0px 0px 0px 1px inset, rgba(255, 255, 255, 0.1) 1px 1px 0px 0px inset, rgba(255, 255, 255, 0.1) -1px -1px 0px 0px inset": {
+    "n": 2,
+    "ex": [
+     "div.content-footer.content-footer--floating",
+     "div.tabbar"
+    ]
+   },
+   "rgba(255, 255, 255, 0.07) 0px 0px 25px 0px": {
+    "n": 1,
+    "ex": [
+     "div.cookie-consent-banner"
+    ]
+   }
+  },
+  "opacity": {
+   "0": {
+    "n": 9,
+    "ex": [
+     "div.andropov-media__thumbnail"
+    ]
+   }
+  },
+  "backdrop": {
+   "blur(17px)": {
+    "n": 2,
+    "ex": [
+     "div.content-footer.content-footer--floating",
+     "div.tabbar"
+    ]
+   }
+  },
+  "transition": {
+   "opacity 0.2s": {
+    "n": 19,
+    "ex": [
+     "div.andropov-media__thumbnail",
+     "img.",
+     "video."
+    ]
+   },
+   "opacity 0.1s ease-in-out": {
+    "n": 1,
+    "ex": [
+     "div.andropov-video-player__overlay"
+    ]
+   },
+   "transform 0.25s cubic-bezier(0.27, 1.01, 0.53, 1.01)": {
+    "n": 1,
+    "ex": [
+     "div.bar.bar--bottom"
+    ]
+   },
+   "transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1)": {
+    "n": 6,
+    "ex": [
+     "svg.icon.icon--home_thin",
+     "svg.icon.icon--search_thin",
+     "svg.icon.icon--eyes"
+    ]
+   }
+  },
+  "zindex": {
+   "10 fixed": {
+    "n": 1,
+    "ex": [
+     "div.bar"
+    ]
+   },
+   "0 relative": {
+    "n": 1,
+    "ex": [
+     "div.andropov-video-player.andropov-video-player--with-controls"
+    ]
+   },
+   "1 absolute": {
+    "n": 1,
+    "ex": [
+     "div.andropov-video-player__overlay"
+    ]
+   },
+   "1 relative": {
+    "n": 3,
+    "ex": [
+     "button.content-footer-button.content-footer-button--default"
+    ]
+   },
+   "2 fixed": {
+    "n": 2,
+    "ex": [
+     "div.bar.bar--bottom",
+     "div.cookie-consent-banner"
+    ]
+   }
+  }
+ }
+}

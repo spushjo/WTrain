@@ -1,0 +1,2385 @@
+{
+ "key": "dropdown-open-close",
+ "item": "dropdown-open-close",
+ "url": "/",
+ "width": 1440,
+ "frames": [
+  {
+   "name": "f0000.jpg",
+   "t": 0
+  },
+  {
+   "name": "f0001.jpg",
+   "t": 0.06
+  },
+  {
+   "name": "f0002.jpg",
+   "t": 0.0934
+  },
+  {
+   "name": "f0003.jpg",
+   "t": 0.11
+  },
+  {
+   "name": "f0004.jpg",
+   "t": 0.1434
+  },
+  {
+   "name": "f0005.jpg",
+   "t": 0.1767
+  },
+  {
+   "name": "f0006.jpg",
+   "t": 0.21
+  },
+  {
+   "name": "f0007.jpg",
+   "t": 0.26
+  },
+  {
+   "name": "f0008.jpg",
+   "t": 0.2934
+  },
+  {
+   "name": "f0009.jpg",
+   "t": 0.31
+  },
+  {
+   "name": "f0010.jpg",
+   "t": 0.3434
+  },
+  {
+   "name": "f0011.jpg",
+   "t": 0.3767
+  },
+  {
+   "name": "f0012.jpg",
+   "t": 0.3934
+  },
+  {
+   "name": "f0013.jpg",
+   "t": 0.41
+  },
+  {
+   "name": "f0014.jpg",
+   "t": 0.4267
+  },
+  {
+   "name": "f0015.jpg",
+   "t": 0.4434
+  },
+  {
+   "name": "f0016.jpg",
+   "t": 0.4767
+  },
+  {
+   "name": "f0017.jpg",
+   "t": 0.4934
+  },
+  {
+   "name": "f0018.jpg",
+   "t": 0.51
+  },
+  {
+   "name": "f0019.jpg",
+   "t": 0.5434
+  },
+  {
+   "name": "f0020.jpg",
+   "t": 0.5267
+  },
+  {
+   "name": "f0021.jpg",
+   "t": 0.56
+  },
+  {
+   "name": "f0022.jpg",
+   "t": 0.61
+  },
+  {
+   "name": "f0023.jpg",
+   "t": 0.6267
+  },
+  {
+   "name": "f0024.jpg",
+   "t": 0.6434
+  },
+  {
+   "name": "f0025.jpg",
+   "t": 0.6767
+  },
+  {
+   "name": "f0026.jpg",
+   "t": 0.6934
+  },
+  {
+   "name": "f0027.jpg",
+   "t": 0.71
+  },
+  {
+   "name": "f0028.jpg",
+   "t": 0.7267
+  },
+  {
+   "name": "f0029.jpg",
+   "t": 0.7434
+  },
+  {
+   "name": "f0030.jpg",
+   "t": 0.76
+  },
+  {
+   "name": "f0031.jpg",
+   "t": 0.7767
+  },
+  {
+   "name": "f0032.jpg",
+   "t": 0.7934
+  },
+  {
+   "name": "f0033.jpg",
+   "t": 0.81
+  },
+  {
+   "name": "f0034.jpg",
+   "t": 0.8267
+  },
+  {
+   "name": "f0035.jpg",
+   "t": 0.8433
+  },
+  {
+   "name": "f0036.jpg",
+   "t": 0.86
+  },
+  {
+   "name": "f0037.jpg",
+   "t": 0.8767
+  },
+  {
+   "name": "f0038.jpg",
+   "t": 0.8933
+  },
+  {
+   "name": "f0039.jpg",
+   "t": 0.91
+  },
+  {
+   "name": "f0040.jpg",
+   "t": 0.9267
+  },
+  {
+   "name": "f0041.jpg",
+   "t": 0.9433
+  },
+  {
+   "name": "f0042.jpg",
+   "t": 0.96
+  },
+  {
+   "name": "f0043.jpg",
+   "t": 0.9767
+  },
+  {
+   "name": "f0044.jpg",
+   "t": 0.9933
+  },
+  {
+   "name": "f0045.jpg",
+   "t": 1.01
+  },
+  {
+   "name": "f0046.jpg",
+   "t": 1.0267
+  },
+  {
+   "name": "f0047.jpg",
+   "t": 1.0433
+  },
+  {
+   "name": "f0048.jpg",
+   "t": 1.06
+  },
+  {
+   "name": "f0049.jpg",
+   "t": 1.0767
+  },
+  {
+   "name": "f0050.jpg",
+   "t": 1.0933
+  },
+  {
+   "name": "f0051.jpg",
+   "t": 1.11
+  },
+  {
+   "name": "f0052.jpg",
+   "t": 1.1267
+  },
+  {
+   "name": "f0053.jpg",
+   "t": 1.1433
+  },
+  {
+   "name": "f0054.jpg",
+   "t": 1.16
+  },
+  {
+   "name": "f0055.jpg",
+   "t": 1.1767
+  },
+  {
+   "name": "f0056.jpg",
+   "t": 1.1933
+  },
+  {
+   "name": "f0057.jpg",
+   "t": 1.21
+  },
+  {
+   "name": "f0058.jpg",
+   "t": 1.2267
+  },
+  {
+   "name": "f0059.jpg",
+   "t": 1.2433
+  },
+  {
+   "name": "f0060.jpg",
+   "t": 1.26
+  },
+  {
+   "name": "f0061.jpg",
+   "t": 1.2767
+  },
+  {
+   "name": "f0062.jpg",
+   "t": 1.2933
+  },
+  {
+   "name": "f0063.jpg",
+   "t": 1.31
+  },
+  {
+   "name": "f0064.jpg",
+   "t": 1.3267
+  },
+  {
+   "name": "f0065.jpg",
+   "t": 1.3433
+  },
+  {
+   "name": "f0066.jpg",
+   "t": 1.36
+  },
+  {
+   "name": "f0067.jpg",
+   "t": 1.3767
+  },
+  {
+   "name": "f0068.jpg",
+   "t": 1.3933
+  },
+  {
+   "name": "f0069.jpg",
+   "t": 1.41
+  },
+  {
+   "name": "f0070.jpg",
+   "t": 1.4267
+  },
+  {
+   "name": "f0071.jpg",
+   "t": 1.4433
+  },
+  {
+   "name": "f0072.jpg",
+   "t": 1.46
+  },
+  {
+   "name": "f0073.jpg",
+   "t": 1.4767
+  },
+  {
+   "name": "f0074.jpg",
+   "t": 1.4933
+  },
+  {
+   "name": "f0075.jpg",
+   "t": 1.51
+  },
+  {
+   "name": "f0076.jpg",
+   "t": 1.5267
+  },
+  {
+   "name": "f0077.jpg",
+   "t": 1.5433
+  },
+  {
+   "name": "f0078.jpg",
+   "t": 1.56
+  },
+  {
+   "name": "f0079.jpg",
+   "t": 1.5767
+  },
+  {
+   "name": "f0080.jpg",
+   "t": 1.5933
+  },
+  {
+   "name": "f0081.jpg",
+   "t": 1.61
+  },
+  {
+   "name": "f0082.jpg",
+   "t": 1.6267
+  },
+  {
+   "name": "f0083.jpg",
+   "t": 1.66
+  },
+  {
+   "name": "f0084.jpg",
+   "t": 1.6766
+  },
+  {
+   "name": "f0085.jpg",
+   "t": 1.6933
+  },
+  {
+   "name": "f0086.jpg",
+   "t": 1.71
+  },
+  {
+   "name": "f0087.jpg",
+   "t": 1.7266
+  },
+  {
+   "name": "f0088.jpg",
+   "t": 1.76
+  },
+  {
+   "name": "f0089.jpg",
+   "t": 1.7766
+  },
+  {
+   "name": "f0090.jpg",
+   "t": 1.7933
+  },
+  {
+   "name": "f0091.jpg",
+   "t": 1.81
+  },
+  {
+   "name": "f0092.jpg",
+   "t": 1.8266
+  },
+  {
+   "name": "f0093.jpg",
+   "t": 1.8433
+  },
+  {
+   "name": "f0094.jpg",
+   "t": 1.86
+  },
+  {
+   "name": "f0095.jpg",
+   "t": 1.8766
+  },
+  {
+   "name": "f0096.jpg",
+   "t": 1.8933
+  },
+  {
+   "name": "f0097.jpg",
+   "t": 1.91
+  },
+  {
+   "name": "f0098.jpg",
+   "t": 1.9266
+  },
+  {
+   "name": "f0099.jpg",
+   "t": 1.9433
+  },
+  {
+   "name": "f0100.jpg",
+   "t": 1.96
+  },
+  {
+   "name": "f0101.jpg",
+   "t": 1.9766
+  },
+  {
+   "name": "f0102.jpg",
+   "t": 1.9933
+  },
+  {
+   "name": "f0103.jpg",
+   "t": 2.01
+  },
+  {
+   "name": "f0104.jpg",
+   "t": 2.0266
+  },
+  {
+   "name": "f0105.jpg",
+   "t": 2.0433
+  },
+  {
+   "name": "f0106.jpg",
+   "t": 2.06
+  },
+  {
+   "name": "f0107.jpg",
+   "t": 2.0766
+  },
+  {
+   "name": "f0108.jpg",
+   "t": 2.0933
+  },
+  {
+   "name": "f0109.jpg",
+   "t": 2.11
+  },
+  {
+   "name": "f0110.jpg",
+   "t": 2.1266
+  },
+  {
+   "name": "f0111.jpg",
+   "t": 2.1433
+  },
+  {
+   "name": "f0112.jpg",
+   "t": 2.16
+  },
+  {
+   "name": "f0113.jpg",
+   "t": 2.1766
+  },
+  {
+   "name": "f0114.jpg",
+   "t": 2.1933
+  },
+  {
+   "name": "f0115.jpg",
+   "t": 2.21
+  },
+  {
+   "name": "f0116.jpg",
+   "t": 2.26
+  },
+  {
+   "name": "f0117.jpg",
+   "t": 2.2933
+  },
+  {
+   "name": "f0118.jpg",
+   "t": 2.3433
+  },
+  {
+   "name": "f0119.jpg",
+   "t": 2.3766
+  },
+  {
+   "name": "f0120.jpg",
+   "t": 2.3933
+  },
+  {
+   "name": "f0121.jpg",
+   "t": 2.41
+  },
+  {
+   "name": "f0122.jpg",
+   "t": 2.46
+  },
+  {
+   "name": "f0123.jpg",
+   "t": 2.4933
+  },
+  {
+   "name": "f0124.jpg",
+   "t": 2.5433
+  },
+  {
+   "name": "f0125.jpg",
+   "t": 2.5766
+  },
+  {
+   "name": "f0126.jpg",
+   "t": 2.5933
+  },
+  {
+   "name": "f0127.jpg",
+   "t": 2.6266
+  },
+  {
+   "name": "f0128.jpg",
+   "t": 2.6599
+  },
+  {
+   "name": "f0129.jpg",
+   "t": 2.6933
+  },
+  {
+   "name": "f0130.jpg",
+   "t": 2.7099
+  },
+  {
+   "name": "f0131.jpg",
+   "t": 2.7266
+  },
+  {
+   "name": "f0132.jpg",
+   "t": 2.7599
+  },
+  {
+   "name": "f0133.jpg",
+   "t": 2.7766
+  },
+  {
+   "name": "f0134.jpg",
+   "t": 2.7933
+  },
+  {
+   "name": "f0135.jpg",
+   "t": 2.8099
+  },
+  {
+   "name": "f0136.jpg",
+   "t": 2.8266
+  },
+  {
+   "name": "f0137.jpg",
+   "t": 2.8433
+  },
+  {
+   "name": "f0138.jpg",
+   "t": 2.8599
+  },
+  {
+   "name": "f0139.jpg",
+   "t": 2.8766
+  },
+  {
+   "name": "f0140.jpg",
+   "t": 2.8933
+  },
+  {
+   "name": "f0141.jpg",
+   "t": 2.9099
+  },
+  {
+   "name": "f0142.jpg",
+   "t": 2.9266
+  },
+  {
+   "name": "f0143.jpg",
+   "t": 2.9433
+  },
+  {
+   "name": "f0144.jpg",
+   "t": 2.9599
+  },
+  {
+   "name": "f0145.jpg",
+   "t": 2.9766
+  },
+  {
+   "name": "f0146.jpg",
+   "t": 2.9933
+  },
+  {
+   "name": "f0147.jpg",
+   "t": 3.0099
+  },
+  {
+   "name": "f0148.jpg",
+   "t": 3.0433
+  },
+  {
+   "name": "f0149.jpg",
+   "t": 3.0766
+  },
+  {
+   "name": "f0150.jpg",
+   "t": 3.0933
+  },
+  {
+   "name": "f0151.jpg",
+   "t": 3.1099
+  },
+  {
+   "name": "f0152.jpg",
+   "t": 3.1599
+  },
+  {
+   "name": "f0153.jpg",
+   "t": 3.1933
+  },
+  {
+   "name": "f0154.jpg",
+   "t": 3.2433
+  },
+  {
+   "name": "f0155.jpg",
+   "t": 3.2766
+  },
+  {
+   "name": "f0156.jpg",
+   "t": 3.2933
+  },
+  {
+   "name": "f0157.jpg",
+   "t": 3.3099
+  },
+  {
+   "name": "f0158.jpg",
+   "t": 3.3599
+  },
+  {
+   "name": "f0159.jpg",
+   "t": 3.3766
+  },
+  {
+   "name": "f0160.jpg",
+   "t": 3.3932
+  },
+  {
+   "name": "f0161.jpg",
+   "t": 3.4099
+  },
+  {
+   "name": "f0162.jpg",
+   "t": 3.4266
+  },
+  {
+   "name": "f0163.jpg",
+   "t": 3.4432
+  },
+  {
+   "name": "f0164.jpg",
+   "t": 3.4599
+  },
+  {
+   "name": "f0165.jpg",
+   "t": 3.4766
+  },
+  {
+   "name": "f0166.jpg",
+   "t": 3.4932
+  },
+  {
+   "name": "f0167.jpg",
+   "t": 3.5099
+  },
+  {
+   "name": "f0168.jpg",
+   "t": 3.5266
+  },
+  {
+   "name": "f0169.jpg",
+   "t": 3.5432
+  },
+  {
+   "name": "f0170.jpg",
+   "t": 3.5599
+  },
+  {
+   "name": "f0171.jpg",
+   "t": 3.5766
+  },
+  {
+   "name": "f0172.jpg",
+   "t": 3.5932
+  },
+  {
+   "name": "f0173.jpg",
+   "t": 3.6099
+  },
+  {
+   "name": "f0174.jpg",
+   "t": 3.6266
+  },
+  {
+   "name": "f0175.jpg",
+   "t": 3.6432
+  },
+  {
+   "name": "f0176.jpg",
+   "t": 3.6599
+  },
+  {
+   "name": "f0177.jpg",
+   "t": 3.6766
+  },
+  {
+   "name": "f0178.jpg",
+   "t": 3.6932
+  },
+  {
+   "name": "f0179.jpg",
+   "t": 3.7099
+  },
+  {
+   "name": "f0180.jpg",
+   "t": 3.7266
+  },
+  {
+   "name": "f0181.jpg",
+   "t": 3.7599
+  },
+  {
+   "name": "f0182.jpg",
+   "t": 3.7932
+  },
+  {
+   "name": "f0183.jpg",
+   "t": 3.8099
+  },
+  {
+   "name": "f0184.jpg",
+   "t": 3.8266
+  },
+  {
+   "name": "f0185.jpg",
+   "t": 3.8432
+  },
+  {
+   "name": "f0186.jpg",
+   "t": 3.8599
+  },
+  {
+   "name": "f0187.jpg",
+   "t": 3.8766
+  },
+  {
+   "name": "f0188.jpg",
+   "t": 3.8932
+  },
+  {
+   "name": "f0189.jpg",
+   "t": 3.9099
+  },
+  {
+   "name": "f0190.jpg",
+   "t": 3.9266
+  },
+  {
+   "name": "f0191.jpg",
+   "t": 3.9599
+  },
+  {
+   "name": "f0192.jpg",
+   "t": 3.9932
+  },
+  {
+   "name": "f0193.jpg",
+   "t": 4.0099
+  }
+ ],
+ "samples": [
+  {
+   "atMs": 17,
+   "type": "CSSAnimation",
+   "name": "loader-pulse",
+   "target": "div.dot-loader__item",
+   "duration": 1000,
+   "delay": 0,
+   "easing": "linear",
+   "iterations": null,
+   "direction": "normal",
+   "fill": "none",
+   "playState": "running",
+   "keyframes": [
+    {
+     "offset": "0",
+     "easing": "ease",
+     "opacity": "0.2"
+    },
+    {
+     "offset": "0.24",
+     "easing": "ease",
+     "opacity": "0.8"
+    },
+    {
+     "offset": "0.48",
+     "easing": "ease",
+     "opacity": "0.8"
+    },
+    {
+     "offset": "1",
+     "easing": "ease",
+     "opacity": "0.2"
+    }
+   ]
+  },
+  {
+   "atMs": 17,
+   "type": "CSSAnimation",
+   "name": "_0qEj0pw2",
+   "target": "span.HxI9YlyL.boC1UoOg",
+   "duration": 3000,
+   "delay": 0,
+   "easing": "linear",
+   "iterations": null,
+   "direction": "normal",
+   "fill": "forwards",
+   "playState": "running",
+   "keyframes": [
+    {
+     "offset": "0",
+     "easing": "linear",
+     "backgroundPositionX": "-20px",
+     "backgroundPositionY": "50%"
+    },
+    {
+     "offset": "0.6",
+     "easing": "linear",
+     "backgroundPositionX": "166px",
+     "backgroundPositionY": "50%"
+    },
+    {
+     "offset": "1",
+     "easing": "linear",
+     "backgroundPositionX": "166px",
+     "backgroundPositionY": "50%"
+    }
+   ]
+  },
+  {
+   "atMs": 17,
+   "type": "CSSAnimation",
+   "name": "skeleton-loading",
+   "target": "div.skeleton-content__wrapper",
+   "duration": 1000,
+   "delay": 0,
+   "easing": "linear",
+   "iterations": null,
+   "direction": "alternate",
+   "fill": "none",
+   "playState": "running",
+   "keyframes": [
+    {
+     "offset": "0",
+     "easing": "linear",
+     "opacity": "1"
+    },
+    {
+     "offset": "1",
+     "easing": "linear",
+     "opacity": "0.5"
+    }
+   ]
+  },
+  {
+   "atMs": 17,
+   "type": "CSSAnimation",
+   "name": "skeleton-loading",
+   "target": "picture.animated-image",
+   "duration": 1000,
+   "delay": 0,
+   "easing": "linear",
+   "iterations": null,
+   "direction": "alternate",
+   "fill": "none",
+   "playState": "running",
+   "keyframes": [
+    {
+     "offset": "0",
+     "easing": "linear",
+     "opacity": "1"
+    },
+    {
+     "offset": "1",
+     "easing": "linear",
+     "opacity": "0.5"
+    }
+   ]
+  },
+  {
+   "atMs": 17,
+   "type": "Animation",
+   "name": "",
+   "target": "div.os-scrollbar-handle",
+   "duration": "auto",
+   "delay": 0,
+   "easing": "linear",
+   "iterations": 1,
+   "direction": "normal",
+   "fill": "auto",
+   "playState": "running",
+   "keyframes": [
+    {
+     "offset": "null",
+     "easing": "linear",
+     "transform": "translateX(0px)"
+    },
+    {
+     "offset": "null",
+     "easing": "linear",
+     "clear": "left",
+     "transform": "translateX(calc(-100% + 100cqw))"
+    }
+   ]
+  },
+  {
+   "atMs": 693,
+   "type": "CSSTransition",
+   "name": "filter",
+   "target": "span.sPsHQ8tA",
+   "duration": 250,
+   "delay": 0,
+   "easing": "ease-in-out",
+   "iterations": 1,
+   "direction": "normal",
+   "fill": "backwards",
+   "playState": "running",
+   "keyframes": [
+    {
+     "offset": "0",
+     "easing": "linear",
+     "filter": "blur(0px)"
+    },
+    {
+     "offset": "1",
+     "easing": "linear",
+     "filter": "blur(2px)"
+    }
+   ]
+  },
+  {
+   "atMs": 693,
+   "type": "CSSTransition",
+   "name": "opacity",
+   "target": "span.sPsHQ8tA",
+   "duration": 250,
+   "delay": 0,
+   "easing": "ease-in-out",
+   "iterations": 1,
+   "direction": "normal",
+   "fill": "backwards",
+   "playState": "running",
+   "keyframes": [
+    {
+     "offset": "0",
+     "easing": "linear",
+     "opacity": "1"
+    },
+    {
+     "offset": "1",
+     "easing": "linear",
+     "opacity": "0"
+    }
+   ]
+  },
+  {
+   "atMs": 693,
+   "type": "CSSTransition",
+   "name": "transform",
+   "target": "span.sPsHQ8tA",
+   "duration": 250,
+   "delay": 0,
+   "easing": "ease-in-out",
+   "iterations": 1,
+   "direction": "normal",
+   "fill": "backwards",
+   "playState": "running",
+   "keyframes": [
+    {
+     "offset": "0",
+     "easing": "linear",
+     "transform": "scale(1)"
+    },
+    {
+     "offset": "1",
+     "easing": "linear",
+     "transform": "scale(0.25)"
+    }
+   ]
+  },
+  {
+   "atMs": 784,
+   "type": "CSSAnimation",
+   "name": "modal-toggle-enter",
+   "target": "div.popover__surface.modal-toggle-surface",
+   "duration": 180,
+   "delay": 0,
+   "easing": "linear",
+   "iterations": 1,
+   "direction": "normal",
+   "fill": "none",
+   "playState": "running",
+   "keyframes": [
+    {
+     "offset": "0",
+     "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+     "transform": "scale(0.96)",
+     "opacity": "0",
+     "pointerEvents": "none"
+    },
+    {
+     "offset": "1",
+     "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+     "transform": "scale(1)",
+     "opacity": "1",
+     "pointerEvents": "auto"
+    }
+   ]
+  },
+  {
+   "atMs": 2726,
+   "type": "CSSTransition",
+   "name": "opacity",
+   "target": "div.popover__surface.modal-toggle-surface",
+   "duration": 150,
+   "delay": 0,
+   "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+   "iterations": 1,
+   "direction": "normal",
+   "fill": "backwards",
+   "playState": "running",
+   "keyframes": [
+    {
+     "offset": "0",
+     "easing": "linear",
+     "opacity": "1"
+    },
+    {
+     "offset": "1",
+     "easing": "linear",
+     "opacity": "0"
+    }
+   ]
+  },
+  {
+   "atMs": 2727,
+   "type": "CSSTransition",
+   "name": "transform",
+   "target": "div.popover__surface.modal-toggle-surface",
+   "duration": 150,
+   "delay": 0,
+   "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+   "iterations": 1,
+   "direction": "normal",
+   "fill": "backwards",
+   "playState": "running",
+   "keyframes": [
+    {
+     "offset": "0",
+     "easing": "linear",
+     "transform": "scale(1)"
+    },
+    {
+     "offset": "1",
+     "easing": "linear",
+     "transform": "scale(0.96)"
+    }
+   ]
+  }
+ ],
+ "track": [
+  {
+   "atMs": 4,
+   "y": 0,
+   "els": [
+    [
+     ".header",
+     0,
+     "matrix(1, 0, 0, 1, 0, 0)",
+     1
+    ],
+    [
+     ".tabbar",
+     0,
+     "",
+     1
+    ],
+    [
+     ".feed-sorting",
+     76,
+     "",
+     1
+    ]
+   ]
+  },
+  {
+   "atMs": 72,
+   "y": 0,
+   "els": [
+    [
+     ".header",
+     0,
+     "matrix(1, 0, 0, 1, 0, 0)",
+     1
+    ],
+    [
+     ".tabbar",
+     0,
+     "",
+     1
+    ],
+    [
+     ".feed-sorting",
+     76,
+     "",
+     1
+    ]
+   ]
+  },
+  {
+   "atMs": 183,
+   "y": 0,
+   "els": [
+    [
+     ".header",
+     0,
+     "matrix(1, 0, 0, 1, 0, 0)",
+     1
+    ],
+    [
+     ".tabbar",
+     0,
+     "",
+     1
+    ],
+    [
+     ".feed-sorting",
+     76,
+     "",
+     1
+    ]
+   ]
+  },
+  {
+   "atMs": 254,
+   "y": 0,
+   "els": [
+    [
+     ".header",
+     0,
+     "matrix(1, 0, 0, 1, 0, 0)",
+     1
+    ],
+    [
+     ".tabbar",
+     0,
+     "",
+     1
+    ],
+    [
+     ".feed-sorting",
+     76,
+     "",
+     1
+    ]
+   ]
+  },
+  {
+   "atMs": 314,
+   "y": 0,
+   "els": [
+    [
+     ".header",
+     0,
+     "matrix(1, 0, 0, 1, 0, 0)",
+     1
+    ],
+    [
+     ".tabbar",
+     0,
+     "",
+     1
+    ],
+    [
+     ".feed-sorting",
+     76,
+     "",
+     1
+    ]
+   ]
+  },
+  {
+   "atMs": 370,
+   "y": 0,
+   "els": [
+    [
+     ".header",
+     0,
+     "matrix(1, 0, 0, 1, 0, 0)",
+     1
+    ],
+    [
+     ".tabbar",
+     0,
+     "",
+     1
+    ],
+    [
+     ".feed-sorting",
+     76,
+     "",
+     1
+    ]
+   ]
+  },
+  {
+   "atMs": 441,
+   "y": 0,
+   "els": [
+    [
+     ".header",
+     0,
+     "matrix(1, 0, 0, 1, 0, 0)",
+     1
+    ],
+    [
+     ".tabbar",
+     0,
+     "",
+     1
+    ],
+    [
+     ".feed-sorting",
+     76,
+     "",
+     1
+    ]
+   ]
+  },
+  {
+   "atMs": 519,
+   "y": 0,
+   "els": [
+    [
+     ".header",
+     0,
+     "matrix(1, 0, 0, 1, 0, 0)",
+     1
+    ],
+    [
+     ".tabbar",
+     0,
+     "",
+     1
+    ],
+    [
+     ".feed-sorting",
+     76,
+     "",
+     1
+    ]
+   ]
+  },
+  {
+   "atMs": 611,
+   "y": 0,
+   "els": [
+    [
+     ".header",
+     0,
+     "matrix(1, 0, 0, 1, 0, 0)",
+     1
+    ],
+    [
+     ".tabbar",
+     0,
+     "",
+     1
+    ],
+    [
+     ".feed-sorting",
+     76,
+     "",
+     1
+    ]
+   ]
+  },
+  {
+   "atMs": 743,
+   "y": 0,
+   "els": [
+    [
+     ".header",
+     0,
+     "matrix(1, 0, 0, 1, 0, 0)",
+     1
+    ],
+    [
+     ".tabbar",
+     0,
+     "",
+     1
+    ],
+    [
+     ".feed-sorting",
+     76,
+     "",
+     1
+    ]
+   ]
+  },
+  {
+   "atMs": 830,
+   "y": 0,
+   "els": [
+    [
+     ".header",
+     0,
+     "matrix(1, 0, 0, 1, 0, 0)",
+     1
+    ],
+    [
+     ".tabbar",
+     0,
+     "",
+     1
+    ],
+    [
+     ".feed-sorting",
+     76,
+     "",
+     1
+    ]
+   ]
+  },
+  {
+   "atMs": 909,
+   "y": 0,
+   "els": [
+    [
+     ".header",
+     0,
+     "matrix(1, 0, 0, 1, 0, 0)",
+     1
+    ],
+    [
+     ".tabbar",
+     0,
+     "",
+     1
+    ],
+    [
+     ".feed-sorting",
+     76,
+     "",
+     1
+    ]
+   ]
+  },
+  {
+   "atMs": 979,
+   "y": 0,
+   "els": [
+    [
+     ".header",
+     0,
+     "matrix(1, 0, 0, 1, 0, 0)",
+     1
+    ],
+    [
+     ".tabbar",
+     0,
+     "",
+     1
+    ],
+    [
+     ".feed-sorting",
+     76,
+     "",
+     1
+    ]
+   ]
+  },
+  {
+   "atMs": 1042,
+   "y": 0,
+   "els": [
+    [
+     ".header",
+     0,
+     "matrix(1, 0, 0, 1, 0, 0)",
+     1
+    ],
+    [
+     ".tabbar",
+     0,
+     "",
+     1
+    ],
+    [
+     ".feed-sorting",
+     76,
+     "",
+     1
+    ]
+   ]
+  },
+  {
+   "atMs": 1106,
+   "y": 0,
+   "els": [
+    [
+     ".header",
+     0,
+     "matrix(1, 0, 0, 1, 0, 0)",
+     1
+    ],
+    [
+     ".tabbar",
+     0,
+     "",
+     1
+    ],
+    [
+     ".feed-sorting",
+     76,
+     "",
+     1
+    ]
+   ]
+  },
+  {
+   "atMs": 1159,
+   "y": 0,
+   "els": [
+    [
+     ".header",
+     0,
+     "matrix(1, 0, 0, 1, 0, 0)",
+     1
+    ],
+    [
+     ".tabbar",
+     0,
+     "",
+     1
+    ],
+    [
+     ".feed-sorting",
+     76,
+     "",
+     1
+    ]
+   ]
+  },
+  {
+   "atMs": 1218,
+   "y": 0,
+   "els": [
+    [
+     ".header",
+     0,
+     "matrix(1, 0, 0, 1, 0, 0)",
+     1
+    ],
+    [
+     ".tabbar",
+     0,
+     "",
+     1
+    ],
+    [
+     ".feed-sorting",
+     76,
+     "",
+     1
+    ]
+   ]
+  },
+  {
+   "atMs": 1272,
+   "y": 0,
+   "els": [
+    [
+     ".header",
+     0,
+     "matrix(1, 0, 0, 1, 0, 0)",
+     1
+    ],
+    [
+     ".tabbar",
+     0,
+     "",
+     1
+    ],
+    [
+     ".feed-sorting",
+     76,
+     "",
+     1
+    ]
+   ]
+  },
+  {
+   "atMs": 1335,
+   "y": 0,
+   "els": [
+    [
+     ".header",
+     0,
+     "matrix(1, 0, 0, 1, 0, 0)",
+     1
+    ],
+    [
+     ".tabbar",
+     0,
+     "",
+     1
+    ],
+    [
+     ".feed-sorting",
+     76,
+     "",
+     1
+    ]
+   ]
+  },
+  {
+   "atMs": 1410,
+   "y": 0,
+   "els": [
+    [
+     ".header",
+     0,
+     "matrix(1, 0, 0, 1, 0, 0)",
+     1
+    ],
+    [
+     ".tabbar",
+     0,
+     "",
+     1
+    ],
+    [
+     ".feed-sorting",
+     76,
+     "",
+     1
+    ]
+   ]
+  },
+  {
+   "atMs": 1461,
+   "y": 0,
+   "els": [
+    [
+     ".header",
+     0,
+     "matrix(1, 0, 0, 1, 0, 0)",
+     1
+    ],
+    [
+     ".tabbar",
+     0,
+     "",
+     1
+    ],
+    [
+     ".feed-sorting",
+     76,
+     "",
+     1
+    ]
+   ]
+  },
+  {
+   "atMs": 1526,
+   "y": 0,
+   "els": [
+    [
+     ".header",
+     0,
+     "matrix(1, 0, 0, 1, 0, 0)",
+     1
+    ],
+    [
+     ".tabbar",
+     0,
+     "",
+     1
+    ],
+    [
+     ".feed-sorting",
+     76,
+     "",
+     1
+    ]
+   ]
+  },
+  {
+   "atMs": 1613,
+   "y": 0,
+   "els": [
+    [
+     ".header",
+     0,
+     "matrix(1, 0, 0, 1, 0, 0)",
+     1
+    ],
+    [
+     ".tabbar",
+     0,
+     "",
+     1
+    ],
+    [
+     ".feed-sorting",
+     76,
+     "",
+     1
+    ]
+   ]
+  },
+  {
+   "atMs": 1694,
+   "y": 0,
+   "els": [
+    [
+     ".header",
+     0,
+     "matrix(1, 0, 0, 1, 0, 0)",
+     1
+    ],
+    [
+     ".tabbar",
+     0,
+     "",
+     1
+    ],
+    [
+     ".feed-sorting",
+     76,
+     "",
+     1
+    ]
+   ]
+  },
+  {
+   "atMs": 1767,
+   "y": 0,
+   "els": [
+    [
+     ".header",
+     0,
+     "matrix(1, 0, 0, 1, 0, 0)",
+     1
+    ],
+    [
+     ".tabbar",
+     0,
+     "",
+     1
+    ],
+    [
+     ".feed-sorting",
+     76,
+     "",
+     1
+    ]
+   ]
+  },
+  {
+   "atMs": 1825,
+   "y": 0,
+   "els": [
+    [
+     ".header",
+     0,
+     "matrix(1, 0, 0, 1, 0, 0)",
+     1
+    ],
+    [
+     ".tabbar",
+     0,
+     "",
+     1
+    ],
+    [
+     ".feed-sorting",
+     76,
+     "",
+     1
+    ]
+   ]
+  },
+  {
+   "atMs": 1893,
+   "y": 0,
+   "els": [
+    [
+     ".header",
+     0,
+     "matrix(1, 0, 0, 1, 0, 0)",
+     1
+    ],
+    [
+     ".tabbar",
+     0,
+     "",
+     1
+    ],
+    [
+     ".feed-sorting",
+     76,
+     "",
+     1
+    ]
+   ]
+  },
+  {
+   "atMs": 1976,
+   "y": 0,
+   "els": [
+    [
+     ".header",
+     0,
+     "matrix(1, 0, 0, 1, 0, 0)",
+     1
+    ],
+    [
+     ".tabbar",
+     0,
+     "",
+     1
+    ],
+    [
+     ".feed-sorting",
+     76,
+     "",
+     1
+    ]
+   ]
+  },
+  {
+   "atMs": 2041,
+   "y": 0,
+   "els": [
+    [
+     ".header",
+     0,
+     "matrix(1, 0, 0, 1, 0, 0)",
+     1
+    ],
+    [
+     ".tabbar",
+     0,
+     "",
+     1
+    ],
+    [
+     ".feed-sorting",
+     76,
+     "",
+     1
+    ]
+   ]
+  },
+  {
+   "atMs": 2111,
+   "y": 0,
+   "els": [
+    [
+     ".header",
+     0,
+     "matrix(1, 0, 0, 1, 0, 0)",
+     1
+    ],
+    [
+     ".tabbar",
+     0,
+     "",
+     1
+    ],
+    [
+     ".feed-sorting",
+     76,
+     "",
+     1
+    ]
+   ]
+  },
+  {
+   "atMs": 2176,
+   "y": 0,
+   "els": [
+    [
+     ".header",
+     0,
+     "matrix(1, 0, 0, 1, 0, 0)",
+     1
+    ],
+    [
+     ".tabbar",
+     0,
+     "",
+     1
+    ],
+    [
+     ".feed-sorting",
+     76,
+     "",
+     1
+    ]
+   ]
+  },
+  {
+   "atMs": 2256,
+   "y": 0,
+   "els": [
+    [
+     ".header",
+     0,
+     "matrix(1, 0, 0, 1, 0, 0)",
+     1
+    ],
+    [
+     ".tabbar",
+     0,
+     "",
+     1
+    ],
+    [
+     ".feed-sorting",
+     76,
+     "",
+     1
+    ]
+   ]
+  },
+  {
+   "atMs": 2310,
+   "y": 0,
+   "els": [
+    [
+     ".header",
+     0,
+     "matrix(1, 0, 0, 1, 0, 0)",
+     1
+    ],
+    [
+     ".tabbar",
+     0,
+     "",
+     1
+    ],
+    [
+     ".feed-sorting",
+     76,
+     "",
+     1
+    ]
+   ]
+  },
+  {
+   "atMs": 2373,
+   "y": 0,
+   "els": [
+    [
+     ".header",
+     0,
+     "matrix(1, 0, 0, 1, 0, 0)",
+     1
+    ],
+    [
+     ".tabbar",
+     0,
+     "",
+     1
+    ],
+    [
+     ".feed-sorting",
+     76,
+     "",
+     1
+    ]
+   ]
+  },
+  {
+   "atMs": 2425,
+   "y": 0,
+   "els": [
+    [
+     ".header",
+     0,
+     "matrix(1, 0, 0, 1, 0, 0)",
+     1
+    ],
+    [
+     ".tabbar",
+     0,
+     "",
+     1
+    ],
+    [
+     ".feed-sorting",
+     76,
+     "",
+     1
+    ]
+   ]
+  },
+  {
+   "atMs": 2477,
+   "y": 0,
+   "els": [
+    [
+     ".header",
+     0,
+     "matrix(1, 0, 0, 1, 0, 0)",
+     1
+    ],
+    [
+     ".tabbar",
+     0,
+     "",
+     1
+    ],
+    [
+     ".feed-sorting",
+     76,
+     "",
+     1
+    ]
+   ]
+  },
+  {
+   "atMs": 2543,
+   "y": 0,
+   "els": [
+    [
+     ".header",
+     0,
+     "matrix(1, 0, 0, 1, 0, 0)",
+     1
+    ],
+    [
+     ".tabbar",
+     0,
+     "",
+     1
+    ],
+    [
+     ".feed-sorting",
+     76,
+     "",
+     1
+    ]
+   ]
+  },
+  {
+   "atMs": 2644,
+   "y": 0,
+   "els": [
+    [
+     ".header",
+     0,
+     "matrix(1, 0, 0, 1, 0, 0)",
+     1
+    ],
+    [
+     ".tabbar",
+     0,
+     "",
+     1
+    ],
+    [
+     ".feed-sorting",
+     76,
+     "",
+     1
+    ]
+   ]
+  },
+  {
+   "atMs": 2790,
+   "y": 0,
+   "els": [
+    [
+     ".header",
+     0,
+     "matrix(1, 0, 0, 1, 0, 0)",
+     1
+    ],
+    [
+     ".tabbar",
+     0,
+     "",
+     1
+    ],
+    [
+     ".feed-sorting",
+     76,
+     "",
+     1
+    ]
+   ]
+  },
+  {
+   "atMs": 2888,
+   "y": 0,
+   "els": [
+    [
+     ".header",
+     0,
+     "matrix(1, 0, 0, 1, 0, 0)",
+     1
+    ],
+    [
+     ".tabbar",
+     0,
+     "",
+     1
+    ],
+    [
+     ".feed-sorting",
+     76,
+     "",
+     1
+    ]
+   ]
+  },
+  {
+   "atMs": 2982,
+   "y": 0,
+   "els": [
+    [
+     ".header",
+     0,
+     "matrix(1, 0, 0, 1, 0, 0)",
+     1
+    ],
+    [
+     ".tabbar",
+     0,
+     "",
+     1
+    ],
+    [
+     ".feed-sorting",
+     76,
+     "",
+     1
+    ]
+   ]
+  },
+  {
+   "atMs": 3047,
+   "y": 0,
+   "els": [
+    [
+     ".header",
+     0,
+     "matrix(1, 0, 0, 1, 0, 0)",
+     1
+    ],
+    [
+     ".tabbar",
+     0,
+     "",
+     1
+    ],
+    [
+     ".feed-sorting",
+     76,
+     "",
+     1
+    ]
+   ]
+  },
+  {
+   "atMs": 3122,
+   "y": 0,
+   "els": [
+    [
+     ".header",
+     0,
+     "matrix(1, 0, 0, 1, 0, 0)",
+     1
+    ],
+    [
+     ".tabbar",
+     0,
+     "",
+     1
+    ],
+    [
+     ".feed-sorting",
+     76,
+     "",
+     1
+    ]
+   ]
+  },
+  {
+   "atMs": 3193,
+   "y": 0,
+   "els": [
+    [
+     ".header",
+     0,
+     "matrix(1, 0, 0, 1, 0, 0)",
+     1
+    ],
+    [
+     ".tabbar",
+     0,
+     "",
+     1
+    ],
+    [
+     ".feed-sorting",
+     76,
+     "",
+     1
+    ]
+   ]
+  },
+  {
+   "atMs": 3259,
+   "y": 0,
+   "els": [
+    [
+     ".header",
+     0,
+     "matrix(1, 0, 0, 1, 0, 0)",
+     1
+    ],
+    [
+     ".tabbar",
+     0,
+     "",
+     1
+    ],
+    [
+     ".feed-sorting",
+     76,
+     "",
+     1
+    ]
+   ]
+  },
+  {
+   "atMs": 3318,
+   "y": 0,
+   "els": [
+    [
+     ".header",
+     0,
+     "matrix(1, 0, 0, 1, 0, 0)",
+     1
+    ],
+    [
+     ".tabbar",
+     0,
+     "",
+     1
+    ],
+    [
+     ".feed-sorting",
+     76,
+     "",
+     1
+    ]
+   ]
+  },
+  {
+   "atMs": 3394,
+   "y": 0,
+   "els": [
+    [
+     ".header",
+     0,
+     "matrix(1, 0, 0, 1, 0, 0)",
+     1
+    ],
+    [
+     ".tabbar",
+     0,
+     "",
+     1
+    ],
+    [
+     ".feed-sorting",
+     76,
+     "",
+     1
+    ]
+   ]
+  },
+  {
+   "atMs": 3465,
+   "y": 0,
+   "els": [
+    [
+     ".header",
+     0,
+     "matrix(1, 0, 0, 1, 0, 0)",
+     1
+    ],
+    [
+     ".tabbar",
+     0,
+     "",
+     1
+    ],
+    [
+     ".feed-sorting",
+     76,
+     "",
+     1
+    ]
+   ]
+  },
+  {
+   "atMs": 3519,
+   "y": 0,
+   "els": [
+    [
+     ".header",
+     0,
+     "matrix(1, 0, 0, 1, 0, 0)",
+     1
+    ],
+    [
+     ".tabbar",
+     0,
+     "",
+     1
+    ],
+    [
+     ".feed-sorting",
+     76,
+     "",
+     1
+    ]
+   ]
+  },
+  {
+   "atMs": 3580,
+   "y": 0,
+   "els": [
+    [
+     ".header",
+     0,
+     "matrix(1, 0, 0, 1, 0, 0)",
+     1
+    ],
+    [
+     ".tabbar",
+     0,
+     "",
+     1
+    ],
+    [
+     ".feed-sorting",
+     76,
+     "",
+     1
+    ]
+   ]
+  },
+  {
+   "atMs": 3652,
+   "y": 0,
+   "els": [
+    [
+     ".header",
+     0,
+     "matrix(1, 0, 0, 1, 0, 0)",
+     1
+    ],
+    [
+     ".tabbar",
+     0,
+     "",
+     1
+    ],
+    [
+     ".feed-sorting",
+     76,
+     "",
+     1
+    ]
+   ]
+  },
+  {
+   "atMs": 3779,
+   "y": 0,
+   "els": [
+    [
+     ".header",
+     0,
+     "matrix(1, 0, 0, 1, 0, 0)",
+     1
+    ],
+    [
+     ".tabbar",
+     0,
+     "",
+     1
+    ],
+    [
+     ".feed-sorting",
+     76,
+     "",
+     1
+    ]
+   ]
+  },
+  {
+   "atMs": 3874,
+   "y": 0,
+   "els": [
+    [
+     ".header",
+     0,
+     "matrix(1, 0, 0, 1, 0, 0)",
+     1
+    ],
+    [
+     ".tabbar",
+     0,
+     "",
+     1
+    ],
+    [
+     ".feed-sorting",
+     76,
+     "",
+     1
+    ]
+   ]
+  },
+  {
+   "atMs": 3975,
+   "y": 0,
+   "els": [
+    [
+     ".header",
+     0,
+     "matrix(1, 0, 0, 1, 0, 0)",
+     1
+    ],
+    [
+     ".tabbar",
+     0,
+     "",
+     1
+    ],
+    [
+     ".feed-sorting",
+     76,
+     "",
+     1
+    ]
+   ]
+  }
+ ],
+ "escapeClosed": false,
+ "closedBy": "click outside",
+ "durationS": 4.034
+}

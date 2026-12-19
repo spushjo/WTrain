@@ -1,0 +1,932 @@
+{
+ "url": "/discovery",
+ "vp": 768,
+ "theme": "dark",
+ "status": 200,
+ "measuredHeight": 8000,
+ "inv": {
+  "color": {
+   "text rgb(201, 204, 207)": {
+    "n": 110,
+    "ex": [
+     "div.distribution__text",
+     "div.discovery-list__title",
+     "span.subsite-rank__num"
+    ]
+   },
+   "text rgb(51, 160, 62)": {
+    "n": 3,
+    "ex": [
+     "span.subsite-rank__change.subsite-rank__change--positive"
+    ]
+   },
+   "text rgb(150, 156, 157)": {
+    "n": 120,
+    "ex": [
+     "div.author__details",
+     "time.",
+     "span._1c6ot4vq"
+    ]
+   },
+   "text rgb(255, 255, 255)": {
+    "n": 10,
+    "ex": [
+     "button.button.button--size-s"
+    ]
+   },
+   "text rgb(65, 138, 244)": {
+    "n": 13,
+    "ex": [
+     "a.link-button.link-button--default",
+     "a.",
+     "button.link-button.link-button--default"
+    ]
+   }
+  },
+  "background": {
+   "rgb(150, 156, 157)": {
+    "n": 3,
+    "ex": [
+     "div.dot-loader__item"
+    ]
+   },
+   "rgb(255, 255, 255)": {
+    "n": 1,
+    "ex": [
+     "button.banner-close.banner-close--1"
+    ]
+   },
+   "rgb(38, 40, 43)": {
+    "n": 1,
+    "ex": [
+     "div.header"
+    ]
+   },
+   "rgb(49, 51, 53)": {
+    "n": 1,
+    "ex": [
+     "div.header__distribution"
+    ]
+   },
+   "rgb(35, 35, 36)": {
+    "n": 18,
+    "ex": [
+     "div.discovery__header",
+     "div.discovery__subsites",
+     "div.navbar.recommendations-header"
+    ]
+   },
+   "rgb(44, 44, 45)": {
+    "n": 1,
+    "ex": [
+     "label.field__wrapper"
+    ]
+   },
+   "rgb(65, 138, 244)": {
+    "n": 10,
+    "ex": [
+     "button.button.button--size-s"
+    ]
+   },
+   "rgb(51, 51, 51)": {
+    "n": 97,
+    "ex": [
+     "button.button.button--size-s",
+     "div.reaction-item",
+     "div.reaction-item.reaction-item--icon-only"
+    ]
+   },
+   "rgb(53, 52, 54)": {
+    "n": 22,
+    "ex": [
+     "div.skeleton-circle",
+     "div.skeleton-bar"
+    ]
+   },
+   "rgb(67, 58, 9)": {
+    "n": 1,
+    "ex": [
+     "div.reaction-item"
+    ]
+   },
+   "linear-gradient(to top, rgb(35, 35, 36), rgba(0, 0, 0, 0))": {
+    "n": 1,
+    "ex": [
+     "div.bar.bar--bottom"
+    ]
+   },
+   "rgba(59, 59, 59, 0.26)": {
+    "n": 1,
+    "ex": [
+     "div.tabbar"
+    ]
+   }
+  },
+  "border": {
+   "bottom 1px solid rgb(53, 52, 54)": {
+    "n": 1,
+    "ex": [
+     "div.discovery__header"
+    ]
+   },
+   "top 1px solid rgba(0, 0, 0, 0.03)": {
+    "n": 1,
+    "ex": [
+     "label.field__wrapper"
+    ]
+   },
+   "right 1px solid rgba(0, 0, 0, 0.03)": {
+    "n": 1,
+    "ex": [
+     "label.field__wrapper"
+    ]
+   },
+   "bottom 1px solid rgba(0, 0, 0, 0.03)": {
+    "n": 1,
+    "ex": [
+     "label.field__wrapper"
+    ]
+   },
+   "left 1px solid rgba(0, 0, 0, 0.03)": {
+    "n": 1,
+    "ex": [
+     "label.field__wrapper"
+    ]
+   },
+   "top 1px solid rgb(35, 35, 36)": {
+    "n": 7,
+    "ex": [
+     "a.author__avatar-sticker"
+    ]
+   },
+   "right 1px solid rgb(35, 35, 36)": {
+    "n": 7,
+    "ex": [
+     "a.author__avatar-sticker"
+    ]
+   },
+   "bottom 1px solid rgb(35, 35, 36)": {
+    "n": 7,
+    "ex": [
+     "a.author__avatar-sticker"
+    ]
+   },
+   "left 1px solid rgb(35, 35, 36)": {
+    "n": 7,
+    "ex": [
+     "a.author__avatar-sticker"
+    ]
+   }
+  },
+  "type": {
+   "Roboto 15px/22px w400 lsnormal": {
+    "n": 36,
+    "ex": [
+     "div.distribution__text",
+     "span.subsite-rank__num",
+     "div.content-footer-button__label"
+    ]
+   },
+   "Roboto 17px/26px w500 lsnormal": {
+    "n": 2,
+    "ex": [
+     "div.discovery-list__title"
+    ]
+   },
+   "Roboto 10px/14px w400 lsnormal": {
+    "n": 3,
+    "ex": [
+     "span.subsite-rank__change.subsite-rank__change--positive"
+    ]
+   },
+   "Roboto 15px/22px w500 lsnormal": {
+    "n": 120,
+    "ex": [
+     "a.author__name",
+     "span._1c6ot4vq",
+     "div.reaction-item"
+    ]
+   },
+   "Roboto 13px/18px w400 lsnormal": {
+    "n": 29,
+    "ex": [
+     "div.author__details",
+     "a.content-header__topic",
+     "time."
+    ]
+   },
+   "Roboto 13px/13px w500 lsnormal": {
+    "n": 25,
+    "ex": [
+     "button.button.button--size-s"
+    ]
+   },
+   "Roboto 17px/26px w400 lsnormal": {
+    "n": 22,
+    "ex": [
+     "a.link-button.link-button--default",
+     "p.",
+     "a."
+    ]
+   },
+   "Roboto 15px/17.25px w400 lsnormal": {
+    "n": 1,
+    "ex": [
+     "button.tabs__tab--active"
+    ]
+   },
+   "Roboto 20px/26px w500 lsnormal": {
+    "n": 12,
+    "ex": [
+     "a.",
+     "span.content-title__editorial"
+    ]
+   },
+   "Roboto 15px/19px w400 lsnormal": {
+    "n": 5,
+    "ex": [
+     "div.content-comment__text"
+    ]
+   },
+   "Roboto 15px/15px w500 lsnormal": {
+    "n": 1,
+    "ex": [
+     "button.button.button--size-m"
+    ]
+   }
+  },
+  "spacing": {
+   "padding 50px": {
+    "n": 1,
+    "ex": [
+     "div."
+    ]
+   },
+   "margin 4px": {
+    "n": 13,
+    "ex": [
+     "div.dot-loader__item",
+     "div.content-modified",
+     "svg.icon.icon--chevron_down"
+    ]
+   },
+   "margin 20px": {
+    "n": 21,
+    "ex": [
+     "button.banner-close.banner-close--1",
+     "figure.block-wrapper.block-wrapper--media",
+     "div.content__read-more"
+    ]
+   },
+   "padding 20px": {
+    "n": 161,
+    "ex": [
+     "div.header__distribution",
+     "a.header__logo",
+     "div.discovery__header"
+    ]
+   },
+   "margin 10px": {
+    "n": 8,
+    "ex": [
+     "img.distribution__image",
+     "div.content-comment__avatar",
+     "div.skeleton-content__author"
+    ]
+   },
+   "margin 64px": {
+    "n": 2,
+    "ex": [
+     "div.layout"
+    ]
+   },
+   "padding 16px": {
+    "n": 3,
+    "ex": [
+     "div.view",
+     "div.cookie-consent-banner"
+    ]
+   },
+   "padding 12px": {
+    "n": 21,
+    "ex": [
+     "div.discovery__header",
+     "div.content-header",
+     "div.content-title"
+    ]
+   },
+   "padding 11px": {
+    "n": 2,
+    "ex": [
+     "label.field__wrapper"
+    ]
+   },
+   "margin 6px": {
+    "n": 10,
+    "ex": [
+     "svg.icon.icon--search",
+     "a.noshrink",
+     "a.app-source-icon"
+    ]
+   },
+   "margin 9px": {
+    "n": 2,
+    "ex": [
+     "div.discovery-list__title"
+    ]
+   },
+   "padding 6px": {
+    "n": 33,
+    "ex": [
+     "div.subsite-rank",
+     "div.content.content--short",
+     "div.content__body"
+    ]
+   },
+   "margin -2px": {
+    "n": 5,
+    "ex": [
+     "div.subsite-rank"
+    ]
+   },
+   "margin 342.875px": {
+    "n": 1,
+    "ex": [
+     "div.author.discovery-list__author"
+    ]
+   },
+   "margin 8px": {
+    "n": 15,
+    "ex": [
+     "div.discovery-list__subscribe",
+     "svg.icon.icon--summary"
+    ]
+   },
+   "padding 10px": {
+    "n": 47,
+    "ex": [
+     "button.button.button--size-s",
+     "div.bar.bar--bottom"
+    ]
+   },
+   "padding 1px": {
+    "n": 25,
+    "ex": [
+     "button.button.button--size-s"
+    ]
+   },
+   "margin 344.359px": {
+    "n": 1,
+    "ex": [
+     "div.author.discovery-list__author"
+    ]
+   },
+   "margin 335.656px": {
+    "n": 1,
+    "ex": [
+     "div.author.discovery-list__author"
+    ]
+   },
+   "margin 342.688px": {
+    "n": 1,
+    "ex": [
+     "div.author.discovery-list__author"
+    ]
+   },
+   "margin 202.484px": {
+    "n": 1,
+    "ex": [
+     "div.author.discovery-list__author"
+    ]
+   },
+   "margin 16px": {
+    "n": 3,
+    "ex": [
+     "div.discovery-list__footer",
+     "div.discovery-feed"
+    ]
+   },
+   "margin 390.609px": {
+    "n": 1,
+    "ex": [
+     "div.author.discovery-list__author"
+    ]
+   },
+   "margin 392.734px": {
+    "n": 1,
+    "ex": [
+     "div.author.discovery-list__author"
+    ]
+   },
+   "margin 392.625px": {
+    "n": 1,
+    "ex": [
+     "div.author.discovery-list__author"
+    ]
+   },
+   "margin 400.719px": {
+    "n": 1,
+    "ex": [
+     "div.author.discovery-list__author"
+    ]
+   },
+   "margin 355.172px": {
+    "n": 1,
+    "ex": [
+     "div.author.discovery-list__author"
+    ]
+   },
+   "margin -20px": {
+    "n": 2,
+    "ex": [
+     "div.scroll-with-arrows.recommendations-header__scroll"
+    ]
+   },
+   "margin 12px": {
+    "n": 33,
+    "ex": [
+     "div.author.author--with-sticker",
+     "figure.block-wrapper.block-wrapper--default",
+     "div.skeleton-bar"
+    ]
+   },
+   "padding 2px": {
+    "n": 12,
+    "ex": [
+     "div.content-modified"
+    ]
+   },
+   "margin 189.219px": {
+    "n": 1,
+    "ex": [
+     "div.content-header__actions"
+    ]
+   },
+   "margin 5px": {
+    "n": 5,
+    "ex": [
+     "svg.icon.icon--summary"
+    ]
+   },
+   "padding 35px": {
+    "n": 15,
+    "ex": [
+     "div.block-text",
+     "div.skeleton-content__block"
+    ]
+   },
+   "margin 2px": {
+    "n": 8,
+    "ex": [
+     "svg.icon.icon--chevron_down"
+    ]
+   },
+   "padding 14px": {
+    "n": 11,
+    "ex": [
+     "div.content__reactions",
+     "button.button.button--size-m"
+    ]
+   },
+   "padding 8px": {
+    "n": 149,
+    "ex": [
+     "div.reaction-item",
+     "div.cookie-consent-banner"
+    ]
+   },
+   "margin -4px": {
+    "n": 11,
+    "ex": [
+     "a.comments-counter.content-footer__item",
+     "span.content-title__editorial-icon"
+    ]
+   },
+   "margin 301.125px": {
+    "n": 1,
+    "ex": [
+     "div.content-stats-wrapper.content-footer__stats"
+    ]
+   },
+   "padding 24px": {
+    "n": 5,
+    "ex": [
+     "div.content-comment__text"
+    ]
+   },
+   "padding 18px": {
+    "n": 4,
+    "ex": [
+     "div.skeleton-content"
+    ]
+   },
+   "margin 22px": {
+    "n": 2,
+    "ex": [
+     "div.skeleton-content__header"
+    ]
+   },
+   "margin 261.609px": {
+    "n": 1,
+    "ex": [
+     "div.content-header__actions"
+    ]
+   },
+   "margin 309.547px": {
+    "n": 3,
+    "ex": [
+     "div.content-stats-wrapper.content-footer__stats"
+    ]
+   },
+   "margin 234.234px": {
+    "n": 1,
+    "ex": [
+     "div.content-header__actions"
+    ]
+   },
+   "margin 239.219px": {
+    "n": 1,
+    "ex": [
+     "div.content-header__actions"
+    ]
+   },
+   "margin 305.594px": {
+    "n": 1,
+    "ex": [
+     "div.content-stats-wrapper.content-footer__stats"
+    ]
+   },
+   "margin 291.688px": {
+    "n": 1,
+    "ex": [
+     "div.content-header__actions"
+    ]
+   },
+   "margin 242.266px": {
+    "n": 1,
+    "ex": [
+     "div.content-stats-wrapper.content-footer__stats"
+    ]
+   },
+   "margin 295.953px": {
+    "n": 2,
+    "ex": [
+     "div.content-header__actions"
+    ]
+   },
+   "margin 362.875px": {
+    "n": 1,
+    "ex": [
+     "div.content-header__actions"
+    ]
+   },
+   "margin 259.109px": {
+    "n": 2,
+    "ex": [
+     "div.content-stats-wrapper.content-footer__stats"
+    ]
+   },
+   "margin 356.828px": {
+    "n": 1,
+    "ex": [
+     "div.content-header__actions"
+    ]
+   },
+   "margin 241.047px": {
+    "n": 1,
+    "ex": [
+     "div.content-header__actions"
+    ]
+   },
+   "margin 322.453px": {
+    "n": 1,
+    "ex": [
+     "div.content-stats-wrapper.content-footer__stats"
+    ]
+   },
+   "margin 516.234px": {
+    "n": 1,
+    "ex": [
+     "button.button.button--size-m"
+    ]
+   }
+  },
+  "gap": {
+   "12px": {
+    "n": 27,
+    "ex": [
+     "div.discovery__header",
+     "div.author.author--with-sticker",
+     "div.content-stats-wrapper.content-footer__stats"
+    ]
+   },
+   "32px": {
+    "n": 1,
+    "ex": [
+     "div.discovery__subsites"
+    ]
+   },
+   "2px": {
+    "n": 102,
+    "ex": [
+     "span.subsite-rank__change.subsite-rank__change--positive",
+     "button.content-footer-button.content-footer-button--default"
+    ]
+   },
+   "10px": {
+    "n": 13,
+    "ex": [
+     "div.author.discovery-list__author",
+     "div.author"
+    ]
+   },
+   "4px": {
+    "n": 222,
+    "ex": [
+     "div.author__main",
+     "div.user-showcase",
+     "div.reaction-item"
+    ]
+   },
+   "8px": {
+    "n": 100,
+    "ex": [
+     "div.discovery-list__subscribe",
+     "div.content-header__actions",
+     "div.reactions-row"
+    ]
+   },
+   "16px": {
+    "n": 2,
+    "ex": [
+     "div.tabs.recommendations-header__tabs"
+    ]
+   },
+   "1px": {
+    "n": 2,
+    "ex": [
+     "div.content-list"
+    ]
+   },
+   "max(10px, min(14.2857% - 37.1429px, 20px))": {
+    "n": 18,
+    "ex": [
+     "div.content-footer"
+    ]
+   }
+  },
+  "radius": {
+   "50%": {
+    "n": 58,
+    "ex": [
+     "div.dot-loader__item",
+     "button.banner-close.banner-close--1",
+     "div.andropov-media.andropov-media--rounded"
+    ]
+   },
+   "42px": {
+    "n": 1,
+    "ex": [
+     "button.button.button--size-l"
+    ]
+   },
+   "28.656px 0px": {
+    "n": 2,
+    "ex": [
+     "div.discovery__header",
+     "div.navbar.recommendations-header"
+    ]
+   },
+   "21px": {
+    "n": 1,
+    "ex": [
+     "label.field__wrapper"
+    ]
+   },
+   "0px 28.656px": {
+    "n": 1,
+    "ex": [
+     "div.discovery__subsites"
+    ]
+   },
+   "28px": {
+    "n": 25,
+    "ex": [
+     "button.button.button--size-s"
+    ]
+   },
+   "10px": {
+    "n": 16,
+    "ex": [
+     "div.andropov-media.andropov-media--rounded",
+     "div.andropov-media__thumbnail"
+    ]
+   },
+   "30px": {
+    "n": 164,
+    "ex": [
+     "div.reaction-item",
+     "div.reaction-item__overlay",
+     "div.reaction-item.reaction-item--icon-only"
+    ]
+   },
+   "4px": {
+    "n": 69,
+    "ex": [
+     "img."
+    ]
+   },
+   "100%": {
+    "n": 48,
+    "ex": [
+     "div.content-footer-button__icon"
+    ]
+   },
+   "100px": {
+    "n": 20,
+    "ex": [
+     "div.skeleton-bar"
+    ]
+   },
+   "50px": {
+    "n": 1,
+    "ex": [
+     "div.tabbar"
+    ]
+   },
+   "25px": {
+    "n": 1,
+    "ex": [
+     "div.cookie-consent-banner"
+    ]
+   },
+   "34px": {
+    "n": 1,
+    "ex": [
+     "button.button.button--size-m"
+    ]
+   }
+  },
+  "shadow": {
+   "rgb(248, 248, 248) 0px 0px 0px 1px inset": {
+    "n": 1,
+    "ex": [
+     "button.banner-close.banner-close--1"
+    ]
+   },
+   "rgb(38, 40, 43) 0px -1px 0px 0px": {
+    "n": 1,
+    "ex": [
+     "div.header"
+    ]
+   },
+   "rgb(53, 52, 54) 0px -1px 0px 0px inset": {
+    "n": 1,
+    "ex": [
+     "div.navbar.recommendations-header"
+    ]
+   },
+   "rgba(0, 0, 0, 0) 0px -1px 0px 0px": {
+    "n": 9,
+    "ex": [
+     "div.content.content--short"
+    ]
+   },
+   "rgba(255, 255, 255, 0.01) 0px 0px 0px 1px inset, rgba(255, 255, 255, 0.1) 1px 1px 0px 0px inset, rgba(255, 255, 255, 0.1) -1px -1px 0px 0px inset": {
+    "n": 1,
+    "ex": [
+     "div.tabbar"
+    ]
+   },
+   "rgba(255, 255, 255, 0.07) 0px 0px 25px 0px": {
+    "n": 1,
+    "ex": [
+     "div.cookie-consent-banner"
+    ]
+   }
+  },
+  "opacity": {
+   "0": {
+    "n": 20,
+    "ex": [
+     "div.andropov-media__thumbnail"
+    ]
+   },
+   "0.8": {
+    "n": 1,
+    "ex": [
+     "div.dot-loader__item"
+    ]
+   },
+   "0.779115": {
+    "n": 1,
+    "ex": [
+     "div.dot-loader__item"
+    ]
+   },
+   "0.560332": {
+    "n": 1,
+    "ex": [
+     "div.dot-loader__item"
+    ]
+   },
+   "0.67488": {
+    "n": 2,
+    "ex": [
+     "div.skeleton-content__wrapper"
+    ]
+   }
+  },
+  "backdrop": {
+   "blur(20px)": {
+    "n": 1,
+    "ex": [
+     "button.banner-close.banner-close--1"
+    ]
+   },
+   "blur(17px)": {
+    "n": 1,
+    "ex": [
+     "div.tabbar"
+    ]
+   }
+  },
+  "transition": {
+   "background-color 0.1s linear, border-color 0.1s linear, box-shadow 0.1s linear": {
+    "n": 1,
+    "ex": [
+     "label.field__wrapper"
+    ]
+   },
+   "opacity 0.2s": {
+    "n": 58,
+    "ex": [
+     "img.",
+     "div.andropov-media__thumbnail",
+     "video."
+    ]
+   },
+   "color 0.15s": {
+    "n": 1,
+    "ex": [
+     "button.tabs__tab--active"
+    ]
+   },
+   "opacity 0.1s ease-in-out": {
+    "n": 69,
+    "ex": [
+     "img."
+    ]
+   },
+   "transform 0.2s": {
+    "n": 9,
+    "ex": [
+     "div.reaction-item__icon"
+    ]
+   },
+   "transform 0.25s cubic-bezier(0.27, 1.01, 0.53, 1.01)": {
+    "n": 1,
+    "ex": [
+     "div.bar.bar--bottom"
+    ]
+   },
+   "transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1)": {
+    "n": 6,
+    "ex": [
+     "svg.icon.icon--home_thin",
+     "svg.icon.icon--search_thin",
+     "svg.icon.icon--eyes"
+    ]
+   }
+  },
+  "zindex": {
+   "1 absolute": {
+    "n": 1,
+    "ex": [
+     "button.banner-close.banner-close--1"
+    ]
+   },
+   "10 sticky": {
+    "n": 1,
+    "ex": [
+     "div.bar"
+    ]
+   },
+   "1 relative": {
+    "n": 59,
+    "ex": [
+     "div.content-list",
+     "div.content__read-more",
+     "button.content-footer-button.content-footer-button--default"
+    ]
+   },
+   "2 fixed": {
+    "n": 2,
+    "ex": [
+     "div.bar.bar--bottom",
+     "div.cookie-consent-banner"
+    ]
+   }
+  }
+ }
+}

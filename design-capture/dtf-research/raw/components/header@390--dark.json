@@ -4,7 +4,7 @@
  "url": "/",
  "width": 390,
  "theme": "dark",
- "measured": "2026-12-19T18:16:55.448Z",
+ "measured": "2026-12-19T18:43:04.806Z",
  "parts": {
   "bar": {
    "selector": ".bar--top",
@@ -12,7 +12,7 @@
    "samples": [
     {
      "cls": "bar bar--top",
-     "text": "Курс: как использовать ChatGPT на 100%",
+     "text": "Как работает мультибанкинг",
      "box": {
       "w": 390,
       "h": 102,
@@ -90,7 +90,7 @@
    "samples": [
     {
      "cls": "header__distribution",
-     "text": "Курс: как использовать ChatGPT на 100%",
+     "text": "Как работает мультибанкинг",
      "box": {
       "w": 390,
       "h": 42,

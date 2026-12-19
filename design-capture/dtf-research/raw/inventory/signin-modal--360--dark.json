@@ -1,0 +1,392 @@
+{
+ "url": "/",
+ "vp": 360,
+ "theme": "dark",
+ "status": 200,
+ "measuredHeight": 844,
+ "inv": {
+  "color": {
+   "text rgb(201, 204, 207)": {
+    "n": 14,
+    "ex": [
+     "div.distribution__text",
+     "div.user-card__name",
+     "span.cMWXWUTs"
+    ]
+   },
+   "text rgb(150, 156, 157)": {
+    "n": 4,
+    "ex": [
+     "span.",
+     "span.HxI9YlyL"
+    ]
+   },
+   "text rgb(51, 160, 62)": {
+    "n": 1,
+    "ex": [
+     "span.HxI9YlyL"
+    ]
+   },
+   "text rgb(65, 138, 244)": {
+    "n": 1,
+    "ex": [
+     "a."
+    ]
+   }
+  },
+  "background": {
+   "rgb(38, 40, 43)": {
+    "n": 1,
+    "ex": [
+     "div.header"
+    ]
+   },
+   "rgb(49, 51, 53)": {
+    "n": 1,
+    "ex": [
+     "div.header__distribution"
+    ]
+   },
+   "rgb(35, 35, 36)": {
+    "n": 2,
+    "ex": [
+     "div.menu",
+     "div.cookie-consent-banner"
+    ]
+   },
+   "rgba(255, 255, 255, 0.06)": {
+    "n": 1,
+    "ex": [
+     "div.user-card__avatar-less"
+    ]
+   },
+   "linear-gradient(to right, rgb(51, 160, 62) 0px, rgb(106, 234, 119) 10%, rgb(51, 160, 62) 20%)": {
+    "n": 1,
+    "ex": [
+     "span.HxI9YlyL"
+    ]
+   },
+   "linear-gradient(to top, rgb(35, 35, 36), rgba(0, 0, 0, 0))": {
+    "n": 1,
+    "ex": [
+     "div.bar.bar--bottom"
+    ]
+   },
+   "rgba(59, 59, 59, 0.26)": {
+    "n": 1,
+    "ex": [
+     "div.tabbar"
+    ]
+   },
+   "rgb(51, 51, 51)": {
+    "n": 1,
+    "ex": [
+     "button.button.button--size-m"
+    ]
+   }
+  },
+  "border": {},
+  "type": {
+   "Roboto 15px/22px w400 lsnormal": {
+    "n": 4,
+    "ex": [
+     "div.distribution__text",
+     "span."
+    ]
+   },
+   "Roboto 18px/24px w500 lsnormal": {
+    "n": 1,
+    "ex": [
+     "div.user-card__name"
+    ]
+   },
+   "Roboto 17px/26px w400 lsnormal": {
+    "n": 10,
+    "ex": [
+     "span.cMWXWUTs",
+     "span.AgauHX5u"
+    ]
+   },
+   "Roboto 13px/16px w400 lsnormal": {
+    "n": 2,
+    "ex": [
+     "span.HxI9YlyL"
+    ]
+   },
+   "Roboto 13px/18px w400 lsnormal": {
+    "n": 2,
+    "ex": [
+     "p.cookie-consent-banner__text",
+     "a."
+    ]
+   },
+   "Roboto 15px/15px w500 lsnormal": {
+    "n": 1,
+    "ex": [
+     "button.button.button--size-m"
+    ]
+   }
+  },
+  "spacing": {
+   "padding 102px": {
+    "n": 1,
+    "ex": [
+     "div."
+    ]
+   },
+   "padding 50px": {
+    "n": 1,
+    "ex": [
+     "div."
+    ]
+   },
+   "padding 16px": {
+    "n": 11,
+    "ex": [
+     "div.header__distribution",
+     "a.header__logo",
+     "div.menu"
+    ]
+   },
+   "margin 10px": {
+    "n": 1,
+    "ex": [
+     "img.distribution__image"
+    ]
+   },
+   "padding 8px": {
+    "n": 30,
+    "ex": [
+     "a.user-card",
+     "a._1jPJHnAB",
+     "button.MaoZbL6q"
+    ]
+   },
+   "margin 16px": {
+    "n": 1,
+    "ex": [
+     "a.user-card"
+    ]
+   },
+   "margin 12px": {
+    "n": 10,
+    "ex": [
+     "svg.icon.icon--achievement",
+     "svg.icon.icon--palette",
+     "img.icon.icon--badge_plus_static"
+    ]
+   },
+   "padding 6px": {
+    "n": 3,
+    "ex": [
+     "button.MaoZbL6q"
+    ]
+   },
+   "margin 4px": {
+    "n": 3,
+    "ex": [
+     "button.MaoZbL6q"
+    ]
+   },
+   "margin 1px": {
+    "n": 3,
+    "ex": [
+     "span.h6EBfzHf"
+    ]
+   },
+   "margin -2px": {
+    "n": 2,
+    "ex": [
+     "svg.icon.icon--arrow_up_right"
+    ]
+   },
+   "padding 20px": {
+    "n": 2,
+    "ex": [
+     "span.HxI9YlyL"
+    ]
+   },
+   "margin -20px": {
+    "n": 2,
+    "ex": [
+     "span.HxI9YlyL"
+    ]
+   },
+   "padding 14px": {
+    "n": 2,
+    "ex": [
+     "button.button.button--size-m"
+    ]
+   },
+   "margin 116.234px": {
+    "n": 1,
+    "ex": [
+     "button.button.button--size-m"
+    ]
+   }
+  },
+  "gap": {
+   "16px": {
+    "n": 1,
+    "ex": [
+     "a.user-card"
+    ]
+   },
+   "20px": {
+    "n": 1,
+    "ex": [
+     "div.account-menu"
+    ]
+   },
+   "4px": {
+    "n": 18,
+    "ex": [
+     "div.hb8GwPwf",
+     "div._9anicfAq",
+     "button.MaoZbL6q"
+    ]
+   },
+   "8px": {
+    "n": 2,
+    "ex": [
+     "div.cookie-consent-banner"
+    ]
+   }
+  },
+  "radius": {
+   "42px": {
+    "n": 1,
+    "ex": [
+     "button.button.button--size-l"
+    ]
+   },
+   "16px": {
+    "n": 1,
+    "ex": [
+     "a.user-card"
+    ]
+   },
+   "100%": {
+    "n": 1,
+    "ex": [
+     "div.user-card__avatar-less"
+    ]
+   },
+   "24px": {
+    "n": 10,
+    "ex": [
+     "a._1jPJHnAB"
+    ]
+   },
+   "50%": {
+    "n": 3,
+    "ex": [
+     "div.andropov-media.andropov-media--rounded"
+    ]
+   },
+   "50px": {
+    "n": 1,
+    "ex": [
+     "div.tabbar"
+    ]
+   },
+   "25px": {
+    "n": 1,
+    "ex": [
+     "div.cookie-consent-banner"
+    ]
+   },
+   "34px": {
+    "n": 1,
+    "ex": [
+     "button.button.button--size-m"
+    ]
+   }
+  },
+  "shadow": {
+   "rgb(38, 40, 43) 0px -1px 0px 0px": {
+    "n": 1,
+    "ex": [
+     "div.header"
+    ]
+   },
+   "rgba(255, 255, 255, 0.01) 0px 0px 0px 1px inset, rgba(255, 255, 255, 0.1) 1px 1px 0px 0px inset, rgba(255, 255, 255, 0.1) -1px -1px 0px 0px inset": {
+    "n": 1,
+    "ex": [
+     "div.tabbar"
+    ]
+   },
+   "rgba(255, 255, 255, 0.07) 0px 0px 25px 0px": {
+    "n": 1,
+    "ex": [
+     "div.cookie-consent-banner"
+    ]
+   }
+  },
+  "opacity": {
+   "0": {
+    "n": 3,
+    "ex": [
+     "span.sPsHQ8tA"
+    ]
+   }
+  },
+  "backdrop": {
+   "blur(17px)": {
+    "n": 1,
+    "ex": [
+     "div.tabbar"
+    ]
+   }
+  },
+  "transition": {
+   "opacity 0.25s ease-in-out, filter 0.25s ease-in-out, transform 0.25s ease-in-out": {
+    "n": 6,
+    "ex": [
+     "span.sPsHQ8tA"
+    ]
+   },
+   "opacity 0.2s": {
+    "n": 3,
+    "ex": [
+     "img."
+    ]
+   },
+   "transform 0.25s cubic-bezier(0.27, 1.01, 0.53, 1.01)": {
+    "n": 1,
+    "ex": [
+     "div.bar.bar--bottom"
+    ]
+   },
+   "transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1)": {
+    "n": 6,
+    "ex": [
+     "svg.icon.icon--home_thin",
+     "svg.icon.icon--search_thin",
+     "svg.icon.icon--eyes"
+    ]
+   }
+  },
+  "zindex": {
+   "10 fixed": {
+    "n": 1,
+    "ex": [
+     "div.bar"
+    ]
+   },
+   "1 relative": {
+    "n": 1,
+    "ex": [
+     "a.user-card"
+    ]
+   },
+   "2 fixed": {
+    "n": 2,
+    "ex": [
+     "div.bar.bar--bottom",
+     "div.cookie-consent-banner"
+    ]
+   }
+  }
+ }
+}

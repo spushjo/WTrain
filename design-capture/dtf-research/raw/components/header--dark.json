@@ -4,7 +4,7 @@
  "url": "/",
  "width": 1440,
  "theme": "dark",
- "measured": "2026-12-19T18:16:30.850Z",
+ "measured": "2026-12-19T18:42:33.540Z",
  "parts": {
   "bar": {
    "selector": ".bar--top",
@@ -12,7 +12,7 @@
    "samples": [
     {
      "cls": "bar bar--top",
-     "text": "",
+     "text": "Как работает мультибанкинг\nНаписать\nВойти",
      "box": {
       "w": 1440,
       "h": 60,
@@ -90,7 +90,7 @@
    "samples": [
     {
      "cls": "header",
-     "text": "",
+     "text": "Как работает мультибанкинг\nНаписать\nВойти",
      "box": {
       "w": 1440,
       "h": 60,
@@ -168,7 +168,7 @@
    "samples": [
     {
      "cls": "header__layout",
-     "text": "",
+     "text": "Как работает мультибанкинг\nНаписать\nВойти",
      "box": {
       "w": 1280,
       "h": 60,
@@ -320,56 +320,1263 @@
   },
   "distribution": {
    "selector": ".distribution__link",
-   "found": 0,
-   "samples": []
+   "found": 1,
+   "samples": [
+    {
+     "cls": "distribution__link",
+     "text": "Как работает мультибанкинг",
+     "box": {
+      "w": 203.89,
+      "h": 60,
+      "x": 766.1
+     },
+     "display": "flex",
+     "position": "static",
+     "top": "auto",
+     "bottom": "auto",
+     "zIndex": "auto",
+     "boxSizing": "border-box",
+     "paddingTop": "0px",
+     "paddingRight": "0px",
+     "paddingBottom": "0px",
+     "paddingLeft": "0px",
+     "marginTop": "0px",
+     "marginRight": "0px",
+     "marginBottom": "0px",
+     "marginLeft": "0px",
+     "gap": "normal",
+     "rowGap": "normal",
+     "columnGap": "normal",
+     "borderTopWidth": "0px",
+     "borderTopStyle": "none",
+     "borderTopColor": "rgb(201, 204, 207)",
+     "borderBottomWidth": "0px",
+     "borderBottomColor": "rgb(201, 204, 207)",
+     "borderLeftWidth": "0px",
+     "borderRightWidth": "0px",
+     "borderTopLeftRadius": "0px",
+     "borderTopRightRadius": "0px",
+     "borderBottomRightRadius": "0px",
+     "borderBottomLeftRadius": "0px",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "backgroundImage": "none",
+     "color": "rgb(201, 204, 207)",
+     "fontFamily": "Roboto, system-ui, -apple-system, \"Segoe UI\", Roboto, Ubuntu, Cantarell, \"Noto Sans\", sans-serif",
+     "fontSize": "17px",
+     "fontWeight": "400",
+     "lineHeight": "26px",
+     "letterSpacing": "normal",
+     "textTransform": "none",
+     "fontFeatureSettings": "normal",
+     "fontVariantNumeric": "normal",
+     "boxShadow": "none",
+     "opacity": "1",
+     "backdropFilter": "none",
+     "transition": "all",
+     "transform": "none",
+     "cursor": "pointer",
+     "outlineColor": "rgb(201, 204, 207)",
+     "outlineStyle": "none",
+     "outlineWidth": "3px",
+     "outlineOffset": "0px",
+     "maxWidth": "none",
+     "gridTemplateColumns": "none",
+     "flexDirection": "row",
+     "justifyContent": "center",
+     "alignItems": "center",
+     "textDecorationLine": "none",
+     "textDecorationColor": "rgb(201, 204, 207)",
+     "textUnderlineOffset": "auto",
+     "textDecorationThickness": "auto",
+     "fill": "rgb(0, 0, 0)",
+     "stroke": "none",
+     "strokeWidth": "1px",
+     "strokeLinecap": "butt",
+     "strokeLinejoin": "miter"
+    }
+   ]
   },
   "distributionText": {
    "selector": ".distribution__text",
-   "found": 0,
-   "samples": []
+   "found": 1,
+   "samples": [
+    {
+     "cls": "distribution__text",
+     "text": "Как работает мультибанкинг",
+     "box": {
+      "w": 203.89,
+      "h": 22,
+      "x": 766.1
+     },
+     "display": "block",
+     "position": "static",
+     "top": "auto",
+     "bottom": "auto",
+     "zIndex": "auto",
+     "boxSizing": "border-box",
+     "paddingTop": "0px",
+     "paddingRight": "0px",
+     "paddingBottom": "0px",
+     "paddingLeft": "0px",
+     "marginTop": "0px",
+     "marginRight": "0px",
+     "marginBottom": "0px",
+     "marginLeft": "0px",
+     "gap": "normal",
+     "rowGap": "normal",
+     "columnGap": "normal",
+     "borderTopWidth": "0px",
+     "borderTopStyle": "none",
+     "borderTopColor": "rgb(201, 204, 207)",
+     "borderBottomWidth": "0px",
+     "borderBottomColor": "rgb(201, 204, 207)",
+     "borderLeftWidth": "0px",
+     "borderRightWidth": "0px",
+     "borderTopLeftRadius": "0px",
+     "borderTopRightRadius": "0px",
+     "borderBottomRightRadius": "0px",
+     "borderBottomLeftRadius": "0px",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "backgroundImage": "none",
+     "color": "rgb(201, 204, 207)",
+     "fontFamily": "Roboto, system-ui, -apple-system, \"Segoe UI\", Roboto, Ubuntu, Cantarell, \"Noto Sans\", sans-serif",
+     "fontSize": "15px",
+     "fontWeight": "400",
+     "lineHeight": "22px",
+     "letterSpacing": "normal",
+     "textTransform": "none",
+     "fontFeatureSettings": "normal",
+     "fontVariantNumeric": "normal",
+     "boxShadow": "none",
+     "opacity": "1",
+     "backdropFilter": "none",
+     "transition": "all",
+     "transform": "none",
+     "cursor": "pointer",
+     "outlineColor": "rgb(201, 204, 207)",
+     "outlineStyle": "none",
+     "outlineWidth": "3px",
+     "outlineOffset": "0px",
+     "maxWidth": "none",
+     "gridTemplateColumns": "none",
+     "flexDirection": "row",
+     "justifyContent": "normal",
+     "alignItems": "normal",
+     "textDecorationLine": "none",
+     "textDecorationColor": "rgb(201, 204, 207)",
+     "textUnderlineOffset": "auto",
+     "textDecorationThickness": "auto",
+     "fill": "rgb(0, 0, 0)",
+     "stroke": "none",
+     "strokeWidth": "1px",
+     "strokeLinecap": "butt",
+     "strokeLinejoin": "miter"
+    }
+   ]
   },
   "searchButton": {
    "selector": ".quick-search-button",
-   "found": 0,
-   "samples": []
+   "found": 1,
+   "samples": [
+    {
+     "cls": "quick-search-button",
+     "text": "",
+     "box": {
+      "w": 40,
+      "h": 40,
+      "x": 1079.3
+     },
+     "display": "flex",
+     "position": "static",
+     "top": "auto",
+     "bottom": "auto",
+     "zIndex": "auto",
+     "boxSizing": "border-box",
+     "paddingTop": "0px",
+     "paddingRight": "0px",
+     "paddingBottom": "0px",
+     "paddingLeft": "0px",
+     "marginTop": "0px",
+     "marginRight": "0px",
+     "marginBottom": "0px",
+     "marginLeft": "0px",
+     "gap": "normal",
+     "rowGap": "normal",
+     "columnGap": "normal",
+     "borderTopWidth": "0px",
+     "borderTopStyle": "none",
+     "borderTopColor": "rgb(255, 255, 255)",
+     "borderBottomWidth": "0px",
+     "borderBottomColor": "rgb(255, 255, 255)",
+     "borderLeftWidth": "0px",
+     "borderRightWidth": "0px",
+     "borderTopLeftRadius": "0px",
+     "borderTopRightRadius": "0px",
+     "borderBottomRightRadius": "0px",
+     "borderBottomLeftRadius": "0px",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "backgroundImage": "none",
+     "color": "rgb(255, 255, 255)",
+     "fontFamily": "Roboto, system-ui, -apple-system, \"Segoe UI\", Roboto, Ubuntu, Cantarell, \"Noto Sans\", sans-serif",
+     "fontSize": "17px",
+     "fontWeight": "400",
+     "lineHeight": "19.55px",
+     "letterSpacing": "normal",
+     "textTransform": "none",
+     "fontFeatureSettings": "normal",
+     "fontVariantNumeric": "normal",
+     "boxShadow": "none",
+     "opacity": "1",
+     "backdropFilter": "none",
+     "transition": "all",
+     "transform": "none",
+     "cursor": "pointer",
+     "outlineColor": "rgb(255, 255, 255)",
+     "outlineStyle": "none",
+     "outlineWidth": "3px",
+     "outlineOffset": "0px",
+     "maxWidth": "none",
+     "gridTemplateColumns": "none",
+     "flexDirection": "row",
+     "justifyContent": "center",
+     "alignItems": "center",
+     "textDecorationLine": "none",
+     "textDecorationColor": "rgb(255, 255, 255)",
+     "textUnderlineOffset": "auto",
+     "textDecorationThickness": "auto",
+     "fill": "rgb(0, 0, 0)",
+     "stroke": "none",
+     "strokeWidth": "1px",
+     "strokeLinecap": "butt",
+     "strokeLinejoin": "miter"
+    }
+   ]
   },
   "writeButton": {
    "selector": ".header__right .button--type-secondary",
-   "found": 0,
-   "samples": []
+   "found": 1,
+   "samples": [
+    {
+     "cls": "button button--size-l button--type-secondary button--with-icon button--rounded",
+     "text": "Написать",
+     "box": {
+      "w": 136.39,
+      "h": 42,
+      "x": 1131.3
+     },
+     "display": "inline-flex",
+     "position": "static",
+     "top": "auto",
+     "bottom": "auto",
+     "zIndex": "auto",
+     "boxSizing": "border-box",
+     "paddingTop": "0px",
+     "paddingRight": "16px",
+     "paddingBottom": "0px",
+     "paddingLeft": "0px",
+     "marginTop": "0px",
+     "marginRight": "0px",
+     "marginBottom": "0px",
+     "marginLeft": "0px",
+     "gap": "normal",
+     "rowGap": "normal",
+     "columnGap": "normal",
+     "borderTopWidth": "0px",
+     "borderTopStyle": "none",
+     "borderTopColor": "rgb(201, 204, 207)",
+     "borderBottomWidth": "0px",
+     "borderBottomColor": "rgb(201, 204, 207)",
+     "borderLeftWidth": "0px",
+     "borderRightWidth": "0px",
+     "borderTopLeftRadius": "42px",
+     "borderTopRightRadius": "42px",
+     "borderBottomRightRadius": "42px",
+     "borderBottomLeftRadius": "42px",
+     "backgroundColor": "rgb(44, 44, 45)",
+     "backgroundImage": "none",
+     "color": "rgb(201, 204, 207)",
+     "fontFamily": "Roboto, system-ui, -apple-system, \"Segoe UI\", Roboto, Ubuntu, Cantarell, \"Noto Sans\", sans-serif",
+     "fontSize": "17px",
+     "fontWeight": "500",
+     "lineHeight": "17px",
+     "letterSpacing": "normal",
+     "textTransform": "none",
+     "fontFeatureSettings": "normal",
+     "fontVariantNumeric": "normal",
+     "boxShadow": "rgba(255, 255, 255, 0.02) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0.14) 0px 1px 3px 0px",
+     "opacity": "1",
+     "backdropFilter": "none",
+     "transition": "all",
+     "transform": "none",
+     "cursor": "pointer",
+     "outlineColor": "rgb(201, 204, 207)",
+     "outlineStyle": "none",
+     "outlineWidth": "3px",
+     "outlineOffset": "0px",
+     "maxWidth": "none",
+     "gridTemplateColumns": "none",
+     "flexDirection": "row",
+     "justifyContent": "center",
+     "alignItems": "center",
+     "textDecorationLine": "none",
+     "textDecorationColor": "rgb(201, 204, 207)",
+     "textUnderlineOffset": "auto",
+     "textDecorationThickness": "auto",
+     "fill": "rgb(0, 0, 0)",
+     "stroke": "none",
+     "strokeWidth": "1px",
+     "strokeLinecap": "butt",
+     "strokeLinejoin": "miter"
+    }
+   ]
   },
   "loginButton": {
    "selector": ".header__right .button--type-primary",
-   "found": 0,
-   "samples": []
+   "found": 1,
+   "samples": [
+    {
+     "cls": "button button--size-l button--type-primary button--rounded",
+     "text": "Войти",
+     "box": {
+      "w": 80.27,
+      "h": 42,
+      "x": 1279.7
+     },
+     "display": "inline-flex",
+     "position": "static",
+     "top": "auto",
+     "bottom": "auto",
+     "zIndex": "auto",
+     "boxSizing": "border-box",
+     "paddingTop": "0px",
+     "paddingRight": "16px",
+     "paddingBottom": "0px",
+     "paddingLeft": "16px",
+     "marginTop": "0px",
+     "marginRight": "0px",
+     "marginBottom": "0px",
+     "marginLeft": "0px",
+     "gap": "normal",
+     "rowGap": "normal",
+     "columnGap": "normal",
+     "borderTopWidth": "0px",
+     "borderTopStyle": "none",
+     "borderTopColor": "rgb(255, 255, 255)",
+     "borderBottomWidth": "0px",
+     "borderBottomColor": "rgb(255, 255, 255)",
+     "borderLeftWidth": "0px",
+     "borderRightWidth": "0px",
+     "borderTopLeftRadius": "42px",
+     "borderTopRightRadius": "42px",
+     "borderBottomRightRadius": "42px",
+     "borderBottomLeftRadius": "42px",
+     "backgroundColor": "rgb(65, 138, 244)",
+     "backgroundImage": "none",
+     "color": "rgb(255, 255, 255)",
+     "fontFamily": "Roboto, system-ui, -apple-system, \"Segoe UI\", Roboto, Ubuntu, Cantarell, \"Noto Sans\", sans-serif",
+     "fontSize": "17px",
+     "fontWeight": "500",
+     "lineHeight": "17px",
+     "letterSpacing": "normal",
+     "textTransform": "none",
+     "fontFeatureSettings": "normal",
+     "fontVariantNumeric": "normal",
+     "boxShadow": "none",
+     "opacity": "1",
+     "backdropFilter": "none",
+     "transition": "all",
+     "transform": "none",
+     "cursor": "pointer",
+     "outlineColor": "rgb(255, 255, 255)",
+     "outlineStyle": "none",
+     "outlineWidth": "3px",
+     "outlineOffset": "0px",
+     "maxWidth": "none",
+     "gridTemplateColumns": "none",
+     "flexDirection": "row",
+     "justifyContent": "center",
+     "alignItems": "center",
+     "textDecorationLine": "none",
+     "textDecorationColor": "rgb(255, 255, 255)",
+     "textUnderlineOffset": "auto",
+     "textDecorationThickness": "auto",
+     "fill": "rgb(0, 0, 0)",
+     "stroke": "none",
+     "strokeWidth": "1px",
+     "strokeLinecap": "butt",
+     "strokeLinejoin": "miter"
+    }
+   ]
   },
   "buttonIcon": {
    "selector": ".header__right .button svg, .quick-search-button svg",
-   "found": 0,
-   "samples": []
+   "found": 2,
+   "samples": [
+    {
+     "cls": "icon icon--search_enhanced",
+     "text": "",
+     "box": {
+      "w": 24,
+      "h": 24,
+      "x": 1087.3
+     },
+     "display": "block",
+     "position": "static",
+     "top": "auto",
+     "bottom": "auto",
+     "zIndex": "auto",
+     "boxSizing": "content-box",
+     "paddingTop": "0px",
+     "paddingRight": "0px",
+     "paddingBottom": "0px",
+     "paddingLeft": "0px",
+     "marginTop": "0px",
+     "marginRight": "0px",
+     "marginBottom": "0px",
+     "marginLeft": "0px",
+     "gap": "normal",
+     "rowGap": "normal",
+     "columnGap": "normal",
+     "borderTopWidth": "0px",
+     "borderTopStyle": "none",
+     "borderTopColor": "rgb(255, 255, 255)",
+     "borderBottomWidth": "0px",
+     "borderBottomColor": "rgb(255, 255, 255)",
+     "borderLeftWidth": "0px",
+     "borderRightWidth": "0px",
+     "borderTopLeftRadius": "0px",
+     "borderTopRightRadius": "0px",
+     "borderBottomRightRadius": "0px",
+     "borderBottomLeftRadius": "0px",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "backgroundImage": "none",
+     "color": "rgb(255, 255, 255)",
+     "fontFamily": "Roboto, system-ui, -apple-system, \"Segoe UI\", Roboto, Ubuntu, Cantarell, \"Noto Sans\", sans-serif",
+     "fontSize": "17px",
+     "fontWeight": "400",
+     "lineHeight": "19.55px",
+     "letterSpacing": "normal",
+     "textTransform": "none",
+     "fontFeatureSettings": "normal",
+     "fontVariantNumeric": "normal",
+     "boxShadow": "none",
+     "opacity": "1",
+     "backdropFilter": "none",
+     "transition": "all",
+     "transform": "none",
+     "cursor": "pointer",
+     "outlineColor": "rgb(255, 255, 255)",
+     "outlineStyle": "none",
+     "outlineWidth": "3px",
+     "outlineOffset": "0px",
+     "maxWidth": "none",
+     "gridTemplateColumns": "none",
+     "flexDirection": "row",
+     "justifyContent": "normal",
+     "alignItems": "normal",
+     "textDecorationLine": "none",
+     "textDecorationColor": "rgb(255, 255, 255)",
+     "textUnderlineOffset": "auto",
+     "textDecorationThickness": "auto",
+     "fill": "rgb(255, 255, 255)",
+     "stroke": "none",
+     "strokeWidth": "1px",
+     "strokeLinecap": "butt",
+     "strokeLinejoin": "miter"
+    },
+    {
+     "cls": "icon icon--pen",
+     "text": "",
+     "box": {
+      "w": 24,
+      "h": 24,
+      "x": 1143.3
+     },
+     "display": "block",
+     "position": "static",
+     "top": "auto",
+     "bottom": "auto",
+     "zIndex": "auto",
+     "boxSizing": "content-box",
+     "paddingTop": "0px",
+     "paddingRight": "0px",
+     "paddingBottom": "0px",
+     "paddingLeft": "0px",
+     "marginTop": "0px",
+     "marginRight": "8px",
+     "marginBottom": "0px",
+     "marginLeft": "12px",
+     "gap": "normal",
+     "rowGap": "normal",
+     "columnGap": "normal",
+     "borderTopWidth": "0px",
+     "borderTopStyle": "none",
+     "borderTopColor": "rgb(201, 204, 207)",
+     "borderBottomWidth": "0px",
+     "borderBottomColor": "rgb(201, 204, 207)",
+     "borderLeftWidth": "0px",
+     "borderRightWidth": "0px",
+     "borderTopLeftRadius": "0px",
+     "borderTopRightRadius": "0px",
+     "borderBottomRightRadius": "0px",
+     "borderBottomLeftRadius": "0px",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "backgroundImage": "none",
+     "color": "rgb(201, 204, 207)",
+     "fontFamily": "Roboto, system-ui, -apple-system, \"Segoe UI\", Roboto, Ubuntu, Cantarell, \"Noto Sans\", sans-serif",
+     "fontSize": "17px",
+     "fontWeight": "500",
+     "lineHeight": "17px",
+     "letterSpacing": "normal",
+     "textTransform": "none",
+     "fontFeatureSettings": "normal",
+     "fontVariantNumeric": "normal",
+     "boxShadow": "none",
+     "opacity": "1",
+     "backdropFilter": "none",
+     "transition": "all",
+     "transform": "none",
+     "cursor": "pointer",
+     "outlineColor": "rgb(201, 204, 207)",
+     "outlineStyle": "none",
+     "outlineWidth": "3px",
+     "outlineOffset": "0px",
+     "maxWidth": "none",
+     "gridTemplateColumns": "none",
+     "flexDirection": "row",
+     "justifyContent": "normal",
+     "alignItems": "normal",
+     "textDecorationLine": "none",
+     "textDecorationColor": "rgb(201, 204, 207)",
+     "textUnderlineOffset": "auto",
+     "textDecorationThickness": "auto",
+     "fill": "rgb(201, 204, 207)",
+     "stroke": "none",
+     "strokeWidth": "1px",
+     "strokeLinecap": "butt",
+     "strokeLinejoin": "miter"
+    }
+   ]
   },
   "buttons": {
    "selector": ".header__right button",
-   "found": 0,
-   "samples": []
+   "found": 3,
+   "samples": [
+    {
+     "cls": "quick-search-button",
+     "text": "",
+     "box": {
+      "w": 40,
+      "h": 40,
+      "x": 1079.3
+     },
+     "display": "flex",
+     "position": "static",
+     "top": "auto",
+     "bottom": "auto",
+     "zIndex": "auto",
+     "boxSizing": "border-box",
+     "paddingTop": "0px",
+     "paddingRight": "0px",
+     "paddingBottom": "0px",
+     "paddingLeft": "0px",
+     "marginTop": "0px",
+     "marginRight": "0px",
+     "marginBottom": "0px",
+     "marginLeft": "0px",
+     "gap": "normal",
+     "rowGap": "normal",
+     "columnGap": "normal",
+     "borderTopWidth": "0px",
+     "borderTopStyle": "none",
+     "borderTopColor": "rgb(255, 255, 255)",
+     "borderBottomWidth": "0px",
+     "borderBottomColor": "rgb(255, 255, 255)",
+     "borderLeftWidth": "0px",
+     "borderRightWidth": "0px",
+     "borderTopLeftRadius": "0px",
+     "borderTopRightRadius": "0px",
+     "borderBottomRightRadius": "0px",
+     "borderBottomLeftRadius": "0px",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "backgroundImage": "none",
+     "color": "rgb(255, 255, 255)",
+     "fontFamily": "Roboto, system-ui, -apple-system, \"Segoe UI\", Roboto, Ubuntu, Cantarell, \"Noto Sans\", sans-serif",
+     "fontSize": "17px",
+     "fontWeight": "400",
+     "lineHeight": "19.55px",
+     "letterSpacing": "normal",
+     "textTransform": "none",
+     "fontFeatureSettings": "normal",
+     "fontVariantNumeric": "normal",
+     "boxShadow": "none",
+     "opacity": "1",
+     "backdropFilter": "none",
+     "transition": "all",
+     "transform": "none",
+     "cursor": "pointer",
+     "outlineColor": "rgb(255, 255, 255)",
+     "outlineStyle": "none",
+     "outlineWidth": "3px",
+     "outlineOffset": "0px",
+     "maxWidth": "none",
+     "gridTemplateColumns": "none",
+     "flexDirection": "row",
+     "justifyContent": "center",
+     "alignItems": "center",
+     "textDecorationLine": "none",
+     "textDecorationColor": "rgb(255, 255, 255)",
+     "textUnderlineOffset": "auto",
+     "textDecorationThickness": "auto",
+     "fill": "rgb(0, 0, 0)",
+     "stroke": "none",
+     "strokeWidth": "1px",
+     "strokeLinecap": "butt",
+     "strokeLinejoin": "miter"
+    },
+    {
+     "cls": "button button--size-l button--type-secondary button--with-icon button--rounded",
+     "text": "Написать",
+     "box": {
+      "w": 136.39,
+      "h": 42,
+      "x": 1131.3
+     },
+     "display": "inline-flex",
+     "position": "static",
+     "top": "auto",
+     "bottom": "auto",
+     "zIndex": "auto",
+     "boxSizing": "border-box",
+     "paddingTop": "0px",
+     "paddingRight": "16px",
+     "paddingBottom": "0px",
+     "paddingLeft": "0px",
+     "marginTop": "0px",
+     "marginRight": "0px",
+     "marginBottom": "0px",
+     "marginLeft": "0px",
+     "gap": "normal",
+     "rowGap": "normal",
+     "columnGap": "normal",
+     "borderTopWidth": "0px",
+     "borderTopStyle": "none",
+     "borderTopColor": "rgb(201, 204, 207)",
+     "borderBottomWidth": "0px",
+     "borderBottomColor": "rgb(201, 204, 207)",
+     "borderLeftWidth": "0px",
+     "borderRightWidth": "0px",
+     "borderTopLeftRadius": "42px",
+     "borderTopRightRadius": "42px",
+     "borderBottomRightRadius": "42px",
+     "borderBottomLeftRadius": "42px",
+     "backgroundColor": "rgb(44, 44, 45)",
+     "backgroundImage": "none",
+     "color": "rgb(201, 204, 207)",
+     "fontFamily": "Roboto, system-ui, -apple-system, \"Segoe UI\", Roboto, Ubuntu, Cantarell, \"Noto Sans\", sans-serif",
+     "fontSize": "17px",
+     "fontWeight": "500",
+     "lineHeight": "17px",
+     "letterSpacing": "normal",
+     "textTransform": "none",
+     "fontFeatureSettings": "normal",
+     "fontVariantNumeric": "normal",
+     "boxShadow": "rgba(255, 255, 255, 0.02) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0.14) 0px 1px 3px 0px",
+     "opacity": "1",
+     "backdropFilter": "none",
+     "transition": "all",
+     "transform": "none",
+     "cursor": "pointer",
+     "outlineColor": "rgb(201, 204, 207)",
+     "outlineStyle": "none",
+     "outlineWidth": "3px",
+     "outlineOffset": "0px",
+     "maxWidth": "none",
+     "gridTemplateColumns": "none",
+     "flexDirection": "row",
+     "justifyContent": "center",
+     "alignItems": "center",
+     "textDecorationLine": "none",
+     "textDecorationColor": "rgb(201, 204, 207)",
+     "textUnderlineOffset": "auto",
+     "textDecorationThickness": "auto",
+     "fill": "rgb(0, 0, 0)",
+     "stroke": "none",
+     "strokeWidth": "1px",
+     "strokeLinecap": "butt",
+     "strokeLinejoin": "miter"
+    },
+    {
+     "cls": "button button--size-l button--type-primary button--rounded",
+     "text": "Войти",
+     "box": {
+      "w": 80.27,
+      "h": 42,
+      "x": 1279.7
+     },
+     "display": "inline-flex",
+     "position": "static",
+     "top": "auto",
+     "bottom": "auto",
+     "zIndex": "auto",
+     "boxSizing": "border-box",
+     "paddingTop": "0px",
+     "paddingRight": "16px",
+     "paddingBottom": "0px",
+     "paddingLeft": "16px",
+     "marginTop": "0px",
+     "marginRight": "0px",
+     "marginBottom": "0px",
+     "marginLeft": "0px",
+     "gap": "normal",
+     "rowGap": "normal",
+     "columnGap": "normal",
+     "borderTopWidth": "0px",
+     "borderTopStyle": "none",
+     "borderTopColor": "rgb(255, 255, 255)",
+     "borderBottomWidth": "0px",
+     "borderBottomColor": "rgb(255, 255, 255)",
+     "borderLeftWidth": "0px",
+     "borderRightWidth": "0px",
+     "borderTopLeftRadius": "42px",
+     "borderTopRightRadius": "42px",
+     "borderBottomRightRadius": "42px",
+     "borderBottomLeftRadius": "42px",
+     "backgroundColor": "rgb(65, 138, 244)",
+     "backgroundImage": "none",
+     "color": "rgb(255, 255, 255)",
+     "fontFamily": "Roboto, system-ui, -apple-system, \"Segoe UI\", Roboto, Ubuntu, Cantarell, \"Noto Sans\", sans-serif",
+     "fontSize": "17px",
+     "fontWeight": "500",
+     "lineHeight": "17px",
+     "letterSpacing": "normal",
+     "textTransform": "none",
+     "fontFeatureSettings": "normal",
+     "fontVariantNumeric": "normal",
+     "boxShadow": "none",
+     "opacity": "1",
+     "backdropFilter": "none",
+     "transition": "all",
+     "transform": "none",
+     "cursor": "pointer",
+     "outlineColor": "rgb(255, 255, 255)",
+     "outlineStyle": "none",
+     "outlineWidth": "3px",
+     "outlineOffset": "0px",
+     "maxWidth": "none",
+     "gridTemplateColumns": "none",
+     "flexDirection": "row",
+     "justifyContent": "center",
+     "alignItems": "center",
+     "textDecorationLine": "none",
+     "textDecorationColor": "rgb(255, 255, 255)",
+     "textUnderlineOffset": "auto",
+     "textDecorationThickness": "auto",
+     "fill": "rgb(0, 0, 0)",
+     "stroke": "none",
+     "strokeWidth": "1px",
+     "strokeLinecap": "butt",
+     "strokeLinejoin": "miter"
+    }
+   ]
   }
  },
  "states": {
   "search-button": {
    "selector": ".quick-search-button",
-   "missing": true
+   "default": {
+    "el": "button.quick-search-button",
+    "w": 40,
+    "h": 40,
+    "color": "rgb(255, 255, 255)",
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "backgroundImage": "none",
+    "borderTopColor": "rgb(255, 255, 255)",
+    "borderBottomColor": "rgb(255, 255, 255)",
+    "borderTopWidth": "0px",
+    "boxShadow": "none",
+    "opacity": "1",
+    "transform": "none",
+    "outlineStyle": "none",
+    "outlineColor": "rgb(255, 255, 255)",
+    "outlineWidth": "3px",
+    "outlineOffset": "0px",
+    "textDecorationLine": "none",
+    "textDecorationColor": "rgb(255, 255, 255)",
+    "fill": "rgb(0, 0, 0)",
+    "stroke": "none",
+    "filter": "none",
+    "backdropFilter": "none",
+    "scale": "none",
+    "borderTopLeftRadius": "0px",
+    "paddingLeft": "0px",
+    "width": "40px",
+    "height": "40px"
+   },
+   "defaultChildren": [
+    {
+     "el": "svg.icon.icon--search_enhanced",
+     "w": 24,
+     "h": 24,
+     "color": "rgb(255, 255, 255)",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "backgroundImage": "none",
+     "borderTopColor": "rgb(255, 255, 255)",
+     "borderBottomColor": "rgb(255, 255, 255)",
+     "borderTopWidth": "0px",
+     "boxShadow": "none",
+     "opacity": "1",
+     "transform": "none",
+     "outlineStyle": "none",
+     "outlineColor": "rgb(255, 255, 255)",
+     "outlineWidth": "3px",
+     "outlineOffset": "0px",
+     "textDecorationLine": "none",
+     "textDecorationColor": "rgb(255, 255, 255)",
+     "fill": "rgb(255, 255, 255)",
+     "stroke": "none",
+     "filter": "none",
+     "backdropFilter": "none",
+     "scale": "none",
+     "borderTopLeftRadius": "0px",
+     "paddingLeft": "0px",
+     "width": "24px",
+     "height": "24px"
+    },
+    {
+     "el": "use.",
+     "w": 24,
+     "h": 22,
+     "color": "rgb(255, 255, 255)",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "backgroundImage": "none",
+     "borderTopColor": "rgb(255, 255, 255)",
+     "borderBottomColor": "rgb(255, 255, 255)",
+     "borderTopWidth": "0px",
+     "boxShadow": "none",
+     "opacity": "1",
+     "transform": "none",
+     "outlineStyle": "none",
+     "outlineColor": "rgb(255, 255, 255)",
+     "outlineWidth": "3px",
+     "outlineOffset": "0px",
+     "textDecorationLine": "none",
+     "textDecorationColor": "rgb(255, 255, 255)",
+     "fill": "rgb(255, 255, 255)",
+     "stroke": "none",
+     "filter": "none",
+     "backdropFilter": "none",
+     "scale": "none",
+     "borderTopLeftRadius": "0px",
+     "paddingLeft": "0px",
+     "width": "auto",
+     "height": "auto"
+    }
+   ],
+   "focusInfo": {
+    "active": true,
+    "focusVisible": true,
+    "via": "Tab from previous focusable"
+   },
+   "focus-visible": {
+    "diff": [
+     {
+      "el": "button.quick-search-button",
+      "changes": {
+       "outlineStyle": [
+        "none",
+        "auto"
+       ],
+       "outlineColor": [
+        "rgb(255, 255, 255)",
+        "rgb(238, 238, 238)"
+       ],
+       "outlineWidth": [
+        "3px",
+        "1px"
+       ]
+      }
+     }
+    ]
+   },
+   "pointerHits": true,
+   "hover": {
+    "diff": [
+     {
+      "el": "button.quick-search-button",
+      "changes": {
+       "opacity": [
+        "1",
+        "0.72"
+       ]
+      }
+     }
+    ]
+   },
+   "pressed": {
+    "diff": [
+     {
+      "el": "button.quick-search-button",
+      "changes": {
+       "opacity": [
+        "1",
+        "0.72"
+       ]
+      }
+     }
+    ]
+   }
   },
   "write-button": {
    "selector": ".header__right .button--type-secondary",
-   "missing": true
+   "default": {
+    "el": "button.button.button--size-l.button--type-secondary",
+    "w": 136.4,
+    "h": 42,
+    "color": "rgb(201, 204, 207)",
+    "backgroundColor": "rgb(44, 44, 45)",
+    "backgroundImage": "none",
+    "borderTopColor": "rgb(201, 204, 207)",
+    "borderBottomColor": "rgb(201, 204, 207)",
+    "borderTopWidth": "0px",
+    "boxShadow": "rgba(255, 255, 255, 0.02) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0.14) 0px 1px 3px 0px",
+    "opacity": "1",
+    "transform": "none",
+    "outlineStyle": "none",
+    "outlineColor": "rgb(201, 204, 207)",
+    "outlineWidth": "3px",
+    "outlineOffset": "0px",
+    "textDecorationLine": "none",
+    "textDecorationColor": "rgb(201, 204, 207)",
+    "fill": "rgb(0, 0, 0)",
+    "stroke": "none",
+    "filter": "none",
+    "backdropFilter": "none",
+    "scale": "none",
+    "borderTopLeftRadius": "42px",
+    "paddingLeft": "0px",
+    "width": "136.391px",
+    "height": "42px"
+   },
+   "defaultChildren": [
+    {
+     "el": "svg.icon.icon--pen",
+     "w": 24,
+     "h": 24,
+     "color": "rgb(201, 204, 207)",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "backgroundImage": "none",
+     "borderTopColor": "rgb(201, 204, 207)",
+     "borderBottomColor": "rgb(201, 204, 207)",
+     "borderTopWidth": "0px",
+     "boxShadow": "none",
+     "opacity": "1",
+     "transform": "none",
+     "outlineStyle": "none",
+     "outlineColor": "rgb(201, 204, 207)",
+     "outlineWidth": "3px",
+     "outlineOffset": "0px",
+     "textDecorationLine": "none",
+     "textDecorationColor": "rgb(201, 204, 207)",
+     "fill": "rgb(201, 204, 207)",
+     "stroke": "none",
+     "filter": "none",
+     "backdropFilter": "none",
+     "scale": "none",
+     "borderTopLeftRadius": "0px",
+     "paddingLeft": "0px",
+     "width": "24px",
+     "height": "24px"
+    },
+    {
+     "el": "use.",
+     "w": 18,
+     "h": 18,
+     "color": "rgb(201, 204, 207)",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "backgroundImage": "none",
+     "borderTopColor": "rgb(201, 204, 207)",
+     "borderBottomColor": "rgb(201, 204, 207)",
+     "borderTopWidth": "0px",
+     "boxShadow": "none",
+     "opacity": "1",
+     "transform": "none",
+     "outlineStyle": "none",
+     "outlineColor": "rgb(201, 204, 207)",
+     "outlineWidth": "3px",
+     "outlineOffset": "0px",
+     "textDecorationLine": "none",
+     "textDecorationColor": "rgb(201, 204, 207)",
+     "fill": "rgb(201, 204, 207)",
+     "stroke": "none",
+     "filter": "none",
+     "backdropFilter": "none",
+     "scale": "none",
+     "borderTopLeftRadius": "0px",
+     "paddingLeft": "0px",
+     "width": "auto",
+     "height": "auto"
+    }
+   ],
+   "focusInfo": {
+    "active": true,
+    "focusVisible": true,
+    "via": "Tab from previous focusable"
+   },
+   "focus-visible": {
+    "diff": [
+     {
+      "el": "button.button.button--size-l.button--type-secondary",
+      "changes": {
+       "outlineStyle": [
+        "none",
+        "auto"
+       ],
+       "outlineColor": [
+        "rgb(201, 204, 207)",
+        "rgb(238, 238, 238)"
+       ],
+       "outlineWidth": [
+        "3px",
+        "1px"
+       ]
+      }
+     }
+    ]
+   },
+   "pointerHits": true,
+   "hover": {
+    "diff": [
+     {
+      "el": "button.button.button--size-l.button--type-secondary",
+      "changes": {
+       "boxShadow": [
+        "rgba(255, 255, 255, 0.02) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0.14) 0px 1px 3px 0px",
+        "rgba(255, 255, 255, 0.05) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0.22) 0px 1px 4px 0px"
+       ]
+      }
+     }
+    ]
+   },
+   "pressed": {
+    "diff": [
+     {
+      "el": "button.button.button--size-l.button--type-secondary",
+      "changes": {
+       "boxShadow": [
+        "rgba(255, 255, 255, 0.02) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0.14) 0px 1px 3px 0px",
+        "rgba(255, 255, 255, 0.1) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0.29) 0px 1px 4px 0px"
+       ]
+      }
+     }
+    ]
+   }
   },
   "login-button": {
    "selector": ".header__right .button--type-primary",
-   "missing": true
+   "default": {
+    "el": "button.button.button--size-l.button--type-primary",
+    "w": 80.3,
+    "h": 42,
+    "color": "rgb(255, 255, 255)",
+    "backgroundColor": "rgb(65, 138, 244)",
+    "backgroundImage": "none",
+    "borderTopColor": "rgb(255, 255, 255)",
+    "borderBottomColor": "rgb(255, 255, 255)",
+    "borderTopWidth": "0px",
+    "boxShadow": "none",
+    "opacity": "1",
+    "transform": "none",
+    "outlineStyle": "none",
+    "outlineColor": "rgb(255, 255, 255)",
+    "outlineWidth": "3px",
+    "outlineOffset": "0px",
+    "textDecorationLine": "none",
+    "textDecorationColor": "rgb(255, 255, 255)",
+    "fill": "rgb(0, 0, 0)",
+    "stroke": "none",
+    "filter": "none",
+    "backdropFilter": "none",
+    "scale": "none",
+    "borderTopLeftRadius": "42px",
+    "paddingLeft": "16px",
+    "width": "80.2656px",
+    "height": "42px"
+   },
+   "defaultChildren": [],
+   "focusInfo": {
+    "active": true,
+    "focusVisible": true,
+    "via": "Tab from previous focusable"
+   },
+   "focus-visible": {
+    "diff": [
+     {
+      "el": "button.button.button--size-l.button--type-primary",
+      "changes": {
+       "outlineStyle": [
+        "none",
+        "auto"
+       ],
+       "outlineColor": [
+        "rgb(255, 255, 255)",
+        "rgb(238, 238, 238)"
+       ],
+       "outlineWidth": [
+        "3px",
+        "1px"
+       ]
+      }
+     }
+    ]
+   },
+   "pointerHits": true,
+   "hover": {
+    "diff": [
+     {
+      "el": "button.button.button--size-l.button--type-primary",
+      "changes": {
+       "backgroundColor": [
+        "rgb(65, 138, 244)",
+        "rgb(89, 143, 222)"
+       ]
+      }
+     }
+    ]
+   },
+   "pressed": {
+    "diff": [
+     {
+      "el": "button.button.button--size-l.button--type-primary",
+      "changes": {
+       "backgroundColor": [
+        "rgb(65, 138, 244)",
+        "rgb(51, 103, 181)"
+       ]
+      }
+     }
+    ]
+   }
   },
   "distribution-link": {
    "selector": ".distribution__link",
-   "missing": true
+   "default": {
+    "el": "a.distribution__link",
+    "w": 203.9,
+    "h": 60,
+    "color": "rgb(201, 204, 207)",
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "backgroundImage": "none",
+    "borderTopColor": "rgb(201, 204, 207)",
+    "borderBottomColor": "rgb(201, 204, 207)",
+    "borderTopWidth": "0px",
+    "boxShadow": "none",
+    "opacity": "1",
+    "transform": "none",
+    "outlineStyle": "none",
+    "outlineColor": "rgb(201, 204, 207)",
+    "outlineWidth": "3px",
+    "outlineOffset": "0px",
+    "textDecorationLine": "none",
+    "textDecorationColor": "rgb(201, 204, 207)",
+    "fill": "rgb(0, 0, 0)",
+    "stroke": "none",
+    "filter": "none",
+    "backdropFilter": "none",
+    "scale": "none",
+    "borderTopLeftRadius": "0px",
+    "paddingLeft": "0px",
+    "width": "203.891px",
+    "height": "60px"
+   },
+   "defaultChildren": [
+    {
+     "el": "div.distribution__text",
+     "w": 203.9,
+     "h": 22,
+     "color": "rgb(201, 204, 207)",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "backgroundImage": "none",
+     "borderTopColor": "rgb(201, 204, 207)",
+     "borderBottomColor": "rgb(201, 204, 207)",
+     "borderTopWidth": "0px",
+     "boxShadow": "none",
+     "opacity": "1",
+     "transform": "none",
+     "outlineStyle": "none",
+     "outlineColor": "rgb(201, 204, 207)",
+     "outlineWidth": "3px",
+     "outlineOffset": "0px",
+     "textDecorationLine": "none",
+     "textDecorationColor": "rgb(201, 204, 207)",
+     "fill": "rgb(0, 0, 0)",
+     "stroke": "none",
+     "filter": "none",
+     "backdropFilter": "none",
+     "scale": "none",
+     "borderTopLeftRadius": "0px",
+     "paddingLeft": "0px",
+     "width": "203.891px",
+     "height": "22px"
+    }
+   ],
+   "focusInfo": {
+    "active": true,
+    "focusVisible": true,
+    "via": "Tab from previous focusable"
+   },
+   "focus-visible": {
+    "diff": [
+     {
+      "el": "a.distribution__link",
+      "changes": {
+       "outlineStyle": [
+        "none",
+        "auto"
+       ],
+       "outlineColor": [
+        "rgb(201, 204, 207)",
+        "rgb(238, 238, 238)"
+       ],
+       "outlineWidth": [
+        "3px",
+        "1px"
+       ],
+       "outlineOffset": [
+        "0px",
+        "1px"
+       ]
+      }
+     }
+    ]
+   },
+   "pointerHits": true,
+   "hover": {
+    "diff": [
+     {
+      "el": "a.distribution__link",
+      "changes": {
+       "opacity": [
+        "1",
+        "0.72"
+       ]
+      }
+     }
+    ]
+   },
+   "pressed": {
+    "diff": [
+     {
+      "el": "a.distribution__link",
+      "changes": {
+       "opacity": [
+        "1",
+        "0.72"
+       ]
+      }
+     }
+    ]
+   }
   }
  },
  "notes": []

@@ -1,0 +1,122 @@
+{
+ "no-preference": [
+  {
+   "name": "background-color",
+   "target": "field__wrapper",
+   "dur": 100,
+   "easing": "linear"
+  },
+  {
+   "name": "border-bottom-color",
+   "target": "field__wrapper",
+   "dur": 100,
+   "easing": "linear"
+  },
+  {
+   "name": "border-left-color",
+   "target": "field__wrapper",
+   "dur": 100,
+   "easing": "linear"
+  },
+  {
+   "name": "border-right-color",
+   "target": "field__wrapper",
+   "dur": 100,
+   "easing": "linear"
+  },
+  {
+   "name": "border-top-color",
+   "target": "field__wrapper",
+   "dur": 100,
+   "easing": "linear"
+  },
+  {
+   "name": "box-shadow",
+   "target": "field__wrapper",
+   "dur": 100,
+   "easing": "linear"
+  },
+  {
+   "name": "underlay-in",
+   "target": "modal-overlay modal-overlay--fit-cover",
+   "dur": 200,
+   "easing": "linear"
+  },
+  {
+   "name": "modal-enter",
+   "target": "modal-window modal-window--auth",
+   "dur": 150,
+   "easing": "linear"
+  }
+ ],
+ "no-preference:matches": false,
+ "reduce": [
+  {
+   "name": "opacity",
+   "target": "",
+   "dur": 100,
+   "easing": "ease-in-out"
+  },
+  {
+   "name": "background-color",
+   "target": "field__wrapper",
+   "dur": 100,
+   "easing": "linear"
+  },
+  {
+   "name": "border-bottom-color",
+   "target": "field__wrapper",
+   "dur": 100,
+   "easing": "linear"
+  },
+  {
+   "name": "border-left-color",
+   "target": "field__wrapper",
+   "dur": 100,
+   "easing": "linear"
+  },
+  {
+   "name": "border-right-color",
+   "target": "field__wrapper",
+   "dur": 100,
+   "easing": "linear"
+  },
+  {
+   "name": "border-top-color",
+   "target": "field__wrapper",
+   "dur": 100,
+   "easing": "linear"
+  },
+  {
+   "name": "box-shadow",
+   "target": "field__wrapper",
+   "dur": 100,
+   "easing": "linear"
+  },
+  {
+   "name": "opacity",
+   "target": "comment-item comment-item--compact comme",
+   "dur": 500,
+   "easing": "ease"
+  },
+  {
+   "name": "opacity",
+   "target": "andropov-media__thumbnail",
+   "dur": 200,
+   "easing": "ease"
+  },
+  {
+   "name": "opacity",
+   "target": "",
+   "dur": 200,
+   "easing": "ease"
+  },
+  {
+   "name": "opacity",
+   "target": "comment-item comment-item--compact",
+   "dur": 500,
+   "easing": "ease"
+  }
+ ],
+ "reduce:matches": true
+}

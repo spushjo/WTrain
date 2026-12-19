@@ -69,14 +69,14 @@ export const COMPONENTS = [
   { name: 'article-typography', id: 'article-typography@news', variant: 'news', url: NEWS, root: '.block-list', rootCrops: 1,
     parts: { h1: 'h1, .content-title', body: '.block-text p', list: '.block-list ul, .block-list ol', listItem: '.block-list li', link: '.block-text a', caption: '[class*="caption"]', footer: '.content-footer', commentsTitle: '.comments-header' } },
 
-  { name: 'action-pill', url: LONGREAD, root: '.content__floating > *', rootCrops: 1,
+  { name: 'action-pill', url: LONGREAD, root: '.content-footer--floating', rootCrops: 1, waitFor: '.content-footer--floating',
     prep: async (page) => { await page.evaluate(() => scrollTo(0, 3000)); await sleep(1500); },
-    parts: { floating: '.content__floating', pill: '.content__floating > *', items: '.content__floating > * > *', buttons: '.content__floating button, .content__floating a', labels: '.content__floating [class*="label"]', icons: '.content__floating svg', scrollToTop: '.scroll-to-top', scrollNext: '.scroll-next-button' },
-    targets: [{ label: 'pill-button', sel: '.content__floating button, .content__floating a', states: S3 }, { label: 'scroll-to-top', sel: '.scroll-to-top', states: ['hover'] }] },
-  { name: 'action-pill', id: 'action-pill@390', variant: 'm390', url: LONGREAD, width: 390, root: '.content__floating > *', rootCrops: 1,
+    parts: { pill: '.content-footer--floating', button: '.content-footer--floating .content-footer-button', icon: '.content-footer--floating .content-footer-button__icon', label: '.content-footer--floating .content-footer-button__label', svg: '.content-footer--floating svg', scrollToTop: '.scroll-to-top', scrollNext: '.scroll-next-button' },
+    targets: [{ label: 'pill-button', sel: '.content-footer--floating .content-footer-button', states: S3 }, { label: 'pill-bookmark', sel: '.content-footer--floating .bookmark-button', states: S3 }, { label: 'scroll-to-top', sel: '.scroll-to-top', states: ['hover'] }] },
+  { name: 'action-pill', id: 'action-pill@390', variant: 'm390', url: LONGREAD, width: 390, root: '.content-footer--floating', rootCrops: 1, waitFor: '.content-footer--floating',
     prep: async (page) => { await page.evaluate(() => scrollTo(0, 3000)); await sleep(1500); },
-    parts: { floating: '.content__floating', pill: '.content__floating > *', buttons: '.content__floating button, .content__floating a', tabbar: '.tabbar' },
-    targets: [{ label: 'm390-pill-button', sel: '.content__floating button, .content__floating a', states: ['focus-visible', 'pressed'] }] },
+    parts: { pill: '.content-footer--floating', button: '.content-footer--floating .content-footer-button', tabbar: '.tabbar' },
+    targets: [{ label: 'm390-pill-button', sel: '.content-footer--floating .content-footer-button', states: ['focus-visible', 'pressed'] }] },
 ];
 
 const expandSome = async (page) => {

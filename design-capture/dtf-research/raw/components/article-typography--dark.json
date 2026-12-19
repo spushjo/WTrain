@@ -4,7 +4,7 @@
  "url": "/id573499/5480257-obzor-igr-luchshie-i-hudshie-iz-projdennyh-igr",
  "width": 1440,
  "theme": "dark",
- "measured": "2026-12-19T18:23:31.089Z",
+ "measured": "2026-12-19T18:38:54.687Z",
  "parts": {
   "header": {
    "selector": ".content-header",
@@ -890,7 +890,7 @@
   },
   "body": {
    "selector": ".block-text p",
-   "found": 211,
+   "found": 212,
    "samples": [
     {
      "cls": "",
@@ -1478,7 +1478,7 @@
   },
   "blockWrapper": {
    "selector": ".block-wrapper",
-   "found": 343,
+   "found": 344,
    "samples": [
     {
      "cls": "block-wrapper block-wrapper--default",
@@ -1554,7 +1554,7 @@
     },
     {
      "cls": "block-wrapper block-wrapper--media",
-     "text": "00:09 / 00:14",
+     "text": "00:03 / 00:14",
      "box": {
       "w": 640,
       "h": 333,
@@ -1776,7 +1776,7 @@
    "samples": [
     {
      "cls": "block-wrapper block-wrapper--media",
-     "text": "00:09 / 00:14",
+     "text": "00:03 / 00:14",
      "box": {
       "w": 640,
       "h": 333,
@@ -2070,7 +2070,7 @@
    "samples": [
     {
      "cls": "andropov-media andropov-media--rounded andropov-media--bordered andropov-media--has-preview andropov-video",
-     "text": "00:09 / 00:14",
+     "text": "00:03 / 00:14",
      "box": {
       "w": 592,
       "h": 333,
@@ -3407,7 +3407,7 @@
    "samples": [
     {
      "cls": "content-footer content-footer--floating",
-     "text": "503\n317",
+     "text": "503\n321",
      "box": {
       "w": 166.59,
       "h": 40,
@@ -3479,7 +3479,7 @@
     },
     {
      "cls": "content-footer",
-     "text": "317\n210\n1репост\n103K",
+     "text": "321\n212\n1репост\n104K",
      "box": {
       "w": 640,
       "h": 54,
@@ -3623,7 +3623,7 @@
     },
     {
      "cls": "content-footer",
-     "text": "18\n5K",
+     "text": "18\n5.1K",
      "box": {
       "w": 640,
       "h": 54,
@@ -3764,6 +3764,7 @@
      }
     ]
    },
+   "pointerHits": true,
    "hover": {
     "diff": [
      {
@@ -3972,6 +3973,7 @@
      "height": "40px"
     }
    ],
+   "pointerHits": true,
    "hover": {
     "diff": [
      {
