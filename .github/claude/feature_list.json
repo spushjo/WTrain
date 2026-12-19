@@ -2462,7 +2462,7 @@
         "docs/spec/05-ux-and-design.md#accessibility",
         "docs/spec/07-testing-strategy.md#fixtures"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "F-060",
