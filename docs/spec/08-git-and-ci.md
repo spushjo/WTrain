@@ -86,7 +86,7 @@ The Makefile is the single entry point. Each CI job runs exactly one of these ta
 | `help` | lists targets with descriptions | none | local |
 | `deps` | `go mod download` and `npm ci` in `frontend/` | none (setup step of every job) | local |
 | `dist-stub` | creates `internal/web/dist/.gitkeep` so `go:embed` compiles without a frontend build | none (dependency of Go targets) | local |
-| `dev` | runs `go run . run` with `WTRAIN_DEV=true` and Vite on :5173 proxying `/api` | none | local |
+| `dev` | runs `go run ./cmd/wtrain run` with `WTRAIN_DEV=true` and Vite on :5173 proxying `/api` | none | local |
 | `gen` | `go run ./tools/openapigen` | none | local |
 | `gen-check` | `gen`, then `git diff --exit-code` on generated files | `gen-check` | PR |
 | `reference` | `python3 tools/reference/make_history.py` then `python3 tools/reference/reference.py` (regenerates the fixture, the JSON and the doc blocks) | none | local |

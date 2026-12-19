@@ -20,7 +20,7 @@ WTrain is a self-hosted training log for one owner: one Go binary serving a Vue 
 
 ## Repo map
 
-- `main.go`: CLI (`run`, `migrate`, `admin …`, `token create`, `backup`, `restore`, `healthcheck`, `version`).
+- `cmd/wtrain/main.go`: CLI (`run`, `migrate`, `admin …`, `token create`, `backup`, `restore`, `healthcheck`, `version`).
 - `internal/config`, `internal/textkey`, `internal/uuidv7`: leaf packages.
 - `internal/database`: open, migration runner, backups, `migrations/NNNN_*.go`, `model/`, `dbtest/`.
 - `internal/analytics`: pure functions. No database, no `net/http`, no `time.Now()`.

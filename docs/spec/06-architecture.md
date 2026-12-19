@@ -26,7 +26,7 @@ flowchart LR
 
 ```text
 .
-├── main.go                      entry point and CLI (cobra-free: flag + subcommand switch)
+├── cmd/wtrain/                  main.go: entry point and CLI (cobra-free: flag + subcommand switch), and its tests
 ├── go.mod / go.sum              module github.com/spushjo/wtrain, go 1.27, toolchain go1.27.5
 ├── Makefile                     canonical task runner; mirrors CI (08-git-and-ci.md)
 ├── Dockerfile, .dockerignore    multi-stage image (see "Packaging")
@@ -225,7 +225,7 @@ Restore is CLI-only on purpose: replacing the database under a running server is
 
 ## Packaging and installation
 
-Build. `make build` runs `npm run build` in `frontend/` (output `internal/web/dist/`), then `go build -trimpath -ldflags "-s -w -X main.version=<v> -X main.commit=<sha>" -o bin/wtrain .` with `CGO_ENABLED=0`. `main.go` imports `time/tzdata`, so IANA zones work on hosts without a zone database.
+Build. `make build` runs `npm run build` in `frontend/` (output `internal/web/dist/`), then `go build -trimpath -ldflags "-s -w -X main.version=<v> -X main.commit=<sha>" -o bin/wtrain ./cmd/wtrain` with `CGO_ENABLED=0`. `cmd/wtrain/main.go` imports `time/tzdata`, so IANA zones work on hosts without a zone database.
 
 Release artifacts (08-git-and-ci.md, "Releases"): `wtrain_<version>_<os>_<arch>.tar.gz` for linux/amd64, linux/arm64, linux/armv7, darwin/amd64, darwin/arm64, and `.zip` for windows/amd64, plus `SHA256SUMS`; the Linux tarballs also hold the three units of `deploy/systemd/`, so the installer takes them from the verified archive of the same version, and the image `ghcr.io/spushjo/wtrain:<version>` for linux/amd64 and linux/arm64.
 

@@ -17,7 +17,7 @@ RUN go mod download
 COPY . .
 COPY --from=frontend /src/internal/web/dist internal/web/dist
 RUN CGO_ENABLED=0 GOOS=$TARGETOS GOARCH=$TARGETARCH go build -trimpath \
-		-ldflags "-s -w -X main.version=$VERSION -X main.commit=$COMMIT" -o /out/wtrain . \
+		-ldflags "-s -w -X main.version=$VERSION -X main.commit=$COMMIT" -o /out/wtrain ./cmd/wtrain \
 	&& mkdir /out/data
 
 FROM gcr.io/distroless/static-debian12:nonroot

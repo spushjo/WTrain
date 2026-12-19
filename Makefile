@@ -50,13 +50,13 @@ gen-check: gen ## Fail with the diff if make gen changed or added a generated fi
 	git diff --exit-code -- $(GENERATED)
 
 dev: dist-stub ## Go server on :8484 with WTRAIN_DEV=true and Vite on :5173 proxying /api and /healthz
-	trap 'kill 0' EXIT; WTRAIN_DEV=true go run . run & cd frontend && npm run dev
+	trap 'kill 0' EXIT; WTRAIN_DEV=true go run ./cmd/wtrain run & cd frontend && npm run dev
 
 build-fe: ## Vite build of frontend/ into internal/web/dist
 	cd frontend && npm run build
 
 build: build-fe ## Build the frontend, then bin/wtrain with CGO_ENABLED=0
-	CGO_ENABLED=0 go build $(GO_BUILD_FLAGS) -o $(BIN) .
+	CGO_ENABLED=0 go build $(GO_BUILD_FLAGS) -o $(BIN) ./cmd/wtrain
 
 build-storybook: ## storybook build (compile-checks every story)
 	cd frontend && npm run build-storybook
@@ -136,7 +136,7 @@ release-artifacts: build-fe ## Release archives (Linux ones with the systemd uni
 		if [ "$$os" = windows ]; then exe=wtrain.exe; fi; \
 		name=wtrain_$(VERSION:v%=%)_$${os}_$$arch; \
 		echo "$$name"; \
-		CGO_ENABLED=0 GOOS=$$os GOARCH=$$goarch GOARM=$$goarm go build $(GO_BUILD_FLAGS) -o bin/release/$$name/$$exe .; \
+		CGO_ENABLED=0 GOOS=$$os GOARCH=$$goarch GOARM=$$goarm go build $(GO_BUILD_FLAGS) -o bin/release/$$name/$$exe ./cmd/wtrain; \
 		if [ "$$os" = windows ]; then \
 			(cd bin/release/$$name && $(PYTHON) -m zipfile -c ../$$name.zip $$exe); \
 		elif [ "$$os" = linux ]; then \
