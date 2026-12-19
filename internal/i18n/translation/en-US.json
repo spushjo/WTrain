@@ -116,7 +116,10 @@
     "sets_csv": "Download all sets (CSV)",
     "sets_csv_hint": "One line per set with its date, exercise, reps, time and load, for any spreadsheet.",
     "full_json": "Download everything (JSON)",
-    "full_json_hint": "Your profile, exercises, workouts and sets as stored, for scripts and other apps."
+    "full_json_hint": "Your profile, exercises, workouts and sets as stored, for scripts and other apps.",
+    "backup_title": "Backup",
+    "backup": "Download a backup (SQLite)",
+    "backup_hint": "The whole database, to put back with wtrain restore. It holds your password hash, so keep it safe."
   },
   "setup": {
     "step": "Step {step} of 2",
