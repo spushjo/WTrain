@@ -4,7 +4,6 @@
 set -eu
 
 cd "$(dirname "$0")/.."
-root=$PWD
 work=bin/install-test
 port=18484
 releases=http://host.docker.internal:$port
@@ -58,7 +57,7 @@ src=$work/old-src
 mkdir -p "$src"
 git archive "$newest_migration^" | tar -x -C "$src"
 make -s -C "$src" dist-stub COMMIT=old
-(cd "$src" && CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -trimpath -ldflags "-X main.version=v0.0.0-old" -o "$root/$work/old-build/wtrain" .)
+(cd "$src" && CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -trimpath -ldflags "-X main.version=v0.0.0-old" -o ../old-build/wtrain .)
 rm -rf "$src"
 cp deploy/systemd/wtrain.service deploy/systemd/wtrain-backup.service deploy/systemd/wtrain-backup.timer "$work/old-build/"
 tar -czf "$work/old/wtrain_0.0.0-old_linux_amd64.tar.gz" -C "$work/old-build" wtrain wtrain.service wtrain-backup.service wtrain-backup.timer
@@ -74,8 +73,8 @@ RUN apt-get update && apt-get install --yes --no-install-recommends systemd syst
 CMD ["/lib/systemd/systemd"]
 EOF
 cid=$(docker run --detach --privileged --cgroupns=host --volume /sys/fs/cgroup:/sys/fs/cgroup:rw \
-	--tmpfs /run --tmpfs /run/lock --add-host=host.docker.internal:host-gateway \
-	--volume "$root/install.sh:/root/install.sh:ro" "$image")
+	--tmpfs /run --tmpfs /run/lock --add-host=host.docker.internal:host-gateway "$image")
+docker cp install.sh "$cid:/root/install.sh"
 
 booted=
 for _ in $(seq 60); do
