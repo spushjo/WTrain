@@ -9,12 +9,8 @@ linters:
     presets:
       - std-error-handling
     rules:
-      # The clock ban guards only the analytics package's own code; its tests may time themselves.
+      # The clock ban guards only the analytics package; its tests live in tests/ and may time themselves.
       - path-except: internal/analytics/
-        linters:
-          - forbidigo
-        text: analytics is pure
-      - path: internal/analytics/.*_test\.go
         linters:
           - forbidigo
         text: analytics is pure

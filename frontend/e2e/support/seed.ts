@@ -24,9 +24,9 @@ export interface History {
   }>;
 }
 
-// testdata/history/history.json and the as-of instant of reference.json (07, "Fixtures").
+// tests/testdata/history/history.json and the as-of instant of reference.json (07, "Fixtures").
 export const history: History = JSON.parse(
-  readFileSync(new URL("testdata/history/history.json", repo), "utf8"),
+  readFileSync(new URL("tests/testdata/history/history.json", repo), "utf8"),
 );
 const reference = JSON.parse(
   readFileSync(

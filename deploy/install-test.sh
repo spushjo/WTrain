@@ -58,7 +58,7 @@ mkdir -p "$src"
 git archive "$newest_migration^" | tar -x -C "$src"
 make -s -C "$src" dist-stub COMMIT=old
 main_pkg=.; [ -d "$src/cmd/wtrain" ] && main_pkg=./cmd/wtrain
-(cd "$src" && CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -trimpath -ldflags "-X main.version=v0.0.0-old" -o ../old-build/wtrain "$main_pkg")
+(cd "$src" && CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -trimpath -ldflags "-X main.version=v0.0.0-old -X github.com/spushjo/wtrain/internal/cli.Version=v0.0.0-old" -o ../old-build/wtrain "$main_pkg")
 rm -rf "$src"
 cp deploy/systemd/wtrain.service deploy/systemd/wtrain-backup.service deploy/systemd/wtrain-backup.timer "$work/old-build/"
 tar -czf "$work/old/wtrain_0.0.0-old_linux_amd64.tar.gz" -C "$work/old-build" wtrain wtrain.service wtrain-backup.service wtrain-backup.timer

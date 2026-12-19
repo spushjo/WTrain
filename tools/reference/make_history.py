@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Write testdata/history/history.json, the training history every test and worked example uses.
+"""Write tests/testdata/history/history.json, the training history every test and worked example uses.
 
 Standard library only and deterministic: running it twice writes the same bytes.
 
@@ -21,7 +21,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parents[2]
-OUT = ROOT / "testdata/history/history.json"
+OUT = ROOT / "tests/testdata/history/history.json"
 HOME_TZ = "Europe/Istanbul"
 
 EXERCISES = [
