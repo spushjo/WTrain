@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/spushjo/wtrain/blob/main/feature_list.schema.json",
+  "$id": "https://github.com/spushjo/wtrain/blob/main/docs/agent/feature_list.schema.json",
   "title": "WTrain feature list",
   "description": "The ordered backlog. Array order is priority: an agent takes the first feature whose passes is false and whose depends_on all pass. Agents change only the passes field (docs/agent/SESSION_PROMPT.md).",
   "type": "object",

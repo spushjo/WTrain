@@ -1,4 +1,4 @@
-# frontend/CLAUDE.md
+# Frontend agent guide
 
 Frontend agent guide: the short, must-follow version. Screens, copy, tokens and components are specified in `docs/spec/05-ux-and-design.md`. The folder layout and its import rules are in ADR-0019 and in 06-architecture.md, "Frontend slices", which lists every slice. The styling convention and its enforcement are in ADR-0020, and offline behaviour in ADR-0007. The mockups in `docs/mockups/` show the target look. Their per-block CSS is the starting point for each component's `<style scoped>`.
 
