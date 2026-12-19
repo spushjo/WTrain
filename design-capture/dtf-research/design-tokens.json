@@ -1,0 +1,1237 @@
+{
+ "$description": "dtf.ru design language, classic theme, as measured logged out on 2026-12-19. Light value in $value; both modes in $extensions.modes. Every token names its source in $extensions.source.",
+ "color": {
+  "background": {
+   "page": {
+    "$type": "color",
+    "$value": "#F2F2F2",
+    "$description": "Page background behind the islands (gray-96 light, gray-20 dark).",
+    "$extensions": {
+     "modes": {
+      "light": "#F2F2F2",
+      "dark": "#161617"
+     },
+     "source": "assets/index-*.css custom property --theme-color-background, resolved with getComputedStyle(:root) on / at 1440 px, colorScheme light/dark"
+    }
+   },
+   "surface": {
+    "$type": "color",
+    "$value": "#FFFFFF",
+    "$description": "Islands: feed cards, widgets, settings panel, popovers in light.",
+    "$extensions": {
+     "modes": {
+      "light": "#FFFFFF",
+      "dark": "#232324"
+     },
+     "source": "assets/index-*.css custom property --theme-color-background-content, resolved with getComputedStyle(:root) on / at 1440 px, colorScheme light/dark"
+    }
+   },
+   "surface-secondary": {
+    "$type": "color",
+    "$value": "#F5F5F5",
+    "$description": "Secondary surface (inputs area, audio, quiet panels).",
+    "$extensions": {
+     "modes": {
+      "light": "#F5F5F5",
+      "dark": "#2C2C2D"
+     },
+     "source": "assets/index-*.css custom property --theme-color-background-secondary, resolved with getComputedStyle(:root) on / at 1440 px, colorScheme light/dark"
+    }
+   },
+   "highlight": {
+    "$type": "color",
+    "$value": "#F2F9FF",
+    "$description": "Highlighted row background.",
+    "$extensions": {
+     "modes": {
+      "light": "#F2F9FF",
+      "dark": "rgba(255, 255, 255, .03)"
+     },
+     "source": "assets/index-*.css custom property --theme-color-background-highlight, resolved with getComputedStyle(:root) on / at 1440 px, colorScheme light/dark"
+    }
+   },
+   "selected": {
+    "$type": "color",
+    "$value": "#E5F0FF",
+    "$description": "Selected row/option background.",
+    "$extensions": {
+     "modes": {
+      "light": "#E5F0FF",
+      "dark": "#39393A"
+     },
+     "source": "assets/index-*.css custom property --theme-color-background-selected, resolved with getComputedStyle(:root) on / at 1440 px, colorScheme light/dark"
+    }
+   },
+   "selected-hover": {
+    "$type": "color",
+    "$value": "#D1E3FF",
+    "$description": "Selected row hover.",
+    "$extensions": {
+     "modes": {
+      "light": "#D1E3FF",
+      "dark": "#424243"
+     },
+     "source": "assets/index-*.css custom property --theme-color-background-selected-hover, resolved with getComputedStyle(:root) on / at 1440 px, colorScheme light/dark"
+    }
+   },
+   "warning": {
+    "$type": "color",
+    "$value": "#FFF8E0",
+    "$description": "Warning panel background.",
+    "$extensions": {
+     "modes": {
+      "light": "#FFF8E0",
+      "dark": "rgba(255, 255, 255, .06)"
+     },
+     "source": "assets/index-*.css custom property --theme-color-background-warning, resolved with getComputedStyle(:root) on / at 1440 px, colorScheme light/dark"
+    }
+   },
+   "header-brand": {
+    "$type": "color",
+    "$value": "#D9F0FF",
+    "$description": "Header bar background in the classic theme (pale blue light, near-black dark).",
+    "$extensions": {
+     "modes": {
+      "light": "#D9F0FF",
+      "dark": "#26282B"
+     },
+     "source": "assets/index-*.css custom property --theme-color-brand-header, resolved with getComputedStyle(:root) on / at 1440 px, colorScheme light/dark"
+    }
+   },
+   "media": {
+    "$type": "color",
+    "$value": "rgba(0, 0, 0, .08)",
+    "$description": "Placeholder behind media before load.",
+    "$extensions": {
+     "modes": {
+      "light": "rgba(0, 0, 0, .08)",
+      "dark": "rgba(255, 255, 255, .06)"
+     },
+     "source": "assets/index-*.css custom property --theme-color-media-background, resolved with getComputedStyle(:root) on / at 1440 px, colorScheme light/dark"
+    }
+   },
+   "popover": {
+    "$type": "color",
+    "$value": "#FFFFFF",
+    "$description": "Popovers, dropdowns, search dropdown.",
+    "$extensions": {
+     "modes": {
+      "light": "#FFFFFF",
+      "dark": "#1F1F1F"
+     },
+     "source": "assets/index-*.css custom property --theme-color-popover-background, resolved with getComputedStyle(:root) on / at 1440 px, colorScheme light/dark"
+    }
+   },
+   "field": {
+    "$type": "color",
+    "$value": "#F5F5F5",
+    "$description": "Text field background (filled field style).",
+    "$extensions": {
+     "modes": {
+      "light": "#F5F5F5",
+      "dark": "#2C2C2D"
+     },
+     "source": "assets/index-*.css custom property --theme-color-field-background, resolved with getComputedStyle(:root) on / at 1440 px, colorScheme light/dark"
+    }
+   },
+   "stub": {
+    "$type": "color",
+    "$value": "#F2F2F2",
+    "$description": "Stub/placeholder fill.",
+    "$extensions": {
+     "modes": {
+      "light": "#F2F2F2",
+      "dark": "#333333"
+     },
+     "source": "assets/index-*.css custom property --theme-color-stub-fill, resolved with getComputedStyle(:root) on / at 1440 px, colorScheme light/dark"
+    }
+   }
+  },
+  "text": {
+   "primary": {
+    "$type": "color",
+    "$value": "#000000",
+    "$description": "Body text, titles, nav labels. Pure black in light.",
+    "$extensions": {
+     "modes": {
+      "light": "#000000",
+      "dark": "#C9CCCF"
+     },
+     "source": "assets/index-*.css custom property --theme-color-text-primary, resolved with getComputedStyle(:root) on / at 1440 px, colorScheme light/dark"
+    }
+   },
+   "secondary": {
+    "$type": "color",
+    "$value": "#595959",
+    "$description": "Meta text, group headings, captions.",
+    "$extensions": {
+     "modes": {
+      "light": "#595959",
+      "dark": "#969C9D"
+     },
+     "source": "assets/index-*.css custom property --theme-color-text-secondary, resolved with getComputedStyle(:root) on / at 1440 px, colorScheme light/dark"
+    }
+   },
+   "tertiary": {
+    "$type": "color",
+    "$value": "#808080",
+    "$description": "Least prominent text (scroll-next button, counters).",
+    "$extensions": {
+     "modes": {
+      "light": "#808080",
+      "dark": "#969C9D"
+     },
+     "source": "assets/index-*.css custom property --theme-color-text-tertiary, resolved with getComputedStyle(:root) on / at 1440 px, colorScheme light/dark"
+    }
+   },
+   "on-accent": {
+    "$type": "color",
+    "$value": "#FFFFFF",
+    "$description": "Text on accent fills (primary button).",
+    "$extensions": {
+     "modes": {
+      "light": "#FFFFFF",
+      "dark": "#FFFFFF"
+     },
+     "source": "assets/index-*.css custom property --theme-color-on-fill, resolved with getComputedStyle(:root) on / at 1440 px, colorScheme light/dark"
+    }
+   }
+  },
+  "accent": {
+   "default": {
+    "$type": "color",
+    "$value": "#0B5DD7",
+    "$description": "Single accent: links, primary button, active nav icon, focus shadow of fields.",
+    "$extensions": {
+     "modes": {
+      "light": "#0B5DD7",
+      "dark": "#418AF4"
+     },
+     "source": "assets/index-*.css custom property --theme-color-accent, resolved with getComputedStyle(:root) on / at 1440 px, colorScheme light/dark"
+    }
+   },
+   "hover": {
+    "$type": "color",
+    "$value": "#2664BF",
+    "$description": "Primary button hover (measured on header \"Войти\").",
+    "$extensions": {
+     "modes": {
+      "light": "#2664BF",
+      "dark": "#598FDE"
+     },
+     "source": "assets/index-*.css custom property --theme-color-accent-strong, resolved with getComputedStyle(:root) on / at 1440 px, colorScheme light/dark"
+    }
+   },
+   "pressed": {
+    "$type": "color",
+    "$value": "#2A6DD1",
+    "$description": "Primary button pressed (measured on header \"Войти\").",
+    "$extensions": {
+     "modes": {
+      "light": "#2A6DD1",
+      "dark": "#3367B5"
+     },
+     "source": "assets/index-*.css custom property --theme-color-accent-strongest, resolved with getComputedStyle(:root) on / at 1440 px, colorScheme light/dark"
+    }
+   },
+   "subtle": {
+    "$type": "color",
+    "$value": "#B3D1FF",
+    "$description": "Field border on hover.",
+    "$extensions": {
+     "modes": {
+      "light": "#B3D1FF",
+      "dark": "#334E64"
+     },
+     "source": "assets/index-*.css custom property --theme-color-accent-subtle, resolved with getComputedStyle(:root) on / at 1440 px, colorScheme light/dark"
+    }
+   },
+   "subtlest": {
+    "$type": "color",
+    "$value": "#E6EFFD",
+    "$description": "Field focus ring (3 px spread shadow).",
+    "$extensions": {
+     "modes": {
+      "light": "#E6EFFD",
+      "dark": "rgba(255, 255, 255, .06)"
+     },
+     "source": "assets/index-*.css custom property --theme-color-accent-subtlest, resolved with getComputedStyle(:root) on / at 1440 px, colorScheme light/dark"
+    }
+   },
+   "tint": {
+    "$type": "color",
+    "$value": "rgba(11, 93, 215, .1)",
+    "$description": "10 % accent tint.",
+    "$extensions": {
+     "modes": {
+      "light": "rgba(11, 93, 215, .1)",
+      "dark": "rgba(65, 138, 244, .1)"
+     },
+     "source": "assets/index-*.css custom property --theme-color-accent-tint, resolved with getComputedStyle(:root) on / at 1440 px, colorScheme light/dark"
+    }
+   },
+   "brand": {
+    "$type": "color",
+    "$value": "#1793E6",
+    "$description": "Brand blue (logo/brand surfaces).",
+    "$extensions": {
+     "modes": {
+      "light": "#1793E6",
+      "dark": "#197ABA"
+     },
+     "source": "assets/index-*.css custom property --theme-color-brand-primary, resolved with getComputedStyle(:root) on / at 1440 px, colorScheme light/dark"
+    }
+   }
+  },
+  "status": {
+   "positive": {
+    "$type": "color",
+    "$value": "#30B03D",
+    "$description": "Positive rating, success.",
+    "$extensions": {
+     "modes": {
+      "light": "#30B03D",
+      "dark": "#33A03E"
+     },
+     "source": "assets/index-*.css custom property --theme-color-positive, resolved with getComputedStyle(:root) on / at 1440 px, colorScheme light/dark"
+    }
+   },
+   "positive-subtle": {
+    "$type": "color",
+    "$value": "#E5F7E7",
+    "$description": "Positive wash.",
+    "$extensions": {
+     "modes": {
+      "light": "#E5F7E7",
+      "dark": "#263629"
+     },
+     "source": "assets/index-*.css custom property --theme-color-positive-subtle, resolved with getComputedStyle(:root) on / at 1440 px, colorScheme light/dark"
+    }
+   },
+   "negative": {
+    "$type": "color",
+    "$value": "#F0303D",
+    "$description": "Negative rating, errors.",
+    "$extensions": {
+     "modes": {
+      "light": "#F0303D",
+      "dark": "#D6333E"
+     },
+     "source": "assets/index-*.css custom property --theme-color-negative, resolved with getComputedStyle(:root) on / at 1440 px, colorScheme light/dark"
+    }
+   },
+   "negative-subtle": {
+    "$type": "color",
+    "$value": "#FFE7E9",
+    "$description": "Error wash.",
+    "$extensions": {
+     "modes": {
+      "light": "#FFE7E9",
+      "dark": "#463536"
+     },
+     "source": "assets/index-*.css custom property --theme-color-negative-subtle, resolved with getComputedStyle(:root) on / at 1440 px, colorScheme light/dark"
+    }
+   },
+   "rating": {
+    "$type": "color",
+    "$value": "#FFA800",
+    "$description": "Rating/star yellow.",
+    "$extensions": {
+     "modes": {
+      "light": "#FFA800",
+      "dark": "#FFA800"
+     },
+     "source": "assets/index-*.css custom property --theme-color-rating, resolved with getComputedStyle(:root) on / at 1440 px, colorScheme light/dark"
+    }
+   }
+  },
+  "border": {
+   "default": {
+    "$type": "color",
+    "$value": "#E5E5E5",
+    "$description": "Hairlines: comment branches, link cards, navbar bottom inset.",
+    "$extensions": {
+     "modes": {
+      "light": "#E5E5E5",
+      "dark": "#353436"
+     },
+     "source": "assets/index-*.css custom property --theme-color-border, resolved with getComputedStyle(:root) on / at 1440 px, colorScheme light/dark"
+    }
+   },
+   "over-background": {
+    "$type": "color",
+    "$value": "#DBDBDB",
+    "$description": "Border of elements sitting on the page background.",
+    "$extensions": {
+     "modes": {
+      "light": "#DBDBDB",
+      "dark": "#363636"
+     },
+     "source": "assets/index-*.css custom property --theme-color-border-over-background, resolved with getComputedStyle(:root) on / at 1440 px, colorScheme light/dark"
+    }
+   },
+   "media": {
+    "$type": "color",
+    "$value": "rgba(0, 0, 0, .1)",
+    "$description": "Hairline around media (andropov-media--bordered).",
+    "$extensions": {
+     "modes": {
+      "light": "rgba(0, 0, 0, .1)",
+      "dark": "rgba(255, 255, 255, .07)"
+     },
+     "source": "assets/index-*.css custom property --theme-color-media-border, resolved with getComputedStyle(:root) on / at 1440 px, colorScheme light/dark"
+    }
+   },
+   "field": {
+    "$type": "color",
+    "$value": "rgba(0, 0, 0, .03)",
+    "$description": "Text field border at rest (3 % black).",
+    "$extensions": {
+     "modes": {
+      "light": "rgba(0, 0, 0, .03)",
+      "dark": "rgba(0, 0, 0, .03)"
+     },
+     "source": "assets/index-*.css custom property --theme-color-field-border, resolved with getComputedStyle(:root) on / at 1440 px, colorScheme light/dark"
+    }
+   },
+   "field-focus": {
+    "$type": "color",
+    "$value": "#0B5DD7",
+    "$description": "Text field border on focus (accent).",
+    "$extensions": {
+     "modes": {
+      "light": "#0B5DD7",
+      "dark": "#418AF4"
+     },
+     "source": "assets/index-*.css custom property --theme-color-field-border-focus, resolved with getComputedStyle(:root) on / at 1440 px, colorScheme light/dark"
+    }
+   }
+  },
+  "button": {
+   "minimal": {
+    "$type": "color",
+    "$value": "#F2F2F2",
+    "$description": "Minimal (grey pill) button: chips \"Кратко\", \"Подписаться\", reaction pills, cookie OK.",
+    "$extensions": {
+     "modes": {
+      "light": "#F2F2F2",
+      "dark": "#333333"
+     },
+     "source": "assets/index-*.css custom property --theme-color-button-minimal, resolved with getComputedStyle(:root) on / at 1440 px, colorScheme light/dark"
+    }
+   },
+   "minimal-hover": {
+    "$type": "color",
+    "$value": "#E5E5E5",
+    "$description": "Minimal button hover.",
+    "$extensions": {
+     "modes": {
+      "light": "#E5E5E5",
+      "dark": "#2C2C2D"
+     },
+     "source": "assets/index-*.css custom property --theme-color-button-minimal-hover, resolved with getComputedStyle(:root) on / at 1440 px, colorScheme light/dark"
+    }
+   },
+   "minimal-pressed": {
+    "$type": "color",
+    "$value": "#DBDBDB",
+    "$description": "Minimal button pressed.",
+    "$extensions": {
+     "modes": {
+      "light": "#DBDBDB",
+      "dark": "#2C2C2D"
+     },
+     "source": "assets/index-*.css custom property --theme-color-button-minimal-pressed, resolved with getComputedStyle(:root) on / at 1440 px, colorScheme light/dark"
+    }
+   },
+   "secondary": {
+    "$type": "color",
+    "$value": "#FFFFFF",
+    "$description": "Secondary (white, shadowed) button: header \"Написать\".",
+    "$extensions": {
+     "modes": {
+      "light": "#FFFFFF",
+      "dark": "#2C2C2D"
+     },
+     "source": "assets/index-*.css custom property --theme-color-button-secondary, resolved with getComputedStyle(:root) on / at 1440 px, colorScheme light/dark"
+    }
+   },
+   "transparent-hover": {
+    "$type": "color",
+    "$value": "rgba(0,0,0,.04)",
+    "$description": "Transparent button hover.",
+    "$extensions": {
+     "modes": {
+      "light": "rgba(0,0,0,.04)",
+      "dark": "rgba(0,0,0,.04)"
+     },
+     "source": "assets/index-*.css custom property --theme-color-button-transparent-hover, resolved with getComputedStyle(:root) on / at 1440 px, colorScheme light/dark"
+    }
+   },
+   "transparent-pressed": {
+    "$type": "color",
+    "$value": "rgba(0,0,0,.06)",
+    "$description": "Transparent button pressed.",
+    "$extensions": {
+     "modes": {
+      "light": "rgba(0,0,0,.06)",
+      "dark": "rgba(0,0,0,.06)"
+     },
+     "source": "assets/index-*.css custom property --theme-color-button-transparent-pressed, resolved with getComputedStyle(:root) on / at 1440 px, colorScheme light/dark"
+    }
+   },
+   "glass": {
+    "$type": "color",
+    "$value": "rgba(51, 51, 51, .6)",
+    "$description": "Buttons over media.",
+    "$extensions": {
+     "modes": {
+      "light": "rgba(51, 51, 51, .6)",
+      "dark": "rgba(51, 51, 51, .6)"
+     },
+     "source": "assets/index-*.css custom property --theme-color-button-glass, resolved with getComputedStyle(:root) on / at 1440 px, colorScheme light/dark"
+    }
+   }
+  },
+  "glass": {
+   "floating": {
+    "$type": "color",
+    "$value": "rgba(255, 255, 255, .5)",
+    "$description": "Floating action pill and mobile tab bar background (with backdrop blur).",
+    "$extensions": {
+     "modes": {
+      "light": "rgba(255, 255, 255, .5)",
+      "dark": "rgba(59, 59, 59, .26)"
+     },
+     "source": "assets/index-*.css custom property --theme-color-floating-glass, resolved with getComputedStyle(:root) on / at 1440 px, colorScheme light/dark"
+    }
+   },
+   "floating-border": {
+    "$type": "color",
+    "$value": "rgba(218, 218, 218, .31)",
+    "$description": "Hairline of floating glass surfaces.",
+    "$extensions": {
+     "modes": {
+      "light": "rgba(218, 218, 218, .31)",
+      "dark": "rgba(255, 255, 255, .01)"
+     },
+     "source": "assets/index-*.css custom property --theme-color-floating-glass-border, resolved with getComputedStyle(:root) on / at 1440 px, colorScheme light/dark"
+    }
+   }
+  },
+  "skeleton": {
+   "$type": "color",
+   "$value": "#E5E5E5",
+   "$description": "Skeleton bars (gray-92 light).",
+   "$extensions": {
+    "modes": {
+     "light": "#E5E5E5",
+     "dark": "#353436"
+    },
+    "source": "getComputedStyle(.skeleton-bar).backgroundColor on / right rail, raw/inventory/home-popular--1440--*.json"
+   }
+  },
+  "focus": {
+   "$type": "color",
+   "$value": "#101010",
+   "$description": "dtf ships no focus style: this is Chromium's default outline colour (auto 1px). WTrain must define its own.",
+   "$extensions": {
+    "modes": {
+     "light": "#101010",
+     "dark": "#EEEEEE"
+    },
+    "source": "getComputedStyle(:focus-visible element).outlineColor after Tab, raw/components/*--{light,dark}.json"
+   }
+  }
+ },
+ "gray": {
+  "gray-0": {
+   "$type": "color",
+   "$value": "#000000",
+   "$extensions": {
+    "source": "assets/index-*.css custom property --gray-0, resolved with getComputedStyle(:root) on / at 1440 px, colorScheme light"
+   }
+  },
+  "gray-100": {
+   "$type": "color",
+   "$value": "#FFFFFF",
+   "$extensions": {
+    "source": "assets/index-*.css custom property --gray-100, resolved with getComputedStyle(:root) on / at 1440 px, colorScheme light"
+   }
+  },
+  "gray-18": {
+   "$type": "color",
+   "$value": "#121212",
+   "$extensions": {
+    "source": "assets/index-*.css custom property --gray-18, resolved with getComputedStyle(:root) on / at 1440 px, colorScheme light"
+   }
+  },
+  "gray-20": {
+   "$type": "color",
+   "$value": "#161617",
+   "$extensions": {
+    "source": "assets/index-*.css custom property --gray-20, resolved with getComputedStyle(:root) on / at 1440 px, colorScheme light"
+   }
+  },
+  "gray-23": {
+   "$type": "color",
+   "$value": "#1C1C1C",
+   "$extensions": {
+    "source": "assets/index-*.css custom property --gray-23, resolved with getComputedStyle(:root) on / at 1440 px, colorScheme light"
+   }
+  },
+  "gray-24": {
+   "$type": "color",
+   "$value": "#1F1F1F",
+   "$extensions": {
+    "source": "assets/index-*.css custom property --gray-24, resolved with getComputedStyle(:root) on / at 1440 px, colorScheme light"
+   }
+  },
+  "gray-25": {
+   "$type": "color",
+   "$value": "#212121",
+   "$extensions": {
+    "source": "assets/index-*.css custom property --gray-25, resolved with getComputedStyle(:root) on / at 1440 px, colorScheme light"
+   }
+  },
+  "gray-26": {
+   "$type": "color",
+   "$value": "#232324",
+   "$extensions": {
+    "source": "assets/index-*.css custom property --gray-26, resolved with getComputedStyle(:root) on / at 1440 px, colorScheme light"
+   }
+  },
+  "gray-27": {
+   "$type": "color",
+   "$value": "#262626",
+   "$extensions": {
+    "source": "assets/index-*.css custom property --gray-27, resolved with getComputedStyle(:root) on / at 1440 px, colorScheme light"
+   }
+  },
+  "gray-28": {
+   "$type": "color",
+   "$value": "#282828",
+   "$extensions": {
+    "source": "assets/index-*.css custom property --gray-28, resolved with getComputedStyle(:root) on / at 1440 px, colorScheme light"
+   }
+  },
+  "gray-29": {
+   "$type": "color",
+   "$value": "#2C2C2D",
+   "$extensions": {
+    "source": "assets/index-*.css custom property --gray-29, resolved with getComputedStyle(:root) on / at 1440 px, colorScheme light"
+   }
+  },
+  "gray-30": {
+   "$type": "color",
+   "$value": "#2E2E2E",
+   "$extensions": {
+    "source": "assets/index-*.css custom property --gray-30, resolved with getComputedStyle(:root) on / at 1440 px, colorScheme light"
+   }
+  },
+  "gray-31": {
+   "$type": "color",
+   "$value": "#313131",
+   "$extensions": {
+    "source": "assets/index-*.css custom property --gray-31, resolved with getComputedStyle(:root) on / at 1440 px, colorScheme light"
+   }
+  },
+  "gray-32": {
+   "$type": "color",
+   "$value": "#333333",
+   "$extensions": {
+    "source": "assets/index-*.css custom property --gray-32, resolved with getComputedStyle(:root) on / at 1440 px, colorScheme light"
+   }
+  },
+  "gray-33": {
+   "$type": "color",
+   "$value": "#363636",
+   "$extensions": {
+    "source": "assets/index-*.css custom property --gray-33, resolved with getComputedStyle(:root) on / at 1440 px, colorScheme light"
+   }
+  },
+  "gray-34": {
+   "$type": "color",
+   "$value": "#39393A",
+   "$extensions": {
+    "source": "assets/index-*.css custom property --gray-34, resolved with getComputedStyle(:root) on / at 1440 px, colorScheme light"
+   }
+  },
+  "gray-38": {
+   "$type": "color",
+   "$value": "#424243",
+   "$extensions": {
+    "source": "assets/index-*.css custom property --gray-38, resolved with getComputedStyle(:root) on / at 1440 px, colorScheme light"
+   }
+  },
+  "gray-46": {
+   "$type": "color",
+   "$value": "#595959",
+   "$extensions": {
+    "source": "assets/index-*.css custom property --gray-46, resolved with getComputedStyle(:root) on / at 1440 px, colorScheme light"
+   }
+  },
+  "gray-60": {
+   "$type": "color",
+   "$value": "#808080",
+   "$extensions": {
+    "source": "assets/index-*.css custom property --gray-60, resolved with getComputedStyle(:root) on / at 1440 px, colorScheme light"
+   }
+  },
+  "gray-69": {
+   "$type": "color",
+   "$value": "#969C9D",
+   "$extensions": {
+    "source": "assets/index-*.css custom property --gray-69, resolved with getComputedStyle(:root) on / at 1440 px, colorScheme light"
+   }
+  },
+  "gray-73": {
+   "$type": "color",
+   "$value": "#A6A6A6",
+   "$extensions": {
+    "source": "assets/index-*.css custom property --gray-73, resolved with getComputedStyle(:root) on / at 1440 px, colorScheme light"
+   }
+  },
+  "gray-78": {
+   "$type": "color",
+   "$value": "#B8B8B8",
+   "$extensions": {
+    "source": "assets/index-*.css custom property --gray-78, resolved with getComputedStyle(:root) on / at 1440 px, colorScheme light"
+   }
+  },
+  "gray-84": {
+   "$type": "color",
+   "$value": "#C9CCCF",
+   "$extensions": {
+    "source": "assets/index-*.css custom property --gray-84, resolved with getComputedStyle(:root) on / at 1440 px, colorScheme light"
+   }
+  },
+  "gray-89": {
+   "$type": "color",
+   "$value": "#DBDBDB",
+   "$extensions": {
+    "source": "assets/index-*.css custom property --gray-89, resolved with getComputedStyle(:root) on / at 1440 px, colorScheme light"
+   }
+  },
+  "gray-92": {
+   "$type": "color",
+   "$value": "#E5E5E5",
+   "$extensions": {
+    "source": "assets/index-*.css custom property --gray-92, resolved with getComputedStyle(:root) on / at 1440 px, colorScheme light"
+   }
+  },
+  "gray-95": {
+   "$type": "color",
+   "$value": "#EDEDED",
+   "$extensions": {
+    "source": "assets/index-*.css custom property --gray-95, resolved with getComputedStyle(:root) on / at 1440 px, colorScheme light"
+   }
+  },
+  "gray-96": {
+   "$type": "color",
+   "$value": "#F2F2F2",
+   "$extensions": {
+    "source": "assets/index-*.css custom property --gray-96, resolved with getComputedStyle(:root) on / at 1440 px, colorScheme light"
+   }
+  },
+  "gray-97": {
+   "$type": "color",
+   "$value": "#F5F5F5",
+   "$extensions": {
+    "source": "assets/index-*.css custom property --gray-97, resolved with getComputedStyle(:root) on / at 1440 px, colorScheme light"
+   }
+  },
+  "gray-99": {
+   "$type": "color",
+   "$value": "#FAFAFA",
+   "$extensions": {
+    "source": "assets/index-*.css custom property --gray-99, resolved with getComputedStyle(:root) on / at 1440 px, colorScheme light"
+   }
+  }
+ },
+ "layout": {
+  "max-width-three-columns": {
+   "$type": "dimension",
+   "$value": "1280px",
+   "$extensions": {
+    "source": "assets/index-*.css custom property --layout-max-width-three-columns, resolved with getComputedStyle(:root) on / at 1440 px, colorScheme light"
+   }
+  },
+  "left-aside-width": {
+   "$type": "dimension",
+   "$value": "220px",
+   "$extensions": {
+    "source": "assets/index-*.css custom property --layout-left-aside-width, resolved with getComputedStyle(:root) on / at 1440 px, colorScheme light"
+   }
+  },
+  "max-content-width": {
+   "$type": "dimension",
+   "$value": "640px",
+   "$extensions": {
+    "source": "assets/index-*.css custom property --layout-max-content-width, resolved with getComputedStyle(:root) on / at 1440 px, colorScheme light"
+   }
+  },
+  "right-aside-width": {
+   "$type": "dimension",
+   "$value": "320px",
+   "$extensions": {
+    "source": "assets/index-*.css custom property --layout-right-aside-width, resolved with getComputedStyle(:root) on / at 1440 px, colorScheme light"
+   }
+  },
+  "left-aside-offset": {
+   "$type": "dimension",
+   "$value": "10px",
+   "$extensions": {
+    "source": "assets/index-*.css custom property --layout-left-aside-offset, resolved with getComputedStyle(:root) on / at 1440 px, colorScheme light"
+   }
+  },
+  "right-aside-offset": {
+   "$type": "dimension",
+   "$value": "20px",
+   "$extensions": {
+    "source": "assets/index-*.css custom property --layout-right-aside-offset, resolved with getComputedStyle(:root) on / at 1440 px, colorScheme light"
+   }
+  },
+  "header-height-default": {
+   "$type": "dimension",
+   "$value": "60px",
+   "$extensions": {
+    "source": "assets/index-*.css custom property --layout-header-height-default, resolved with getComputedStyle(:root) on / at 1440 px, colorScheme light"
+   }
+  },
+  "header-height-large": {
+   "$type": "dimension",
+   "$value": "102px",
+   "$extensions": {
+    "source": "assets/index-*.css custom property --layout-header-height-large, resolved with getComputedStyle(:root) on / at 1440 px, colorScheme light"
+   }
+  },
+  "tabbar-height": {
+   "$type": "dimension",
+   "$value": "0px",
+   "$extensions": {
+    "source": "assets/index-*.css custom property --layout-tabbar-height, resolved with getComputedStyle(:root) on / at 1440 px, colorScheme light"
+   }
+  },
+  "content-offset-x": {
+   "$type": "dimension",
+   "$value": "20px",
+   "$extensions": {
+    "source": "assets/index-*.css custom property --layout-content-offset-x, resolved with getComputedStyle(:root) on / at 1440 px, colorScheme light"
+   }
+  },
+  "island-gap-y": {
+   "$type": "dimension",
+   "$value": "8px",
+   "$extensions": {
+    "source": "assets/index-*.css custom property --layout-island-gap-y, resolved with getComputedStyle(:root) on / at 1440 px, colorScheme light"
+   }
+  },
+  "content-gap-default": {
+   "$type": "dimension",
+   "$value": "12px",
+   "$extensions": {
+    "source": "assets/index-*.css custom property --layout-content-gap-default, resolved with getComputedStyle(:root) on / at 1440 px, colorScheme light"
+   }
+  },
+  "content-gap-media": {
+   "$type": "dimension",
+   "$value": "20px",
+   "$extensions": {
+    "source": "assets/index-*.css custom property --layout-content-gap-media, resolved with getComputedStyle(:root) on / at 1440 px, colorScheme light"
+   }
+  },
+  "content-gap-header": {
+   "$type": "dimension",
+   "$value": "20px",
+   "$extensions": {
+    "source": "assets/index-*.css custom property --layout-content-gap-header, resolved with getComputedStyle(:root) on / at 1440 px, colorScheme light"
+   }
+  },
+  "modal-view-width": {
+   "$type": "dimension",
+   "$value": "520px",
+   "$extensions": {
+    "source": "assets/index-*.css custom property --layout-modal-view-width, resolved with getComputedStyle(:root) on / at 1440 px, colorScheme light"
+   }
+  },
+  "settings-input-max-width": {
+   "$type": "dimension",
+   "$value": "390px",
+   "$extensions": {
+    "source": "assets/index-*.css custom property --layout-settings-input-max-width, resolved with getComputedStyle(:root) on / at 1440 px, colorScheme light"
+   }
+  },
+  "border-radius": {
+   "$type": "dimension",
+   "$value": "24px",
+   "$extensions": {
+    "source": "assets/index-*.css custom property --layout-border-radius, resolved with getComputedStyle(:root) on / at 1440 px, colorScheme light"
+   }
+  }
+ },
+ "z-index": {
+  "alerts": {
+   "$type": "number",
+   "$value": "calc(10 + 2)",
+   "$extensions": {
+    "source": "assets/index-*.css custom property --layout-z-alerts, resolved with getComputedStyle(:root) on / at 1440 px, colorScheme light"
+   }
+  },
+  "floating-player": {
+   "$type": "number",
+   "$value": "calc(calc(1 + 2) - 1)",
+   "$extensions": {
+    "source": "assets/index-*.css custom property --layout-z-floating-player, resolved with getComputedStyle(:root) on / at 1440 px, colorScheme light"
+   }
+  },
+  "feed": {
+   "$type": "number",
+   "$value": "1",
+   "$extensions": {
+    "source": "assets/index-*.css custom property --layout-z-index-feed, resolved with getComputedStyle(:root) on / at 1440 px, colorScheme light"
+   }
+  },
+  "feed-sorting": {
+   "$type": "number",
+   "$value": "calc(1 + 1)",
+   "$extensions": {
+    "source": "assets/index-*.css custom property --layout-z-index-feed-sorting, resolved with getComputedStyle(:root) on / at 1440 px, colorScheme light"
+   }
+  },
+  "floating-updates": {
+   "$type": "number",
+   "$value": "calc(1 + 2)",
+   "$extensions": {
+    "source": "assets/index-*.css custom property --layout-z-index-floating-updates, resolved with getComputedStyle(:root) on / at 1440 px, colorScheme light"
+   }
+  },
+  "header": {
+   "$type": "number",
+   "$value": "10",
+   "$extensions": {
+    "source": "assets/index-*.css custom property --layout-z-index-header, resolved with getComputedStyle(:root) on / at 1440 px, colorScheme light"
+   }
+  },
+  "navbar": {
+   "$type": "number",
+   "$value": "2",
+   "$extensions": {
+    "source": "assets/index-*.css custom property --layout-z-index-navbar, resolved with getComputedStyle(:root) on / at 1440 px, colorScheme light"
+   }
+  },
+  "modal-overlay": {
+   "$type": "number",
+   "$value": "calc(10 + 1)",
+   "$extensions": {
+    "source": "assets/index-*.css custom property --layout-z-modal-overlay, resolved with getComputedStyle(:root) on / at 1440 px, colorScheme light"
+   }
+  }
+ },
+ "shadow": {
+  "button-secondary": {
+   "$type": "shadow",
+   "$value": [
+    {
+     "color": "rgba(0, 0, 0, .04)",
+     "offsetX": "0px",
+     "offsetY": "0px",
+     "blur": "2px",
+     "spread": "0px"
+    },
+    {
+     "color": "rgba(0, 0, 0, .1)",
+     "offsetX": "0px",
+     "offsetY": "1px",
+     "blur": "2px",
+     "spread": "0px"
+    },
+    {
+     "color": "rgba(0, 0, 0, .06)",
+     "offsetX": "0px",
+     "offsetY": "-1px",
+     "blur": "0px",
+     "spread": "0px",
+     "inset": true
+    }
+   ],
+   "$extensions": {
+    "source": "assets/index-*.css custom property --theme-shadow-button-secondary, resolved with getComputedStyle(:root) on / at 1440 px, colorScheme light",
+    "css": {
+     "light": "0 0 2px rgba(0, 0, 0, .04), 0 1px 2px rgba(0, 0, 0, .1), inset 0 -1px 0 rgba(0, 0, 0, .06)",
+     "dark": "inset 0 0 0 1px rgba(255, 255, 255, .02), 0 1px 3px rgba(0, 0, 0, .14)"
+    },
+    "modes": {
+     "light": [
+      {
+       "color": "rgba(0, 0, 0, .04)",
+       "offsetX": "0px",
+       "offsetY": "0px",
+       "blur": "2px",
+       "spread": "0px"
+      },
+      {
+       "color": "rgba(0, 0, 0, .1)",
+       "offsetX": "0px",
+       "offsetY": "1px",
+       "blur": "2px",
+       "spread": "0px"
+      },
+      {
+       "color": "rgba(0, 0, 0, .06)",
+       "offsetX": "0px",
+       "offsetY": "-1px",
+       "blur": "0px",
+       "spread": "0px",
+       "inset": true
+      }
+     ],
+     "dark": [
+      {
+       "color": "rgba(255, 255, 255, .02)",
+       "offsetX": "0px",
+       "offsetY": "0px",
+       "blur": "0px",
+       "spread": "1px",
+       "inset": true
+      },
+      {
+       "color": "rgba(0, 0, 0, .14)",
+       "offsetX": "0px",
+       "offsetY": "1px",
+       "blur": "3px",
+       "spread": "0px"
+      }
+     ]
+    }
+   }
+  },
+  "button-secondary-hover": {
+   "$type": "shadow",
+   "$value": [
+    {
+     "color": "rgba(0, 0, 0, .09)",
+     "offsetX": "0px",
+     "offsetY": "2px",
+     "blur": "4px",
+     "spread": "0px"
+    },
+    {
+     "color": "rgba(0, 0, 0, .06)",
+     "offsetX": "0px",
+     "offsetY": "-1px",
+     "blur": "0px",
+     "spread": "0px",
+     "inset": true
+    }
+   ],
+   "$extensions": {
+    "source": "assets/index-*.css custom property --theme-shadow-button-secondary-hover, resolved with getComputedStyle(:root) on / at 1440 px, colorScheme light",
+    "css": {
+     "light": "0 2px 4px rgba(0, 0, 0, .09), inset 0 -1px 0 rgba(0, 0, 0, .06)",
+     "dark": "inset 0 0 0 1px rgba(255, 255, 255, .05), 0 1px 4px rgba(0, 0, 0, .22)"
+    },
+    "modes": {
+     "light": [
+      {
+       "color": "rgba(0, 0, 0, .09)",
+       "offsetX": "0px",
+       "offsetY": "2px",
+       "blur": "4px",
+       "spread": "0px"
+      },
+      {
+       "color": "rgba(0, 0, 0, .06)",
+       "offsetX": "0px",
+       "offsetY": "-1px",
+       "blur": "0px",
+       "spread": "0px",
+       "inset": true
+      }
+     ],
+     "dark": [
+      {
+       "color": "rgba(255, 255, 255, .05)",
+       "offsetX": "0px",
+       "offsetY": "0px",
+       "blur": "0px",
+       "spread": "1px",
+       "inset": true
+      },
+      {
+       "color": "rgba(0, 0, 0, .22)",
+       "offsetX": "0px",
+       "offsetY": "1px",
+       "blur": "4px",
+       "spread": "0px"
+      }
+     ]
+    }
+   }
+  },
+  "button-secondary-pressed": {
+   "$type": "shadow",
+   "$value": [
+    {
+     "color": "rgba(0, 0, 0, .05)",
+     "offsetX": "0px",
+     "offsetY": "0px",
+     "blur": "2px",
+     "spread": "0px"
+    },
+    {
+     "color": "rgba(0, 0, 0, .06)",
+     "offsetX": "0px",
+     "offsetY": "-1px",
+     "blur": "0px",
+     "spread": "0px",
+     "inset": true
+    }
+   ],
+   "$extensions": {
+    "source": "assets/index-*.css custom property --theme-shadow-button-secondary-pressed, resolved with getComputedStyle(:root) on / at 1440 px, colorScheme light",
+    "css": {
+     "light": "0 0 2px rgba(0, 0, 0, .05), inset 0 -1px 0 rgba(0, 0, 0, .06)",
+     "dark": "inset 0 0 0 1px rgba(255, 255, 255, .1), 0 1px 4px rgba(0, 0, 0, .29)"
+    },
+    "modes": {
+     "light": [
+      {
+       "color": "rgba(0, 0, 0, .05)",
+       "offsetX": "0px",
+       "offsetY": "0px",
+       "blur": "2px",
+       "spread": "0px"
+      },
+      {
+       "color": "rgba(0, 0, 0, .06)",
+       "offsetX": "0px",
+       "offsetY": "-1px",
+       "blur": "0px",
+       "spread": "0px",
+       "inset": true
+      }
+     ],
+     "dark": [
+      {
+       "color": "rgba(255, 255, 255, .1)",
+       "offsetX": "0px",
+       "offsetY": "0px",
+       "blur": "0px",
+       "spread": "1px",
+       "inset": true
+      },
+      {
+       "color": "rgba(0, 0, 0, .29)",
+       "offsetX": "0px",
+       "offsetY": "1px",
+       "blur": "4px",
+       "spread": "0px"
+      }
+     ]
+    }
+   }
+  },
+  "floating": {
+   "$type": "shadow",
+   "$value": [
+    {
+     "color": "rgba(0, 0, 0, .08)",
+     "offsetX": "0px",
+     "offsetY": "4px",
+     "blur": "20px",
+     "spread": "0px"
+    },
+    {
+     "color": "rgba(0, 0, 0, .16)",
+     "offsetX": "0px",
+     "offsetY": "0px",
+     "blur": "1px",
+     "spread": "0px"
+    }
+   ],
+   "$extensions": {
+    "source": "assets/index-*.css custom property --theme-shadow-floating, resolved with getComputedStyle(:root) on / at 1440 px, colorScheme light",
+    "css": {
+     "light": "0 4px 20px rgba(0, 0, 0, .08), 0 0 1px rgba(0, 0, 0, .16)",
+     "dark": "0 4px 20px rgba(103, 103, 103, .32), 0 0 0 1px #363636"
+    },
+    "modes": {
+     "light": [
+      {
+       "color": "rgba(0, 0, 0, .08)",
+       "offsetX": "0px",
+       "offsetY": "4px",
+       "blur": "20px",
+       "spread": "0px"
+      },
+      {
+       "color": "rgba(0, 0, 0, .16)",
+       "offsetX": "0px",
+       "offsetY": "0px",
+       "blur": "1px",
+       "spread": "0px"
+      }
+     ],
+     "dark": [
+      {
+       "color": "rgba(103, 103, 103, .32)",
+       "offsetX": "0px",
+       "offsetY": "4px",
+       "blur": "20px",
+       "spread": "0px"
+      },
+      {
+       "color": "#363636",
+       "offsetX": "0px",
+       "offsetY": "0px",
+       "blur": "0px",
+       "spread": "1px"
+      }
+     ]
+    }
+   },
+   "$description": "Popovers, floating surfaces."
+  },
+  "field-focus": {
+   "$type": "shadow",
+   "$value": [
+    {
+     "color": "#E6EFFD",
+     "offsetX": "0px",
+     "offsetY": "0px",
+     "blur": "0px",
+     "spread": "3px"
+    }
+   ],
+   "$extensions": {
+    "source": "assets/index-*.css custom property --theme-shadow-field, resolved with getComputedStyle(:root) on / at 1440 px, colorScheme light",
+    "css": {
+     "light": "0 0 0 3px #E6EFFD",
+     "dark": "0 0 0 3px #E6EFFD"
+    },
+    "modes": {
+     "light": [
+      {
+       "color": "#E6EFFD",
+       "offsetX": "0px",
+       "offsetY": "0px",
+       "blur": "0px",
+       "spread": "3px"
+      }
+     ],
+     "dark": [
+      {
+       "color": "#E6EFFD",
+       "offsetX": "0px",
+       "offsetY": "0px",
+       "blur": "0px",
+       "spread": "3px"
+      }
+     ]
+    }
+   },
+   "$description": "3 px accent-subtlest ring around a focused field."
+  }
+ }
+}

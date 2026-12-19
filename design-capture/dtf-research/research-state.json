@@ -1,0 +1,2553 @@
+{
+ "updated": "2026-12-19T18:23:49.338Z",
+ "legend": "status: todo | done | blocked (blocked needs a note with the reason)",
+ "pages": [
+  {
+   "id": "page:home-popular:1920:light",
+   "page": "home-popular",
+   "viewport": 1920,
+   "theme": "light",
+   "status": "done",
+   "note": "HTTP 200; full page 1920x8000 of 18419"
+  },
+  {
+   "id": "page:home-popular:1920:dark",
+   "page": "home-popular",
+   "viewport": 1920,
+   "theme": "dark",
+   "status": "done",
+   "note": "HTTP 200; full page 1920x8000 of 18429"
+  },
+  {
+   "id": "page:home-popular:1440:light",
+   "page": "home-popular",
+   "viewport": 1440,
+   "theme": "light",
+   "status": "done",
+   "note": "HTTP 200; full page 1440x8000 of 9683"
+  },
+  {
+   "id": "page:home-popular:1440:dark",
+   "page": "home-popular",
+   "viewport": 1440,
+   "theme": "dark",
+   "status": "done",
+   "note": "HTTP 200; full page 1440x8000 of 18429"
+  },
+  {
+   "id": "page:home-popular:1280:light",
+   "page": "home-popular",
+   "viewport": 1280,
+   "theme": "light",
+   "status": "done",
+   "note": "HTTP 200; full page 1280x8000 of 18429"
+  },
+  {
+   "id": "page:home-popular:1280:dark",
+   "page": "home-popular",
+   "viewport": 1280,
+   "theme": "dark",
+   "status": "done",
+   "note": "HTTP 200; full page 1280x8000 of 18482"
+  },
+  {
+   "id": "page:home-popular:1024:light",
+   "page": "home-popular",
+   "viewport": 1024,
+   "theme": "light",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "page:home-popular:1024:dark",
+   "page": "home-popular",
+   "viewport": 1024,
+   "theme": "dark",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "page:home-popular:768:light",
+   "page": "home-popular",
+   "viewport": 768,
+   "theme": "light",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "page:home-popular:768:dark",
+   "page": "home-popular",
+   "viewport": 768,
+   "theme": "dark",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "page:home-popular:390:light",
+   "page": "home-popular",
+   "viewport": 390,
+   "theme": "light",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "page:home-popular:390:dark",
+   "page": "home-popular",
+   "viewport": 390,
+   "theme": "dark",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "page:home-popular:360:light",
+   "page": "home-popular",
+   "viewport": 360,
+   "theme": "light",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "page:home-popular:360:dark",
+   "page": "home-popular",
+   "viewport": 360,
+   "theme": "dark",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "page:new:1920:light",
+   "page": "new",
+   "viewport": 1920,
+   "theme": "light",
+   "status": "done",
+   "note": "HTTP 200; full page 1920x8000 of 15656"
+  },
+  {
+   "id": "page:new:1920:dark",
+   "page": "new",
+   "viewport": 1920,
+   "theme": "dark",
+   "status": "done",
+   "note": "HTTP 200; full page 1920x8000 of 15252"
+  },
+  {
+   "id": "page:new:1440:light",
+   "page": "new",
+   "viewport": 1440,
+   "theme": "light",
+   "status": "done",
+   "note": "HTTP 200; full page 1440x8000 of 15381"
+  },
+  {
+   "id": "page:new:1440:dark",
+   "page": "new",
+   "viewport": 1440,
+   "theme": "dark",
+   "status": "done",
+   "note": "HTTP 200; full page 1440x8000 of 15435"
+  },
+  {
+   "id": "page:new:1280:light",
+   "page": "new",
+   "viewport": 1280,
+   "theme": "light",
+   "status": "done",
+   "note": "HTTP 200; full page 1280x8000 of 15435"
+  },
+  {
+   "id": "page:new:1280:dark",
+   "page": "new",
+   "viewport": 1280,
+   "theme": "dark",
+   "status": "done",
+   "note": "HTTP 200; full page 1280x8000 of 15442"
+  },
+  {
+   "id": "page:new:1024:light",
+   "page": "new",
+   "viewport": 1024,
+   "theme": "light",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "page:new:1024:dark",
+   "page": "new",
+   "viewport": 1024,
+   "theme": "dark",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "page:new:768:light",
+   "page": "new",
+   "viewport": 768,
+   "theme": "light",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "page:new:768:dark",
+   "page": "new",
+   "viewport": 768,
+   "theme": "dark",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "page:new:390:light",
+   "page": "new",
+   "viewport": 390,
+   "theme": "light",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "page:new:390:dark",
+   "page": "new",
+   "viewport": 390,
+   "theme": "dark",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "page:new:360:light",
+   "page": "new",
+   "viewport": 360,
+   "theme": "light",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "page:new:360:dark",
+   "page": "new",
+   "viewport": 360,
+   "theme": "dark",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "page:longread:1920:light",
+   "page": "longread",
+   "viewport": 1920,
+   "theme": "light",
+   "status": "done",
+   "note": "HTTP 200; full page 1920x8000 of 57321"
+  },
+  {
+   "id": "page:longread:1920:dark",
+   "page": "longread",
+   "viewport": 1920,
+   "theme": "dark",
+   "status": "done",
+   "note": "HTTP 200; full page 1920x8000 of 57321"
+  },
+  {
+   "id": "page:longread:1440:light",
+   "page": "longread",
+   "viewport": 1440,
+   "theme": "light",
+   "status": "done",
+   "note": "HTTP 200; full page 1440x8000 of 57321"
+  },
+  {
+   "id": "page:longread:1440:dark",
+   "page": "longread",
+   "viewport": 1440,
+   "theme": "dark",
+   "status": "done",
+   "note": "HTTP 200; full page 1440x8000 of 57321"
+  },
+  {
+   "id": "page:longread:1280:light",
+   "page": "longread",
+   "viewport": 1280,
+   "theme": "light",
+   "status": "done",
+   "note": "HTTP 200; full page 1280x8000 of 56783"
+  },
+  {
+   "id": "page:longread:1280:dark",
+   "page": "longread",
+   "viewport": 1280,
+   "theme": "dark",
+   "status": "done",
+   "note": "HTTP 200; full page 1280x8000 of 58012"
+  },
+  {
+   "id": "page:longread:1024:light",
+   "page": "longread",
+   "viewport": 1024,
+   "theme": "light",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "page:longread:1024:dark",
+   "page": "longread",
+   "viewport": 1024,
+   "theme": "dark",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "page:longread:768:light",
+   "page": "longread",
+   "viewport": 768,
+   "theme": "light",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "page:longread:768:dark",
+   "page": "longread",
+   "viewport": 768,
+   "theme": "dark",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "page:longread:390:light",
+   "page": "longread",
+   "viewport": 390,
+   "theme": "light",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "page:longread:390:dark",
+   "page": "longread",
+   "viewport": 390,
+   "theme": "dark",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "page:longread:360:light",
+   "page": "longread",
+   "viewport": 360,
+   "theme": "light",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "page:longread:360:dark",
+   "page": "longread",
+   "viewport": 360,
+   "theme": "dark",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "page:news:1920:light",
+   "page": "news",
+   "viewport": 1920,
+   "theme": "light",
+   "status": "done",
+   "note": "HTTP 200; full page 1920x8000 of 13464"
+  },
+  {
+   "id": "page:news:1920:dark",
+   "page": "news",
+   "viewport": 1920,
+   "theme": "dark",
+   "status": "done",
+   "note": "HTTP 200; full page 1920x8000 of 13466"
+  },
+  {
+   "id": "page:news:1440:light",
+   "page": "news",
+   "viewport": 1440,
+   "theme": "light",
+   "status": "done",
+   "note": "HTTP 200; full page 1440x8000 of 13466"
+  },
+  {
+   "id": "page:news:1440:dark",
+   "page": "news",
+   "viewport": 1440,
+   "theme": "dark",
+   "status": "done",
+   "note": "HTTP 200; full page 1440x8000 of 13466"
+  },
+  {
+   "id": "page:news:1280:light",
+   "page": "news",
+   "viewport": 1280,
+   "theme": "light",
+   "status": "done",
+   "note": "HTTP 200; full page 1280x8000 of 13466"
+  },
+  {
+   "id": "page:news:1280:dark",
+   "page": "news",
+   "viewport": 1280,
+   "theme": "dark",
+   "status": "done",
+   "note": "HTTP 200; full page 1280x8000 of 13466"
+  },
+  {
+   "id": "page:news:1024:light",
+   "page": "news",
+   "viewport": 1024,
+   "theme": "light",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "page:news:1024:dark",
+   "page": "news",
+   "viewport": 1024,
+   "theme": "dark",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "page:news:768:light",
+   "page": "news",
+   "viewport": 768,
+   "theme": "light",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "page:news:768:dark",
+   "page": "news",
+   "viewport": 768,
+   "theme": "dark",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "page:news:390:light",
+   "page": "news",
+   "viewport": 390,
+   "theme": "light",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "page:news:390:dark",
+   "page": "news",
+   "viewport": 390,
+   "theme": "dark",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "page:news:360:light",
+   "page": "news",
+   "viewport": 360,
+   "theme": "light",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "page:news:360:dark",
+   "page": "news",
+   "viewport": 360,
+   "theme": "dark",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "page:comments-expanded:1920:light",
+   "page": "comments-expanded",
+   "viewport": 1920,
+   "theme": "light",
+   "status": "done",
+   "note": "HTTP 200; full page 1920x8000 from y=12366 of 27952; expanders left 0"
+  },
+  {
+   "id": "page:comments-expanded:1920:dark",
+   "page": "comments-expanded",
+   "viewport": 1920,
+   "theme": "dark",
+   "status": "done",
+   "note": "HTTP 200; full page 1920x8000 from y=12366 of 27952; expanders left 0"
+  },
+  {
+   "id": "page:comments-expanded:1440:light",
+   "page": "comments-expanded",
+   "viewport": 1440,
+   "theme": "light",
+   "status": "done",
+   "note": "HTTP 200; full page 1440x8000 from y=12366 of 27952; expanders left 0"
+  },
+  {
+   "id": "page:comments-expanded:1440:dark",
+   "page": "comments-expanded",
+   "viewport": 1440,
+   "theme": "dark",
+   "status": "done",
+   "note": "HTTP 200; full page 1440x8000 from y=12366 of 27952; expanders left 0"
+  },
+  {
+   "id": "page:comments-expanded:1280:light",
+   "page": "comments-expanded",
+   "viewport": 1280,
+   "theme": "light",
+   "status": "done",
+   "note": "HTTP 200; full page 1280x8000 from y=12366 of 27952; expanders left 0"
+  },
+  {
+   "id": "page:comments-expanded:1280:dark",
+   "page": "comments-expanded",
+   "viewport": 1280,
+   "theme": "dark",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "page:comments-expanded:1024:light",
+   "page": "comments-expanded",
+   "viewport": 1024,
+   "theme": "light",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "page:comments-expanded:1024:dark",
+   "page": "comments-expanded",
+   "viewport": 1024,
+   "theme": "dark",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "page:comments-expanded:768:light",
+   "page": "comments-expanded",
+   "viewport": 768,
+   "theme": "light",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "page:comments-expanded:768:dark",
+   "page": "comments-expanded",
+   "viewport": 768,
+   "theme": "dark",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "page:comments-expanded:390:light",
+   "page": "comments-expanded",
+   "viewport": 390,
+   "theme": "light",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "page:comments-expanded:390:dark",
+   "page": "comments-expanded",
+   "viewport": 390,
+   "theme": "dark",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "page:comments-expanded:360:light",
+   "page": "comments-expanded",
+   "viewport": 360,
+   "theme": "light",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "page:comments-expanded:360:dark",
+   "page": "comments-expanded",
+   "viewport": 360,
+   "theme": "dark",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "page:topic-games:1920:light",
+   "page": "topic-games",
+   "viewport": 1920,
+   "theme": "light",
+   "status": "done",
+   "note": "HTTP 200; full page 1920x8000 of 18239"
+  },
+  {
+   "id": "page:topic-games:1920:dark",
+   "page": "topic-games",
+   "viewport": 1920,
+   "theme": "dark",
+   "status": "done",
+   "note": "HTTP 200; full page 1920x8000 of 18239"
+  },
+  {
+   "id": "page:topic-games:1440:light",
+   "page": "topic-games",
+   "viewport": 1440,
+   "theme": "light",
+   "status": "done",
+   "note": "HTTP 200; full page 1440x8000 of 18239"
+  },
+  {
+   "id": "page:topic-games:1440:dark",
+   "page": "topic-games",
+   "viewport": 1440,
+   "theme": "dark",
+   "status": "done",
+   "note": "HTTP 200; full page 1440x8000 of 18239"
+  },
+  {
+   "id": "page:topic-games:1280:light",
+   "page": "topic-games",
+   "viewport": 1280,
+   "theme": "light",
+   "status": "done",
+   "note": "HTTP 200; full page 1280x8000 of 18239"
+  },
+  {
+   "id": "page:topic-games:1280:dark",
+   "page": "topic-games",
+   "viewport": 1280,
+   "theme": "dark",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "page:topic-games:1024:light",
+   "page": "topic-games",
+   "viewport": 1024,
+   "theme": "light",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "page:topic-games:1024:dark",
+   "page": "topic-games",
+   "viewport": 1024,
+   "theme": "dark",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "page:topic-games:768:light",
+   "page": "topic-games",
+   "viewport": 768,
+   "theme": "light",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "page:topic-games:768:dark",
+   "page": "topic-games",
+   "viewport": 768,
+   "theme": "dark",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "page:topic-games:390:light",
+   "page": "topic-games",
+   "viewport": 390,
+   "theme": "light",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "page:topic-games:390:dark",
+   "page": "topic-games",
+   "viewport": 390,
+   "theme": "dark",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "page:topic-games:360:light",
+   "page": "topic-games",
+   "viewport": 360,
+   "theme": "light",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "page:topic-games:360:dark",
+   "page": "topic-games",
+   "viewport": 360,
+   "theme": "dark",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "page:profile:1920:light",
+   "page": "profile",
+   "viewport": 1920,
+   "theme": "light",
+   "status": "done",
+   "note": "HTTP 200; full page 1920x8000 of 16892"
+  },
+  {
+   "id": "page:profile:1920:dark",
+   "page": "profile",
+   "viewport": 1920,
+   "theme": "dark",
+   "status": "done",
+   "note": "HTTP 200; full page 1920x8000 of 16892"
+  },
+  {
+   "id": "page:profile:1440:light",
+   "page": "profile",
+   "viewport": 1440,
+   "theme": "light",
+   "status": "done",
+   "note": "HTTP 200; full page 1440x8000 of 16892"
+  },
+  {
+   "id": "page:profile:1440:dark",
+   "page": "profile",
+   "viewport": 1440,
+   "theme": "dark",
+   "status": "done",
+   "note": "HTTP 200; full page 1440x8000 of 16892"
+  },
+  {
+   "id": "page:profile:1280:light",
+   "page": "profile",
+   "viewport": 1280,
+   "theme": "light",
+   "status": "done",
+   "note": "HTTP 200; full page 1280x8000 of 16892"
+  },
+  {
+   "id": "page:profile:1280:dark",
+   "page": "profile",
+   "viewport": 1280,
+   "theme": "dark",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "page:profile:1024:light",
+   "page": "profile",
+   "viewport": 1024,
+   "theme": "light",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "page:profile:1024:dark",
+   "page": "profile",
+   "viewport": 1024,
+   "theme": "dark",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "page:profile:768:light",
+   "page": "profile",
+   "viewport": 768,
+   "theme": "light",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "page:profile:768:dark",
+   "page": "profile",
+   "viewport": 768,
+   "theme": "dark",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "page:profile:390:light",
+   "page": "profile",
+   "viewport": 390,
+   "theme": "light",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "page:profile:390:dark",
+   "page": "profile",
+   "viewport": 390,
+   "theme": "dark",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "page:profile:360:light",
+   "page": "profile",
+   "viewport": 360,
+   "theme": "light",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "page:profile:360:dark",
+   "page": "profile",
+   "viewport": 360,
+   "theme": "dark",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "page:discovery:1920:light",
+   "page": "discovery",
+   "viewport": 1920,
+   "theme": "light",
+   "status": "done",
+   "note": "HTTP 200; full page 1920x8000 of 10240"
+  },
+  {
+   "id": "page:discovery:1920:dark",
+   "page": "discovery",
+   "viewport": 1920,
+   "theme": "dark",
+   "status": "done",
+   "note": "HTTP 200; full page 1920x8000 of 10240"
+  },
+  {
+   "id": "page:discovery:1440:light",
+   "page": "discovery",
+   "viewport": 1440,
+   "theme": "light",
+   "status": "done",
+   "note": "HTTP 200; full page 1440x8000 of 10240"
+  },
+  {
+   "id": "page:discovery:1440:dark",
+   "page": "discovery",
+   "viewport": 1440,
+   "theme": "dark",
+   "status": "done",
+   "note": "HTTP 200; full page 1440x8000 of 10240"
+  },
+  {
+   "id": "page:discovery:1280:light",
+   "page": "discovery",
+   "viewport": 1280,
+   "theme": "light",
+   "status": "done",
+   "note": "HTTP 200; full page 1280x8000 of 10240"
+  },
+  {
+   "id": "page:discovery:1280:dark",
+   "page": "discovery",
+   "viewport": 1280,
+   "theme": "dark",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "page:discovery:1024:light",
+   "page": "discovery",
+   "viewport": 1024,
+   "theme": "light",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "page:discovery:1024:dark",
+   "page": "discovery",
+   "viewport": 1024,
+   "theme": "dark",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "page:discovery:768:light",
+   "page": "discovery",
+   "viewport": 768,
+   "theme": "light",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "page:discovery:768:dark",
+   "page": "discovery",
+   "viewport": 768,
+   "theme": "dark",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "page:discovery:390:light",
+   "page": "discovery",
+   "viewport": 390,
+   "theme": "light",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "page:discovery:390:dark",
+   "page": "discovery",
+   "viewport": 390,
+   "theme": "dark",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "page:discovery:360:light",
+   "page": "discovery",
+   "viewport": 360,
+   "theme": "light",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "page:discovery:360:dark",
+   "page": "discovery",
+   "viewport": 360,
+   "theme": "dark",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "page:settings-appearance:1920:light",
+   "page": "settings-appearance",
+   "viewport": 1920,
+   "theme": "light",
+   "status": "done",
+   "note": "HTTP 200; full page 1920x1000 of 1000"
+  },
+  {
+   "id": "page:settings-appearance:1920:dark",
+   "page": "settings-appearance",
+   "viewport": 1920,
+   "theme": "dark",
+   "status": "done",
+   "note": "HTTP 200; full page 1920x1000 of 1000"
+  },
+  {
+   "id": "page:settings-appearance:1440:light",
+   "page": "settings-appearance",
+   "viewport": 1440,
+   "theme": "light",
+   "status": "done",
+   "note": "HTTP 200; full page 1440x1000 of 1000"
+  },
+  {
+   "id": "page:settings-appearance:1440:dark",
+   "page": "settings-appearance",
+   "viewport": 1440,
+   "theme": "dark",
+   "status": "done",
+   "note": "HTTP 200; full page 1440x1000 of 1000"
+  },
+  {
+   "id": "page:settings-appearance:1280:light",
+   "page": "settings-appearance",
+   "viewport": 1280,
+   "theme": "light",
+   "status": "done",
+   "note": "HTTP 200; full page 1280x1000 of 1000"
+  },
+  {
+   "id": "page:settings-appearance:1280:dark",
+   "page": "settings-appearance",
+   "viewport": 1280,
+   "theme": "dark",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "page:settings-appearance:1024:light",
+   "page": "settings-appearance",
+   "viewport": 1024,
+   "theme": "light",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "page:settings-appearance:1024:dark",
+   "page": "settings-appearance",
+   "viewport": 1024,
+   "theme": "dark",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "page:settings-appearance:768:light",
+   "page": "settings-appearance",
+   "viewport": 768,
+   "theme": "light",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "page:settings-appearance:768:dark",
+   "page": "settings-appearance",
+   "viewport": 768,
+   "theme": "dark",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "page:settings-appearance:390:light",
+   "page": "settings-appearance",
+   "viewport": 390,
+   "theme": "light",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "page:settings-appearance:390:dark",
+   "page": "settings-appearance",
+   "viewport": 390,
+   "theme": "dark",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "page:settings-appearance:360:light",
+   "page": "settings-appearance",
+   "viewport": 360,
+   "theme": "light",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "page:settings-appearance:360:dark",
+   "page": "settings-appearance",
+   "viewport": 360,
+   "theme": "dark",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "page:search:1920:light",
+   "page": "search",
+   "viewport": 1920,
+   "theme": "light",
+   "status": "done",
+   "note": "HTTP 200; viewport 1920x1000 of 9649"
+  },
+  {
+   "id": "page:search:1920:dark",
+   "page": "search",
+   "viewport": 1920,
+   "theme": "dark",
+   "status": "done",
+   "note": "HTTP 200; viewport 1920x1000 of 9649"
+  },
+  {
+   "id": "page:search:1440:light",
+   "page": "search",
+   "viewport": 1440,
+   "theme": "light",
+   "status": "done",
+   "note": "HTTP 200; viewport 1440x1000 of 9639"
+  },
+  {
+   "id": "page:search:1440:dark",
+   "page": "search",
+   "viewport": 1440,
+   "theme": "dark",
+   "status": "done",
+   "note": "HTTP 200; viewport 1440x1000 of 9649"
+  },
+  {
+   "id": "page:search:1280:light",
+   "page": "search",
+   "viewport": 1280,
+   "theme": "light",
+   "status": "done",
+   "note": "HTTP 200; viewport 1280x1000 of 9649"
+  },
+  {
+   "id": "page:search:1280:dark",
+   "page": "search",
+   "viewport": 1280,
+   "theme": "dark",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "page:search:1024:light",
+   "page": "search",
+   "viewport": 1024,
+   "theme": "light",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "page:search:1024:dark",
+   "page": "search",
+   "viewport": 1024,
+   "theme": "dark",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "page:search:768:light",
+   "page": "search",
+   "viewport": 768,
+   "theme": "light",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "page:search:768:dark",
+   "page": "search",
+   "viewport": 768,
+   "theme": "dark",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "page:search:390:light",
+   "page": "search",
+   "viewport": 390,
+   "theme": "light",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "page:search:390:dark",
+   "page": "search",
+   "viewport": 390,
+   "theme": "dark",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "page:search:360:light",
+   "page": "search",
+   "viewport": 360,
+   "theme": "light",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "page:search:360:dark",
+   "page": "search",
+   "viewport": 360,
+   "theme": "dark",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "page:signin-modal:1920:light",
+   "page": "signin-modal",
+   "viewport": 1920,
+   "theme": "light",
+   "status": "done",
+   "note": "HTTP 200; viewport 1920x1000 of 9649"
+  },
+  {
+   "id": "page:signin-modal:1920:dark",
+   "page": "signin-modal",
+   "viewport": 1920,
+   "theme": "dark",
+   "status": "done",
+   "note": "HTTP 200; viewport 1920x1000 of 9649"
+  },
+  {
+   "id": "page:signin-modal:1440:light",
+   "page": "signin-modal",
+   "viewport": 1440,
+   "theme": "light",
+   "status": "done",
+   "note": "HTTP 200; viewport 1440x1000 of 9639"
+  },
+  {
+   "id": "page:signin-modal:1440:dark",
+   "page": "signin-modal",
+   "viewport": 1440,
+   "theme": "dark",
+   "status": "done",
+   "note": "HTTP 200; viewport 1440x1000 of 9649"
+  },
+  {
+   "id": "page:signin-modal:1280:light",
+   "page": "signin-modal",
+   "viewport": 1280,
+   "theme": "light",
+   "status": "done",
+   "note": "HTTP 200; viewport 1280x1000 of 9649"
+  },
+  {
+   "id": "page:signin-modal:1280:dark",
+   "page": "signin-modal",
+   "viewport": 1280,
+   "theme": "dark",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "page:signin-modal:1024:light",
+   "page": "signin-modal",
+   "viewport": 1024,
+   "theme": "light",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "page:signin-modal:1024:dark",
+   "page": "signin-modal",
+   "viewport": 1024,
+   "theme": "dark",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "page:signin-modal:768:light",
+   "page": "signin-modal",
+   "viewport": 768,
+   "theme": "light",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "page:signin-modal:768:dark",
+   "page": "signin-modal",
+   "viewport": 768,
+   "theme": "dark",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "page:signin-modal:390:light",
+   "page": "signin-modal",
+   "viewport": 390,
+   "theme": "light",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "page:signin-modal:390:dark",
+   "page": "signin-modal",
+   "viewport": 390,
+   "theme": "dark",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "page:signin-modal:360:light",
+   "page": "signin-modal",
+   "viewport": 360,
+   "theme": "light",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "page:signin-modal:360:dark",
+   "page": "signin-modal",
+   "viewport": 360,
+   "theme": "dark",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "page:404:1920:light",
+   "page": "404",
+   "viewport": 1920,
+   "theme": "light",
+   "status": "done",
+   "note": "HTTP 404; full page 1920x8000 of 18415"
+  },
+  {
+   "id": "page:404:1920:dark",
+   "page": "404",
+   "viewport": 1920,
+   "theme": "dark",
+   "status": "done",
+   "note": "HTTP 404; full page 1920x8000 of 18425"
+  },
+  {
+   "id": "page:404:1440:light",
+   "page": "404",
+   "viewport": 1440,
+   "theme": "light",
+   "status": "done",
+   "note": "HTTP 404; full page 1440x8000 of 18425"
+  },
+  {
+   "id": "page:404:1440:dark",
+   "page": "404",
+   "viewport": 1440,
+   "theme": "dark",
+   "status": "done",
+   "note": "HTTP 404; full page 1440x8000 of 18425"
+  },
+  {
+   "id": "page:404:1280:light",
+   "page": "404",
+   "viewport": 1280,
+   "theme": "light",
+   "status": "done",
+   "note": "HTTP 404; full page 1280x8000 of 18425"
+  },
+  {
+   "id": "page:404:1280:dark",
+   "page": "404",
+   "viewport": 1280,
+   "theme": "dark",
+   "status": "done",
+   "note": "HTTP 404; full page 1280x8000 of 18478"
+  },
+  {
+   "id": "page:404:1024:light",
+   "page": "404",
+   "viewport": 1024,
+   "theme": "light",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "page:404:1024:dark",
+   "page": "404",
+   "viewport": 1024,
+   "theme": "dark",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "page:404:768:light",
+   "page": "404",
+   "viewport": 768,
+   "theme": "light",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "page:404:768:dark",
+   "page": "404",
+   "viewport": 768,
+   "theme": "dark",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "page:404:390:light",
+   "page": "404",
+   "viewport": 390,
+   "theme": "light",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "page:404:390:dark",
+   "page": "404",
+   "viewport": 390,
+   "theme": "dark",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "page:404:360:light",
+   "page": "404",
+   "viewport": 360,
+   "theme": "light",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "page:404:360:dark",
+   "page": "404",
+   "viewport": 360,
+   "theme": "dark",
+   "status": "todo",
+   "note": ""
+  }
+ ],
+ "components": [
+  {
+   "id": "comp:header:default",
+   "component": "header",
+   "state": "default",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "comp:header:hover",
+   "component": "header",
+   "state": "hover",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "comp:header:focus-visible",
+   "component": "header",
+   "state": "focus-visible",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "comp:header:pressed",
+   "component": "header",
+   "state": "pressed",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "comp:header:selected",
+   "component": "header",
+   "state": "selected",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "comp:header:disabled",
+   "component": "header",
+   "state": "disabled",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "comp:header:loading",
+   "component": "header",
+   "state": "loading",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "comp:nav-item:default",
+   "component": "nav-item",
+   "state": "default",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "comp:nav-item:hover",
+   "component": "nav-item",
+   "state": "hover",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "comp:nav-item:focus-visible",
+   "component": "nav-item",
+   "state": "focus-visible",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "comp:nav-item:pressed",
+   "component": "nav-item",
+   "state": "pressed",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "comp:nav-item:selected",
+   "component": "nav-item",
+   "state": "selected",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "comp:nav-item:disabled",
+   "component": "nav-item",
+   "state": "disabled",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "comp:nav-item:loading",
+   "component": "nav-item",
+   "state": "loading",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "comp:feed-tabs:default",
+   "component": "feed-tabs",
+   "state": "default",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "comp:feed-tabs:hover",
+   "component": "feed-tabs",
+   "state": "hover",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "comp:feed-tabs:focus-visible",
+   "component": "feed-tabs",
+   "state": "focus-visible",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "comp:feed-tabs:pressed",
+   "component": "feed-tabs",
+   "state": "pressed",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "comp:feed-tabs:selected",
+   "component": "feed-tabs",
+   "state": "selected",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "comp:feed-tabs:disabled",
+   "component": "feed-tabs",
+   "state": "disabled",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "comp:feed-tabs:loading",
+   "component": "feed-tabs",
+   "state": "loading",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "comp:headline-card:default",
+   "component": "headline-card",
+   "state": "default",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "comp:headline-card:hover",
+   "component": "headline-card",
+   "state": "hover",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "comp:headline-card:focus-visible",
+   "component": "headline-card",
+   "state": "focus-visible",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "comp:headline-card:pressed",
+   "component": "headline-card",
+   "state": "pressed",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "comp:headline-card:selected",
+   "component": "headline-card",
+   "state": "selected",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "comp:headline-card:disabled",
+   "component": "headline-card",
+   "state": "disabled",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "comp:headline-card:loading",
+   "component": "headline-card",
+   "state": "loading",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "comp:post-card:default",
+   "component": "post-card",
+   "state": "default",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "comp:post-card:hover",
+   "component": "post-card",
+   "state": "hover",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "comp:post-card:focus-visible",
+   "component": "post-card",
+   "state": "focus-visible",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "comp:post-card:pressed",
+   "component": "post-card",
+   "state": "pressed",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "comp:post-card:selected",
+   "component": "post-card",
+   "state": "selected",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "comp:post-card:disabled",
+   "component": "post-card",
+   "state": "disabled",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "comp:post-card:loading",
+   "component": "post-card",
+   "state": "loading",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "comp:right-rail-widget:default",
+   "component": "right-rail-widget",
+   "state": "default",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "comp:right-rail-widget:hover",
+   "component": "right-rail-widget",
+   "state": "hover",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "comp:right-rail-widget:focus-visible",
+   "component": "right-rail-widget",
+   "state": "focus-visible",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "comp:right-rail-widget:pressed",
+   "component": "right-rail-widget",
+   "state": "pressed",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "comp:right-rail-widget:selected",
+   "component": "right-rail-widget",
+   "state": "selected",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "comp:right-rail-widget:disabled",
+   "component": "right-rail-widget",
+   "state": "disabled",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "comp:right-rail-widget:loading",
+   "component": "right-rail-widget",
+   "state": "loading",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "comp:article-typography:default",
+   "component": "article-typography",
+   "state": "default",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "comp:article-typography:hover",
+   "component": "article-typography",
+   "state": "hover",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "comp:article-typography:focus-visible",
+   "component": "article-typography",
+   "state": "focus-visible",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "comp:article-typography:pressed",
+   "component": "article-typography",
+   "state": "pressed",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "comp:article-typography:selected",
+   "component": "article-typography",
+   "state": "selected",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "comp:article-typography:disabled",
+   "component": "article-typography",
+   "state": "disabled",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "comp:article-typography:loading",
+   "component": "article-typography",
+   "state": "loading",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "comp:action-pill:default",
+   "component": "action-pill",
+   "state": "default",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "comp:action-pill:hover",
+   "component": "action-pill",
+   "state": "hover",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "comp:action-pill:focus-visible",
+   "component": "action-pill",
+   "state": "focus-visible",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "comp:action-pill:pressed",
+   "component": "action-pill",
+   "state": "pressed",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "comp:action-pill:selected",
+   "component": "action-pill",
+   "state": "selected",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "comp:action-pill:disabled",
+   "component": "action-pill",
+   "state": "disabled",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "comp:action-pill:loading",
+   "component": "action-pill",
+   "state": "loading",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "comp:comments:default",
+   "component": "comments",
+   "state": "default",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "comp:comments:hover",
+   "component": "comments",
+   "state": "hover",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "comp:comments:focus-visible",
+   "component": "comments",
+   "state": "focus-visible",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "comp:comments:pressed",
+   "component": "comments",
+   "state": "pressed",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "comp:comments:selected",
+   "component": "comments",
+   "state": "selected",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "comp:comments:disabled",
+   "component": "comments",
+   "state": "disabled",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "comp:comments:loading",
+   "component": "comments",
+   "state": "loading",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "comp:avatar-badge:default",
+   "component": "avatar-badge",
+   "state": "default",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "comp:avatar-badge:hover",
+   "component": "avatar-badge",
+   "state": "hover",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "comp:avatar-badge:focus-visible",
+   "component": "avatar-badge",
+   "state": "focus-visible",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "comp:avatar-badge:pressed",
+   "component": "avatar-badge",
+   "state": "pressed",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "comp:avatar-badge:selected",
+   "component": "avatar-badge",
+   "state": "selected",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "comp:avatar-badge:disabled",
+   "component": "avatar-badge",
+   "state": "disabled",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "comp:avatar-badge:loading",
+   "component": "avatar-badge",
+   "state": "loading",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "comp:tooltip-popover:default",
+   "component": "tooltip-popover",
+   "state": "default",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "comp:tooltip-popover:hover",
+   "component": "tooltip-popover",
+   "state": "hover",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "comp:tooltip-popover:focus-visible",
+   "component": "tooltip-popover",
+   "state": "focus-visible",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "comp:tooltip-popover:pressed",
+   "component": "tooltip-popover",
+   "state": "pressed",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "comp:tooltip-popover:selected",
+   "component": "tooltip-popover",
+   "state": "selected",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "comp:tooltip-popover:disabled",
+   "component": "tooltip-popover",
+   "state": "disabled",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "comp:tooltip-popover:loading",
+   "component": "tooltip-popover",
+   "state": "loading",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "comp:dropdown:default",
+   "component": "dropdown",
+   "state": "default",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "comp:dropdown:hover",
+   "component": "dropdown",
+   "state": "hover",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "comp:dropdown:focus-visible",
+   "component": "dropdown",
+   "state": "focus-visible",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "comp:dropdown:pressed",
+   "component": "dropdown",
+   "state": "pressed",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "comp:dropdown:selected",
+   "component": "dropdown",
+   "state": "selected",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "comp:dropdown:disabled",
+   "component": "dropdown",
+   "state": "disabled",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "comp:dropdown:loading",
+   "component": "dropdown",
+   "state": "loading",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "comp:modal:default",
+   "component": "modal",
+   "state": "default",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "comp:modal:hover",
+   "component": "modal",
+   "state": "hover",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "comp:modal:focus-visible",
+   "component": "modal",
+   "state": "focus-visible",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "comp:modal:pressed",
+   "component": "modal",
+   "state": "pressed",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "comp:modal:selected",
+   "component": "modal",
+   "state": "selected",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "comp:modal:disabled",
+   "component": "modal",
+   "state": "disabled",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "comp:modal:loading",
+   "component": "modal",
+   "state": "loading",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "comp:toast:default",
+   "component": "toast",
+   "state": "default",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "comp:toast:hover",
+   "component": "toast",
+   "state": "hover",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "comp:toast:focus-visible",
+   "component": "toast",
+   "state": "focus-visible",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "comp:toast:pressed",
+   "component": "toast",
+   "state": "pressed",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "comp:toast:selected",
+   "component": "toast",
+   "state": "selected",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "comp:toast:disabled",
+   "component": "toast",
+   "state": "disabled",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "comp:toast:loading",
+   "component": "toast",
+   "state": "loading",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "comp:cookie-banner:default",
+   "component": "cookie-banner",
+   "state": "default",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "comp:cookie-banner:hover",
+   "component": "cookie-banner",
+   "state": "hover",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "comp:cookie-banner:focus-visible",
+   "component": "cookie-banner",
+   "state": "focus-visible",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "comp:cookie-banner:pressed",
+   "component": "cookie-banner",
+   "state": "pressed",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "comp:cookie-banner:selected",
+   "component": "cookie-banner",
+   "state": "selected",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "comp:cookie-banner:disabled",
+   "component": "cookie-banner",
+   "state": "disabled",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "comp:cookie-banner:loading",
+   "component": "cookie-banner",
+   "state": "loading",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "comp:settings-radio:default",
+   "component": "settings-radio",
+   "state": "default",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "comp:settings-radio:hover",
+   "component": "settings-radio",
+   "state": "hover",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "comp:settings-radio:focus-visible",
+   "component": "settings-radio",
+   "state": "focus-visible",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "comp:settings-radio:pressed",
+   "component": "settings-radio",
+   "state": "pressed",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "comp:settings-radio:selected",
+   "component": "settings-radio",
+   "state": "selected",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "comp:settings-radio:disabled",
+   "component": "settings-radio",
+   "state": "disabled",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "comp:settings-radio:loading",
+   "component": "settings-radio",
+   "state": "loading",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "comp:theme-tiles:default",
+   "component": "theme-tiles",
+   "state": "default",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "comp:theme-tiles:hover",
+   "component": "theme-tiles",
+   "state": "hover",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "comp:theme-tiles:focus-visible",
+   "component": "theme-tiles",
+   "state": "focus-visible",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "comp:theme-tiles:pressed",
+   "component": "theme-tiles",
+   "state": "pressed",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "comp:theme-tiles:selected",
+   "component": "theme-tiles",
+   "state": "selected",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "comp:theme-tiles:disabled",
+   "component": "theme-tiles",
+   "state": "disabled",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "comp:theme-tiles:loading",
+   "component": "theme-tiles",
+   "state": "loading",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "comp:search:default",
+   "component": "search",
+   "state": "default",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "comp:search:hover",
+   "component": "search",
+   "state": "hover",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "comp:search:focus-visible",
+   "component": "search",
+   "state": "focus-visible",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "comp:search:pressed",
+   "component": "search",
+   "state": "pressed",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "comp:search:selected",
+   "component": "search",
+   "state": "selected",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "comp:search:disabled",
+   "component": "search",
+   "state": "disabled",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "comp:search:loading",
+   "component": "search",
+   "state": "loading",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "comp:mobile-tabbar:default",
+   "component": "mobile-tabbar",
+   "state": "default",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "comp:mobile-tabbar:hover",
+   "component": "mobile-tabbar",
+   "state": "hover",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "comp:mobile-tabbar:focus-visible",
+   "component": "mobile-tabbar",
+   "state": "focus-visible",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "comp:mobile-tabbar:pressed",
+   "component": "mobile-tabbar",
+   "state": "pressed",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "comp:mobile-tabbar:selected",
+   "component": "mobile-tabbar",
+   "state": "selected",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "comp:mobile-tabbar:disabled",
+   "component": "mobile-tabbar",
+   "state": "disabled",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "comp:mobile-tabbar:loading",
+   "component": "mobile-tabbar",
+   "state": "loading",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "comp:mobile-tabs:default",
+   "component": "mobile-tabs",
+   "state": "default",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "comp:mobile-tabs:hover",
+   "component": "mobile-tabs",
+   "state": "hover",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "comp:mobile-tabs:focus-visible",
+   "component": "mobile-tabs",
+   "state": "focus-visible",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "comp:mobile-tabs:pressed",
+   "component": "mobile-tabs",
+   "state": "pressed",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "comp:mobile-tabs:selected",
+   "component": "mobile-tabs",
+   "state": "selected",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "comp:mobile-tabs:disabled",
+   "component": "mobile-tabs",
+   "state": "disabled",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "comp:mobile-tabs:loading",
+   "component": "mobile-tabs",
+   "state": "loading",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "comp:skeleton-loader:default",
+   "component": "skeleton-loader",
+   "state": "default",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "comp:skeleton-loader:hover",
+   "component": "skeleton-loader",
+   "state": "hover",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "comp:skeleton-loader:focus-visible",
+   "component": "skeleton-loader",
+   "state": "focus-visible",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "comp:skeleton-loader:pressed",
+   "component": "skeleton-loader",
+   "state": "pressed",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "comp:skeleton-loader:selected",
+   "component": "skeleton-loader",
+   "state": "selected",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "comp:skeleton-loader:disabled",
+   "component": "skeleton-loader",
+   "state": "disabled",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "comp:skeleton-loader:loading",
+   "component": "skeleton-loader",
+   "state": "loading",
+   "status": "todo",
+   "note": ""
+  }
+ ],
+ "motion": [
+  {
+   "id": "motion:hover-nav",
+   "item": "hover-nav",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "motion:hover-button",
+   "item": "hover-button",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "motion:hover-card",
+   "item": "hover-card",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "motion:show-more-post",
+   "item": "show-more-post",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "motion:show-more-headlines",
+   "item": "show-more-headlines",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "motion:nav-group-collapse",
+   "item": "nav-group-collapse",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "motion:dropdown-open-close",
+   "item": "dropdown-open-close",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "motion:signin-modal-open-close",
+   "item": "signin-modal-open-close",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "motion:search-open",
+   "item": "search-open",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "motion:image-lightbox",
+   "item": "image-lightbox",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "motion:header-scroll",
+   "item": "header-scroll",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "motion:bottombar-scroll",
+   "item": "bottombar-scroll",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "motion:infinite-scroll",
+   "item": "infinite-scroll",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "motion:action-pill-appear",
+   "item": "action-pill-appear",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "motion:theme-switch",
+   "item": "theme-switch",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "motion:stylesheet-transitions",
+   "item": "stylesheet-transitions",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "motion:stylesheet-keyframes",
+   "item": "stylesheet-keyframes",
+   "status": "todo",
+   "note": ""
+  }
+ ],
+ "other": [
+  {
+   "id": "doc:tokens-raw",
+   "item": "tokens-raw",
+   "status": "done",
+   "note": "424 props, 249 scopes, resolved light/dark on :root"
+  },
+  {
+   "id": "doc:design-tokens",
+   "item": "design-tokens",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "doc:scales",
+   "item": "scales",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "doc:layout",
+   "item": "layout",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "doc:icons",
+   "item": "icons",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "doc:accessibility",
+   "item": "accessibility",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "doc:contact-sheets",
+   "item": "contact-sheets",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "doc:readme",
+   "item": "readme",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "doc:gaps",
+   "item": "gaps",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "doc:index",
+   "item": "index",
+   "status": "todo",
+   "note": ""
+  },
+  {
+   "id": "doc:verification",
+   "item": "verification",
+   "status": "todo",
+   "note": ""
+  }
+ ]
+}

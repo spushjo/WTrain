@@ -1,0 +1,10578 @@
+{
+ "files": 38,
+ "themes": {
+  "light": {
+   "color": [
+    {
+     "value": "text rgb(0, 0, 0)",
+     "n": 2546,
+     "examples": [
+      "button.button.button--size-l",
+      "div.distribution__text",
+      "div.quick-search-dropdown__title",
+      "span."
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "settings-appearance",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "text rgb(89, 89, 89)",
+     "n": 1704,
+     "examples": [
+      "div.K0bZe5rs",
+      "div.context-list-option__details",
+      "p.sidebar-apps-promo__text",
+      "span."
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "settings-appearance",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "text rgb(11, 93, 215)",
+     "n": 229,
+     "examples": [
+      "a.",
+      "a.link-button.link-button--default",
+      "button.link-button.link-button--default",
+      "button.link-button.link-button--small"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "settings-appearance",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "text rgb(255, 255, 255)",
+     "n": 62,
+     "examples": [
+      "button.button.button--size-l",
+      "button.button.button--size-m",
+      "button.button.button--size-s",
+      "button.button.button--size-xl"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "settings-appearance",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "text rgb(48, 176, 61)",
+     "n": 32,
+     "examples": [
+      "div.subsite-rating.subsite-rating--positive",
+      "span.HxI9YlyL",
+      "span.subsite-rank__change.subsite-rank__change--positive"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "settings-appearance",
+      "signin-modal",
+      "topic-games"
+     ]
+    }
+   ],
+   "background": [
+    {
+     "value": "rgb(242, 242, 242)",
+     "n": 1288,
+     "examples": [
+      "button.button.button--size-m",
+      "button.button.button--size-s",
+      "button.button.button--size-xl",
+      "div.context-list-option.context-list-option--with-art"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "settings-appearance",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "rgb(255, 255, 255)",
+     "n": 442,
+     "examples": [
+      "a._1jPJHnAB",
+      "button.banner-close.banner-close--1",
+      "button.button.button--size-l",
+      "div.content"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "settings-appearance",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "rgb(229, 229, 229)",
+     "n": 420,
+     "examples": [
+      "div.ryLANP8-",
+      "div.skeleton-bar",
+      "div.skeleton-circle",
+      "div.subsite-avatar.subsite-card__avatar"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "settings-appearance",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "rgb(89, 89, 89)",
+     "n": 127,
+     "examples": [
+      "div.dot-loader__item",
+      "div.reaction-item__image",
+      "span.sidebar-apps-promo__qr"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "settings-appearance",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "color(srgb 0.68549 0.68549 0.68549)",
+     "n": 100,
+     "examples": [
+      "span.sU8Av-ek"
+     ],
+     "pages": [
+      "new"
+     ]
+    },
+    {
+     "value": "rgb(11, 93, 215)",
+     "n": 61,
+     "examples": [
+      "button.button.button--size-l",
+      "button.button.button--size-m",
+      "button.button.button--size-s",
+      "button.button.button--size-xl"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "settings-appearance",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "rgb(217, 240, 255)",
+     "n": 28,
+     "examples": [
+      "div._5KCvTuTZ",
+      "div.header"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "settings-appearance",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "linear-gradient(to right, rgb(48, 176, 61) 0px, rgb(106, 234, 119) 10%, rgb(48, 176, 61) 20%)",
+     "n": 24,
+     "examples": [
+      "span.HxI9YlyL"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "settings-appearance",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "rgba(255, 255, 255, 0.3)",
+     "n": 20,
+     "examples": [
+      "div.andropov-video-player-slider__track"
+     ],
+     "pages": [
+      "404",
+      "home-popular",
+      "longread",
+      "new",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "rgb(245, 245, 245)",
+     "n": 17,
+     "examples": [
+      "div._5KCvTuTZ",
+      "div.andropov-audio",
+      "div.comments-form.comments-form--collapsed",
+      "div.mADoi96g"
+     ],
+     "pages": [
+      "comments-expanded",
+      "discovery",
+      "new",
+      "news",
+      "settings-appearance"
+     ]
+    },
+    {
+     "value": "rgb(0, 0, 0)",
+     "n": 12,
+     "examples": [
+      "video."
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "home-popular",
+      "longread",
+      "new",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "linear-gradient(0deg, rgba(0, 0, 0, 0.9) 15%, rgba(0, 0, 0, 0))",
+     "n": 10,
+     "examples": [
+      "div.andropov-video-player__panel"
+     ],
+     "pages": [
+      "404",
+      "home-popular",
+      "longread",
+      "new",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "rgba(255, 255, 255, 0.4)",
+     "n": 6,
+     "examples": [
+      "div.andropov-video-player-slider__bar.andropov-video-player-slider__bar--helper"
+     ],
+     "pages": [
+      "404",
+      "home-popular",
+      "longread",
+      "new",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "rgb(253, 239, 160)",
+     "n": 6,
+     "examples": [
+      "div.reaction-item"
+     ],
+     "pages": [
+      "404",
+      "discovery",
+      "home-popular"
+     ]
+    },
+    {
+     "value": "rgba(255, 255, 255, 0.5)",
+     "n": 6,
+     "examples": [
+      "div.content-footer.content-footer--floating"
+     ],
+     "pages": [
+      "comments-expanded",
+      "longread",
+      "news"
+     ]
+    },
+    {
+     "value": "rgba(0, 0, 0, 0.5)",
+     "n": 4,
+     "examples": [
+      "div.modal-overlay.modal-overlay--fit-cover",
+      "div.quick-search__underlay"
+     ],
+     "pages": [
+      "search",
+      "signin-modal"
+     ]
+    },
+    {
+     "value": "rgb(236, 210, 241)",
+     "n": 4,
+     "examples": [
+      "div.ryLANP8-"
+     ],
+     "pages": [
+      "settings-appearance"
+     ]
+    },
+    {
+     "value": "radial-gradient(50% 100% at 0% 0%, rgba(0, 154, 255, 0.18), rgba(0, 154, 255, 0)), radial-gradient(39.68% 100% at 100% 0%, rgba(196, 0, 255, 0.18), rgba(196, 0,",
+     "n": 2,
+     "examples": [
+      "div._2Ihm2HEX"
+     ],
+     "pages": [
+      "news"
+     ]
+    },
+    {
+     "value": "radial-gradient(80% 120% at 20% 80%, rgb(48, 125, 240) 40%, rgb(94, 54, 255) 90%)",
+     "n": 2,
+     "examples": [
+      "a.link-button.link-button--default"
+     ],
+     "pages": [
+      "news"
+     ]
+    },
+    {
+     "value": "rgb(248, 230, 255)",
+     "n": 2,
+     "examples": [
+      "div.mADoi96g"
+     ],
+     "pages": [
+      "settings-appearance"
+     ]
+    },
+    {
+     "value": "rgb(255, 138, 203)",
+     "n": 2,
+     "examples": [
+      "div._5KCvTuTZ"
+     ],
+     "pages": [
+      "settings-appearance"
+     ]
+    },
+    {
+     "value": "radial-gradient(42% 170% at 12% 105%, rgb(255, 192, 166), rgba(0, 0, 0, 0)), radial-gradient(58% 145% at 45% -38%, rgb(255, 208, 230), rgba(0, 0, 0, 0)), radial",
+     "n": 2,
+     "examples": [
+      "div._5KCvTuTZ"
+     ],
+     "pages": [
+      "settings-appearance"
+     ]
+    },
+    {
+     "value": "rgb(162, 11, 121)",
+     "n": 2,
+     "examples": [
+      "div.I2yTeMqc"
+     ],
+     "pages": [
+      "settings-appearance"
+     ]
+    },
+    {
+     "value": "rgb(237, 242, 247)",
+     "n": 2,
+     "examples": [
+      "div.mADoi96g"
+     ],
+     "pages": [
+      "settings-appearance"
+     ]
+    },
+    {
+     "value": "rgb(210, 244, 71)",
+     "n": 2,
+     "examples": [
+      "div._5KCvTuTZ"
+     ],
+     "pages": [
+      "settings-appearance"
+     ]
+    },
+    {
+     "value": "linear-gradient(rgb(210, 244, 71), rgb(196, 243, 84) 55%, rgb(183, 240, 104))",
+     "n": 2,
+     "examples": [
+      "div._5KCvTuTZ"
+     ],
+     "pages": [
+      "settings-appearance"
+     ]
+    },
+    {
+     "value": "rgb(85, 133, 0)",
+     "n": 2,
+     "examples": [
+      "div.I2yTeMqc"
+     ],
+     "pages": [
+      "settings-appearance"
+     ]
+    },
+    {
+     "value": "rgb(244, 250, 255)",
+     "n": 2,
+     "examples": [
+      "div.mADoi96g"
+     ],
+     "pages": [
+      "settings-appearance"
+     ]
+    },
+    {
+     "value": "rgba(116, 116, 128, 0.08)",
+     "n": 2,
+     "examples": [
+      "button.modal-window__close"
+     ],
+     "pages": [
+      "signin-modal"
+     ]
+    }
+   ],
+   "border": [
+    {
+     "value": "top 1px solid rgb(255, 255, 255)",
+     "n": 102,
+     "examples": [
+      "a.author__avatar-sticker"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "right 1px solid rgb(255, 255, 255)",
+     "n": 102,
+     "examples": [
+      "a.author__avatar-sticker"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "bottom 1px solid rgb(255, 255, 255)",
+     "n": 102,
+     "examples": [
+      "a.author__avatar-sticker"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "left 1px solid rgb(255, 255, 255)",
+     "n": 102,
+     "examples": [
+      "a.author__avatar-sticker"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "bottom 1px solid rgb(229, 229, 229)",
+     "n": 28,
+     "examples": [
+      "a.andropov-link",
+      "div.comment-branch__arc",
+      "div.discovery__header"
+     ],
+     "pages": [
+      "comments-expanded",
+      "discovery"
+     ]
+    },
+    {
+     "value": "left 1px solid rgb(229, 229, 229)",
+     "n": 28,
+     "examples": [
+      "a.andropov-link",
+      "div.comment-branch.comment-branch--visible",
+      "div.comment-branch__arc"
+     ],
+     "pages": [
+      "comments-expanded"
+     ]
+    },
+    {
+     "value": "left 1px solid rgba(0, 0, 0, 0)",
+     "n": 18,
+     "examples": [
+      "div.comment-branch.comment-branch--interactable"
+     ],
+     "pages": [
+      "comments-expanded"
+     ]
+    },
+    {
+     "value": "top 1px solid rgba(0, 0, 0, 0.03)",
+     "n": 16,
+     "examples": [
+      "div.comments-form.comments-form--collapsed",
+      "div.radio__control",
+      "label.field__wrapper"
+     ],
+     "pages": [
+      "comments-expanded",
+      "discovery",
+      "news",
+      "settings-appearance"
+     ]
+    },
+    {
+     "value": "right 1px solid rgba(0, 0, 0, 0.03)",
+     "n": 16,
+     "examples": [
+      "div.comments-form.comments-form--collapsed",
+      "div.radio__control",
+      "label.field__wrapper"
+     ],
+     "pages": [
+      "comments-expanded",
+      "discovery",
+      "news",
+      "settings-appearance"
+     ]
+    },
+    {
+     "value": "bottom 1px solid rgba(0, 0, 0, 0.03)",
+     "n": 16,
+     "examples": [
+      "div.comments-form.comments-form--collapsed",
+      "div.radio__control",
+      "label.field__wrapper"
+     ],
+     "pages": [
+      "comments-expanded",
+      "discovery",
+      "news",
+      "settings-appearance"
+     ]
+    },
+    {
+     "value": "left 1px solid rgba(0, 0, 0, 0.03)",
+     "n": 16,
+     "examples": [
+      "div.comments-form.comments-form--collapsed",
+      "div.radio__control",
+      "label.field__wrapper"
+     ],
+     "pages": [
+      "comments-expanded",
+      "discovery",
+      "news",
+      "settings-appearance"
+     ]
+    },
+    {
+     "value": "top 1px solid rgb(229, 229, 229)",
+     "n": 8,
+     "examples": [
+      "a.andropov-link",
+      "div.comments-limit.comments-limit--bottom"
+     ],
+     "pages": [
+      "comments-expanded",
+      "news"
+     ]
+    },
+    {
+     "value": "right 1px solid rgb(229, 229, 229)",
+     "n": 6,
+     "examples": [
+      "a.andropov-link"
+     ],
+     "pages": [
+      "comments-expanded"
+     ]
+    },
+    {
+     "value": "top 4px solid rgb(255, 255, 255)",
+     "n": 4,
+     "examples": [
+      "div.spinner.spinner--default"
+     ],
+     "pages": [
+      "404",
+      "home-popular",
+      "longread",
+      "new"
+     ]
+    },
+    {
+     "value": "right 4px solid rgba(0, 0, 0, 0.3)",
+     "n": 4,
+     "examples": [
+      "div.spinner.spinner--default"
+     ],
+     "pages": [
+      "404",
+      "home-popular",
+      "longread",
+      "new"
+     ]
+    },
+    {
+     "value": "bottom 4px solid rgba(0, 0, 0, 0.3)",
+     "n": 4,
+     "examples": [
+      "div.spinner.spinner--default"
+     ],
+     "pages": [
+      "404",
+      "home-popular",
+      "longread",
+      "new"
+     ]
+    },
+    {
+     "value": "left 4px solid rgba(0, 0, 0, 0.3)",
+     "n": 4,
+     "examples": [
+      "div.spinner.spinner--default"
+     ],
+     "pages": [
+      "404",
+      "home-popular",
+      "longread",
+      "new"
+     ]
+    },
+    {
+     "value": "top 1px solid rgb(11, 93, 215)",
+     "n": 4,
+     "examples": [
+      "div.radio__control",
+      "label.field__wrapper"
+     ],
+     "pages": [
+      "settings-appearance",
+      "signin-modal"
+     ]
+    },
+    {
+     "value": "right 1px solid rgb(11, 93, 215)",
+     "n": 4,
+     "examples": [
+      "div.radio__control",
+      "label.field__wrapper"
+     ],
+     "pages": [
+      "settings-appearance",
+      "signin-modal"
+     ]
+    },
+    {
+     "value": "bottom 1px solid rgb(11, 93, 215)",
+     "n": 4,
+     "examples": [
+      "div.radio__control",
+      "label.field__wrapper"
+     ],
+     "pages": [
+      "settings-appearance",
+      "signin-modal"
+     ]
+    },
+    {
+     "value": "left 1px solid rgb(11, 93, 215)",
+     "n": 4,
+     "examples": [
+      "div.radio__control",
+      "label.field__wrapper"
+     ],
+     "pages": [
+      "settings-appearance",
+      "signin-modal"
+     ]
+    }
+   ],
+   "type": [
+    {
+     "value": "Roboto 15px/22px w500 lsnormal",
+     "n": 1425,
+     "examples": [
+      "a.author__name",
+      "div.andropov-link__title",
+      "div.reaction-item",
+      "div.subsite-rating.subsite-rating--positive"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "settings-appearance",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "Roboto 17px/26px w400 lsnormal",
+     "n": 1099,
+     "examples": [
+      "a.link-button.link-button--default",
+      "a.news-widget__title",
+      "button.link-button.link-button--default",
+      "div.error-page__dummy"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "settings-appearance",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "Roboto 15px/22px w400 lsnormal",
+     "n": 779,
+     "examples": [
+      "button.dropdown__label",
+      "div.distribution__text",
+      "p.",
+      "p.Mb79zeAm"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "settings-appearance",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "Roboto 13px/18px w400 lsnormal",
+     "n": 518,
+     "examples": [
+      "a.content-header__topic",
+      "div.andropov-link__hostname",
+      "div.author__details",
+      "div.content-footer-button__label"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "settings-appearance",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "Roboto 13px/13px w500 lsnormal",
+     "n": 195,
+     "examples": [
+      "button.button.button--size-s"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "Roboto 20px/26px w500 lsnormal",
+     "n": 168,
+     "examples": [
+      "a.",
+      "h1.",
+      "span.",
+      "span.content-title__editorial"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "Roboto 13px/18px w500 lsnormal",
+     "n": 98,
+     "examples": [
+      "a.author__name",
+      "a.comment-header__post-title",
+      "div.andropov-video-player__time"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "settings-appearance",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "Roboto 17px/17px w500 lsnormal",
+     "n": 56,
+     "examples": [
+      "button.button.button--size-l",
+      "button.button.button--size-xl"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "settings-appearance",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "Roboto 18px/24px w500 lsnormal",
+     "n": 56,
+     "examples": [
+      "div._0U9bhRna",
+      "span.",
+      "span.content-title__editorial"
+     ],
+     "pages": [
+      "comments-expanded",
+      "longread",
+      "news"
+     ]
+    },
+    {
+     "value": "Roboto 15px/19px w400 lsnormal",
+     "n": 53,
+     "examples": [
+      "div.content-comment__text"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "news",
+      "profile"
+     ]
+    },
+    {
+     "value": "Roboto 13px/16px w400 lsnormal",
+     "n": 42,
+     "examples": [
+      "span.HxI9YlyL"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "settings-appearance",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "Roboto 15px/15px w500 lsnormal",
+     "n": 28,
+     "examples": [
+      "button.button.button--size-m"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "settings-appearance",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "Roboto 17px/26px w500 lsnormal",
+     "n": 18,
+     "examples": [
+      "div.discovery-list__title",
+      "div.form-section__label",
+      "div.navbar__title",
+      "div.quick-search-dropdown__title"
+     ],
+     "pages": [
+      "discovery",
+      "home-popular",
+      "search",
+      "settings-appearance",
+      "signin-modal"
+     ]
+    },
+    {
+     "value": "Roboto 17px/19.55px w400 lsnormal",
+     "n": 10,
+     "examples": [
+      "div.K0bZe5rs"
+     ],
+     "pages": [
+      "settings-appearance"
+     ]
+    },
+    {
+     "value": "Roboto 15px/17.25px w400 lsnormal",
+     "n": 8,
+     "examples": [
+      "button.tabs__tab--active"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "news"
+     ]
+    },
+    {
+     "value": "Roboto 10px/14px w400 lsnormal",
+     "n": 6,
+     "examples": [
+      "span.subsite-rank__change.subsite-rank__change--positive"
+     ],
+     "pages": [
+      "discovery"
+     ]
+    },
+    {
+     "value": "Roboto 16px/24px w400 lsnormal",
+     "n": 6,
+     "examples": [
+      "div.radio__caption"
+     ],
+     "pages": [
+      "settings-appearance"
+     ]
+    },
+    {
+     "value": "Roboto 16px/24px w700 lsnormal",
+     "n": 2,
+     "examples": [
+      "span."
+     ],
+     "pages": [
+      "comments-expanded"
+     ]
+    },
+    {
+     "value": "Roboto 13px/17.94px w400 lsnormal",
+     "n": 2,
+     "examples": [
+      "span._9vtwmli2"
+     ],
+     "pages": [
+      "news"
+     ]
+    },
+    {
+     "value": "Roboto 22px/30px w500 lsnormal",
+     "n": 2,
+     "examples": [
+      "div.auth-page-layout__title"
+     ],
+     "pages": [
+      "signin-modal"
+     ]
+    },
+    {
+     "value": "Roboto 17px/26px w700 lsnormal",
+     "n": 2,
+     "examples": [
+      "b."
+     ],
+     "pages": [
+      "topic-games"
+     ]
+    }
+   ],
+   "spacing": [
+    {
+     "value": "padding 20px",
+     "n": 2829,
+     "examples": [
+      "div.content-header",
+      "div.discovery__header",
+      "div.distribution.header__main-distribution",
+      "div.navbar"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "settings-appearance",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "padding 8px",
+     "n": 1958,
+     "examples": [
+      "button.scroll-next-button",
+      "div.RfG81WK4",
+      "div.andropov-video-player-slider.andropov-video-player__progress-slider",
+      "div.cookie-consent-banner"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "settings-appearance",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "margin 12px",
+     "n": 1283,
+     "examples": [
+      "svg.icon.icon--clock",
+      "svg.icon.icon--feed",
+      "svg.icon.icon--pen"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "settings-appearance",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "padding 12px",
+     "n": 1194,
+     "examples": [
+      "a._1jPJHnAB",
+      "button.MaoZbL6q",
+      "button._1jPJHnAB",
+      "div._5KCvTuTZ"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "settings-appearance",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "padding 10px",
+     "n": 1146,
+     "examples": [
+      "a.header__logo",
+      "div.context-list-option.context-list-option--with-art",
+      "div.header__left",
+      "div.header__main"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "settings-appearance",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "padding 4px",
+     "n": 606,
+     "examples": [
+      "a.sidebar-apps-promo__store",
+      "button.icon-button",
+      "div.comment-media",
+      "div.content-repost-label"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "settings-appearance",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "padding 6px",
+     "n": 558,
+     "examples": [
+      "a.context-list-option.context-list-option--with-art",
+      "button.MaoZbL6q",
+      "div.content",
+      "div.content.content--short"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "settings-appearance",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "margin 20px",
+     "n": 513,
+     "examples": [
+      "button.link-button.link-button--default",
+      "button.link-button.link-button--small",
+      "div.content__read-more",
+      "div.feed-sorting"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "settings-appearance",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "margin 10px",
+     "n": 511,
+     "examples": [
+      "div.andropov-media.andropov-media--rounded",
+      "div.content-comment__avatar",
+      "div.sidebar-apps-promo__stores",
+      "div.skeleton-bar"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "settings-appearance",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "padding 35px",
+     "n": 472,
+     "examples": [
+      "div.block-text",
+      "div.comment-text",
+      "div.content-repost-label",
+      "div.skeleton-content__block"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "settings-appearance",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "margin 4px",
+     "n": 444,
+     "examples": [
+      "button.MaoZbL6q",
+      "div.comment-text",
+      "div.content-modified",
+      "div.dot-loader__item"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "settings-appearance",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "padding 16px",
+     "n": 401,
+     "examples": [
+      "button.button.button--size-l",
+      "div.RfG81WK4",
+      "div.quick-search-dropdown",
+      "div.view"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "settings-appearance",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "margin 8px",
+     "n": 387,
+     "examples": [
+      "a.news-widget__title",
+      "button.GFnAyjfc",
+      "div.andropov-video-player-slider.andropov-video-player__progress-slider",
+      "div.author.comment-header"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "settings-appearance",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "padding 14px",
+     "n": 240,
+     "examples": [
+      "button.button.button--size-m",
+      "div.comment-item.comment-item--compact",
+      "div.content__reactions"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "settings-appearance",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "padding 1px",
+     "n": 235,
+     "examples": [
+      "button.button.button--size-s",
+      "div.andropov-video-player__panel"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "margin 6px",
+     "n": 223,
+     "examples": [
+      "a.app-source-icon",
+      "a.noshrink",
+      "button.GFnAyjfc",
+      "div.comment-footer"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "padding 2px",
+     "n": 180,
+     "examples": [
+      "div.content-modified"
+     ],
+     "pages": [
+      "404",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "margin 2px",
+     "n": 178,
+     "examples": [
+      "div.skeleton-bar",
+      "span.comment-reactions-preview__count",
+      "svg.icon.icon--chevron_down"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "settings-appearance",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "margin -4px",
+     "n": 169,
+     "examples": [
+      "a.comments-counter.content-footer__item",
+      "button.content-footer-button.content-footer-button--default",
+      "div.scrollable.modal-window__content",
+      "div.subsite-card__nickname"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "new",
+      "news",
+      "profile",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "margin 5px",
+     "n": 117,
+     "examples": [
+      "div.comment-reactions-preview",
+      "svg.icon.icon--summary"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "settings-appearance",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "margin 1px",
+     "n": 90,
+     "examples": [
+      "span.h6EBfzHf"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "settings-appearance",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "margin 16px",
+     "n": 72,
+     "examples": [
+      "a.comment-action",
+      "button.news-widget__show-more",
+      "div.JniOJG1z",
+      "div.discovery-feed"
+     ],
+     "pages": [
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "news",
+      "profile",
+      "search",
+      "signin-modal"
+     ]
+    },
+    {
+     "value": "margin -2px",
+     "n": 64,
+     "examples": [
+      "div.andropov-link__hostname",
+      "div.subsite-rank",
+      "svg.icon.icon--arrow_up_right"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "settings-appearance",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "margin -20px",
+     "n": 64,
+     "examples": [
+      "div.scroll-with-arrows.recommendations-header__scroll",
+      "span.HxI9YlyL"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "settings-appearance",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "padding 24px",
+     "n": 59,
+     "examples": [
+      "div._2Ihm2HEX",
+      "div.content-comment__text",
+      "div.eTH37pro",
+      "div.scroll-to-top"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "news",
+      "profile"
+     ]
+    },
+    {
+     "value": "padding 18px",
+     "n": 56,
+     "examples": [
+      "div.skeleton-content"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "news",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "margin 80px",
+     "n": 46,
+     "examples": [
+      "div.header__layout",
+      "div.layout"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "settings-appearance",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "margin 320px",
+     "n": 46,
+     "examples": [
+      "div.header__layout",
+      "div.layout"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "settings-appearance",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "margin 28px",
+     "n": 38,
+     "examples": [
+      "div.sidebar-apps-promo",
+      "div.yXQvIB1Z",
+      "p.Mb79zeAm"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "margin 22px",
+     "n": 28,
+     "examples": [
+      "div.skeleton-content__header"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "news",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "margin -1px",
+     "n": 28,
+     "examples": [
+      "div.andropov-link__title",
+      "div.comment-branch__arc",
+      "div.content.content--short"
+     ],
+     "pages": [
+      "comments-expanded",
+      "new"
+     ]
+    },
+    {
+     "value": "margin 309.547px",
+     "n": 26,
+     "examples": [
+      "div.content-stats-wrapper.content-footer__stats"
+     ],
+     "pages": [
+      "404",
+      "discovery",
+      "home-popular",
+      "news",
+      "profile",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "margin 34.2344px",
+     "n": 24,
+     "examples": [
+      "button.button.button--size-m"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "settings-appearance",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "margin 14px",
+     "n": 20,
+     "examples": [
+      "div.subsite-card__description",
+      "p.sidebar-apps-promo__text"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "margin -10px",
+     "n": 18,
+     "examples": [
+      "div.sidebar-apps-promo__stores"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "margin 295.953px",
+     "n": 17,
+     "examples": [
+      "div.content-header__actions"
+     ],
+     "pages": [
+      "404",
+      "discovery",
+      "home-popular",
+      "news"
+     ]
+    },
+    {
+     "value": "margin 322.453px",
+     "n": 17,
+     "examples": [
+      "div.content-stats-wrapper.content-footer__stats"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "profile",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "padding 3px",
+     "n": 12,
+     "examples": [
+      "li."
+     ],
+     "pages": [
+      "news"
+     ]
+    },
+    {
+     "value": "margin 18px",
+     "n": 12,
+     "examples": [
+      "li."
+     ],
+     "pages": [
+      "news"
+     ]
+    },
+    {
+     "value": "margin 189.219px",
+     "n": 10,
+     "examples": [
+      "div.content-header__actions"
+     ],
+     "pages": [
+      "404",
+      "discovery",
+      "home-popular",
+      "search",
+      "signin-modal"
+     ]
+    },
+    {
+     "value": "margin -8px",
+     "n": 10,
+     "examples": [
+      "div.andropov-video-player-slider.andropov-video-player__progress-slider"
+     ],
+     "pages": [
+      "404",
+      "home-popular",
+      "longread",
+      "new",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "margin 198.406px",
+     "n": 10,
+     "examples": [
+      "div.content-stats-wrapper.content-footer__stats"
+     ],
+     "pages": [
+      "404",
+      "discovery",
+      "home-popular",
+      "news"
+     ]
+    },
+    {
+     "value": "padding 15px",
+     "n": 10,
+     "examples": [
+      "div.comments-header",
+      "label.field__wrapper"
+     ],
+     "pages": [
+      "comments-expanded",
+      "news",
+      "search",
+      "signin-modal"
+     ]
+    },
+    {
+     "value": "margin 346.266px",
+     "n": 10,
+     "examples": [
+      "div.content-stats-wrapper.content-footer__stats"
+     ],
+     "pages": [
+      "new",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "margin 335.828px",
+     "n": 9,
+     "examples": [
+      "div.content-stats-wrapper.content-footer__stats"
+     ],
+     "pages": [
+      "new",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "margin 291.688px",
+     "n": 8,
+     "examples": [
+      "div.content-header__actions"
+     ],
+     "pages": [
+      "404",
+      "discovery",
+      "home-popular",
+      "longread"
+     ]
+    },
+    {
+     "value": "margin 356.828px",
+     "n": 8,
+     "examples": [
+      "div.content-header__actions"
+     ],
+     "pages": [
+      "404",
+      "discovery",
+      "home-popular",
+      "news"
+     ]
+    },
+    {
+     "value": "margin 326.406px",
+     "n": 8,
+     "examples": [
+      "div.content-stats-wrapper.content-footer__stats"
+     ],
+     "pages": [
+      "404",
+      "discovery",
+      "home-popular",
+      "profile"
+     ]
+    },
+    {
+     "value": "padding 11px",
+     "n": 8,
+     "examples": [
+      "label.field__wrapper"
+     ],
+     "pages": [
+      "discovery",
+      "news"
+     ]
+    },
+    {
+     "value": "margin 317.969px",
+     "n": 7,
+     "examples": [
+      "div.content-stats-wrapper.content-footer__stats"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "home-popular"
+     ]
+    },
+    {
+     "value": "margin 301.125px",
+     "n": 6,
+     "examples": [
+      "div.content-stats-wrapper.content-footer__stats"
+     ],
+     "pages": [
+      "404",
+      "discovery",
+      "home-popular"
+     ]
+    },
+    {
+     "value": "margin 261.609px",
+     "n": 6,
+     "examples": [
+      "div.content-header__actions"
+     ],
+     "pages": [
+      "404",
+      "discovery",
+      "home-popular"
+     ]
+    },
+    {
+     "value": "margin 234.234px",
+     "n": 6,
+     "examples": [
+      "div.content-header__actions"
+     ],
+     "pages": [
+      "404",
+      "discovery",
+      "home-popular"
+     ]
+    },
+    {
+     "value": "margin 239.219px",
+     "n": 6,
+     "examples": [
+      "div.content-header__actions"
+     ],
+     "pages": [
+      "404",
+      "discovery",
+      "home-popular"
+     ]
+    },
+    {
+     "value": "margin 189.609px",
+     "n": 6,
+     "examples": [
+      "div.content-stats-wrapper.content-footer__stats"
+     ],
+     "pages": [
+      "404",
+      "discovery",
+      "home-popular"
+     ]
+    },
+    {
+     "value": "margin 362.875px",
+     "n": 6,
+     "examples": [
+      "div.content-header__actions"
+     ],
+     "pages": [
+      "404",
+      "discovery",
+      "home-popular"
+     ]
+    },
+    {
+     "value": "margin 206.453px",
+     "n": 6,
+     "examples": [
+      "div.content-stats-wrapper.content-footer__stats"
+     ],
+     "pages": [
+      "404",
+      "discovery",
+      "home-popular"
+     ]
+    },
+    {
+     "value": "margin 152.5px",
+     "n": 6,
+     "examples": [
+      "div.spinner.spinner--default"
+     ],
+     "pages": [
+      "404",
+      "home-popular",
+      "longread"
+     ]
+    },
+    {
+     "value": "margin 282px",
+     "n": 6,
+     "examples": [
+      "div.spinner.spinner--default"
+     ],
+     "pages": [
+      "404",
+      "home-popular",
+      "longread"
+     ]
+    },
+    {
+     "value": "margin 44px",
+     "n": 6,
+     "examples": [
+      "div.skeleton-bar"
+     ],
+     "pages": [
+      "comments-expanded",
+      "news"
+     ]
+    },
+    {
+     "value": "margin 369.938px",
+     "n": 6,
+     "examples": [
+      "div.content-header__actions"
+     ],
+     "pages": [
+      "profile"
+     ]
+    },
+    {
+     "value": "margin 341.328px",
+     "n": 6,
+     "examples": [
+      "div.content-stats-wrapper.content-footer__stats"
+     ],
+     "pages": [
+      "profile"
+     ]
+    },
+    {
+     "value": "padding 26px",
+     "n": 6,
+     "examples": [
+      "div.radio__caption"
+     ],
+     "pages": [
+      "settings-appearance"
+     ]
+    },
+    {
+     "value": "margin 332.891px",
+     "n": 5,
+     "examples": [
+      "div.content-stats-wrapper.content-footer__stats"
+     ],
+     "pages": [
+      "new",
+      "profile"
+     ]
+    },
+    {
+     "value": "margin 305.594px",
+     "n": 4,
+     "examples": [
+      "div.content-stats-wrapper.content-footer__stats"
+     ],
+     "pages": [
+      "404",
+      "discovery",
+      "home-popular"
+     ]
+    },
+    {
+     "value": "margin 9px",
+     "n": 4,
+     "examples": [
+      "div.discovery-list__title"
+     ],
+     "pages": [
+      "discovery"
+     ]
+    },
+    {
+     "value": "padding 17px",
+     "n": 4,
+     "examples": [
+      "label.field__wrapper"
+     ],
+     "pages": [
+      "news"
+     ]
+    },
+    {
+     "value": "margin -32px",
+     "n": 4,
+     "examples": [
+      "div.subsite-avatar.subsite-card__avatar"
+     ],
+     "pages": [
+      "profile",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "margin 330.891px",
+     "n": 4,
+     "examples": [
+      "div.content-stats-wrapper.content-footer__stats"
+     ],
+     "pages": [
+      "profile",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "margin 48px",
+     "n": 4,
+     "examples": [
+      "div.auth-page-layout__body",
+      "div.auth-page-layout__header"
+     ],
+     "pages": [
+      "signin-modal"
+     ]
+    },
+    {
+     "value": "margin 294.438px",
+     "n": 3,
+     "examples": [
+      "div.distribution.header__main-distribution"
+     ],
+     "pages": [
+      "discovery",
+      "profile",
+      "settings-appearance"
+     ]
+    },
+    {
+     "value": "margin 344.438px",
+     "n": 3,
+     "examples": [
+      "div.distribution.header__main-distribution"
+     ],
+     "pages": [
+      "home-popular",
+      "new",
+      "signin-modal"
+     ]
+    },
+    {
+     "value": "margin 337.828px",
+     "n": 3,
+     "examples": [
+      "div.content-stats-wrapper.content-footer__stats"
+     ],
+     "pages": [
+      "new"
+     ]
+    },
+    {
+     "value": "margin 327.391px",
+     "n": 3,
+     "examples": [
+      "div.content-stats-wrapper.content-footer__stats"
+     ],
+     "pages": [
+      "new",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "margin 241.047px",
+     "n": 2,
+     "examples": [
+      "div.content-header__actions"
+     ],
+     "pages": [
+      "404",
+      "discovery"
+     ]
+    },
+    {
+     "value": "margin 292.031px",
+     "n": 2,
+     "examples": [
+      "div.distribution.header__main-distribution"
+     ],
+     "pages": [
+      "comments-expanded",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "margin 331.406px",
+     "n": 2,
+     "examples": [
+      "div.content-header__actions"
+     ],
+     "pages": [
+      "comments-expanded"
+     ]
+    },
+    {
+     "value": "margin 24px",
+     "n": 2,
+     "examples": [
+      "div.comment-tree-item-shell.comments__form--root"
+     ],
+     "pages": [
+      "comments-expanded"
+     ]
+    },
+    {
+     "value": "margin 241.109px",
+     "n": 2,
+     "examples": [
+      "div.content-header__actions"
+     ],
+     "pages": [
+      "comments-expanded"
+     ]
+    },
+    {
+     "value": "margin 349.359px",
+     "n": 2,
+     "examples": [
+      "div.content-header__actions"
+     ],
+     "pages": [
+      "comments-expanded"
+     ]
+    },
+    {
+     "value": "margin 259.047px",
+     "n": 2,
+     "examples": [
+      "div.content-header__actions"
+     ],
+     "pages": [
+      "comments-expanded"
+     ]
+    },
+    {
+     "value": "margin 342.875px",
+     "n": 2,
+     "examples": [
+      "div.author.discovery-list__author"
+     ],
+     "pages": [
+      "discovery"
+     ]
+    },
+    {
+     "value": "margin 344.359px",
+     "n": 2,
+     "examples": [
+      "div.author.discovery-list__author"
+     ],
+     "pages": [
+      "discovery"
+     ]
+    },
+    {
+     "value": "margin 335.656px",
+     "n": 2,
+     "examples": [
+      "div.author.discovery-list__author"
+     ],
+     "pages": [
+      "discovery"
+     ]
+    },
+    {
+     "value": "margin 342.688px",
+     "n": 2,
+     "examples": [
+      "div.author.discovery-list__author"
+     ],
+     "pages": [
+      "discovery"
+     ]
+    },
+    {
+     "value": "margin 202.484px",
+     "n": 2,
+     "examples": [
+      "div.author.discovery-list__author"
+     ],
+     "pages": [
+      "discovery"
+     ]
+    },
+    {
+     "value": "margin 390.609px",
+     "n": 2,
+     "examples": [
+      "div.author.discovery-list__author"
+     ],
+     "pages": [
+      "discovery"
+     ]
+    },
+    {
+     "value": "margin 392.734px",
+     "n": 2,
+     "examples": [
+      "div.author.discovery-list__author"
+     ],
+     "pages": [
+      "discovery"
+     ]
+    },
+    {
+     "value": "margin 392.625px",
+     "n": 2,
+     "examples": [
+      "div.author.discovery-list__author"
+     ],
+     "pages": [
+      "discovery"
+     ]
+    },
+    {
+     "value": "margin 400.719px",
+     "n": 2,
+     "examples": [
+      "div.author.discovery-list__author"
+     ],
+     "pages": [
+      "discovery"
+     ]
+    },
+    {
+     "value": "margin 355.172px",
+     "n": 2,
+     "examples": [
+      "div.author.discovery-list__author"
+     ],
+     "pages": [
+      "discovery"
+     ]
+    },
+    {
+     "value": "margin 317.984px",
+     "n": 2,
+     "examples": [
+      "div.content-stats-wrapper.content-footer__stats"
+     ],
+     "pages": [
+      "discovery",
+      "home-popular"
+     ]
+    },
+    {
+     "value": "margin 278.25px",
+     "n": 2,
+     "examples": [
+      "div.distribution.header__main-distribution"
+     ],
+     "pages": [
+      "discovery",
+      "profile"
+     ]
+    },
+    {
+     "value": "margin 185.875px",
+     "n": 2,
+     "examples": [
+      "div.spinner.spinner--default"
+     ],
+     "pages": [
+      "new"
+     ]
+    },
+    {
+     "value": "margin 252.5px",
+     "n": 2,
+     "examples": [
+      "div.spinner.spinner--default"
+     ],
+     "pages": [
+      "new"
+     ]
+    },
+    {
+     "value": "margin 356.703px",
+     "n": 2,
+     "examples": [
+      "div.content-stats-wrapper.content-footer__stats"
+     ],
+     "pages": [
+      "new"
+     ]
+    },
+    {
+     "value": "margin 343.094px",
+     "n": 2,
+     "examples": [
+      "div.content-header__actions"
+     ],
+     "pages": [
+      "new"
+     ]
+    },
+    {
+     "value": "margin 374.297px",
+     "n": 2,
+     "examples": [
+      "div.content-header__actions"
+     ],
+     "pages": [
+      "new"
+     ]
+    },
+    {
+     "value": "margin 371.234px",
+     "n": 2,
+     "examples": [
+      "div.content-header__actions"
+     ],
+     "pages": [
+      "new"
+     ]
+    },
+    {
+     "value": "margin 259.609px",
+     "n": 2,
+     "examples": [
+      "div.content-header__actions"
+     ],
+     "pages": [
+      "new"
+     ]
+    },
+    {
+     "value": "margin 247.172px",
+     "n": 2,
+     "examples": [
+      "div.content-header__actions"
+     ],
+     "pages": [
+      "new"
+     ]
+    },
+    {
+     "value": "margin 235.578px",
+     "n": 2,
+     "examples": [
+      "div.distribution.header__main-distribution"
+     ],
+     "pages": [
+      "news"
+     ]
+    },
+    {
+     "value": "margin -14px",
+     "n": 2,
+     "examples": [
+      "div.nPLTGCMU"
+     ],
+     "pages": [
+      "news"
+     ]
+    },
+    {
+     "value": "margin 331.688px",
+     "n": 2,
+     "examples": [
+      "div.content-header__actions"
+     ],
+     "pages": [
+      "news"
+     ]
+    },
+    {
+     "value": "margin 181.203px",
+     "n": 2,
+     "examples": [
+      "div.content-stats-wrapper.content-footer__stats"
+     ],
+     "pages": [
+      "news"
+     ]
+    },
+    {
+     "value": "margin 318.781px",
+     "n": 2,
+     "examples": [
+      "div.content-header__actions"
+     ],
+     "pages": [
+      "news"
+     ]
+    },
+    {
+     "value": "margin 253.75px",
+     "n": 2,
+     "examples": [
+      "div.content-header__actions"
+     ],
+     "pages": [
+      "news"
+     ]
+    },
+    {
+     "value": "margin 248.062px",
+     "n": 2,
+     "examples": [
+      "div.content-stats-wrapper.content-footer__stats"
+     ],
+     "pages": [
+      "news"
+     ]
+    },
+    {
+     "value": "margin 241.219px",
+     "n": 2,
+     "examples": [
+      "div.content-header__actions"
+     ],
+     "pages": [
+      "news"
+     ]
+    },
+    {
+     "value": "margin 331.609px",
+     "n": 2,
+     "examples": [
+      "div.content-header__actions"
+     ],
+     "pages": [
+      "news"
+     ]
+    },
+    {
+     "value": "margin 171.328px",
+     "n": 2,
+     "examples": [
+      "div.subsite-header-controls__inner"
+     ],
+     "pages": [
+      "profile"
+     ]
+    },
+    {
+     "value": "margin 408.172px",
+     "n": 2,
+     "examples": [
+      "div.navbar__right"
+     ],
+     "pages": [
+      "profile"
+     ]
+    },
+    {
+     "value": "margin 351.766px",
+     "n": 2,
+     "examples": [
+      "div.content-stats-wrapper.content-footer__stats"
+     ],
+     "pages": [
+      "profile"
+     ]
+    },
+    {
+     "value": "margin 296.547px",
+     "n": 2,
+     "examples": [
+      "div.content-header__actions"
+     ],
+     "pages": [
+      "profile"
+     ]
+    },
+    {
+     "value": "padding 60px",
+     "n": 2,
+     "examples": [
+      "div.modal-overlay.modal-overlay--fit-cover"
+     ],
+     "pages": [
+      "signin-modal"
+     ]
+    },
+    {
+     "value": "margin 448px",
+     "n": 2,
+     "examples": [
+      "button.modal-window__close"
+     ],
+     "pages": [
+      "signin-modal"
+     ]
+    },
+    {
+     "value": "margin -40px",
+     "n": 2,
+     "examples": [
+      "div.scrollable__viewport"
+     ],
+     "pages": [
+      "signin-modal"
+     ]
+    },
+    {
+     "value": "margin -24px",
+     "n": 2,
+     "examples": [
+      "div.scrollable__viewport"
+     ],
+     "pages": [
+      "signin-modal"
+     ]
+    },
+    {
+     "value": "padding 21px",
+     "n": 2,
+     "examples": [
+      "label.field__wrapper"
+     ],
+     "pages": [
+      "signin-modal"
+     ]
+    },
+    {
+     "value": "margin 339.328px",
+     "n": 2,
+     "examples": [
+      "div.subsite-header-controls__inner"
+     ],
+     "pages": [
+      "topic-games"
+     ]
+    },
+    {
+     "value": "margin 522.031px",
+     "n": 2,
+     "examples": [
+      "div.navbar__right"
+     ],
+     "pages": [
+      "topic-games"
+     ]
+    },
+    {
+     "value": "margin 342.562px",
+     "n": 2,
+     "examples": [
+      "div.content-header__actions"
+     ],
+     "pages": [
+      "topic-games"
+     ]
+    },
+    {
+     "value": "margin 356.109px",
+     "n": 1,
+     "examples": [
+      "div.distribution.header__main-distribution"
+     ],
+     "pages": [
+      "comments-expanded"
+     ]
+    },
+    {
+     "value": "margin 331.359px",
+     "n": 1,
+     "examples": [
+      "div.content-header__actions"
+     ],
+     "pages": [
+      "discovery"
+     ]
+    },
+    {
+     "value": "margin 406.109px",
+     "n": 1,
+     "examples": [
+      "div.distribution.header__main-distribution"
+     ],
+     "pages": [
+      "new"
+     ]
+    },
+    {
+     "value": "margin 271.516px",
+     "n": 1,
+     "examples": [
+      "div.content-header__actions"
+     ],
+     "pages": [
+      "new"
+     ]
+    },
+    {
+     "value": "margin 339.609px",
+     "n": 1,
+     "examples": [
+      "div.content-header__actions"
+     ],
+     "pages": [
+      "new"
+     ]
+    },
+    {
+     "value": "margin 276.594px",
+     "n": 1,
+     "examples": [
+      "div.content-header__actions"
+     ],
+     "pages": [
+      "new"
+     ]
+    },
+    {
+     "value": "margin 291.609px",
+     "n": 1,
+     "examples": [
+      "div.content-header__actions"
+     ],
+     "pages": [
+      "new"
+     ]
+    },
+    {
+     "value": "margin 377.672px",
+     "n": 1,
+     "examples": [
+      "div.content-header__actions"
+     ],
+     "pages": [
+      "new"
+     ]
+    },
+    {
+     "value": "margin 348.625px",
+     "n": 1,
+     "examples": [
+      "div.content-header__actions"
+     ],
+     "pages": [
+      "new"
+     ]
+    },
+    {
+     "value": "margin 387.5px",
+     "n": 1,
+     "examples": [
+      "div.content-header__actions"
+     ],
+     "pages": [
+      "new"
+     ]
+    },
+    {
+     "value": "padding 13px",
+     "n": 1,
+     "examples": [
+      "div.andropov-audio"
+     ],
+     "pages": [
+      "new"
+     ]
+    },
+    {
+     "value": "margin 360.031px",
+     "n": 1,
+     "examples": [
+      "div.content-header__actions"
+     ],
+     "pages": [
+      "new"
+     ]
+    },
+    {
+     "value": "margin 325.719px",
+     "n": 1,
+     "examples": [
+      "div.content-header__actions"
+     ],
+     "pages": [
+      "new"
+     ]
+    },
+    {
+     "value": "margin 395.406px",
+     "n": 1,
+     "examples": [
+      "div.content-header__actions"
+     ],
+     "pages": [
+      "new"
+     ]
+    },
+    {
+     "value": "margin 367.281px",
+     "n": 1,
+     "examples": [
+      "div.content-header__actions"
+     ],
+     "pages": [
+      "new"
+     ]
+    },
+    {
+     "value": "margin 330.406px",
+     "n": 1,
+     "examples": [
+      "div.content-header__actions"
+     ],
+     "pages": [
+      "new"
+     ]
+    },
+    {
+     "value": "margin 307.641px",
+     "n": 1,
+     "examples": [
+      "div.content-header__actions"
+     ],
+     "pages": [
+      "new"
+     ]
+    },
+    {
+     "value": "margin 340.734px",
+     "n": 1,
+     "examples": [
+      "div.content-header__actions"
+     ],
+     "pages": [
+      "new"
+     ]
+    },
+    {
+     "value": "margin 372.891px",
+     "n": 1,
+     "examples": [
+      "div.content-header__actions"
+     ],
+     "pages": [
+      "new"
+     ]
+    },
+    {
+     "value": "margin 291.547px",
+     "n": 1,
+     "examples": [
+      "div.content-header__actions"
+     ],
+     "pages": [
+      "new"
+     ]
+    },
+    {
+     "value": "margin 159.438px",
+     "n": 1,
+     "examples": [
+      "div.fNHkK5W-"
+     ],
+     "pages": [
+      "news"
+     ]
+    },
+    {
+     "value": "margin 159.922px",
+     "n": 1,
+     "examples": [
+      "div.fNHkK5W-"
+     ],
+     "pages": [
+      "news"
+     ]
+    },
+    {
+     "value": "margin 328.25px",
+     "n": 1,
+     "examples": [
+      "div.distribution.header__main-distribution"
+     ],
+     "pages": [
+      "signin-modal"
+     ]
+    },
+    {
+     "value": "margin 349.375px",
+     "n": 1,
+     "examples": [
+      "div.content-header__actions"
+     ],
+     "pages": [
+      "topic-games"
+     ]
+    }
+   ],
+   "gap": [
+    {
+     "value": "4px",
+     "n": 3516,
+     "examples": [
+      "button.MaoZbL6q",
+      "div._9anicfAq",
+      "div.hb8GwPwf",
+      "div.quick-search-dropdown__list"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "settings-appearance",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "8px",
+     "n": 1660,
+     "examples": [
+      "button.b3kUJqmM",
+      "div.-wCE9pcP",
+      "div.content-footer.content-footer--floating",
+      "div.content-header__actions"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "settings-appearance",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "2px",
+     "n": 1634,
+     "examples": [
+      "button.content-footer-button.content-footer-button--default",
+      "button.content-footer-button.content-footer-button--small",
+      "div.comment-reactions-preview",
+      "div.udDHoOU-"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "settings-appearance",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "12px",
+     "n": 462,
+     "examples": [
+      "div.auth-page-layout__header",
+      "div.author.author--with-sticker",
+      "div.content-stats-wrapper.content-footer__stats",
+      "div.discovery__header"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "settings-appearance",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "max(10px, min(14.2857% - 37.1429px, 20px))",
+     "n": 280,
+     "examples": [
+      "div.content-footer"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "new",
+      "news",
+      "profile",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "10px",
+     "n": 202,
+     "examples": [
+      "a.context-list-option.context-list-option--with-art",
+      "div.auth-page-layout__actions",
+      "div.author",
+      "div.author.comment-author"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "settings-appearance",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "6px",
+     "n": 48,
+     "examples": [
+      "div.fNHkK5W-",
+      "div.sidebar-apps-promo__stores",
+      "div.subsite-card__name"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "1px",
+     "n": 40,
+     "examples": [
+      "div.content-list"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "16px",
+     "n": 32,
+     "examples": [
+      "div.auth-page-layout__content",
+      "div.tabs",
+      "div.tabs.recommendations-header__tabs",
+      "form."
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "news",
+      "profile",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "26px",
+     "n": 24,
+     "examples": [
+      "div.RfG81WK4"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "settings-appearance",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "7px",
+     "n": 20,
+     "examples": [
+      "div.vHogbxbv"
+     ],
+     "pages": [
+      "settings-appearance"
+     ]
+    },
+    {
+     "value": "24px",
+     "n": 10,
+     "examples": [
+      "div.-wCE9pcP",
+      "div.Xf2lsgFx",
+      "div.quick-search-dropdown"
+     ],
+     "pages": [
+      "search",
+      "settings-appearance"
+     ]
+    },
+    {
+     "value": "20px",
+     "n": 8,
+     "examples": [
+      "div.XOlxLs5F",
+      "div.auth-page-layout__footer"
+     ],
+     "pages": [
+      "news",
+      "signin-modal"
+     ]
+    },
+    {
+     "value": "32px",
+     "n": 6,
+     "examples": [
+      "div.discovery__subsites",
+      "div.settings-wrapper__body"
+     ],
+     "pages": [
+      "discovery",
+      "settings-appearance"
+     ]
+    }
+   ],
+   "radius": [
+    {
+     "value": "30px",
+     "n": 2142,
+     "examples": [
+      "div.reaction-item",
+      "div.reaction-item.reaction-item--icon-only",
+      "div.reaction-item__overlay"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "new",
+      "news",
+      "profile",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "50%",
+     "n": 1290,
+     "examples": [
+      "button.banner-close.banner-close--1",
+      "div.andropov-media.andropov-media--rounded",
+      "div.dot-loader__item"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "settings-appearance",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "4px",
+     "n": 953,
+     "examples": [
+      "div.andropov-video-player-slider__bar.andropov-video-player-slider__bar--default",
+      "div.andropov-video-player-slider__bar.andropov-video-player-slider__bar--helper",
+      "div.andropov-video-player-slider__track",
+      "img."
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "settings-appearance",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "100%",
+     "n": 844,
+     "examples": [
+      "button.icon-button",
+      "div.content-footer-button__icon",
+      "div.radio__control"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "settings-appearance",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "24px",
+     "n": 580,
+     "examples": [
+      "a._1jPJHnAB",
+      "button._1jPJHnAB",
+      "label.field__wrapper"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "settings-appearance",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "10px",
+     "n": 391,
+     "examples": [
+      "div.andropov-media.andropov-media--rounded",
+      "div.andropov-media__thumbnail"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "100px",
+     "n": 354,
+     "examples": [
+      "div.comment-reactions-preview",
+      "div.skeleton-bar"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "settings-appearance",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "28px",
+     "n": 202,
+     "examples": [
+      "button.button.button--size-s",
+      "div.andropov-audio",
+      "div.comments-form.comments-form--collapsed"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "2px",
+     "n": 100,
+     "examples": [
+      "span.sU8Av-ek"
+     ],
+     "pages": [
+      "new"
+     ]
+    },
+    {
+     "value": "28.656px",
+     "n": 97,
+     "examples": [
+      "a.andropov-link",
+      "div.content",
+      "div.content.content--short",
+      "div.entry-steam-pay-widget"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "settings-appearance",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "42px",
+     "n": 66,
+     "examples": [
+      "button.button.button--size-l"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "settings-appearance",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "12px",
+     "n": 47,
+     "examples": [
+      "div.andropov-media.andropov-media--bordered",
+      "div.andropov-media__thumbnail",
+      "div.mADoi96g",
+      "div.skeleton-bar"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "settings-appearance",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "34px",
+     "n": 40,
+     "examples": [
+      "button.button.button--size-m"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "settings-appearance",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "9px",
+     "n": 29,
+     "examples": [
+      "div.skeleton-bar"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "settings-appearance",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "28.656px 0px",
+     "n": 26,
+     "examples": [
+      "div._2Ihm2HEX",
+      "div.content.content--short",
+      "div.discovery__header",
+      "div.navbar"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "settings-appearance",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "25px",
+     "n": 24,
+     "examples": [
+      "div.cookie-consent-banner"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "settings-appearance",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "0px 8px",
+     "n": 20,
+     "examples": [
+      "div.comment-branch__arc"
+     ],
+     "pages": [
+      "comments-expanded"
+     ]
+    },
+    {
+     "value": "3px",
+     "n": 20,
+     "examples": [
+      "div.ryLANP8-"
+     ],
+     "pages": [
+      "settings-appearance"
+     ]
+    },
+    {
+     "value": "6px",
+     "n": 16,
+     "examples": [
+      "div.I2yTeMqc",
+      "div.context-list-option__art"
+     ],
+     "pages": [
+      "search",
+      "settings-appearance"
+     ]
+    },
+    {
+     "value": "6px 0px",
+     "n": 10,
+     "examples": [
+      "div.vHogbxbv"
+     ],
+     "pages": [
+      "settings-appearance"
+     ]
+    },
+    {
+     "value": "18px",
+     "n": 9,
+     "examples": [
+      "a.context-list-option.context-list-option--with-art",
+      "div.SNLh35ls",
+      "div.context-list-option.context-list-option--with-art"
+     ],
+     "pages": [
+      "new",
+      "search"
+     ]
+    },
+    {
+     "value": "50px",
+     "n": 6,
+     "examples": [
+      "div.content-footer.content-footer--floating"
+     ],
+     "pages": [
+      "comments-expanded",
+      "longread",
+      "news"
+     ]
+    },
+    {
+     "value": "21px",
+     "n": 6,
+     "examples": [
+      "label.field__wrapper"
+     ],
+     "pages": [
+      "discovery",
+      "news"
+     ]
+    },
+    {
+     "value": "48px",
+     "n": 6,
+     "examples": [
+      "button.button.button--size-xl"
+     ],
+     "pages": [
+      "signin-modal"
+     ]
+    },
+    {
+     "value": "0px 28.656px",
+     "n": 4,
+     "examples": [
+      "div.discovery__subsites",
+      "div.settings-wrapper"
+     ],
+     "pages": [
+      "discovery",
+      "settings-appearance"
+     ]
+    }
+   ],
+   "shadow": [
+    {
+     "value": "rgba(0, 0, 0, 0) 0px -1px 0px 0px",
+     "n": 132,
+     "examples": [
+      "div.content.content--short"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "new",
+      "news",
+      "profile",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "rgb(248, 248, 248) 0px 0px 0px 1px inset",
+     "n": 25,
+     "examples": [
+      "button.banner-close.banner-close--1",
+      "button.banner-close.banner-close--2"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "settings-appearance",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "rgb(217, 240, 255) 0px -1px 0px 0px",
+     "n": 24,
+     "examples": [
+      "div.header"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "settings-appearance",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "rgba(0, 0, 0, 0.04) 0px 0px 2px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px 0px, rgba(0, 0, 0, 0.06) 0px -1px 0px 0px inset",
+     "n": 24,
+     "examples": [
+      "button.button.button--size-l"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "settings-appearance",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "rgba(0, 0, 0, 0.1) 0px 0px 25px 0px",
+     "n": 24,
+     "examples": [
+      "div.cookie-consent-banner"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "settings-appearance",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "rgb(229, 229, 229) 0px -1px 0px 0px inset",
+     "n": 14,
+     "examples": [
+      "div.navbar",
+      "div.navbar.recommendations-header"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "news",
+      "profile",
+      "settings-appearance",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "rgb(229, 229, 229) 0px 0px 0px 1px",
+     "n": 6,
+     "examples": [
+      "div.content.content--short"
+     ],
+     "pages": [
+      "comments-expanded",
+      "news"
+     ]
+    },
+    {
+     "value": "rgba(218, 218, 218, 0.31) 0px 0px 0px 1px inset, rgba(255, 255, 255, 0.1) 1px 1px 0px 0px inset, rgba(255, 255, 255, 0.1) -1px -1px 0px 0px inset",
+     "n": 6,
+     "examples": [
+      "div.content-footer.content-footer--floating"
+     ],
+     "pages": [
+      "comments-expanded",
+      "longread",
+      "news"
+     ]
+    },
+    {
+     "value": "rgb(255, 255, 255) 0px 0px 0px 3px",
+     "n": 4,
+     "examples": [
+      "div.subsite-avatar.subsite-card__avatar"
+     ],
+     "pages": [
+      "profile",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "rgb(229, 229, 229) 0px 0px 0px 1px inset",
+     "n": 2,
+     "examples": [
+      "div.entry-steam-pay-widget"
+     ],
+     "pages": [
+      "news"
+     ]
+    },
+    {
+     "value": "rgba(0, 0, 0, 0.08) 0px 4px 20px 0px, rgba(0, 0, 0, 0.16) 0px 0px 1px 0px",
+     "n": 2,
+     "examples": [
+      "div.modal-toggle-surface"
+     ],
+     "pages": [
+      "search"
+     ]
+    },
+    {
+     "value": "rgb(230, 239, 253) 0px 0px 0px 3px",
+     "n": 2,
+     "examples": [
+      "label.field__wrapper"
+     ],
+     "pages": [
+      "signin-modal"
+     ]
+    }
+   ],
+   "opacity": [
+    {
+     "value": "0",
+     "n": 762,
+     "examples": [
+      "div.andropov-media__thumbnail",
+      "img.",
+      "span.h6EBfzHf",
+      "span.sPsHQ8tA"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "settings-appearance",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "0.2",
+     "n": 34,
+     "examples": [
+      "div.reaction-item__image"
+     ],
+     "pages": [
+      "comments-expanded"
+     ]
+    },
+    {
+     "value": "0.8",
+     "n": 31,
+     "examples": [
+      "div.dot-loader__item"
+     ],
+     "pages": [
+      "404",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "settings-appearance",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "0.796792",
+     "n": 4,
+     "examples": [
+      "div.dot-loader__item"
+     ],
+     "pages": [
+      "new",
+      "news",
+      "profile",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "0.799746",
+     "n": 3,
+     "examples": [
+      "div.dot-loader__item"
+     ],
+     "pages": [
+      "404",
+      "new"
+     ]
+    },
+    {
+     "value": "0.294613",
+     "n": 3,
+     "examples": [
+      "div.andropov-media__thumbnail"
+     ],
+     "pages": [
+      "404"
+     ]
+    },
+    {
+     "value": "0.705387",
+     "n": 3,
+     "examples": [
+      "img."
+     ],
+     "pages": [
+      "404"
+     ]
+    },
+    {
+     "value": "0.796764",
+     "n": 3,
+     "examples": [
+      "div.dot-loader__item"
+     ],
+     "pages": [
+      "discovery",
+      "news",
+      "profile"
+     ]
+    },
+    {
+     "value": "0.875217",
+     "n": 3,
+     "examples": [
+      "div.skeleton-content__wrapper"
+     ],
+     "pages": [
+      "home-popular"
+     ]
+    },
+    {
+     "value": "0.999653",
+     "n": 3,
+     "examples": [
+      "div.skeleton-content__wrapper"
+     ],
+     "pages": [
+      "home-popular"
+     ]
+    },
+    {
+     "value": "0.790084",
+     "n": 2,
+     "examples": [
+      "div.dot-loader__item"
+     ],
+     "pages": [
+      "404",
+      "longread"
+     ]
+    },
+    {
+     "value": "0.816894",
+     "n": 2,
+     "examples": [
+      "div.skeleton-content__wrapper"
+     ],
+     "pages": [
+      "404"
+     ]
+    },
+    {
+     "value": "0.8086",
+     "n": 2,
+     "examples": [
+      "div.skeleton-content__wrapper"
+     ],
+     "pages": [
+      "404"
+     ]
+    },
+    {
+     "value": "0.816891",
+     "n": 2,
+     "examples": [
+      "div.skeleton-content__wrapper"
+     ],
+     "pages": [
+      "404"
+     ]
+    },
+    {
+     "value": "0.633042",
+     "n": 2,
+     "examples": [
+      "div.skeleton-content__wrapper"
+     ],
+     "pages": [
+      "discovery"
+     ]
+    },
+    {
+     "value": "0.783593",
+     "n": 2,
+     "examples": [
+      "div.skeleton-content__wrapper"
+     ],
+     "pages": [
+      "discovery"
+     ]
+    },
+    {
+     "value": "0.5",
+     "n": 2,
+     "examples": [
+      "button.button.button--size-xl"
+     ],
+     "pages": [
+      "signin-modal"
+     ]
+    },
+    {
+     "value": "0.949729",
+     "n": 2,
+     "examples": [
+      "div.skeleton-content__wrapper"
+     ],
+     "pages": [
+      "topic-games"
+     ]
+    },
+    {
+     "value": "0.633653",
+     "n": 2,
+     "examples": [
+      "div.skeleton-content__wrapper"
+     ],
+     "pages": [
+      "topic-games"
+     ]
+    },
+    {
+     "value": "0.623367",
+     "n": 1,
+     "examples": [
+      "div.dot-loader__item"
+     ],
+     "pages": [
+      "404"
+     ]
+    },
+    {
+     "value": "0.21898",
+     "n": 1,
+     "examples": [
+      "div.dot-loader__item"
+     ],
+     "pages": [
+      "comments-expanded"
+     ]
+    },
+    {
+     "value": "0.276454",
+     "n": 1,
+     "examples": [
+      "div.dot-loader__item"
+     ],
+     "pages": [
+      "comments-expanded"
+     ]
+    },
+    {
+     "value": "0.399441",
+     "n": 1,
+     "examples": [
+      "div.dot-loader__item"
+     ],
+     "pages": [
+      "comments-expanded"
+     ]
+    },
+    {
+     "value": "0.558677",
+     "n": 1,
+     "examples": [
+      "div.skeleton-content__wrapper"
+     ],
+     "pages": [
+      "comments-expanded"
+     ]
+    },
+    {
+     "value": "0.7337",
+     "n": 1,
+     "examples": [
+      "div.skeleton-content__wrapper"
+     ],
+     "pages": [
+      "comments-expanded"
+     ]
+    },
+    {
+     "value": "0.25185",
+     "n": 1,
+     "examples": [
+      "div.dot-loader__item"
+     ],
+     "pages": [
+      "comments-expanded"
+     ]
+    },
+    {
+     "value": "0.348815",
+     "n": 1,
+     "examples": [
+      "div.dot-loader__item"
+     ],
+     "pages": [
+      "comments-expanded"
+     ]
+    },
+    {
+     "value": "0.540242",
+     "n": 1,
+     "examples": [
+      "div.dot-loader__item"
+     ],
+     "pages": [
+      "comments-expanded"
+     ]
+    },
+    {
+     "value": "0.592096",
+     "n": 1,
+     "examples": [
+      "div.skeleton-content__wrapper"
+     ],
+     "pages": [
+      "comments-expanded"
+     ]
+    },
+    {
+     "value": "0.7921",
+     "n": 1,
+     "examples": [
+      "div.skeleton-content__wrapper"
+     ],
+     "pages": [
+      "comments-expanded"
+     ]
+    },
+    {
+     "value": "0.672767",
+     "n": 1,
+     "examples": [
+      "div.dot-loader__item"
+     ],
+     "pages": [
+      "discovery"
+     ]
+    },
+    {
+     "value": "0.763001",
+     "n": 1,
+     "examples": [
+      "div.dot-loader__item"
+     ],
+     "pages": [
+      "discovery"
+     ]
+    },
+    {
+     "value": "0.53802",
+     "n": 1,
+     "examples": [
+      "div.dot-loader__item"
+     ],
+     "pages": [
+      "home-popular"
+     ]
+    },
+    {
+     "value": "0.767162",
+     "n": 1,
+     "examples": [
+      "div.dot-loader__item"
+     ],
+     "pages": [
+      "home-popular"
+     ]
+    },
+    {
+     "value": "0.778954",
+     "n": 1,
+     "examples": [
+      "div.dot-loader__item"
+     ],
+     "pages": [
+      "longread"
+     ]
+    },
+    {
+     "value": "0.711302",
+     "n": 1,
+     "examples": [
+      "div.dot-loader__item"
+     ],
+     "pages": [
+      "new"
+     ]
+    },
+    {
+     "value": "0.297732",
+     "n": 1,
+     "examples": [
+      "div.dot-loader__item"
+     ],
+     "pages": [
+      "new"
+     ]
+    },
+    {
+     "value": "0.705871",
+     "n": 1,
+     "examples": [
+      "video."
+     ],
+     "pages": [
+      "new"
+     ]
+    },
+    {
+     "value": "0.673029",
+     "n": 1,
+     "examples": [
+      "div.dot-loader__item"
+     ],
+     "pages": [
+      "new"
+     ]
+    },
+    {
+     "value": "0.232136",
+     "n": 1,
+     "examples": [
+      "div.dot-loader__item"
+     ],
+     "pages": [
+      "new"
+     ]
+    },
+    {
+     "value": "0.858155",
+     "n": 1,
+     "examples": [
+      "div.skeleton-content__wrapper"
+     ],
+     "pages": [
+      "news"
+     ]
+    },
+    {
+     "value": "0.8665",
+     "n": 1,
+     "examples": [
+      "div.skeleton-content__wrapper"
+     ],
+     "pages": [
+      "news"
+     ]
+    },
+    {
+     "value": "0.928971",
+     "n": 1,
+     "examples": [
+      "div.andropov-media__thumbnail"
+     ],
+     "pages": [
+      "news"
+     ]
+    },
+    {
+     "value": "0.0710291",
+     "n": 1,
+     "examples": [
+      "img."
+     ],
+     "pages": [
+      "news"
+     ]
+    },
+    {
+     "value": "0.858114",
+     "n": 1,
+     "examples": [
+      "div.skeleton-content__wrapper"
+     ],
+     "pages": [
+      "news"
+     ]
+    },
+    {
+     "value": "0.86645",
+     "n": 1,
+     "examples": [
+      "div.skeleton-content__wrapper"
+     ],
+     "pages": [
+      "news"
+     ]
+    },
+    {
+     "value": "0.232704",
+     "n": 1,
+     "examples": [
+      "div.dot-loader__item"
+     ],
+     "pages": [
+      "search"
+     ]
+    },
+    {
+     "value": "0.307814",
+     "n": 1,
+     "examples": [
+      "div.dot-loader__item"
+     ],
+     "pages": [
+      "search"
+     ]
+    },
+    {
+     "value": "0.462051",
+     "n": 1,
+     "examples": [
+      "div.dot-loader__item"
+     ],
+     "pages": [
+      "search"
+     ]
+    },
+    {
+     "value": "0.57591",
+     "n": 1,
+     "examples": [
+      "img."
+     ],
+     "pages": [
+      "search"
+     ]
+    },
+    {
+     "value": "0.740153",
+     "n": 1,
+     "examples": [
+      "div.dot-loader__item"
+     ],
+     "pages": [
+      "search"
+     ]
+    },
+    {
+     "value": "0.386093",
+     "n": 1,
+     "examples": [
+      "div.dot-loader__item"
+     ],
+     "pages": [
+      "search"
+     ]
+    },
+    {
+     "value": "0.625164",
+     "n": 1,
+     "examples": [
+      "div.dot-loader__item"
+     ],
+     "pages": [
+      "settings-appearance"
+     ]
+    },
+    {
+     "value": "0.798454",
+     "n": 1,
+     "examples": [
+      "div.dot-loader__item"
+     ],
+     "pages": [
+      "settings-appearance"
+     ]
+    },
+    {
+     "value": "0.762316",
+     "n": 1,
+     "examples": [
+      "div.dot-loader__item"
+     ],
+     "pages": [
+      "settings-appearance"
+     ]
+    },
+    {
+     "value": "0.477977",
+     "n": 1,
+     "examples": [
+      "div.dot-loader__item"
+     ],
+     "pages": [
+      "settings-appearance"
+     ]
+    },
+    {
+     "value": "0.241455",
+     "n": 1,
+     "examples": [
+      "div.dot-loader__item"
+     ],
+     "pages": [
+      "signin-modal"
+     ]
+    },
+    {
+     "value": "0.326812",
+     "n": 1,
+     "examples": [
+      "div.dot-loader__item"
+     ],
+     "pages": [
+      "signin-modal"
+     ]
+    },
+    {
+     "value": "0.498924",
+     "n": 1,
+     "examples": [
+      "div.dot-loader__item"
+     ],
+     "pages": [
+      "signin-modal"
+     ]
+    },
+    {
+     "value": "0.480008",
+     "n": 1,
+     "examples": [
+      "div.dot-loader__item"
+     ],
+     "pages": [
+      "signin-modal"
+     ]
+    },
+    {
+     "value": "0.201384",
+     "n": 1,
+     "examples": [
+      "div.dot-loader__item"
+     ],
+     "pages": [
+      "signin-modal"
+     ]
+    },
+    {
+     "value": "0.225155",
+     "n": 1,
+     "examples": [
+      "div.dot-loader__item"
+     ],
+     "pages": [
+      "signin-modal"
+     ]
+    },
+    {
+     "value": "0.79836",
+     "n": 1,
+     "examples": [
+      "div.dot-loader__item"
+     ],
+     "pages": [
+      "topic-games"
+     ]
+    }
+   ],
+   "backdrop": [
+    {
+     "value": "blur(20px)",
+     "n": 27,
+     "examples": [
+      "button.banner-close.banner-close--1",
+      "button.banner-close.banner-close--2",
+      "button.modal-window__close"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "settings-appearance",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "blur(17px)",
+     "n": 6,
+     "examples": [
+      "div.content-footer.content-footer--floating"
+     ],
+     "pages": [
+      "comments-expanded",
+      "longread",
+      "news"
+     ]
+    },
+    {
+     "value": "blur(15px)",
+     "n": 2,
+     "examples": [
+      "div.modal-overlay.modal-overlay--fit-cover"
+     ],
+     "pages": [
+      "signin-modal"
+     ]
+    }
+   ],
+   "transition": [
+    {
+     "value": "opacity 0.2s",
+     "n": 1399,
+     "examples": [
+      "div.andropov-media__thumbnail",
+      "img.",
+      "video."
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "settings-appearance",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "opacity 0.1s ease-in-out",
+     "n": 919,
+     "examples": [
+      "div.andropov-video-player__overlay",
+      "img."
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "settings-appearance",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "opacity 0.25s ease-in-out, filter 0.25s ease-in-out, transform 0.25s ease-in-out",
+     "n": 204,
+     "examples": [
+      "span.sPsHQ8tA"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "settings-appearance",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "transform 0.2s",
+     "n": 197,
+     "examples": [
+      "div.reaction-item__icon"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "new",
+      "news",
+      "profile",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "opacity 0.15s",
+     "n": 138,
+     "examples": [
+      "span.h6EBfzHf",
+      "svg.icon.icon--arrow_up_right"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "settings-appearance",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "height 0.14s ease-out",
+     "n": 100,
+     "examples": [
+      "span.sU8Av-ek"
+     ],
+     "pages": [
+      "new"
+     ]
+    },
+    {
+     "value": "background-color 0.1s linear, border-color 0.1s linear, box-shadow 0.1s linear",
+     "n": 20,
+     "examples": [
+      "div.comments-form.comments-form--collapsed",
+      "div.radio__control",
+      "label.field__wrapper"
+     ],
+     "pages": [
+      "comments-expanded",
+      "discovery",
+      "news",
+      "search",
+      "settings-appearance",
+      "signin-modal"
+     ]
+    },
+    {
+     "value": "color 0.15s",
+     "n": 14,
+     "examples": [
+      "a.tabs__tab",
+      "a.tabs__tab--active",
+      "button.tabs__tab--active"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "news",
+      "profile",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "transform 0.18s",
+     "n": 2,
+     "examples": [
+      "svg.icon.icon--chevron_up_big"
+     ],
+     "pages": [
+      "comments-expanded"
+     ]
+    },
+    {
+     "value": "opacity 0.25s ease-in-out, transform 0.25s ease-in-out",
+     "n": 2,
+     "examples": [
+      "span.sPsHQ8tA"
+     ],
+     "pages": [
+      "new"
+     ]
+    },
+    {
+     "value": "background-color linear, border-color linear, box-shadow 0.1s linear",
+     "n": 2,
+     "examples": [
+      "div.radio__control"
+     ],
+     "pages": [
+      "settings-appearance"
+     ]
+    },
+    {
+     "value": "transform 0.12s ease-out",
+     "n": 1,
+     "examples": [
+      "button.p3a3C2tC"
+     ],
+     "pages": [
+      "new"
+     ]
+    },
+    {
+     "value": "background-color 0.2s ease-out",
+     "n": 1,
+     "examples": [
+      "div.SNLh35ls"
+     ],
+     "pages": [
+      "new"
+     ]
+    }
+   ],
+   "zindex": [
+    {
+     "value": "1 relative",
+     "n": 913,
+     "examples": [
+      "button.content-footer-button.content-footer-button--default",
+      "div.andropov-video-player.andropov-video-player--loading",
+      "div.andropov-video-player.andropov-video-player--with-controls",
+      "div.content-list"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "1 absolute",
+     "n": 43,
+     "examples": [
+      "button.banner-close.banner-close--1",
+      "button.banner-close.banner-close--2",
+      "div.andropov-video-player__overlay",
+      "div.radio__control"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "settings-appearance",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "0 relative",
+     "n": 33,
+     "examples": [
+      "div.andropov-video-player",
+      "div.andropov-video-player.andropov-video-player--loading",
+      "div.andropov-video-player.andropov-video-player--with-controls",
+      "div.lZiytKLX"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "settings-appearance",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "10 sticky",
+     "n": 24,
+     "examples": [
+      "div.bar"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "settings-appearance",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "2 fixed",
+     "n": 24,
+     "examples": [
+      "div.cookie-consent-banner"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "settings-appearance",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "0 absolute",
+     "n": 6,
+     "examples": [
+      "a.content__link"
+     ],
+     "pages": [
+      "comments-expanded",
+      "news"
+     ]
+    },
+    {
+     "value": "4 relative",
+     "n": 4,
+     "examples": [
+      "div.subsite-card__header"
+     ],
+     "pages": [
+      "profile",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "3 relative",
+     "n": 4,
+     "examples": [
+      "div.subsite-avatar.subsite-card__avatar"
+     ],
+     "pages": [
+      "profile",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "11 fixed",
+     "n": 4,
+     "examples": [
+      "div.modal-overlay.modal-overlay--fit-cover",
+      "div.quick-search__underlay"
+     ],
+     "pages": [
+      "search",
+      "signin-modal"
+     ]
+    },
+    {
+     "value": "8 fixed",
+     "n": 2,
+     "examples": [
+      "div.scroll-to-top"
+     ],
+     "pages": [
+      "comments-expanded"
+     ]
+    },
+    {
+     "value": "11 relative",
+     "n": 2,
+     "examples": [
+      "div.quick-search__container"
+     ],
+     "pages": [
+      "search"
+     ]
+    }
+   ]
+  },
+  "dark": {
+   "color": [
+    {
+     "value": "text rgb(201, 204, 207)",
+     "n": 1549,
+     "examples": [
+      "button.button.button--size-l",
+      "div.distribution__text",
+      "div.quick-search-dropdown__title",
+      "span."
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "settings-appearance",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "text rgb(150, 156, 157)",
+     "n": 1100,
+     "examples": [
+      "div.K0bZe5rs",
+      "div.context-list-option__details",
+      "p.sidebar-apps-promo__text",
+      "span."
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "settings-appearance",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "text rgb(65, 138, 244)",
+     "n": 140,
+     "examples": [
+      "a.",
+      "a.link-button.link-button--default",
+      "button.link-button.link-button--default",
+      "button.link-button.link-button--small"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "settings-appearance",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "text rgb(255, 255, 255)",
+     "n": 41,
+     "examples": [
+      "button.button.button--size-l",
+      "button.button.button--size-m",
+      "button.button.button--size-s",
+      "button.button.button--size-xl"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "settings-appearance",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "text rgb(51, 160, 62)",
+     "n": 18,
+     "examples": [
+      "div.subsite-rating.subsite-rating--positive",
+      "span.HxI9YlyL",
+      "span.subsite-rank__change.subsite-rank__change--positive"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "settings-appearance",
+      "signin-modal",
+      "topic-games"
+     ]
+    }
+   ],
+   "background": [
+    {
+     "value": "rgb(51, 51, 51)",
+     "n": 844,
+     "examples": [
+      "button.button.button--size-m",
+      "button.button.button--size-s",
+      "button.button.button--size-xl",
+      "div.reaction-item"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "settings-appearance",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "rgb(53, 52, 54)",
+     "n": 266,
+     "examples": [
+      "div.ryLANP8-",
+      "div.skeleton-bar",
+      "div.skeleton-circle",
+      "div.subsite-avatar.subsite-card__avatar"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "settings-appearance",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "rgb(35, 35, 36)",
+     "n": 223,
+     "examples": [
+      "a._1jPJHnAB",
+      "a.andropov-link",
+      "div.content",
+      "div.content.content--short"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "settings-appearance",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "color(srgb 0.359608 0.370196 0.374118)",
+     "n": 100,
+     "examples": [
+      "span.sU8Av-ek"
+     ],
+     "pages": [
+      "new"
+     ]
+    },
+    {
+     "value": "rgb(150, 156, 157)",
+     "n": 53,
+     "examples": [
+      "div.dot-loader__item",
+      "span.sidebar-apps-promo__qr"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "settings-appearance",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "rgb(65, 138, 244)",
+     "n": 33,
+     "examples": [
+      "button.button.button--size-l",
+      "button.button.button--size-m",
+      "button.button.button--size-s",
+      "button.button.button--size-xl"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "settings-appearance",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "rgb(255, 255, 255)",
+     "n": 28,
+     "examples": [
+      "button.banner-close.banner-close--1",
+      "div.andropov-video-player-slider__bar.andropov-video-player-slider__bar--default"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "settings-appearance",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "rgb(44, 44, 45)",
+     "n": 21,
+     "examples": [
+      "button.button.button--size-l",
+      "div.andropov-audio",
+      "div.comments-form.comments-form--collapsed",
+      "label.field__wrapper"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "settings-appearance",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "rgb(38, 40, 43)",
+     "n": 16,
+     "examples": [
+      "div._5KCvTuTZ",
+      "div.header"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "settings-appearance",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "linear-gradient(to right, rgb(51, 160, 62) 0px, rgb(106, 234, 119) 10%, rgb(51, 160, 62) 20%)",
+     "n": 14,
+     "examples": [
+      "span.HxI9YlyL"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "settings-appearance",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "rgba(255, 255, 255, 0.3)",
+     "n": 14,
+     "examples": [
+      "div.andropov-video-player-slider__track"
+     ],
+     "pages": [
+      "404",
+      "home-popular",
+      "longread",
+      "new",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "rgb(0, 0, 0)",
+     "n": 9,
+     "examples": [
+      "div.vHogbxbv",
+      "video."
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "home-popular",
+      "longread",
+      "new",
+      "settings-appearance",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "linear-gradient(0deg, rgba(0, 0, 0, 0.9) 15%, rgba(0, 0, 0, 0))",
+     "n": 7,
+     "examples": [
+      "div.andropov-video-player__panel"
+     ],
+     "pages": [
+      "404",
+      "home-popular",
+      "longread",
+      "new",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "rgba(255, 255, 255, 0.4)",
+     "n": 6,
+     "examples": [
+      "div.andropov-video-player-slider__bar.andropov-video-player-slider__bar--helper"
+     ],
+     "pages": [
+      "404",
+      "home-popular",
+      "longread",
+      "new",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "rgb(67, 58, 9)",
+     "n": 5,
+     "examples": [
+      "div.reaction-item"
+     ],
+     "pages": [
+      "404",
+      "discovery",
+      "home-popular"
+     ]
+    },
+    {
+     "value": "rgba(59, 59, 59, 0.26)",
+     "n": 3,
+     "examples": [
+      "div.content-footer.content-footer--floating"
+     ],
+     "pages": [
+      "comments-expanded",
+      "longread",
+      "news"
+     ]
+    },
+    {
+     "value": "rgb(28, 28, 28)",
+     "n": 3,
+     "examples": [
+      "div.radio__control",
+      "label.field__wrapper"
+     ],
+     "pages": [
+      "settings-appearance",
+      "signin-modal"
+     ]
+    },
+    {
+     "value": "rgba(0, 0, 0, 0.5)",
+     "n": 2,
+     "examples": [
+      "div.modal-overlay.modal-overlay--fit-cover",
+      "div.quick-search__underlay"
+     ],
+     "pages": [
+      "search",
+      "signin-modal"
+     ]
+    },
+    {
+     "value": "rgb(31, 31, 31)",
+     "n": 2,
+     "examples": [
+      "div.modal-toggle-surface",
+      "label.field__wrapper"
+     ],
+     "pages": [
+      "search"
+     ]
+    },
+    {
+     "value": "rgb(18, 18, 18)",
+     "n": 2,
+     "examples": [
+      "div._5KCvTuTZ",
+      "div.mADoi96g"
+     ],
+     "pages": [
+      "settings-appearance"
+     ]
+    },
+    {
+     "value": "rgb(65, 48, 86)",
+     "n": 2,
+     "examples": [
+      "div.ryLANP8-"
+     ],
+     "pages": [
+      "settings-appearance"
+     ]
+    },
+    {
+     "value": "rgb(81, 73, 95)",
+     "n": 2,
+     "examples": [
+      "div.ryLANP8-"
+     ],
+     "pages": [
+      "settings-appearance"
+     ]
+    },
+    {
+     "value": "radial-gradient(50% 100% at 0% 0%, rgba(0, 154, 255, 0.18), rgba(0, 154, 255, 0)), radial-gradient(39.68% 100% at 100% 0%, rgba(196, 0, 255, 0.18), rgba(196, 0,",
+     "n": 1,
+     "examples": [
+      "div._2Ihm2HEX"
+     ],
+     "pages": [
+      "news"
+     ]
+    },
+    {
+     "value": "radial-gradient(80% 120% at 20% 80%, rgb(48, 125, 240) 40%, rgb(129, 97, 250) 90%)",
+     "n": 1,
+     "examples": [
+      "a.link-button.link-button--default"
+     ],
+     "pages": [
+      "news"
+     ]
+    },
+    {
+     "value": "rgb(49, 49, 49)",
+     "n": 1,
+     "examples": [
+      "div.context-list-option.context-list-option--with-art"
+     ],
+     "pages": [
+      "search"
+     ]
+    },
+    {
+     "value": "rgb(22, 22, 23)",
+     "n": 1,
+     "examples": [
+      "div.mADoi96g"
+     ],
+     "pages": [
+      "settings-appearance"
+     ]
+    },
+    {
+     "value": "rgb(24, 13, 43)",
+     "n": 1,
+     "examples": [
+      "div.mADoi96g"
+     ],
+     "pages": [
+      "settings-appearance"
+     ]
+    },
+    {
+     "value": "rgb(63, 27, 96)",
+     "n": 1,
+     "examples": [
+      "div._5KCvTuTZ"
+     ],
+     "pages": [
+      "settings-appearance"
+     ]
+    },
+    {
+     "value": "radial-gradient(42% 170% at 12% 105%, rgb(102, 31, 80), rgba(0, 0, 0, 0)), radial-gradient(58% 145% at 45% -38%, rgb(101, 45, 120), rgba(0, 0, 0, 0)), radial-gr",
+     "n": 1,
+     "examples": [
+      "div._5KCvTuTZ"
+     ],
+     "pages": [
+      "settings-appearance"
+     ]
+    },
+    {
+     "value": "rgb(35, 21, 53)",
+     "n": 1,
+     "examples": [
+      "div.vHogbxbv"
+     ],
+     "pages": [
+      "settings-appearance"
+     ]
+    },
+    {
+     "value": "rgb(8, 197, 221)",
+     "n": 1,
+     "examples": [
+      "div.I2yTeMqc"
+     ],
+     "pages": [
+      "settings-appearance"
+     ]
+    },
+    {
+     "value": "rgb(25, 20, 39)",
+     "n": 1,
+     "examples": [
+      "div.mADoi96g"
+     ],
+     "pages": [
+      "settings-appearance"
+     ]
+    },
+    {
+     "value": "rgb(57, 38, 96)",
+     "n": 1,
+     "examples": [
+      "div._5KCvTuTZ"
+     ],
+     "pages": [
+      "settings-appearance"
+     ]
+    },
+    {
+     "value": "linear-gradient(rgb(57, 38, 96), rgb(41, 22, 77))",
+     "n": 1,
+     "examples": [
+      "div._5KCvTuTZ"
+     ],
+     "pages": [
+      "settings-appearance"
+     ]
+    },
+    {
+     "value": "rgb(43, 39, 56)",
+     "n": 1,
+     "examples": [
+      "div.vHogbxbv"
+     ],
+     "pages": [
+      "settings-appearance"
+     ]
+    },
+    {
+     "value": "rgb(196, 255, 56)",
+     "n": 1,
+     "examples": [
+      "div.I2yTeMqc"
+     ],
+     "pages": [
+      "settings-appearance"
+     ]
+    },
+    {
+     "value": "rgb(27, 28, 29)",
+     "n": 1,
+     "examples": [
+      "div.mADoi96g"
+     ],
+     "pages": [
+      "settings-appearance"
+     ]
+    },
+    {
+     "value": "rgba(255, 255, 255, 0.15)",
+     "n": 1,
+     "examples": [
+      "button.modal-window__close"
+     ],
+     "pages": [
+      "signin-modal"
+     ]
+    }
+   ],
+   "border": [
+    {
+     "value": "top 1px solid rgb(35, 35, 36)",
+     "n": 65,
+     "examples": [
+      "a.author__avatar-sticker"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "right 1px solid rgb(35, 35, 36)",
+     "n": 65,
+     "examples": [
+      "a.author__avatar-sticker"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "bottom 1px solid rgb(35, 35, 36)",
+     "n": 65,
+     "examples": [
+      "a.author__avatar-sticker"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "left 1px solid rgb(35, 35, 36)",
+     "n": 65,
+     "examples": [
+      "a.author__avatar-sticker"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "bottom 1px solid rgb(53, 52, 54)",
+     "n": 14,
+     "examples": [
+      "a.andropov-link",
+      "div.comment-branch__arc",
+      "div.discovery__header"
+     ],
+     "pages": [
+      "comments-expanded",
+      "discovery"
+     ]
+    },
+    {
+     "value": "left 1px solid rgb(53, 52, 54)",
+     "n": 14,
+     "examples": [
+      "a.andropov-link",
+      "div.comment-branch.comment-branch--visible",
+      "div.comment-branch__arc"
+     ],
+     "pages": [
+      "comments-expanded"
+     ]
+    },
+    {
+     "value": "left 1px solid rgba(0, 0, 0, 0)",
+     "n": 9,
+     "examples": [
+      "div.comment-branch.comment-branch--interactable"
+     ],
+     "pages": [
+      "comments-expanded"
+     ]
+    },
+    {
+     "value": "top 1px solid rgba(0, 0, 0, 0.03)",
+     "n": 8,
+     "examples": [
+      "div.comments-form.comments-form--collapsed",
+      "div.radio__control",
+      "label.field__wrapper"
+     ],
+     "pages": [
+      "comments-expanded",
+      "discovery",
+      "news",
+      "settings-appearance"
+     ]
+    },
+    {
+     "value": "right 1px solid rgba(0, 0, 0, 0.03)",
+     "n": 8,
+     "examples": [
+      "div.comments-form.comments-form--collapsed",
+      "div.radio__control",
+      "label.field__wrapper"
+     ],
+     "pages": [
+      "comments-expanded",
+      "discovery",
+      "news",
+      "settings-appearance"
+     ]
+    },
+    {
+     "value": "bottom 1px solid rgba(0, 0, 0, 0.03)",
+     "n": 8,
+     "examples": [
+      "div.comments-form.comments-form--collapsed",
+      "div.radio__control",
+      "label.field__wrapper"
+     ],
+     "pages": [
+      "comments-expanded",
+      "discovery",
+      "news",
+      "settings-appearance"
+     ]
+    },
+    {
+     "value": "left 1px solid rgba(0, 0, 0, 0.03)",
+     "n": 8,
+     "examples": [
+      "div.comments-form.comments-form--collapsed",
+      "div.radio__control",
+      "label.field__wrapper"
+     ],
+     "pages": [
+      "comments-expanded",
+      "discovery",
+      "news",
+      "settings-appearance"
+     ]
+    },
+    {
+     "value": "top 1px solid rgb(53, 52, 54)",
+     "n": 4,
+     "examples": [
+      "a.andropov-link",
+      "div.comments-limit.comments-limit--bottom"
+     ],
+     "pages": [
+      "comments-expanded",
+      "news"
+     ]
+    },
+    {
+     "value": "right 1px solid rgb(53, 52, 54)",
+     "n": 3,
+     "examples": [
+      "a.andropov-link"
+     ],
+     "pages": [
+      "comments-expanded"
+     ]
+    },
+    {
+     "value": "top 1px solid rgb(65, 138, 244)",
+     "n": 2,
+     "examples": [
+      "div.radio__control",
+      "label.field__wrapper"
+     ],
+     "pages": [
+      "settings-appearance",
+      "signin-modal"
+     ]
+    },
+    {
+     "value": "right 1px solid rgb(65, 138, 244)",
+     "n": 2,
+     "examples": [
+      "div.radio__control",
+      "label.field__wrapper"
+     ],
+     "pages": [
+      "settings-appearance",
+      "signin-modal"
+     ]
+    },
+    {
+     "value": "bottom 1px solid rgb(65, 138, 244)",
+     "n": 2,
+     "examples": [
+      "div.radio__control",
+      "label.field__wrapper"
+     ],
+     "pages": [
+      "settings-appearance",
+      "signin-modal"
+     ]
+    },
+    {
+     "value": "left 1px solid rgb(65, 138, 244)",
+     "n": 2,
+     "examples": [
+      "div.radio__control",
+      "label.field__wrapper"
+     ],
+     "pages": [
+      "settings-appearance",
+      "signin-modal"
+     ]
+    },
+    {
+     "value": "top 4px solid rgb(255, 255, 255)",
+     "n": 1,
+     "examples": [
+      "div.spinner.spinner--default"
+     ],
+     "pages": [
+      "404"
+     ]
+    },
+    {
+     "value": "right 4px solid rgba(0, 0, 0, 0.3)",
+     "n": 1,
+     "examples": [
+      "div.spinner.spinner--default"
+     ],
+     "pages": [
+      "404"
+     ]
+    },
+    {
+     "value": "bottom 4px solid rgba(0, 0, 0, 0.3)",
+     "n": 1,
+     "examples": [
+      "div.spinner.spinner--default"
+     ],
+     "pages": [
+      "404"
+     ]
+    },
+    {
+     "value": "left 4px solid rgba(0, 0, 0, 0.3)",
+     "n": 1,
+     "examples": [
+      "div.spinner.spinner--default"
+     ],
+     "pages": [
+      "404"
+     ]
+    },
+    {
+     "value": "top 1px solid rgb(54, 54, 54)",
+     "n": 1,
+     "examples": [
+      "label.field__wrapper"
+     ],
+     "pages": [
+      "search"
+     ]
+    },
+    {
+     "value": "right 1px solid rgb(54, 54, 54)",
+     "n": 1,
+     "examples": [
+      "label.field__wrapper"
+     ],
+     "pages": [
+      "search"
+     ]
+    },
+    {
+     "value": "bottom 1px solid rgb(54, 54, 54)",
+     "n": 1,
+     "examples": [
+      "label.field__wrapper"
+     ],
+     "pages": [
+      "search"
+     ]
+    },
+    {
+     "value": "left 1px solid rgb(54, 54, 54)",
+     "n": 1,
+     "examples": [
+      "label.field__wrapper"
+     ],
+     "pages": [
+      "search"
+     ]
+    }
+   ],
+   "type": [
+    {
+     "value": "Roboto 15px/22px w500 lsnormal",
+     "n": 936,
+     "examples": [
+      "a.author__name",
+      "div.andropov-link__title",
+      "div.reaction-item",
+      "div.subsite-rating.subsite-rating--positive"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "settings-appearance",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "Roboto 17px/26px w400 lsnormal",
+     "n": 650,
+     "examples": [
+      "a.link-button.link-button--default",
+      "a.news-widget__title",
+      "button.link-button.link-button--default",
+      "div.error-page__dummy"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "settings-appearance",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "Roboto 15px/22px w400 lsnormal",
+     "n": 482,
+     "examples": [
+      "button.dropdown__label",
+      "div.distribution__text",
+      "p.",
+      "p.Mb79zeAm"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "settings-appearance",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "Roboto 13px/18px w400 lsnormal",
+     "n": 314,
+     "examples": [
+      "a.content-header__topic",
+      "div.andropov-link__hostname",
+      "div.author__details",
+      "div.content-footer-button__label"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "settings-appearance",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "Roboto 13px/13px w500 lsnormal",
+     "n": 128,
+     "examples": [
+      "button.button.button--size-s"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "Roboto 20px/26px w500 lsnormal",
+     "n": 107,
+     "examples": [
+      "a.",
+      "h1.",
+      "span.",
+      "span.content-title__editorial"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "Roboto 13px/18px w500 lsnormal",
+     "n": 63,
+     "examples": [
+      "a.author__name",
+      "a.comment-header__post-title",
+      "div.andropov-video-player__time"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "settings-appearance",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "Roboto 15px/19px w400 lsnormal",
+     "n": 37,
+     "examples": [
+      "div.content-comment__text"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "news",
+      "profile"
+     ]
+    },
+    {
+     "value": "Roboto 17px/17px w500 lsnormal",
+     "n": 32,
+     "examples": [
+      "button.button.button--size-l",
+      "button.button.button--size-xl"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "settings-appearance",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "Roboto 18px/24px w500 lsnormal",
+     "n": 28,
+     "examples": [
+      "div._0U9bhRna",
+      "span.",
+      "span.content-title__editorial"
+     ],
+     "pages": [
+      "comments-expanded",
+      "longread",
+      "news"
+     ]
+    },
+    {
+     "value": "Roboto 13px/16px w400 lsnormal",
+     "n": 25,
+     "examples": [
+      "span.HxI9YlyL"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "settings-appearance",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "Roboto 15px/15px w500 lsnormal",
+     "n": 16,
+     "examples": [
+      "button.button.button--size-m"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "settings-appearance",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "Roboto 17px/26px w500 lsnormal",
+     "n": 10,
+     "examples": [
+      "div.discovery-list__title",
+      "div.form-section__label",
+      "div.navbar__title",
+      "div.quick-search-dropdown__title"
+     ],
+     "pages": [
+      "discovery",
+      "home-popular",
+      "search",
+      "settings-appearance",
+      "signin-modal"
+     ]
+    },
+    {
+     "value": "Roboto 15px/17.25px w400 lsnormal",
+     "n": 5,
+     "examples": [
+      "button.tabs__tab--active"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "news"
+     ]
+    },
+    {
+     "value": "Roboto 17px/19.55px w400 lsnormal",
+     "n": 5,
+     "examples": [
+      "div.K0bZe5rs"
+     ],
+     "pages": [
+      "settings-appearance"
+     ]
+    },
+    {
+     "value": "Roboto 10px/14px w400 lsnormal",
+     "n": 3,
+     "examples": [
+      "span.subsite-rank__change.subsite-rank__change--positive"
+     ],
+     "pages": [
+      "discovery"
+     ]
+    },
+    {
+     "value": "Roboto 16px/24px w400 lsnormal",
+     "n": 3,
+     "examples": [
+      "div.radio__caption"
+     ],
+     "pages": [
+      "settings-appearance"
+     ]
+    },
+    {
+     "value": "Roboto 16px/24px w700 lsnormal",
+     "n": 1,
+     "examples": [
+      "span."
+     ],
+     "pages": [
+      "comments-expanded"
+     ]
+    },
+    {
+     "value": "Roboto 13px/17.94px w400 lsnormal",
+     "n": 1,
+     "examples": [
+      "span._9vtwmli2"
+     ],
+     "pages": [
+      "news"
+     ]
+    },
+    {
+     "value": "Roboto 22px/30px w500 lsnormal",
+     "n": 1,
+     "examples": [
+      "div.auth-page-layout__title"
+     ],
+     "pages": [
+      "signin-modal"
+     ]
+    },
+    {
+     "value": "Roboto 17px/26px w700 lsnormal",
+     "n": 1,
+     "examples": [
+      "b."
+     ],
+     "pages": [
+      "topic-games"
+     ]
+    }
+   ],
+   "spacing": [
+    {
+     "value": "padding 20px",
+     "n": 1744,
+     "examples": [
+      "div.content-header",
+      "div.discovery__header",
+      "div.distribution.header__main-distribution",
+      "div.navbar"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "settings-appearance",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "padding 8px",
+     "n": 1284,
+     "examples": [
+      "button.scroll-next-button",
+      "div.RfG81WK4",
+      "div.andropov-video-player-slider.andropov-video-player__progress-slider",
+      "div.cookie-consent-banner"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "settings-appearance",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "margin 12px",
+     "n": 755,
+     "examples": [
+      "svg.icon.icon--clock",
+      "svg.icon.icon--feed",
+      "svg.icon.icon--pen"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "settings-appearance",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "padding 12px",
+     "n": 727,
+     "examples": [
+      "a._1jPJHnAB",
+      "button.MaoZbL6q",
+      "button._1jPJHnAB",
+      "div._5KCvTuTZ"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "settings-appearance",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "padding 10px",
+     "n": 697,
+     "examples": [
+      "a.header__logo",
+      "div.context-list-option.context-list-option--with-art",
+      "div.header__left",
+      "div.header__main"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "settings-appearance",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "padding 6px",
+     "n": 344,
+     "examples": [
+      "a.context-list-option.context-list-option--with-art",
+      "button.MaoZbL6q",
+      "div.content",
+      "div.content.content--short"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "settings-appearance",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "padding 4px",
+     "n": 335,
+     "examples": [
+      "a.sidebar-apps-promo__store",
+      "button.icon-button",
+      "div.comment-media",
+      "div.content-repost-label"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "settings-appearance",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "margin 10px",
+     "n": 304,
+     "examples": [
+      "div.andropov-media.andropov-media--rounded",
+      "div.content-comment__avatar",
+      "div.reactions-row.comment-reactions",
+      "div.sidebar-apps-promo__stores"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "settings-appearance",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "margin 20px",
+     "n": 304,
+     "examples": [
+      "button.link-button.link-button--default",
+      "button.link-button.link-button--small",
+      "div.content__read-more",
+      "div.feed-sorting"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "settings-appearance",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "margin 4px",
+     "n": 273,
+     "examples": [
+      "button.MaoZbL6q",
+      "div.comment-text",
+      "div.content-modified",
+      "div.dot-loader__item"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "settings-appearance",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "padding 35px",
+     "n": 272,
+     "examples": [
+      "div.block-text",
+      "div.comment-text",
+      "div.content-repost-label",
+      "div.skeleton-content__block"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "settings-appearance",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "padding 16px",
+     "n": 236,
+     "examples": [
+      "button.button.button--size-l",
+      "div.RfG81WK4",
+      "div.quick-search-dropdown",
+      "div.view"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "settings-appearance",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "margin 8px",
+     "n": 227,
+     "examples": [
+      "a.news-widget__title",
+      "button.GFnAyjfc",
+      "div.andropov-video-player-slider.andropov-video-player__progress-slider",
+      "div.author.comment-header"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "settings-appearance",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "padding 1px",
+     "n": 156,
+     "examples": [
+      "button.button.button--size-s",
+      "div.andropov-video-player__panel"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "padding 14px",
+     "n": 150,
+     "examples": [
+      "button.button.button--size-m",
+      "div.comment-item.comment-item--compact",
+      "div.content__reactions"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "settings-appearance",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "margin 6px",
+     "n": 131,
+     "examples": [
+      "a.app-source-icon",
+      "a.noshrink",
+      "button.GFnAyjfc",
+      "div.comment-footer"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "padding 2px",
+     "n": 116,
+     "examples": [
+      "div.content-modified"
+     ],
+     "pages": [
+      "404",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "margin 2px",
+     "n": 116,
+     "examples": [
+      "div.skeleton-bar",
+      "span.comment-reactions-preview__count",
+      "svg.icon.icon--chevron_down"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "settings-appearance",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "margin -4px",
+     "n": 107,
+     "examples": [
+      "a.comments-counter.content-footer__item",
+      "button.content-footer-button.content-footer-button--default",
+      "div.scrollable.modal-window__content",
+      "div.subsite-card__nickname"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "new",
+      "news",
+      "profile",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "margin 5px",
+     "n": 78,
+     "examples": [
+      "div.comment-reactions-preview",
+      "svg.icon.icon--summary"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "settings-appearance",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "margin 1px",
+     "n": 53,
+     "examples": [
+      "span.h6EBfzHf"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "settings-appearance",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "margin 320px",
+     "n": 46,
+     "examples": [
+      "div.header__layout",
+      "div.layout"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "settings-appearance",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "padding 24px",
+     "n": 40,
+     "examples": [
+      "div._2Ihm2HEX",
+      "div.content-comment__text",
+      "div.eTH37pro",
+      "div.scroll-to-top"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "news",
+      "profile"
+     ]
+    },
+    {
+     "value": "padding 18px",
+     "n": 40,
+     "examples": [
+      "div.skeleton-content"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "news",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "margin -20px",
+     "n": 38,
+     "examples": [
+      "div.scroll-with-arrows.recommendations-header__scroll",
+      "span.HxI9YlyL"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "settings-appearance",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "margin 16px",
+     "n": 37,
+     "examples": [
+      "a.comment-action",
+      "button.news-widget__show-more",
+      "div.JniOJG1z",
+      "div.discovery-feed"
+     ],
+     "pages": [
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "news",
+      "profile",
+      "search",
+      "signin-modal"
+     ]
+    },
+    {
+     "value": "margin -2px",
+     "n": 36,
+     "examples": [
+      "div.andropov-link__hostname",
+      "div.subsite-rank",
+      "svg.icon.icon--arrow_up_right"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "settings-appearance",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "margin 28px",
+     "n": 23,
+     "examples": [
+      "div.sidebar-apps-promo",
+      "div.yXQvIB1Z",
+      "p.Mb79zeAm"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "margin 22px",
+     "n": 20,
+     "examples": [
+      "div.skeleton-content__header"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "news",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "margin 309.547px",
+     "n": 19,
+     "examples": [
+      "div.content-stats-wrapper.content-footer__stats"
+     ],
+     "pages": [
+      "404",
+      "discovery",
+      "home-popular",
+      "news",
+      "profile",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "margin 34.2344px",
+     "n": 14,
+     "examples": [
+      "button.button.button--size-m"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "settings-appearance",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "margin -1px",
+     "n": 14,
+     "examples": [
+      "div.andropov-link__title",
+      "div.comment-branch__arc",
+      "div.content.content--short"
+     ],
+     "pages": [
+      "comments-expanded",
+      "new"
+     ]
+    },
+    {
+     "value": "margin 14px",
+     "n": 12,
+     "examples": [
+      "div.subsite-card__description",
+      "p.sidebar-apps-promo__text"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "margin 322.453px",
+     "n": 12,
+     "examples": [
+      "div.content-stats-wrapper.content-footer__stats"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "home-popular",
+      "profile",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "margin -10px",
+     "n": 11,
+     "examples": [
+      "div.sidebar-apps-promo__stores"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "margin 295.953px",
+     "n": 11,
+     "examples": [
+      "div.content-header__actions"
+     ],
+     "pages": [
+      "404",
+      "discovery",
+      "home-popular",
+      "news"
+     ]
+    },
+    {
+     "value": "margin 80px",
+     "n": 8,
+     "examples": [
+      "div.header__layout",
+      "div.layout"
+     ],
+     "pages": [
+      "404",
+      "home-popular"
+     ]
+    },
+    {
+     "value": "margin -8px",
+     "n": 7,
+     "examples": [
+      "div.andropov-video-player-slider.andropov-video-player__progress-slider"
+     ],
+     "pages": [
+      "404",
+      "home-popular",
+      "longread",
+      "new",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "margin 198.406px",
+     "n": 7,
+     "examples": [
+      "div.content-stats-wrapper.content-footer__stats"
+     ],
+     "pages": [
+      "404",
+      "discovery",
+      "home-popular",
+      "news"
+     ]
+    },
+    {
+     "value": "margin 189.219px",
+     "n": 6,
+     "examples": [
+      "div.content-header__actions"
+     ],
+     "pages": [
+      "404",
+      "discovery",
+      "home-popular",
+      "search"
+     ]
+    },
+    {
+     "value": "margin 291.688px",
+     "n": 6,
+     "examples": [
+      "div.content-header__actions"
+     ],
+     "pages": [
+      "404",
+      "discovery",
+      "home-popular",
+      "longread"
+     ]
+    },
+    {
+     "value": "margin 356.828px",
+     "n": 6,
+     "examples": [
+      "div.content-header__actions"
+     ],
+     "pages": [
+      "404",
+      "discovery",
+      "home-popular",
+      "news"
+     ]
+    },
+    {
+     "value": "margin 326.406px",
+     "n": 6,
+     "examples": [
+      "div.content-stats-wrapper.content-footer__stats"
+     ],
+     "pages": [
+      "404",
+      "discovery",
+      "home-popular",
+      "profile"
+     ]
+    },
+    {
+     "value": "margin 241.047px",
+     "n": 6,
+     "examples": [
+      "div.content-header__actions"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular"
+     ]
+    },
+    {
+     "value": "margin 346.266px",
+     "n": 6,
+     "examples": [
+      "div.content-stats-wrapper.content-footer__stats"
+     ],
+     "pages": [
+      "new",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "padding 3px",
+     "n": 6,
+     "examples": [
+      "li."
+     ],
+     "pages": [
+      "news"
+     ]
+    },
+    {
+     "value": "margin 18px",
+     "n": 6,
+     "examples": [
+      "li."
+     ],
+     "pages": [
+      "news"
+     ]
+    },
+    {
+     "value": "margin 301.125px",
+     "n": 5,
+     "examples": [
+      "div.content-stats-wrapper.content-footer__stats"
+     ],
+     "pages": [
+      "404",
+      "discovery",
+      "home-popular"
+     ]
+    },
+    {
+     "value": "margin 261.609px",
+     "n": 5,
+     "examples": [
+      "div.content-header__actions"
+     ],
+     "pages": [
+      "404",
+      "discovery",
+      "home-popular"
+     ]
+    },
+    {
+     "value": "margin 234.234px",
+     "n": 5,
+     "examples": [
+      "div.content-header__actions"
+     ],
+     "pages": [
+      "404",
+      "discovery",
+      "home-popular"
+     ]
+    },
+    {
+     "value": "margin 239.219px",
+     "n": 5,
+     "examples": [
+      "div.content-header__actions"
+     ],
+     "pages": [
+      "404",
+      "discovery",
+      "home-popular"
+     ]
+    },
+    {
+     "value": "margin 189.609px",
+     "n": 5,
+     "examples": [
+      "div.content-stats-wrapper.content-footer__stats"
+     ],
+     "pages": [
+      "404",
+      "discovery",
+      "home-popular"
+     ]
+    },
+    {
+     "value": "margin 362.875px",
+     "n": 5,
+     "examples": [
+      "div.content-header__actions"
+     ],
+     "pages": [
+      "404",
+      "discovery",
+      "home-popular"
+     ]
+    },
+    {
+     "value": "margin 206.453px",
+     "n": 5,
+     "examples": [
+      "div.content-stats-wrapper.content-footer__stats"
+     ],
+     "pages": [
+      "404",
+      "discovery",
+      "home-popular"
+     ]
+    },
+    {
+     "value": "padding 15px",
+     "n": 5,
+     "examples": [
+      "div.comments-header",
+      "label.field__wrapper"
+     ],
+     "pages": [
+      "comments-expanded",
+      "news",
+      "search",
+      "signin-modal"
+     ]
+    },
+    {
+     "value": "margin 305.594px",
+     "n": 4,
+     "examples": [
+      "div.content-stats-wrapper.content-footer__stats"
+     ],
+     "pages": [
+      "404",
+      "discovery",
+      "home-popular"
+     ]
+    },
+    {
+     "value": "padding 11px",
+     "n": 4,
+     "examples": [
+      "label.field__wrapper"
+     ],
+     "pages": [
+      "discovery",
+      "news"
+     ]
+    },
+    {
+     "value": "margin 331.359px",
+     "n": 3,
+     "examples": [
+      "div.content-header__actions"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "home-popular"
+     ]
+    },
+    {
+     "value": "margin 44px",
+     "n": 3,
+     "examples": [
+      "div.skeleton-bar"
+     ],
+     "pages": [
+      "comments-expanded",
+      "news"
+     ]
+    },
+    {
+     "value": "margin 335.828px",
+     "n": 3,
+     "examples": [
+      "div.content-stats-wrapper.content-footer__stats"
+     ],
+     "pages": [
+      "new",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "margin 330.891px",
+     "n": 3,
+     "examples": [
+      "div.content-stats-wrapper.content-footer__stats"
+     ],
+     "pages": [
+      "new",
+      "profile",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "margin 369.938px",
+     "n": 3,
+     "examples": [
+      "div.content-header__actions"
+     ],
+     "pages": [
+      "profile"
+     ]
+    },
+    {
+     "value": "margin 341.328px",
+     "n": 3,
+     "examples": [
+      "div.content-stats-wrapper.content-footer__stats"
+     ],
+     "pages": [
+      "profile"
+     ]
+    },
+    {
+     "value": "padding 26px",
+     "n": 3,
+     "examples": [
+      "div.radio__caption"
+     ],
+     "pages": [
+      "settings-appearance"
+     ]
+    },
+    {
+     "value": "margin 152.5px",
+     "n": 2,
+     "examples": [
+      "div.spinner.spinner--default"
+     ],
+     "pages": [
+      "404"
+     ]
+    },
+    {
+     "value": "margin 282px",
+     "n": 2,
+     "examples": [
+      "div.spinner.spinner--default"
+     ],
+     "pages": [
+      "404"
+     ]
+    },
+    {
+     "value": "margin 317.969px",
+     "n": 2,
+     "examples": [
+      "div.content-stats-wrapper.content-footer__stats"
+     ],
+     "pages": [
+      "comments-expanded"
+     ]
+    },
+    {
+     "value": "margin 9px",
+     "n": 2,
+     "examples": [
+      "div.discovery-list__title"
+     ],
+     "pages": [
+      "discovery"
+     ]
+    },
+    {
+     "value": "margin 342.031px",
+     "n": 2,
+     "examples": [
+      "div.distribution.header__main-distribution"
+     ],
+     "pages": [
+      "home-popular",
+      "new"
+     ]
+    },
+    {
+     "value": "margin 356.703px",
+     "n": 2,
+     "examples": [
+      "div.content-stats-wrapper.content-footer__stats"
+     ],
+     "pages": [
+      "new"
+     ]
+    },
+    {
+     "value": "margin 337.828px",
+     "n": 2,
+     "examples": [
+      "div.content-stats-wrapper.content-footer__stats"
+     ],
+     "pages": [
+      "new"
+     ]
+    },
+    {
+     "value": "margin 356.109px",
+     "n": 2,
+     "examples": [
+      "div.distribution.header__main-distribution"
+     ],
+     "pages": [
+      "news",
+      "settings-appearance"
+     ]
+    },
+    {
+     "value": "padding 17px",
+     "n": 2,
+     "examples": [
+      "label.field__wrapper"
+     ],
+     "pages": [
+      "news"
+     ]
+    },
+    {
+     "value": "margin -32px",
+     "n": 2,
+     "examples": [
+      "div.subsite-avatar.subsite-card__avatar"
+     ],
+     "pages": [
+      "profile",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "margin 332.891px",
+     "n": 2,
+     "examples": [
+      "div.content-stats-wrapper.content-footer__stats"
+     ],
+     "pages": [
+      "profile"
+     ]
+    },
+    {
+     "value": "margin 48px",
+     "n": 2,
+     "examples": [
+      "div.auth-page-layout__body",
+      "div.auth-page-layout__header"
+     ],
+     "pages": [
+      "signin-modal"
+     ]
+    },
+    {
+     "value": "margin 317.984px",
+     "n": 1,
+     "examples": [
+      "div.content-stats-wrapper.content-footer__stats"
+     ],
+     "pages": [
+      "404"
+     ]
+    },
+    {
+     "value": "margin 294.438px",
+     "n": 1,
+     "examples": [
+      "div.distribution.header__main-distribution"
+     ],
+     "pages": [
+      "comments-expanded"
+     ]
+    },
+    {
+     "value": "margin 24px",
+     "n": 1,
+     "examples": [
+      "div.comment-tree-item-shell.comments__form--root"
+     ],
+     "pages": [
+      "comments-expanded"
+     ]
+    },
+    {
+     "value": "margin 292.031px",
+     "n": 1,
+     "examples": [
+      "div.distribution.header__main-distribution"
+     ],
+     "pages": [
+      "discovery"
+     ]
+    },
+    {
+     "value": "margin 342.875px",
+     "n": 1,
+     "examples": [
+      "div.author.discovery-list__author"
+     ],
+     "pages": [
+      "discovery"
+     ]
+    },
+    {
+     "value": "margin 344.359px",
+     "n": 1,
+     "examples": [
+      "div.author.discovery-list__author"
+     ],
+     "pages": [
+      "discovery"
+     ]
+    },
+    {
+     "value": "margin 335.656px",
+     "n": 1,
+     "examples": [
+      "div.author.discovery-list__author"
+     ],
+     "pages": [
+      "discovery"
+     ]
+    },
+    {
+     "value": "margin 342.688px",
+     "n": 1,
+     "examples": [
+      "div.author.discovery-list__author"
+     ],
+     "pages": [
+      "discovery"
+     ]
+    },
+    {
+     "value": "margin 202.484px",
+     "n": 1,
+     "examples": [
+      "div.author.discovery-list__author"
+     ],
+     "pages": [
+      "discovery"
+     ]
+    },
+    {
+     "value": "margin 390.609px",
+     "n": 1,
+     "examples": [
+      "div.author.discovery-list__author"
+     ],
+     "pages": [
+      "discovery"
+     ]
+    },
+    {
+     "value": "margin 392.734px",
+     "n": 1,
+     "examples": [
+      "div.author.discovery-list__author"
+     ],
+     "pages": [
+      "discovery"
+     ]
+    },
+    {
+     "value": "margin 392.625px",
+     "n": 1,
+     "examples": [
+      "div.author.discovery-list__author"
+     ],
+     "pages": [
+      "discovery"
+     ]
+    },
+    {
+     "value": "margin 400.719px",
+     "n": 1,
+     "examples": [
+      "div.author.discovery-list__author"
+     ],
+     "pages": [
+      "discovery"
+     ]
+    },
+    {
+     "value": "margin 355.172px",
+     "n": 1,
+     "examples": [
+      "div.author.discovery-list__author"
+     ],
+     "pages": [
+      "discovery"
+     ]
+    },
+    {
+     "value": "margin 328.25px",
+     "n": 1,
+     "examples": [
+      "div.distribution.header__main-distribution"
+     ],
+     "pages": [
+      "home-popular"
+     ]
+    },
+    {
+     "value": "margin 339.609px",
+     "n": 1,
+     "examples": [
+      "div.content-header__actions"
+     ],
+     "pages": [
+      "new"
+     ]
+    },
+    {
+     "value": "margin 276.594px",
+     "n": 1,
+     "examples": [
+      "div.content-header__actions"
+     ],
+     "pages": [
+      "new"
+     ]
+    },
+    {
+     "value": "margin 377.672px",
+     "n": 1,
+     "examples": [
+      "div.content-header__actions"
+     ],
+     "pages": [
+      "new"
+     ]
+    },
+    {
+     "value": "margin 348.625px",
+     "n": 1,
+     "examples": [
+      "div.content-header__actions"
+     ],
+     "pages": [
+      "new"
+     ]
+    },
+    {
+     "value": "margin 387.5px",
+     "n": 1,
+     "examples": [
+      "div.content-header__actions"
+     ],
+     "pages": [
+      "new"
+     ]
+    },
+    {
+     "value": "margin 374.297px",
+     "n": 1,
+     "examples": [
+      "div.content-header__actions"
+     ],
+     "pages": [
+      "new"
+     ]
+    },
+    {
+     "value": "margin 343.094px",
+     "n": 1,
+     "examples": [
+      "div.content-header__actions"
+     ],
+     "pages": [
+      "new"
+     ]
+    },
+    {
+     "value": "margin 371.234px",
+     "n": 1,
+     "examples": [
+      "div.content-header__actions"
+     ],
+     "pages": [
+      "new"
+     ]
+    },
+    {
+     "value": "margin 259.609px",
+     "n": 1,
+     "examples": [
+      "div.content-header__actions"
+     ],
+     "pages": [
+      "new"
+     ]
+    },
+    {
+     "value": "margin 247.172px",
+     "n": 1,
+     "examples": [
+      "div.content-header__actions"
+     ],
+     "pages": [
+      "new"
+     ]
+    },
+    {
+     "value": "padding 13px",
+     "n": 1,
+     "examples": [
+      "div.andropov-audio"
+     ],
+     "pages": [
+      "new"
+     ]
+    },
+    {
+     "value": "margin 360.031px",
+     "n": 1,
+     "examples": [
+      "div.content-header__actions"
+     ],
+     "pages": [
+      "new"
+     ]
+    },
+    {
+     "value": "margin 325.719px",
+     "n": 1,
+     "examples": [
+      "div.content-header__actions"
+     ],
+     "pages": [
+      "new"
+     ]
+    },
+    {
+     "value": "margin 395.406px",
+     "n": 1,
+     "examples": [
+      "div.content-header__actions"
+     ],
+     "pages": [
+      "new"
+     ]
+    },
+    {
+     "value": "margin -14px",
+     "n": 1,
+     "examples": [
+      "div.nPLTGCMU"
+     ],
+     "pages": [
+      "news"
+     ]
+    },
+    {
+     "value": "margin 159.438px",
+     "n": 1,
+     "examples": [
+      "div.fNHkK5W-"
+     ],
+     "pages": [
+      "news"
+     ]
+    },
+    {
+     "value": "margin 331.688px",
+     "n": 1,
+     "examples": [
+      "div.content-header__actions"
+     ],
+     "pages": [
+      "news"
+     ]
+    },
+    {
+     "value": "margin 181.203px",
+     "n": 1,
+     "examples": [
+      "div.content-stats-wrapper.content-footer__stats"
+     ],
+     "pages": [
+      "news"
+     ]
+    },
+    {
+     "value": "margin 318.781px",
+     "n": 1,
+     "examples": [
+      "div.content-header__actions"
+     ],
+     "pages": [
+      "news"
+     ]
+    },
+    {
+     "value": "margin 253.75px",
+     "n": 1,
+     "examples": [
+      "div.content-header__actions"
+     ],
+     "pages": [
+      "news"
+     ]
+    },
+    {
+     "value": "margin 248.062px",
+     "n": 1,
+     "examples": [
+      "div.content-stats-wrapper.content-footer__stats"
+     ],
+     "pages": [
+      "news"
+     ]
+    },
+    {
+     "value": "margin 241.219px",
+     "n": 1,
+     "examples": [
+      "div.content-header__actions"
+     ],
+     "pages": [
+      "news"
+     ]
+    },
+    {
+     "value": "margin 331.609px",
+     "n": 1,
+     "examples": [
+      "div.content-header__actions"
+     ],
+     "pages": [
+      "news"
+     ]
+    },
+    {
+     "value": "margin 235.578px",
+     "n": 1,
+     "examples": [
+      "div.distribution.header__main-distribution"
+     ],
+     "pages": [
+      "profile"
+     ]
+    },
+    {
+     "value": "margin 171.328px",
+     "n": 1,
+     "examples": [
+      "div.subsite-header-controls__inner"
+     ],
+     "pages": [
+      "profile"
+     ]
+    },
+    {
+     "value": "margin 408.172px",
+     "n": 1,
+     "examples": [
+      "div.navbar__right"
+     ],
+     "pages": [
+      "profile"
+     ]
+    },
+    {
+     "value": "margin 351.766px",
+     "n": 1,
+     "examples": [
+      "div.content-stats-wrapper.content-footer__stats"
+     ],
+     "pages": [
+      "profile"
+     ]
+    },
+    {
+     "value": "margin 296.547px",
+     "n": 1,
+     "examples": [
+      "div.content-header__actions"
+     ],
+     "pages": [
+      "profile"
+     ]
+    },
+    {
+     "value": "margin 285.578px",
+     "n": 1,
+     "examples": [
+      "div.distribution.header__main-distribution"
+     ],
+     "pages": [
+      "signin-modal"
+     ]
+    },
+    {
+     "value": "margin 189.25px",
+     "n": 1,
+     "examples": [
+      "div.content-header__actions"
+     ],
+     "pages": [
+      "signin-modal"
+     ]
+    },
+    {
+     "value": "padding 60px",
+     "n": 1,
+     "examples": [
+      "div.modal-overlay.modal-overlay--fit-cover"
+     ],
+     "pages": [
+      "signin-modal"
+     ]
+    },
+    {
+     "value": "margin 448px",
+     "n": 1,
+     "examples": [
+      "button.modal-window__close"
+     ],
+     "pages": [
+      "signin-modal"
+     ]
+    },
+    {
+     "value": "margin -40px",
+     "n": 1,
+     "examples": [
+      "div.scrollable__viewport"
+     ],
+     "pages": [
+      "signin-modal"
+     ]
+    },
+    {
+     "value": "margin -24px",
+     "n": 1,
+     "examples": [
+      "div.scrollable__viewport"
+     ],
+     "pages": [
+      "signin-modal"
+     ]
+    },
+    {
+     "value": "padding 21px",
+     "n": 1,
+     "examples": [
+      "label.field__wrapper"
+     ],
+     "pages": [
+      "signin-modal"
+     ]
+    },
+    {
+     "value": "margin 278.25px",
+     "n": 1,
+     "examples": [
+      "div.distribution.header__main-distribution"
+     ],
+     "pages": [
+      "topic-games"
+     ]
+    },
+    {
+     "value": "margin 339.328px",
+     "n": 1,
+     "examples": [
+      "div.subsite-header-controls__inner"
+     ],
+     "pages": [
+      "topic-games"
+     ]
+    },
+    {
+     "value": "margin 522.031px",
+     "n": 1,
+     "examples": [
+      "div.navbar__right"
+     ],
+     "pages": [
+      "topic-games"
+     ]
+    },
+    {
+     "value": "margin 342.562px",
+     "n": 1,
+     "examples": [
+      "div.content-header__actions"
+     ],
+     "pages": [
+      "topic-games"
+     ]
+    }
+   ],
+   "gap": [
+    {
+     "value": "4px",
+     "n": 2226,
+     "examples": [
+      "button.MaoZbL6q",
+      "div._9anicfAq",
+      "div.hb8GwPwf",
+      "div.quick-search-dropdown__list"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "settings-appearance",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "2px",
+     "n": 1050,
+     "examples": [
+      "button.content-footer-button.content-footer-button--default",
+      "button.content-footer-button.content-footer-button--small",
+      "div.comment-reactions-preview",
+      "div.udDHoOU-"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "settings-appearance",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "8px",
+     "n": 1011,
+     "examples": [
+      "button.b3kUJqmM",
+      "div.-wCE9pcP",
+      "div.content-footer.content-footer--floating",
+      "div.content-header__actions"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "settings-appearance",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "12px",
+     "n": 287,
+     "examples": [
+      "div.auth-page-layout__header",
+      "div.author.author--with-sticker",
+      "div.content-stats-wrapper.content-footer__stats",
+      "div.discovery__header"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "settings-appearance",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "max(10px, min(14.2857% - 37.1429px, 20px))",
+     "n": 180,
+     "examples": [
+      "div.content-footer"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "new",
+      "news",
+      "profile",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "10px",
+     "n": 113,
+     "examples": [
+      "a.context-list-option.context-list-option--with-art",
+      "div.auth-page-layout__actions",
+      "div.author",
+      "div.author.comment-author"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "settings-appearance",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "6px",
+     "n": 28,
+     "examples": [
+      "div.fNHkK5W-",
+      "div.sidebar-apps-promo__stores",
+      "div.subsite-card__name"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "1px",
+     "n": 24,
+     "examples": [
+      "div.content-list"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "16px",
+     "n": 18,
+     "examples": [
+      "div.auth-page-layout__content",
+      "div.tabs",
+      "div.tabs.recommendations-header__tabs",
+      "form."
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "news",
+      "profile",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "26px",
+     "n": 14,
+     "examples": [
+      "div.RfG81WK4"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "settings-appearance",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "7px",
+     "n": 10,
+     "examples": [
+      "div.vHogbxbv"
+     ],
+     "pages": [
+      "settings-appearance"
+     ]
+    },
+    {
+     "value": "24px",
+     "n": 5,
+     "examples": [
+      "div.-wCE9pcP",
+      "div.Xf2lsgFx",
+      "div.quick-search-dropdown"
+     ],
+     "pages": [
+      "search",
+      "settings-appearance"
+     ]
+    },
+    {
+     "value": "20px",
+     "n": 4,
+     "examples": [
+      "div.XOlxLs5F",
+      "div.auth-page-layout__footer"
+     ],
+     "pages": [
+      "news",
+      "signin-modal"
+     ]
+    },
+    {
+     "value": "32px",
+     "n": 3,
+     "examples": [
+      "div.discovery__subsites",
+      "div.settings-wrapper__body"
+     ],
+     "pages": [
+      "discovery",
+      "settings-appearance"
+     ]
+    }
+   ],
+   "radius": [
+    {
+     "value": "30px",
+     "n": 1404,
+     "examples": [
+      "div.reaction-item",
+      "div.reaction-item.reaction-item--icon-only",
+      "div.reaction-item__overlay"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "new",
+      "news",
+      "profile",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "50%",
+     "n": 763,
+     "examples": [
+      "button.banner-close.banner-close--1",
+      "div.andropov-media.andropov-media--rounded",
+      "div.dot-loader__item"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "settings-appearance",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "4px",
+     "n": 656,
+     "examples": [
+      "div.andropov-video-player-slider__bar.andropov-video-player-slider__bar--default",
+      "div.andropov-video-player-slider__bar.andropov-video-player-slider__bar--helper",
+      "div.andropov-video-player-slider__track",
+      "img."
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "settings-appearance",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "100%",
+     "n": 532,
+     "examples": [
+      "button.icon-button",
+      "div.content-footer-button__icon",
+      "div.radio__control"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "settings-appearance",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "24px",
+     "n": 344,
+     "examples": [
+      "a._1jPJHnAB",
+      "button._1jPJHnAB",
+      "label.field__wrapper"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "settings-appearance",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "10px",
+     "n": 235,
+     "examples": [
+      "div.andropov-media.andropov-media--rounded",
+      "div.andropov-media__thumbnail"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "100px",
+     "n": 230,
+     "examples": [
+      "div.comment-reactions-preview",
+      "div.skeleton-bar"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "settings-appearance",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "28px",
+     "n": 132,
+     "examples": [
+      "button.button.button--size-s",
+      "div.andropov-audio",
+      "div.comments-form.comments-form--collapsed"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "2px",
+     "n": 100,
+     "examples": [
+      "span.sU8Av-ek"
+     ],
+     "pages": [
+      "new"
+     ]
+    },
+    {
+     "value": "28.656px",
+     "n": 55,
+     "examples": [
+      "a.andropov-link",
+      "div.content",
+      "div.content.content--short",
+      "div.entry-steam-pay-widget"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "settings-appearance",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "42px",
+     "n": 38,
+     "examples": [
+      "button.button.button--size-l"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "settings-appearance",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "12px",
+     "n": 26,
+     "examples": [
+      "div.andropov-media.andropov-media--bordered",
+      "div.andropov-media__thumbnail",
+      "div.mADoi96g",
+      "div.skeleton-bar"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "settings-appearance",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "34px",
+     "n": 22,
+     "examples": [
+      "button.button.button--size-m"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "settings-appearance",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "9px",
+     "n": 17,
+     "examples": [
+      "div.skeleton-bar"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "settings-appearance",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "28.656px 0px",
+     "n": 15,
+     "examples": [
+      "div._2Ihm2HEX",
+      "div.content.content--short",
+      "div.discovery__header",
+      "div.navbar"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "settings-appearance",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "25px",
+     "n": 14,
+     "examples": [
+      "div.cookie-consent-banner"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "settings-appearance",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "0px 8px",
+     "n": 10,
+     "examples": [
+      "div.comment-branch__arc"
+     ],
+     "pages": [
+      "comments-expanded"
+     ]
+    },
+    {
+     "value": "3px",
+     "n": 10,
+     "examples": [
+      "div.ryLANP8-"
+     ],
+     "pages": [
+      "settings-appearance"
+     ]
+    },
+    {
+     "value": "6px",
+     "n": 8,
+     "examples": [
+      "div.I2yTeMqc",
+      "div.context-list-option__art"
+     ],
+     "pages": [
+      "search",
+      "settings-appearance"
+     ]
+    },
+    {
+     "value": "8px",
+     "n": 7,
+     "examples": [
+      "picture.animated-image"
+     ],
+     "pages": [
+      "404"
+     ]
+    },
+    {
+     "value": "18px",
+     "n": 5,
+     "examples": [
+      "a.context-list-option.context-list-option--with-art",
+      "div.SNLh35ls",
+      "div.context-list-option.context-list-option--with-art"
+     ],
+     "pages": [
+      "new",
+      "search"
+     ]
+    },
+    {
+     "value": "6px 0px",
+     "n": 5,
+     "examples": [
+      "div.vHogbxbv"
+     ],
+     "pages": [
+      "settings-appearance"
+     ]
+    },
+    {
+     "value": "50px",
+     "n": 3,
+     "examples": [
+      "div.content-footer.content-footer--floating"
+     ],
+     "pages": [
+      "comments-expanded",
+      "longread",
+      "news"
+     ]
+    },
+    {
+     "value": "21px",
+     "n": 3,
+     "examples": [
+      "label.field__wrapper"
+     ],
+     "pages": [
+      "discovery",
+      "news"
+     ]
+    },
+    {
+     "value": "48px",
+     "n": 3,
+     "examples": [
+      "button.button.button--size-xl"
+     ],
+     "pages": [
+      "signin-modal"
+     ]
+    },
+    {
+     "value": "0px 28.656px",
+     "n": 2,
+     "examples": [
+      "div.discovery__subsites",
+      "div.settings-wrapper"
+     ],
+     "pages": [
+      "discovery",
+      "settings-appearance"
+     ]
+    }
+   ],
+   "shadow": [
+    {
+     "value": "rgba(0, 0, 0, 0) 0px -1px 0px 0px",
+     "n": 84,
+     "examples": [
+      "div.content.content--short"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "new",
+      "news",
+      "profile",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "rgb(248, 248, 248) 0px 0px 0px 1px inset",
+     "n": 14,
+     "examples": [
+      "button.banner-close.banner-close--1"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "settings-appearance",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "rgb(38, 40, 43) 0px -1px 0px 0px",
+     "n": 14,
+     "examples": [
+      "div.header"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "settings-appearance",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "rgba(255, 255, 255, 0.02) 0px 0px 0px 1px inset, rgba(0, 0, 0, 0.14) 0px 1px 3px 0px",
+     "n": 14,
+     "examples": [
+      "button.button.button--size-l"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "settings-appearance",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "rgba(255, 255, 255, 0.07) 0px 0px 25px 0px",
+     "n": 14,
+     "examples": [
+      "div.cookie-consent-banner"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "settings-appearance",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "rgb(53, 52, 54) 0px -1px 0px 0px inset",
+     "n": 8,
+     "examples": [
+      "div.navbar",
+      "div.navbar.recommendations-header"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "news",
+      "profile",
+      "settings-appearance",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "rgb(53, 52, 54) 0px 0px 0px 1px",
+     "n": 3,
+     "examples": [
+      "div.content.content--short"
+     ],
+     "pages": [
+      "comments-expanded",
+      "news"
+     ]
+    },
+    {
+     "value": "rgba(255, 255, 255, 0.01) 0px 0px 0px 1px inset, rgba(255, 255, 255, 0.1) 1px 1px 0px 0px inset, rgba(255, 255, 255, 0.1) -1px -1px 0px 0px inset",
+     "n": 3,
+     "examples": [
+      "div.content-footer.content-footer--floating"
+     ],
+     "pages": [
+      "comments-expanded",
+      "longread",
+      "news"
+     ]
+    },
+    {
+     "value": "rgb(35, 35, 36) 0px 0px 0px 3px",
+     "n": 2,
+     "examples": [
+      "div.subsite-avatar.subsite-card__avatar"
+     ],
+     "pages": [
+      "profile",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "rgb(53, 52, 54) 0px 0px 0px 1px inset",
+     "n": 1,
+     "examples": [
+      "div.entry-steam-pay-widget"
+     ],
+     "pages": [
+      "news"
+     ]
+    },
+    {
+     "value": "rgba(103, 103, 103, 0.32) 0px 4px 20px 0px, rgb(54, 54, 54) 0px 0px 0px 1px",
+     "n": 1,
+     "examples": [
+      "div.modal-toggle-surface"
+     ],
+     "pages": [
+      "search"
+     ]
+    },
+    {
+     "value": "rgba(255, 255, 255, 0.06) 0px 0px 0px 3px",
+     "n": 1,
+     "examples": [
+      "label.field__wrapper"
+     ],
+     "pages": [
+      "signin-modal"
+     ]
+    }
+   ],
+   "opacity": [
+    {
+     "value": "0",
+     "n": 470,
+     "examples": [
+      "img.",
+      "span.h6EBfzHf",
+      "span.sPsHQ8tA",
+      "svg.icon.icon--arrow_up_right"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "settings-appearance",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "0.8",
+     "n": 25,
+     "examples": [
+      "div.dot-loader__item"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "settings-appearance",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "0.941545",
+     "n": 7,
+     "examples": [
+      "picture.animated-image"
+     ],
+     "pages": [
+      "404"
+     ]
+    },
+    {
+     "value": "0.983496",
+     "n": 3,
+     "examples": [
+      "div.skeleton-content__wrapper"
+     ],
+     "pages": [
+      "home-popular"
+     ]
+    },
+    {
+     "value": "0.608145",
+     "n": 3,
+     "examples": [
+      "div.skeleton-content__wrapper"
+     ],
+     "pages": [
+      "home-popular"
+     ]
+    },
+    {
+     "value": "0.808465",
+     "n": 2,
+     "examples": [
+      "div.skeleton-content__wrapper"
+     ],
+     "pages": [
+      "404"
+     ]
+    },
+    {
+     "value": "0.825261",
+     "n": 2,
+     "examples": [
+      "div.skeleton-content__wrapper"
+     ],
+     "pages": [
+      "404"
+     ]
+    },
+    {
+     "value": "0.824786",
+     "n": 2,
+     "examples": [
+      "div.skeleton-content__wrapper"
+     ],
+     "pages": [
+      "discovery"
+     ]
+    },
+    {
+     "value": "0.524771",
+     "n": 2,
+     "examples": [
+      "div.skeleton-content__wrapper"
+     ],
+     "pages": [
+      "topic-games"
+     ]
+    },
+    {
+     "value": "0.667762",
+     "n": 1,
+     "examples": [
+      "div.dot-loader__item"
+     ],
+     "pages": [
+      "404"
+     ]
+    },
+    {
+     "value": "0.80015",
+     "n": 1,
+     "examples": [
+      "div.skeleton-content__wrapper"
+     ],
+     "pages": [
+      "404"
+     ]
+    },
+    {
+     "value": "0.580724",
+     "n": 1,
+     "examples": [
+      "div.dot-loader__item"
+     ],
+     "pages": [
+      "404"
+     ]
+    },
+    {
+     "value": "0.786246",
+     "n": 1,
+     "examples": [
+      "div.dot-loader__item"
+     ],
+     "pages": [
+      "404"
+     ]
+    },
+    {
+     "value": "0.8169",
+     "n": 1,
+     "examples": [
+      "div.skeleton-content__wrapper"
+     ],
+     "pages": [
+      "404"
+     ]
+    },
+    {
+     "value": "0.796556",
+     "n": 1,
+     "examples": [
+      "div.dot-loader__item"
+     ],
+     "pages": [
+      "comments-expanded"
+     ]
+    },
+    {
+     "value": "0.707943",
+     "n": 1,
+     "examples": [
+      "div.skeleton-content__wrapper"
+     ],
+     "pages": [
+      "comments-expanded"
+     ]
+    },
+    {
+     "value": "0.9337",
+     "n": 1,
+     "examples": [
+      "div.skeleton-content__wrapper"
+     ],
+     "pages": [
+      "comments-expanded"
+     ]
+    },
+    {
+     "value": "0.799739",
+     "n": 1,
+     "examples": [
+      "div.dot-loader__item"
+     ],
+     "pages": [
+      "discovery"
+     ]
+    },
+    {
+     "value": "0.624696",
+     "n": 1,
+     "examples": [
+      "div.dot-loader__item"
+     ],
+     "pages": [
+      "home-popular"
+     ]
+    },
+    {
+     "value": "0.79836",
+     "n": 1,
+     "examples": [
+      "div.dot-loader__item"
+     ],
+     "pages": [
+      "home-popular"
+     ]
+    },
+    {
+     "value": "0.740821",
+     "n": 1,
+     "examples": [
+      "div.dot-loader__item"
+     ],
+     "pages": [
+      "longread"
+     ]
+    },
+    {
+     "value": "0.779115",
+     "n": 1,
+     "examples": [
+      "div.dot-loader__item"
+     ],
+     "pages": [
+      "new"
+     ]
+    },
+    {
+     "value": "0.796764",
+     "n": 1,
+     "examples": [
+      "div.dot-loader__item"
+     ],
+     "pages": [
+      "news"
+     ]
+    },
+    {
+     "value": "0.583165",
+     "n": 1,
+     "examples": [
+      "div.skeleton-content__wrapper"
+     ],
+     "pages": [
+      "news"
+     ]
+    },
+    {
+     "value": "0.58315",
+     "n": 1,
+     "examples": [
+      "div.skeleton-content__wrapper"
+     ],
+     "pages": [
+      "news"
+     ]
+    },
+    {
+     "value": "0.762887",
+     "n": 1,
+     "examples": [
+      "div.dot-loader__item"
+     ],
+     "pages": [
+      "profile"
+     ]
+    },
+    {
+     "value": "0.625811",
+     "n": 1,
+     "examples": [
+      "div.dot-loader__item"
+     ],
+     "pages": [
+      "search"
+     ]
+    },
+    {
+     "value": "0.798584",
+     "n": 1,
+     "examples": [
+      "div.dot-loader__item"
+     ],
+     "pages": [
+      "search"
+     ]
+    },
+    {
+     "value": "0.789873",
+     "n": 1,
+     "examples": [
+      "div.dot-loader__item"
+     ],
+     "pages": [
+      "settings-appearance"
+     ]
+    },
+    {
+     "value": "0.789979",
+     "n": 1,
+     "examples": [
+      "div.dot-loader__item"
+     ],
+     "pages": [
+      "signin-modal"
+     ]
+    },
+    {
+     "value": "0.622694",
+     "n": 1,
+     "examples": [
+      "div.dot-loader__item"
+     ],
+     "pages": [
+      "signin-modal"
+     ]
+    },
+    {
+     "value": "0.2",
+     "n": 1,
+     "examples": [
+      "div.dot-loader__item"
+     ],
+     "pages": [
+      "signin-modal"
+     ]
+    },
+    {
+     "value": "0.5",
+     "n": 1,
+     "examples": [
+      "button.button.button--size-xl"
+     ],
+     "pages": [
+      "signin-modal"
+     ]
+    }
+   ],
+   "backdrop": [
+    {
+     "value": "blur(20px)",
+     "n": 15,
+     "examples": [
+      "button.banner-close.banner-close--1",
+      "button.modal-window__close"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "settings-appearance",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "blur(17px)",
+     "n": 3,
+     "examples": [
+      "div.content-footer.content-footer--floating"
+     ],
+     "pages": [
+      "comments-expanded",
+      "longread",
+      "news"
+     ]
+    },
+    {
+     "value": "blur(15px)",
+     "n": 1,
+     "examples": [
+      "div.modal-overlay.modal-overlay--fit-cover"
+     ],
+     "pages": [
+      "signin-modal"
+     ]
+    }
+   ],
+   "transition": [
+    {
+     "value": "opacity 0.2s",
+     "n": 845,
+     "examples": [
+      "div.andropov-media__thumbnail",
+      "img.",
+      "video."
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "settings-appearance",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "opacity 0.1s ease-in-out",
+     "n": 623,
+     "examples": [
+      "div.andropov-video-player__overlay",
+      "img."
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "settings-appearance",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "transform 0.2s",
+     "n": 123,
+     "examples": [
+      "div.reaction-item__icon"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "new",
+      "news",
+      "profile",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "opacity 0.25s ease-in-out, filter 0.25s ease-in-out, transform 0.25s ease-in-out",
+     "n": 120,
+     "examples": [
+      "span.sPsHQ8tA"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "settings-appearance",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "height 0.14s ease-out",
+     "n": 100,
+     "examples": [
+      "span.sU8Av-ek"
+     ],
+     "pages": [
+      "new"
+     ]
+    },
+    {
+     "value": "opacity 0.15s",
+     "n": 81,
+     "examples": [
+      "span.h6EBfzHf",
+      "svg.icon.icon--arrow_up_right"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "settings-appearance",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "background-color 0.1s linear, border-color 0.1s linear, box-shadow 0.1s linear",
+     "n": 10,
+     "examples": [
+      "div.comments-form.comments-form--collapsed",
+      "div.radio__control",
+      "label.field__wrapper"
+     ],
+     "pages": [
+      "comments-expanded",
+      "discovery",
+      "news",
+      "search",
+      "settings-appearance",
+      "signin-modal"
+     ]
+    },
+    {
+     "value": "color 0.15s",
+     "n": 8,
+     "examples": [
+      "a.tabs__tab",
+      "a.tabs__tab--active",
+      "button.tabs__tab--active"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "news",
+      "profile",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "opacity 0.25s ease-in-out, transform 0.25s ease-in-out",
+     "n": 2,
+     "examples": [
+      "span.sPsHQ8tA"
+     ],
+     "pages": [
+      "new"
+     ]
+    },
+    {
+     "value": "transform 0.18s",
+     "n": 1,
+     "examples": [
+      "svg.icon.icon--chevron_up_big"
+     ],
+     "pages": [
+      "comments-expanded"
+     ]
+    },
+    {
+     "value": "transform 0.12s ease-out",
+     "n": 1,
+     "examples": [
+      "button.p3a3C2tC"
+     ],
+     "pages": [
+      "new"
+     ]
+    },
+    {
+     "value": "background-color 0.2s ease-out",
+     "n": 1,
+     "examples": [
+      "div.SNLh35ls"
+     ],
+     "pages": [
+      "new"
+     ]
+    },
+    {
+     "value": "background-color linear, border-color linear, box-shadow 0.1s linear",
+     "n": 1,
+     "examples": [
+      "div.radio__control"
+     ],
+     "pages": [
+      "settings-appearance"
+     ]
+    }
+   ],
+   "zindex": [
+    {
+     "value": "1 relative",
+     "n": 589,
+     "examples": [
+      "button.content-footer-button.content-footer-button--default",
+      "div.andropov-video-player.andropov-video-player--with-controls",
+      "div.content-list",
+      "div.content__read-more"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "1 absolute",
+     "n": 25,
+     "examples": [
+      "button.banner-close.banner-close--1",
+      "div.andropov-video-player__overlay",
+      "div.radio__control"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "settings-appearance",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "0 relative",
+     "n": 18,
+     "examples": [
+      "div.andropov-video-player",
+      "div.andropov-video-player.andropov-video-player--with-controls",
+      "div.scrollable__viewport"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "settings-appearance",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "10 sticky",
+     "n": 14,
+     "examples": [
+      "div.bar"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "settings-appearance",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "2 fixed",
+     "n": 14,
+     "examples": [
+      "div.cookie-consent-banner"
+     ],
+     "pages": [
+      "404",
+      "comments-expanded",
+      "discovery",
+      "home-popular",
+      "longread",
+      "new",
+      "news",
+      "profile",
+      "search",
+      "settings-appearance",
+      "signin-modal",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "0 absolute",
+     "n": 3,
+     "examples": [
+      "a.content__link"
+     ],
+     "pages": [
+      "comments-expanded",
+      "news"
+     ]
+    },
+    {
+     "value": "4 relative",
+     "n": 2,
+     "examples": [
+      "div.subsite-card__header"
+     ],
+     "pages": [
+      "profile",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "3 relative",
+     "n": 2,
+     "examples": [
+      "div.subsite-avatar.subsite-card__avatar"
+     ],
+     "pages": [
+      "profile",
+      "topic-games"
+     ]
+    },
+    {
+     "value": "11 fixed",
+     "n": 2,
+     "examples": [
+      "div.modal-overlay.modal-overlay--fit-cover",
+      "div.quick-search__underlay"
+     ],
+     "pages": [
+      "search",
+      "signin-modal"
+     ]
+    },
+    {
+     "value": "8 fixed",
+     "n": 1,
+     "examples": [
+      "div.scroll-to-top"
+     ],
+     "pages": [
+      "comments-expanded"
+     ]
+    },
+    {
+     "value": "11 relative",
+     "n": 1,
+     "examples": [
+      "div.quick-search__container"
+     ],
+     "pages": [
+      "search"
+     ]
+    }
+   ]
+  }
+ },
+ "fits": {
+  "spacing_values": [
+   [
+    4.0,
+    4735
+   ],
+   [
+    8.0,
+    4015
+   ],
+   [
+    20.0,
+    3414
+   ],
+   [
+    12.0,
+    2939
+   ],
+   [
+    10.0,
+    2157
+   ],
+   [
+    2.0,
+    2056
+   ],
+   [
+    6.0,
+    829
+   ],
+   [
+    16.0,
+    505
+   ],
+   [
+    35.0,
+    472
+   ],
+   [
+    1.0,
+    393
+   ],
+   [
+    14.0,
+    262
+   ],
+   [
+    5.0,
+    117
+   ],
+   [
+    24.0,
+    73
+   ],
+   [
+    18.0,
+    68
+   ],
+   [
+    80.0,
+    46
+   ],
+   [
+    320.0,
+    46
+   ],
+   [
+    28.0,
+    38
+   ],
+   [
+    26.0,
+    30
+   ],
+   [
+    22.0,
+    28
+   ],
+   [
+    309.547,
+    26
+   ],
+   [
+    34.2344,
+    24
+   ],
+   [
+    7.0,
+    20
+   ],
+   [
+    295.953,
+    17
+   ],
+   [
+    322.453,
+    17
+   ],
+   [
+    3.0,
+    12
+   ],
+   [
+    189.219,
+    10
+   ],
+   [
+    198.406,
+    10
+   ],
+   [
+    15.0,
+    10
+   ],
+   [
+    346.266,
+    10
+   ],
+   [
+    32.0,
+    10
+   ],
+   [
+    335.828,
+    9
+   ],
+   [
+    291.688,
+    8
+   ],
+   [
+    356.828,
+    8
+   ],
+   [
+    326.406,
+    8
+   ],
+   [
+    11.0,
+    8
+   ],
+   [
+    317.969,
+    7
+   ],
+   [
+    301.125,
+    6
+   ],
+   [
+    261.609,
+    6
+   ],
+   [
+    234.234,
+    6
+   ],
+   [
+    239.219,
+    6
+   ],
+   [
+    189.609,
+    6
+   ],
+   [
+    362.875,
+    6
+   ],
+   [
+    206.453,
+    6
+   ],
+   [
+    152.5,
+    6
+   ],
+   [
+    282.0,
+    6
+   ],
+   [
+    44.0,
+    6
+   ],
+   [
+    369.938,
+    6
+   ],
+   [
+    341.328,
+    6
+   ],
+   [
+    332.891,
+    5
+   ],
+   [
+    305.594,
+    4
+   ],
+   [
+    9.0,
+    4
+   ],
+   [
+    17.0,
+    4
+   ],
+   [
+    330.891,
+    4
+   ],
+   [
+    48.0,
+    4
+   ],
+   [
+    294.438,
+    3
+   ],
+   [
+    344.438,
+    3
+   ],
+   [
+    337.828,
+    3
+   ],
+   [
+    327.391,
+    3
+   ],
+   [
+    241.047,
+    2
+   ],
+   [
+    292.031,
+    2
+   ],
+   [
+    331.406,
+    2
+   ],
+   [
+    241.109,
+    2
+   ],
+   [
+    349.359,
+    2
+   ],
+   [
+    259.047,
+    2
+   ],
+   [
+    342.875,
+    2
+   ],
+   [
+    344.359,
+    2
+   ],
+   [
+    335.656,
+    2
+   ],
+   [
+    342.688,
+    2
+   ],
+   [
+    202.484,
+    2
+   ],
+   [
+    390.609,
+    2
+   ],
+   [
+    392.734,
+    2
+   ],
+   [
+    392.625,
+    2
+   ],
+   [
+    400.719,
+    2
+   ],
+   [
+    355.172,
+    2
+   ],
+   [
+    317.984,
+    2
+   ],
+   [
+    278.25,
+    2
+   ],
+   [
+    185.875,
+    2
+   ],
+   [
+    252.5,
+    2
+   ],
+   [
+    356.703,
+    2
+   ],
+   [
+    343.094,
+    2
+   ],
+   [
+    374.297,
+    2
+   ],
+   [
+    371.234,
+    2
+   ],
+   [
+    259.609,
+    2
+   ],
+   [
+    247.172,
+    2
+   ],
+   [
+    235.578,
+    2
+   ],
+   [
+    331.688,
+    2
+   ],
+   [
+    181.203,
+    2
+   ],
+   [
+    318.781,
+    2
+   ],
+   [
+    253.75,
+    2
+   ],
+   [
+    248.062,
+    2
+   ],
+   [
+    241.219,
+    2
+   ],
+   [
+    331.609,
+    2
+   ],
+   [
+    171.328,
+    2
+   ],
+   [
+    408.172,
+    2
+   ],
+   [
+    351.766,
+    2
+   ],
+   [
+    296.547,
+    2
+   ],
+   [
+    60.0,
+    2
+   ],
+   [
+    448.0,
+    2
+   ],
+   [
+    40.0,
+    2
+   ],
+   [
+    21.0,
+    2
+   ],
+   [
+    339.328,
+    2
+   ],
+   [
+    522.031,
+    2
+   ],
+   [
+    342.562,
+    2
+   ],
+   [
+    356.109,
+    1
+   ],
+   [
+    331.359,
+    1
+   ],
+   [
+    406.109,
+    1
+   ],
+   [
+    271.516,
+    1
+   ],
+   [
+    339.609,
+    1
+   ],
+   [
+    276.594,
+    1
+   ],
+   [
+    291.609,
+    1
+   ],
+   [
+    377.672,
+    1
+   ],
+   [
+    348.625,
+    1
+   ],
+   [
+    387.5,
+    1
+   ],
+   [
+    13.0,
+    1
+   ],
+   [
+    360.031,
+    1
+   ],
+   [
+    325.719,
+    1
+   ],
+   [
+    395.406,
+    1
+   ],
+   [
+    367.281,
+    1
+   ],
+   [
+    330.406,
+    1
+   ],
+   [
+    307.641,
+    1
+   ],
+   [
+    340.734,
+    1
+   ],
+   [
+    372.891,
+    1
+   ],
+   [
+    291.547,
+    1
+   ],
+   [
+    159.438,
+    1
+   ],
+   [
+    159.922,
+    1
+   ],
+   [
+    328.25,
+    1
+   ],
+   [
+    349.375,
+    1
+   ]
+  ],
+  "grid_2px_share": 0.939,
+  "grid_4px_share": 0.699,
+  "grid_6px_share": 0.173,
+  "grid_8px_share": 0.208,
+  "grid_10px_share": 0.25,
+  "radius_values": [
+   [
+    30.0,
+    2142
+   ],
+   [
+    4.0,
+    953
+   ],
+   [
+    24.0,
+    580
+   ],
+   [
+    10.0,
+    391
+   ],
+   [
+    100.0,
+    354
+   ],
+   [
+    28.0,
+    202
+   ],
+   [
+    28.656,
+    127
+   ],
+   [
+    2.0,
+    100
+   ],
+   [
+    42.0,
+    66
+   ],
+   [
+    0.0,
+    60
+   ],
+   [
+    12.0,
+    47
+   ],
+   [
+    34.0,
+    40
+   ],
+   [
+    9.0,
+    29
+   ],
+   [
+    6.0,
+    26
+   ],
+   [
+    25.0,
+    24
+   ],
+   [
+    8.0,
+    20
+   ],
+   [
+    3.0,
+    20
+   ],
+   [
+    18.0,
+    9
+   ],
+   [
+    50.0,
+    6
+   ],
+   [
+    21.0,
+    6
+   ],
+   [
+    48.0,
+    6
+   ]
+  ],
+  "font_sizes": [
+   [
+    15.0,
+    2293
+   ],
+   [
+    17.0,
+    1185
+   ],
+   [
+    13.0,
+    855
+   ],
+   [
+    20.0,
+    168
+   ],
+   [
+    18.0,
+    56
+   ],
+   [
+    16.0,
+    8
+   ],
+   [
+    10.0,
+    6
+   ],
+   [
+    22.0,
+    2
+   ]
+  ]
+ },
+ "contrast": {
+  "light": [
+   {
+    "color": "#000000",
+    "raw": "text rgb(0, 0, 0)",
+    "n": 2546,
+    "background (gray-96)": 18.76,
+    "content (gray-100)": 21.0
+   },
+   {
+    "color": "#595959",
+    "raw": "text rgb(89, 89, 89)",
+    "n": 1704,
+    "background (gray-96)": 6.26,
+    "content (gray-100)": 7.0
+   },
+   {
+    "color": "#0B5DD7",
+    "raw": "text rgb(11, 93, 215)",
+    "n": 229,
+    "background (gray-96)": 5.27,
+    "content (gray-100)": 5.9
+   },
+   {
+    "color": "#FFFFFF",
+    "raw": "text rgb(255, 255, 255)",
+    "n": 62,
+    "background (gray-96)": 1.12,
+    "content (gray-100)": 1.0
+   },
+   {
+    "color": "#30B03D",
+    "raw": "text rgb(48, 176, 61)",
+    "n": 32,
+    "background (gray-96)": 2.53,
+    "content (gray-100)": 2.84
+   }
+  ],
+  "dark": [
+   {
+    "color": "#C9CCCF",
+    "raw": "text rgb(201, 204, 207)",
+    "n": 1549,
+    "background (gray-20)": 11.21,
+    "content (gray-26)": 9.74
+   },
+   {
+    "color": "#969C9D",
+    "raw": "text rgb(150, 156, 157)",
+    "n": 1100,
+    "background (gray-20)": 6.49,
+    "content (gray-26)": 5.64
+   },
+   {
+    "color": "#418AF4",
+    "raw": "text rgb(65, 138, 244)",
+    "n": 140,
+    "background (gray-20)": 5.31,
+    "content (gray-26)": 4.61
+   },
+   {
+    "color": "#FFFFFF",
+    "raw": "text rgb(255, 255, 255)",
+    "n": 41,
+    "background (gray-20)": 18.08,
+    "content (gray-26)": 15.7
+   },
+   {
+    "color": "#33A03E",
+    "raw": "text rgb(51, 160, 62)",
+    "n": 18,
+    "background (gray-20)": 5.37,
+    "content (gray-26)": 4.66
+   }
+  ]
+ }
+}

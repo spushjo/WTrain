@@ -1,0 +1,7 @@
+# DTF screenshots, crops, contact sheets and motion clips are for internal reference only
+# (this repository is public), so they stay out of git and are handed over as a zip.
+*.webp
+*.png
+*.jpg
+*.webm
+*.zip
