@@ -88,8 +88,8 @@ function onKey(event: KeyboardEvent): void {
         :aria-valuetext="valueText"
         @focus="typing = false"
         @keydown="onKey"
-        >{{ display ?? model
-        }}<span v-if="unit" class="stepper__unit">{{ unit }}</span></output
+      >{{ display ?? model
+      }}<span v-if="unit" class="stepper__unit">{{ unit }}</span></output
       >
       <button
         class="stepper__button"

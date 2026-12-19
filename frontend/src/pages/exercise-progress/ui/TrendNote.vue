@@ -47,11 +47,11 @@ const established = computed(() => props.trend.reliability === "established");
         <template #p25>{{ rate(trend.p25_per_week) }}</template>
         <template #p75>{{ rate(trend.p75_per_week) }}</template>
         <template #reliability
-          ><AppBadge :variant="established ? 'established' : 'tentative'">{{
-            established
-              ? t("exercise_progress.established")
-              : t("exercise_progress.tentative")
-          }}</AppBadge></template
+        ><AppBadge :variant="established ? 'established' : 'tentative'">{{
+          established
+            ? t("exercise_progress.established")
+            : t("exercise_progress.tentative")
+        }}</AppBadge></template
         >
         <template #n>{{ trend.sessions }}</template>
       </i18n-t>

@@ -46,7 +46,7 @@ export const Timed: Story = {
         (_, el) =>
           el?.tagName === "P" &&
           el.textContent ===
-            "About +7.8 seconds a week (typically +4.8 to +10.0). Established: based on 13 sessions.",
+          "About +7.8 seconds a week (typically +4.8 to +10.0). Established: based on 13 sessions.",
       ),
     ).toBeVisible();
   },

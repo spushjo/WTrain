@@ -86,7 +86,7 @@ function history(e: Exercise): string {
               <RouterLink
                 class="exercises-page__link"
                 :to="{ name: 'exercise', params: { id: e.id } }"
-                >{{ e.name }}</RouterLink
+              >{{ e.name }}</RouterLink
               >
               <AppBadge v-if="e.archived">{{
                 t("exercises.archived")

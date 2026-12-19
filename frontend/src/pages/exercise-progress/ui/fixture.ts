@@ -3,7 +3,7 @@ import {
   type ExerciseAnalytics,
   ExerciseAnalyticsSchema,
 } from "@/shared/api";
-import history from "../../../../../testdata/history/history.json";
+import history from "../../../../../tests/testdata/history/history.json";
 import reference from "../../../../../tools/reference/expected/reference.json";
 
 // For tests and stories only: F-041's answer for a fixture exercise, field by field from

@@ -89,8 +89,8 @@ function retry() {
         :error="failed"
         :busy="
           active.isFetching.value ||
-          exercises.isFetching.value ||
-          dashboard.isFetching.value
+            exercises.isFetching.value ||
+            dashboard.isFetching.value
         "
         @retry="retry"
       />
@@ -179,8 +179,8 @@ function retry() {
         <AppPanel
           v-if="
             data &&
-            (data.days_since.length > 0 ||
-              (next?.not_trained_yet.length ?? 0) > 0)
+              (data.days_since.length > 0 ||
+                (next?.not_trained_yet.length ?? 0) > 0)
           "
           :title="t('today.since_title')"
         >

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Independent reference implementation of WTrain's analytics.
 
-Standard library only. It reads the training history fixture testdata/history/history.json
+Standard library only. It reads the training history fixture tests/testdata/history/history.json
 (written by make_history.py) and computes every data-derived number the spec quotes,
 without sharing code with internal/.
 
@@ -24,7 +24,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parents[2]
-HISTORY = ROOT / "testdata/history/history.json"
+HISTORY = ROOT / "tests/testdata/history/history.json"
 EXPECTED = ROOT / "tools/reference/expected/reference.json"
 DOCS = [ROOT / "docs/spec/03-analytics.md", ROOT / "docs/spec/00-product.md", ROOT / "docs/spec/07-testing-strategy.md"]
 

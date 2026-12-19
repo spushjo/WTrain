@@ -258,7 +258,7 @@ Before applying any migration to a database that already has at least one applie
 
 A database whose highest applied version is greater than the newest migration the binary knows is refused at start with exit code 4 and the message `database schema v<N> is newer than this binary (v<M>); install a newer release or restore a backup`. There are no down-migrations; rollback is restore-from-backup.
 
-A model or table change always ships with its migration, a migration upgrade test from the fixture of every released schema version (`testdata/migrations/v<N>.db`, 07-testing-strategy.md), and regenerated API types if the change crosses the API boundary. Renaming or dropping a column takes two releases: add and backfill in one, stop reading the old one in the next.
+A model or table change always ships with its migration, a migration upgrade test from the fixture of every released schema version (`tests/testdata/migrations/v<N>.db`, 07-testing-strategy.md), and regenerated API types if the change crosses the API boundary. Renaming or dropping a column takes two releases: add and backfill in one, stop reading the old one in the next.
 
 The API is versioned in the path (`/api/v1`). Within v1, changes are additive only: new endpoints, new optional request fields, new response fields. The JSON export carries `"format": "wtrain.export.v1"`.
 

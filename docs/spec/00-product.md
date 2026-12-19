@@ -8,7 +8,7 @@ Read this when you need to know why a feature exists, whether something is in sc
 
 The owner trains a few bodyweight exercises in rotation (pull-ups, dips, pistol squats, planks) and used to record each workout as one spreadsheet row: date, exercise, number of sets and a single result. One number per workout hides what happened in each set, so the sheet cannot say which set failed, how one leg compares with the other, or how a warm-up differs from work. It also cannot answer the questions the owner has at the gym: which exercise is due, what target beats last time, whether progress has stalled, or how a long break affected performance. Typing into a spreadsheet on a phone between sets is slow, and the gym's connection is unreliable. WTrain starts empty and records every set as it happens; there is no import (assumption A-01).
 
-The kind of history WTrain is built for, as the test fixture `testdata/history/history.json` holds it (07-testing-strategy.md, "Fixtures"), computed by `tools/reference/reference.py`:
+The kind of history WTrain is built for, as the test fixture `tests/testdata/history/history.json` holds it (07-testing-strategy.md, "Fixtures"), computed by `tools/reference/reference.py`:
 
 <!-- BEGIN GENERATED: exercise-summary -->
 | Exercise | Sessions | First | Last | Change | Current PR | Days since last | Median gap (d) | Max gap (d) | Plateau now |
@@ -55,7 +55,7 @@ Every metric has a target and a measurement that runs as code, either a test in 
 | --- | --- | --- |
 | Logging effort | One tap to log a prefilled set; at most three taps to change the count and log | e2e `log-session.spec.ts` counts the interactions (F-017) |
 | Logging latency | `PUT /api/v1/sets/{id}` under 50 ms at p95 on the CI runner with the 5 000-workout fixture | `TestPutSetLatency` in `make test-go` (07-testing-strategy.md, "Performance checks"; F-017) |
-| No lost sets | 0 sets lost across an offline session and reconnect, and 0 duplicates after repeated replays | e2e `log-offline.spec.ts` and Vitest outbox tests (F-031) |
+| No lost sets | 0 sets lost across an offline session and reconnect, and 0 duplicates after repeated replays | e2e `log-offline.spec.ts` (F-031, F-032) |
 | Dashboard speed | `GET /api/v1/analytics/dashboard` and `GET /api/v1/suggestions/next` under 200 ms each with 5 000 workouts | `TestAnalyticsLatency/dashboard` (F-041) and `TestAnalyticsLatency/suggestion` (F-041) in `make test-go` |
 | Correct analytics | Every metric equals `reference.json` for every exercise | Golden tests in `internal/analytics` (F-040) and `make reference-check` |
 | Accessibility | 0 axe violations on every screen and story | Storybook a11y tests and e2e axe checks (F-005, every UI feature) |

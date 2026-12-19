@@ -28,7 +28,7 @@ type Story = StoryObj<typeof meta>;
 function lightFrame(canvasElement: HTMLElement) {
   return within(
     canvasElement.querySelector<HTMLElement>('[data-theme="light"]') ??
-      canvasElement,
+    canvasElement,
   );
 }
 

@@ -17,15 +17,15 @@ const logStatus = useId();
         class="checklist__task"
         :to="{ name: 'exercise-new' }"
         :aria-describedby="addStatus"
-        >{{ t("today.checklist_add") }}</RouterLink
+      >{{ t("today.checklist_add") }}</RouterLink
       >
       <span
         :id="addStatus"
         class="checklist__status"
         :class="{ 'checklist__status--done': hasExercises }"
-        >{{
-          hasExercises ? t("today.checklist_done") : t("today.checklist_todo")
-        }}</span
+      >{{
+        hasExercises ? t("today.checklist_done") : t("today.checklist_todo")
+      }}</span
       >
     </li>
     <li class="checklist__item">

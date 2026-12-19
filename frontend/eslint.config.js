@@ -1,4 +1,4 @@
-import prettier from "eslint-config-prettier";
+import stylistic from "@stylistic/eslint-plugin";
 import { defineConfig, globalIgnores } from "eslint/config";
 import vue from "eslint-plugin-vue";
 import vueA11y from "eslint-plugin-vuejs-accessibility";
@@ -29,15 +29,15 @@ export default defineConfig([
   },
   {
     rules: {
-      // Steiger resolves imports with TypeScript, which cannot see a .vue file, so it misses these.
+      // A slice's public API is its index.ts: @/<layer>/<slice>, never a path or a .vue file inside it.
       "no-restricted-imports": [
         "error",
         {
           patterns: [
             {
-              group: ["@/**/*.vue"],
+              group: ["@/*/*/**", "@/**/*.vue"],
               message:
-                "Import another slice through its index.ts, never a .vue file (ADR-0019).",
+                "Import another slice through its index.ts, never a file inside it (ADR-0019).",
             },
           ],
         },
@@ -52,5 +52,33 @@ export default defineConfig([
       ],
     },
   },
-  prettier,
+  stylistic.configs.customize({
+    quotes: "double",
+    semi: true,
+    arrowParens: true,
+    braceStyle: "1tbs",
+    quoteProps: "as-needed",
+  }),
+  {
+    // The layout the code was written in: binary operators end a line; ternaries and type unions start one.
+    rules: {
+      "@stylistic/quotes": [
+        "error",
+        "double",
+        { avoidEscape: true, allowTemplateLiterals: "always" },
+      ],
+      "@stylistic/operator-linebreak": [
+        "error",
+        "after",
+        { overrides: { "?": "before", ":": "before", "|": "before" } },
+      ],
+      "@stylistic/list-style": "off",
+      "vue/html-indent": "error",
+      "vue/max-attributes-per-line": "off",
+      "vue/singleline-html-element-content-newline": "off",
+      "vue/multiline-html-element-content-newline": "off",
+      "vue/html-closing-bracket-newline": "off",
+      "vue/html-self-closing": "off",
+    },
+  },
 ]);

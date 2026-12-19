@@ -6,10 +6,9 @@ PYTHON ?= python3
 VERSION ?= dev
 COMMIT ?= $(shell git rev-parse --short HEAD 2>/dev/null)
 GOLANGCI_LINT := go run github.com/golangci/golangci-lint/v2/cmd/golangci-lint@v2.16.0
-GOFUMPT := go run mvdan.cc/gofumpt@v0.12.0
 ACTIONLINT := go run github.com/rhysd/actionlint/cmd/actionlint@v1.7.12
 GOVULNCHECK := go run golang.org/x/vuln/cmd/govulncheck@v1.11.0
-GO_BUILD_FLAGS = -trimpath -ldflags "-s -w -X main.version=$(VERSION) -X main.commit=$(COMMIT)"
+GO_BUILD_FLAGS = -trimpath -ldflags "-s -w -X github.com/spushjo/wtrain/internal/cli.Version=$(VERSION) -X github.com/spushjo/wtrain/internal/cli.Commit=$(COMMIT)"
 DIST := internal/web/dist
 # bin/wtrain.exe on Windows, where a file without .exe cannot be started.
 BIN = bin/wtrain$(shell go env GOEXE)
@@ -19,14 +18,7 @@ GENERATED := internal/web/openapi/openapi.json frontend/src/shared/api/generated
 SYSTEMD_UNITS := wtrain.service wtrain-backup.service wtrain-backup.timer
 RELEASE_PLATFORMS := linux/amd64 linux/arm64 linux/armv7 darwin/amd64 darwin/arm64 windows/amd64
 
-# Runs every Fuzz* target of every package for $(1).
-fuzz-all = for pkg in $$(go list ./...); do \
-		for fn in $$(go test -list '^Fuzz' $$pkg | grep '^Fuzz'); do \
-			go test -run '^$$' -fuzz "^$$fn$$" -fuzztime $(1) $$pkg || exit 1; \
-		done; \
-	done
-
-.PHONY: help deps dist-stub gen gen-check dev build-fe build build-storybook test test-go test-fe race fuzz-smoke fuzz-long migration-test lint lint-go lint-fe lint-css lint-sh format format-check typecheck e2e a11y reference-check spec-check verify vulncheck audit-fe release-artifacts install-test docker
+.PHONY: help deps dist-stub gen gen-check dev build-fe build build-storybook test test-go test-fe race migration-test lint lint-go lint-fe lint-css lint-sh format typecheck e2e a11y reference-check spec-check verify vulncheck audit-fe release-artifacts install-test docker
 
 help: ## List the targets
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*## "} {printf "  %-16s %s\n", $$1, $$2}'
@@ -50,13 +42,13 @@ gen-check: gen ## Fail with the diff if make gen changed or added a generated fi
 	git diff --exit-code -- $(GENERATED)
 
 dev: dist-stub ## Go server on :8484 with WTRAIN_DEV=true and Vite on :5173 proxying /api and /healthz
-	trap 'kill 0' EXIT; WTRAIN_DEV=true go run . run & cd frontend && npm run dev
+	trap 'kill 0' EXIT; WTRAIN_DEV=true go run ./cmd/wtrain run & cd frontend && npm run dev
 
 build-fe: ## Vite build of frontend/ into internal/web/dist
 	cd frontend && npm run build
 
 build: build-fe ## Build the frontend, then bin/wtrain with CGO_ENABLED=0
-	CGO_ENABLED=0 go build $(GO_BUILD_FLAGS) -o $(BIN) .
+	CGO_ENABLED=0 go build $(GO_BUILD_FLAGS) -o $(BIN) ./cmd/wtrain
 
 build-storybook: ## storybook build (compile-checks every story)
 	cd frontend && npm run build-storybook
@@ -64,7 +56,7 @@ build-storybook: ## storybook build (compile-checks every story)
 test-go: dist-stub ## Go tests in random order
 	go test -shuffle=on -count=1 ./...
 
-test-fe: ## Vitest: the unit and Storybook projects (needs npx playwright install chromium)
+test-fe: ## Vitest: every story in headless Chromium with axe (needs npx playwright install chromium)
 	cd frontend && npm test
 
 test: test-go test-fe ## Go and frontend tests
@@ -72,21 +64,15 @@ test: test-go test-fe ## Go and frontend tests
 race: dist-stub ## Go tests with the race detector (needs gcc)
 	CGO_ENABLED=1 go test -race -shuffle=on -count=1 ./...
 
-fuzz-smoke: dist-stub ## Each Fuzz* target for 20 s
-	@$(call fuzz-all,20s)
-
-fuzz-long: dist-stub ## Each Fuzz* target for 10 min
-	@$(call fuzz-all,10m)
-
-migration-test: dist-stub ## Migration upgrade tests from an empty database and every testdata/migrations/v*.db
-	go test -count=1 -run TestUpgrade ./internal/database/migrations/
+migration-test: dist-stub ## Migration upgrade tests from an empty database and every tests/testdata/migrations/v*.db
+	go test -count=1 -run TestUpgrade ./tests/migrations/
 
 lint: lint-go lint-fe lint-css lint-sh ## Every linter
 
 lint-go: dist-stub ## golangci-lint v2.16.0
 	$(GOLANGCI_LINT) run
 
-lint-fe: ## ESLint, then Steiger (Feature-Sliced Design, ADR-0019)
+lint-fe: ## ESLint: TS, Vue templates, a11y, layout, slice imports through index.ts
 	cd frontend && npm run lint
 
 lint-css: ## Stylelint over .css and .vue, then check-styles.mjs (component styles, ADR-0020)
@@ -96,13 +82,9 @@ lint-sh: ## shellcheck over the shell scripts and hooks, then actionlint over th
 	shellcheck --severity=style $(SH_FILES)
 	$(ACTIONLINT)
 
-format: ## Rewrite Go with gofumpt and the frontend with Prettier
-	$(GOFUMPT) -w .
+format: ## Rewrite Go with golangci-lint fmt and the frontend with eslint --fix (lint checks both)
+	$(GOLANGCI_LINT) fmt
 	cd frontend && npm run format
-
-format-check: ## gofumpt and Prettier must have nothing to reformat
-	@out="$$($(GOFUMPT) -l .)"; if [ -n "$$out" ]; then echo "gofumpt would reformat:"; echo "$$out"; exit 1; fi
-	cd frontend && npm run format:check
 
 typecheck: ## vue-tsc over the app, the service worker and the Node-side config and e2e files
 	cd frontend && npm run typecheck
@@ -120,7 +102,7 @@ reference-check: ## The fixture and reference.json match their scripts
 spec-check: ## Scripted checks of the spec package, Mermaid included
 	$(PYTHON) tools/speccheck/speccheck.py --mermaid
 
-verify: gen-check reference-check spec-check lint format-check typecheck test build build-storybook e2e ## The gate before every push meant for review
+verify: gen-check reference-check spec-check lint typecheck test build build-storybook e2e ## The gate before every push meant for review
 
 vulncheck: dist-stub ## govulncheck v1.11.0 over the Go code
 	$(GOVULNCHECK) ./...
@@ -136,7 +118,7 @@ release-artifacts: build-fe ## Release archives (Linux ones with the systemd uni
 		if [ "$$os" = windows ]; then exe=wtrain.exe; fi; \
 		name=wtrain_$(VERSION:v%=%)_$${os}_$$arch; \
 		echo "$$name"; \
-		CGO_ENABLED=0 GOOS=$$os GOARCH=$$goarch GOARM=$$goarm go build $(GO_BUILD_FLAGS) -o bin/release/$$name/$$exe .; \
+		CGO_ENABLED=0 GOOS=$$os GOARCH=$$goarch GOARM=$$goarm go build $(GO_BUILD_FLAGS) -o bin/release/$$name/$$exe ./cmd/wtrain; \
 		if [ "$$os" = windows ]; then \
 			(cd bin/release/$$name && $(PYTHON) -m zipfile -c ../$$name.zip $$exe); \
 		elif [ "$$os" = linux ]; then \

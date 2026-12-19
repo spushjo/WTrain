@@ -44,7 +44,7 @@ function line(row: SessionSummaryRow): string {
         v-else-if="row.delta === null"
         class="session-summary__badge"
         variant="neutral"
-        >{{ t("workout.first_session") }}</AppBadge
+      >{{ t("workout.first_session") }}</AppBadge
       >
     </li>
   </ul>

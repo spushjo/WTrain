@@ -138,13 +138,13 @@ function words({ headline_key, params: p }: Insight): {
           :aria-describedby="
             words(insight).detail ? `${idPrefix}-${i}` : undefined
           "
-          >{{ words(insight).headline }}</RouterLink
+        >{{ words(insight).headline }}</RouterLink
         >
         <span
           v-if="words(insight).detail"
           :id="`${idPrefix}-${i}`"
           class="insight-list__detail"
-          >{{ words(insight).detail }}</span
+        >{{ words(insight).detail }}</span
         >
       </span>
     </li>

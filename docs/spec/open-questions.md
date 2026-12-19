@@ -3,7 +3,7 @@
 Summary: questions only the owner can answer, ranked by how much a wrong guess would cost, each with the default adopted in `assumptions.md` and what changes under each answer. The last section holds non-blocking leftovers from the spec review.
 Read this when: you are about to make a decision that looks like product scope or data meaning, or the owner has answered one of these and you need to know what to change.
 
-An implementing agent never answers these itself. If a feature cannot be finished without an answer, it records a blocker as described in `docs/agent/SESSION_PROMPT.md` and moves to the next eligible feature.
+An implementing agent never answers these itself. If a feature cannot be finished without an answer, it records a blocker as described in `.github/claude/SESSION_PROMPT.md` and moves to the next eligible feature.
 
 ## The batch for the owner
 
@@ -104,7 +104,7 @@ Fixing the second gap added a `speccheck` rule: a feature that uses an endpoint 
 
 ### Round 4 (features F-001, F-008, F-032)
 
-Round 4 confirmed the round 3 fixes and found blocking gaps. Those in the spec are fixed: F-008's token test moved to F-010, and F-019 no longer asserts on History, which F-046 builds. One is operational: `main` holds only the initial commit, so the specification branch must be merged into `main` before session one (docs/agent/SESSION_PROMPT.md, "Notes for whoever starts the sessions").
+Round 4 confirmed the round 3 fixes and found blocking gaps. Those in the spec are fixed: F-008's token test moved to F-010, and F-019 no longer asserts on History, which F-046 builds. One is operational: `main` holds only the initial commit, so the specification branch must be merged into `main` before session one (.github/claude/SESSION_PROMPT.md, "Notes for whoever starts the sessions").
 
 | Item | Feature | Gap | Default to follow |
 | --- | --- | --- | --- |
@@ -626,3 +626,16 @@ The confirmation sweep found that every fix of the first sweep holds, and six mo
 | I53-2 | F-053, 06 | Whether `admin reset-password` also revokes API tokens. | No: 06 names sessions only, and a token is revoked on its own in Settings or by its expiry. For the reviewer: revoking every token on a reset is a one-line change if a forgotten password should also be treated as a leak. |
 | I53-3 | F-053, 06 | Whether `admin reset-password` needs the server stopped, as `restore` does. | No: it writes through SQLite like the server (WAL, `busy_timeout`), and the server finds a deleted session at its next request and answers 401. Checked against `bin/wtrain` with the server running (see the pull request). |
 | I53-4 | F-053 | `TestUnknownCommandExits2` (F-003) and the second-`admin init` check of `TestAdminInit` (F-008) cover what F-053's `TestCLI` names. | Both moved into `TestCLI`: `unknown_command_exits_2` now also runs `admin nope` and `admin` and wants the usage with every admin command; `admin_init_with_an_owner_exits_1_and_changes_nothing` compares the owner's row and sessions before and after. |
+
+### Release cleanup (chore/release-cleanup)
+
+| Item | Feature | Gap | Default to follow |
+| --- | --- | --- | --- |
+| IRC-1 | F-001, F-053 | Their `tests_first` name `main_test.go`; the CLI tests moved to `tests/cli/cli_test.go` and call `internal/cli.Run`. Agents may change only `passes` in the backlog. | The test names are unchanged; read the paths as `tests/cli/`. For the reviewer: correct the paths in the backlog. |
+| IRC-2 | F-017 | Its `tests_first` `TestSeedHistory/writes_the_whole_fixture` and `seed.spec.ts` are deleted: they tested the seeding helpers. | F-017 stays passing. A wrong fixture write fails the analytics API tests against `reference.json` and the seeded journeys. |
+| IRC-3 | none | Code Review for Claude Code reads a `REVIEW.md` at the repository root, which moved to `.github/claude/REVIEW.md`. | `.github/claude/CLAUDE.md` points at `.github/claude/REVIEW.md`. For the owner: if the managed review stops applying the severity rules, copy or link the file back to the root. |
+| IRC-4 | many | ADR-0022 moved every Go test to `tests/` and deleted the service, pure-package, database-runner and Vitest unit and component tests, so many `tests_first` paths and names (layers `go-unit`, `go-service`, `fuzz`, `vue-unit`, `vue-component`; e.g. F-012's fuzz target, F-015's `TestSchema`, F-055's `TestMigrate/upgrades_every_fixture`) no longer exist. | Passing features stay passing: their behaviour is covered at the API, CLI, migration, analytics-oracle or journey layer (07's invariant table). An open feature writes its `tests_first` at the nearest black-box layer under the same name and says so in its PR. For the reviewer: rewrite the backlog's `tests_first` to the layers 07 now lists. |
+| IRC-5 | none | Claude Code loads `./CLAUDE.md` or `./.claude/CLAUDE.md` on its own, not `.github/claude/CLAUDE.md`. | The owner asked for every agent file under `.github/claude/`. Start each session by pointing the agent at `.github/claude/SESSION_PROMPT.md`, which links the rest. |
+| IRC-6 | F-055 | A criterion asks to review mutation survivors in `internal/analytics` and `workoutsvc`, but the planned `mutation` job, was dropped by ADR-0022: it mutated a package and ran that package's own tests, and none remain. | Non-blocking: F-055 skips that part of the criterion. For the reviewer: remove it from the backlog. |
+| IRC-7 | F-007 | The dead-key test (`keys.test.ts`) was deleted with the Vitest unit tests, so nothing fails on an unused or missing translation key. | A missing key shows its raw name in a journey or story; an unused key is a review finding. Non-blocking: an ESLint rule could restore the check. |
+| IRC-8 | F-012 | `FuzzNormalizeKey` was deleted, so the Cherokee fold of I12-2 is no longer re-checked. | The duplicate-name API tests cover the normalization the owner sees. Non-blocking. |

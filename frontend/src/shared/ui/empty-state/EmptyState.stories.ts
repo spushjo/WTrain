@@ -23,7 +23,7 @@ export const WithAction: Story = {
   play: async ({ canvasElement }) => {
     const frame = within(
       canvasElement.querySelector<HTMLElement>('[data-theme="light"]') ??
-        canvasElement,
+      canvasElement,
     );
     await expect(frame.getByText("No exercises yet.")).toBeVisible();
     await expect(
