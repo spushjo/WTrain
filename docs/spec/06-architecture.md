@@ -30,8 +30,10 @@ flowchart LR
 ├── go.mod / go.sum              module github.com/spushjo/wtrain, go 1.27, toolchain go1.27.5
 ├── Makefile                     canonical task runner; mirrors CI (08-git-and-ci.md)
 ├── Dockerfile, .dockerignore    multi-stage image (see "Packaging")
+├── docker-compose.yml           the image with ./data mounted at /data
 ├── install.sh                   Linux installer with sha256 verification
 ├── deploy/systemd/              wtrain.service, wtrain-backup.service, wtrain-backup.timer
+├── deploy/*-test.sh             make install-test and make docker (08-git-and-ci.md)
 ├── .golangci.yml                golangci-lint v2 config (gofumpt, goimports, depguard layering rules, forbidigo)
 ├── .nvmrc                       26
 ├── internal/
@@ -227,7 +229,7 @@ Release artifacts (08-git-and-ci.md, "Releases"): `wtrain_<version>_<os>_<arch>.
 
 `install.sh` (Linux, run as root, `sh install.sh [--upgrade] [--version vX.Y.Z]`): detects the architecture; downloads `SHA256SUMS` and the tarball for the requested or latest version from GitHub Releases (base URL `https://github.com/spushjo/wtrain/releases/download/<tag>/` for `--version`, `https://github.com/spushjo/wtrain/releases/latest/download/` otherwise, overridable with the environment variable `WTRAIN_RELEASE_URL`, which only the installer test sets), taking the tarball's name from the `wtrain_*_linux_<arch>.tar.gz` line of `SHA256SUMS`; verifies with `sha256sum --check --ignore-missing` and aborts on mismatch, naming the checksum failure, before it changes anything; installs `/usr/local/bin/wtrain`; creates the `wtrain` system user and `/var/lib/wtrain` (0700); on first install writes `/etc/default/wtrain` with `WTRAIN_LISTEN=:<random free port 20000–60000>` and `WTRAIN_BASE_PATH=/<random 8 chars>/` (lowercase letters and digits); installs the systemd units from the tarball; runs `wtrain admin init` as the `wtrain` user; enables and starts `wtrain.service` and `wtrain-backup.timer`; waits up to 120 s for `wtrain healthcheck`; prints the generated credentials and the URL (the host name and 127.0.0.1). With `--upgrade` it replaces the binary and the units (keeping the env file) and restarts the service, and the new binary backs up before migrating. It refuses a first install where `/etc/default/wtrain` exists and `--upgrade` where it does not. The script is POSIX `sh`, passes `shellcheck --severity=style`, and has a test, `make install-test` (08-git-and-ci.md), that runs it against a local file server inside a container (F-051).
 
-Docker. Multi-stage `Dockerfile`: stage 1 `node:26.15.0-alpine` runs `npm ci && npm run build` in `frontend/`; stage 2 `golang:1.27.5-alpine` builds with `CGO_ENABLED=0`; the final stage is `gcr.io/distroless/static-debian12:nonroot` with the binary only, `WTRAIN_DATA_DIR=/data`, `VOLUME /data`, `EXPOSE 8484`, and `HEALTHCHECK CMD ["/wtrain", "healthcheck"]`. A `docker-compose.yml` example mounts `./data:/data`.
+Docker. Multi-stage `Dockerfile`: stage 1 `node:26.15.0-alpine` runs `npm ci && npm run build` in `frontend/`; stage 2 `golang:1.27.5-alpine` builds with `CGO_ENABLED=0`; the final stage is `gcr.io/distroless/static-debian12:nonroot` with the binary only, `WTRAIN_DATA_DIR=/data`, `VOLUME /data`, `EXPOSE 8484`, and `HEALTHCHECK CMD ["/wtrain", "healthcheck"]`. It runs as the distroless `nonroot` user (65532) and is under 30 MB as downloaded, gzip-compressed (about 12 MB; the binary alone is about 29 MB unpacked, I52-2). `docker-compose.yml` runs `ghcr.io/spushjo/wtrain:latest` on port 8484 with `./data:/data` and `restart: unless-stopped`; a one-shot `busybox:1.37.0` service, `data-owner`, first gives `./data` to 65532, because Docker creates a missing bind-mount directory owned by root (I52-1). The first start prints the owner's credentials to the container log (`docker compose logs wtrain`). `make docker` builds the image and runs `deploy/docker-test.sh` (08-git-and-ci.md).
 
 ## Management CLI
 

@@ -1,0 +1,19 @@
+# WTrain with Docker (06-architecture.md, "Packaging and installation"): docker compose up -d
+# The first start prints the owner's password once: docker compose logs wtrain
+services:
+  data-owner:
+    # Docker creates a missing ./data as root; the image runs as the non-root user 65532.
+    image: busybox:1.37.0
+    command: ["chown", "65532:65532", "/data"]
+    volumes:
+      - ./data:/data
+  wtrain:
+    image: ghcr.io/spushjo/wtrain:latest
+    depends_on:
+      data-owner:
+        condition: service_completed_successfully
+    restart: unless-stopped
+    ports:
+      - "8484:8484"
+    volumes:
+      - ./data:/data
