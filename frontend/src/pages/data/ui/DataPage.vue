@@ -7,6 +7,7 @@ const { t } = useI18n();
 
 // The server names each file and sends it as an attachment (02-export.md, "Export").
 const exportUrl = (file: string) => `${basePath()}api/v1/export/${file}`;
+const backupUrl = `${basePath()}api/v1/backup`;
 </script>
 
 <template>
@@ -41,6 +42,21 @@ const exportUrl = (file: string) => `${basePath()}api/v1/export/${file}`;
           </AppButton>
         </li>
       </ul>
+    </AppPanel>
+    <AppPanel :title="t('data.backup_title')">
+      <div class="data-page__download">
+        <p id="data-backup-hint" class="data-page__hint">
+          {{ t("data.backup_hint") }}
+        </p>
+        <AppButton
+          class="data-page__button"
+          :href="backupUrl"
+          download
+          aria-describedby="data-backup-hint"
+        >
+          {{ t("data.backup") }}
+        </AppButton>
+      </div>
     </AppPanel>
   </div>
 </template>

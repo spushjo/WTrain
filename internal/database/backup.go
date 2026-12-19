@@ -12,6 +12,9 @@ import (
 	"regexp"
 	"slices"
 	"time"
+
+	"modernc.org/sqlite"
+	sqlite3 "modernc.org/sqlite/lib"
 )
 
 // ErrBackupFailed wraps every failure of the backup taken before migrating; the CLI exits 3 on it.
@@ -27,7 +30,22 @@ func backupBeforeMigrating(ctx context.Context, db *sql.DB, dir string, target i
 	if err := os.MkdirAll(dir, 0o700); err != nil {
 		return err
 	}
-	path := filepath.Join(dir, fmt.Sprintf("wtrain-pre-v%d-%s.db", target, start.UTC().Format("20060102T150405")))
+	path := filepath.Join(dir, fmt.Sprintf("wtrain-pre-v%d-%s.db", target, start.UTC().Format(BackupTimeFormat)))
+	if err := Backup(ctx, db, path); err != nil {
+		return err
+	}
+	if err := PruneBackups(dir, preMigrationBackup, keepPreMigrationBackups); err != nil {
+		return err
+	}
+	slog.InfoContext(ctx, "backup written", "file", path, "duration_ms", time.Since(start).Milliseconds())
+	return nil
+}
+
+// BackupTimeFormat is the UTC timestamp in every backup's file name.
+const BackupTimeFormat = "20060102T150405"
+
+// Backup writes a VACUUM INTO copy of db to path, which must not exist, and verifies it.
+func Backup(ctx context.Context, db *sql.DB, path string) error {
 	if err := vacuumInto(ctx, db, path); err != nil {
 		return err
 	}
@@ -35,10 +53,6 @@ func backupBeforeMigrating(ctx context.Context, db *sql.DB, dir string, target i
 		os.Remove(path)
 		return err
 	}
-	if err := prunePreMigrationBackups(dir); err != nil {
-		return err
-	}
-	slog.InfoContext(ctx, "backup written", "file", path, "duration_ms", time.Since(start).Milliseconds())
 	return nil
 }
 
@@ -73,8 +87,9 @@ func verifyBackup(ctx context.Context, path string) error {
 	return nil
 }
 
-// prunePreMigrationBackups keeps the newest automatic backups by their timestamp; other files are not touched.
-func prunePreMigrationBackups(dir string) error {
+// PruneBackups keeps the keep newest files whose name matches pattern, ordered by the timestamp
+// the pattern's first group captures; other files are not touched.
+func PruneBackups(dir string, pattern *regexp.Regexp, keep int) error {
 	entries, err := os.ReadDir(dir)
 	if err != nil {
 		return err
@@ -82,15 +97,55 @@ func prunePreMigrationBackups(dir string) error {
 	type backup struct{ name, ts string }
 	var found []backup
 	for _, e := range entries {
-		if m := preMigrationBackup.FindStringSubmatch(e.Name()); m != nil && e.Type().IsRegular() {
+		if m := pattern.FindStringSubmatch(e.Name()); m != nil && e.Type().IsRegular() {
 			found = append(found, backup{e.Name(), m[1]})
 		}
 	}
 	slices.SortFunc(found, func(a, b backup) int { return cmp.Compare(b.ts, a.ts) })
-	for _, b := range found[min(len(found), keepPreMigrationBackups):] {
+	for _, b := range found[min(len(found), keep):] {
 		if err := os.Remove(filepath.Join(dir, b.name)); err != nil {
 			return err
 		}
+	}
+	return nil
+}
+
+// CheckBackup runs PRAGMA integrity_check on a backup file and returns its schema version.
+func CheckBackup(ctx context.Context, path string) (int, error) {
+	if _, err := os.Stat(path); err != nil {
+		return 0, err
+	}
+	if err := verifyBackup(ctx, path); err != nil {
+		return 0, err
+	}
+	db, err := openReadOnly(path)
+	if err != nil {
+		return 0, err
+	}
+	defer db.Close()
+	return SchemaVersion(ctx, db)
+}
+
+// ErrInUse refuses a restore while another process, normally the server, has the database open.
+var ErrInUse = errors.New("the database is in use; stop the service first")
+
+// Release folds the WAL into <dataDir>/wtrain.db so the file alone is the database. Every open
+// WAL connection holds a shared lock until it closes, so leaving WAL mode fails while the server runs.
+func Release(ctx context.Context, dataDir string) error {
+	path := filepath.Join(dataDir, "wtrain.db")
+	db, err := sql.Open("sqlite", "file:"+filepath.ToSlash(path)+"?mode=rw")
+	if err != nil {
+		return fmt.Errorf("open %s: %w", path, err)
+	}
+	defer db.Close()
+	var mode string
+	err = db.QueryRowContext(ctx, "PRAGMA journal_mode=DELETE").Scan(&mode)
+	var e *sqlite.Error
+	switch {
+	case errors.As(err, &e) && e.Code()&0xff == sqlite3.SQLITE_BUSY:
+		return ErrInUse
+	case err != nil:
+		return fmt.Errorf("leave WAL mode in %s: %w", path, err)
 	}
 	return nil
 }

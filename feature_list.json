@@ -2210,7 +2210,7 @@
         "docs/spec/06-architecture.md#management-cli",
         "docs/spec/05-ux-and-design.md#settings-security-data"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "F-051",

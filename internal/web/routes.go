@@ -234,5 +234,10 @@ func Routes(o Options) []Route {
 			Response: apitypes.FullExport{},
 			Summary:  "Download the profile, exercises, workouts and sets as stored, as one JSON file",
 		},
+		{
+			Method: http.MethodGet, Path: "/api/v1/backup", Scope: ScopeAdmin,
+			Handler: controller.Backup(o.Backups),
+			Summary: "Download a verified VACUUM INTO copy of the whole database",
+		},
 	}
 }
