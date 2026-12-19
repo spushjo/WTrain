@@ -74,7 +74,6 @@ flowchart LR
 │   ├── .storybook/              Storybook config; every story renders in both themes
 │   ├── public/icons/            the manifest's 192 and 512 px PNGs, rendered by tools/icons/ (F-032)
 │   ├── tsconfig.sw.json         the service worker's WebWorker types (src/app/sw/sw.ts)
-│   ├── steiger.config.ts        FSD structure and import rules (ADR-0019)
 │   ├── tools/check-styles.mjs   component-style enforcement (ADR-0020)
 │   └── tools/icons/             icon.svg and render.mjs, which draws it with the tokens and Barlow Condensed
 ├── .github/claude/              agent files: CLAUDE.md (operational guide), SESSION_PROMPT.md, the backlog
@@ -84,7 +83,7 @@ flowchart LR
 
 ## Pinned versions
 
-Every version below was the current stable release on 2026-12-13 (the Stylelint Vue support and Steiger pins on 2026-12-14) and is pinned exactly (no `^` or `~` in `package.json`, exact versions in `go.mod`, a fixed `@vX` in tool installs). Upgrades are their own `chore(deps)` pull requests with a green `make verify`.
+Every version below was the current stable release on 2026-12-13 (the Stylelint Vue support pins on 2026-12-14) and is pinned exactly (no `^` or `~` in `package.json`, exact versions in `go.mod`, a fixed `@vX` in tool installs). Upgrades are their own `chore(deps)` pull requests with a green `make verify`.
 
 | Area | Pins |
 | --- | --- |
@@ -94,7 +93,7 @@ Every version below was the current stable release on 2026-12-13 (the Stylelint 
 | Frontend runtime | vue 3.5.47, vue-router 5.7.1, @tanstack/vue-query 5.108.7, pinia 4.1.0, zod 4.6.7, vue-i18n 11.4.29, reka-ui 2.12.0, idb 8.0.4, workbox-window, workbox-core, workbox-precaching, workbox-routing and workbox-strategies 7.4.1 (R3-15), @fontsource/barlow-condensed 5.3.1, @fontsource/atkinson-hyperlegible-next 5.3.1 |
 | Frontend build | vite 8.4.2, @vitejs/plugin-vue 6.1.1, tailwindcss 4.3.5, @tailwindcss/vite 4.3.5, vite-plugin-pwa 2.0.0, typescript 6.0.3, vue-tsc 3.4.1 (ADR-0014), @types/node 26.6.12 (for the Node-side config and e2e files) |
 | Frontend tests | vitest 5.1.2, @vitest/browser-playwright 5.1.2, @testing-library/vue 8.1.0, @testing-library/user-event 14.6.15, @testing-library/jest-dom 8.0.0, jsdom 31.3.0, msw 3.0.10, fake-indexeddb 6.2.9 (IndexedDB for the outbox in Node and jsdom, F-031), @playwright/test 1.66.0, @axe-core/playwright 4.14.1, storybook 11.0.5 with @storybook/vue3-vite, @storybook/addon-vitest, @storybook/addon-a11y and @storybook/addon-docs 11.0.5 |
-| Frontend lint and hooks | eslint 10.17.0, eslint-plugin-vue 10.13.0, vue-eslint-parser 10.5.1, typescript-eslint 8.75.0, eslint-plugin-vuejs-accessibility 2.6.3, @stylistic/eslint-plugin 6.1.0, stylelint 18.2.0, stylelint-config-standard 41.1.0, stylelint-config-recommended-vue 2.0.0, postcss-html 2.0.1, stylelint-declaration-strict-value 1.13.0, steiger 0.10.0, @feature-sliced/steiger-plugin 0.8.2, husky 9.1.7, lint-staged 17.7.0, @commitlint/cli and @commitlint/config-conventional 21.3.0 |
+| Frontend lint and hooks | eslint 10.17.0, eslint-plugin-vue 10.13.0, vue-eslint-parser 10.5.1, typescript-eslint 8.75.0, eslint-plugin-vuejs-accessibility 2.6.3, @stylistic/eslint-plugin 6.1.0, stylelint 18.2.0, stylelint-config-standard 41.1.0, stylelint-config-recommended-vue 2.0.0, postcss-html 2.0.1, stylelint-declaration-strict-value 1.13.0, husky 9.1.7, lint-staged 17.7.0, @commitlint/cli and @commitlint/config-conventional 21.3.0 |
 | Release and docs tooling | git-cliff 2.14.2 (npm package, run with `npx git-cliff@2.14.2`; config in `.github/cliff.toml`), @mermaid-js/mermaid-cli 12.2.0 (spec check only) |
 | Images | `node:26.15.0-alpine`, `golang:1.27.5-alpine`, `gcr.io/distroless/static-debian12:nonroot` |
 

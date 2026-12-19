@@ -1,6 +1,6 @@
 # ADR-0019: Organise the frontend with Feature-Sliced Design
 
-Status: Accepted. Date: 2026-12-14.
+Status: Accepted; Steiger as its checker superseded by ADR-0021 on 2026-12-19. Date: 2026-12-14.
 
 Summary: `frontend/src/` is laid out in the Feature-Sliced Design layers `app`, `pages`, `widgets`, `features`, `entities` and `shared`. A module imports only from layers below its own. Slices on one layer never import each other. Other code reaches a slice only through its `index.ts`. Placement is "pages first": code lives in the page that uses it until a second consumer exists. The slice map in 06-architecture.md, "Frontend slices", is the source of truth. Steiger checks the rules in `make lint-fe`.
 Read this when: you create a frontend file and need to decide where it goes, import across slices, or see a Steiger error.

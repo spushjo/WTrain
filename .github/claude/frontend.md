@@ -19,13 +19,13 @@ Vue 3.5 + TypeScript 6.0 (strict) + Vite 8, one single-page app built into `../i
 - Segments inside a slice are named by purpose: `ui`, `model`, `api`, `lib`, `config`. Never use `components`, `composables`, `hooks`, `utils`, `helpers` or `types`.
 - A component's `<Name>.stories.ts` and `<Name>.test.ts` sit beside its `.vue` file.
 - `e2e/`: Playwright specs run against `bin/wtrain` (07-testing-strategy.md, "Critical end-to-end journeys").
-- `tools/check-styles.mjs`: the component-style checker (ADR-0020). `steiger.config.ts`: the FSD linter config.
+- `tools/check-styles.mjs`: the component-style checker (ADR-0020).
 
 "Feature" means two things here. An FSD feature slice is a user action. A backlog feature (F-NNN) is a delivery unit that usually adds code to several slices. The slice map in 06-architecture.md, "Frontend slices", says which slices each backlog feature creates.
 
 ## Rules
 
-- Imports: never upward, never between two slices of the same layer, and from another slice only through its `index.ts` (`@/entities/exercise`, `@/shared/ui`), never a deep path. Inside a slice, use relative imports. `npx steiger ./src` (part of `npm run lint`) enforces this.
+- Imports: never upward, never between two slices of the same layer, and from another slice only through its `index.ts` (`@/entities/exercise`, `@/shared/ui`), never a deep path. Inside a slice, use relative imports. ESLint rejects a deep path; the layer rules are yours and the reviewer's to keep.
 - Pages first: code used by one page lives in that page's slice. Put code in `widgets`, `features` or `entities` only when the slice map lists it there or a second page needs it. In that case, move it in its own refactor commit and update the slice map in the same pull request.
 - A component holds its own markup, logic and styles. If it renders styled markup, it has exactly one `<style scoped>` block in plain CSS that begins with `@reference "@/shared/ui/tailwind.css";` and composes token utilities with `@apply`. No other `.css` files exist besides `shared/ui/tokens.css`, `shared/ui/tailwind.css` and the three in `app/styles/`.
 - BEM inside each component: the root element's class is the block (`stepper`), elements are `stepper__button` and modifiers are `stepper--compact`. Every selector starts with `.<block>`. Every class in the template belongs to this block and is defined in this file's style block. Toggle modifiers with object syntax, `:class="{ 'button--busy': busy }"`, and never build class names from strings. No utility classes in templates. No `style=` attributes, except CSS custom properties that carry data (a bar height).
@@ -52,7 +52,7 @@ Vue 3.5 + TypeScript 6.0 (strict) + Vite 8, one single-page app built into `../i
 ## Commands
 
 - `npm run dev`: Vite on :5173 proxying `/api` and `/healthz` to the Go server on :8484 (start it with `make dev` from the root).
-- `npm run typecheck` (`vue-tsc --noEmit`), `npm run lint` (ESLint, then Steiger), `npm run lint:css` (Stylelint over `.css` and `.vue`, then `check-styles.mjs`), `npm run format` (`eslint --fix`), `npm test` (all Vitest projects), `npm run build`, `npm run storybook`, `npm run build-storybook`, `npm run e2e` (needs `make build` first).
+- `npm run typecheck` (`vue-tsc --noEmit`), `npm run lint` (ESLint), `npm run lint:css` (Stylelint over `.css` and `.vue`, then `check-styles.mjs`), `npm run format` (`eslint --fix`), `npm test` (all Vitest projects), `npm run build`, `npm run storybook`, `npm run build-storybook`, `npm run e2e` (needs `make build` first).
 - `npx playwright install chromium` once per machine, or the Storybook and e2e projects fail.
 - Node 26 (`frontend/.nvmrc`). `make gen` regenerates `src/shared/api/generated/`; never fix a type error there by editing the file.
 - The binary serves the frontend embedded at build time: after a frontend change, run `make build` before checking it through the Go server.

@@ -43,7 +43,7 @@ The exposed surfaces are `internal/web/middleware/`, `internal/web/controller/`,
 - The PR changes no more than its feature needs. A new setting, option, abstraction or dependency not required by the spec is a finding (simplest-system principle).
 - The spec and the code agree. If the code deliberately differs, the spec changed in the same PR with the reason.
 - No second copy of existing logic: unit conversion lives in `src/shared/lib/units.ts`, date formatting in `src/shared/lib/format.ts`, name normalization in `internal/textkey`, error mapping in `apierr`. Grep for the behaviour, not the name.
-- Frontend placement: new code sits in the slice 06-architecture.md, "Frontend slices", gives it, and a slice below `pages` that the map does not list is added to the map in the same PR (ADR-0019). Steiger catches wrong imports, not a component parked in `shared/ui` or a feature slice that only one page uses.
+- Frontend placement: new code sits in the slice 06-architecture.md, "Frontend slices", gives it, and a slice below `pages` that the map does not list is added to the map in the same PR (ADR-0019). ESLint catches only a deep import into a slice; an upward import, an import between two slices of one layer, a component parked in `shared/ui` and a feature slice that only one page uses are left to review.
 - Time handling: instants in UTC milliseconds, local dates derived with the workout's zone, no `time.Now()` in pure packages, no local-time arithmetic across DST.
 - New user-visible text is in `en-US.json` and reads like the copy in 05-ux-and-design.md.
 
@@ -53,7 +53,7 @@ Read the change under the conditions the owner meets: an upgrade over an existin
 
 ## Do not report
 
-Anything CI already enforces (golangci-lint, gofumpt, ESLint, Prettier, Stylelint, `check-styles.mjs`, Steiger, typecheck, the dead-key test, govulncheck, `npm audit`); the content of generated files and lock files (staleness is reportable); missing tests for getters or constants; wording preferences in translations.
+Anything CI already enforces (golangci-lint, gofumpt, ESLint, Stylelint, `check-styles.mjs`, typecheck, govulncheck, `npm audit`); the content of generated files and lock files (staleness is reportable); missing tests for getters or constants; wording preferences in translations.
 
 ## Verification bar
 

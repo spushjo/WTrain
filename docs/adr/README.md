@@ -23,6 +23,6 @@ Read this when: a spec document cites an ADR, or you are about to change somethi
 | [0016](0016-postgresql-deferred.md) | PostgreSQL is deferred to an optional milestone M6 |
 | [0017](0017-trunk-based-development-with-squash-merge.md) | Trunk-based development with short branches and squash merge |
 | [0018](0018-visual-direction.md) | Visual direction: a high-contrast gym tool with one accent |
-| [0019](0019-feature-sliced-design-frontend.md) | Organise the frontend with Feature-Sliced Design |
+| [0019](0019-feature-sliced-design-frontend.md) | Organise the frontend with Feature-Sliced Design; its Steiger check is superseded by ADR-0021 |
 | [0020](0020-component-scoped-styles.md) | Keep each component's styles in its own `<style scoped>` block (supersedes 0006) |
-| [0021](0021-eslint-stylistic-over-prettier.md) | Format the frontend with ESLint Stylistic, not Prettier (supersedes half of 0009) |
+| [0021](0021-eslint-as-the-only-frontend-linter.md) | ESLint is the frontend's only linter and formatter: no Prettier, no Steiger (supersedes parts of 0009 and 0019) |

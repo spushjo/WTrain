@@ -85,7 +85,7 @@ lint: lint-go lint-fe lint-css lint-sh ## Every linter
 lint-go: dist-stub ## golangci-lint v2.16.0
 	$(GOLANGCI_LINT) run
 
-lint-fe: ## ESLint, then Steiger (Feature-Sliced Design, ADR-0019)
+lint-fe: ## ESLint: TS, Vue templates, a11y, layout, slice imports through index.ts
 	cd frontend && npm run lint
 
 lint-css: ## Stylelint over .css and .vue, then check-styles.mjs (component styles, ADR-0020)

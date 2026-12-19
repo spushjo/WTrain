@@ -29,15 +29,15 @@ export default defineConfig([
   },
   {
     rules: {
-      // Steiger resolves imports with TypeScript, which cannot see a .vue file, so it misses these.
+      // A slice's public API is its index.ts: @/<layer>/<slice>, never a path or a .vue file inside it.
       "no-restricted-imports": [
         "error",
         {
           patterns: [
             {
-              group: ["@/**/*.vue"],
+              group: ["@/*/*/**", "@/**/*.vue"],
               message:
-                "Import another slice through its index.ts, never a .vue file (ADR-0019).",
+                "Import another slice through its index.ts, never a file inside it (ADR-0019).",
             },
           ],
         },
