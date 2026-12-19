@@ -18,7 +18,7 @@ GENERATED := internal/web/openapi/openapi.json frontend/src/shared/api/generated
 SYSTEMD_UNITS := wtrain.service wtrain-backup.service wtrain-backup.timer
 RELEASE_PLATFORMS := linux/amd64 linux/arm64 linux/armv7 darwin/amd64 darwin/arm64 windows/amd64
 
-.PHONY: help deps dist-stub gen gen-check dev build-fe build build-storybook test test-go test-fe race migration-test lint lint-go lint-fe lint-css lint-sh format typecheck e2e a11y reference-check spec-check verify vulncheck audit-fe release-artifacts install-test docker
+.PHONY: help deps dist-stub gen gen-check dev build-fe build build-storybook test test-go test-fe race migration-test lint lint-go lint-fe lint-css lint-sh format typecheck e2e a11y reference-check spec-check verify vulncheck audit-fe release-artifacts install-test docker fixture-db
 
 help: ## List the targets
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*## "} {printf "  %-16s %s\n", $$1, $$2}'
@@ -65,7 +65,11 @@ race: dist-stub ## Go tests with the race detector (needs gcc)
 	CGO_ENABLED=1 go test -race -shuffle=on -count=1 ./...
 
 migration-test: dist-stub ## Migration upgrade tests from an empty database and every tests/testdata/migrations/v*.db
-	go test -count=1 -run TestUpgrade ./tests/migrations/
+	go test -count=1 -run TestMigrate ./tests/migrations/
+
+fixture-db: dist-stub ## VERSION=N: write tests/testdata/migrations/vN.db, the released schema with the history fixture
+	@case "$(VERSION)" in ''|*[!0-9]*) echo "usage: make fixture-db VERSION=N, to write tests/testdata/migrations/vN.db" >&2; exit 2;; esac
+	go run ./tools/fixturedb -out tests/testdata/migrations/v$(VERSION).db
 
 lint: lint-go lint-fe lint-css lint-sh ## Every linter
 

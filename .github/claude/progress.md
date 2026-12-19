@@ -17,6 +17,19 @@ Notes for the next session: <anything surprising: a flaky test, a gotcha, a tool
 
 ---
 
+## 2026-12-19 F-055 Release 1.0 readiness: PARTIAL
+
+Branch / PR: feat/F-055-release-1-0-readiness / https://github.com/spushjo/WTrain/compare/main...feat/F-055-release-1-0-readiness (pushed; opened from this link, as `gh` is missing here).
+Done: `make fixture-db VERSION=1` writes `tests/testdata/migrations/v1.db`: the 1.0 schema (version 5), an owner and the history fixture written through the services (`tools/fixturedb`, using a new error-returning `servicetest.Seed`). It refuses a missing or non-numeric `VERSION` (the Makefile's default `dev` included) and an existing file. `v1.db` is committed, and the upgrade test starts from it. The nightly jobs and `make verify` pass locally on this branch.
+Tests: migration `TestMigrate/upgrades_every_fixture` (with `.../v1.db`); `TestUpgrade` became `TestMigrate` (`empty_database_reaches_latest` kept, the four `from_v<N>_with_an_owner` cases removed, I55-3); `make migration-test` runs it. Red seen: yes: "the released schema v1.db is missing" before the fixture. Planted faults turned it red: a `v1.db` without sets ("v1.db holds 0 rows of set_entry, want 254"), a migration 6 deleting warm-up sets ("upgrading from v5 lost rows of set_entry: 254 before, 253 after"). E2e: none applies (no UI). `make verify`, `make vulncheck` (no vulnerabilities), `make audit-fe` (0), `make a11y` and `make install-test` green.
+Spec changes: 07, "Fixtures": what `v1.db` holds and what `upgrades_every_fixture` checks. 08: the `fixture-db` row. open-questions.md: owner question 11; "Implementation (F-055)": I55-1 to I55-5 (I55-1, `v1.db` versus one fixture per schema version, is for the reviewer).
+Remaining: criterion 2, the manual accessibility checks of 05 ("Manual release checks": VoiceOver on iOS Safari logs a session, NVDA with Firefox creates an exercise and reads the Exercise progress table, keyboard only completes first run, creating an exercise and logging, 200 % zoom and 320 px on Today and Exercise progress), recorded in this PR. Criterion 4: after the merge, the owner tags `v1.0.0` on `main` with `git tag -s`, the release workflow publishes it, and `install.sh` installs it. Then a one-line commit sets F-055's `passes`. The mutation-survivor part of criterion 1 is skipped (IRC-6, I55-4).
+Blocker: the manual screen-reader checks and the `v1.0.0` tag need the owner; this machine has neither an iOS device nor NVDA, and the tag can only follow the merge.
+Evidence: 05-ux-and-design.md, "Accessibility": "Manual release checks, recorded in the release PR"; 08-git-and-ci.md, "Releases": "tags ... on `main`, created by the owner (or an agent asked to) with `git tag -s`"; no NVDA under Program Files.
+Options: A, the owner runs the checks on the merged `main`, then tags `v1.0.0`, and F-055 passes after the release run (1.0 waits for the owner) / B, drop the manual checks from 1.0 and tag at once (the screen-reader paths ship unverified by a person); recommended: A.
+Needed from: owner
+Notes for the next session: `VERSION ?= dev` in the Makefile means `VERSION` is never empty in a target, so `fixture-db` checks for digits. Commitlint's `body-max-line-length` is 72; measure the body with `awk 'length > 72'` before committing. About 310 changed lines plus the 196 KB `v1.db`.
+
 ## 2026-12-19 Release cleanup (chore, no feature): DONE
 
 Branch / PR: chore/release-cleanup / https://github.com/spushjo/WTrain/compare/main...chore/release-cleanup (pushed; opened from this link, as `gh` is missing here).

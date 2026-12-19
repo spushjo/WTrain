@@ -74,7 +74,7 @@ Each is one Playwright spec file under `frontend/e2e/`, and each file starts aga
 
 The fixture reaches tests by two paths. `tests/analytics` converts it to analytics input values directly. API tests write it into a temp database with `servicetest.SeedHistory(t, services, userID)` (F-017), which creates the exercises and replays every `PUT` through the services, so the data in the database is exactly what the app would have stored. End-to-end specs use `seedHistory` (above), the same path through HTTP.
 
-`tests/testdata/migrations/v<N>.db` is committed at each release that changes the schema (08-git-and-ci.md, "Releases"). Before the first release, the upgrade test starts from an empty database and from a database produced by the migrations of the first release plus the seeded history.
+`tests/testdata/migrations/v<N>.db` is committed at each release that changes the schema (08-git-and-ci.md, "Releases"); `v1.db` is the 1.0 release's: schema version 5, an owner and the history fixture. `TestMigrate` starts from an empty database and from every fixture; `upgrades_every_fixture` fails when a released fixture is missing, does not hold what its release wrote (`v1.db`: 1 user, 4 exercises, 27 workouts, 53 workout exercises, 254 sets), loses rows on upgrade or takes no pre-migration backup. Until 1.0, the test also built each intermediate schema in place; no owner's database is at one, so that case went with the first fixture.
 
 `dbtest.InitDB(t)` (in `tests/support/dbtest`) copies a template database that is migrated once per test binary (guarded by `sync.Once`) into `t.TempDir()` and registers cleanup; `webtest.New(t)` builds the server over it. Tests never share a database.
 
