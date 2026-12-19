@@ -14,6 +14,7 @@ import (
 
 	"github.com/spushjo/wtrain/internal/service/analyticssvc"
 	"github.com/spushjo/wtrain/internal/service/authsvc"
+	"github.com/spushjo/wtrain/internal/service/backupsvc"
 	"github.com/spushjo/wtrain/internal/service/exercisesvc"
 	"github.com/spushjo/wtrain/internal/service/exportsvc"
 	"github.com/spushjo/wtrain/internal/service/profilesvc"
@@ -39,6 +40,7 @@ type Options struct {
 	Workouts       *workoutsvc.Service
 	Analytics      *analyticssvc.Service
 	Exports        *exportsvc.Service
+	Backups        *backupsvc.Service
 	Throttle       *middleware.LoginThrottle
 	CookieSecure   string
 	TrustedProxies []string

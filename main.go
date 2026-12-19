@@ -26,6 +26,7 @@ import (
 	"github.com/spushjo/wtrain/internal/database/migrations"
 	"github.com/spushjo/wtrain/internal/service/analyticssvc"
 	"github.com/spushjo/wtrain/internal/service/authsvc"
+	"github.com/spushjo/wtrain/internal/service/backupsvc"
 	"github.com/spushjo/wtrain/internal/service/exercisesvc"
 	"github.com/spushjo/wtrain/internal/service/exportsvc"
 	"github.com/spushjo/wtrain/internal/service/profilesvc"
@@ -51,7 +52,8 @@ const (
 	exitSchemaNewer  = 4
 )
 
-const usage = "usage: wtrain [run | migrate | admin init | token create --name N --scopes read,write [--expires YYYY-MM-DD] | version | healthcheck]"
+const usage = "usage: wtrain [run | migrate | admin init | token create --name N --scopes read,write [--expires YYYY-MM-DD] | " +
+	"backup (--out FILE | --dir DIR --keep N) | restore FILE | version | healthcheck]"
 
 func main() {
 	os.Exit(cli(os.Args[1:]))
@@ -81,6 +83,23 @@ func runCLI(ctx context.Context, args, environ []string, stdout, stderr io.Write
 		}
 		cmd, args = "token create", args[:1]
 	}
+	var backup backupRequest
+	if cmd == "backup" {
+		var err error
+		if backup, err = parseBackup(args[1:]); err != nil {
+			fmt.Fprintf(stderr, "wtrain backup: %v\n%s\n", err, usage)
+			return exitInvalid
+		}
+		args = args[:1]
+	}
+	restoreFile := ""
+	if cmd == "restore" {
+		if len(args) != 2 {
+			fmt.Fprintf(stderr, "wtrain restore: name one backup file\n%s\n", usage)
+			return exitInvalid
+		}
+		restoreFile, args = args[1], args[:1]
+	}
 	if len(args) > 1 {
 		fmt.Fprintf(stderr, "wtrain %s: unexpected arguments %q\n%s\n", cmd, args[1:], usage)
 		return exitInvalid
@@ -89,7 +108,7 @@ func runCLI(ctx context.Context, args, environ []string, stdout, stderr io.Write
 		fmt.Fprintf(stdout, "wtrain %s (commit %s, schema %d)\n", buildVersion(), buildCommit(), migrations.Latest())
 		return exitOK
 	}
-	if !slices.Contains([]string{"run", "migrate", "admin init", "token create", "healthcheck"}, cmd) {
+	if !slices.Contains([]string{"run", "migrate", "admin init", "token create", "backup", "restore", "healthcheck"}, cmd) {
 		fmt.Fprintf(stderr, "wtrain: unknown command %q\n%s\n", cmd, usage)
 		return exitInvalid
 	}
@@ -111,6 +130,12 @@ func runCLI(ctx context.Context, args, environ []string, stdout, stderr io.Write
 	slog.SetDefault(log)
 	for _, name := range config.UnknownVars(environ) {
 		log.Warn("unknown environment variable, ignored", "name", name)
+	}
+	switch cmd {
+	case "backup":
+		return backupCommand(ctx, cfg, backup, log, stderr)
+	case "restore":
+		return restoreCommand(ctx, cfg, restoreFile, log, stderr)
 	}
 	db, err := openAndMigrate(ctx, cfg, log)
 	if err != nil {
@@ -138,10 +163,89 @@ func runCLI(ctx context.Context, args, environ []string, stdout, stderr io.Write
 		return exitFailed
 	}
 	if err := serve(ctx, cfg, db, auth, profilesvc.New(gdb, time.Now), tokensvc.New(gdb, time.Now), exercisesvc.New(gdb, time.Now), workoutsvc.New(gdb, time.Now),
-		analyticssvc.New(gdb, time.Now), exportsvc.New(gdb, time.Now), log); err != nil {
+		analyticssvc.New(gdb, time.Now), exportsvc.New(gdb, time.Now), backupsvc.New(gdb, filepath.Join(cfg.DataDir, "backups"), time.Now), log); err != nil {
 		log.Error("server", "err", err)
 		return exitFailed
 	}
+	return exitOK
+}
+
+// backupRequest is backup's flags: Out alone, or Dir with Keep.
+type backupRequest struct {
+	Out, Dir string
+	Keep     int
+}
+
+func parseBackup(args []string) (backupRequest, error) {
+	flags := flag.NewFlagSet("backup", flag.ContinueOnError)
+	flags.SetOutput(io.Discard)
+	var r backupRequest
+	flags.StringVar(&r.Out, "out", "", "backup file")
+	flags.StringVar(&r.Dir, "dir", "", "backup directory")
+	flags.IntVar(&r.Keep, "keep", 0, "backups to keep in --dir")
+	if err := flags.Parse(args); err != nil {
+		return backupRequest{}, err
+	}
+	switch {
+	case flags.NArg() > 0:
+		return backupRequest{}, fmt.Errorf("unexpected arguments %q", flags.Args())
+	case (r.Out == "") == (r.Dir == ""):
+		return backupRequest{}, errors.New("give either --out FILE or --dir DIR --keep N")
+	case r.Out != "" && r.Keep != 0:
+		return backupRequest{}, errors.New("--keep goes with --dir")
+	case r.Dir != "" && r.Keep < 1:
+		return backupRequest{}, errors.New("--dir needs --keep N, at least 1")
+	}
+	return r, nil
+}
+
+// backupCommand copies the database as it is, without migrating it: the server may be running.
+func backupCommand(ctx context.Context, cfg config.Config, r backupRequest, log *slog.Logger, stderr io.Writer) int {
+	path := filepath.Join(cfg.DataDir, "wtrain.db")
+	if _, err := os.Stat(path); err != nil {
+		fmt.Fprintf(stderr, "wtrain backup: no database to back up: %v\n", err)
+		return exitFailed
+	}
+	db, err := database.Open(cfg.DataDir)
+	if err != nil {
+		fmt.Fprintf(stderr, "wtrain backup: %v\n", err)
+		return exitFailed
+	}
+	defer db.Close()
+	gdb, err := database.Gorm(db)
+	if err != nil {
+		fmt.Fprintf(stderr, "wtrain backup: %v\n", err)
+		return exitFailed
+	}
+	start := time.Now()
+	if r.Out != "" {
+		err = backupsvc.New(gdb, filepath.Dir(r.Out), time.Now).WriteFile(ctx, r.Out)
+		path = r.Out
+	} else {
+		path, err = backupsvc.New(gdb, r.Dir, time.Now).Rotate(ctx, r.Keep)
+	}
+	if err != nil {
+		fmt.Fprintf(stderr, "wtrain backup: %v\n", err)
+		return exitFailed
+	}
+	log.Info("backup written", "file", path, "duration_ms", time.Since(start).Milliseconds())
+	return exitOK
+}
+
+// restoreCommand puts a backup in place of the stopped installation's database and migrates it.
+func restoreCommand(ctx context.Context, cfg config.Config, file string, log *slog.Logger, stderr io.Writer) int {
+	moved, err := backupsvc.Restore(ctx, cfg.DataDir, file, time.Now())
+	if err != nil {
+		fmt.Fprintf(stderr, "wtrain restore: %v\n", err)
+		return migrateExitCode(err)
+	}
+	db, err := openAndMigrate(ctx, cfg, log)
+	if err != nil {
+		fmt.Fprintf(stderr, "wtrain restore: the backup is in place, but migrating it failed: %v\n", err)
+		return migrateExitCode(err)
+	}
+	db.Close()
+	log.Info("database restored", "file", file, "previous", moved)
 	return exitOK
 }
 
@@ -300,7 +404,8 @@ func openAndMigrate(ctx context.Context, cfg config.Config, log *slog.Logger) (*
 }
 
 func serve(ctx context.Context, cfg config.Config, db *sql.DB, auth *authsvc.Service, profiles *profilesvc.Service,
-	tokens *tokensvc.Service, exercises *exercisesvc.Service, workouts *workoutsvc.Service, analytics *analyticssvc.Service, exports *exportsvc.Service, log *slog.Logger,
+	tokens *tokensvc.Service, exercises *exercisesvc.Service, workouts *workoutsvc.Service, analytics *analyticssvc.Service, exports *exportsvc.Service,
+	backups *backupsvc.Service, log *slog.Logger,
 ) error {
 	schema, err := database.SchemaVersion(ctx, db)
 	if err != nil {
@@ -322,6 +427,7 @@ func serve(ctx context.Context, cfg config.Config, db *sql.DB, auth *authsvc.Ser
 		Workouts:       workouts,
 		Analytics:      analytics,
 		Exports:        exports,
+		Backups:        backups,
 		Throttle:       middleware.NewLoginThrottle(time.Now),
 		CookieSecure:   cfg.CookieSecure,
 		TrustedProxies: cfg.TrustedProxies,

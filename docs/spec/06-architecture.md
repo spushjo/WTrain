@@ -212,12 +212,12 @@ Migrations and backup-before-migrate: 01-domain-model.md, "Migration and version
 | What | How |
 | --- | --- |
 | Automatic, before migrating | `VACUUM INTO <data>/backups/wtrain-pre-v<N>-<ts>.db`, integrity-checked, last five kept. |
-| Scheduled | The installer enables `wtrain-backup.timer` (daily at 03:17 local) which runs `wtrain backup --dir <data>/backups --keep 14`. |
-| On demand, from the UI | Settings → Data → "Download backup" calls `GET /api/v1/backup` (admin scope). |
+| Scheduled | The installer enables `wtrain-backup.timer` (daily at 03:17 local) which runs `wtrain backup --dir <data>/backups --keep 14`. Each run writes `wtrain-backup-<UTC yyyymmddThhmmss>.db`, integrity-checked, and removes the oldest such files beyond 14; other files in the directory are not touched. |
+| On demand, from the UI | Settings → Data → "Download a backup (SQLite)" calls `GET /api/v1/backup` (admin scope). The server writes a verified copy to a temporary directory under `<data>/backups/` and removes it once sent. |
 | On demand, from the shell | `wtrain backup --out ./file.db` |
 | Restore | Stop the service, then `wtrain restore ./file.db`. It checks `PRAGMA integrity_check`, checks that the file's schema version is not newer than the binary (exit 4 otherwise), moves the current database to `<data>/backups/wtrain-before-restore-<ts>.db`, copies the file into place with mode 0600, and runs pending migrations. Start the service again. |
 
-Restore is CLI-only on purpose: replacing the database under a running server is the riskiest operation in the product and needs no UI.
+Restore is CLI-only on purpose: replacing the database under a running server is the riskiest operation in the product and needs no UI. It finds a running server through SQLite itself: every open WAL connection holds a shared lock on `wtrain.db` until it closes, so leaving WAL mode (`PRAGMA journal_mode=DELETE`) fails with `SQLITE_BUSY` while the server runs, and restore exits 1 with "the database is in use; stop the service first". When it succeeds it also folds the WAL into the file, so the file moved aside is the whole database (I50-3). `wtrain backup` copies without migrating, so it is safe beside a running server of the same release.
 
 ## Packaging and installation
 

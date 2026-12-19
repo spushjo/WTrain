@@ -15,6 +15,7 @@ import (
 	"path/filepath"
 	"regexp"
 	"runtime"
+	"slices"
 	"strings"
 	"sync"
 	"testing"
@@ -475,6 +476,177 @@ func TestTokenCreate(t *testing.T) {
 						tc.args, code, stdout, stderr, tc.code, tc.stderr)
 				}
 			})
+		}
+	})
+}
+
+func runCmd(t *testing.T, env []string, args ...string) (code int, stdout, stderr string) {
+	t.Helper()
+	var out, errOut bytes.Buffer
+	code = runCLI(context.Background(), args, env, &out, &errOut)
+	return code, out.String(), errOut.String()
+}
+
+// installed is a stopped installation with its owner, as `wtrain admin init` leaves it.
+func installed(t *testing.T) (env []string, dataDir string) {
+	t.Helper()
+	env, dataDir = serverEnv(t)
+	if code, _, stderr := runCmd(t, env, "admin", "init"); code != 0 {
+		t.Fatalf("admin init exited %d: %s", code, stderr)
+	}
+	return env, dataDir
+}
+
+// dbFacts reads a database file's integrity check, schema version and number of users.
+func dbFacts(t *testing.T, path string) (integrity string, schema, users int) {
+	t.Helper()
+	db, err := sql.Open("sqlite", "file:"+filepath.ToSlash(path)+"?mode=ro")
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer db.Close()
+	err = db.QueryRow("PRAGMA integrity_check").Scan(&integrity)
+	if err == nil {
+		err = db.QueryRow("SELECT COALESCE(MAX(version), 0) FROM schema_migration").Scan(&schema)
+	}
+	if err == nil {
+		err = db.QueryRow(`SELECT COUNT(*) FROM "user"`).Scan(&users)
+	}
+	if err != nil {
+		t.Fatalf("read %s: %v", path, err)
+	}
+	return integrity, schema, users
+}
+
+func TestBackupCommand(t *testing.T) {
+	t.Run("the_15th_run_with_keep_14_removes_the_oldest", func(t *testing.T) {
+		env, dataDir := installed(t)
+		dir := filepath.Join(dataDir, "backups")
+		if err := os.MkdirAll(dir, 0o700); err != nil {
+			t.Fatal(err)
+		}
+		// The 14 earlier daily runs, oldest first.
+		for day := 1; day <= 14; day++ {
+			name := fmt.Sprintf("wtrain-backup-202611%02dT031700.db", day)
+			if err := os.WriteFile(filepath.Join(dir, name), nil, 0o600); err != nil {
+				t.Fatal(err)
+			}
+		}
+		if code, _, stderr := runCmd(t, env, "backup", "--dir", dir, "--keep", "14"); code != 0 {
+			t.Fatalf("backup --dir --keep 14 exited %d: %s", code, stderr)
+		}
+		kept, _ := filepath.Glob(filepath.Join(dir, "wtrain-backup-*.db"))
+		if len(kept) != 14 || slices.Contains(kept, filepath.Join(dir, "wtrain-backup-20261101T031700.db")) {
+			t.Fatalf("after the 15th run %s holds %v, want 14 backups without the oldest (Nov 1)", dir, kept)
+		}
+		newest := kept[len(kept)-1]
+		if integrity, schema, users := dbFacts(t, newest); integrity != "ok" || schema != migrations.Latest() || users != 1 {
+			t.Errorf("the new backup %s says %q, schema v%d, %d users; want ok, v%d and the owner", newest, integrity, schema, users, migrations.Latest())
+		}
+	})
+
+	t.Run("out_writes_one_file", func(t *testing.T) {
+		env, _ := installed(t)
+		out := filepath.Join(t.TempDir(), "file.db")
+		if code, _, stderr := runCmd(t, env, "backup", "--out", out); code != 0 {
+			t.Fatalf("backup --out exited %d: %s", code, stderr)
+		}
+		if integrity, _, users := dbFacts(t, out); integrity != "ok" || users != 1 {
+			t.Errorf("the --out backup says %q with %d users, want ok and the owner", integrity, users)
+		}
+		if code, _, _ := runCmd(t, env, "backup", "--out", out); code != 1 {
+			t.Errorf("backup --out over an existing file exited %d, want 1: it must not overwrite", code)
+		}
+	})
+
+	t.Run("refuses_unclear_arguments_with_2", func(t *testing.T) {
+		env, _ := installed(t)
+		for _, args := range [][]string{
+			{},
+			{"--dir", "x"},
+			{"--dir", "x", "--keep", "0"},
+			{"--out", "x", "--dir", "y", "--keep", "3"},
+			{"--out", "x", "--keep", "3"},
+			{"--out", "x", "extra"},
+		} {
+			if code, _, _ := runCmd(t, env, append([]string{"backup"}, args...)...); code != 2 {
+				t.Errorf("backup %q exited %d, want 2: the usage is --out FILE or --dir DIR --keep N", args, code)
+			}
+		}
+	})
+}
+
+// schemaV1Backup is a backup file of a database at the first migration, older than this binary.
+func schemaV1Backup(t *testing.T) string {
+	t.Helper()
+	dir := t.TempDir()
+	db, err := database.Open(dir)
+	if err == nil {
+		err = database.Migrate(context.Background(), db, migrations.All()[:1], "0.1.0", filepath.Join(dir, "backups"))
+	}
+	if err == nil {
+		err = db.Close()
+	}
+	if err != nil {
+		t.Fatalf("prepare a v1 backup: %v", err)
+	}
+	return filepath.Join(dir, "wtrain.db")
+}
+
+func TestRestoreCommand(t *testing.T) {
+	t.Run("replaces_the_database_and_migrates_it", func(t *testing.T) {
+		env, dataDir := installed(t)
+		if code, _, stderr := runCmd(t, env, "restore", schemaV1Backup(t)); code != 0 {
+			t.Fatalf("restore exited %d: %s", code, stderr)
+		}
+		if integrity, schema, users := dbFacts(t, filepath.Join(dataDir, "wtrain.db")); integrity != "ok" || schema != migrations.Latest() || users != 0 {
+			t.Errorf("the restored database says %q, schema v%d, %d users; want ok, migrated to v%d, and the backup's no users",
+				integrity, schema, users, migrations.Latest())
+		}
+		moved, _ := filepath.Glob(filepath.Join(dataDir, "backups", "wtrain-before-restore-*.db"))
+		if len(moved) != 1 {
+			t.Fatalf("backups holds %v, want the replaced database as wtrain-before-restore-<ts>.db", moved)
+		}
+		if _, _, users := dbFacts(t, moved[0]); users != 1 {
+			t.Errorf("the kept database %s has %d users, want the replaced installation's owner", moved[0], users)
+		}
+	})
+
+	t.Run("refuses_while_the_server_runs", func(t *testing.T) {
+		env, dataDir := installed(t)
+		startServer(t, env)
+		code, _, stderr := runCmd(t, env, "restore", schemaV1Backup(t))
+		if code != 1 || !strings.Contains(stderr, "stop the service") {
+			t.Errorf("restore under a running server exited %d with %q, want 1 and to stop the service first", code, stderr)
+		}
+		if moved, _ := filepath.Glob(filepath.Join(dataDir, "backups", "wtrain-before-restore-*")); len(moved) != 0 {
+			t.Errorf("a refused restore moved the database aside: %v", moved)
+		}
+	})
+
+	t.Run("newer_schema_exits_4", func(t *testing.T) {
+		env, _ := installed(t)
+		file := schemaV1Backup(t)
+		db, err := sql.Open("sqlite", file)
+		if err == nil {
+			_, err = db.Exec("INSERT INTO schema_migration (version, name, applied_at_ms, binary_version) VALUES (?, 'future', 1, '9.9.9')",
+				migrations.Latest()+1)
+			db.Close()
+		}
+		if err != nil {
+			t.Fatal(err)
+		}
+		if code, _, stderr := runCmd(t, env, "restore", file); code != 4 || !strings.Contains(stderr, "newer than this binary") {
+			t.Errorf("restoring a newer schema exited %d with %q, want 4 and the newer-schema message", code, stderr)
+		}
+	})
+
+	t.Run("needs_one_file", func(t *testing.T) {
+		env, _ := installed(t)
+		for _, args := range [][]string{{"restore"}, {"restore", "a.db", "b.db"}} {
+			if code, _, _ := runCmd(t, env, args...); code != 2 {
+				t.Errorf("%q exited %d, want 2", args, code)
+			}
 		}
 	})
 }
