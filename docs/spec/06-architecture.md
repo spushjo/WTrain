@@ -238,13 +238,15 @@ Docker. Multi-stage `Dockerfile`: stage 1 `node:26.15.0-alpine` runs `npm ci && 
 | `wtrain` or `wtrain run` | Load config, open the database, back up and migrate if needed, create the owner if missing, serve until SIGINT/SIGTERM, then shut down gracefully within 10 seconds. |
 | `wtrain migrate` | Back up and apply pending migrations, then exit. |
 | `wtrain admin init` | Create the owner with generated credentials and print them; exit 1 if an owner exists. |
-| `wtrain admin reset-password` | Generate and print a new password, delete all sessions. |
-| `wtrain admin url` | Print the URL from `WTRAIN_LISTEN` and `WTRAIN_BASE_PATH`. |
+| `wtrain admin reset-password` | Generate a new password and print it in `admin init`'s framed block, set `password_changed_at_ms` to null so the owner changes it at the next login, and delete all of the owner's sessions; API tokens stay (I53-2). Exit 1 if there is no owner yet. |
+| `wtrain admin url` | Print the URL other devices open, from `WTRAIN_LISTEN` and `WTRAIN_BASE_PATH`: a wildcard listener (`:8484`, `0.0.0.0`, `::`) is named by the host name, as `install.sh` does; `https` with TLS. Reads only the configuration (I53-1). |
 | `wtrain token create --name N --scopes read,write [--expires 2027-01-01]` | Create an API token and print it once. |
 | `wtrain backup (--out FILE \| --dir DIR --keep N)` | Write a `VACUUM INTO` backup. |
 | `wtrain restore FILE` | Restore as described above; refuses while the server holds the database lock. |
 | `wtrain healthcheck` | `GET {base}healthz` on the configured listener; exit 0 on 200, 1 otherwise. |
 | `wtrain version` | Print version, commit and schema version. |
+
+Commands other than `run` read the same environment as the server, so on a systemd install run them as the service does: `sudo sh -c 'set -a; . /etc/default/wtrain; exec runuser -u wtrain -- wtrain admin reset-password'`; with Docker, `docker compose exec wtrain /wtrain admin reset-password`. Both work while the server runs; its sessions end at their next request (I53-3).
 
 Exit codes: 0 ok, 1 command failed, 2 invalid configuration or usage, 3 backup before migration failed, 4 database schema newer than the binary.
 

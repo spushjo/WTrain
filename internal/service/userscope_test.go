@@ -67,6 +67,15 @@ func TestUserScoping(t *testing.T) {
 		if _, err := auth.Authenticate(ctx, token); err != nil {
 			t.Errorf("the owner's session ended after another user's revoke: %v", err)
 		}
+		if _, err := auth.ResetPassword(ctx, other); err != nil {
+			t.Fatalf("reset another user's password: %v", err)
+		}
+		if _, err := auth.Authenticate(ctx, token); err != nil {
+			t.Errorf("the owner's session ended after another user's password reset: %v", err)
+		}
+		if _, _, err := auth.Login(ctx, "owner", password, ""); err != nil {
+			t.Errorf("the owner's password stopped working after another user's password reset: %v", err)
+		}
 	})
 	t.Run("exercisesvc/other_users_row_is_not_found", func(t *testing.T) {
 		db := dbtest.InitDB(t)

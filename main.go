@@ -52,7 +52,7 @@ const (
 	exitSchemaNewer  = 4
 )
 
-const usage = "usage: wtrain [run | migrate | admin init | token create --name N --scopes read,write [--expires YYYY-MM-DD] | " +
+const usage = "usage: wtrain [run | migrate | admin (init | reset-password | url) | token create --name N --scopes read,write [--expires YYYY-MM-DD] | " +
 	"backup (--out FILE | --dir DIR --keep N) | restore FILE | version | healthcheck]"
 
 func main() {
@@ -71,8 +71,8 @@ func runCLI(ctx context.Context, args, environ []string, stdout, stderr io.Write
 	if len(args) > 0 {
 		cmd = args[0]
 	}
-	if cmd == "admin" && len(args) > 1 && args[1] == "init" {
-		cmd, args = "admin init", args[1:]
+	if cmd == "admin" && len(args) > 1 {
+		cmd, args = "admin "+args[1], args[1:]
 	}
 	var token tokenRequest
 	if cmd == "token" && len(args) > 1 && args[1] == "create" {
@@ -108,7 +108,7 @@ func runCLI(ctx context.Context, args, environ []string, stdout, stderr io.Write
 		fmt.Fprintf(stdout, "wtrain %s (commit %s, schema %d)\n", buildVersion(), buildCommit(), migrations.Latest())
 		return exitOK
 	}
-	if !slices.Contains([]string{"run", "migrate", "admin init", "token create", "backup", "restore", "healthcheck"}, cmd) {
+	if !slices.Contains([]string{"run", "migrate", "admin init", "admin reset-password", "admin url", "token create", "backup", "restore", "healthcheck"}, cmd) {
 		fmt.Fprintf(stderr, "wtrain: unknown command %q\n%s\n", cmd, usage)
 		return exitInvalid
 	}
@@ -118,8 +118,11 @@ func runCLI(ctx context.Context, args, environ []string, stdout, stderr io.Write
 		fmt.Fprintf(stderr, "wtrain: invalid configuration: %v\n", err)
 		return exitInvalid
 	}
-	if cmd == "healthcheck" {
+	switch cmd {
+	case "healthcheck":
 		return healthcheck(ctx, cfg, stderr)
+	case "admin url":
+		return adminURL(cfg, stdout, stderr)
 	}
 
 	logOut := stdout
@@ -152,8 +155,11 @@ func runCLI(ctx context.Context, args, environ []string, stdout, stderr io.Write
 		return exitFailed
 	}
 	auth := authsvc.New(gdb, time.Now)
-	if cmd == "admin init" {
+	switch cmd {
+	case "admin init":
 		return adminInit(ctx, cfg, auth, stdout, stderr)
+	case "admin reset-password":
+		return adminResetPassword(ctx, cfg, auth, stdout, stderr)
 	}
 	if cmd == "token create" {
 		return tokenCreate(ctx, auth, tokensvc.New(gdb, time.Now), token, stdout, stderr)
@@ -257,6 +263,30 @@ func adminInit(ctx context.Context, cfg config.Config, auth *authsvc.Service, st
 		return exitFailed
 	}
 	printCredentials(stdout, password, baseURL(cfg.Listen, cfg.BasePath, cfg.TLS()))
+	return exitOK
+}
+
+// adminResetPassword recovers a forgotten password: a new generated one, printed only to the terminal, and no live sessions.
+func adminResetPassword(ctx context.Context, cfg config.Config, auth *authsvc.Service, stdout, stderr io.Writer) int {
+	ownerID, err := auth.OwnerID(ctx)
+	if err == nil {
+		var password string
+		if password, err = auth.ResetPassword(ctx, ownerID); err == nil {
+			printCredentials(stdout, password, baseURL(cfg.Listen, cfg.BasePath, cfg.TLS()))
+			return exitOK
+		}
+	}
+	fmt.Fprintf(stderr, "wtrain admin reset-password: %v\n", err)
+	return exitFailed
+}
+
+func adminURL(cfg config.Config, stdout, stderr io.Writer) int {
+	url, err := publicURL(cfg.Listen, cfg.BasePath, cfg.TLS())
+	if err != nil {
+		fmt.Fprintf(stderr, "wtrain admin url: %v\n", err)
+		return exitFailed
+	}
+	fmt.Fprintln(stdout, url)
 	return exitOK
 }
 
@@ -475,6 +505,22 @@ func baseURL(listen, basePath string, useTLS bool) string {
 	case "::":
 		host = "::1"
 	}
+	return appURL(host, port, basePath, useTLS)
+}
+
+// publicURL is the app's address as other devices open it: a wildcard listener is named by this host's name, as install.sh does.
+func publicURL(listen, basePath string, useTLS bool) (string, error) {
+	host, port, _ := net.SplitHostPort(listen) // config.Load validated it
+	if host == "" || host == "0.0.0.0" || host == "::" {
+		var err error
+		if host, err = os.Hostname(); err != nil {
+			return "", err
+		}
+	}
+	return appURL(host, port, basePath, useTLS), nil
+}
+
+func appURL(host, port, basePath string, useTLS bool) string {
 	scheme := "http"
 	if useTLS {
 		scheme = "https"

@@ -2347,7 +2347,7 @@
         "docs/spec/06-architecture.md#management-cli",
         "docs/spec/06-architecture.md#authentication-and-security"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "F-054",

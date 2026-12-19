@@ -298,11 +298,123 @@ func TestVersionCommand(t *testing.T) {
 	}
 }
 
-func TestUnknownCommandExits2(t *testing.T) {
-	var stderr bytes.Buffer
-	if code := runCLI(context.Background(), []string{"serve"}, nil, io.Discard, &stderr); code != 2 || !strings.Contains(stderr.String(), "serve") {
-		t.Errorf("unknown command: exit %d, stderr %q; want 2 and the command named", code, stderr.String())
+// ownerRow is the owner's stored credentials and sessions, to see what a command changed.
+type ownerRow struct {
+	hash             string
+	passwordChanged  sql.NullInt64
+	updatedAt        int64
+	sessions, owners int
+}
+
+func readOwner(t *testing.T, dataDir string) ownerRow {
+	t.Helper()
+	db, err := database.Open(dataDir)
+	if err != nil {
+		t.Fatal(err)
 	}
+	defer db.Close()
+	var r ownerRow
+	err = db.QueryRow(`SELECT password_hash, password_changed_at_ms, updated_at_ms, (SELECT count(*) FROM auth_session), (SELECT count(*) FROM "user")
+		FROM "user" WHERE username = 'owner'`).Scan(&r.hash, &r.passwordChanged, &r.updatedAt, &r.sessions, &r.owners)
+	if err != nil {
+		t.Fatalf("read the owner: %v", err)
+	}
+	return r
+}
+
+func TestCLI(t *testing.T) {
+	t.Run("unknown_command_exits_2", func(t *testing.T) {
+		for _, args := range [][]string{{"serve"}, {"admin", "nope"}, {"admin"}} {
+			code, _, stderr := runCmd(t, nil, args...)
+			if code != 2 || !strings.Contains(stderr, strings.Join(args, " ")) || !strings.Contains(stderr, "admin (init | reset-password | url)") {
+				t.Errorf("wtrain %s: exit %d, stderr %q; want 2, the command named and the usage with every admin command", strings.Join(args, " "), code, stderr)
+			}
+		}
+	})
+
+	t.Run("admin_reset_password_deletes_sessions", func(t *testing.T) {
+		env, dataDir := installed(t)
+		db, err := database.Open(dataDir)
+		if err != nil {
+			t.Fatal(err)
+		}
+		_, err = db.Exec(`UPDATE "user" SET password_changed_at_ms = 1797150000000`)
+		for i := 1; err == nil && i <= 2; i++ {
+			_, err = db.Exec(`INSERT INTO auth_session (id, user_id, token_sha256, csrf_token, created_at_ms, last_seen_at_ms, expires_at_ms, user_agent)
+				SELECT ?, id, ?, ?, 1, 1, 9999999999999, '' FROM "user"`,
+				fmt.Sprintf("019a0f3d-0000-7000-8000-00000000000%d", i), strings.Repeat(fmt.Sprint(i), 64), strings.Repeat("c", 43))
+		}
+		db.Close()
+		if err != nil {
+			t.Fatalf("plant a changed password and two live sessions: %v", err)
+		}
+		before := readOwner(t, dataDir)
+
+		code, stdout, stderr := runCmd(t, env, "admin", "reset-password")
+		if code != 0 {
+			t.Fatalf("wtrain admin reset-password exited %d, want 0; stderr: %s", code, stderr)
+		}
+		m := passwordLine.FindStringSubmatch(stdout)
+		if m == nil {
+			t.Fatalf("admin reset-password printed %q, want the framed block with a new 20-character password", stdout)
+		}
+		after := readOwner(t, dataDir)
+		if after.sessions != 0 {
+			t.Errorf("%d sessions remain after reset-password, want every session deleted so a stolen cookie stops working", after.sessions)
+		}
+		if after.passwordChanged.Valid {
+			t.Errorf("password_changed_at_ms is %d after reset-password, want null so the owner must change the new password", after.passwordChanged.Int64)
+		}
+		if after.hash == before.hash {
+			t.Error("reset-password kept the old password hash")
+		}
+		s := startServer(t, env)
+		if code := login(t, s, m[1]); code != http.StatusOK {
+			t.Errorf("logging in with the printed password answered %d, want 200", code)
+		}
+	})
+
+	t.Run("admin_reset_password_without_an_owner_exits_1", func(t *testing.T) {
+		env, _ := serverEnv(t)
+		code, stdout, stderr := runCmd(t, env, "admin", "reset-password")
+		if code != 1 || !strings.Contains(stderr, "there is no owner yet") || strings.Contains(stdout, "Password:") {
+			t.Errorf("reset-password before admin init: exit %d, stdout %q, stderr %q; want 1, no password and that there is no owner", code, stdout, stderr)
+		}
+	})
+
+	t.Run("admin_init_with_an_owner_exits_1_and_changes_nothing", func(t *testing.T) {
+		env, dataDir := installed(t)
+		before := readOwner(t, dataDir)
+		code, stdout, stderr := runCmd(t, env, "admin", "init")
+		if code != 1 || !strings.Contains(stderr, "owner already exists") || strings.Contains(stdout, "Password:") {
+			t.Errorf("a second admin init: exit %d, stdout %q, stderr %q; want 1, no credentials and that an owner already exists", code, stdout, stderr)
+		}
+		if after := readOwner(t, dataDir); after != before {
+			t.Errorf("a refused admin init changed the owner: %+v, was %+v", after, before)
+		}
+	})
+
+	t.Run("admin_url_prints_the_address_to_open", func(t *testing.T) {
+		host, err := os.Hostname()
+		if err != nil {
+			t.Fatal(err)
+		}
+		for _, c := range []struct{ listen, want string }{
+			{":8484", "http://" + host + ":8484/k3d9x2qv/\n"},
+			{"0.0.0.0:8484", "http://" + host + ":8484/k3d9x2qv/\n"},
+			{"[::]:8484", "http://" + host + ":8484/k3d9x2qv/\n"},
+			{"192.168.1.20:8484", "http://192.168.1.20:8484/k3d9x2qv/\n"},
+		} {
+			dataDir := filepath.Join(t.TempDir(), "data")
+			code, stdout, stderr := runCmd(t, []string{"WTRAIN_LISTEN=" + c.listen, "WTRAIN_BASE_PATH=/k3d9x2qv/", "WTRAIN_DATA_DIR=" + dataDir}, "admin", "url")
+			if code != 0 || stdout != c.want {
+				t.Errorf("admin url with WTRAIN_LISTEN=%s: exit %d, printed %q (stderr %q); want 0 and %q", c.listen, code, stdout, stderr, c.want)
+			}
+			if _, err := os.Stat(dataDir); !errors.Is(err, os.ErrNotExist) {
+				t.Errorf("admin url touched the data directory (stat: %v); it needs only the configuration", err)
+			}
+		}
+	})
 }
 
 var passwordLine = regexp.MustCompile(`(?m)^\|  Password: (\S{20}) +\|$`)
@@ -336,15 +448,6 @@ func TestAdminInit(t *testing.T) {
 		}
 		if strings.Contains(s.stderr.String(), "Password:") {
 			t.Errorf("wtrain run printed new credentials although admin init created the owner:\n%s", s.stderr.String())
-		}
-
-		stdout.Reset()
-		stderr.Reset()
-		if code := runCLI(context.Background(), []string{"admin", "init"}, env, &stdout, &stderr); code != 1 || !strings.Contains(stderr.String(), "owner already exists") {
-			t.Errorf("a second admin init exited %d with %q, want 1 and that an owner already exists", code, stderr.String())
-		}
-		if strings.Contains(stdout.String(), "Password:") {
-			t.Errorf("a second admin init printed credentials: %q", stdout.String())
 		}
 	})
 }
