@@ -2,7 +2,9 @@
 package servicetest
 
 import (
+	"context"
 	"encoding/json"
+	"fmt"
 	"os"
 	"path/filepath"
 	"runtime"
@@ -45,14 +47,22 @@ type history struct {
 // every PUT, so the rows are what the app would store. It returns the exercise ids by fixture key.
 func SeedHistory(t *testing.T, s Services, userID string) map[string]string {
 	t.Helper()
-	ctx := t.Context()
+	ids, err := Seed(t.Context(), s, userID)
+	if err != nil {
+		t.Fatal(err)
+	}
+	return ids
+}
+
+// Seed is SeedHistory for callers without a test, such as make fixture-db.
+func Seed(ctx context.Context, s Services, userID string) (map[string]string, error) {
 	var h history
 	raw, err := os.ReadFile(fixturePath())
 	if err == nil {
 		err = json.Unmarshal(raw, &h)
 	}
 	if err != nil {
-		t.Fatalf("read the history fixture: %v", err)
+		return nil, fmt.Errorf("read the history fixture: %w", err)
 	}
 	ids := map[string]string{}
 	for _, e := range h.Exercises {
@@ -61,17 +71,25 @@ func SeedHistory(t *testing.T, s Services, userID string) map[string]string {
 			DefaultSets: e.DefaultSets, DefaultRestS: e.DefaultRestS,
 		})
 		if err != nil {
-			t.Fatalf("seed exercise %s: %v", e.Key, err)
+			return nil, fmt.Errorf("seed exercise %s: %w", e.Key, err)
 		}
 		ids[e.Key] = created.ID
 	}
 	for _, w := range h.Workouts {
-		put := workoutsvc.Put{StartedAtMs: instant(t, w.StartedAt), TimeZone: w.TimeZone, BodyweightG: w.BodyweightG, EndedAtMs: optionalInstant(t, w.EndedAt)}
+		started, err := apitypes.ParseInstant(w.StartedAt)
+		if err != nil {
+			return nil, fmt.Errorf("workout %s starts at %q: %w", w.ID, w.StartedAt, err)
+		}
+		ended, err := optionalInstant(w.EndedAt)
+		if err != nil {
+			return nil, fmt.Errorf("workout %s: %w", w.ID, err)
+		}
+		put := workoutsvc.Put{StartedAtMs: started, TimeZone: w.TimeZone, BodyweightG: w.BodyweightG, EndedAtMs: ended}
 		if w.Notes != nil {
 			put.Notes = *w.Notes
 		}
 		if _, _, err := s.Workouts.PutWorkout(ctx, userID, w.ID, put); err != nil {
-			t.Fatalf("seed workout %s: %v", w.ID, err)
+			return nil, fmt.Errorf("seed workout %s: %w", w.ID, err)
 		}
 		for _, we := range w.Exercises {
 			put := workoutsvc.ExercisePut{WorkoutID: w.ID, ExerciseID: ids[we.Exercise], Position: we.Position, RestTargetS: we.RestTargetS}
@@ -79,20 +97,24 @@ func SeedHistory(t *testing.T, s Services, userID string) map[string]string {
 				put.Notes = *we.Notes
 			}
 			if _, _, err := s.Workouts.PutExercise(ctx, userID, we.ID, put); err != nil {
-				t.Fatalf("seed workout exercise %s: %v", we.ID, err)
+				return nil, fmt.Errorf("seed workout exercise %s: %w", we.ID, err)
 			}
 			for _, set := range we.Sets {
-				_, _, err := s.Workouts.PutSet(ctx, userID, set.ID, workoutsvc.SetPut{
+				completed, err := optionalInstant(set.CompletedAt)
+				if err != nil {
+					return nil, fmt.Errorf("set %s: %w", set.ID, err)
+				}
+				_, _, err = s.Workouts.PutSet(ctx, userID, set.ID, workoutsvc.SetPut{
 					WorkoutExerciseID: set.WorkoutExerciseID, Position: set.Position, Kind: set.Kind, Reps: set.Reps,
-					DurationMs: set.DurationMs, LoadG: set.LoadG, Side: set.Side, Rir: set.Rir, CompletedAtMs: optionalInstant(t, set.CompletedAt),
+					DurationMs: set.DurationMs, LoadG: set.LoadG, Side: set.Side, Rir: set.Rir, CompletedAtMs: completed,
 				})
 				if err != nil {
-					t.Fatalf("seed set %s: %v", set.ID, err)
+					return nil, fmt.Errorf("seed set %s: %w", set.ID, err)
 				}
 			}
 		}
 	}
-	return ids
+	return ids, nil
 }
 
 func fixturePath() string {
@@ -100,19 +122,13 @@ func fixturePath() string {
 	return filepath.Join(filepath.Dir(file), "..", "..", "testdata", "history", "history.json")
 }
 
-func instant(t *testing.T, s string) int64 {
-	t.Helper()
-	ms, err := apitypes.ParseInstant(s)
-	if err != nil {
-		t.Fatalf("fixture instant %q: %v", s, err)
-	}
-	return ms
-}
-
-func optionalInstant(t *testing.T, s *string) *int64 {
-	t.Helper()
+func optionalInstant(s *string) (*int64, error) {
 	if s == nil {
-		return nil
+		return nil, nil
 	}
-	return new(instant(t, *s))
+	ms, err := apitypes.ParseInstant(*s)
+	if err != nil {
+		return nil, fmt.Errorf("instant %q: %w", *s, err)
+	}
+	return &ms, nil
 }
