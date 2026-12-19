@@ -2260,7 +2260,7 @@
         "docs/spec/08-git-and-ci.md#makefile-targets",
         "docs/spec/08-git-and-ci.md#releases"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "F-052",
