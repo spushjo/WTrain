@@ -75,7 +75,7 @@ Installed by `npm install` in `frontend/` through husky (`"prepare": "cd .. && h
 | `commit-msg` | commitlint | under 1 s |
 | `pre-push` | `make test-go test-fe` | under 2 min |
 
-Hooks and checks are never skipped: `--no-verify`, `HUSKY=0`, `-n`, `git commit --no-gpg-sign`-style bypasses, `t.Skip` added to get green, `.skip`/`.only` in Vitest or Playwright, and lint-disable comments without a reason on the same line are all forbidden. CI repeats every hook check, so a bypass only moves the failure. An ESLint rule (`no-restricted-syntax` on `.only`/`.skip`) and `TestNoSkippedTests` (a Go test that greps `*_test.go` for `t.Skip(` outside the allowlisted environment-gated tests) enforce the last two.
+Hooks and checks are never skipped: `--no-verify`, `HUSKY=0`, `-n`, `git commit --no-gpg-sign`-style bypasses, `t.Skip` added to get green, `.skip`/`.only` in Vitest or Playwright, and lint-disable comments without a reason on the same line are all forbidden. CI repeats every hook check, so a bypass only moves the failure. An ESLint rule (`no-restricted-syntax` on `.only`/`.skip`) and a golangci-lint `forbidigo` rule (`Skip`, `Skipf` and `SkipNow` of any `testing` type) enforce the last two.
 
 ## Makefile targets
 

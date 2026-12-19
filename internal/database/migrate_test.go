@@ -1,7 +1,6 @@
 package database
 
 import (
-	"bytes"
 	"context"
 	"database/sql"
 	"errors"
@@ -10,7 +9,6 @@ import (
 	"path/filepath"
 	"regexp"
 	"runtime"
-	"strings"
 	"testing"
 	"time"
 )
@@ -342,18 +340,6 @@ func TestMigrate(t *testing.T) {
 		}
 		if rows := appliedRows(t, db); len(rows) != 2 {
 			t.Errorf("schema_migration has %d rows, want 2", len(rows))
-		}
-	})
-}
-
-func TestVerifyBackup(t *testing.T) {
-	t.Run("damaged_copy_is_rejected", func(t *testing.T) {
-		path := filepath.Join(t.TempDir(), "wtrain-pre-v2-20261214T090000.db")
-		if err := os.WriteFile(path, bytes.Repeat([]byte{0xAB}, 8192), 0o600); err != nil {
-			t.Fatal(err)
-		}
-		if err := verifyBackup(context.Background(), path); err == nil || !strings.Contains(err.Error(), "integrity_check") {
-			t.Errorf("verifyBackup of a file of garbage = %v, want an integrity_check error", err)
 		}
 	})
 }

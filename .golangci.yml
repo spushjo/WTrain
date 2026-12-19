@@ -9,19 +9,23 @@ linters:
     presets:
       - std-error-handling
     rules:
-      # forbidigo guards only the analytics package's own code; its tests may time themselves.
+      # The clock ban guards only the analytics package's own code; its tests may time themselves.
       - path-except: internal/analytics/
         linters:
           - forbidigo
+        text: analytics is pure
       - path: internal/analytics/.*_test\.go
         linters:
           - forbidigo
+        text: analytics is pure
   settings:
     forbidigo:
       analyze-types: true
       forbid:
         - pattern: ^time\.(Now|Since|Until)$
           msg: analytics is pure; the as-of instant is a parameter (rule 3)
+        - pattern: ^testing\..*\.Skip(f|Now)?$
+          msg: a skipped test reports green while it checks nothing (08-git-and-ci.md, "Hooks")
     depguard:
       # 06-architecture.md, "Layering rules"
       rules:
