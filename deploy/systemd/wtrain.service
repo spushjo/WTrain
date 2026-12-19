@@ -1,0 +1,18 @@
+# Installed by install.sh; settings live in /etc/default/wtrain (06-architecture.md, "Configuration").
+[Unit]
+Description=WTrain training log
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=wtrain
+Group=wtrain
+EnvironmentFile=/etc/default/wtrain
+ExecStart=/usr/local/bin/wtrain run
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=multi-user.target
