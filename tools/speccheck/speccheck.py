@@ -22,8 +22,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 SPEC = ROOT / "docs/spec"
-FEATURES = ROOT / "docs/agent/feature_list.json"
-SCHEMA = ROOT / "docs/agent/feature_list.schema.json"
+FEATURES = ROOT / ".github/claude/feature_list.json"
+SCHEMA = ROOT / ".github/claude/feature_list.schema.json"
 TOKENS_CSS = ROOT / "docs/mockups/src/styles/tokens.css"
 MERMAID_CLI = "@mermaid-js/mermaid-cli@12.2.0"
 MILESTONES = ["M0", "M1", "M2", "M3", "M4", "M5", "M6"]
@@ -317,7 +317,7 @@ def check_fields(feats) -> None:
 
 def check_feature_mentions(feats) -> None:
     ids = {f["id"] for f in feats}
-    for p in list(ROOT.glob("docs/**/*.md")) + [ROOT / ".claude/CLAUDE.md"]:
+    for p in list(ROOT.glob("docs/**/*.md")) + list((ROOT / ".github/claude").glob("*.md")):
         if not p.exists():
             continue
         for m in set(re.findall(r"\bF-\d{3}\b", p.read_text())):
@@ -326,7 +326,7 @@ def check_feature_mentions(feats) -> None:
 
 
 def check_links() -> None:
-    files = list(ROOT.glob("docs/**/*.md")) + [ROOT / ".claude/CLAUDE.md"]
+    files = list(ROOT.glob("docs/**/*.md")) + list((ROOT / ".github/claude").glob("*.md"))
     for p in files:
         if not p.exists() or "node_modules" in p.parts:
             continue

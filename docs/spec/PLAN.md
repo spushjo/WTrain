@@ -36,8 +36,8 @@ flowchart TD
   TEST --> IMPL[09-implementation-plan.md]
   GIT --> IMPL
   UX --> IMPL
-  IMPL --> FL[docs/agent/feature_list.json]
-  FL --> AG[.claude/CLAUDE.md, docs/agent/frontend.md, docs/agent/REVIEW.md, SESSION_PROMPT.md]
+  IMPL --> FL[.github/claude/feature_list.json]
+  FL --> AG[.github/claude/CLAUDE.md, .github/claude/frontend.md, .github/claude/REVIEW.md, SESSION_PROMPT.md]
 ```
 
 The domain model and the API contract were written first and by the main author, because every other document refers to their names. The reference script came before both, because it fixes the numbers. After the API was stable, four independent tracks could proceed in parallel, each given only the domain model, the API document and the conventions in this file: UX and design with the mockups; testing strategy; git and CI; ADRs. The implementation plan, the feature list and the agent files were integrated last, in the main context, because they cross-reference everything.
@@ -74,7 +74,7 @@ Numbers derived from the data appear only inside `<!-- BEGIN GENERATED: name -->
 
 | Check | Result |
 | --- | --- |
-| `docs/agent/feature_list.json` validates against `docs/agent/feature_list.schema.json` | pass (speccheck's validator and `jsonschema` 4.26 Draft 2020-12) |
+| `.github/claude/feature_list.json` validates against `.github/claude/feature_list.schema.json` | pass (speccheck's validator and `jsonschema` 4.26 Draft 2020-12) |
 | Every feature has acceptance criteria and at least one `tests_first` entry | pass (36 features) |
 | Every `spec_refs` anchor resolves | pass, plus every relative Markdown link and every ADR citation |
 | Every endpoint in `04-api.md` is used by at least one feature | pass (each `METHOD /path` appears in some feature's acceptance criteria) |

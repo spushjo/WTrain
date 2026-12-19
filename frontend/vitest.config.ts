@@ -4,7 +4,7 @@ import { playwright } from "@vitest/browser-playwright";
 import { defineConfig, mergeConfig } from "vitest/config";
 import viteConfig from "./vite.config";
 
-// Projects by segment (docs/agent/frontend.md, "Tests").
+// Projects by segment (.github/claude/frontend.md, "Tests").
 export default mergeConfig(
   viteConfig,
   defineConfig({

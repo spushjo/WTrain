@@ -30,7 +30,7 @@ Every commit on `main` passes `make verify`, so `git bisect run make verify` alw
 
 ## Pull requests
 
-One vertical slice per pull request: one feature from `docs/agent/feature_list.json`, or one fix, or one refactor. A pull request that would exceed about 600 changed lines outside generated files and lockfiles is split.
+One vertical slice per pull request: one feature from `.github/claude/feature_list.json`, or one fix, or one refactor. A pull request that would exceed about 600 changed lines outside generated files and lockfiles is split.
 
 Template, `.github/pull_request_template.md`:
 
@@ -53,13 +53,13 @@ End-to-end check, as a user would do it:
 
 ## Checklist
 - [ ] `make verify` passes locally
-- [ ] Spec documents updated if behaviour or contract changed (and `docs/agent/progress.md` notes any scope change)
+- [ ] Spec documents updated if behaviour or contract changed (and `.github/claude/progress.md` notes any scope change)
 - [ ] Migration + upgrade test included if the schema changed
 - [ ] `make gen` output committed if API structs or routes changed
 - [ ] No test was weakened, skipped or deleted to get green
 ~~~
 
-For a change no test can reach (workflow YAML, pure wiring), the evidence section names the command that demonstrates it instead, as .claude/CLAUDE.md requires.
+For a change no test can reach (workflow YAML, pure wiring), the evidence section names the command that demonstrates it instead, as .github/claude/CLAUDE.md requires.
 
 ## Merge strategy
 
@@ -184,9 +184,9 @@ A release that increases the schema version also commits `testdata/migrations/v<
 
 A pull request is done when all of these hold:
 
-1. The feature's acceptance criteria in `docs/agent/feature_list.json` are met, each by at least one test, and the tests were seen failing first (evidence in the pull request).
+1. The feature's acceptance criteria in `.github/claude/feature_list.json` are met, each by at least one test, and the tests were seen failing first (evidence in the pull request).
 2. The user journey works end to end in a browser against the built binary (Playwright for every journey in 07-testing-strategy.md, or recorded manual steps for purely visual changes).
 3. `make verify` passes locally and the `verify` check is green.
 4. Spec documents, generated types, translations (every key used and present), migrations and their upgrade tests are updated in the same pull request.
 5. No test, lint rule or hook was weakened, skipped or bypassed.
-6. `docs/agent/feature_list.json` changes only the `passes` flag of the delivered feature, and `docs/agent/progress.md` has the session note.
+6. `.github/claude/feature_list.json` changes only the `passes` flag of the delivered feature, and `.github/claude/progress.md` has the session note.

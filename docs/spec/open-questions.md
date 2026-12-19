@@ -3,7 +3,7 @@
 Summary: questions only the owner can answer, ranked by how much a wrong guess would cost, each with the default adopted in `assumptions.md` and what changes under each answer. The last section holds non-blocking leftovers from the spec review.
 Read this when: you are about to make a decision that looks like product scope or data meaning, or the owner has answered one of these and you need to know what to change.
 
-An implementing agent never answers these itself. If a feature cannot be finished without an answer, it records a blocker as described in `docs/agent/SESSION_PROMPT.md` and moves to the next eligible feature.
+An implementing agent never answers these itself. If a feature cannot be finished without an answer, it records a blocker as described in `.github/claude/SESSION_PROMPT.md` and moves to the next eligible feature.
 
 ## The batch for the owner
 
@@ -104,7 +104,7 @@ Fixing the second gap added a `speccheck` rule: a feature that uses an endpoint 
 
 ### Round 4 (features F-001, F-008, F-032)
 
-Round 4 confirmed the round 3 fixes and found blocking gaps. Those in the spec are fixed: F-008's token test moved to F-010, and F-019 no longer asserts on History, which F-046 builds. One is operational: `main` holds only the initial commit, so the specification branch must be merged into `main` before session one (docs/agent/SESSION_PROMPT.md, "Notes for whoever starts the sessions").
+Round 4 confirmed the round 3 fixes and found blocking gaps. Those in the spec are fixed: F-008's token test moved to F-010, and F-019 no longer asserts on History, which F-046 builds. One is operational: `main` holds only the initial commit, so the specification branch must be merged into `main` before session one (.github/claude/SESSION_PROMPT.md, "Notes for whoever starts the sessions").
 
 | Item | Feature | Gap | Default to follow |
 | --- | --- | --- | --- |
@@ -633,4 +633,4 @@ The confirmation sweep found that every fix of the first sweep holds, and six mo
 | --- | --- | --- | --- |
 | IRC-1 | F-001, F-053 | Their `tests_first` name `main_test.go`, which moved to `cmd/wtrain/main_test.go` with the CLI. Agents may change only `passes` in the backlog. | The test names are unchanged; read the paths as `cmd/wtrain/`. F-015's `internal/database/schema_test.go` was already stale (it lives in `internal/database/migrations/`). For the reviewer: correct the paths in the backlog. |
 | IRC-2 | F-017 | Its `tests_first` `TestSeedHistory/writes_the_whole_fixture` and `seed.spec.ts` are deleted: they tested the seeding helpers, which every seeded service test and journey already exercises against `reference.json`. | F-017 stays passing. A wrong fixture write fails `exportsvc`'s `fixture_has_254_lines`, the analytics service and handler tests, and the seeded journeys. |
-| IRC-3 | none | Code Review for Claude Code reads a `REVIEW.md` at the repository root, which moved to `docs/agent/REVIEW.md`. | `.claude/CLAUDE.md`, which every review reads, now points at `docs/agent/REVIEW.md`. For the owner: if the managed review stops applying the severity rules, copy or link the file back to the root. |
+| IRC-3 | none | Code Review for Claude Code reads a `REVIEW.md` at the repository root, which moved to `.github/claude/REVIEW.md`. | `.github/claude/CLAUDE.md`, which every review reads, now points at `.github/claude/REVIEW.md`. For the owner: if the managed review stops applying the severity rules, copy or link the file back to the root. |
