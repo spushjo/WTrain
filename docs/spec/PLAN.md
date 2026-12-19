@@ -13,7 +13,7 @@ Read this when: you want to know where a topic lives, or you are changing the sp
 | 4. Write: domain model and API first, then the rest | done |
 | 5. Verify: scripted checks, screenshots, fresh-context reviewer | done (record below) |
 | 6. Report | done |
-| 7. Revision: spreadsheet import removed at the owner's request; analytics re-based on the per-set fixture `testdata/history/history.json` | done |
+| 7. Revision: spreadsheet import removed at the owner's request; analytics re-based on the per-set fixture `tests/testdata/history/history.json` | done |
 | 8. Revision: frontend laid out with Feature-Sliced Design (ADR-0019) and component styles moved into each component's `<style scoped>` block (ADR-0020, superseding ADR-0006), at the owner's request | done |
 
 ## Dependency order

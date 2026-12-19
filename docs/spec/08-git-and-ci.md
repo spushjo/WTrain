@@ -99,26 +99,23 @@ The Makefile is the single entry point. Each CI job runs exactly one of these ta
 | `lint` | `lint-go lint-fe lint-css lint-sh` | none (aggregate) | local |
 | `format` | `golangci-lint fmt`, `eslint . --fix` (`lint` checks the same rules) | none | local |
 | `typecheck` | `vue-tsc --noEmit` | `typecheck` | PR |
-| `test-go` | `go test -shuffle=on -count=1 ./...` | `test-go` | PR |
+| `test-go` | `go test -shuffle=on -count=1 ./...` (the packages under `tests/`) | `test-go` | PR |
 | `race` | `go test -race -shuffle=on -count=1 ./...` (CI installs gcc for this job only) | `race` | PR |
-| `fuzz-smoke` | each `Fuzz*` target for 20 s | `fuzz-smoke` | PR |
-| `test-fe` | `vitest run` (unit, component and Storybook story projects) | `test-fe` | PR |
+| `test-fe` | `vitest run` (every story in headless Chromium with the a11y addon) | `test-fe` | PR |
 | `test` | `test-go test-fe` | none (aggregate) | local |
 | `build-fe` | `npm run build` into `internal/web/dist` | none (dependency) | local |
 | `build` | `build-fe`, then `go build` to `bin/wtrain` with `CGO_ENABLED=0` | `build` | PR |
 | `build-storybook` | `storybook build` (compile-checks every story) | `build-storybook` | PR |
 | `e2e` | `build`, then Playwright against `bin/wtrain` on a temp data dir (chromium, desktop and Pixel 7 projects) | `e2e` | PR |
-| `migration-test` | Go migration upgrade tests from every `testdata/migrations/v*.db` (also part of `test-go`; separate target for focused runs) | none | local |
+| `migration-test` | Go migration upgrade tests from every `tests/testdata/migrations/v*.db` (also part of `test-go`; separate target for focused runs) | none | local |
 | `verify` | `gen-check reference-check spec-check lint typecheck test build build-storybook e2e` | `verify` (needs all PR jobs; the required check) | PR |
 | `vulncheck` | `govulncheck ./...` (pinned v1.11.0) | `vulncheck` | PR and nightly |
 | `audit-fe` | `npm audit --omit=dev --audit-level=high` | `audit-fe` | nightly (needs the network) |
-| `fuzz-long` | each `Fuzz*` target for 10 min | `fuzz-long` | nightly |
-| `mutation` | `gremlins unleash` (v0.8.0) per package in `MUTATION_PKGS` | `mutation` | nightly |
 | `a11y` | `build`, then Playwright + axe-core over every page in both themes at 390 and 1280 px (`e2e/a11y.spec.ts`, the `a11y` Playwright project, which `e2e` leaves out) | `a11y` | nightly and PR when `frontend/` changed |
 | `release-artifacts` | cross-compile the release matrix, tar/zip (the Linux tarballs with `deploy/systemd/`'s units), write `SHA256SUMS` | `release` | tag |
 | `docker` | `docker build` for the current platform, then `deploy/docker-test.sh`: the image's `WTRAIN_DATA_DIR`, volume, port and health check; its files against `gcr.io/distroless/static-debian12:nonroot` (only `/wtrain` and `/data` added); a non-root user; under 30 MB gzip-compressed; then `docker compose up --wait` of a copy of `docker-compose.yml` in `bin/docker-test` (with an override for the image under test and a free port) must become healthy within 120 s, create `./data/wtrain.db` on the host, answer `/healthz` from the host, print the owner's password and run the server as non-root | `docker` | PR when `Dockerfile`, `.dockerignore`, `docker-compose.yml` or `deploy/docker-test.sh` changed, tag |
 | `install-test` | `release-artifacts` for linux/amd64, then `deploy/install-test.sh`: builds an older release, one schema behind, from the parent of the newest commit that added a migration (so it needs the full history); starts a `debian:13-slim` container with systemd; serves the releases and `SHA256SUMS` from a local HTTP server; runs `install.sh` with `WTRAIN_RELEASE_URL` pointed at a tampered copy (it must refuse and leave nothing behind), then at the older release (checks the env file, the data directory, the enabled units, and logs in with the printed credentials), then `install.sh --upgrade` at the release under test (checks the env file is unchanged, the binary replaced, a pre-migration backup exists, the login still works) and starts `wtrain-backup.service` once; fails if the first install takes more than 120 s to a working login | `install-test` | nightly and PR when `install.sh` or `deploy/` changed |
-| `fixture-db` | `VERSION=N`: write `testdata/migrations/vN.db` from the current migrations plus `testdata/history/history.json` written through the services | none | at release |
+| `fixture-db` | `VERSION=N`: write `tests/testdata/migrations/vN.db` from the current migrations plus `tests/testdata/history/history.json` written through the services | none | at release |
 | `clean` | removes `bin/`, `internal/web/dist/*` except `.gitkeep`, caches | none | local |
 
 ### Targets added later
@@ -132,7 +129,6 @@ F-004 creates the CI jobs and the `verify` entries for the targets whose tooling
 | `a11y` | F-011 |
 | `install-test` | F-051 |
 | `test-fe` (and in `pre-push`), Stylelint in `pre-commit` | F-005 |
-| `mutation` (nightly) | the first feature that creates a package of `MUTATION_PKGS` |
 
 `make verify` is the local gate and must pass before every push that is meant for review. Its run time budget on a developer laptop is 6 minutes.
 
@@ -155,7 +151,6 @@ jobs:
   typecheck:        { steps: [checkout, setup-node, npm ci, make typecheck] }
   test-go:          { steps: [checkout, setup-go, make test-go] }
   race:             { steps: [checkout, setup-go, make race] }
-  fuzz-smoke:       { steps: [checkout, setup-go, make fuzz-smoke] }
   test-fe:          { steps: [checkout, setup-node, npm ci, playwright install chromium, make test-fe] }
   build:            { steps: [checkout, setup-go, setup-node, make deps, make build] }
   build-storybook:  { steps: [checkout, setup-node, npm ci, make build-storybook] }
@@ -170,15 +165,15 @@ jobs:
 
 Jobs that need only Node install with `npm ci` in `frontend/`, because `make deps` also runs `go mod download`, which would fetch a Go toolchain the job never uses. `make e2e` depends on `build`, so the `e2e` job builds its own binary rather than downloading one. The `race` job uses the `gcc` of the `ubuntu-24.04` image. The `verify` job is the single required status check on `main`. Third-party actions are pinned by full commit SHA with the version in a comment; Dependabot updates them weekly. No workflow runs pull-request code with secrets.
 
-`nightly.yml`, on `schedule: cron "17 2 * * *"` and `workflow_dispatch`: `fuzz-long`, `mutation` (matrix over `internal/analytics`, `internal/textkey`, `internal/service/workoutsvc`, `internal/web/middleware`; survivors uploaded as artifacts and summarized in the job summary; informational, no threshold), `vulncheck`, `audit-fe`, `a11y`, `install-test`. A failing nightly opens or updates one issue labelled `nightly`.
+`nightly.yml`, on `schedule: cron "17 2 * * *"` and `workflow_dispatch`: `vulncheck`, `audit-fe`, `a11y`, `install-test`. A failing nightly opens or updates one issue labelled `nightly`.
 
 ## Releases
 
 Semantic versioning, tags `vMAJOR.MINOR.PATCH` on `main`, created by the owner (or an agent asked to) with `git tag -s` after `make verify` on that commit. `0.x` until the owner calls the MVP done.
 
-`release.yml`, on tag push: runs `make verify`; runs `make release-artifacts` (linux amd64, arm64, armv7; darwin amd64, arm64; windows amd64) with `-ldflags -X main.version=<tag>`; generates the changelog from Conventional Commits since the previous tag with `npx git-cliff@2.14.2` (config `cliff.toml`; sections Features, Fixes, Performance, Breaking changes); creates the GitHub Release with the artifacts, `SHA256SUMS` and the changelog; builds and pushes `ghcr.io/spushjo/wtrain:<version>` and `:latest` for amd64 and arm64 with `docker buildx`; smoke-tests the image by running `wtrain healthcheck` against a started container. The release job has `contents: write` and `packages: write`; nothing else does.
+`release.yml`, on tag push: runs `make verify`; runs `make release-artifacts` (linux amd64, arm64, armv7; darwin amd64, arm64; windows amd64) with `-ldflags -X github.com/spushjo/wtrain/internal/cli.Version=<tag>`; generates the changelog from Conventional Commits since the previous tag with `npx git-cliff@2.14.2` (config `cliff.toml`; sections Features, Fixes, Performance, Breaking changes); creates the GitHub Release with the artifacts, `SHA256SUMS` and the changelog; builds and pushes `ghcr.io/spushjo/wtrain:<version>` and `:latest` for amd64 and arm64 with `docker buildx`; smoke-tests the image by running `wtrain healthcheck` against a started container. The release job has `contents: write` and `packages: write`; nothing else does.
 
-A release that increases the schema version also commits `testdata/migrations/v<N>.db` (made by `make fixture-db`) in the release preparation commit, so every later migration is tested against it.
+A release that increases the schema version also commits `tests/testdata/migrations/v<N>.db` (made by `make fixture-db`) in the release preparation commit, so every later migration is tested against it.
 
 ## Definition of done
 

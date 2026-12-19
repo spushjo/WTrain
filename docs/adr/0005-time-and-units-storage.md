@@ -19,4 +19,4 @@ SQLite `DATETIME` text was rejected: comparisons and arithmetic in text are erro
 
 ## Consequences
 
-Every query that groups by day takes a zone. Tests pin the zone and the as-of instant. The reference script and Go agree on instants exactly (the first workout of `testdata/history/history.json` starts at `1790609400000`, 18:30 in Europe/Istanbul).
+Every query that groups by day takes a zone. Tests pin the zone and the as-of instant. The reference script and Go agree on instants exactly (the first workout of `tests/testdata/history/history.json` starts at `1790609400000`, 18:30 in Europe/Istanbul).

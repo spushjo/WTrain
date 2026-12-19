@@ -11,7 +11,7 @@ Read this when: you change a table, add a column or an index, or write a migrati
 
 ## Decision
 
-Each migration is `internal/database/migrations/NNNN_name.go` registering `Migration{Version, Name, Up func(*sql.Tx) error}`. The runner records each in `schema_migration`, backs up first, refuses a newer schema with exit code 4 and aborts with exit 3 if the backup fails (01-domain-model.md, "Migration and versioning policy"). Each released schema version leaves a fixture `testdata/migrations/v<N>.db`, and every migration is tested by upgrading every fixture. Before the first release, each feature that needs tables adds the next numbered migration; a migration that has been released is never edited.
+Each migration is `internal/database/migrations/NNNN_name.go` registering `Migration{Version, Name, Up func(*sql.Tx) error}`. The runner records each in `schema_migration`, backs up first, refuses a newer schema with exit code 4 and aborts with exit 3 if the backup fails (01-domain-model.md, "Migration and versioning policy"). Each released schema version leaves a fixture `tests/testdata/migrations/v<N>.db`, and every migration is tested by upgrading every fixture. Before the first release, each feature that needs tables adds the next numbered migration; a migration that has been released is never edited.
 
 ## Alternatives considered
 

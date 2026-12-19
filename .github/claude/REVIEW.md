@@ -20,7 +20,7 @@ A CRITICAL or HIGH finding that this pull request introduced or made worse is bl
 These are HIGH or worse whenever a pull request introduces them, because each can pass local tests and still hurt the owner:
 
 - A schema or model change without a new numbered migration in `internal/database/migrations/`, an edit to a released migration, any call to GORM `AutoMigrate`, or a migration path that skips the backup or loses rows on upgrade (ADR-0004).
-- A change to `testdata/history/history.json` or `tools/reference/expected/reference.json` that was not produced by `make reference` from a changed script, or an expected value in a Go or TS test that is not read from `reference.json` (ADR-0012).
+- A change to `tests/testdata/history/history.json` or `tools/reference/expected/reference.json` that was not produced by `make reference` from a changed script, or an expected value in a Go or TS test that is not read from `reference.json` (ADR-0012).
 - A service query not scoped by `userID`, or a handler that returns 403 instead of 404 for another user's row (I-01).
 - A workout, workout-exercise or set write that is not idempotent, uses `POST`, or bypasses the outbox in the frontend (ADR-0007, ADR-0008).
 - A number shown to the owner that is computed anywhere but `internal/analytics` (or `src/shared/lib` for pure display conversions), or a golden expectation not read from `reference.json`, or `reference.json` regenerated without the matching change to `tools/reference/reference.py` and the spec (ADR-0012).
@@ -53,7 +53,7 @@ Read the change under the conditions the owner meets: an upgrade over an existin
 
 ## Do not report
 
-Anything CI already enforces (golangci-lint, gofumpt, ESLint, Stylelint, `check-styles.mjs`, typecheck, govulncheck, `npm audit`); the content of generated files and lock files (staleness is reportable); missing tests for getters or constants; wording preferences in translations.
+Anything CI already enforces (golangci-lint, gofumpt, ESLint, Stylelint, `check-styles.mjs`, typecheck, govulncheck, `npm audit`); the content of generated files and lock files (staleness is reportable); missing unit tests (ADR-0022) or tests for getters or constants; wording preferences in translations.
 
 ## Verification bar
 
@@ -61,4 +61,4 @@ A claim about behaviour cites `file:line` from this repository. Keep apart what 
 
 ## When the diff is too large to read whole
 
-Read in this order: `.github/workflows/`; `internal/database/` (migrations, backup, restore); auth, middleware and controllers; `internal/service/workoutsvc`; `internal/analytics` and its golden tests; the frontend outbox and Log screen; everything else, styles last.
+Read in this order: `.github/workflows/`; `internal/database/` (migrations, backup, restore); auth, middleware and controllers; `internal/service/workoutsvc`; `internal/analytics` and its golden tests in `tests/analytics`; the frontend outbox and Log screen; everything else, styles last.

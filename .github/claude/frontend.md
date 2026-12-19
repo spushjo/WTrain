@@ -43,7 +43,7 @@ Vue 3.5 + TypeScript 6.0 (strict) + Vite 8, one single-page app built into `../i
 
 ## Tests
 
-- Vitest projects: `unit` (Node: tests in `lib`, `model` and `api` segments, and `app/sw`), `component` (jsdom + Testing Library + MSW, handlers built from generated schema examples: tests in `ui` segments), `storybook` (headless Chromium via `@storybook/addon-vitest`, with the a11y addon failing on any violation).
+- No unit or component tests beside the code (ADR-0022). Behaviour is proven by the Playwright journeys in `e2e/`; `npm test` runs every story in headless Chromium via `@storybook/addon-vitest`, with the a11y addon failing on any violation.
 - Query by role and accessible name; assert visible text from the translation file, not class names.
 - Copy that depends on data (trend sentences, insight cards, next-session targets) is asserted against `tools/reference/expected/reference.json`, never against literals you computed yourself.
 - Every new component gets stories for each state (default, loading, empty, error, each modifier) in both themes.
@@ -52,7 +52,7 @@ Vue 3.5 + TypeScript 6.0 (strict) + Vite 8, one single-page app built into `../i
 ## Commands
 
 - `npm run dev`: Vite on :5173 proxying `/api` and `/healthz` to the Go server on :8484 (start it with `make dev` from the root).
-- `npm run typecheck` (`vue-tsc --noEmit`), `npm run lint` (ESLint), `npm run lint:css` (Stylelint over `.css` and `.vue`, then `check-styles.mjs`), `npm run format` (`eslint --fix`), `npm test` (all Vitest projects), `npm run build`, `npm run storybook`, `npm run build-storybook`, `npm run e2e` (needs `make build` first).
+- `npm run typecheck` (`vue-tsc --noEmit`), `npm run lint` (ESLint), `npm run lint:css` (Stylelint over `.css` and `.vue`, then `check-styles.mjs`), `npm run format` (`eslint --fix`), `npm test` (every story, with axe), `npm run build`, `npm run storybook`, `npm run build-storybook`, `npm run e2e` (needs `make build` first).
 - `npx playwright install chromium` once per machine, or the Storybook and e2e projects fail.
 - Node 26 (`frontend/.nvmrc`). `make gen` regenerates `src/shared/api/generated/`; never fix a type error there by editing the file.
 - The binary serves the frontend embedded at build time: after a frontend change, run `make build` before checking it through the Go server.

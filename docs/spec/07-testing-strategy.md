@@ -9,7 +9,7 @@ Red, green, refactor. Every change starts with a test that fails for the reason 
 
 If a test was written after the code, prove it anyway: revert the code (or comment out the line that matters), watch the test fail, restore. A test that passes either way certifies nothing and is deleted.
 
-Every test names the failure it catches. Go subtest names and Vitest `it` titles state the behaviour (`TestPutSet/rejects_side_none_on_unilateral_exercise`, `it('logs the prefilled set in one tap')`), and every assertion's failure message says what went wrong in domain words: `t.Fatalf("trend for %s = %.3f, reference %.3f", ex, got, want)`.
+Every test names the failure it catches. Go subtest names and Playwright test titles state the behaviour (`TestPutSet/side_none_on_a_unilateral_exercise`, `test('logs the suggested session and sees the summary')`), and every assertion's failure message says what went wrong in domain words: `t.Fatalf("trend for %s = %.3f, reference %.3f", ex, got, want)`.
 
 When no test can reach a change (workflow YAML, Makefile wiring, a CSS layout tweak), say so in the pull request and name the command or screenshot that demonstrates it. Never write a stand-in test.
 
@@ -19,36 +19,32 @@ Delete any of these you write or meet in code you touch:
 
 1. Tests of getters, setters, constants, renames, pure map lookups or inputs the function can never receive.
 2. Tests that restate the implementation: recomputing the expected value with the code's own formula or helper, or asserting that a mock was called exactly the way the code calls it.
-3. Mocking the unit under test, or mocking so much around it that its real code path never runs. Go service tests use a real SQLite database, never a mock repository. Component tests mock HTTP at the network boundary (MSW), never the component's composables.
+3. Mocking the unit under test, or mocking so much around it that its real code path never runs. API tests use the real server over a real SQLite database, never a mock repository or service.
 4. Assertions too weak to fail: `err != nil` alone, `len(x) > 0`, `toBeDefined()`, `toBeTruthy()` on objects, `not.toThrow()` alone, "renders without crashing".
-5. Golden files, Storybook snapshots or Vitest snapshots regenerated to make a red test green. Analytics golden values come only from `tools/reference/reference.py`.
+5. Golden files or snapshots regenerated to make a red test green. Analytics golden values come only from `tools/reference/reference.py`.
 6. Extra cases that exercise no distinct branch, and tests written to raise coverage. There is no coverage threshold.
-
-Mutation testing (nightly) is the objective check that tests can fail: a surviving mutant in a scoped package is a finding for the next session that touches that package.
+7. Tests of a package's internals: an unexported function, a helper, a test helper, a configuration or a third-party library's behaviour. Test what the owner or a client sees.
 
 ## Layers
 
-| Layer | Runs against | Must catch | Time budget | Pre-commit | Pre-push | PR (CI) | Nightly |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| Go unit (pure packages: `analytics`, `textkey`, `apitypes` validation) | in-memory values; testdata files | wrong formulas, thresholds, normalization, validation messages | whole layer < 15 s | `go vet` only | yes | `test-go`, `race` | mutation |
-| Go service | real temporary SQLite from `dbtest.InitDB(t)` (a copy of a once-migrated template, about 5 ms each) | invariants I-01..I-11, transactions, idempotent PUT, scoping by user | < 45 s | no | yes | `test-go`, `race` | mutation |
-| HTTP handler | `httptest` server built from the real registry, real services, temp SQLite | status codes, error envelope, scopes, CSRF, cookie flags, request binding, unknown-field rejection, pagination cursors | < 30 s | no | yes | `test-go` | |
-| Contract | registry, Gin routes, this spec's 04-api.md tables, generated files, translation JSON | route ↔ docs drift both ways; stale generated TS/Zod/OpenAPI; missing or dead translation keys both ways | < 10 s | no | yes | `test-go`, `gen-check`, `test-fe` | |
-| Migration upgrade | each `testdata/migrations/v<N>.db` copied to a temp dir, opened by the current binary's migration runner | data loss or corruption on upgrade; backup-before-migrate taken and valid; newer-schema refusal | < 20 s | no | yes | `test-go` | |
-| Analytics golden | `tools/reference/expected/reference.json` and `testdata/history/history.json` | any divergence between Go analytics and the independent reference | < 5 s | no | yes | `test-go`, `reference-check` | |
-| Fuzz | `FuzzNormalizeKey` (F-012) and any later `Fuzz*` target | panics, infinite loops, excess memory on hostile input; idempotence (`Normalize(Normalize(x)) == Normalize(x)`) | 20 s each in PR, 10 min each nightly | no | no | `fuzz-smoke` | `fuzz-long` |
-| Vue unit | Vitest in Node: tests in the `lib`, `model` and `api` segments and `app/sw` (units, formatting, prefill, outbox queue logic, rest timer, theme) | wrong conversions, copy rendering from the generated reference blocks, queue ordering | < 10 s | no | yes | `test-fe` | |
-| Vue component | Vitest + Testing Library + jsdom, tests in `ui` segments, HTTP mocked with MSW from the generated Zod schemas' examples | component states (empty, loading, error, offline), keyboard behaviour, emitted events, i18n keys | < 40 s | no | yes | `test-fe` | |
-| Storybook interaction | `@storybook/addon-vitest` in headless Chromium; every story's `play` function and the a11y addon (axe) | visual states render, interactions work, no axe violations at WCAG 2.2 AA | < 60 s | no | no | `test-fe`, `build-storybook` | |
-| End-to-end | Playwright against `bin/wtrain` (the release build with embedded assets) on a fresh temp data dir, Chromium desktop 1280×800 and Pixel 7 | the critical journeys below, as a user performs them | < 3 min | no | no | `e2e` | |
-| Accessibility sweep | Playwright + `@axe-core/playwright` on every route, both themes, 390 and 1280 px | contrast, labels, landmarks, focus order regressions | < 2 min | no | no | `a11y` (when `frontend/` changed) | `a11y` |
-| Mutation | gremlins per scoped package | tests that cannot fail | ≤ 60 min per package | no | no | no | `mutation` |
+Tests are black-box and live apart from the code (ADR-0022). Go tests sit under `tests/`, one package per surface, and import only exported APIs: `tests/api` drives the real server over HTTP, `tests/cli` runs `internal/cli.Run`, `tests/migrations` upgrades real databases, and `tests/analytics` checks the analytics package against the reference. `tests/support/` holds their helpers (`dbtest`, `webtest`, `servicetest`) and `tests/testdata/` their fixtures. The browser journeys live in `frontend/e2e/`. No test sits beside production code except a component's stories. A test asserts what the owner or an API client sees: a status code and body, an exit code and printed line, a number on the screen.
 
-`go test` uses the standard library only (no testify), table-driven with `t.Run` subtests and `t.Helper()` in helpers. Frontend tests use Vitest and `@testing-library/vue`; prefer queries by role and accessible name.
+| Layer | Where | Runs against | Must catch | Time budget | Pre-push | PR (CI) | Nightly |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| API | `tests/api` | `webtest.New(t)`: the real registry, middleware, services and a temp SQLite, through `httptest` | status codes and bodies, the error envelope, scopes, CSRF, cookie flags, request binding, idempotent PUT, another user's rows as 404 (I-01), analytics responses against `reference.json`, route ↔ 04-api.md drift (`TestRouteRegistryContract`), the latency ceilings below | < 60 s | yes | `test-go`, `race` | |
+| CLI | `tests/cli` | `cli.Run` with a temp data directory; `SIGTERM` through a child process on Unix | exit codes, printed credentials and URLs, backup and restore, refusals of a newer schema or a running server | < 20 s | yes | `test-go` | |
+| Migration upgrade | `tests/migrations` | each `tests/testdata/migrations/v<N>.db` copied to a temp dir, opened by the current binary's migration runner | data loss or corruption on upgrade; backup-before-migrate taken | < 20 s | yes | `test-go` | |
+| Analytics oracle | `tests/analytics` | `tools/reference/expected/reference.json` and `tests/testdata/history/history.json` | any divergence between Go analytics and the independent reference | < 5 s | yes | `test-go`, `reference-check` | |
+| Generated files | `make gen-check` | the registry and the committed TS, Zod and OpenAPI output | stale generated files | < 10 s | no | `gen-check` | |
+| Stories | `<Name>.stories.ts` beside each component, run by `@storybook/addon-vitest` in headless Chromium with the a11y addon (axe) | every state of every component renders, interactions in `play` work, no axe violations at WCAG 2.2 AA | < 60 s | yes | `test-fe`, `build-storybook` | |
+| End-to-end | `frontend/e2e`: Playwright against `bin/wtrain` (the release build with embedded assets) on a fresh temp data dir, Chromium desktop 1280×800 and Pixel 7 | the critical journeys below, as a user performs them | < 3 min | no | `e2e` | |
+| Accessibility sweep | Playwright + `@axe-core/playwright` on every route, both themes, 390 and 1280 px | contrast, labels, landmarks, focus order regressions | < 2 min | no | `a11y` (when `frontend/` changed) | `a11y` |
+
+`go test` uses the standard library only (no testify), table-driven with `t.Run` subtests and `t.Helper()` in helpers. Playwright specs query by role and accessible name.
 
 ## Critical end-to-end journeys
 
-Each is one Playwright spec file under `frontend/e2e/`, and each file starts against a fresh binary and data directory whose fixture runs `bin/wtrain admin init` and reads the printed credentials. Every spec except `first-run.spec.ts` then completes setup through the API with the `completeSetup` helper in `e2e/support/setup.ts`, which F-009 adds together with the setup redirect; F-009 also updates `login.spec.ts` (F-008) to call it. A spec that needs history calls `seedHistory` from `e2e/support/seed.ts` (F-017), which sets the profile time zone to the fixture's and writes `testdata/history/history.json` through the API (`POST /api/v1/exercises`, then the `PUT` endpoints for workouts, workout exercises and sets), and pins the browser clock to the as-of instant of `reference.json` with `page.clock.install({ time: ... })` before the first navigation. The frontend sends `as_of` from the browser clock on every analytics and prefill call (05-ux-and-design.md, "Today"), so the seeded screens show exactly the reference numbers.
+Each is one Playwright spec file under `frontend/e2e/`, and each file starts against a fresh binary and data directory whose fixture runs `bin/wtrain admin init` and reads the printed credentials. Every spec except `first-run.spec.ts` then completes setup through the API with the `completeSetup` helper in `e2e/support/setup.ts`, which F-009 adds together with the setup redirect; F-009 also updates `login.spec.ts` (F-008) to call it. A spec that needs history calls `seedHistory` from `e2e/support/seed.ts` (F-017), which sets the profile time zone to the fixture's and writes `tests/testdata/history/history.json` through the API (`POST /api/v1/exercises`, then the `PUT` endpoints for workouts, workout exercises and sets), and pins the browser clock to the as-of instant of `reference.json` with `page.clock.install({ time: ... })` before the first navigation. The frontend sends `as_of` from the browser clock on every analytics and prefill call (05-ux-and-design.md, "Today"), so the seeded screens show exactly the reference numbers.
 
 | Spec | Journey | Project |
 | --- | --- | --- |
@@ -63,7 +59,7 @@ Each is one Playwright spec file under `frontend/e2e/`, and each file starts aga
 
 ## Fixtures
 
-`testdata/history/history.json` is the training-history fixture: a hand-shaped, deterministic history written by `tools/reference/make_history.py`, which is the only way to change it (edit the script, run `make reference`, commit both). Every workout, workout exercise and set in it is in the shape of `WorkoutPut`, `WorkoutExercisePut` and `SetPut` (04-api.md) with its client id, and every exercise is in the shape of `ExerciseCreate` plus a `key` slug. It covers what the metrics need: a reps exercise with added load on some sets, a one-sided exercise logged as `left` and `right` rows with an uneven side, a timed exercise, a warm-up set, a workout logged in another time zone late in the evening, a plateau, and a 17-day break that every exercise crosses.
+`tests/testdata/history/history.json` is the training-history fixture: a hand-shaped, deterministic history written by `tools/reference/make_history.py`, which is the only way to change it (edit the script, run `make reference`, commit both). Every workout, workout exercise and set in it is in the shape of `WorkoutPut`, `WorkoutExercisePut` and `SetPut` (04-api.md) with its client id, and every exercise is in the shape of `ExerciseCreate` plus a `key` slug. It covers what the metrics need: a reps exercise with added load on some sets, a one-sided exercise logged as `left` and `right` rows with an uneven side, a timed exercise, a warm-up set, a workout logged in another time zone late in the evening, a plateau, and a 17-day break that every exercise crosses.
 
 <!-- BEGIN GENERATED: fixture-summary -->
 | Fact | Value |
@@ -76,11 +72,11 @@ Each is one Playwright spec file under `frontend/e2e/`, and each file starts aga
 | Months with workouts | 2026-09, 2026-10, 2026-11, 2026-12 |
 <!-- END GENERATED -->
 
-The fixture reaches tests by two paths. Pure tests in `internal/analytics` convert it to analytics input values directly. Service, handler and migration tests write it into a temp database with `servicetest.SeedHistory(t, services, userID)` (F-017), which creates the exercises and replays every `PUT` through the services, so the data in the database is exactly what the app would have stored. End-to-end specs use `seedHistory` (above), the same path through HTTP.
+The fixture reaches tests by two paths. `tests/analytics` converts it to analytics input values directly. API tests write it into a temp database with `servicetest.SeedHistory(t, services, userID)` (F-017), which creates the exercises and replays every `PUT` through the services, so the data in the database is exactly what the app would have stored. End-to-end specs use `seedHistory` (above), the same path through HTTP.
 
-`testdata/migrations/v<N>.db` is committed at each release that changes the schema (08-git-and-ci.md, "Releases"). Before the first release, the upgrade test starts from an empty database and from a database produced by the migrations of the first release plus the seeded history.
+`tests/testdata/migrations/v<N>.db` is committed at each release that changes the schema (08-git-and-ci.md, "Releases"). Before the first release, the upgrade test starts from an empty database and from a database produced by the migrations of the first release plus the seeded history.
 
-`dbtest.InitDB(t)` copies a template database that is migrated once per test binary (guarded by `sync.Once`) into `t.TempDir()` and registers cleanup. Service tests never share a database.
+`dbtest.InitDB(t)` (in `tests/support/dbtest`) copies a template database that is migrated once per test binary (guarded by `sync.Once`) into `t.TempDir()` and registers cleanup; `webtest.New(t)` builds the server over it. Tests never share a database.
 
 ## Analytics golden tests
 
@@ -88,22 +84,19 @@ Expected values come only from `tools/reference/expected/reference.json`. A Go t
 
 ## Invariant tests
 
-Each invariant in 01-domain-model.md has at least one service test, named after it:
+Each invariant in 01-domain-model.md has at least one test that breaks it through the API (`tests/api`) and expects the documented answer:
 
 | Invariant | Test |
 | --- | --- |
-| I-01 | `TestUserScoping/<service>/other_users_row_is_not_found`, one case per service method that takes an ID |
-| I-02 | `TestPutWorkoutExercise/rejects_exercise_of_another_user` |
-| I-03 | `TestPatchWorkout/rejects_end_before_start` |
-| I-04 | `TestPatchExercise/rename_onto_existing_name_conflicts` |
-| I-05 | `TestPutSet/side_must_match_laterality` |
-| I-06 | `TestPutSet/reps_required_on_reps_exercise` |
-| I-07 | `TestPutSet/time_exercise_requires_duration_and_no_reps` |
-| I-08 | `TestPutSet/external_load_required` |
-| I-09 | `TestSchema/exercise_with_history_cannot_be_deleted` (a raw `DELETE` of an exercise referenced by a `workout_exercise` fails on the RESTRICT foreign key; no API deletes exercises) |
-| I-10 | `TestAuthenticate/expired_and_deleted_sessions_fail` (F-008) and `TestAuthenticate/revoked_and_expired_tokens_fail` (F-010) |
-| I-11 | `TestPutIdempotency/<resource>/{create,repeat,replace,other_user}` |
+| I-01 | `TestUserScoping`: another user's token gets 404 `not_found` for every route that takes an owner's ID, and none of the owner's rows in a list; the owner's rows stay unchanged |
+| I-02 | `TestStartWorkout/an_exercise_of_another_user_is_not_found` |
+| I-03 | `TestPatchWorkout/end_before_start_is_400` |
+| I-04 | `TestPatchExercise/rename_onto_another_name_is_409_and_onto_a_free_one_200` |
+| I-05 to I-08 | `TestPutSet/a_set_that_breaks_its_exercise_is_400` (side, reps, duration and load against the exercise) |
+| I-09 | none at the API, which deletes no exercise; the RESTRICT foreign key of 01-domain-model.md stands alone |
+| I-10 | `TestAuthMiddleware/an_expired_session_or_token_is_401`, `TestLogout/clears_the_cookie_and_deletes_the_session`, `TestTokens/list_shows_last_use_and_a_revoked_token_gets_401` |
+| I-11 | `TestStartWorkout/both_puts_create_then_a_repeat_changes_nothing`, `TestPutSet/logs_a_set_201_and_corrects_it_200`, and `TestUserScoping` for another user's ID |
 
 ## Performance checks
 
-Two benchmarks run as tests with a hard ceiling (they fail, not just report). `TestPutSetLatency` times 200 sequential `PUT /api/v1/sets/{id}` calls through the router against a temp database holding the 5 000-workout fixture and requires a p95 under 50 ms. `TestAnalyticsLatency` builds 5 000 synthetic workouts (F-040's generator) in a temp database and requires `GET /api/v1/analytics/dashboard` (subtest `dashboard`, F-041) and `GET /api/v1/suggestions/next` (subtest `suggestion`, F-041) to answer in under 200 ms each on the CI runner, after `TestComputeLatency` (F-040) has held the pure computation over the same series under 200 ms. These ceilings are not built into the `race` job (`//go:build !race`): the race detector slows code 2 to 20 times, so it would measure the instrumentation, and `test-go` holds them on the same runner. The frontend has a Lighthouse-free check in `progress.spec.ts`: the dashboard's next-session card is visible within 1 s of navigation on the desktop project with the history seeded.
+Two benchmarks run as tests with a hard ceiling (they fail, not just report). `TestPutSetLatency` times 200 sequential `PUT /api/v1/sets/{id}` calls through the router against a temp database holding the 5 000-workout fixture and requires a p95 under 50 ms. `TestAnalyticsLatency` builds 5 000 synthetic workouts (F-040's generator) in a temp database and requires `GET /api/v1/analytics/dashboard` (subtest `dashboard`, F-041) and `GET /api/v1/suggestions/next` (subtest `suggestion`, F-041) to answer in under 200 ms each on the CI runner, These ceilings are not built into the `race` job (`//go:build !race`): the race detector slows code 2 to 20 times, so it would measure the instrumentation, and `test-go` holds them on the same runner. The frontend has a Lighthouse-free check in `progress.spec.ts`: the dashboard's next-session card is visible within 1 s of navigation on the desktop project with the history seeded.

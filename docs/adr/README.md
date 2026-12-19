@@ -26,3 +26,4 @@ Read this when: a spec document cites an ADR, or you are about to change somethi
 | [0019](0019-feature-sliced-design-frontend.md) | Organise the frontend with Feature-Sliced Design; its Steiger check is superseded by ADR-0021 |
 | [0020](0020-component-scoped-styles.md) | Keep each component's styles in its own `<style scoped>` block (supersedes 0006) |
 | [0021](0021-eslint-as-the-only-frontend-linter.md) | ESLint is the frontend's only linter and formatter: no Prettier, no Steiger (supersedes parts of 0009 and 0019) |
+| [0022](0022-black-box-tests-in-tests.md) | Test only what the owner or a client sees, from tests/ |
