@@ -214,6 +214,27 @@ func (s *Service) ChangePassword(ctx context.Context, userID, sessionID, current
 	})
 }
 
+// ResetPassword gives the user a new generated password, which it returns, and ends all of the user's sessions.
+func (s *Service) ResetPassword(ctx context.Context, userID string) (string, error) {
+	password, err := generatePassword()
+	if err != nil {
+		return "", err
+	}
+	err = s.db.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
+		err := tx.Model(&model.User{}).Where("id = ?", userID).Updates(map[string]any{
+			"password_hash": hashPassword(password), "password_changed_at_ms": nil, "updated_at_ms": s.now().UnixMilli(),
+		}).Error
+		if err != nil {
+			return fmt.Errorf("store the new password: %w", err)
+		}
+		return tx.Where("user_id = ?", userID).Delete(&model.AuthSession{}).Error
+	})
+	if err != nil {
+		return "", err
+	}
+	return password, nil
+}
+
 // Token is an authenticated API token with the scopes it was created with.
 type Token struct {
 	ID, UserID string
