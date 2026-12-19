@@ -11,6 +11,7 @@ import (
 	"github.com/gin-gonic/gin"
 
 	"github.com/spushjo/wtrain/internal/web/apierr"
+	"github.com/spushjo/wtrain/internal/web/middleware"
 )
 
 // spaFallback answers every request no route matched (open-questions.md, R4-8).
@@ -35,7 +36,8 @@ func spaFallback(dist fs.FS, basePath string) (gin.HandlerFunc, error) {
 				return
 			}
 			c.Header("Cache-Control", "no-cache")
-			c.Data(http.StatusOK, "text/html; charset=utf-8", index)
+			nonce := []byte(`<script nonce="` + middleware.NonceOf(c) + `"`)
+			c.Data(http.StatusOK, "text/html; charset=utf-8", bytes.ReplaceAll(index, []byte("<script"), nonce))
 		default:
 			apierr.Write(c, apierr.NotFound)
 		}

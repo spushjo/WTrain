@@ -8,6 +8,7 @@
       "internal": "Something went wrong on the server.",
       "invalid_credentials": "That username and password don't match.",
       "not_found": "This doesn't exist or has been removed.",
+      "payload_too_large": "That request is too large for the server.",
       "rate_limited": "Too many attempts. Wait a while and try again.",
       "session_required": "Only a signed-in browser can do that, not an API token.",
       "unauthenticated": "Your session has ended. Log in again.",

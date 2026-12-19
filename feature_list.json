@@ -2406,7 +2406,7 @@
         "docs/spec/06-architecture.md#observability",
         "docs/spec/04-api.md#error-envelope"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "F-055",

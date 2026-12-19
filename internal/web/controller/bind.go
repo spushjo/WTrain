@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"errors"
 	"io"
+	"net/http"
 	"reflect"
 	"strings"
 
@@ -32,7 +33,11 @@ func BindJSON(proto any) gin.HandlerFunc {
 			return
 		}
 		if _, err := dec.Token(); !errors.Is(err, io.EOF) {
-			apierr.Write(c, apierr.BadRequest("The request body holds more than one JSON value."))
+			if tooLarge(err) {
+				apierr.Write(c, apierr.PayloadTooLarge)
+			} else {
+				apierr.Write(c, apierr.BadRequest("The request body holds more than one JSON value."))
+			}
 			return
 		}
 		if v, ok := v.(interface{ Validate() []apitypes.FieldError }); ok {
@@ -51,6 +56,9 @@ func Body[T any](c *gin.Context) *T {
 }
 
 func decodeError(err error) *apierr.Error {
+	if tooLarge(err) {
+		return apierr.PayloadTooLarge
+	}
 	// encoding/json reports an unknown field only in its message.
 	if name, ok := strings.CutPrefix(err.Error(), `json: unknown field "`); ok {
 		return apierr.Validation(apitypes.FieldError{Field: strings.TrimSuffix(name, `"`), Code: "unknown_field", Params: map[string]string{}})
@@ -60,4 +68,10 @@ func decodeError(err error) *apierr.Error {
 		return apierr.Validation(apitypes.FieldError{Field: typeErr.Field, Code: "invalid_format", Params: map[string]string{}})
 	}
 	return apierr.BadRequest("The request body is not valid JSON.")
+}
+
+// tooLarge is middleware.BodyLimit stopping the read at its limit.
+func tooLarge(err error) bool {
+	_, ok := errors.AsType[*http.MaxBytesError](err)
+	return ok
 }

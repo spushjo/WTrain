@@ -108,7 +108,7 @@ sequenceDiagram
   participant S as Service
   participant DB as SQLite
   B->>G: PUT {base}api/v1/sets/{id}
-  G->>MW: RequestID → Recover → AccessLog → SecurityHeaders → BodyLimit(1 MiB) → Authenticate → CSRF → RequireScope(write)
+  G->>MW: RequestID → AccessLog → Recover → SecurityHeaders → BodyLimit(1 MiB) → Authenticate → CSRF → RequireScope(write)
   MW->>C: ctx with Principal{UserID, Scopes, Via}
   C->>C: bind JSON into apitypes.SetPut, Validate()
   C->>S: workoutsvc.PutSet(ctx, principal.UserID, id, input)
@@ -117,9 +117,11 @@ sequenceDiagram
   C-->>B: 201 or 200 apitypes.SetEntry
 ```
 
+AccessLog wraps Recover, so a recovered panic still gets its access line with status 500 (I54-1). The first five run for every request, including the SPA and requests outside `{base}`.
+
 Errors travel as typed Go errors (`apierr.NotFound`, `apierr.Validation{Fields}`, `apierr.Conflict{Code}`) from services to controllers; one function `apierr.Write(c, err)` maps them to the envelope (04-api.md). Any other error is logged with the request id and answered as `500 internal`.
 
-Serving the SPA under the base path. Vite builds with `base: './'`, so every asset URL in `index.html` is relative. `internal/web/spa.go` serves `dist/` under `{base}` with `Cache-Control: public, max-age=31536000, immutable` for `assets/*` and `no-cache` for everything else. Any `GET` under `{base}` that is not a file, not under `{base}api/` and not `{base}healthz` returns `index.html` (history-mode fallback). Before sending `index.html` the server replaces the literal `<base href="/"` (so both `<base href="/">` and Prettier's `<base href="/" />` match) with `<base href="{base}"` and sets the CSP nonce. The frontend never hard-codes the base: `src/shared/lib/basePath.ts` exports `basePath = new URL(document.baseURI).pathname`, the router uses `createWebHistory(basePath)`, the API client prefixes `basePath + 'api/v1'`, and the service worker is registered with `scope: basePath`. `manifest.webmanifest` is served as `application/manifest+json` (R4-28), and `sw.js` is `no-cache` like every unhashed file, so a release is found on the next launch. The worker precaches `index.html` by fetching it from the server, so its copy carries the substituted base. Vite's dev server serves at `/` with `<base href="/">` unchanged and proxies `/api` and `/healthz` to `http://127.0.0.1:8484`.
+Serving the SPA under the base path. Vite builds with `base: './'`, so every asset URL in `index.html` is relative. `internal/web/spa.go` serves `dist/` under `{base}` with `Cache-Control: public, max-age=31536000, immutable` for `assets/*` and `no-cache` for everything else. Any `GET` under `{base}` that is not a file, not under `{base}api/` and not `{base}healthz` returns `index.html` (history-mode fallback). Before sending `index.html` the server replaces the literal `<base href="/"` (so both `<base href="/">` and Prettier's `<base href="/" />` match) with `<base href="{base}"` and gives every `<script` the response's CSP nonce. The frontend never hard-codes the base: `src/shared/lib/basePath.ts` exports `basePath = new URL(document.baseURI).pathname`, the router uses `createWebHistory(basePath)`, the API client prefixes `basePath + 'api/v1'`, and the service worker is registered with `scope: basePath`. `manifest.webmanifest` is served as `application/manifest+json` (R4-28), and `sw.js` is `no-cache` like every unhashed file, so a release is found on the next launch. The worker precaches `index.html` by fetching it from the server, so its copy carries the substituted base. Vite's dev server serves at `/` with `<base href="/">` unchanged and proxies `/api` and `/healthz` to `http://127.0.0.1:8484`.
 
 ## Layering rules
 
@@ -199,7 +201,7 @@ Passwords. argon2id (`golang.org/x/crypto/argon2`), memory 64 MiB, 3 iterations,
 
 Sessions and CSRF. 04-api.md, "Authentication and scopes". Session tokens and API tokens are 32 random bytes; only their SHA-256 is stored. Expired sessions are deleted at start and then hourly by one goroutine.
 
-HTTP hardening. Security headers on every response: `Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: no-referrer`, `Permissions-Policy: camera=(), microphone=(), geolocation=()`, and `Strict-Transport-Security: max-age=31536000` when serving TLS. Request bodies are limited to 1 MiB, uploads to 5 MiB. Fonts are self-hosted; the app loads nothing from third-party hosts. Requests outside `{base}` get a bare `404` without a body, so scanners learn nothing.
+HTTP hardening. Security headers on every response: `Content-Security-Policy: default-src 'self'; script-src 'self' 'nonce-{nonce}'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: no-referrer`, `X-Frame-Options: DENY`, `Permissions-Policy: camera=(), microphone=(), geolocation=()`, and `Strict-Transport-Security: max-age=31536000` when serving TLS. `{nonce}` is new for every response (`crypto/rand.Text`, 130 bits); it lets `index.html`'s inline theme script run, which sets the theme before first paint. Request bodies are limited to 1 MiB: a larger `Content-Length` is refused before authentication, and a body without one stops being read there; both answer `413 payload_too_large`. Uploads would be limited to 5 MiB; no endpoint takes one yet. Fonts are self-hosted; the app loads nothing from third-party hosts. Requests outside `{base}` get a bare `404` without a body, so scanners learn nothing.
 
 Data at rest. The database is not encrypted; the data directory is 0700 and owned by the `wtrain` system user. Backups contain password hashes and are written 0600.
 
@@ -252,7 +254,7 @@ Exit codes: 0 ok, 1 command failed, 2 invalid configuration or usage, 3 backup b
 
 ## Observability
 
-Logs. `log/slog` to stdout, JSON by default. One access log line per request: `msg="http"`, `method`, `route` (the registry path template, never the raw path with IDs), `status`, `duration_ms`, `bytes`, `request_id`, `principal` (`session`, `token:<prefix>` or `anonymous`). Bodies, cookies, tokens, passwords and uploaded file contents are never logged. Startup logs version, commit, schema version, listen address and base path. Migrations and backups log their file names and durations. Panics are recovered, logged with a stack trace and the request id, and answered with `500 internal`.
+Logs. `log/slog` to stdout, JSON by default. One access log line per request: `msg="http"`, `method`, `route` (the registry path template, never the raw path with IDs), `status`, `duration_ms`, `bytes`, `request_id`, `principal` (`session`, `token:<prefix>` or `anonymous`). `route` is empty when no registry route matched (the SPA, files, unknown paths). The request id is a new UUIDv7 in the `X-Request-ID` response header; a client's own `X-Request-ID` is ignored. Bodies, cookies, tokens, passwords and uploaded file contents are never logged. Startup logs version, commit, schema version, listen address and base path. Migrations and backups log their file names and durations. Panics are recovered, logged as `msg="panic"` with `panic`, `stack`, `request_id` and `route`, and answered with `500 internal`.
 
 Health. `GET {base}healthz` returns `Health` after reading the schema version through a new read-only connection to `wtrain.db` within 1 second, and `503 unavailable` otherwise; it is what Docker, systemd watchdog scripts and uptime monitors use. The probe does not use the pool: a pooled connection answers from its page cache and a `SELECT 1` reads no file, so neither notices a database file that has become unreadable (F-003).
 

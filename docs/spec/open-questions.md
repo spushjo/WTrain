@@ -606,6 +606,18 @@ The confirmation sweep found that every fix of the first sweep holds, and six mo
 | I52-3 | F-052 | The `HEALTHCHECK` has Docker's default 30 s interval, so a new container reports healthy after about 30 s. | Kept: 06 names the health check without timing, and `docker compose up --wait` in the test allows 120 s. Non-blocking: `--start-period` and `--start-interval` can shorten it if an owner asks. |
 | I52-4 | F-052 | `docker-compose.yml` names `ghcr.io/spushjo/wtrain:latest`, which exists only after the first release pushes it. | Kept: the release job pushes `:<version>` and `:latest`; the test runs the file with the image under test through an override, so it never pulls. |
 
+### Implementation (F-054)
+
+| Item | Feature | Gap | Default to follow |
+| --- | --- | --- | --- |
+| I54-1 | F-054, 06 | 06's chain put Recover before AccessLog, so a panic unwound through AccessLog before Recover wrote the 500, and the request had no access line, against "one access log line per request". | AccessLog runs before Recover; 06's diagram now shows that order. |
+| I54-2 | F-054, 06 | F-054 names `X-Frame-Options: DENY`, 06 did not; 06 names `Permissions-Policy`, F-054 did not. 06 did not say where the nonce goes. | Both headers are sent and 06 lists both; the nonce is a `'nonce-…'` source in `script-src`, and every `<script` of `index.html` carries it. |
+| I54-3 | F-054 | The service worker precaches `index.html` with its headers, so offline and installed launches reuse the nonce of the response it cached until the next release. | Kept: header and body stay matched, so the theme script runs offline. Non-blocking: the nonce guards against injected markup, and the shell has no server-rendered input to inject into. |
+| I54-4 | F-054, 06 | Whether HSTS is sent behind a TLS-terminating proxy, as `WTRAIN_COOKIE_SECURE=auto` does for cookies. | No: 06 says "when serving TLS", so only when the binary serves TLS itself. A proxy that terminates TLS sets its own HSTS. |
+| I54-5 | F-054, 06 | What `route` is when no registry route matched. | Empty: the SPA fallback, files and unknown paths have no template, and the raw path may hold ids. |
+| I54-6 | F-054 | Whether a client's `X-Request-ID` is kept. | No: every request gets a new UUIDv7, so the id in a log line is always the server's own. |
+| I54-7 | F-054, 06 | 06's CSP had `base-uri 'none'`, which makes the browser ignore the `<base href="{base}">` that 06 has the server write into `index.html`; under it the app loaded nothing (seen with `bin/wtrain` in Chromium: "Setting the document's base URI … violates … base-uri 'none'"). | `base-uri 'self'`: the base path works, and an injected `<base>` still cannot point at another origin. 06 is fixed. |
+
 ### Implementation (F-053)
 
 | Item | Feature | Gap | Default to follow |
