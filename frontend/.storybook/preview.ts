@@ -28,18 +28,55 @@ setup((app) => {
   app.use(VueQueryPlugin, { queryClient: new QueryClient() });
 });
 
-// Every story renders once per theme, so one axe run covers light and dark. A modal hides all
-// but itself, so a dialog story names one theme in parameters.theme and has a story per theme.
+// A story renders once per theme and accent preset, so one axe run covers all six combinations
+// (ADR-0023). The toolbar globals narrow it to one theme and one preset while browsing; a dialog
+// story names one theme in parameters.theme, because a modal hides all but itself.
+const themes = ["light", "dark"] as const;
+const accents = ["classic", "contrast", "ember"] as const;
+const all = "all";
+
 const preview: Preview = {
+  globalTypes: {
+    theme: {
+      description: "Theme",
+      toolbar: {
+        title: "Theme",
+        icon: "circlehollow",
+        items: [all, ...themes],
+        dynamicTitle: true,
+      },
+    },
+    accent: {
+      description: "Accent preset",
+      toolbar: {
+        title: "Accent",
+        icon: "paintbrush",
+        items: [all, ...accents],
+        dynamicTitle: true,
+      },
+    },
+  },
+  initialGlobals: { theme: all, accent: all },
   decorators: [
-    (_, { parameters }) => ({
-      template: parameters.theme
-        ? `<div class="sb-theme" data-theme="${parameters.theme as string}"><story /></div>`
-        : `<div class="sb-themes">
-        <div class="sb-theme" data-theme="light"><story /></div>
-        <div class="sb-theme" data-theme="dark"><story /></div>
-      </div>`,
-    }),
+    (_, { parameters, globals }) => {
+      const theme = (parameters.theme ?? globals.theme ?? all) as string;
+      const accent = (globals.accent ?? all) as string;
+      const pickedThemes = theme === all ? themes : [theme];
+      const pickedAccents = accent === all ? accents : [accent];
+      // A modal story keeps one frame, in the Classic preset unless the toolbar picks another.
+      const frames = pickedThemes.flatMap((th) =>
+        (parameters.theme && accent === all ? ["classic"] : pickedAccents).map(
+          (ac) => ({ th, ac }),
+        ),
+      );
+      const markup = frames
+        .map(
+          ({ th, ac }) =>
+            `<div class="sb-theme" data-theme="${th}" data-accent="${ac}"><story /></div>`,
+        )
+        .join("");
+      return { template: `<div class="sb-themes">${markup}</div>` };
+    },
   ],
   parameters: {
     layout: "fullscreen",

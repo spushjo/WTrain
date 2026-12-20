@@ -40,24 +40,31 @@ function marks(name: string): Story["play"] {
   };
 }
 
+// The layout follows the frame's width (the shell container), not the window: 390 px here.
 export const Phone: Story = {
   globals: { viewport: { value: "phone" } },
   play: async ({ canvasElement }) => {
     const nav = light(canvasElement).getByRole("navigation", { name: "Main" });
     await expect(
       getComputedStyle(nav).position,
-      "under lg the bar is fixed to the bottom",
+      "under 925 px the tab bar floats at the bottom",
     ).toBe("fixed");
   },
 };
+// One 1280 px frame: from 925 px the bar is a list in the shell's first column, with labels.
 export const Desktop: Story = {
   globals: { viewport: { value: "desktop" } },
+  parameters: { ...meta.parameters, theme: "light" },
   play: async ({ canvasElement }) => {
-    const nav = light(canvasElement).getByRole("navigation", { name: "Main" });
+    const nav = within(canvasElement).getByRole("navigation", { name: "Main" });
     await expect(
       getComputedStyle(nav).position,
-      "from lg the bar is a side bar",
-    ).toBe("sticky");
+      "from 925 px the bar sits in the page flow",
+    ).toBe("static");
+    await expect(
+      within(nav).getByText("Today"),
+      "the destinations show their labels",
+    ).toBeVisible();
   },
 };
 export const Today: Story = { play: marks("Today") };

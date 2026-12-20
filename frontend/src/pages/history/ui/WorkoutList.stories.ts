@@ -90,6 +90,6 @@ export const NoTotal: Story = {
     ],
   },
   play: async ({ canvasElement }) => {
-    await expect(light(canvasElement).getByText("Bar dip")).toBeVisible();
+    await expect(light(canvasElement).getByRole("heading", { name: "Bar dip" })).toBeVisible();
   },
 };

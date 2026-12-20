@@ -38,9 +38,13 @@ export const Filtered: Story = {
     const field = input.getBoundingClientRect();
     const list = select.getByRole("listbox").getBoundingClientRect();
     await expect(
-      [list.top - field.bottom, list.left - field.left, list.height <= 288],
+      [
+        Math.round(list.top - field.bottom),
+        Math.round(list.left - field.left),
+        list.height <= 288,
+      ],
       "the list drops down under the input, at most 18 rem tall",
-    ).toEqual([4, 0, true]);
+    ).toEqual([8, 0, true]);
   },
 };
 

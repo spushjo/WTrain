@@ -56,7 +56,7 @@ build-storybook: ## storybook build (compile-checks every story)
 test-go: dist-stub ## Go tests in random order
 	go test -shuffle=on -count=1 ./...
 
-test-fe: ## Vitest: every story in headless Chromium with axe (needs npx playwright install chromium)
+test-fe: ## Vitest: every story in headless Chromium with axe, and the contrast test (needs npx playwright install chromium)
 	cd frontend && npm test
 
 test: test-go test-fe ## Go and frontend tests

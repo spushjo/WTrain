@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/vue3-vite";
-import { expect, userEvent, within } from "storybook/test";
+import { expect, userEvent, waitFor, within } from "storybook/test";
 import { fixtureAnalytics } from "./fixture";
 import ProgressChart from "./ProgressChart.vue";
 
@@ -39,10 +39,13 @@ export const PullUp: Story = {
 export const Focused: Story = {
   play: async ({ canvasElement }) => {
     await userEvent.tab();
-    await expect(
-      light(canvasElement).getByText("Sep 28: 30 reps", { selector: "p" }),
-      "focus draws the dot's tooltip",
-    ).toBeVisible();
+    // The tooltip fades in, so it is visible a frame after focus.
+    await waitFor(() =>
+      expect(
+        light(canvasElement).getByText("Sep 28: 30 reps", { selector: "p" }),
+        "focus draws the dot's tooltip",
+      ).toBeVisible(),
+    );
   },
 };
 

@@ -25,3 +25,16 @@ export const WithSecondary: Story = {
     </ActionBar>`,
   }),
 };
+
+// Exercise progress: the pill floats above the tab bar under 925 px.
+export const AboveTabbar: Story = {
+  render: () => ({
+    components: { ActionBar, AppButton },
+    template: `<ActionBar above-tabbar>
+      <template #secondary>
+        <AppButton large>Show as table</AppButton>
+        <AppButton large aria-label="Edit Pull-up">Edit</AppButton>
+      </template>
+    </ActionBar>`,
+  }),
+};

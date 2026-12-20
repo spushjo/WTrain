@@ -82,3 +82,21 @@ export const Link: Story = {
     ).toHaveAttribute("href", "/exercises");
   },
 };
+export const Minimal: Story = { args: { variant: "minimal" } };
+export const Danger: Story = { args: { variant: "danger" } };
+export const Small: Story = { args: { variant: "secondary", small: true } };
+
+// Round, icon only: the caller names it (aria-label).
+export const IconOnly: Story = {
+  args: { variant: "secondary", icon: true },
+  render: (args) => ({
+    components: { AppButton },
+    setup: () => ({ args }),
+    template: `<AppButton v-bind="args" aria-label="Download">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M12 4v11" /><path d="M7.5 10.5 12 15l4.5-4.5" /></svg>
+    </AppButton>`,
+  }),
+  play: async ({ canvasElement }) => {
+    await expect(lightButton(canvasElement)).toHaveAccessibleName("Download");
+  },
+};

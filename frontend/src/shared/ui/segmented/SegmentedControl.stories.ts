@@ -55,3 +55,29 @@ export const TwoOptions: Story = {
     ],
   },
 };
+
+// The RIR row of the Log screen: a track of connected segments.
+export const Track: Story = { args: { track: true } };
+
+// A choice that is fixed once sets exist, with the reason beside it.
+export const DisabledWithHint: Story = {
+  args: {
+    legend: "How is it done?",
+    modelValue: "bilateral",
+    options: [
+      { value: "bilateral", label: "Both sides together" },
+      { value: "unilateral", label: "One side at a time" },
+    ],
+    disabled: true,
+    hint: "Can't change once you have logged sets.",
+  },
+  play: async ({ canvasElement }) => {
+    const frame = within(
+      canvasElement.querySelector<HTMLElement>('[data-theme="light"]') ??
+      canvasElement,
+    );
+    await expect(
+      frame.getByRole("radio", { name: "One side at a time" }),
+    ).toBeDisabled();
+  },
+};

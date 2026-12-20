@@ -18,3 +18,7 @@ export const Neutral: Story = { args: { variant: "neutral" } };
 export const PersonalRecord: Story = { args: { variant: "pr" } };
 export const Tentative: Story = { args: { variant: "tentative" } };
 export const Established: Story = { args: { variant: "established" } };
+export const Next: Story = { args: { variant: "next" } };
+export const WithIcon: Story = {
+  args: { variant: "pr", icon: "new-best" },
+};

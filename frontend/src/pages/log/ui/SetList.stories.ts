@@ -45,7 +45,7 @@ export const Logging: Story = {
     await expect(rows[0], "status is text, not colour alone").toHaveTextContent(
       "Set 18repsSaved",
     );
-    await expect(rows[1]).toHaveTextContent("Set 28repsWaiting to sync");
+    await expect(rows[1]).toHaveTextContent("Set 28reps Waiting to sync");
     await expect(rows[2]).toHaveAttribute("aria-current", "step");
     await userEvent.click(within(list).getByRole("button", { name: /^Set 1/ }));
     await expect(
@@ -67,7 +67,7 @@ export const NotSaved: Story = {
   play: async ({ canvasElement, args }) => {
     const list = light(canvasElement).getByRole("list", { name: "Sets" });
     const [refused] = within(list).getAllByRole("listitem");
-    await expect(refused).toHaveTextContent("Set 18repsNot savedRetry");
+    await expect(refused).toHaveTextContent("Set 18reps Not savedRetry");
     await userEvent.click(
       within(refused!).getByRole("button", { name: "Retry set 1" }),
     );

@@ -1,5 +1,5 @@
 <style>
-  /* Theme frames: each sets its own palette; transform contains position: fixed (the action bar). */
+  /* Theme frames: each sets its own palette; transform contains position: fixed (the action bar and tab bar). */
   .sb-themes {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr));
@@ -11,5 +11,8 @@
     background: var(--wt-bg);
     color: var(--wt-ink);
     transform: translateZ(0);
+
+    /* The shell's container: layout switches at 640, 925 and 1240 px of this frame (ADR-0023). */
+    container: shell / inline-size;
   }
 </style>
