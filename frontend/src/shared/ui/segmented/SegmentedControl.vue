@@ -87,7 +87,7 @@ const hintId = useId();
   @apply inline-flex items-center justify-center gap-6;
 
   height: var(--size-control-xl);
-  padding: 0 var(--space-16);
+  padding: 0 var(--spacing-16);
   border: 0;
 
   @apply rounded-pill bg-sunken text-ink text-button-m font-body cursor-pointer;

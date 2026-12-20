@@ -53,13 +53,13 @@ test("styles the shell with the design tokens and self-hosted fonts", async ({
     page.evaluate(
       () => getComputedStyle(document.documentElement).backgroundColor,
     );
-  // --wt-bg in 05-ux-and-design.md, "Colour": #f2f3f5 light, #0d0f11 dark.
+  // --wt-bg in 05-ux-and-design.md, "Colour": #f2f2f2 light, #161617 dark.
   expect(await pageBackground(), "light page background is not --wt-bg").toBe(
-    "rgb(242, 243, 245)",
+    "rgb(242, 242, 242)",
   );
   await page.evaluate(() => (document.documentElement.dataset.theme = "dark"));
   expect(await pageBackground(), "dark page background is not --wt-bg").toBe(
-    "rgb(13, 15, 17)",
+    "rgb(22, 22, 23)",
   );
   const loadedFonts = await page.evaluate(async () => {
     await document.fonts.ready;

@@ -55,7 +55,7 @@ withDefaults(
   @apply relative inline-flex items-center justify-center gap-8;
 
   height: var(--size-control-l);
-  padding: 0 var(--space-20);
+  padding: 0 var(--spacing-20);
   border: 0;
 
   @apply rounded-pill text-button-l font-body whitespace-nowrap cursor-pointer no-underline;
@@ -132,7 +132,7 @@ withDefaults(
 
 .button--large {
   height: var(--size-control-xl);
-  padding: 0 var(--space-24);
+  padding: 0 var(--spacing-24);
 }
 
 .button--large::after {
@@ -141,7 +141,7 @@ withDefaults(
 
 .button--small {
   height: var(--size-control-s);
-  padding: 0 var(--space-12);
+  padding: 0 var(--spacing-12);
 
   @apply text-button-s font-body;
 }

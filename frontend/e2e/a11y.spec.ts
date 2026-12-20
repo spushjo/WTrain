@@ -16,11 +16,11 @@ const signedInRoutes = [
   "./settings/data",
   "./no/such/page",
 ];
-test("every route in both themes at 390 and 1280", async ({
+test("every route in both themes and all presets at 390 and 1280", async ({
   page,
   request,
 }) => {
-  test.setTimeout(120_000);
+  test.setTimeout(300_000);
   const generated = wtrain().owner;
   await sweep(page, "./login");
 

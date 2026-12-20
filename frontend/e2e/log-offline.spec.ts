@@ -31,7 +31,8 @@ test("logs two sets offline and syncs them once", async ({
   const workoutId = /workouts\/([^/]+)\/log/.exec(page.url())![1];
   const sets = page.getByRole("list", { name: "Sets" });
   // The banner's words, not their copy in the polite live region.
-  const banner = page.getByRole("main");
+  // The banner sits between the header and the columns, outside main (05, "Log session").
+  const banner = page.locator(".connection-banner");
   const [first, second] = nextSession.per_set;
 
   await context.setOffline(true);
@@ -138,7 +139,8 @@ test.describe("after a reload", () => {
     ).toBeVisible();
     const workoutId = /workouts\/([^/]+)\/log/.exec(page.url())![1];
     const sets = page.getByRole("list", { name: "Sets" });
-    const banner = page.getByRole("main");
+    // The banner sits between the header and the columns, outside main (05, "Log session").
+    const banner = page.locator(".connection-banner");
     // The plan depends on the days since the fixture, so take the reps from the buttons.
     const logSet = async (n: number) => {
       const button = page.getByRole("button", {
@@ -209,6 +211,8 @@ test.describe("after a reload", () => {
       "Atkinson Hyperlegible Next 400",
       "Atkinson Hyperlegible Next 700",
       "Barlow Condensed 600",
+      "Roboto 400",
+      "Roboto 500",
     ]);
     await checkA11y(page);
 

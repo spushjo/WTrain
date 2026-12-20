@@ -63,7 +63,7 @@ const open = defineModel<boolean>("open", { required: true });
 
   @apply flex items-center justify-center;
 
-  padding: var(--layout-overlay-top) var(--space-16) var(--space-16);
+  padding: var(--layout-overlay-top) var(--spacing-16) var(--spacing-16);
 
   @apply overflow-y-auto;
 }
@@ -83,7 +83,7 @@ const open = defineModel<boolean>("open", { required: true });
   @apply relative flex flex-col;
 
   width: min(100%, var(--layout-modal));
-  padding: 0 var(--space-20) var(--space-20);
+  padding: 0 var(--spacing-20) var(--spacing-20);
 
   @apply rounded-island bg-surface text-ink;
 

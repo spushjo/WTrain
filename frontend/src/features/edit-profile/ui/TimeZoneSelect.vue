@@ -97,7 +97,7 @@ const zones = computed(() => timeZones(model.value));
   @apply w-full;
 
   height: var(--size-control-xl);
-  padding: 0 var(--size-control-xl) 0 var(--space-20);
+  padding: 0 var(--size-control-xl) 0 var(--spacing-20);
   border: var(--border-1) solid var(--wt-control);
 
   @apply rounded-pill bg-field text-ink text-body font-body appearance-none;
@@ -141,7 +141,7 @@ const zones = computed(() => timeZones(model.value));
   @apply flex items-center justify-between gap-8;
 
   min-height: var(--size-target-min);
-  padding: 0 var(--space-12);
+  padding: 0 var(--spacing-12);
 
   @apply rounded-pill text-body-small font-body text-ink cursor-pointer;
 }

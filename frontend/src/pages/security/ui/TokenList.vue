@@ -61,7 +61,7 @@ const id = useId();
 .token-list__item {
   @apply flex items-center justify-between gap-12;
 
-  padding: var(--space-12) 0;
+  padding: var(--spacing-12) 0;
   border-bottom: var(--border-1) solid var(--wt-line);
 }
 
@@ -98,7 +98,7 @@ const id = useId();
 }
 
 .token-list__empty {
-  padding: var(--space-12) 0;
+  padding: var(--spacing-12) 0;
 
   @apply text-body-small font-body text-muted;
 }

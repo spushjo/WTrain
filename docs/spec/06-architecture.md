@@ -155,9 +155,9 @@ The frontend follows Feature-Sliced Design (ADR-0019). This table is the slice m
 | `pages/data` | `ui/DataPage.vue` | F-026 (F-050 backup download) | router |
 | `pages/not-found` | `ui/NotFoundPage.vue` | F-011 | router |
 | `widgets/app-shell` | `ui/AppShell.vue`, `NavBar`, `ConnectionBanner`; `model/sections.ts` (which destination each route belongs to) | F-011 (F-031 banner states) | `app` |
-| `features/edit-profile` | `ui/ProfileFields.vue` (time zone, units), `TimeZoneSelect`; `lib/zones.ts` (the zone list) | F-009 | setup, settings |
+| `features/edit-profile` | `ui/ProfileFields.vue` (time zone, units), `TimeZoneSelect`, `AppearancePicker` (theme radios and accent tiles, presentation only); `lib/zones.ts` (the zone list) | F-009 | setup, settings |
 | `features/change-password` | `ui/ChangePasswordForm.vue`, `api/changePassword.ts` | F-009 | setup, settings |
-| `features/switch-theme` | `model/theme.ts` (`applyTheme` and the `wtrain.theme` copy), `model/useTheme.ts`, `ui/ThemeSwitch.vue` | F-011 | `widgets/app-shell`, settings |
+| `features/switch-theme` | `model/theme.ts` (`applyTheme` and the `wtrain.theme` copy), `model/useTheme.ts`, `model/accent.ts` (`applyAccent` and the `wtrain.accent` copy), `model/useAccent.ts` | F-011 | `widgets/app-shell`, settings |
 | `features/pick-exercise` | `ui/ExercisePicker.vue` (dialog sorted by days since), `model/order.ts` (`byDaysSince`, the picker's order) | F-015 | today, log |
 | `features/start-workout` | `model/useStartWorkout.ts` (creates the workout and its first exercise through the outbox, then opens `log`) (F-015), `ui/StartWorkoutButton.vue` (the first feature with a second page that starts a workout, I15-7) | F-015 | today, exercise-progress |
 | `entities/owner` | `api/` `meQuery` (with the `wtrain.me` copy and `forgetMe`), profile query and mutation | F-008 (F-009 profile, F-032 the `wtrain.me` copy) | `app`, pages, features |

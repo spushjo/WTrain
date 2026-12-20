@@ -35,7 +35,7 @@ defineProps<{ aboveTabbar?: boolean }>();
 
     @apply p-8;
 
-    border-radius: calc(var(--size-control-xl) / 2 + var(--space-8));
+    border-radius: calc(var(--size-control-xl) / 2 + var(--spacing-8));
     background: var(--wt-glass);
     backdrop-filter: var(--blur-glass);
 
@@ -43,7 +43,7 @@ defineProps<{ aboveTabbar?: boolean }>();
   }
 
   .action-bar--above-tabbar {
-    bottom: calc(var(--size-tabbar) + var(--space-16));
+    bottom: calc(var(--size-tabbar) + var(--spacing-16));
   }
 }
 </style>

@@ -1,7 +1,11 @@
 /* Element defaults. No classes here: each component styles its own block (ADR-0020, ADR-0023). */
 @layer base {
   html {
-    @apply antialiased;
+    @apply bg-bg antialiased;
+
+    /* A focused or scrolled-to element stays clear of the sticky header and the floating bars. */
+    scroll-padding-top: calc(var(--size-header) + var(--spacing-16));
+    scroll-padding-bottom: calc(var(--size-tabbar) + var(--spacing-24));
   }
 
   body {
@@ -131,7 +135,7 @@
   @keyframes wt-toast-in {
     from {
       opacity: 0;
-      transform: translateY(var(--space-8));
+      transform: translateY(var(--spacing-8));
     }
 
     to {

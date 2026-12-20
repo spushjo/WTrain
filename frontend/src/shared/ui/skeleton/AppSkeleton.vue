@@ -38,7 +38,7 @@ onUnmounted(() => clearTimeout(timer));
 }
 
 .skeleton--line {
-  height: var(--space-10);
+  height: var(--spacing-10);
 }
 
 .skeleton--block {

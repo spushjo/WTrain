@@ -95,7 +95,7 @@ const backupUrl = `${basePath()}api/v1/backup`;
 .data-page__item {
   @apply flex items-center justify-between gap-12;
 
-  padding: var(--space-12) 0;
+  padding: var(--spacing-12) 0;
   border-bottom: var(--border-1) solid var(--wt-line);
 }
 

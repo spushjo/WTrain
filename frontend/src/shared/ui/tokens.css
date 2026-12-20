@@ -263,7 +263,8 @@
   --shadow-floating: var(--wt-shadow-floating);
 }
 
-@theme {
+/* static: every variable is emitted, so a block stylesheet can read --spacing-* and --radius-* with var(), not only through utilities. */
+@theme static {
   --font-*: initial;
   --font-body: Roboto, system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-numeric: "Atkinson Hyperlegible Next", Roboto, sans-serif;

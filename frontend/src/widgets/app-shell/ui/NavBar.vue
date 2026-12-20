@@ -63,7 +63,7 @@ const items = computed<{ name: Section; label: string }[]>(() => [
   @apply flex items-center gap-12 rounded-pill text-body font-body text-ink no-underline;
 
   height: var(--size-nav-item);
-  padding: 0 var(--space-10) 0 var(--space-12);
+  padding: 0 var(--spacing-10) 0 var(--spacing-12);
 }
 
 .nav-bar__item:hover {
@@ -143,7 +143,7 @@ const items = computed<{ name: Section; label: string }[]>(() => [
 
     content: "";
     left: 0;
-    top: calc(100% + var(--space-4));
+    top: calc(100% + var(--spacing-4));
     width: var(--size-icon-tabbar);
     height: var(--border-3);
   }

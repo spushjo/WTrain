@@ -48,7 +48,7 @@ const model = defineModel<string>({ required: true });
 
   min-width: 0;
   height: var(--size-control-xl);
-  padding: 0 var(--space-20);
+  padding: 0 var(--spacing-20);
   border: var(--border-1) solid var(--wt-control);
 
   @apply rounded-pill bg-field text-ink text-body font-body;
@@ -87,7 +87,7 @@ const model = defineModel<string>({ required: true });
 }
 
 .text-input--trailing {
-  padding-right: calc(var(--space-20) + var(--size-control-s) * 2);
+  padding-right: calc(var(--spacing-20) + var(--size-control-s) * 2);
 }
 
 .text-input--multiline {

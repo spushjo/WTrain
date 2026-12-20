@@ -114,14 +114,14 @@ function submit() {
   @apply grid justify-items-center bg-bg;
 
   min-height: 100%;
-  padding: var(--layout-overlay-top) var(--space-16) var(--space-16);
+  padding: var(--layout-overlay-top) var(--spacing-16) var(--spacing-16);
 }
 
 .login__panel {
   @apply flex flex-col items-center gap-16 rounded-island bg-surface;
 
   width: min(100%, var(--layout-field-max));
-  padding: var(--space-24) var(--space-20) var(--space-20);
+  padding: var(--spacing-24) var(--spacing-20) var(--spacing-20);
   corner-shape: superellipse(1.3);
 }
 

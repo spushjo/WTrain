@@ -7,7 +7,8 @@ export default defineConfig({
   forbidOnly: true,
   reporter: "list",
   // Each spec file starts its own binary and sets baseURL (e2e/support/server.ts).
-  use: { trace: "retain-on-failure" },
+  // Reduced motion makes every transition instant (base.css), so axe never reads a half-faded dialog.
+  use: { trace: "retain-on-failure", reducedMotion: "reduce" },
   // The accessibility sweep is its own layer and CI job (07, "Accessibility sweep"); the
   // journeys of 07's table run on the project it names.
   projects: [

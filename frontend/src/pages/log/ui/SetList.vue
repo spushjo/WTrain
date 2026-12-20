@@ -168,7 +168,7 @@ function side(row: SetRow): string | null {
   @apply items-center gap-8 w-full;
 
   min-height: var(--size-target-workout);
-  padding: 0 var(--space-16);
+  padding: 0 var(--spacing-16);
   border: 0;
 
   @apply rounded-pill bg-transparent text-ink text-left text-body font-body;

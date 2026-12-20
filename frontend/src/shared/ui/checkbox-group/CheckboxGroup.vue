@@ -92,7 +92,7 @@ const errorId = useId();
   @apply flex items-center gap-12;
 
   min-height: var(--size-target-min);
-  padding: 0 var(--space-12);
+  padding: 0 var(--spacing-12);
 
   @apply rounded-pill text-body-small font-body text-ink cursor-pointer;
 }

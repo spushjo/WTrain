@@ -1,12 +1,14 @@
 <script setup lang="ts">
 import { RadioGroupItem, RadioGroupRoot } from "reka-ui";
-import { computed } from "vue";
+import { computed, useId } from "vue";
 import { useI18n } from "vue-i18n";
 
 // Presentation only: the page applies the choices (useTheme and useAccent live in features/switch-theme).
 const theme = defineModel<string>("theme", { required: true });
 const accent = defineModel<string>("accent", { required: true });
 const { t } = useI18n();
+// Radios of one name share a group across the whole document, so each picker has its own.
+const groupName = useId();
 
 const themes = computed(() => [
   { value: "system", label: t("theme.system") },
@@ -42,7 +44,7 @@ const shown = computed(() =>
             v-model="theme"
             class="appearance__input"
             type="radio"
-            name="theme"
+            :name="groupName"
             :value="option.value"
           />
           <span class="appearance__control" />
@@ -132,7 +134,7 @@ const shown = computed(() =>
 }
 
 .appearance__control {
-  @apply relative flex-none;
+  @apply pointer-events-none relative flex-none;
 
   width: var(--size-radio);
   height: var(--size-radio);
@@ -234,7 +236,7 @@ const shown = computed(() =>
 .appearance__header {
   @apply block;
 
-  height: calc(var(--space-12) * 3);
+  height: calc(var(--spacing-12) * 3);
 
   @apply bg-header;
 }
@@ -243,7 +245,7 @@ const shown = computed(() =>
   @apply absolute left-20;
 
   right: 0;
-  top: calc(var(--space-12) * 4);
+  top: calc(var(--spacing-12) * 4);
   bottom: 0;
 
   @apply flex flex-col gap-6 p-12 rounded-tl-sm bg-surface;
@@ -251,7 +253,7 @@ const shown = computed(() =>
 
 .appearance__line {
   width: 70%;
-  height: var(--space-8);
+  height: var(--spacing-8);
 
   @apply rounded-pill bg-sunken;
 }
@@ -262,13 +264,13 @@ const shown = computed(() =>
 
 .appearance__bar {
   width: 45%;
-  height: var(--space-12);
+  height: var(--spacing-12);
 
   @apply rounded-pill bg-accent;
 }
 
 .appearance__label {
-  padding: 0 var(--space-2);
+  padding: 0 var(--spacing-2);
 }
 
 @media (prefers-reduced-motion: reduce) {

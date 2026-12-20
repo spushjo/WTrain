@@ -83,7 +83,7 @@ onUnmounted(stopFollowing);
 
   z-index: var(--z-alerts);
   height: var(--size-control-l);
-  padding: 0 var(--space-20);
+  padding: 0 var(--spacing-20);
   transform: translateY(-200%);
 }
 
@@ -103,14 +103,14 @@ onUnmounted(stopFollowing);
   @apply mx-auto flex h-full items-center gap-12;
 
   max-width: var(--layout-frame);
-  padding: 0 var(--space-10);
+  padding: 0 var(--spacing-10);
 }
 
 .app-shell__wordmark {
   @apply inline-flex items-center text-wordmark font-wordmark text-ink;
 
   min-height: var(--size-target-min);
-  padding: 0 var(--space-10);
+  padding: 0 var(--spacing-10);
 }
 
 .app-shell__columns {
@@ -124,7 +124,7 @@ onUnmounted(stopFollowing);
 .app-shell__nav {
   @apply sticky self-start pl-10;
 
-  top: calc(var(--size-header) + var(--space-20));
+  top: calc(var(--size-header) + var(--spacing-20));
 }
 
 .app-shell__main {
@@ -170,7 +170,7 @@ onUnmounted(stopFollowing);
     grid-template-columns: minmax(0, var(--layout-main));
 
     /* Room for the floating tab bar, so the last row is never covered. */
-    padding-bottom: calc(var(--size-tabbar) + var(--space-24));
+    padding-bottom: calc(var(--size-tabbar) + var(--spacing-24));
   }
 
   .app-shell__columns:has(.app-shell__main--focused) {
@@ -195,7 +195,7 @@ onUnmounted(stopFollowing);
 
   /* Room for the floating action bar and the rest timer on the Log screen. */
   .app-shell__main--focused {
-    padding-bottom: calc(var(--size-control-xl) * 4 + var(--space-24));
+    padding-bottom: calc(var(--size-control-xl) * 4 + var(--spacing-24));
   }
 
   .app-shell__header-inner {

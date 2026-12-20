@@ -51,7 +51,7 @@ withDefaults(
   @apply inline-flex items-center gap-6;
 
   height: var(--size-control-s);
-  padding: 0 var(--space-10);
+  padding: 0 var(--spacing-10);
 
   @apply rounded-pill bg-sunken text-ink text-button-s font-body whitespace-nowrap;
 }

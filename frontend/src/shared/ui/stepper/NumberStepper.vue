@@ -177,7 +177,7 @@ function onKey(event: KeyboardEvent): void {
 .stepper__value {
   @apply flex flex-col items-center justify-center;
 
-  padding: 0 var(--space-12);
+  padding: 0 var(--spacing-12);
 
   @apply rounded-island text-num-hero font-numeric text-ink tabular-nums;
 }

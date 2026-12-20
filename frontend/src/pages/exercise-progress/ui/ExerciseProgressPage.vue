@@ -376,7 +376,7 @@ async function toggleTable() {
 /* The action pill floats above the tab bar under 925 px; keep the last island clear of it. */
 @container shell (width < 925px) {
   .exercise-progress-page {
-    padding-bottom: calc(var(--size-control-xl) + var(--space-24));
+    padding-bottom: calc(var(--size-control-xl) + var(--spacing-24));
   }
 }
 </style>

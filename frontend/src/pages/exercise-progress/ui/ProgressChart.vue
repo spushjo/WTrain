@@ -335,8 +335,8 @@ const hide = () => (active.value = null);
 }
 
 .chart__swatch--pr {
-  width: var(--space-12);
-  height: var(--space-12);
+  width: var(--spacing-12);
+  height: var(--spacing-12);
   border: var(--border-2) solid var(--wt-accent);
 
   @apply rounded-full bg-surface;
@@ -344,7 +344,7 @@ const hide = () => (active.value = null);
 
 .chart__swatch--gap {
   width: var(--size-icon-sm);
-  height: var(--space-12);
+  height: var(--spacing-12);
 
   @apply rounded-xs bg-line;
 }
@@ -388,18 +388,18 @@ const hide = () => (active.value = null);
 
   left: var(--x);
   top: var(--y);
-  translate: -50% calc(-100% - var(--space-8));
+  translate: -50% calc(-100% - var(--spacing-8));
   pointer-events: none;
   animation: wt-popover-in var(--duration-popover) var(--easing-emphasized-out);
 }
 
 .chart__tooltip--start {
-  translate: calc(-1 * var(--space-12)) calc(-100% - var(--space-8));
+  translate: calc(-1 * var(--spacing-12)) calc(-100% - var(--spacing-8));
   transform-origin: left bottom;
 }
 
 .chart__tooltip--end {
-  translate: calc(-100% + var(--space-12)) calc(-100% - var(--space-8));
+  translate: calc(-100% + var(--spacing-12)) calc(-100% - var(--spacing-8));
   transform-origin: right bottom;
 }
 

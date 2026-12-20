@@ -109,7 +109,7 @@ defineExpose({
   @apply flex items-center;
 
   height: var(--size-navbar);
-  padding: 0 var(--space-20);
+  padding: 0 var(--spacing-20);
 
   @apply bg-bg text-heading font-body text-ink;
 }
@@ -185,7 +185,7 @@ defineExpose({
   }
 
   .workout-list__heading {
-    padding: 0 var(--space-16);
+    padding: 0 var(--spacing-16);
   }
 }
 </style>

@@ -42,11 +42,12 @@ test("the navigation is a bottom bar on a phone and a side bar on a desktop", as
     "aria-current",
     "page",
   );
-  expect(await nav.boundingBox(), "a bar along the bottom edge").toEqual({
-    x: 0,
-    y: 844 - 64 - 1,
-    width: 390,
-    height: 64 + 1,
+  // A floating pill: 16 px in from each side, 8 px above the bottom edge, 50 px tall (--size-tabbar).
+  expect(await nav.boundingBox(), "a pill floating at the bottom edge").toEqual({
+    x: 16,
+    y: 844 - 8 - 50,
+    width: 390 - 32,
+    height: 50,
   });
 
   await page.goto("./settings/security");
@@ -57,11 +58,10 @@ test("the navigation is a bottom bar on a phone and a side bar on a desktop", as
   await expect(nav.locator('[aria-current="page"]')).toHaveCount(1);
 
   await page.setViewportSize({ width: 1280, height: 800 });
-  expect(await nav.boundingBox(), "a 240 px bar along the left edge").toEqual({
-    x: 0,
-    y: 0,
-    width: 240,
-    height: 800,
+  // From 925 px the destinations are a list in the shell's 220 px first column, inset 10 px.
+  expect(await nav.boundingBox(), "a list along the left edge").toMatchObject({
+    x: 10,
+    width: 210,
   });
   await checkA11y(page);
 });

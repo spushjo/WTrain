@@ -80,14 +80,14 @@ defineProps<{ columns: DataTableColumn[]; rows: DataTableRow[] }>();
 }
 
 .data-table__head {
-  padding: var(--space-8) var(--space-12) var(--space-8) 0;
+  padding: var(--spacing-8) var(--spacing-12) var(--spacing-8) 0;
   border-bottom: var(--border-1) solid var(--wt-line);
 
   @apply text-left text-meta font-body text-muted;
 }
 
 .data-table__cell {
-  padding: var(--space-10) var(--space-12) var(--space-10) 0;
+  padding: var(--spacing-10) var(--spacing-12) var(--spacing-10) 0;
   border-bottom: var(--border-1) solid var(--wt-line);
   font-weight: inherit;
 

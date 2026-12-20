@@ -12,8 +12,8 @@ export async function checkA11y(page: Page): Promise<void> {
   ).toEqual([]);
 }
 
-// One screen at both mockup widths in both themes; the owner's theme is `system`, so the
-// emulated OS preference picks the palette (05, "Accessibility").
+// One screen at both mockup widths in both themes and all three accent presets; the owner's theme
+// is `system`, so the emulated OS preference picks the palette (05, "Accessibility").
 export async function sweep(page: Page, path: string): Promise<void> {
   for (const width of [390, 1280]) {
     for (const theme of ["light", "dark"] as const) {
@@ -26,7 +26,13 @@ export async function sweep(page: Page, path: string): Promise<void> {
         page.locator("html"),
         `${path} at ${width} px follows the ${theme} OS preference`,
       ).toHaveAttribute("data-theme", theme);
-      await checkA11y(page);
+      for (const accent of ["classic", "contrast", "ember"]) {
+        // The preset is set on the page, as the Settings choice does (ADR-0023).
+        await page.evaluate((a) => {
+          document.documentElement.dataset.accent = a;
+        }, accent);
+        await checkA11y(page);
+      }
     }
   }
 }

@@ -123,7 +123,7 @@ function value(set: WorkoutSetRow): string {
   @apply inline-flex items-center gap-6;
 
   height: var(--size-chip-reaction);
-  padding: 0 var(--space-10);
+  padding: 0 var(--spacing-10);
 
   @apply rounded-pill bg-sunken;
 }

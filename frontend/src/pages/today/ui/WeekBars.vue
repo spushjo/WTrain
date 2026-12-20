@@ -167,7 +167,7 @@ const rows = computed(() =>
   @apply fill-surface stroke-accent;
 
   stroke-width: var(--border-2);
-  stroke-dasharray: var(--space-4) var(--space-2);
+  stroke-dasharray: var(--spacing-4) var(--spacing-2);
 }
 
 .week-bars__value {

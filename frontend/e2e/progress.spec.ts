@@ -66,13 +66,13 @@ test("Pull-up shows 13 points, PRs and the trend sentence", async ({
 
   const main = page.getByRole("main");
   for (const [label, text] of [
-    ["Best session", `${pullUp.current_pr.value}repsDec 4`],
+    ["Best session", `${pullUp.current_pr.value}reps Dec 4`],
     [
       "Last session",
-      `${pullUp.last.value}reps+${pullUp.last_vs_previous.delta} vs previous`,
+      `${pullUp.last.value}reps +${pullUp.last_vs_previous.delta} vs previous`,
     ],
-    ["Days since", `${pullUp.days_since_last}Dec 4`],
-    ["Typical change", "+1.2a weekEstablished"],
+    ["Days since", `${pullUp.days_since_last} Dec 4`],
+    ["Typical change", "+1.2a week Established"],
   ])
     await expect(
       main.getByText(label, { exact: true }).locator(".."),
@@ -114,7 +114,8 @@ test("Pull-up shows 13 points, PRs and the trend sentence", async ({
   ).toBeVisible();
   await checkA11y(page);
 
-  await panel.getByRole("button", { name: "Show as table" }).click();
+  // "Show as table" is in the action pill, outside the panel (05, "Exercise progress").
+  await page.getByRole("button", { name: "Show as table" }).click();
   await expect(page.getByRole("table", { name: "Sessions" })).toBeFocused();
   await expect(chart, "the chart is hidden").toHaveCount(0);
   await expect(
