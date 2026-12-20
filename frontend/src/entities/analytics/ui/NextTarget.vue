@@ -48,8 +48,8 @@ const reason = computed(() => {
       :label="label ?? t('today.target_label')"
       :value="target.value"
       :unit="target.unit"
-      :delta="reason"
     />
+    <p class="next-target__reason">{{ reason }}</p>
     <TargetSets :targets="next.per_set" :measure="measure" />
   </div>
 </template>
@@ -58,6 +58,10 @@ const reason = computed(() => {
 @reference "@/shared/ui/tailwind.css";
 
 .next-target {
-  @apply flex flex-col gap-3;
+  @apply flex flex-col gap-12;
+}
+
+.next-target__reason {
+  @apply text-body font-body text-ink;
 }
 </style>

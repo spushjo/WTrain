@@ -3,7 +3,7 @@ import { onUnmounted, ref } from "vue";
 import { useI18n } from "vue-i18n";
 import VisuallyHidden from "../visually-hidden/VisuallyHidden.vue";
 
-withDefaults(defineProps<{ variant?: "line" | "block" }>(), {
+withDefaults(defineProps<{ variant?: "line" | "block" | "circle" }>(), {
   variant: "block",
 });
 const { t } = useI18n();
@@ -21,6 +21,7 @@ onUnmounted(() => clearTimeout(timer));
     :class="{
       'skeleton--line': variant === 'line',
       'skeleton--block': variant === 'block',
+      'skeleton--circle': variant === 'circle',
     }"
   >
     <VisuallyHidden>{{ t("common.loading") }}</VisuallyHidden>
@@ -31,14 +32,31 @@ onUnmounted(() => clearTimeout(timer));
 @reference "@/shared/ui/tailwind.css";
 
 .skeleton {
-  @apply w-full rounded-md bg-sunken;
+  @apply w-full rounded-pill bg-line;
+
+  animation: wt-pulse var(--duration-pulse) var(--easing-linear) infinite alternate;
 }
 
 .skeleton--line {
-  @apply h-4;
+  height: var(--space-10);
 }
 
 .skeleton--block {
-  @apply h-24;
+  height: var(--size-skeleton-block);
+
+  @apply rounded-md;
+}
+
+.skeleton--circle {
+  width: var(--size-avatar);
+  height: var(--size-avatar);
+
+  @apply rounded-full;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton {
+    animation: none;
+  }
 }
 </style>

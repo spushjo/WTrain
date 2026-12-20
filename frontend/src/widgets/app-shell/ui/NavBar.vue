@@ -1,120 +1,166 @@
 <script setup lang="ts">
 import { computed } from "vue";
 import { useI18n } from "vue-i18n";
+import { icons } from "@/shared/lib";
 import type { Section } from "../model/sections";
 
 defineProps<{ active?: Section }>();
 const { t } = useI18n();
 
-// Icon paths from the mockups' nav-bar (docs/mockups/dashboard.html).
-const items = computed<{ name: Section; label: string; paths: string[] }[]>(
-  () => [
-    {
-      name: "today",
-      label: t("nav.today"),
-      paths: [
-        "M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z",
-      ],
-    },
-    {
-      name: "history",
-      label: t("nav.history"),
-      paths: ["M12 7v5l3 2", "M3.5 12a8.5 8.5 0 1 0 2.5-6", "M3 4v4h4"],
-    },
-    {
-      name: "exercises",
-      label: t("nav.exercises"),
-      paths: ["M6 8v8M3.5 10v4M18 8v8M20.5 10v4M6 12h12"],
-    },
-    {
-      name: "settings",
-      label: t("nav.settings"),
-      paths: [
-        "M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z",
-        "M12 2.5v3M12 18.5v3M4.2 6.2l2.1 2.1M17.7 15.7l2.1 2.1M2.5 12h3M18.5 12h3M4.2 17.8l2.1-2.1M17.7 8.3l2.1-2.1",
-      ],
-    },
-  ],
-);
+const items = computed<{ name: Section; label: string }[]>(() => [
+  { name: "today", label: t("nav.today") },
+  { name: "history", label: t("nav.history") },
+  { name: "exercises", label: t("nav.exercises") },
+  { name: "settings", label: t("nav.settings") },
+]);
 </script>
 
 <template>
   <nav class="nav-bar" :aria-label="t('nav.label')">
-    <span class="nav-bar__brand">{{ t("app.name") }}</span>
-    <RouterLink
-      v-for="item in items"
-      :key="item.name"
-      v-slot="{ href, navigate }"
-      :to="{ name: item.name }"
-      custom
-    >
-      <a
-        :href="href"
-        class="nav-bar__item"
-        :class="{ 'nav-bar__item--active': item.name === active }"
-        :aria-current="item.name === active ? 'page' : undefined"
-        @click="navigate"
-      >
-        <svg
-          class="nav-bar__icon"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.8"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          aria-hidden="true"
-        >
-          <path v-for="d in item.paths" :key="d" :d="d" />
-        </svg>
-        <span>{{ item.label }}</span>
-      </a>
-    </RouterLink>
+    <ul class="nav-bar__list">
+      <li v-for="item in items" :key="item.name">
+        <RouterLink v-slot="{ href, navigate }" :to="{ name: item.name }" custom>
+          <a
+            :href="href"
+            class="nav-bar__item"
+            :class="{ 'nav-bar__item--active': item.name === active }"
+            :aria-current="item.name === active ? 'page' : undefined"
+            @click="navigate"
+          >
+            <span class="nav-bar__icon">
+              <svg
+                viewBox="0 0 24 24"
+                width="24"
+                height="24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path v-for="d in icons[item.name]" :key="d" :d="d" />
+              </svg>
+            </span>
+            <span class="nav-bar__label">{{ item.label }}</span>
+          </a>
+        </RouterLink>
+      </li>
+    </ul>
   </nav>
 </template>
 
 <style scoped>
 @reference "@/shared/ui/tailwind.css";
 
-.nav-bar {
-  @apply fixed inset-x-0 bottom-0 z-20 grid grid-cols-4 border-t border-line bg-surface;
-}
+.nav-bar__list {
+  @apply flex flex-col gap-4;
 
-.nav-bar__brand {
-  @apply hidden;
+  width: var(--size-nav-list);
 }
 
 .nav-bar__item {
-  @apply flex min-h-16 flex-col items-center justify-center gap-1 text-xs font-semibold text-muted no-underline;
+  @apply flex items-center gap-12 rounded-pill text-body font-body text-ink no-underline;
+
+  height: var(--size-nav-item);
+  padding: 0 var(--space-10) 0 var(--space-12);
 }
 
-.nav-bar__item--active {
-  @apply text-ink;
+.nav-bar__item:hover {
+  @apply bg-surface;
+
+  opacity: 1;
+}
+
+.nav-bar__item:active {
+  @apply bg-sunken-hover;
 }
 
 .nav-bar__icon {
-  @apply size-6;
+  @apply flex text-muted;
+}
+
+.nav-bar__item--active {
+  @apply bg-surface;
 }
 
 .nav-bar__item--active .nav-bar__icon {
   @apply text-accent;
 }
 
-@media (width >= 64rem) {
+.nav-bar__label {
+  min-width: 0;
+}
+
+/* Under 925 px: a floating glass tab bar, icons only; the labels stay as accessible names. */
+@container shell (width < 925px) {
   .nav-bar {
-    @apply sticky top-0 flex h-dvh w-60 shrink-0 flex-col gap-1 border-t-0 border-r px-4 py-6;
+    @apply fixed right-16 bottom-8 left-16;
+
+    z-index: var(--z-tabbar);
   }
 
-  .nav-bar__brand {
-    @apply mb-6 block px-3 font-display text-2xl font-semibold text-ink;
+  .nav-bar__list {
+    @apply grid auto-cols-fr grid-flow-col rounded-pill inset-ring-1 inset-ring-glass-border shadow-floating;
+
+    width: auto;
+    height: var(--size-tabbar);
+    gap: 0;
+    background: var(--wt-glass);
+    backdrop-filter: var(--blur-glass);
   }
 
   .nav-bar__item {
-    @apply min-h-12 flex-row justify-start gap-3 rounded-md px-3 text-base;
+    @apply justify-center bg-transparent;
+
+    height: var(--size-tabbar);
+    padding: 0;
   }
 
-  .nav-bar__item--active {
-    @apply bg-sunken;
+  .nav-bar__item:hover,
+  .nav-bar__item:active {
+    @apply bg-transparent;
+  }
+
+  .nav-bar__list:active {
+    animation: wt-bar-bounce var(--duration-playful) var(--easing-overshoot);
+  }
+
+  .nav-bar__item:active .nav-bar__icon {
+    animation: wt-icon-pop var(--duration-playful) var(--easing-overshoot);
+  }
+
+  .nav-bar__icon {
+    @apply relative text-tabbar-icon;
+  }
+
+  .nav-bar__item--active .nav-bar__icon {
+    @apply text-accent;
+  }
+
+  .nav-bar__item--active .nav-bar__icon::after {
+    @apply absolute rounded-pill bg-accent;
+
+    content: "";
+    left: 0;
+    top: calc(100% + var(--space-4));
+    width: var(--size-icon-tabbar);
+    height: var(--border-3);
+  }
+
+  .nav-bar__label {
+    @apply absolute overflow-hidden whitespace-nowrap;
+
+    width: var(--border-1);
+    height: var(--border-1);
+    clip-path: inset(50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-bar__list:active,
+  .nav-bar__item:active .nav-bar__icon {
+    animation: none;
   }
 }
 </style>

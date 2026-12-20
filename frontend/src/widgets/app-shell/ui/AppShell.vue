@@ -1,10 +1,10 @@
 <script setup lang="ts">
-import { computed, nextTick, onUnmounted, useTemplateRef } from "vue";
+import { computed, nextTick, onUnmounted, provide, useTemplateRef } from "vue";
 import { useI18n } from "vue-i18n";
 import { START_LOCATION, useRoute, useRouter } from "vue-router";
-import { useTheme } from "@/features/switch-theme";
+import { useAccent, useTheme } from "@/features/switch-theme";
 import { useOutbox } from "@/shared/api";
-import { useAnnouncer } from "@/shared/lib";
+import { shellRailKey, shellRailTarget, useAnnouncer } from "@/shared/lib";
 import { VisuallyHidden } from "@/shared/ui";
 import { sectionOf } from "../model/sections";
 import ConnectionBanner from "./ConnectionBanner.vue";
@@ -18,6 +18,10 @@ const { message, announce } = useAnnouncer();
 const section = computed(() => sectionOf(route.name));
 const outbox = useOutbox();
 useTheme();
+useAccent();
+provide(shellRailKey, true);
+// Login and Setup are cards on the bare canvas: no header, no navigation (05, "Login").
+const bare = computed(() => route.name === "login" || route.name === "setup");
 
 // The first load leaves focus at the top, where "Skip to content" is (05, "Accessibility").
 const stopFollowing = router.afterEach(async (_to, from, failure) => {
@@ -38,17 +42,29 @@ onUnmounted(stopFollowing);
 <template>
   <div class="app-shell">
     <a class="app-shell__skip" href="#main">{{ t("nav.skip") }}</a>
-    <NavBar v-if="!route.meta.focused" :active="section" />
-    <main
-      id="main"
-      ref="main"
-      class="app-shell__main"
-      :class="{ 'app-shell__main--focused': route.meta.focused }"
-    >
-      <!-- Signed-in screens only: login says offline itself (05, "Log session"). -->
-      <ConnectionBanner v-if="route.name !== 'login'" :status="outbox.status" />
-      <RouterView />
-    </main>
+    <header v-if="!bare" class="app-shell__header">
+      <div class="app-shell__header-inner">
+        <RouterLink class="app-shell__wordmark" :to="{ name: 'today' }">
+          {{ t("app.name") }}
+        </RouterLink>
+      </div>
+    </header>
+    <!-- Signed-in screens only: login says offline itself (05, "Log session"). -->
+    <ConnectionBanner v-if="route.name !== 'login'" :status="outbox.status" />
+    <div class="app-shell__columns">
+      <div v-if="!route.meta.focused" class="app-shell__nav">
+        <NavBar :active="section" />
+      </div>
+      <main
+        id="main"
+        ref="main"
+        class="app-shell__main"
+        :class="{ 'app-shell__main--focused': route.meta.focused }"
+      >
+        <RouterView />
+      </main>
+      <aside :id="shellRailTarget" class="app-shell__column--narrow" />
+    </div>
     <VisuallyHidden aria-live="polite">{{ message }}</VisuallyHidden>
   </div>
 </template>
@@ -57,32 +73,139 @@ onUnmounted(stopFollowing);
 @reference "@/shared/ui/tailwind.css";
 
 .app-shell {
-  @apply flex min-h-dvh flex-col;
+  container: shell / inline-size;
+
+  @apply min-h-dvh bg-bg;
 }
 
 .app-shell__skip {
-  @apply sr-only;
+  @apply absolute top-8 left-16 inline-flex items-center rounded-pill bg-raised text-button-l font-body text-ink shadow-floating;
+
+  z-index: var(--z-alerts);
+  height: var(--size-control-l);
+  padding: 0 var(--space-20);
+  transform: translateY(-200%);
 }
 
-.app-shell__skip:focus {
-  @apply not-sr-only absolute top-2 left-2 z-30 rounded-md bg-surface p-3 font-bold text-accent;
+.app-shell__skip:focus-visible {
+  transform: none;
+}
+
+.app-shell__header {
+  @apply sticky bg-header;
+
+  top: 0;
+  z-index: var(--z-header);
+  height: var(--size-header);
+}
+
+.app-shell__header-inner {
+  @apply mx-auto flex h-full items-center gap-12;
+
+  max-width: var(--layout-frame);
+  padding: 0 var(--space-10);
+}
+
+.app-shell__wordmark {
+  @apply inline-flex items-center text-wordmark font-wordmark text-ink;
+
+  min-height: var(--size-target-min);
+  padding: 0 var(--space-10);
+}
+
+.app-shell__columns {
+  @apply mx-auto grid pt-20;
+
+  grid-template-columns: var(--layout-nav) var(--layout-main) var(--layout-rail);
+  column-gap: var(--layout-gutter);
+  max-width: var(--layout-frame);
+}
+
+.app-shell__nav {
+  @apply sticky self-start pl-10;
+
+  top: calc(var(--size-header) + var(--space-20));
 }
 
 .app-shell__main {
-  @apply mx-auto flex w-full max-w-6xl flex-1 flex-col gap-6 px-4 pt-4 pb-28;
+  @apply flex flex-col gap-8 pb-24;
+
+  min-width: 0;
 }
 
 .app-shell__main--focused {
-  @apply max-w-xl;
+  @apply mx-auto w-full;
+
+  grid-column: 1 / -1;
+  max-width: var(--layout-main);
 }
 
-@media (width >= 64rem) {
-  .app-shell {
-    @apply flex-row;
+.app-shell__column--narrow {
+  @apply flex flex-col gap-16;
+
+  width: var(--layout-widget);
+}
+
+.app-shell__column--narrow:empty {
+  @apply hidden;
+}
+
+@container shell (width < 1240px) {
+  .app-shell__columns {
+    @apply justify-center;
+
+    grid-template-columns: var(--layout-nav) var(--layout-main);
+    column-gap: var(--layout-gutter-compact);
+  }
+
+  .app-shell__column--narrow {
+    @apply w-auto;
+
+    grid-column: 2;
+  }
+}
+
+@container shell (width < 925px) {
+  .app-shell__columns {
+    grid-template-columns: minmax(0, var(--layout-main));
+
+    /* Room for the floating tab bar, so the last row is never covered. */
+    padding-bottom: calc(var(--size-tabbar) + var(--space-24));
+  }
+
+  .app-shell__columns:has(.app-shell__main--focused) {
+    padding-bottom: 0;
+  }
+
+  .app-shell__column--narrow {
+    @apply gap-8;
+
+    grid-column: 1;
+  }
+
+  .app-shell__nav {
+    @apply static;
+
+    padding: 0;
   }
 
   .app-shell__main {
-    @apply px-10 pt-8 pb-10;
+    @apply pb-8;
+  }
+
+  /* Room for the floating action bar and the rest timer on the Log screen. */
+  .app-shell__main--focused {
+    padding-bottom: calc(var(--size-control-xl) * 4 + var(--space-24));
+  }
+
+  .app-shell__header-inner {
+    @apply justify-center;
+  }
+}
+
+@container shell (width < 640px) {
+  .app-shell__columns {
+    padding-top: 0;
   }
 }
 </style>

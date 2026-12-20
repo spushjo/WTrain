@@ -28,7 +28,7 @@ func PatchProfile(profiles *profilesvc.Service) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		body := Body[apitypes.ProfilePatch](c)
 		p, err := profiles.Patch(c.Request.Context(), middleware.PrincipalOf(c).UserID, profilesvc.Patch{
-			TimeZone: body.TimeZone, UnitSystem: body.UnitSystem, Locale: body.Locale, Theme: body.Theme,
+			TimeZone: body.TimeZone, UnitSystem: body.UnitSystem, Locale: body.Locale, Theme: body.Theme, Accent: body.Accent,
 			SetupCompleted: body.SetupCompleted != nil && *body.SetupCompleted,
 		})
 		if err != nil {
@@ -42,6 +42,6 @@ func PatchProfile(profiles *profilesvc.Service) gin.HandlerFunc {
 func profileBody(p profilesvc.Profile) apitypes.Profile {
 	return apitypes.Profile{
 		ID: p.ID, Username: p.Username, TimeZone: p.TimeZone, UnitSystem: p.UnitSystem,
-		Locale: p.Locale, Theme: p.Theme, SetupCompletedAt: instantOrNull(p.SetupCompletedAtMs),
+		Locale: p.Locale, Theme: p.Theme, Accent: p.Accent, SetupCompletedAt: instantOrNull(p.SetupCompletedAtMs),
 	}
 }

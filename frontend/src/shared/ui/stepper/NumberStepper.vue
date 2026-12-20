@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { useId } from "vue";
+import { icons } from "@/shared/lib";
 
 const props = withDefaults(
   defineProps<{
@@ -75,7 +76,19 @@ function onKey(event: KeyboardEvent): void {
         :aria-label="decrementLabel"
         @click="change(-step)"
       >
-        −
+        <svg
+          viewBox="0 0 24 24"
+          :width="compact ? 24 : 28"
+          :height="compact ? 24 : 28"
+          fill="none"
+          stroke="currentColor"
+          :stroke-width="compact ? 2 : 1.63"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path v-for="d in icons.minus" :key="d" :d="d" />
+        </svg>
       </button>
       <output
         class="stepper__value"
@@ -97,7 +110,19 @@ function onKey(event: KeyboardEvent): void {
         :aria-label="incrementLabel"
         @click="change(step)"
       >
-        +
+        <svg
+          viewBox="0 0 24 24"
+          :width="compact ? 24 : 28"
+          :height="compact ? 24 : 28"
+          fill="none"
+          stroke="currentColor"
+          :stroke-width="compact ? 2 : 1.63"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path v-for="d in icons.plus" :key="d" :d="d" />
+        </svg>
       </button>
     </div>
   </div>
@@ -107,38 +132,71 @@ function onKey(event: KeyboardEvent): void {
 @reference "@/shared/ui/tailwind.css";
 
 .stepper {
-  @apply flex flex-col gap-2;
+  @apply flex flex-col gap-8;
 }
 
 .stepper__label {
-  @apply flex items-baseline justify-between text-sm font-bold text-muted;
+  @apply flex items-baseline justify-between gap-8 text-label font-body text-ink;
 }
 
 .stepper__target {
-  @apply font-regular;
+  @apply text-body-small font-body text-muted;
 }
 
 .stepper__control {
-  @apply grid grid-cols-3 items-stretch overflow-hidden rounded-lg border border-control bg-surface;
+  @apply grid;
+
+  grid-template-columns: minmax(var(--size-control-xl), 1fr) auto minmax(var(--size-control-xl), 1fr);
+
+  @apply items-center gap-16;
 }
 
 .stepper__button {
-  @apply flex min-h-20 cursor-pointer items-center justify-center border-0 bg-sunken font-body text-3xl font-bold text-ink hover:bg-line active:bg-line;
+  @apply grid place-items-center;
+
+  height: var(--size-control-xl);
+  border: 0;
+
+  @apply rounded-pill bg-sunken text-ink cursor-pointer;
+}
+
+.stepper__button:hover {
+  @apply bg-sunken-hover;
+}
+
+.stepper__button:active {
+  @apply bg-sunken-pressed;
+}
+
+.stepper__button[disabled] {
+  opacity: var(--opacity-disabled);
+
+  @apply cursor-not-allowed;
 }
 
 .stepper__value {
-  @apply flex flex-col items-center justify-center text-hero font-bold text-ink tabular-nums;
+  @apply flex flex-col items-center justify-center;
+
+  padding: 0 var(--space-12);
+
+  @apply rounded-island text-num-hero font-numeric text-ink tabular-nums;
 }
 
 .stepper__unit {
-  @apply -mt-2 text-sm font-regular text-muted;
+  @apply text-meta font-body text-muted;
+}
+
+.stepper--compact .stepper__control {
+  grid-template-columns: var(--size-control-xl) minmax(0, 1fr) var(--size-control-xl);
+
+  @apply gap-8;
 }
 
 .stepper--compact .stepper__button {
-  @apply min-h-12 text-xl;
+  height: var(--size-control-xl);
 }
 
 .stepper--compact .stepper__value {
-  @apply text-2xl;
+  @apply text-num-stat font-numeric;
 }
 </style>

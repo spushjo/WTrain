@@ -1,4 +1,28 @@
-/* Self-hosted fonts (OFL) from the pinned @fontsource packages; latin subset only, as in the mockups. */
+/* Self-hosted fonts (OFL) from the pinned @fontsource packages; latin subset only, as in the mockups. Roboto sets text, Atkinson 700 numbers, Barlow Condensed the wordmark (ADR-0023). */
+@font-face {
+  font-family: "Roboto";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("@fontsource/roboto/files/roboto-latin-400-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Roboto";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("@fontsource/roboto/files/roboto-latin-500-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Roboto";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("@fontsource/roboto/files/roboto-latin-700-normal.woff2") format("woff2");
+}
+
 @font-face {
   font-family: "Atkinson Hyperlegible Next";
   font-style: normal;

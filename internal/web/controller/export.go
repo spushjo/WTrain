@@ -58,7 +58,7 @@ func fullExportBody(f exportsvc.Full) apitypes.FullExport {
 		Format: "wtrain.export.v1", ExportedAt: apitypes.Instant(f.ExportedAtMs),
 		Profile: apitypes.Profile{
 			ID: u.ID, Username: u.Username, TimeZone: u.TimeZone, UnitSystem: u.UnitSystem,
-			Locale: u.Locale, Theme: u.Theme, SetupCompletedAt: instantOrNull(u.SetupCompletedAtMs),
+			Locale: u.Locale, Theme: u.Theme, Accent: u.Accent, SetupCompletedAt: instantOrNull(u.SetupCompletedAtMs),
 		},
 		Exercises: make([]apitypes.ExportExercise, 0, len(f.Exercises)),
 		Workouts:  make([]apitypes.ExportWorkout, 0, len(f.Workouts)),

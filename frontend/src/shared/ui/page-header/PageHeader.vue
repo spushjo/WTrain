@@ -24,26 +24,32 @@ defineProps<{
 @reference "@/shared/ui/tailwind.css";
 
 .page-header {
-  @apply flex items-start justify-between gap-4;
+  @apply flex items-start justify-between gap-12 pt-4 px-20 pb-8;
 }
 
 .page-header__eyebrow {
-  @apply text-sm font-semibold text-muted;
+  @apply text-meta font-body text-muted;
 }
 
 .page-header__title {
-  @apply text-3xl text-ink;
+  @apply text-title font-body text-ink;
 }
 
 .page-header__meta {
-  @apply mt-1 text-sm text-muted;
+  @apply mt-2 text-meta font-body text-muted;
 }
 
 .page-header__actions {
-  @apply flex shrink-0 items-center gap-2;
+  @apply flex flex-none items-center gap-8;
 }
 
 .page-header--compact .page-header__title {
-  @apply text-2xl;
+  @apply text-heading font-body;
+}
+
+@container shell (width < 640px) {
+  .page-header {
+    @apply pt-16 px-16 pb-8;
+  }
 }
 </style>

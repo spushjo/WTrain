@@ -198,8 +198,8 @@ Each shape is a Go struct in `internal/web/apitypes` with `json` and `example` t
 | `Me` | `user` (`Profile`), `csrf_token`, `must_change_password` (bool: `password_changed_at` is null), `setup_completed` (bool) |
 | `ChangePasswordRequest` | `current_password`, `new_password` (12–128 chars, not equal to the current one) |
 | `AuthSession` | `id`, `created_at`, `last_seen_at`, `expires_at`, `user_agent`, `current` (bool) |
-| `Profile` | `id`, `username`, `time_zone`, `unit_system`, `locale`, `theme`, `setup_completed_at` |
-| `ProfilePatch` | optional `time_zone`, `unit_system`, `locale`, `theme`, `setup_completed` (only `true` is accepted; sets `setup_completed_at` once) |
+| `Profile` | `id`, `username`, `time_zone`, `unit_system`, `locale`, `theme`, `accent`, `setup_completed_at` |
+| `ProfilePatch` | optional `time_zone`, `unit_system`, `locale`, `theme`, `accent`, `setup_completed` (only `true` is accepted; sets `setup_completed_at` once) |
 | `ApiToken` | `id`, `name`, `token_prefix`, `scopes` (array), `expires_at`, `last_used_at`, `created_at`, `revoked_at` |
 | `CreateTokenRequest` | `name`, `scopes` (non-empty array), `expires_at` (instant or null) |
 | `CreatedToken` | `api_token` (`ApiToken`), `token` (plaintext, `wtr_…`) |

@@ -76,7 +76,7 @@ func (s *Service) CreateOwner(ctx context.Context) (string, error) {
 		}
 		return tx.Create(&model.User{
 			ID: uuidv7.New(), Username: OwnerUsername, PasswordHash: hashPassword(password),
-			TimeZone: "UTC", UnitSystem: "metric", Locale: "en-US", Theme: "system",
+			TimeZone: "UTC", UnitSystem: "metric", Locale: "en-US", Theme: "system", Accent: "classic",
 			CreatedAtMs: now, UpdatedAtMs: now,
 		}).Error
 	})

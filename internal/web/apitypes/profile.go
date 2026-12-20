@@ -21,6 +21,7 @@ type ProfilePatch struct {
 	UnitSystem     *string `json:"unit_system,omitempty" example:"metric"`
 	Locale         *string `json:"locale,omitempty" example:"en-US"`
 	Theme          *string `json:"theme,omitempty" example:"system"`
+	Accent         *string `json:"accent,omitempty" example:"classic"`
 	SetupCompleted *bool   `json:"setup_completed,omitempty" example:"true"`
 }
 
@@ -52,6 +53,7 @@ func (p ProfilePatch) Validate() []FieldError {
 	oneOf := func(values ...string) func(string) bool {
 		return func(v string) bool { return slices.Contains(values, v) }
 	}
+	check("accent", p.Accent, oneOf("classic", "contrast", "ember"))
 	check("locale", p.Locale, func(l string) bool { _, err := i18n.Messages(l); return err == nil })
 	if p.SetupCompleted != nil && !*p.SetupCompleted {
 		fields = append(fields, FieldError{Field: "setup_completed", Code: "invalid_format", Params: map[string]string{}})

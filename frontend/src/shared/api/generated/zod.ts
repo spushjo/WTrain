@@ -39,6 +39,7 @@ export const ProfileSchema = z.object({
   unit_system: z.string(),
   locale: z.string(),
   theme: z.string(),
+  accent: z.string(),
   setup_completed_at: z.string().nullable(),
 });
 
@@ -72,6 +73,7 @@ export const ProfilePatchSchema = z.object({
   unit_system: z.string().optional(),
   locale: z.string().optional(),
   theme: z.string().optional(),
+  accent: z.string().optional(),
   setup_completed: z.boolean().optional(),
 });
 

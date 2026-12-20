@@ -1,7 +1,13 @@
 <script setup lang="ts">
+import { type IconName, icons } from "@/shared/lib";
+
 withDefaults(
-  defineProps<{ variant?: "neutral" | "pr" | "tentative" | "established" }>(),
-  { variant: "neutral" },
+  defineProps<{
+    variant?: "neutral" | "pr" | "tentative" | "established" | "next";
+    // An icon before the label, for a status that must not rest on colour (05, "Accessibility").
+    icon?: IconName;
+  }>(),
+  { variant: "neutral", icon: undefined },
 );
 </script>
 
@@ -9,12 +15,27 @@ withDefaults(
   <span
     class="badge"
     :class="{
-      'badge--neutral': variant === 'neutral',
       'badge--pr': variant === 'pr',
       'badge--tentative': variant === 'tentative',
       'badge--established': variant === 'established',
+      'badge--next': variant === 'next',
     }"
   >
+    <svg
+      v-if="icon"
+      class="badge__icon"
+      viewBox="0 0 24 24"
+      width="16"
+      height="16"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2.1"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+    >
+      <path v-for="d in icons[icon]" :key="d" :d="d" />
+    </svg>
     <slot />
   </span>
 </template>
@@ -22,23 +43,44 @@ withDefaults(
 <style scoped>
 @reference "@/shared/ui/tailwind.css";
 
+.badge__icon {
+  @apply block flex-none;
+}
+
 .badge {
-  @apply inline-flex items-center gap-1 rounded-sm border px-2 py-0.5 text-xs font-bold whitespace-nowrap;
-}
+  @apply inline-flex items-center gap-6;
 
-.badge--tentative {
-  @apply border-caution text-caution;
-}
+  height: var(--size-control-s);
+  padding: 0 var(--space-10);
 
-.badge--established {
-  @apply border-positive text-positive;
+  @apply rounded-pill bg-sunken text-ink text-button-s font-body whitespace-nowrap;
 }
 
 .badge--pr {
-  @apply border-accent bg-accent-wash text-accent-strong;
+  @apply bg-accent-wash text-accent-wash-ink;
 }
 
-.badge--neutral {
-  @apply border-line text-muted;
+.badge--pr .badge__icon {
+  @apply text-accent;
+}
+
+.badge--tentative {
+  @apply bg-caution-wash;
+}
+
+.badge--tentative .badge__icon {
+  @apply text-caution;
+}
+
+.badge--established {
+  @apply bg-positive-wash;
+}
+
+.badge--established .badge__icon {
+  @apply text-positive;
+}
+
+.badge--next {
+  @apply bg-accent-wash text-accent-wash-ink inset-ring-1 inset-ring-accent;
 }
 </style>

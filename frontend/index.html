@@ -6,14 +6,17 @@
     <base href="/" />
     <title>WTrain</title>
     <script>
-      // Before first paint, the theme useTheme stored (05, "Themes"), so no flash of the other one.
+      // Before first paint, the theme and accent useTheme and useAccent stored (05, "Themes"), so no flash.
       (function () {
         var theme = localStorage.getItem("wtrain.theme");
+        var accent = localStorage.getItem("wtrain.accent");
         var dark =
           theme === "dark" ||
           (theme !== "light" &&
             matchMedia("(prefers-color-scheme: dark)").matches);
         document.documentElement.dataset.theme = dark ? "dark" : "light";
+        document.documentElement.dataset.accent =
+          accent === "contrast" || accent === "ember" ? accent : "classic";
       })();
     </script>
   </head>

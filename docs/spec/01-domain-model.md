@@ -110,6 +110,7 @@ Type names are the SQL types used in migrations: `TEXT`, `INTEGER` (32-bit range
 | `unit_system` | TEXT | no | `metric` or `imperial`, default `metric` | n/a | `metric` | F-009, F-027 |
 | `locale` | TEXT | no | a locale with a translation file, default `en-US` | n/a | `en-US` | F-007, F-009 |
 | `theme` | TEXT | no | `system`, `light` or `dark`, default `system` | n/a | `system` | F-011 |
+| `accent` | TEXT | no | `classic`, `contrast` or `ember`, default `classic` (ADR-0023) | n/a | `classic` | F-011 |
 | `setup_completed_at_ms` | BIGINT | yes | NULL until the first-run wizard finishes | ms since epoch, UTC | `1797150000000` | F-009 |
 | `created_at_ms` | BIGINT | no | | ms since epoch, UTC | `1797150000000` | F-008 |
 | `updated_at_ms` | BIGINT | no | | ms since epoch, UTC | `1797150000000` | F-009 |

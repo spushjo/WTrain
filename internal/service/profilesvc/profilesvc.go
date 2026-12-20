@@ -1,4 +1,4 @@
-// Package profilesvc owns the owner's preferences: time zone, units, locale, theme and finishing setup.
+// Package profilesvc owns the owner's preferences: time zone, units, locale, theme, accent and finishing setup.
 package profilesvc
 
 import (
@@ -17,8 +17,8 @@ type Profile = model.User
 
 // Patch holds the preferences to change; a nil field is left as it is.
 type Patch struct {
-	TimeZone, UnitSystem, Locale, Theme *string
-	SetupCompleted                      bool
+	TimeZone, UnitSystem, Locale, Theme, Accent *string
+	SetupCompleted                              bool
 }
 
 // Service is the profile service; now is its clock.
@@ -46,7 +46,7 @@ func (s *Service) Patch(ctx context.Context, userID string, p Patch) (Profile, e
 		for _, f := range []struct {
 			from *string
 			to   *string
-		}{{p.TimeZone, &user.TimeZone}, {p.UnitSystem, &user.UnitSystem}, {p.Locale, &user.Locale}, {p.Theme, &user.Theme}} {
+		}{{p.TimeZone, &user.TimeZone}, {p.UnitSystem, &user.UnitSystem}, {p.Locale, &user.Locale}, {p.Theme, &user.Theme}, {p.Accent, &user.Accent}} {
 			if f.from != nil {
 				*f.to = *f.from
 			}
@@ -57,7 +57,7 @@ func (s *Service) Patch(ctx context.Context, userID string, p Patch) (Profile, e
 		}
 		user.UpdatedAtMs = now
 		return tx.Model(&user).
-			Select("time_zone", "unit_system", "locale", "theme", "setup_completed_at_ms", "updated_at_ms").
+			Select("time_zone", "unit_system", "locale", "theme", "accent", "setup_completed_at_ms", "updated_at_ms").
 			Updates(&user).Error
 	})
 	return user, err

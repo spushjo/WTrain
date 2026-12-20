@@ -2,7 +2,7 @@
 import { useId } from "vue";
 import { useI18n } from "vue-i18n";
 import type { Insight } from "@/shared/api";
-import { formatLocalShortDate, formatValue } from "@/shared/lib";
+import { formatLocalShortDate, formatValue, icons } from "@/shared/lib";
 
 // measureOf names each exercise's measure, so a timed best reads m:ss (05, "Measure").
 const props = defineProps<{
@@ -17,6 +17,21 @@ const value = (n: number, exerciseId: string) =>
     reps: (v) => v,
     time: (v) => v,
   });
+// One icon per kind, so no insight is told by colour alone.
+function iconOf(insight: Insight): readonly string[] {
+  switch (insight.kind) {
+    case "new_pr":
+      return icons["new-best"];
+    case "plateau":
+      return icons.plateau;
+    case "long_break":
+      return icons["long-break"];
+    default:
+      return insight.headline_key === "insight.consistency.headline_down"
+        ? icons["trend-down"]
+        : icons["trend-up"];
+  }
+}
 const oneDecimal = (n: number | null) => (n ?? 0).toFixed(1);
 
 // Keys and parameters per kind: 03-analytics.md, "Insight cards".
@@ -97,39 +112,16 @@ function words({ headline_key, params: p }: Insight): {
       <svg
         class="insight-list__icon"
         viewBox="0 0 24 24"
+        width="20"
+        height="20"
         fill="none"
         stroke="currentColor"
-        stroke-width="1.8"
+        stroke-width="2.3"
         stroke-linecap="round"
         stroke-linejoin="round"
         aria-hidden="true"
       >
-        <template v-if="insight.kind === 'new_pr'">
-          <path d="M8 4h8v5a4 4 0 0 1-8 0z" />
-          <path
-            d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8.5 20h7"
-          />
-        </template>
-        <template v-else-if="insight.kind === 'plateau'">
-          <path d="M3 12h15" />
-          <path d="M15 8l4 4-4 4" />
-        </template>
-        <template v-else-if="insight.kind === 'long_break'">
-          <circle cx="12" cy="12" r="8.5" />
-          <path d="M12 7v5l3 2" />
-        </template>
-        <template
-          v-else-if="
-            insight.headline_key === 'insight.consistency.headline_down'
-          "
-        >
-          <path d="M3 7l6 6 4-4 8 8" />
-          <path d="M21 12v5h-5" />
-        </template>
-        <template v-else>
-          <path d="M3 17l6-6 4 4 8-8" />
-          <path d="M21 12V7h-5" />
-        </template>
+        <path v-for="d in iconOf(insight)" :key="d" :d="d" />
       </svg>
       <span class="insight-list__text">
         <RouterLink
@@ -155,15 +147,17 @@ function words({ headline_key, params: p }: Insight): {
 @reference "@/shared/ui/tailwind.css";
 
 .insight-list {
-  @apply m-0 flex list-none flex-col gap-0 p-0;
+  @apply flex flex-col gap-12;
 }
 
 .insight-list__item {
-  @apply flex gap-3 border-b border-line py-3 first:pt-0 last:border-b-0 last:pb-0;
+  @apply relative flex gap-12;
+
+  min-height: var(--size-row);
 }
 
 .insight-list__icon {
-  @apply mt-0.5 size-5 shrink-0 text-muted;
+  @apply mt-2 text-muted;
 }
 
 .insight-list__item--pr .insight-list__icon {
@@ -171,18 +165,32 @@ function words({ headline_key, params: p }: Insight): {
 }
 
 .insight-list__item--trend-down .insight-list__icon {
-  @apply text-caution;
+  @apply text-negative;
 }
 
 .insight-list__text {
-  @apply flex flex-col gap-1;
+  @apply flex flex-col;
+
+  min-width: 0;
 }
 
 .insight-list__headline {
-  @apply font-bold text-ink underline-offset-4 hover:underline;
+  @apply text-body font-body text-ink;
+}
+
+.insight-list__headline::after {
+  content: "";
+
+  @apply absolute;
+
+  inset: 0;
+}
+
+.insight-list__headline:hover {
+  opacity: var(--opacity-hover);
 }
 
 .insight-list__detail {
-  @apply text-sm text-muted;
+  @apply text-meta font-body text-muted;
 }
 </style>

@@ -16,6 +16,7 @@ type profile struct {
 	UnitSystem       string  `json:"unit_system"`
 	Locale           string  `json:"locale"`
 	Theme            string  `json:"theme"`
+	Accent           string  `json:"accent"`
 	SetupCompletedAt *string `json:"setup_completed_at"`
 }
 
@@ -59,6 +60,7 @@ func TestPatchProfile(t *testing.T) {
 			{"unit_system", `{"unit_system":"furlongs"}`, "unit_system invalid_format"},
 			{"locale_without_translation", `{"locale":"tlh-001"}`, "locale invalid_format"},
 			{"theme", `{"theme":"neon"}`, "theme invalid_format"},
+			{"accent", `{"accent":"neon"}`, "accent invalid_format"},
 			{"setup_completed_false", `{"setup_completed":false}`, "setup_completed invalid_format"},
 		} {
 			t.Run(tc.name, func(t *testing.T) {
@@ -80,7 +82,7 @@ func TestPatchProfile(t *testing.T) {
 			t.Fatalf("finishing setup answered %d %s, want 200", rec.Code, rec.Body)
 		}
 		at := "2026-12-13T08:20:00.000Z" // webtest's clock, 1797150000000 ms
-		want := profile{Username: "owner", TimeZone: "Europe/Istanbul", UnitSystem: "metric", Locale: "en-US", Theme: "system", SetupCompletedAt: &at}
+		want := profile{Username: "owner", TimeZone: "Europe/Istanbul", UnitSystem: "metric", Locale: "en-US", Theme: "system", Accent: "classic", SetupCompletedAt: &at}
 		got := getProfile(t, s, cookie)
 		got.ID = ""
 		if !reflect.DeepEqual(got, want) {
@@ -104,6 +106,23 @@ func TestPatchProfile(t *testing.T) {
 		}
 		if p := getProfile(t, s, cookie); p.UnitSystem != "imperial" || p.TimeZone != "UTC" {
 			t.Errorf("GET profile after the switch has units %q and zone %q, want imperial and UTC unchanged", p.UnitSystem, p.TimeZone)
+		}
+	})
+
+	t.Run("the_accent_defaults_to_classic_and_is_stored", func(t *testing.T) {
+		s := webtest.New(t)
+		cookie, csrf := s.Login(t)
+		if p := getProfile(t, s, cookie); p.Accent != "classic" {
+			t.Fatalf("a new owner's accent is %q, want classic", p.Accent)
+		}
+		for _, accent := range []string{"ember", "contrast", "classic"} {
+			rec := s.As(cookie, csrf, patchProfile(`{"accent":"`+accent+`"}`))
+			if rec.Code != http.StatusOK {
+				t.Fatalf("setting accent %s answered %d %s, want 200", accent, rec.Code, rec.Body)
+			}
+			if p := getProfile(t, s, cookie); p.Accent != accent || p.Theme != "system" {
+				t.Errorf("GET profile after accent %s has accent %q and theme %q, want it stored and the theme unchanged", accent, p.Accent, p.Theme)
+			}
 		}
 	})
 

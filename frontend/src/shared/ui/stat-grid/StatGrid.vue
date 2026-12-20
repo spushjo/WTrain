@@ -6,12 +6,16 @@
 @reference "@/shared/ui/tailwind.css";
 
 .stat-grid {
-  @apply grid grid-cols-2 gap-x-4 gap-y-5;
+  @apply grid;
+
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+
+  @apply gap-y-20 gap-x-16;
 }
 
-@media (width >= 48rem) {
+@container shell (width < 640px) {
   .stat-grid {
-    @apply grid-cols-4;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 </style>

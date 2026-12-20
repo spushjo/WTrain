@@ -37,6 +37,7 @@ export interface Profile {
   unit_system: string;
   locale: string;
   theme: string;
+  accent: string;
   setup_completed_at: string | null;
 }
 
@@ -70,6 +71,7 @@ export interface ProfilePatch {
   unit_system?: string;
   locale?: string;
   theme?: string;
+  accent?: string;
   setup_completed?: boolean;
 }
 

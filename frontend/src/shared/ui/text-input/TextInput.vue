@@ -36,18 +36,54 @@ const model = defineModel<string>({ required: true });
 @reference "@/shared/ui/tailwind.css";
 
 .text-input {
-  @apply min-h-12 w-full min-w-0 rounded-md border border-control bg-surface px-4 font-body text-base text-ink;
+  @apply w-full;
+
+  min-width: 0;
+  height: var(--size-control-xl);
+  padding: 0 var(--space-20);
+  border: var(--border-1) solid var(--wt-control);
+
+  @apply rounded-pill bg-field text-ink text-body font-body;
+
+  transition-property: background-color, border-color, box-shadow;
+  transition-duration: var(--duration-fast);
+  transition-timing-function: var(--easing-linear);
+}
+
+.text-input::placeholder {
+  @apply text-muted;
+}
+
+.text-input:focus-visible {
+  @apply outline-none;
+}
+
+.text-input:focus {
+  @apply border-accent bg-field-focus inset-ring-1 inset-ring-accent ring-3 ring-focus-halo;
 }
 
 .text-input:disabled {
-  @apply cursor-not-allowed opacity-60;
-}
+  opacity: var(--opacity-disabled);
 
-.text-input--multiline {
-  @apply resize-y py-3;
+  @apply cursor-not-allowed;
 }
 
 .text-input--invalid {
-  @apply border-2 border-negative;
+  @apply border-negative inset-ring-1 inset-ring-negative;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .text-input {
+    transition: none;
+  }
+}
+
+.text-input--multiline {
+  height: auto;
+  min-height: var(--size-textarea-min);
+
+  @apply py-12 px-20 rounded-island;
+
+  resize: vertical;
 }
 </style>

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { useId } from "vue";
+import { icons } from "@/shared/lib";
 
 export interface CheckboxOption {
   value: string;
@@ -40,6 +41,20 @@ const errorId = useId();
       </label>
     </div>
     <p v-if="error" :id="errorId" class="checkbox-group__error">
+      <svg
+        class="checkbox-group__icon"
+        viewBox="0 0 24 24"
+        width="16"
+        height="16"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.1"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path v-for="d in icons.alert" :key="d" :d="d" />
+      </svg>
       {{ error }}
     </p>
   </fieldset>
@@ -48,35 +63,92 @@ const errorId = useId();
 <style scoped>
 @reference "@/shared/ui/tailwind.css";
 
+.checkbox-group__icon {
+  @apply block flex-none;
+}
+
 .checkbox-group {
-  @apply m-0 flex min-w-0 flex-col gap-2 border-0 p-0;
+  @apply flex flex-col;
+
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
 }
 
 .checkbox-group__legend {
-  @apply mb-2 p-0 text-sm font-bold text-ink;
+  @apply mb-8;
+
+  padding: 0;
+
+  @apply text-label font-body text-ink;
 }
 
 .checkbox-group__options {
-  @apply flex flex-col gap-1;
+  @apply flex flex-col gap-4;
 }
 
 .checkbox-group__option {
-  @apply flex min-h-12 cursor-pointer items-center gap-3 rounded-md px-2 text-base text-ink hover:bg-sunken;
+  @apply flex items-center gap-12;
+
+  min-height: var(--size-target-min);
+  padding: 0 var(--space-12);
+
+  @apply rounded-pill text-body-small font-body text-ink cursor-pointer;
+}
+
+.checkbox-group__option:hover {
+  @apply bg-sunken;
 }
 
 .checkbox-group__input {
-  @apply size-5 shrink-0 cursor-pointer accent-accent;
+  @apply relative flex-none;
+
+  width: var(--size-checkbox);
+  height: var(--size-checkbox);
+  margin: 0;
+  border: var(--border-1) solid var(--wt-control);
+
+  @apply rounded-sm bg-field appearance-none cursor-pointer;
+
+  transition: background-color var(--duration-fast) var(--easing-linear);
+}
+
+.checkbox-group__input:checked {
+  @apply border-accent bg-accent;
+}
+
+.checkbox-group__input:checked::after {
+  content: "";
+
+  @apply absolute;
+
+  left: 30%;
+  top: 10%;
+  width: 30%;
+  height: 55%;
+  border: solid var(--wt-accent-ink);
+  border-width: 0 var(--border-2) var(--border-2) 0;
+  transform: rotate(45deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .checkbox-group__input {
+    transition: none;
+  }
 }
 
 .checkbox-group__error {
-  @apply text-sm font-bold text-negative;
+  @apply flex items-center gap-6 mt-8 text-meta-strong font-body text-negative;
 }
 
-.checkbox-group--invalid .checkbox-group__legend {
-  @apply text-negative;
+.checkbox-group--invalid .checkbox-group__input {
+  @apply border-negative;
 }
 
 .checkbox-group:disabled .checkbox-group__option {
-  @apply cursor-not-allowed opacity-60;
+  opacity: var(--opacity-disabled);
+
+  @apply cursor-not-allowed;
 }
 </style>

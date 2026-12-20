@@ -11,6 +11,7 @@ type User struct {
 	UnitSystem          string
 	Locale              string
 	Theme               string
+	Accent              string `gorm:"default:classic"`
 	SetupCompletedAtMs  *int64
 	CreatedAtMs         int64
 	UpdatedAtMs         int64

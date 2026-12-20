@@ -24,6 +24,7 @@ type Profile struct {
 	UnitSystem       string  `json:"unit_system" example:"metric"`
 	Locale           string  `json:"locale" example:"en-US"`
 	Theme            string  `json:"theme" example:"system"`
+	Accent           string  `json:"accent" example:"classic"`
 	SetupCompletedAt *string `json:"setup_completed_at" example:"2026-10-07T15:26:47.000Z"`
 }
 

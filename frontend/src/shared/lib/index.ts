@@ -18,6 +18,8 @@ export {
   loadStep,
   massValue,
 } from "./units";
+export { type IconName, type IconSize, iconStroke, icons } from "./icons";
+export { shellRailKey, shellRailTarget, useShellRail } from "./shellRail";
 export { useForm } from "./useForm";
 export { useOnline } from "./useOnline";
 export { useAnnouncer } from "./useAnnouncer";

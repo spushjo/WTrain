@@ -248,8 +248,8 @@ func TestVersionCommand(t *testing.T) {
 	t.Cleanup(func() { cli.Version, cli.Commit = saved[0], saved[1] })
 
 	for _, c := range []struct{ version, commit, want string }{
-		{"v0.3.1", "1a2b3c4", "wtrain 0.3.1 (commit 1a2b3c4, schema 5)\n"},
-		{"dev", "", "wtrain dev (commit unknown, schema 5)\n"},
+		{"v0.3.1", "1a2b3c4", "wtrain 0.3.1 (commit 1a2b3c4, schema 6)\n"},
+		{"dev", "", "wtrain dev (commit unknown, schema 6)\n"},
 	} {
 		cli.Version, cli.Commit = c.version, c.commit
 		var out bytes.Buffer

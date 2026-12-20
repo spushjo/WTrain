@@ -37,17 +37,30 @@ defineProps<{ columns: DataTableColumn[]; rows: DataTableRow[] }>();
         class="data-table__row"
         :class="{ 'data-table__row--gap': row.gap }"
       >
-        <td
-          v-for="column in columns"
-          :key="column.key"
-          class="data-table__cell"
-          :class="{
-            'data-table__cell--numeric': column.numeric,
-            'data-table__cell--date': column.date,
-          }"
-        >
-          {{ row.cells[column.key] }}
-        </td>
+        <!-- The first column names the row, so it is the row header (05, "Accessibility"). -->
+        <template v-for="(column, index) in columns" :key="column.key">
+          <th
+            v-if="index === 0"
+            class="data-table__cell"
+            :class="{
+              'data-table__cell--numeric': column.numeric,
+              'data-table__cell--date': column.date,
+            }"
+            scope="row"
+          >
+            {{ row.cells[column.key] }}
+          </th>
+          <td
+            v-else
+            class="data-table__cell"
+            :class="{
+              'data-table__cell--numeric': column.numeric,
+              'data-table__cell--date': column.date,
+            }"
+          >
+            {{ row.cells[column.key] }}
+          </td>
+        </template>
       </tr>
     </tbody>
   </table>
@@ -57,31 +70,61 @@ defineProps<{ columns: DataTableColumn[]; rows: DataTableRow[] }>();
 @reference "@/shared/ui/tailwind.css";
 
 .data-table {
-  @apply w-full border-collapse text-sm;
+  @apply w-full;
+
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow: clip;
+
+  @apply text-body-small font-body;
 }
 
 .data-table__head {
-  @apply border-b border-line py-2 pr-4 text-left font-bold text-muted;
+  padding: var(--space-8) var(--space-12) var(--space-8) 0;
+  border-bottom: var(--border-1) solid var(--wt-line);
+
+  @apply text-left text-meta font-body text-muted;
 }
 
 .data-table__cell {
-  @apply border-b border-line py-2 pr-4 text-ink;
+  padding: var(--space-10) var(--space-12) var(--space-10) 0;
+  border-bottom: var(--border-1) solid var(--wt-line);
+  font-weight: inherit;
+
+  @apply text-left text-ink;
+}
+
+.data-table__row {
+  vertical-align: baseline;
+}
+
+.data-table__head--numeric,
+.data-table__cell--numeric {
+  @apply text-right;
+}
+
+.data-table__cell--numeric {
+  @apply text-num-small font-numeric tabular-nums;
 }
 
 .data-table__cell--date {
   @apply whitespace-nowrap;
 }
 
-.data-table__row {
-  @apply align-baseline;
-}
-
-.data-table__head--numeric,
-.data-table__cell--numeric {
-  @apply text-right tabular-nums;
-}
-
 .data-table__row--gap .data-table__cell {
+  @apply bg-sunken;
+}
+
+.data-table__head:first-child,
+.data-table__cell:first-child {
+  @apply sticky;
+
+  left: 0;
+  padding-left: 0;
+  background: inherit;
+}
+
+.data-table__row--gap .data-table__cell:first-child {
   @apply bg-sunken;
 }
 </style>

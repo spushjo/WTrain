@@ -93,7 +93,7 @@ func Routes(o Options) []Route {
 			Method: http.MethodPatch, Path: "/api/v1/profile", Scope: ScopeAdmin,
 			Handler: controller.PatchProfile(o.Profiles),
 			Request: apitypes.ProfilePatch{}, Response: apitypes.Profile{},
-			Summary: "Change the time zone, units, locale or theme, or finish setup",
+			Summary: "Change the time zone, units, locale, theme or accent, or finish setup",
 		},
 		{
 			Method: http.MethodGet, Path: "/api/v1/tokens", Scope: ScopeAdmin,

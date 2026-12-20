@@ -1,5 +1,10 @@
+<script setup lang="ts">
+// A floating pill under 925 px; aboveTabbar lifts it over the tab bar (Exercise progress).
+defineProps<{ aboveTabbar?: boolean }>();
+</script>
+
 <template>
-  <div class="action-bar">
+  <div class="action-bar" :class="{ 'action-bar--above-tabbar': aboveTabbar }">
     <slot />
     <div v-if="$slots.secondary" class="action-bar__secondary">
       <slot name="secondary" />
@@ -11,16 +16,34 @@
 @reference "@/shared/ui/tailwind.css";
 
 .action-bar {
-  @apply fixed inset-x-0 bottom-0 z-30 flex flex-col gap-3 border-t border-line bg-surface px-4 pt-3 pb-5;
+  @apply flex flex-col gap-8;
 }
 
 .action-bar__secondary {
-  @apply grid grid-cols-2 gap-3;
+  @apply grid;
+
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  @apply gap-8;
 }
 
-@media (width >= 64rem) {
+@container shell (width < 925px) {
   .action-bar {
-    @apply static border-0 bg-transparent p-0;
+    @apply fixed left-16 right-16 bottom-8;
+
+    z-index: var(--z-tabbar);
+
+    @apply p-8;
+
+    border-radius: calc(var(--size-control-xl) / 2 + var(--space-8));
+    background: var(--wt-glass);
+    backdrop-filter: var(--blur-glass);
+
+    @apply inset-ring-1 inset-ring-glass-border shadow-floating;
+  }
+
+  .action-bar--above-tabbar {
+    bottom: calc(var(--size-tabbar) + var(--space-16));
   }
 }
 </style>
