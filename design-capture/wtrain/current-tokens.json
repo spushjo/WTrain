@@ -1,0 +1,2003 @@
+{
+  "$description": "WTrain design tokens as of this capture, converted from frontend/src/shared/ui/tokens.css (verbatim copy in source/tokens.css). Light is the default theme; dark is selected by data-theme=\"dark\" on <html>.",
+  "color": {
+    "bg": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.949,
+          0.9529,
+          0.9608
+        ],
+        "alpha": 1,
+        "hex": "#f2f3f5"
+      },
+      "$description": "Page background",
+      "$extensions": {
+        "org.wtrain": {
+          "cssVariable": "--wt-bg",
+          "tailwind": "--color-bg (bg-bg, text-bg, border-bg)",
+          "modes": {
+            "light": {
+              "colorSpace": "srgb",
+              "components": [
+                0.949,
+                0.9529,
+                0.9608
+              ],
+              "alpha": 1,
+              "hex": "#f2f3f5"
+            },
+            "dark": {
+              "colorSpace": "srgb",
+              "components": [
+                0.051,
+                0.0588,
+                0.0667
+              ],
+              "alpha": 1,
+              "hex": "#0d0f11"
+            }
+          },
+          "source": {
+            "light": "#f2f3f5",
+            "dark": "#0d0f11"
+          }
+        }
+      }
+    },
+    "surface": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "alpha": 1,
+        "hex": "#ffffff"
+      },
+      "$description": "Panels, nav, action bar",
+      "$extensions": {
+        "org.wtrain": {
+          "cssVariable": "--wt-surface",
+          "tailwind": "--color-surface (bg-surface, text-surface, border-surface)",
+          "modes": {
+            "light": {
+              "colorSpace": "srgb",
+              "components": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "alpha": 1,
+              "hex": "#ffffff"
+            },
+            "dark": {
+              "colorSpace": "srgb",
+              "components": [
+                0.0863,
+                0.098,
+                0.1098
+              ],
+              "alpha": 1,
+              "hex": "#16191c"
+            }
+          },
+          "source": {
+            "light": "#fff",
+            "dark": "#16191c"
+          }
+        }
+      }
+    },
+    "sunken": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9098,
+          0.9176,
+          0.9294
+        ],
+        "alpha": 1,
+        "hex": "#e8eaed"
+      },
+      "$description": "Inactive segments, target cells, gap rows and bands",
+      "$extensions": {
+        "org.wtrain": {
+          "cssVariable": "--wt-sunken",
+          "tailwind": "--color-sunken (bg-sunken, text-sunken, border-sunken)",
+          "modes": {
+            "light": {
+              "colorSpace": "srgb",
+              "components": [
+                0.9098,
+                0.9176,
+                0.9294
+              ],
+              "alpha": 1,
+              "hex": "#e8eaed"
+            },
+            "dark": {
+              "colorSpace": "srgb",
+              "components": [
+                0.1176,
+                0.1333,
+                0.149
+              ],
+              "alpha": 1,
+              "hex": "#1e2226"
+            }
+          },
+          "source": {
+            "light": "#e8eaed",
+            "dark": "#1e2226"
+          }
+        }
+      }
+    },
+    "ink": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.0784,
+          0.0902,
+          0.102
+        ],
+        "alpha": 1,
+        "hex": "#14171a"
+      },
+      "$description": "Body text and numbers",
+      "$extensions": {
+        "org.wtrain": {
+          "cssVariable": "--wt-ink",
+          "tailwind": "--color-ink (bg-ink, text-ink, border-ink)",
+          "modes": {
+            "light": {
+              "colorSpace": "srgb",
+              "components": [
+                0.0784,
+                0.0902,
+                0.102
+              ],
+              "alpha": 1,
+              "hex": "#14171a"
+            },
+            "dark": {
+              "colorSpace": "srgb",
+              "components": [
+                0.9255,
+                0.9333,
+                0.9412
+              ],
+              "alpha": 1,
+              "hex": "#eceef0"
+            }
+          },
+          "source": {
+            "light": "#14171a",
+            "dark": "#eceef0"
+          }
+        }
+      }
+    },
+    "muted": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.3333,
+          0.3647,
+          0.4
+        ],
+        "alpha": 1,
+        "hex": "#555d66"
+      },
+      "$description": "Secondary text, labels, axis text",
+      "$extensions": {
+        "org.wtrain": {
+          "cssVariable": "--wt-muted",
+          "tailwind": "--color-muted (bg-muted, text-muted, border-muted)",
+          "modes": {
+            "light": {
+              "colorSpace": "srgb",
+              "components": [
+                0.3333,
+                0.3647,
+                0.4
+              ],
+              "alpha": 1,
+              "hex": "#555d66"
+            },
+            "dark": {
+              "colorSpace": "srgb",
+              "components": [
+                0.6314,
+                0.6627,
+                0.698
+              ],
+              "alpha": 1,
+              "hex": "#a1a9b2"
+            }
+          },
+          "source": {
+            "light": "#555d66",
+            "dark": "#a1a9b2"
+          }
+        }
+      }
+    },
+    "line": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.8353,
+          0.851,
+          0.8706
+        ],
+        "alpha": 1,
+        "hex": "#d5d9de"
+      },
+      "$description": "Hairlines, panel borders, chart grid",
+      "$extensions": {
+        "org.wtrain": {
+          "cssVariable": "--wt-line",
+          "tailwind": "--color-line (bg-line, text-line, border-line)",
+          "modes": {
+            "light": {
+              "colorSpace": "srgb",
+              "components": [
+                0.8353,
+                0.851,
+                0.8706
+              ],
+              "alpha": 1,
+              "hex": "#d5d9de"
+            },
+            "dark": {
+              "colorSpace": "srgb",
+              "components": [
+                0.1804,
+                0.2039,
+                0.2275
+              ],
+              "alpha": 1,
+              "hex": "#2e343a"
+            }
+          },
+          "source": {
+            "light": "#d5d9de",
+            "dark": "#2e343a"
+          }
+        }
+      }
+    },
+    "control": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.4824,
+          0.5176,
+          0.5529
+        ],
+        "alpha": 1,
+        "hex": "#7b848d"
+      },
+      "$description": "Borders of inputs and secondary buttons",
+      "$extensions": {
+        "org.wtrain": {
+          "cssVariable": "--wt-control",
+          "tailwind": "--color-control (bg-control, text-control, border-control)",
+          "modes": {
+            "light": {
+              "colorSpace": "srgb",
+              "components": [
+                0.4824,
+                0.5176,
+                0.5529
+              ],
+              "alpha": 1,
+              "hex": "#7b848d"
+            },
+            "dark": {
+              "colorSpace": "srgb",
+              "components": [
+                0.4196,
+                0.4549,
+                0.4902
+              ],
+              "alpha": 1,
+              "hex": "#6b747d"
+            }
+          },
+          "source": {
+            "light": "#7b848d",
+            "dark": "#6b747d"
+          }
+        }
+      }
+    },
+    "accent": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.7608,
+          0.2549,
+          0.0471
+        ],
+        "alpha": 1,
+        "hex": "#c2410c"
+      },
+      "$description": "Primary button fill, data series, links, active nav icon",
+      "$extensions": {
+        "org.wtrain": {
+          "cssVariable": "--wt-accent",
+          "tailwind": "--color-accent (bg-accent, text-accent, border-accent)",
+          "modes": {
+            "light": {
+              "colorSpace": "srgb",
+              "components": [
+                0.7608,
+                0.2549,
+                0.0471
+              ],
+              "alpha": 1,
+              "hex": "#c2410c"
+            },
+            "dark": {
+              "colorSpace": "srgb",
+              "components": [
+                0.9412,
+                0.4157,
+                0.1804
+              ],
+              "alpha": 1,
+              "hex": "#f06a2e"
+            }
+          },
+          "source": {
+            "light": "#c2410c",
+            "dark": "#f06a2e"
+          }
+        }
+      }
+    },
+    "accent-strong": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.6039,
+          0.2039,
+          0.0706
+        ],
+        "alpha": 1,
+        "hex": "#9a3412"
+      },
+      "$description": "Primary hover, \"Now\" status, accent text on wash",
+      "$extensions": {
+        "org.wtrain": {
+          "cssVariable": "--wt-accent-strong",
+          "tailwind": "--color-accent-strong (bg-accent-strong, text-accent-strong, border-accent-strong)",
+          "modes": {
+            "light": {
+              "colorSpace": "srgb",
+              "components": [
+                0.6039,
+                0.2039,
+                0.0706
+              ],
+              "alpha": 1,
+              "hex": "#9a3412"
+            },
+            "dark": {
+              "colorSpace": "srgb",
+              "components": [
+                1.0,
+                0.6039,
+                0.4078
+              ],
+              "alpha": 1,
+              "hex": "#ff9a68"
+            }
+          },
+          "source": {
+            "light": "#9a3412",
+            "dark": "#ff9a68"
+          }
+        }
+      }
+    },
+    "accent-ink": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "alpha": 1,
+        "hex": "#ffffff"
+      },
+      "$description": "Text on accent fills",
+      "$extensions": {
+        "org.wtrain": {
+          "cssVariable": "--wt-accent-ink",
+          "tailwind": "--color-accent-ink (bg-accent-ink, text-accent-ink, border-accent-ink)",
+          "modes": {
+            "light": {
+              "colorSpace": "srgb",
+              "components": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "alpha": 1,
+              "hex": "#ffffff"
+            },
+            "dark": {
+              "colorSpace": "srgb",
+              "components": [
+                0.102,
+                0.0431,
+                0.0118
+              ],
+              "alpha": 1,
+              "hex": "#1a0b03"
+            }
+          },
+          "source": {
+            "light": "#fff",
+            "dark": "#1a0b03"
+          }
+        }
+      }
+    },
+    "accent-wash": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9843,
+          0.9137,
+          0.8824
+        ],
+        "alpha": 1,
+        "hex": "#fbe9e1"
+      },
+      "$description": "Current set highlight, \"next\" badge",
+      "$extensions": {
+        "org.wtrain": {
+          "cssVariable": "--wt-accent-wash",
+          "tailwind": "--color-accent-wash (bg-accent-wash, text-accent-wash, border-accent-wash)",
+          "modes": {
+            "light": {
+              "colorSpace": "srgb",
+              "components": [
+                0.9843,
+                0.9137,
+                0.8824
+              ],
+              "alpha": 1,
+              "hex": "#fbe9e1"
+            },
+            "dark": {
+              "colorSpace": "srgb",
+              "components": [
+                0.2275,
+                0.1137,
+                0.0627
+              ],
+              "alpha": 1,
+              "hex": "#3a1d10"
+            }
+          },
+          "source": {
+            "light": "#fbe9e1",
+            "dark": "#3a1d10"
+          }
+        }
+      }
+    },
+    "positive": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.0863,
+          0.4745,
+          0.2902
+        ],
+        "alpha": 1,
+        "hex": "#16794a"
+      },
+      "$description": "Saved check, positive change",
+      "$extensions": {
+        "org.wtrain": {
+          "cssVariable": "--wt-positive",
+          "tailwind": "--color-positive (bg-positive, text-positive, border-positive)",
+          "modes": {
+            "light": {
+              "colorSpace": "srgb",
+              "components": [
+                0.0863,
+                0.4745,
+                0.2902
+              ],
+              "alpha": 1,
+              "hex": "#16794a"
+            },
+            "dark": {
+              "colorSpace": "srgb",
+              "components": [
+                0.2392,
+                0.698,
+                0.4824
+              ],
+              "alpha": 1,
+              "hex": "#3db27b"
+            }
+          },
+          "source": {
+            "light": "#16794a",
+            "dark": "#3db27b"
+          }
+        }
+      }
+    },
+    "caution": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.5804,
+          0.3451,
+          0.0392
+        ],
+        "alpha": 1,
+        "hex": "#94580a"
+      },
+      "$description": "Waiting to sync, tentative badge, offline banner",
+      "$extensions": {
+        "org.wtrain": {
+          "cssVariable": "--wt-caution",
+          "tailwind": "--color-caution (bg-caution, text-caution, border-caution)",
+          "modes": {
+            "light": {
+              "colorSpace": "srgb",
+              "components": [
+                0.5804,
+                0.3451,
+                0.0392
+              ],
+              "alpha": 1,
+              "hex": "#94580a"
+            },
+            "dark": {
+              "colorSpace": "srgb",
+              "components": [
+                0.898,
+                0.6627,
+                0.2392
+              ],
+              "alpha": 1,
+              "hex": "#e5a93d"
+            }
+          },
+          "source": {
+            "light": "#94580a",
+            "dark": "#e5a93d"
+          }
+        }
+      }
+    },
+    "negative": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.7059,
+          0.1373,
+          0.0941
+        ],
+        "alpha": 1,
+        "hex": "#b42318"
+      },
+      "$description": "Errors, negative change",
+      "$extensions": {
+        "org.wtrain": {
+          "cssVariable": "--wt-negative",
+          "tailwind": "--color-negative (bg-negative, text-negative, border-negative)",
+          "modes": {
+            "light": {
+              "colorSpace": "srgb",
+              "components": [
+                0.7059,
+                0.1373,
+                0.0941
+              ],
+              "alpha": 1,
+              "hex": "#b42318"
+            },
+            "dark": {
+              "colorSpace": "srgb",
+              "components": [
+                1.0,
+                0.4196,
+                0.3804
+              ],
+              "alpha": 1,
+              "hex": "#ff6b61"
+            }
+          },
+          "source": {
+            "light": "#b42318",
+            "dark": "#ff6b61"
+          }
+        }
+      }
+    },
+    "focus": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.1216,
+          0.3725,
+          0.749
+        ],
+        "alpha": 1,
+        "hex": "#1f5fbf"
+      },
+      "$description": "Focus ring",
+      "$extensions": {
+        "org.wtrain": {
+          "cssVariable": "--wt-focus",
+          "tailwind": "--color-focus (bg-focus, text-focus, border-focus)",
+          "modes": {
+            "light": {
+              "colorSpace": "srgb",
+              "components": [
+                0.1216,
+                0.3725,
+                0.749
+              ],
+              "alpha": 1,
+              "hex": "#1f5fbf"
+            },
+            "dark": {
+              "colorSpace": "srgb",
+              "components": [
+                0.498,
+                0.698,
+                1.0
+              ],
+              "alpha": 1,
+              "hex": "#7fb2ff"
+            }
+          },
+          "source": {
+            "light": "#1f5fbf",
+            "dark": "#7fb2ff"
+          }
+        }
+      }
+    },
+    "overlay": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.0784,
+          0.0902,
+          0.102
+        ],
+        "alpha": 0.48,
+        "hex": "#14171a"
+      },
+      "$description": "Dialog backdrop",
+      "$extensions": {
+        "org.wtrain": {
+          "cssVariable": "--wt-overlay",
+          "tailwind": "--color-overlay (bg-overlay, text-overlay, border-overlay)",
+          "modes": {
+            "light": {
+              "colorSpace": "srgb",
+              "components": [
+                0.0784,
+                0.0902,
+                0.102
+              ],
+              "alpha": 0.48,
+              "hex": "#14171a"
+            },
+            "dark": {
+              "colorSpace": "srgb",
+              "components": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "alpha": 0.64,
+              "hex": "#000000"
+            }
+          },
+          "source": {
+            "light": "rgb(20 23 26 / 48%)",
+            "dark": "rgb(0 0 0 / 64%)"
+          }
+        }
+      }
+    },
+    "shadow-color": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.0784,
+          0.0902,
+          0.102
+        ],
+        "alpha": 0.16,
+        "hex": "#14171a"
+      },
+      "$description": "Overlay shadows only",
+      "$extensions": {
+        "org.wtrain": {
+          "cssVariable": "--wt-shadow-color",
+          "modes": {
+            "light": {
+              "colorSpace": "srgb",
+              "components": [
+                0.0784,
+                0.0902,
+                0.102
+              ],
+              "alpha": 0.16,
+              "hex": "#14171a"
+            },
+            "dark": {
+              "colorSpace": "srgb",
+              "components": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "alpha": 0.5,
+              "hex": "#000000"
+            }
+          },
+          "source": {
+            "light": "rgb(20 23 26 / 16%)",
+            "dark": "rgb(0 0 0 / 50%)"
+          }
+        }
+      }
+    }
+  },
+  "light": {
+    "color": {
+      "bg": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.949,
+            0.9529,
+            0.9608
+          ],
+          "alpha": 1,
+          "hex": "#f2f3f5"
+        },
+        "$extensions": {
+          "org.wtrain": {
+            "cssVariable": "--wt-bg"
+          }
+        }
+      },
+      "surface": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "alpha": 1,
+          "hex": "#ffffff"
+        },
+        "$extensions": {
+          "org.wtrain": {
+            "cssVariable": "--wt-surface"
+          }
+        }
+      },
+      "sunken": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9098,
+            0.9176,
+            0.9294
+          ],
+          "alpha": 1,
+          "hex": "#e8eaed"
+        },
+        "$extensions": {
+          "org.wtrain": {
+            "cssVariable": "--wt-sunken"
+          }
+        }
+      },
+      "ink": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.0784,
+            0.0902,
+            0.102
+          ],
+          "alpha": 1,
+          "hex": "#14171a"
+        },
+        "$extensions": {
+          "org.wtrain": {
+            "cssVariable": "--wt-ink"
+          }
+        }
+      },
+      "muted": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.3333,
+            0.3647,
+            0.4
+          ],
+          "alpha": 1,
+          "hex": "#555d66"
+        },
+        "$extensions": {
+          "org.wtrain": {
+            "cssVariable": "--wt-muted"
+          }
+        }
+      },
+      "line": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.8353,
+            0.851,
+            0.8706
+          ],
+          "alpha": 1,
+          "hex": "#d5d9de"
+        },
+        "$extensions": {
+          "org.wtrain": {
+            "cssVariable": "--wt-line"
+          }
+        }
+      },
+      "control": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.4824,
+            0.5176,
+            0.5529
+          ],
+          "alpha": 1,
+          "hex": "#7b848d"
+        },
+        "$extensions": {
+          "org.wtrain": {
+            "cssVariable": "--wt-control"
+          }
+        }
+      },
+      "accent": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.7608,
+            0.2549,
+            0.0471
+          ],
+          "alpha": 1,
+          "hex": "#c2410c"
+        },
+        "$extensions": {
+          "org.wtrain": {
+            "cssVariable": "--wt-accent"
+          }
+        }
+      },
+      "accent-strong": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.6039,
+            0.2039,
+            0.0706
+          ],
+          "alpha": 1,
+          "hex": "#9a3412"
+        },
+        "$extensions": {
+          "org.wtrain": {
+            "cssVariable": "--wt-accent-strong"
+          }
+        }
+      },
+      "accent-ink": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "alpha": 1,
+          "hex": "#ffffff"
+        },
+        "$extensions": {
+          "org.wtrain": {
+            "cssVariable": "--wt-accent-ink"
+          }
+        }
+      },
+      "accent-wash": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9843,
+            0.9137,
+            0.8824
+          ],
+          "alpha": 1,
+          "hex": "#fbe9e1"
+        },
+        "$extensions": {
+          "org.wtrain": {
+            "cssVariable": "--wt-accent-wash"
+          }
+        }
+      },
+      "positive": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.0863,
+            0.4745,
+            0.2902
+          ],
+          "alpha": 1,
+          "hex": "#16794a"
+        },
+        "$extensions": {
+          "org.wtrain": {
+            "cssVariable": "--wt-positive"
+          }
+        }
+      },
+      "caution": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.5804,
+            0.3451,
+            0.0392
+          ],
+          "alpha": 1,
+          "hex": "#94580a"
+        },
+        "$extensions": {
+          "org.wtrain": {
+            "cssVariable": "--wt-caution"
+          }
+        }
+      },
+      "negative": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.7059,
+            0.1373,
+            0.0941
+          ],
+          "alpha": 1,
+          "hex": "#b42318"
+        },
+        "$extensions": {
+          "org.wtrain": {
+            "cssVariable": "--wt-negative"
+          }
+        }
+      },
+      "focus": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.1216,
+            0.3725,
+            0.749
+          ],
+          "alpha": 1,
+          "hex": "#1f5fbf"
+        },
+        "$extensions": {
+          "org.wtrain": {
+            "cssVariable": "--wt-focus"
+          }
+        }
+      },
+      "overlay": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.0784,
+            0.0902,
+            0.102
+          ],
+          "alpha": 0.48,
+          "hex": "#14171a"
+        },
+        "$extensions": {
+          "org.wtrain": {
+            "cssVariable": "--wt-overlay"
+          }
+        }
+      },
+      "shadow-color": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.0784,
+            0.0902,
+            0.102
+          ],
+          "alpha": 0.16,
+          "hex": "#14171a"
+        },
+        "$extensions": {
+          "org.wtrain": {
+            "cssVariable": "--wt-shadow-color"
+          }
+        }
+      }
+    }
+  },
+  "dark": {
+    "color": {
+      "bg": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.051,
+            0.0588,
+            0.0667
+          ],
+          "alpha": 1,
+          "hex": "#0d0f11"
+        },
+        "$extensions": {
+          "org.wtrain": {
+            "cssVariable": "--wt-bg"
+          }
+        }
+      },
+      "surface": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.0863,
+            0.098,
+            0.1098
+          ],
+          "alpha": 1,
+          "hex": "#16191c"
+        },
+        "$extensions": {
+          "org.wtrain": {
+            "cssVariable": "--wt-surface"
+          }
+        }
+      },
+      "sunken": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.1176,
+            0.1333,
+            0.149
+          ],
+          "alpha": 1,
+          "hex": "#1e2226"
+        },
+        "$extensions": {
+          "org.wtrain": {
+            "cssVariable": "--wt-sunken"
+          }
+        }
+      },
+      "ink": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9255,
+            0.9333,
+            0.9412
+          ],
+          "alpha": 1,
+          "hex": "#eceef0"
+        },
+        "$extensions": {
+          "org.wtrain": {
+            "cssVariable": "--wt-ink"
+          }
+        }
+      },
+      "muted": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.6314,
+            0.6627,
+            0.698
+          ],
+          "alpha": 1,
+          "hex": "#a1a9b2"
+        },
+        "$extensions": {
+          "org.wtrain": {
+            "cssVariable": "--wt-muted"
+          }
+        }
+      },
+      "line": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.1804,
+            0.2039,
+            0.2275
+          ],
+          "alpha": 1,
+          "hex": "#2e343a"
+        },
+        "$extensions": {
+          "org.wtrain": {
+            "cssVariable": "--wt-line"
+          }
+        }
+      },
+      "control": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.4196,
+            0.4549,
+            0.4902
+          ],
+          "alpha": 1,
+          "hex": "#6b747d"
+        },
+        "$extensions": {
+          "org.wtrain": {
+            "cssVariable": "--wt-control"
+          }
+        }
+      },
+      "accent": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9412,
+            0.4157,
+            0.1804
+          ],
+          "alpha": 1,
+          "hex": "#f06a2e"
+        },
+        "$extensions": {
+          "org.wtrain": {
+            "cssVariable": "--wt-accent"
+          }
+        }
+      },
+      "accent-strong": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1.0,
+            0.6039,
+            0.4078
+          ],
+          "alpha": 1,
+          "hex": "#ff9a68"
+        },
+        "$extensions": {
+          "org.wtrain": {
+            "cssVariable": "--wt-accent-strong"
+          }
+        }
+      },
+      "accent-ink": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.102,
+            0.0431,
+            0.0118
+          ],
+          "alpha": 1,
+          "hex": "#1a0b03"
+        },
+        "$extensions": {
+          "org.wtrain": {
+            "cssVariable": "--wt-accent-ink"
+          }
+        }
+      },
+      "accent-wash": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.2275,
+            0.1137,
+            0.0627
+          ],
+          "alpha": 1,
+          "hex": "#3a1d10"
+        },
+        "$extensions": {
+          "org.wtrain": {
+            "cssVariable": "--wt-accent-wash"
+          }
+        }
+      },
+      "positive": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.2392,
+            0.698,
+            0.4824
+          ],
+          "alpha": 1,
+          "hex": "#3db27b"
+        },
+        "$extensions": {
+          "org.wtrain": {
+            "cssVariable": "--wt-positive"
+          }
+        }
+      },
+      "caution": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.898,
+            0.6627,
+            0.2392
+          ],
+          "alpha": 1,
+          "hex": "#e5a93d"
+        },
+        "$extensions": {
+          "org.wtrain": {
+            "cssVariable": "--wt-caution"
+          }
+        }
+      },
+      "negative": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1.0,
+            0.4196,
+            0.3804
+          ],
+          "alpha": 1,
+          "hex": "#ff6b61"
+        },
+        "$extensions": {
+          "org.wtrain": {
+            "cssVariable": "--wt-negative"
+          }
+        }
+      },
+      "focus": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.498,
+            0.698,
+            1.0
+          ],
+          "alpha": 1,
+          "hex": "#7fb2ff"
+        },
+        "$extensions": {
+          "org.wtrain": {
+            "cssVariable": "--wt-focus"
+          }
+        }
+      },
+      "overlay": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "alpha": 0.64,
+          "hex": "#000000"
+        },
+        "$extensions": {
+          "org.wtrain": {
+            "cssVariable": "--wt-overlay"
+          }
+        }
+      },
+      "shadow-color": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "alpha": 0.5,
+          "hex": "#000000"
+        },
+        "$extensions": {
+          "org.wtrain": {
+            "cssVariable": "--wt-shadow-color"
+          }
+        }
+      }
+    }
+  },
+  "shadow": {
+    "raised": {
+      "$type": "shadow",
+      "$value": {
+        "color": "{color.shadow-color}",
+        "offsetX": {
+          "value": 0,
+          "unit": "px"
+        },
+        "offsetY": {
+          "value": 2,
+          "unit": "px"
+        },
+        "blur": {
+          "value": 6,
+          "unit": "px"
+        },
+        "spread": {
+          "value": -2,
+          "unit": "px"
+        }
+      },
+      "$description": "Menus only",
+      "$extensions": {
+        "org.wtrain": {
+          "cssVariable": "--shadow-raised",
+          "tailwind": "shadow-raised",
+          "source": "0 2px 6px -2px var(--wt-shadow-color)"
+        }
+      }
+    },
+    "overlay": {
+      "$type": "shadow",
+      "$value": {
+        "color": "{color.shadow-color}",
+        "offsetX": {
+          "value": 0,
+          "unit": "px"
+        },
+        "offsetY": {
+          "value": 12,
+          "unit": "px"
+        },
+        "blur": {
+          "value": 32,
+          "unit": "px"
+        },
+        "spread": {
+          "value": -8,
+          "unit": "px"
+        }
+      },
+      "$description": "Dialogs only",
+      "$extensions": {
+        "org.wtrain": {
+          "cssVariable": "--shadow-overlay",
+          "tailwind": "shadow-overlay",
+          "source": "0 12px 32px -8px var(--wt-shadow-color)"
+        }
+      }
+    }
+  },
+  "font": {
+    "family": {
+      "display": {
+        "$type": "fontFamily",
+        "$value": [
+          "Barlow Condensed",
+          "Arial Narrow",
+          "sans-serif"
+        ],
+        "$description": "Page, panel and brand titles only Weight 600 (SemiBold).",
+        "$extensions": {
+          "org.wtrain": {
+            "cssVariable": "--font-display",
+            "tailwind": "font-display"
+          }
+        }
+      },
+      "body": {
+        "$type": "fontFamily",
+        "$value": [
+          "Atkinson Hyperlegible Next",
+          "Segoe UI",
+          "system-ui",
+          "sans-serif"
+        ],
+        "$description": "Everything else, including numbers Weights 400 and 700; tabular figures where numbers line up.",
+        "$extensions": {
+          "org.wtrain": {
+            "cssVariable": "--font-body",
+            "tailwind": "font-body"
+          }
+        }
+      }
+    },
+    "weight": {
+      "regular": {
+        "$type": "fontWeight",
+        "$value": 400,
+        "$extensions": {
+          "org.wtrain": {
+            "cssVariable": "--font-weight-regular",
+            "tailwind": "font-regular"
+          }
+        }
+      },
+      "semibold": {
+        "$type": "fontWeight",
+        "$value": 600,
+        "$extensions": {
+          "org.wtrain": {
+            "cssVariable": "--font-weight-semibold",
+            "tailwind": "font-semibold"
+          }
+        }
+      },
+      "bold": {
+        "$type": "fontWeight",
+        "$value": 700,
+        "$extensions": {
+          "org.wtrain": {
+            "cssVariable": "--font-weight-bold",
+            "tailwind": "font-bold"
+          }
+        }
+      }
+    },
+    "size": {
+      "xs": {
+        "$type": "dimension",
+        "$value": {
+          "value": 0.8125,
+          "unit": "rem"
+        },
+        "$description": "Axis labels, captions",
+        "$extensions": {
+          "org.wtrain": {
+            "cssVariable": "--text-xs",
+            "tailwind": "text-xs"
+          }
+        }
+      },
+      "sm": {
+        "$type": "dimension",
+        "$value": {
+          "value": 0.875,
+          "unit": "rem"
+        },
+        "$description": "Labels, meta lines, table cells",
+        "$extensions": {
+          "org.wtrain": {
+            "cssVariable": "--text-sm",
+            "tailwind": "text-sm"
+          }
+        }
+      },
+      "base": {
+        "$type": "dimension",
+        "$value": {
+          "value": 1.0,
+          "unit": "rem"
+        },
+        "$description": "Body",
+        "$extensions": {
+          "org.wtrain": {
+            "cssVariable": "--text-base",
+            "tailwind": "text-base"
+          }
+        }
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": {
+          "value": 1.125,
+          "unit": "rem"
+        },
+        "$description": "Emphasised body, list names",
+        "$extensions": {
+          "org.wtrain": {
+            "cssVariable": "--text-lg",
+            "tailwind": "text-lg"
+          }
+        }
+      },
+      "xl": {
+        "$type": "dimension",
+        "$value": {
+          "value": 1.375,
+          "unit": "rem"
+        },
+        "$description": "Panel titles",
+        "$extensions": {
+          "org.wtrain": {
+            "cssVariable": "--text-xl",
+            "tailwind": "text-xl"
+          }
+        }
+      },
+      "2xl": {
+        "$type": "dimension",
+        "$value": {
+          "value": 1.75,
+          "unit": "rem"
+        },
+        "$description": "Stat values, days in since-list",
+        "$extensions": {
+          "org.wtrain": {
+            "cssVariable": "--text-2xl",
+            "tailwind": "text-2xl"
+          }
+        }
+      },
+      "3xl": {
+        "$type": "dimension",
+        "$value": {
+          "value": 2.5,
+          "unit": "rem"
+        },
+        "$description": "Page titles, stepper value",
+        "$extensions": {
+          "org.wtrain": {
+            "cssVariable": "--text-3xl",
+            "tailwind": "text-3xl"
+          }
+        }
+      },
+      "hero": {
+        "$type": "dimension",
+        "$value": {
+          "value": 3.5,
+          "unit": "rem"
+        },
+        "$description": "The one hero number per screen",
+        "$extensions": {
+          "org.wtrain": {
+            "cssVariable": "--text-hero",
+            "tailwind": "text-hero"
+          }
+        }
+      }
+    },
+    "lineHeight": {
+      "xs": {
+        "$type": "dimension",
+        "$value": {
+          "value": 1.25,
+          "unit": "rem"
+        },
+        "$extensions": {
+          "org.wtrain": {
+            "cssVariable": "--text-xs--line-height",
+            "tailwind": "text-xs"
+          }
+        }
+      },
+      "sm": {
+        "$type": "dimension",
+        "$value": {
+          "value": 1.25,
+          "unit": "rem"
+        },
+        "$extensions": {
+          "org.wtrain": {
+            "cssVariable": "--text-sm--line-height",
+            "tailwind": "text-sm"
+          }
+        }
+      },
+      "base": {
+        "$type": "dimension",
+        "$value": {
+          "value": 1.5,
+          "unit": "rem"
+        },
+        "$extensions": {
+          "org.wtrain": {
+            "cssVariable": "--text-base--line-height",
+            "tailwind": "text-base"
+          }
+        }
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": {
+          "value": 1.625,
+          "unit": "rem"
+        },
+        "$extensions": {
+          "org.wtrain": {
+            "cssVariable": "--text-lg--line-height",
+            "tailwind": "text-lg"
+          }
+        }
+      },
+      "xl": {
+        "$type": "dimension",
+        "$value": {
+          "value": 1.75,
+          "unit": "rem"
+        },
+        "$extensions": {
+          "org.wtrain": {
+            "cssVariable": "--text-xl--line-height",
+            "tailwind": "text-xl"
+          }
+        }
+      },
+      "2xl": {
+        "$type": "dimension",
+        "$value": {
+          "value": 2.0,
+          "unit": "rem"
+        },
+        "$extensions": {
+          "org.wtrain": {
+            "cssVariable": "--text-2xl--line-height",
+            "tailwind": "text-2xl"
+          }
+        }
+      },
+      "3xl": {
+        "$type": "dimension",
+        "$value": {
+          "value": 2.75,
+          "unit": "rem"
+        },
+        "$extensions": {
+          "org.wtrain": {
+            "cssVariable": "--text-3xl--line-height",
+            "tailwind": "text-3xl"
+          }
+        }
+      },
+      "hero": {
+        "$type": "dimension",
+        "$value": {
+          "value": 3.75,
+          "unit": "rem"
+        },
+        "$extensions": {
+          "org.wtrain": {
+            "cssVariable": "--text-hero--line-height",
+            "tailwind": "text-hero"
+          }
+        }
+      }
+    }
+  },
+  "typography": {
+    "xs": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.body}",
+        "fontSize": "{font.size.xs}",
+        "lineHeight": "{font.lineHeight.xs}",
+        "fontWeight": "{font.weight.regular}",
+        "letterSpacing": {
+          "value": 0,
+          "unit": "em"
+        }
+      },
+      "$description": "Axis labels, captions"
+    },
+    "sm": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.body}",
+        "fontSize": "{font.size.sm}",
+        "lineHeight": "{font.lineHeight.sm}",
+        "fontWeight": "{font.weight.regular}",
+        "letterSpacing": {
+          "value": 0,
+          "unit": "em"
+        }
+      },
+      "$description": "Labels, meta lines, table cells"
+    },
+    "base": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.body}",
+        "fontSize": "{font.size.base}",
+        "lineHeight": "{font.lineHeight.base}",
+        "fontWeight": "{font.weight.regular}",
+        "letterSpacing": {
+          "value": 0,
+          "unit": "em"
+        }
+      },
+      "$description": "Body"
+    },
+    "lg": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.body}",
+        "fontSize": "{font.size.lg}",
+        "lineHeight": "{font.lineHeight.lg}",
+        "fontWeight": "{font.weight.regular}",
+        "letterSpacing": {
+          "value": 0,
+          "unit": "em"
+        }
+      },
+      "$description": "Emphasised body, list names"
+    },
+    "xl": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.display}",
+        "fontSize": "{font.size.xl}",
+        "lineHeight": "{font.lineHeight.xl}",
+        "fontWeight": "{font.weight.semibold}",
+        "letterSpacing": {
+          "value": 0,
+          "unit": "em"
+        }
+      },
+      "$description": "Panel titles (display face for page and panel titles; numbers at this size use the body face)"
+    },
+    "2xl": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.body}",
+        "fontSize": "{font.size.2xl}",
+        "lineHeight": "{font.lineHeight.2xl}",
+        "fontWeight": "{font.weight.regular}",
+        "letterSpacing": {
+          "value": 0,
+          "unit": "em"
+        }
+      },
+      "$description": "Stat values, days in since-list"
+    },
+    "3xl": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.display}",
+        "fontSize": "{font.size.3xl}",
+        "lineHeight": "{font.lineHeight.3xl}",
+        "fontWeight": "{font.weight.semibold}",
+        "letterSpacing": {
+          "value": 0,
+          "unit": "em"
+        }
+      },
+      "$description": "Page titles, stepper value (display face for page and panel titles; numbers at this size use the body face)"
+    },
+    "hero": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.body}",
+        "fontSize": "{font.size.hero}",
+        "lineHeight": "{font.lineHeight.hero}",
+        "fontWeight": "{font.weight.regular}",
+        "letterSpacing": {
+          "value": 0,
+          "unit": "em"
+        }
+      },
+      "$description": "The one hero number per screen"
+    }
+  },
+  "letterSpacing": {
+    "label": {
+      "$type": "dimension",
+      "$value": {
+        "value": 0.02,
+        "unit": "em"
+      },
+      "$description": "Uppercase-free small labels",
+      "$extensions": {
+        "org.wtrain": {
+          "cssVariable": "--tracking-label",
+          "tailwind": "tracking-label"
+        }
+      }
+    }
+  },
+  "radius": {
+    "sm": {
+      "$type": "dimension",
+      "$value": {
+        "value": 4.0,
+        "unit": "px"
+      },
+      "$description": "Badges and bars",
+      "$extensions": {
+        "org.wtrain": {
+          "cssVariable": "--radius-sm",
+          "tailwind": "rounded-sm"
+        }
+      }
+    },
+    "md": {
+      "$type": "dimension",
+      "$value": {
+        "value": 6.0,
+        "unit": "px"
+      },
+      "$description": "Controls",
+      "$extensions": {
+        "org.wtrain": {
+          "cssVariable": "--radius-md",
+          "tailwind": "rounded-md"
+        }
+      }
+    },
+    "lg": {
+      "$type": "dimension",
+      "$value": {
+        "value": 10.0,
+        "unit": "px"
+      },
+      "$description": "Panels",
+      "$extensions": {
+        "org.wtrain": {
+          "cssVariable": "--radius-lg",
+          "tailwind": "rounded-lg"
+        }
+      }
+    }
+  },
+  "spacing": {
+    "unit": {
+      "$type": "dimension",
+      "$value": {
+        "value": 0.25,
+        "unit": "rem"
+      },
+      "$description": "The spacing unit; p-4 is 1rem (multiples of 0.25rem)",
+      "$extensions": {
+        "org.wtrain": {
+          "cssVariable": "--spacing",
+          "tailwind": "p-*, m-*, gap-*"
+        }
+      }
+    }
+  },
+  "breakpoint": {
+    "md": {
+      "$type": "dimension",
+      "$value": {
+        "value": 48.0,
+        "unit": "rem"
+      },
+      "$description": "Wide chart variant, two-up stat grid becomes four-up",
+      "$extensions": {
+        "org.wtrain": {
+          "cssVariable": "--breakpoint-md",
+          "tailwind": "md:"
+        }
+      }
+    },
+    "lg": {
+      "$type": "dimension",
+      "$value": {
+        "value": 64.0,
+        "unit": "rem"
+      },
+      "$description": "Side navigation, two-column layout",
+      "$extensions": {
+        "org.wtrain": {
+          "cssVariable": "--breakpoint-lg",
+          "tailwind": "lg:"
+        }
+      }
+    }
+  },
+  "easing": {
+    "out": {
+      "$type": "cubicBezier",
+      "$value": [
+        0.2,
+        0,
+        0,
+        1
+      ],
+      "$description": "All transitions (150 ms), disabled under `prefers-reduced-motion`",
+      "$extensions": {
+        "org.wtrain": {
+          "cssVariable": "--ease-out",
+          "tailwind": "ease-out"
+        }
+      }
+    }
+  },
+  "duration": {
+    "transition": {
+      "$type": "duration",
+      "$value": {
+        "value": 150,
+        "unit": "ms"
+      },
+      "$description": "All transitions; removed under prefers-reduced-motion (05, Accessibility). Not a CSS variable."
+    }
+  }
+}

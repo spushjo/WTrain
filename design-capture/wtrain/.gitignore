@@ -1,0 +1,5 @@
+# Local tooling state, not part of the capture.
+scripts/node_modules
+scripts/results/
+scripts/test-results/
+__pycache__/

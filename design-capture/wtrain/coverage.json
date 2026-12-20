@@ -1,0 +1,4573 @@
+{
+  "about": "One entry per route x state in docs/spec/05-ux-and-design.md. status: pending | captured | not-reproducible.",
+  "viewports": {
+    "1280x800": "Desktop Chrome at 1280x800, deviceScaleFactor 1",
+    "pixel7": "Playwright devices['Pixel 7'] (412x839 CSS px viewport), saved at device scale 2.625 (1082 px wide)"
+  },
+  "themes": [
+    "light",
+    "dark"
+  ],
+  "entries": [
+    {
+      "id": "login--idle",
+      "route": "login",
+      "state": "idle",
+      "section": "05-ux-and-design.md, Login",
+      "keys": [
+        "login.title",
+        "login.username",
+        "login.password",
+        "login.submit",
+        "login.show_password"
+      ],
+      "how": "signed out, /login",
+      "expected_files": [
+        "screens/login--idle--1280x800--light.webp",
+        "screens/login--idle--1280x800--dark.webp",
+        "screens/login--idle--pixel7--light.webp",
+        "screens/login--idle--pixel7--dark.webp"
+      ],
+      "files": [
+        "screens/login--idle--1280x800--light.webp",
+        "screens/login--idle--1280x800--dark.webp",
+        "screens/login--idle--pixel7--light.webp",
+        "screens/login--idle--pixel7--dark.webp"
+      ],
+      "status": "captured",
+      "reason": "",
+      "blocks": [
+        "app-shell",
+        "button",
+        "form-field",
+        "login",
+        "panel",
+        "text-input",
+        "visually-hidden"
+      ]
+    },
+    {
+      "id": "login--password-shown",
+      "route": "login",
+      "state": "password-shown",
+      "section": "05-ux-and-design.md, Login",
+      "keys": [
+        "login.title",
+        "login.hide_password"
+      ],
+      "how": "type a password, press Show",
+      "expected_files": [
+        "screens/login--password-shown--1280x800--light.webp",
+        "screens/login--password-shown--1280x800--dark.webp",
+        "screens/login--password-shown--pixel7--light.webp",
+        "screens/login--password-shown--pixel7--dark.webp"
+      ],
+      "files": [
+        "screens/login--password-shown--1280x800--light.webp",
+        "screens/login--password-shown--1280x800--dark.webp",
+        "screens/login--password-shown--pixel7--light.webp",
+        "screens/login--password-shown--pixel7--dark.webp"
+      ],
+      "status": "captured",
+      "reason": "",
+      "blocks": [
+        "app-shell",
+        "button",
+        "form-field",
+        "login",
+        "panel",
+        "text-input",
+        "visually-hidden"
+      ]
+    },
+    {
+      "id": "login--submitting",
+      "route": "login",
+      "state": "submitting",
+      "section": "05-ux-and-design.md, Login",
+      "keys": [
+        "login.title",
+        "login.submit"
+      ],
+      "how": "hold POST auth/login, click Log in",
+      "expected_files": [
+        "screens/login--submitting--1280x800--light.webp",
+        "screens/login--submitting--1280x800--dark.webp",
+        "screens/login--submitting--pixel7--light.webp",
+        "screens/login--submitting--pixel7--dark.webp"
+      ],
+      "files": [
+        "screens/login--submitting--1280x800--light.webp",
+        "screens/login--submitting--1280x800--dark.webp",
+        "screens/login--submitting--pixel7--light.webp",
+        "screens/login--submitting--pixel7--dark.webp"
+      ],
+      "status": "captured",
+      "reason": "",
+      "blocks": [
+        "app-shell",
+        "button",
+        "form-field",
+        "login",
+        "panel",
+        "text-input",
+        "visually-hidden"
+      ]
+    },
+    {
+      "id": "login--invalid-credentials",
+      "route": "login",
+      "state": "invalid-credentials",
+      "section": "05-ux-and-design.md, Login",
+      "keys": [
+        "login.title",
+        "errors.invalid_credentials"
+      ],
+      "how": "wrong password",
+      "expected_files": [
+        "screens/login--invalid-credentials--1280x800--light.webp",
+        "screens/login--invalid-credentials--1280x800--dark.webp",
+        "screens/login--invalid-credentials--pixel7--light.webp",
+        "screens/login--invalid-credentials--pixel7--dark.webp"
+      ],
+      "files": [
+        "screens/login--invalid-credentials--1280x800--light.webp",
+        "screens/login--invalid-credentials--1280x800--dark.webp",
+        "screens/login--invalid-credentials--pixel7--light.webp",
+        "screens/login--invalid-credentials--pixel7--dark.webp"
+      ],
+      "status": "captured",
+      "reason": "",
+      "blocks": [
+        "app-shell",
+        "button",
+        "form-field",
+        "form-message",
+        "login",
+        "panel",
+        "text-input",
+        "visually-hidden"
+      ]
+    },
+    {
+      "id": "login--throttled",
+      "route": "login",
+      "state": "throttled",
+      "section": "05-ux-and-design.md, Login",
+      "keys": [
+        "login.title",
+        "errors.rate_limited"
+      ],
+      "how": "POST auth/login answered 429 with Retry-After: 42",
+      "expected_files": [
+        "screens/login--throttled--1280x800--light.webp",
+        "screens/login--throttled--1280x800--dark.webp",
+        "screens/login--throttled--pixel7--light.webp",
+        "screens/login--throttled--pixel7--dark.webp"
+      ],
+      "files": [
+        "screens/login--throttled--1280x800--light.webp",
+        "screens/login--throttled--1280x800--dark.webp",
+        "screens/login--throttled--pixel7--light.webp",
+        "screens/login--throttled--pixel7--dark.webp"
+      ],
+      "status": "captured",
+      "reason": "",
+      "blocks": [
+        "app-shell",
+        "button",
+        "form-field",
+        "form-message",
+        "login",
+        "panel",
+        "text-input",
+        "visually-hidden"
+      ]
+    },
+    {
+      "id": "login--offline",
+      "route": "login",
+      "state": "offline",
+      "section": "05-ux-and-design.md, Login",
+      "keys": [
+        "login.title",
+        "login.offline"
+      ],
+      "how": "context offline before load",
+      "expected_files": [
+        "screens/login--offline--1280x800--light.webp",
+        "screens/login--offline--1280x800--dark.webp",
+        "screens/login--offline--pixel7--light.webp",
+        "screens/login--offline--pixel7--dark.webp"
+      ],
+      "files": [
+        "screens/login--offline--1280x800--light.webp",
+        "screens/login--offline--1280x800--dark.webp",
+        "screens/login--offline--pixel7--light.webp",
+        "screens/login--offline--pixel7--dark.webp"
+      ],
+      "status": "captured",
+      "reason": "",
+      "blocks": [
+        "app-shell",
+        "button",
+        "form-field",
+        "form-message",
+        "login",
+        "panel",
+        "text-input",
+        "visually-hidden"
+      ]
+    },
+    {
+      "id": "setup--step1-password",
+      "route": "setup",
+      "state": "step1-password",
+      "section": "05-ux-and-design.md, Setup",
+      "keys": [
+        "setup.step",
+        "setup.password_title",
+        "change_password.current",
+        "change_password.new",
+        "change_password.confirm",
+        "setup.password_hint",
+        "setup.continue"
+      ],
+      "how": "fresh owner, must_change_password",
+      "expected_files": [
+        "screens/setup--step1-password--1280x800--light.webp",
+        "screens/setup--step1-password--1280x800--dark.webp",
+        "screens/setup--step1-password--pixel7--light.webp",
+        "screens/setup--step1-password--pixel7--dark.webp"
+      ],
+      "files": [
+        "screens/setup--step1-password--1280x800--light.webp",
+        "screens/setup--step1-password--1280x800--dark.webp",
+        "screens/setup--step1-password--pixel7--light.webp",
+        "screens/setup--step1-password--pixel7--dark.webp"
+      ],
+      "status": "captured",
+      "reason": "",
+      "blocks": [
+        "app-shell",
+        "button",
+        "change-password",
+        "form-field",
+        "page-header",
+        "setup",
+        "text-input",
+        "visually-hidden"
+      ]
+    },
+    {
+      "id": "setup--step1-mismatch",
+      "route": "setup",
+      "state": "step1-mismatch",
+      "section": "05-ux-and-design.md, Setup",
+      "keys": [
+        "setup.step",
+        "change_password.mismatch"
+      ],
+      "how": "confirm differs, submit",
+      "expected_files": [
+        "screens/setup--step1-mismatch--1280x800--light.webp",
+        "screens/setup--step1-mismatch--1280x800--dark.webp",
+        "screens/setup--step1-mismatch--pixel7--light.webp",
+        "screens/setup--step1-mismatch--pixel7--dark.webp"
+      ],
+      "files": [
+        "screens/setup--step1-mismatch--1280x800--light.webp",
+        "screens/setup--step1-mismatch--1280x800--dark.webp",
+        "screens/setup--step1-mismatch--pixel7--light.webp",
+        "screens/setup--step1-mismatch--pixel7--dark.webp"
+      ],
+      "status": "captured",
+      "reason": "",
+      "blocks": [
+        "app-shell",
+        "button",
+        "change-password",
+        "form-field",
+        "form-message",
+        "page-header",
+        "setup",
+        "text-input",
+        "visually-hidden"
+      ]
+    },
+    {
+      "id": "setup--step1-wrong-current",
+      "route": "setup",
+      "state": "step1-wrong-current",
+      "section": "05-ux-and-design.md, Setup",
+      "keys": [
+        "setup.step",
+        "change_password.wrong_current"
+      ],
+      "how": "wrong current password, submit",
+      "expected_files": [
+        "screens/setup--step1-wrong-current--1280x800--light.webp",
+        "screens/setup--step1-wrong-current--1280x800--dark.webp",
+        "screens/setup--step1-wrong-current--pixel7--light.webp",
+        "screens/setup--step1-wrong-current--pixel7--dark.webp"
+      ],
+      "files": [
+        "screens/setup--step1-wrong-current--1280x800--light.webp",
+        "screens/setup--step1-wrong-current--1280x800--dark.webp",
+        "screens/setup--step1-wrong-current--pixel7--light.webp",
+        "screens/setup--step1-wrong-current--pixel7--dark.webp"
+      ],
+      "status": "captured",
+      "reason": "",
+      "blocks": [
+        "app-shell",
+        "button",
+        "change-password",
+        "form-field",
+        "form-message",
+        "page-header",
+        "setup",
+        "text-input",
+        "visually-hidden"
+      ]
+    },
+    {
+      "id": "setup--step2-profile",
+      "route": "setup",
+      "state": "step2-profile",
+      "section": "05-ux-and-design.md, Setup",
+      "keys": [
+        "setup.step",
+        "setup.profile_title",
+        "profile.time_zone",
+        "profile.units",
+        "setup.time_zone_help",
+        "setup.units_metric",
+        "setup.units_imperial",
+        "setup.finish"
+      ],
+      "how": "after step 1",
+      "expected_files": [
+        "screens/setup--step2-profile--1280x800--light.webp",
+        "screens/setup--step2-profile--1280x800--dark.webp",
+        "screens/setup--step2-profile--pixel7--light.webp",
+        "screens/setup--step2-profile--pixel7--dark.webp"
+      ],
+      "files": [
+        "screens/setup--step2-profile--1280x800--light.webp",
+        "screens/setup--step2-profile--1280x800--dark.webp",
+        "screens/setup--step2-profile--pixel7--light.webp",
+        "screens/setup--step2-profile--pixel7--dark.webp"
+      ],
+      "status": "captured",
+      "reason": "",
+      "blocks": [
+        "app-shell",
+        "button",
+        "form-field",
+        "page-header",
+        "profile-fields",
+        "segmented",
+        "select-input",
+        "setup",
+        "visually-hidden"
+      ]
+    },
+    {
+      "id": "setup--step2-zone-search",
+      "route": "setup",
+      "state": "step2-zone-search",
+      "section": "05-ux-and-design.md, Setup",
+      "keys": [
+        "setup.step",
+        "profile.time_zone"
+      ],
+      "how": "time-zone combobox open with a search",
+      "expected_files": [
+        "screens/setup--step2-zone-search--1280x800--light.webp",
+        "screens/setup--step2-zone-search--1280x800--dark.webp",
+        "screens/setup--step2-zone-search--pixel7--light.webp",
+        "screens/setup--step2-zone-search--pixel7--dark.webp"
+      ],
+      "files": [
+        "screens/setup--step2-zone-search--1280x800--light.webp",
+        "screens/setup--step2-zone-search--1280x800--dark.webp",
+        "screens/setup--step2-zone-search--pixel7--light.webp",
+        "screens/setup--step2-zone-search--pixel7--dark.webp"
+      ],
+      "status": "captured",
+      "reason": "",
+      "blocks": [
+        "app-shell",
+        "button",
+        "form-field",
+        "page-header",
+        "profile-fields",
+        "segmented",
+        "select-input",
+        "setup",
+        "visually-hidden"
+      ]
+    },
+    {
+      "id": "setup--step2-no-zone-match",
+      "route": "setup",
+      "state": "step2-no-zone-match",
+      "section": "05-ux-and-design.md, Setup",
+      "keys": [
+        "setup.step",
+        "profile.no_time_zone"
+      ],
+      "how": "time-zone search that matches nothing",
+      "expected_files": [
+        "screens/setup--step2-no-zone-match--1280x800--light.webp",
+        "screens/setup--step2-no-zone-match--1280x800--dark.webp",
+        "screens/setup--step2-no-zone-match--pixel7--light.webp",
+        "screens/setup--step2-no-zone-match--pixel7--dark.webp"
+      ],
+      "files": [
+        "screens/setup--step2-no-zone-match--1280x800--light.webp",
+        "screens/setup--step2-no-zone-match--1280x800--dark.webp",
+        "screens/setup--step2-no-zone-match--pixel7--light.webp",
+        "screens/setup--step2-no-zone-match--pixel7--dark.webp"
+      ],
+      "status": "captured",
+      "reason": "",
+      "blocks": [
+        "app-shell",
+        "button",
+        "form-field",
+        "page-header",
+        "profile-fields",
+        "segmented",
+        "select-input",
+        "setup",
+        "visually-hidden"
+      ]
+    },
+    {
+      "id": "today--default",
+      "route": "today",
+      "state": "default",
+      "section": "05-ux-and-design.md, Today",
+      "keys": [
+        "today.title",
+        "today.next_title",
+        "today.days_since_meta",
+        "today.target_label",
+        "today.target_unit",
+        "ns.reason.last_plus_one",
+        "target_sets.label",
+        "target_sets.set",
+        "today.start",
+        "today.choose_another",
+        "today.since_title",
+        "today.since_last",
+        "today.since_days",
+        "today.next_badge",
+        "today.all_exercises",
+        "today.changed_title",
+        "today.weekly_title",
+        "today.weekly_note",
+        "today.show_table",
+        "nav.label",
+        "nav.today",
+        "nav.history",
+        "nav.exercises",
+        "nav.settings",
+        "nav.skip"
+      ],
+      "how": "seeded history, clock at reference as_of",
+      "expected_files": [
+        "screens/today--default--1280x800--light.webp",
+        "screens/today--default--1280x800--dark.webp",
+        "screens/today--default--pixel7--light.webp",
+        "screens/today--default--pixel7--dark.webp"
+      ],
+      "files": [
+        "screens/today--default--1280x800--light.webp",
+        "screens/today--default--1280x800--dark.webp",
+        "screens/today--default--pixel7--light.webp",
+        "screens/today--default--pixel7--dark.webp"
+      ],
+      "status": "captured",
+      "reason": "",
+      "blocks": [
+        "app-shell",
+        "badge",
+        "button",
+        "dialog",
+        "exercise-picker",
+        "insight-list",
+        "nav-bar",
+        "next-target",
+        "page-header",
+        "panel",
+        "since-list",
+        "stat",
+        "target-sets",
+        "today-page",
+        "visually-hidden",
+        "week-bars"
+      ]
+    },
+    {
+      "id": "today--weekly-table",
+      "route": "today",
+      "state": "weekly-table",
+      "section": "05-ux-and-design.md, Today",
+      "keys": [
+        "today.weekly_week",
+        "today.weekly_workouts",
+        "today.week_of",
+        "today.show_chart"
+      ],
+      "how": "press Show as table",
+      "expected_files": [
+        "screens/today--weekly-table--1280x800--light.webp",
+        "screens/today--weekly-table--1280x800--dark.webp",
+        "screens/today--weekly-table--pixel7--light.webp",
+        "screens/today--weekly-table--pixel7--dark.webp"
+      ],
+      "files": [
+        "screens/today--weekly-table--1280x800--light.webp",
+        "screens/today--weekly-table--1280x800--dark.webp",
+        "screens/today--weekly-table--pixel7--light.webp",
+        "screens/today--weekly-table--pixel7--dark.webp"
+      ],
+      "status": "captured",
+      "reason": "",
+      "blocks": [
+        "app-shell",
+        "badge",
+        "button",
+        "data-table",
+        "dialog",
+        "exercise-picker",
+        "insight-list",
+        "nav-bar",
+        "next-target",
+        "page-header",
+        "panel",
+        "since-list",
+        "stat",
+        "target-sets",
+        "today-page",
+        "visually-hidden",
+        "week-bars"
+      ]
+    },
+    {
+      "id": "today--picker-open",
+      "route": "today",
+      "state": "picker-open",
+      "section": "05-ux-and-design.md, Today",
+      "keys": [
+        "pick_exercise.title",
+        "pick_exercise.cancel"
+      ],
+      "how": "press Choose another",
+      "expected_files": [
+        "screens/today--picker-open--1280x800--light.webp",
+        "screens/today--picker-open--1280x800--dark.webp",
+        "screens/today--picker-open--pixel7--light.webp",
+        "screens/today--picker-open--pixel7--dark.webp"
+      ],
+      "files": [
+        "screens/today--picker-open--1280x800--light.webp",
+        "screens/today--picker-open--1280x800--dark.webp",
+        "screens/today--picker-open--pixel7--light.webp",
+        "screens/today--picker-open--pixel7--dark.webp"
+      ],
+      "status": "captured",
+      "reason": "",
+      "blocks": [
+        "app-shell",
+        "badge",
+        "button",
+        "dialog",
+        "exercise-picker",
+        "insight-list",
+        "nav-bar",
+        "next-target",
+        "page-header",
+        "panel",
+        "since-list",
+        "stat",
+        "target-sets",
+        "today-page",
+        "visually-hidden",
+        "week-bars"
+      ]
+    },
+    {
+      "id": "today--active-workout",
+      "route": "today",
+      "state": "active-workout",
+      "section": "05-ux-and-design.md, Today",
+      "keys": [
+        "today.active_title",
+        "today.active_meta",
+        "today.resume"
+      ],
+      "how": "a workout started and not finished",
+      "expected_files": [
+        "screens/today--active-workout--1280x800--light.webp",
+        "screens/today--active-workout--1280x800--dark.webp",
+        "screens/today--active-workout--pixel7--light.webp",
+        "screens/today--active-workout--pixel7--dark.webp"
+      ],
+      "files": [
+        "screens/today--active-workout--1280x800--light.webp",
+        "screens/today--active-workout--1280x800--dark.webp",
+        "screens/today--active-workout--pixel7--light.webp",
+        "screens/today--active-workout--pixel7--dark.webp"
+      ],
+      "status": "captured",
+      "reason": "",
+      "blocks": [
+        "app-shell",
+        "badge",
+        "button",
+        "dialog",
+        "exercise-picker",
+        "insight-list",
+        "nav-bar",
+        "page-header",
+        "panel",
+        "since-list",
+        "today-page",
+        "visually-hidden",
+        "week-bars"
+      ],
+      "note": "browser clock on real time (the server ages active workouts by its own clock), so dates follow the capture day"
+    },
+    {
+      "id": "today--pick-exercise",
+      "route": "today",
+      "state": "pick-exercise",
+      "section": "05-ux-and-design.md, Today",
+      "keys": [
+        "today.pick_title",
+        "today.choose_another"
+      ],
+      "how": "dashboard answer with next_session null (intercepted)",
+      "expected_files": [
+        "screens/today--pick-exercise--1280x800--light.webp",
+        "screens/today--pick-exercise--1280x800--dark.webp",
+        "screens/today--pick-exercise--pixel7--light.webp",
+        "screens/today--pick-exercise--pixel7--dark.webp"
+      ],
+      "files": [
+        "screens/today--pick-exercise--1280x800--light.webp",
+        "screens/today--pick-exercise--1280x800--dark.webp",
+        "screens/today--pick-exercise--pixel7--light.webp",
+        "screens/today--pick-exercise--pixel7--dark.webp"
+      ],
+      "status": "captured",
+      "reason": "",
+      "blocks": [
+        "app-shell",
+        "button",
+        "dialog",
+        "exercise-picker",
+        "insight-list",
+        "nav-bar",
+        "page-header",
+        "panel",
+        "since-list",
+        "today-page",
+        "visually-hidden",
+        "week-bars"
+      ],
+      "note": "dashboard answer edited: next_session null"
+    },
+    {
+      "id": "today--no-exercises",
+      "route": "today",
+      "state": "no-exercises",
+      "section": "05-ux-and-design.md, Today",
+      "keys": [
+        "today.no_exercises",
+        "exercises.new"
+      ],
+      "how": "workouts exist but every exercise archived",
+      "expected_files": [
+        "screens/today--no-exercises--1280x800--light.webp",
+        "screens/today--no-exercises--1280x800--dark.webp",
+        "screens/today--no-exercises--pixel7--light.webp",
+        "screens/today--no-exercises--pixel7--dark.webp"
+      ],
+      "files": [
+        "screens/today--no-exercises--1280x800--light.webp",
+        "screens/today--no-exercises--1280x800--dark.webp",
+        "screens/today--no-exercises--pixel7--light.webp",
+        "screens/today--no-exercises--pixel7--dark.webp"
+      ],
+      "status": "captured",
+      "reason": "",
+      "blocks": [
+        "app-shell",
+        "button",
+        "dialog",
+        "empty-state",
+        "exercise-picker",
+        "insight-list",
+        "nav-bar",
+        "page-header",
+        "panel",
+        "today-page",
+        "visually-hidden",
+        "week-bars"
+      ],
+      "note": "the fixture's workouts with every exercise archived"
+    },
+    {
+      "id": "today--hero-timed",
+      "route": "today",
+      "state": "hero-timed",
+      "section": "05-ux-and-design.md, Today",
+      "keys": [
+        "today.next_title",
+        "today.target_unit_time",
+        "ns.reason.last_plus_one_time"
+      ],
+      "how": "dashboard answer whose next_session is Plank (intercepted)",
+      "expected_files": [
+        "screens/today--hero-timed--1280x800--light.webp",
+        "screens/today--hero-timed--1280x800--dark.webp",
+        "screens/today--hero-timed--pixel7--light.webp",
+        "screens/today--hero-timed--pixel7--dark.webp"
+      ],
+      "files": [
+        "screens/today--hero-timed--1280x800--light.webp",
+        "screens/today--hero-timed--1280x800--dark.webp",
+        "screens/today--hero-timed--pixel7--light.webp",
+        "screens/today--hero-timed--pixel7--dark.webp"
+      ],
+      "status": "captured",
+      "reason": "",
+      "blocks": [
+        "app-shell",
+        "badge",
+        "button",
+        "dialog",
+        "exercise-picker",
+        "insight-list",
+        "nav-bar",
+        "next-target",
+        "page-header",
+        "panel",
+        "since-list",
+        "stat",
+        "target-sets",
+        "today-page",
+        "visually-hidden",
+        "week-bars"
+      ],
+      "note": "dashboard answer edited to suggest Plank (target 2:45 in 3 sets); everything else is the fixture"
+    },
+    {
+      "id": "today--first-run-empty",
+      "route": "today",
+      "state": "first-run-empty",
+      "section": "05-ux-and-design.md, Today",
+      "keys": [
+        "today.checklist_title",
+        "today.checklist_add",
+        "today.checklist_log",
+        "today.checklist_todo"
+      ],
+      "how": "empty database after setup",
+      "expected_files": [
+        "screens/today--first-run-empty--1280x800--light.webp",
+        "screens/today--first-run-empty--1280x800--dark.webp",
+        "screens/today--first-run-empty--pixel7--light.webp",
+        "screens/today--first-run-empty--pixel7--dark.webp"
+      ],
+      "files": [
+        "screens/today--first-run-empty--1280x800--light.webp",
+        "screens/today--first-run-empty--1280x800--dark.webp",
+        "screens/today--first-run-empty--pixel7--light.webp",
+        "screens/today--first-run-empty--pixel7--dark.webp"
+      ],
+      "status": "captured",
+      "reason": "",
+      "blocks": [
+        "app-shell",
+        "checklist",
+        "dialog",
+        "exercise-picker",
+        "nav-bar",
+        "page-header",
+        "panel",
+        "today-page",
+        "visually-hidden"
+      ]
+    },
+    {
+      "id": "today--first-run-has-exercise",
+      "route": "today",
+      "state": "first-run-has-exercise",
+      "section": "05-ux-and-design.md, Today",
+      "keys": [
+        "today.checklist_title",
+        "today.checklist_done",
+        "today.checklist_todo"
+      ],
+      "how": "one exercise, no workouts",
+      "expected_files": [
+        "screens/today--first-run-has-exercise--1280x800--light.webp",
+        "screens/today--first-run-has-exercise--1280x800--dark.webp",
+        "screens/today--first-run-has-exercise--pixel7--light.webp",
+        "screens/today--first-run-has-exercise--pixel7--dark.webp"
+      ],
+      "files": [
+        "screens/today--first-run-has-exercise--1280x800--light.webp",
+        "screens/today--first-run-has-exercise--1280x800--dark.webp",
+        "screens/today--first-run-has-exercise--pixel7--light.webp",
+        "screens/today--first-run-has-exercise--pixel7--dark.webp"
+      ],
+      "status": "captured",
+      "reason": "",
+      "blocks": [
+        "app-shell",
+        "checklist",
+        "dialog",
+        "exercise-picker",
+        "nav-bar",
+        "page-header",
+        "panel",
+        "today-page",
+        "visually-hidden"
+      ]
+    },
+    {
+      "id": "today--no-insights",
+      "route": "today",
+      "state": "no-insights",
+      "section": "05-ux-and-design.md, Today",
+      "keys": [
+        "today.since_title",
+        "today.weekly_title"
+      ],
+      "how": "dashboard answer with insights [] (intercepted): What changed is not rendered",
+      "expected_files": [
+        "screens/today--no-insights--1280x800--light.webp",
+        "screens/today--no-insights--1280x800--dark.webp",
+        "screens/today--no-insights--pixel7--light.webp",
+        "screens/today--no-insights--pixel7--dark.webp"
+      ],
+      "files": [
+        "screens/today--no-insights--1280x800--light.webp",
+        "screens/today--no-insights--1280x800--dark.webp",
+        "screens/today--no-insights--pixel7--light.webp",
+        "screens/today--no-insights--pixel7--dark.webp"
+      ],
+      "status": "captured",
+      "reason": "",
+      "blocks": [
+        "app-shell",
+        "badge",
+        "button",
+        "dialog",
+        "exercise-picker",
+        "nav-bar",
+        "next-target",
+        "page-header",
+        "panel",
+        "since-list",
+        "stat",
+        "target-sets",
+        "today-page",
+        "visually-hidden",
+        "week-bars"
+      ],
+      "note": "dashboard answer edited: insights []"
+    },
+    {
+      "id": "log--first-set",
+      "route": "log",
+      "state": "first-set",
+      "section": "05-ux-and-design.md, Log session",
+      "keys": [
+        "log.eyebrow",
+        "log.finish",
+        "log.sets",
+        "log.set_index",
+        "log.status_now",
+        "log.stepper_label",
+        "log.stepper_hint",
+        "log.decrement",
+        "log.increment",
+        "log.rir_legend",
+        "log.rir_skip",
+        "log.rir_most",
+        "log.log_set"
+      ],
+      "how": "Start from Today",
+      "expected_files": [
+        "screens/log--first-set--1280x800--light.webp",
+        "screens/log--first-set--1280x800--dark.webp",
+        "screens/log--first-set--pixel7--light.webp",
+        "screens/log--first-set--pixel7--dark.webp"
+      ],
+      "files": [
+        "screens/log--first-set--1280x800--light.webp",
+        "screens/log--first-set--1280x800--dark.webp",
+        "screens/log--first-set--pixel7--light.webp",
+        "screens/log--first-set--pixel7--dark.webp"
+      ],
+      "status": "captured",
+      "reason": "",
+      "blocks": [
+        "action-bar",
+        "app-shell",
+        "button",
+        "dialog",
+        "exercise-picker",
+        "log-page",
+        "page-header",
+        "segmented",
+        "set-list",
+        "stepper",
+        "visually-hidden"
+      ]
+    },
+    {
+      "id": "log--resting",
+      "route": "log",
+      "state": "resting",
+      "section": "05-ux-and-design.md, Log session",
+      "keys": [
+        "log.status_saved",
+        "log.rest_label",
+        "log.rest_add",
+        "log.rest_skip"
+      ],
+      "how": "two sets logged, timer counting",
+      "expected_files": [
+        "screens/log--resting--1280x800--light.webp",
+        "screens/log--resting--1280x800--dark.webp",
+        "screens/log--resting--pixel7--light.webp",
+        "screens/log--resting--pixel7--dark.webp"
+      ],
+      "files": [
+        "screens/log--resting--1280x800--light.webp",
+        "screens/log--resting--1280x800--dark.webp",
+        "screens/log--resting--pixel7--light.webp",
+        "screens/log--resting--pixel7--dark.webp"
+      ],
+      "status": "captured",
+      "reason": "",
+      "blocks": [
+        "action-bar",
+        "app-shell",
+        "button",
+        "dialog",
+        "exercise-picker",
+        "log-page",
+        "page-header",
+        "rest-timer",
+        "segmented",
+        "set-list",
+        "stepper",
+        "visually-hidden"
+      ],
+      "note": "browser clock advanced 14 s into the 2:00 rest"
+    },
+    {
+      "id": "log--rest-over",
+      "route": "log",
+      "state": "rest-over",
+      "section": "05-ux-and-design.md, Log session",
+      "keys": [
+        "log.rest_done"
+      ],
+      "how": "clock run past the rest target",
+      "expected_files": [
+        "screens/log--rest-over--1280x800--light.webp",
+        "screens/log--rest-over--1280x800--dark.webp",
+        "screens/log--rest-over--pixel7--light.webp",
+        "screens/log--rest-over--pixel7--dark.webp"
+      ],
+      "files": [
+        "screens/log--rest-over--1280x800--light.webp",
+        "screens/log--rest-over--1280x800--dark.webp",
+        "screens/log--rest-over--pixel7--light.webp",
+        "screens/log--rest-over--pixel7--dark.webp"
+      ],
+      "status": "captured",
+      "reason": "",
+      "blocks": [
+        "action-bar",
+        "app-shell",
+        "button",
+        "dialog",
+        "exercise-picker",
+        "log-page",
+        "page-header",
+        "rest-timer",
+        "segmented",
+        "set-list",
+        "stepper",
+        "visually-hidden"
+      ],
+      "note": "browser clock fast-forwarded past the 2:00 rest"
+    },
+    {
+      "id": "log--correcting-set",
+      "route": "log",
+      "state": "correcting-set",
+      "section": "05-ux-and-design.md, Log session",
+      "keys": [
+        "log.stepper_label",
+        "log.status_saved"
+      ],
+      "how": "tap a logged set",
+      "expected_files": [
+        "screens/log--correcting-set--1280x800--light.webp",
+        "screens/log--correcting-set--1280x800--dark.webp",
+        "screens/log--correcting-set--pixel7--light.webp",
+        "screens/log--correcting-set--pixel7--dark.webp"
+      ],
+      "files": [
+        "screens/log--correcting-set--1280x800--light.webp",
+        "screens/log--correcting-set--1280x800--dark.webp",
+        "screens/log--correcting-set--pixel7--light.webp",
+        "screens/log--correcting-set--pixel7--dark.webp"
+      ],
+      "status": "captured",
+      "reason": "",
+      "blocks": [
+        "action-bar",
+        "app-shell",
+        "button",
+        "dialog",
+        "exercise-picker",
+        "log-page",
+        "page-header",
+        "segmented",
+        "set-list",
+        "stepper",
+        "visually-hidden"
+      ]
+    },
+    {
+      "id": "log--last-set-done",
+      "route": "log",
+      "state": "last-set-done",
+      "section": "05-ux-and-design.md, Log session",
+      "keys": [
+        "log.finish_exercise",
+        "log.add_set",
+        "log.add_exercise"
+      ],
+      "how": "every planned set logged",
+      "expected_files": [
+        "screens/log--last-set-done--1280x800--light.webp",
+        "screens/log--last-set-done--1280x800--dark.webp",
+        "screens/log--last-set-done--pixel7--light.webp",
+        "screens/log--last-set-done--pixel7--dark.webp"
+      ],
+      "files": [
+        "screens/log--last-set-done--1280x800--light.webp",
+        "screens/log--last-set-done--1280x800--dark.webp",
+        "screens/log--last-set-done--pixel7--light.webp",
+        "screens/log--last-set-done--pixel7--dark.webp"
+      ],
+      "status": "captured",
+      "reason": "",
+      "blocks": [
+        "action-bar",
+        "app-shell",
+        "button",
+        "dialog",
+        "exercise-picker",
+        "log-page",
+        "page-header",
+        "set-list",
+        "visually-hidden"
+      ]
+    },
+    {
+      "id": "log--add-exercise-picker",
+      "route": "log",
+      "state": "add-exercise-picker",
+      "section": "05-ux-and-design.md, Log session",
+      "keys": [
+        "pick_exercise.title",
+        "log.add_exercise"
+      ],
+      "how": "press Add exercise",
+      "expected_files": [
+        "screens/log--add-exercise-picker--1280x800--light.webp",
+        "screens/log--add-exercise-picker--1280x800--dark.webp",
+        "screens/log--add-exercise-picker--pixel7--light.webp",
+        "screens/log--add-exercise-picker--pixel7--dark.webp"
+      ],
+      "files": [
+        "screens/log--add-exercise-picker--1280x800--light.webp",
+        "screens/log--add-exercise-picker--1280x800--dark.webp",
+        "screens/log--add-exercise-picker--pixel7--light.webp",
+        "screens/log--add-exercise-picker--pixel7--dark.webp"
+      ],
+      "status": "captured",
+      "reason": "",
+      "blocks": [
+        "action-bar",
+        "app-shell",
+        "button",
+        "dialog",
+        "exercise-picker",
+        "log-page",
+        "page-header",
+        "set-list",
+        "visually-hidden"
+      ]
+    },
+    {
+      "id": "log--multi-exercise",
+      "route": "log",
+      "state": "multi-exercise",
+      "section": "05-ux-and-design.md, Log session",
+      "keys": [
+        "log.exercise_legend",
+        "log.finish_workout"
+      ],
+      "how": "a second exercise added",
+      "expected_files": [
+        "screens/log--multi-exercise--1280x800--light.webp",
+        "screens/log--multi-exercise--1280x800--dark.webp",
+        "screens/log--multi-exercise--pixel7--light.webp",
+        "screens/log--multi-exercise--pixel7--dark.webp"
+      ],
+      "files": [
+        "screens/log--multi-exercise--1280x800--light.webp",
+        "screens/log--multi-exercise--1280x800--dark.webp",
+        "screens/log--multi-exercise--pixel7--light.webp",
+        "screens/log--multi-exercise--pixel7--dark.webp"
+      ],
+      "status": "captured",
+      "reason": "",
+      "blocks": [
+        "action-bar",
+        "app-shell",
+        "button",
+        "dialog",
+        "exercise-picker",
+        "log-page",
+        "page-header",
+        "segmented",
+        "set-list",
+        "stepper",
+        "visually-hidden"
+      ]
+    },
+    {
+      "id": "log--timed",
+      "route": "log",
+      "state": "timed",
+      "section": "05-ux-and-design.md, Log session",
+      "keys": [
+        "log.eyebrow_time",
+        "log.stepper_label_time",
+        "log.decrement_time",
+        "log.increment_time",
+        "log.log_set_time"
+      ],
+      "how": "start Plank",
+      "expected_files": [
+        "screens/log--timed--1280x800--light.webp",
+        "screens/log--timed--1280x800--dark.webp",
+        "screens/log--timed--pixel7--light.webp",
+        "screens/log--timed--pixel7--dark.webp"
+      ],
+      "files": [
+        "screens/log--timed--1280x800--light.webp",
+        "screens/log--timed--1280x800--dark.webp",
+        "screens/log--timed--pixel7--light.webp",
+        "screens/log--timed--pixel7--dark.webp"
+      ],
+      "status": "captured",
+      "reason": "",
+      "blocks": [
+        "action-bar",
+        "app-shell",
+        "button",
+        "dialog",
+        "exercise-picker",
+        "log-page",
+        "page-header",
+        "segmented",
+        "set-list",
+        "stepper",
+        "visually-hidden"
+      ]
+    },
+    {
+      "id": "log--unilateral",
+      "route": "log",
+      "state": "unilateral",
+      "section": "05-ux-and-design.md, Log session",
+      "keys": [
+        "log.side_legend",
+        "log.side_each",
+        "log.side_left",
+        "log.side_right",
+        "log.added_load_label",
+        "log.load_decrement",
+        "log.load_increment",
+        "log.unit_metric"
+      ],
+      "how": "start Pistol squat",
+      "expected_files": [
+        "screens/log--unilateral--1280x800--light.webp",
+        "screens/log--unilateral--1280x800--dark.webp",
+        "screens/log--unilateral--pixel7--light.webp",
+        "screens/log--unilateral--pixel7--dark.webp"
+      ],
+      "files": [
+        "screens/log--unilateral--1280x800--light.webp",
+        "screens/log--unilateral--1280x800--dark.webp",
+        "screens/log--unilateral--pixel7--light.webp",
+        "screens/log--unilateral--pixel7--dark.webp"
+      ],
+      "status": "captured",
+      "reason": "",
+      "blocks": [
+        "action-bar",
+        "app-shell",
+        "button",
+        "dialog",
+        "exercise-picker",
+        "log-page",
+        "page-header",
+        "segmented",
+        "set-list",
+        "stepper",
+        "visually-hidden"
+      ]
+    },
+    {
+      "id": "log--external-load",
+      "route": "log",
+      "state": "external-load",
+      "section": "05-ux-and-design.md, Log session",
+      "keys": [
+        "log.load_label",
+        "log.load_metric"
+      ],
+      "how": "an exercise with load_mode external",
+      "expected_files": [
+        "screens/log--external-load--1280x800--light.webp",
+        "screens/log--external-load--1280x800--dark.webp",
+        "screens/log--external-load--pixel7--light.webp",
+        "screens/log--external-load--pixel7--dark.webp"
+      ],
+      "files": [
+        "screens/log--external-load--1280x800--light.webp",
+        "screens/log--external-load--1280x800--dark.webp",
+        "screens/log--external-load--pixel7--light.webp",
+        "screens/log--external-load--pixel7--dark.webp"
+      ],
+      "status": "captured",
+      "reason": "",
+      "blocks": [
+        "action-bar",
+        "app-shell",
+        "button",
+        "dialog",
+        "exercise-picker",
+        "log-page",
+        "page-header",
+        "segmented",
+        "set-list",
+        "stepper",
+        "visually-hidden"
+      ],
+      "note": "a Back squat exercise (load_mode external, no history) created through the API; load stepped up to 60 kg"
+    },
+    {
+      "id": "log--before-prefill",
+      "route": "log",
+      "state": "before-prefill",
+      "section": "05-ux-and-design.md, Log session",
+      "keys": [
+        "log.title"
+      ],
+      "how": "prefill request held: eyebrow reads Workout",
+      "expected_files": [
+        "screens/log--before-prefill--1280x800--light.webp",
+        "screens/log--before-prefill--1280x800--dark.webp",
+        "screens/log--before-prefill--pixel7--light.webp",
+        "screens/log--before-prefill--pixel7--dark.webp"
+      ],
+      "files": [
+        "screens/log--before-prefill--1280x800--light.webp",
+        "screens/log--before-prefill--1280x800--dark.webp",
+        "screens/log--before-prefill--pixel7--light.webp",
+        "screens/log--before-prefill--pixel7--dark.webp"
+      ],
+      "status": "captured",
+      "reason": "",
+      "blocks": [
+        "app-shell",
+        "button",
+        "log-page",
+        "page-header",
+        "skeleton",
+        "visually-hidden"
+      ],
+      "note": "the prefill request is never answered, so the screen keeps its skeleton below the header"
+    },
+    {
+      "id": "log--banner-offline",
+      "route": "log",
+      "state": "banner-offline",
+      "section": "05-ux-and-design.md, Log session",
+      "keys": [
+        "sync.offline",
+        "log.status_pending"
+      ],
+      "how": "context offline, two sets logged",
+      "expected_files": [
+        "screens/log--banner-offline--1280x800--light.webp",
+        "screens/log--banner-offline--1280x800--dark.webp",
+        "screens/log--banner-offline--pixel7--light.webp",
+        "screens/log--banner-offline--pixel7--dark.webp"
+      ],
+      "files": [
+        "screens/log--banner-offline--1280x800--light.webp",
+        "screens/log--banner-offline--1280x800--dark.webp",
+        "screens/log--banner-offline--pixel7--light.webp",
+        "screens/log--banner-offline--pixel7--dark.webp"
+      ],
+      "status": "captured",
+      "reason": "",
+      "blocks": [
+        "action-bar",
+        "app-shell",
+        "button",
+        "connection-banner",
+        "dialog",
+        "exercise-picker",
+        "log-page",
+        "page-header",
+        "segmented",
+        "set-list",
+        "stepper",
+        "visually-hidden"
+      ]
+    },
+    {
+      "id": "log--banner-syncing",
+      "route": "log",
+      "state": "banner-syncing",
+      "section": "05-ux-and-design.md, Log session",
+      "keys": [
+        "sync.syncing"
+      ],
+      "how": "back online, replayed PUT held",
+      "expected_files": [
+        "screens/log--banner-syncing--1280x800--light.webp",
+        "screens/log--banner-syncing--1280x800--dark.webp",
+        "screens/log--banner-syncing--pixel7--light.webp",
+        "screens/log--banner-syncing--pixel7--dark.webp"
+      ],
+      "files": [
+        "screens/log--banner-syncing--1280x800--light.webp",
+        "screens/log--banner-syncing--1280x800--dark.webp",
+        "screens/log--banner-syncing--pixel7--light.webp",
+        "screens/log--banner-syncing--pixel7--dark.webp"
+      ],
+      "status": "captured",
+      "reason": "",
+      "blocks": [
+        "action-bar",
+        "app-shell",
+        "button",
+        "connection-banner",
+        "dialog",
+        "exercise-picker",
+        "log-page",
+        "page-header",
+        "segmented",
+        "set-list",
+        "stepper",
+        "visually-hidden"
+      ],
+      "note": "the replayed PUT of set 1 is held unanswered"
+    },
+    {
+      "id": "log--banner-failed",
+      "route": "log",
+      "state": "banner-failed",
+      "section": "05-ux-and-design.md, Log session",
+      "keys": [
+        "sync.failed",
+        "sync.review",
+        "log.status_failed",
+        "log.retry",
+        "log.retry_set"
+      ],
+      "how": "replayed PUT answered 422",
+      "expected_files": [
+        "screens/log--banner-failed--1280x800--light.webp",
+        "screens/log--banner-failed--1280x800--dark.webp",
+        "screens/log--banner-failed--pixel7--light.webp",
+        "screens/log--banner-failed--pixel7--dark.webp"
+      ],
+      "files": [
+        "screens/log--banner-failed--1280x800--light.webp",
+        "screens/log--banner-failed--1280x800--dark.webp",
+        "screens/log--banner-failed--pixel7--light.webp",
+        "screens/log--banner-failed--pixel7--dark.webp"
+      ],
+      "status": "captured",
+      "reason": "",
+      "blocks": [
+        "action-bar",
+        "app-shell",
+        "button",
+        "connection-banner",
+        "dialog",
+        "exercise-picker",
+        "form-message",
+        "log-page",
+        "page-header",
+        "router-link-active",
+        "router-link-exact-active",
+        "segmented",
+        "set-list",
+        "stepper",
+        "visually-hidden"
+      ],
+      "note": "the replayed PUT of set 1 answered 422 validation_failed by the capture; set 2 synced"
+    },
+    {
+      "id": "log--banner-signed-out",
+      "route": "log",
+      "state": "banner-signed-out",
+      "section": "05-ux-and-design.md, Log session",
+      "keys": [
+        "sync.reauth"
+      ],
+      "how": "replayed PUT and auth/me answered 401",
+      "expected_files": [
+        "screens/log--banner-signed-out--1280x800--light.webp",
+        "screens/log--banner-signed-out--1280x800--dark.webp",
+        "screens/log--banner-signed-out--pixel7--light.webp",
+        "screens/log--banner-signed-out--pixel7--dark.webp"
+      ],
+      "files": [
+        "screens/log--banner-signed-out--1280x800--light.webp",
+        "screens/log--banner-signed-out--1280x800--dark.webp",
+        "screens/log--banner-signed-out--pixel7--light.webp",
+        "screens/log--banner-signed-out--pixel7--dark.webp"
+      ],
+      "status": "captured",
+      "reason": "",
+      "blocks": [
+        "action-bar",
+        "app-shell",
+        "button",
+        "connection-banner",
+        "dialog",
+        "exercise-picker",
+        "log-page",
+        "page-header",
+        "segmented",
+        "set-list",
+        "stepper",
+        "visually-hidden"
+      ],
+      "note": "after going back online the replayed PUT and GET auth/me are answered 401 by the capture"
+    },
+    {
+      "id": "workout--default",
+      "route": "workout",
+      "state": "default",
+      "section": "05-ux-and-design.md, Workout",
+      "keys": [
+        "workout.eyebrow",
+        "workout.summary",
+        "workout.summary_change",
+        "workout.new_best",
+        "workout.sets",
+        "workout.set_index",
+        "workout.reps",
+        "workout.details",
+        "workout.notes",
+        "workout.bodyweight",
+        "workout.edit",
+        "workout.delete"
+      ],
+      "how": "a fixture workout with a PR",
+      "expected_files": [
+        "screens/workout--default--1280x800--light.webp",
+        "screens/workout--default--1280x800--dark.webp",
+        "screens/workout--default--pixel7--light.webp",
+        "screens/workout--default--pixel7--dark.webp"
+      ],
+      "files": [
+        "screens/workout--default--1280x800--light.webp",
+        "screens/workout--default--1280x800--dark.webp",
+        "screens/workout--default--pixel7--light.webp",
+        "screens/workout--default--pixel7--dark.webp"
+      ],
+      "status": "captured",
+      "reason": "",
+      "blocks": [
+        "app-shell",
+        "badge",
+        "button",
+        "dialog",
+        "nav-bar",
+        "page-header",
+        "panel",
+        "session-summary",
+        "visually-hidden",
+        "workout-page",
+        "workout-sets"
+      ],
+      "note": "a fixture workout with a PR; its notes and bodyweight (78.5 kg) were set through PATCH workouts/<id>"
+    },
+    {
+      "id": "workout--first-session",
+      "route": "workout",
+      "state": "first-session",
+      "section": "05-ux-and-design.md, Workout",
+      "keys": [
+        "workout.first_session"
+      ],
+      "how": "a workout holding an exercise's first session",
+      "expected_files": [
+        "screens/workout--first-session--1280x800--light.webp",
+        "screens/workout--first-session--1280x800--dark.webp",
+        "screens/workout--first-session--pixel7--light.webp",
+        "screens/workout--first-session--pixel7--dark.webp"
+      ],
+      "files": [
+        "screens/workout--first-session--1280x800--light.webp",
+        "screens/workout--first-session--1280x800--dark.webp",
+        "screens/workout--first-session--pixel7--light.webp",
+        "screens/workout--first-session--pixel7--dark.webp"
+      ],
+      "status": "captured",
+      "reason": "",
+      "blocks": [
+        "app-shell",
+        "badge",
+        "button",
+        "dialog",
+        "nav-bar",
+        "page-header",
+        "panel",
+        "session-summary",
+        "visually-hidden",
+        "workout-page",
+        "workout-sets"
+      ]
+    },
+    {
+      "id": "workout--timed",
+      "route": "workout",
+      "state": "timed",
+      "section": "05-ux-and-design.md, Workout",
+      "keys": [
+        "workout.summary_change"
+      ],
+      "how": "a fixture workout holding Plank",
+      "expected_files": [
+        "screens/workout--timed--1280x800--light.webp",
+        "screens/workout--timed--1280x800--dark.webp",
+        "screens/workout--timed--pixel7--light.webp",
+        "screens/workout--timed--pixel7--dark.webp"
+      ],
+      "files": [
+        "screens/workout--timed--1280x800--light.webp",
+        "screens/workout--timed--1280x800--dark.webp",
+        "screens/workout--timed--pixel7--light.webp",
+        "screens/workout--timed--pixel7--dark.webp"
+      ],
+      "status": "captured",
+      "reason": "",
+      "blocks": [
+        "app-shell",
+        "badge",
+        "button",
+        "dialog",
+        "nav-bar",
+        "page-header",
+        "panel",
+        "session-summary",
+        "visually-hidden",
+        "workout-page",
+        "workout-sets"
+      ]
+    },
+    {
+      "id": "workout--zone-differs",
+      "route": "workout",
+      "state": "zone-differs",
+      "section": "05-ux-and-design.md, Workout",
+      "keys": [
+        "workout.time_in_zone"
+      ],
+      "how": "a workout created in another time zone",
+      "expected_files": [
+        "screens/workout--zone-differs--1280x800--light.webp",
+        "screens/workout--zone-differs--1280x800--dark.webp",
+        "screens/workout--zone-differs--pixel7--light.webp",
+        "screens/workout--zone-differs--pixel7--dark.webp"
+      ],
+      "files": [
+        "screens/workout--zone-differs--1280x800--light.webp",
+        "screens/workout--zone-differs--1280x800--dark.webp",
+        "screens/workout--zone-differs--pixel7--light.webp",
+        "screens/workout--zone-differs--pixel7--dark.webp"
+      ],
+      "status": "captured",
+      "reason": "",
+      "blocks": [
+        "app-shell",
+        "badge",
+        "button",
+        "dialog",
+        "nav-bar",
+        "page-header",
+        "panel",
+        "session-summary",
+        "visually-hidden",
+        "workout-page",
+        "workout-sets"
+      ],
+      "note": "the fixture's Lisbon session (profile zone Europe/Istanbul)"
+    },
+    {
+      "id": "workout--no-notes-bodyweight",
+      "route": "workout",
+      "state": "no-notes-bodyweight",
+      "section": "05-ux-and-design.md, Workout",
+      "keys": [
+        "workout.no_notes",
+        "workout.no_bodyweight"
+      ],
+      "how": "a workout without notes and bodyweight",
+      "expected_files": [
+        "screens/workout--no-notes-bodyweight--1280x800--light.webp",
+        "screens/workout--no-notes-bodyweight--1280x800--dark.webp",
+        "screens/workout--no-notes-bodyweight--pixel7--light.webp",
+        "screens/workout--no-notes-bodyweight--pixel7--dark.webp"
+      ],
+      "files": [
+        "screens/workout--no-notes-bodyweight--1280x800--light.webp",
+        "screens/workout--no-notes-bodyweight--1280x800--dark.webp",
+        "screens/workout--no-notes-bodyweight--pixel7--light.webp",
+        "screens/workout--no-notes-bodyweight--pixel7--dark.webp"
+      ],
+      "status": "captured",
+      "reason": "",
+      "blocks": [
+        "app-shell",
+        "button",
+        "dialog",
+        "nav-bar",
+        "page-header",
+        "panel",
+        "session-summary",
+        "visually-hidden",
+        "workout-page",
+        "workout-sets"
+      ]
+    },
+    {
+      "id": "workout--editing",
+      "route": "workout",
+      "state": "editing",
+      "section": "05-ux-and-design.md, Workout",
+      "keys": [
+        "workout.stepper_label",
+        "workout.decrement",
+        "workout.increment",
+        "workout.add_set",
+        "workout.start_time",
+        "workout.bodyweight_metric",
+        "workout.save",
+        "workout.cancel"
+      ],
+      "how": "press Edit",
+      "expected_files": [
+        "screens/workout--editing--1280x800--light.webp",
+        "screens/workout--editing--1280x800--dark.webp",
+        "screens/workout--editing--pixel7--light.webp",
+        "screens/workout--editing--pixel7--dark.webp"
+      ],
+      "files": [
+        "screens/workout--editing--1280x800--light.webp",
+        "screens/workout--editing--1280x800--dark.webp",
+        "screens/workout--editing--pixel7--light.webp",
+        "screens/workout--editing--pixel7--dark.webp"
+      ],
+      "status": "captured",
+      "reason": "",
+      "blocks": [
+        "app-shell",
+        "badge",
+        "button",
+        "dialog",
+        "form-field",
+        "nav-bar",
+        "page-header",
+        "panel",
+        "session-summary",
+        "stepper",
+        "text-input",
+        "visually-hidden",
+        "workout-page",
+        "workout-sets"
+      ]
+    },
+    {
+      "id": "workout--delete-dialog",
+      "route": "workout",
+      "state": "delete-dialog",
+      "section": "05-ux-and-design.md, Workout",
+      "keys": [
+        "workout.delete_confirm",
+        "workout.delete"
+      ],
+      "how": "press Delete workout",
+      "expected_files": [
+        "screens/workout--delete-dialog--1280x800--light.webp",
+        "screens/workout--delete-dialog--1280x800--dark.webp",
+        "screens/workout--delete-dialog--pixel7--light.webp",
+        "screens/workout--delete-dialog--pixel7--dark.webp"
+      ],
+      "files": [
+        "screens/workout--delete-dialog--1280x800--light.webp",
+        "screens/workout--delete-dialog--1280x800--dark.webp",
+        "screens/workout--delete-dialog--pixel7--light.webp",
+        "screens/workout--delete-dialog--pixel7--dark.webp"
+      ],
+      "status": "captured",
+      "reason": "",
+      "blocks": [
+        "app-shell",
+        "badge",
+        "button",
+        "dialog",
+        "nav-bar",
+        "page-header",
+        "panel",
+        "session-summary",
+        "visually-hidden",
+        "workout-page",
+        "workout-sets"
+      ]
+    },
+    {
+      "id": "workout--summary-loading",
+      "route": "workout",
+      "state": "summary-loading",
+      "section": "05-ux-and-design.md, Workout",
+      "keys": [
+        "common.loading"
+      ],
+      "how": "summary request held",
+      "expected_files": [
+        "screens/workout--summary-loading--1280x800--light.webp",
+        "screens/workout--summary-loading--1280x800--dark.webp",
+        "screens/workout--summary-loading--pixel7--light.webp",
+        "screens/workout--summary-loading--pixel7--dark.webp"
+      ],
+      "files": [
+        "screens/workout--summary-loading--1280x800--light.webp",
+        "screens/workout--summary-loading--1280x800--dark.webp",
+        "screens/workout--summary-loading--pixel7--light.webp",
+        "screens/workout--summary-loading--pixel7--dark.webp"
+      ],
+      "status": "captured",
+      "reason": "",
+      "blocks": [
+        "app-shell",
+        "button",
+        "dialog",
+        "nav-bar",
+        "page-header",
+        "panel",
+        "skeleton",
+        "visually-hidden",
+        "workout-page",
+        "workout-sets"
+      ],
+      "note": "the summary request never answered"
+    },
+    {
+      "id": "workout--summary-error",
+      "route": "workout",
+      "state": "summary-error",
+      "section": "05-ux-and-design.md, Workout",
+      "keys": [
+        "common.retry"
+      ],
+      "how": "summary request answered 500",
+      "expected_files": [
+        "screens/workout--summary-error--1280x800--light.webp",
+        "screens/workout--summary-error--1280x800--dark.webp",
+        "screens/workout--summary-error--pixel7--light.webp",
+        "screens/workout--summary-error--pixel7--dark.webp"
+      ],
+      "files": [
+        "screens/workout--summary-error--1280x800--light.webp",
+        "screens/workout--summary-error--1280x800--dark.webp",
+        "screens/workout--summary-error--pixel7--light.webp",
+        "screens/workout--summary-error--pixel7--dark.webp"
+      ],
+      "status": "captured",
+      "reason": "",
+      "blocks": [
+        "app-shell",
+        "button",
+        "dialog",
+        "error-state",
+        "nav-bar",
+        "page-header",
+        "panel",
+        "visually-hidden",
+        "workout-page",
+        "workout-sets"
+      ],
+      "note": "the summary request answered 500"
+    },
+    {
+      "id": "history--default",
+      "route": "history",
+      "state": "default",
+      "section": "05-ux-and-design.md, History",
+      "keys": [
+        "history.title",
+        "history.filters",
+        "history.exercise",
+        "history.all_exercises",
+        "history.from",
+        "history.to",
+        "history.total",
+        "history.total_time"
+      ],
+      "how": "seeded history",
+      "expected_files": [
+        "screens/history--default--1280x800--light.webp",
+        "screens/history--default--1280x800--dark.webp",
+        "screens/history--default--pixel7--light.webp",
+        "screens/history--default--pixel7--dark.webp"
+      ],
+      "files": [
+        "screens/history--default--1280x800--light.webp",
+        "screens/history--default--1280x800--dark.webp",
+        "screens/history--default--pixel7--light.webp",
+        "screens/history--default--pixel7--dark.webp"
+      ],
+      "status": "captured",
+      "reason": "",
+      "blocks": [
+        "app-shell",
+        "form-field",
+        "history-page",
+        "nav-bar",
+        "page-header",
+        "select-input",
+        "text-input",
+        "visually-hidden",
+        "workout-list"
+      ]
+    },
+    {
+      "id": "history--filtered",
+      "route": "history",
+      "state": "filtered",
+      "section": "05-ux-and-design.md, History",
+      "keys": [
+        "history.exercise",
+        "history.total"
+      ],
+      "how": "exercise filter set",
+      "expected_files": [
+        "screens/history--filtered--1280x800--light.webp",
+        "screens/history--filtered--1280x800--dark.webp",
+        "screens/history--filtered--pixel7--light.webp",
+        "screens/history--filtered--pixel7--dark.webp"
+      ],
+      "files": [
+        "screens/history--filtered--1280x800--light.webp",
+        "screens/history--filtered--1280x800--dark.webp",
+        "screens/history--filtered--pixel7--light.webp",
+        "screens/history--filtered--pixel7--dark.webp"
+      ],
+      "status": "captured",
+      "reason": "",
+      "blocks": [
+        "app-shell",
+        "form-field",
+        "history-page",
+        "nav-bar",
+        "page-header",
+        "select-input",
+        "text-input",
+        "visually-hidden",
+        "workout-list"
+      ],
+      "note": "Exercise filter: Pull-up"
+    },
+    {
+      "id": "history--load-more",
+      "route": "history",
+      "state": "load-more",
+      "section": "05-ux-and-design.md, History",
+      "keys": [
+        "history.load_more"
+      ],
+      "how": "list answer with next_cursor (intercepted)",
+      "expected_files": [
+        "screens/history--load-more--1280x800--light.webp",
+        "screens/history--load-more--1280x800--dark.webp",
+        "screens/history--load-more--pixel7--light.webp",
+        "screens/history--load-more--pixel7--dark.webp"
+      ],
+      "files": [
+        "screens/history--load-more--1280x800--light.webp",
+        "screens/history--load-more--1280x800--dark.webp",
+        "screens/history--load-more--pixel7--light.webp",
+        "screens/history--load-more--pixel7--dark.webp"
+      ],
+      "status": "captured",
+      "reason": "",
+      "blocks": [
+        "app-shell",
+        "button",
+        "form-field",
+        "history-page",
+        "nav-bar",
+        "page-header",
+        "select-input",
+        "text-input",
+        "visually-hidden",
+        "workout-list"
+      ],
+      "note": "list answer edited: next_cursor set (the 27-workout fixture fits one page of 30)"
+    },
+    {
+      "id": "history--next-page-error",
+      "route": "history",
+      "state": "next-page-error",
+      "section": "05-ux-and-design.md, History",
+      "keys": [
+        "common.retry"
+      ],
+      "how": "next page answered 500",
+      "expected_files": [
+        "screens/history--next-page-error--1280x800--light.webp",
+        "screens/history--next-page-error--1280x800--dark.webp",
+        "screens/history--next-page-error--pixel7--light.webp",
+        "screens/history--next-page-error--pixel7--dark.webp"
+      ],
+      "files": [
+        "screens/history--next-page-error--1280x800--light.webp",
+        "screens/history--next-page-error--1280x800--dark.webp",
+        "screens/history--next-page-error--pixel7--light.webp",
+        "screens/history--next-page-error--pixel7--dark.webp"
+      ],
+      "status": "captured",
+      "reason": "",
+      "blocks": [
+        "app-shell",
+        "button",
+        "error-state",
+        "form-field",
+        "history-page",
+        "nav-bar",
+        "page-header",
+        "select-input",
+        "text-input",
+        "visually-hidden",
+        "workout-list"
+      ],
+      "note": "list answer edited: next_cursor set; the request carrying the cursor answered 500"
+    },
+    {
+      "id": "history--no-match",
+      "route": "history",
+      "state": "no-match",
+      "section": "05-ux-and-design.md, History",
+      "keys": [
+        "history.no_match"
+      ],
+      "how": "date range with no workouts",
+      "expected_files": [
+        "screens/history--no-match--1280x800--light.webp",
+        "screens/history--no-match--1280x800--dark.webp",
+        "screens/history--no-match--pixel7--light.webp",
+        "screens/history--no-match--pixel7--dark.webp"
+      ],
+      "files": [
+        "screens/history--no-match--1280x800--light.webp",
+        "screens/history--no-match--1280x800--dark.webp",
+        "screens/history--no-match--pixel7--light.webp",
+        "screens/history--no-match--pixel7--dark.webp"
+      ],
+      "status": "captured",
+      "reason": "",
+      "blocks": [
+        "app-shell",
+        "empty-state",
+        "form-field",
+        "history-page",
+        "nav-bar",
+        "page-header",
+        "select-input",
+        "text-input",
+        "visually-hidden"
+      ],
+      "note": "From 2026-08-01 To 2026-08-31"
+    },
+    {
+      "id": "history--empty",
+      "route": "history",
+      "state": "empty",
+      "section": "05-ux-and-design.md, History",
+      "keys": [
+        "history.empty",
+        "history.go_today"
+      ],
+      "how": "empty database",
+      "expected_files": [
+        "screens/history--empty--1280x800--light.webp",
+        "screens/history--empty--1280x800--dark.webp",
+        "screens/history--empty--pixel7--light.webp",
+        "screens/history--empty--pixel7--dark.webp"
+      ],
+      "files": [
+        "screens/history--empty--1280x800--light.webp",
+        "screens/history--empty--1280x800--dark.webp",
+        "screens/history--empty--pixel7--light.webp",
+        "screens/history--empty--pixel7--dark.webp"
+      ],
+      "status": "captured",
+      "reason": "",
+      "blocks": [
+        "app-shell",
+        "button",
+        "empty-state",
+        "form-field",
+        "history-page",
+        "nav-bar",
+        "page-header",
+        "select-input",
+        "text-input",
+        "visually-hidden"
+      ]
+    },
+    {
+      "id": "exercises--default",
+      "route": "exercises",
+      "state": "default",
+      "section": "05-ux-and-design.md, Exercises",
+      "keys": [
+        "exercises.title",
+        "exercises.new",
+        "exercises.show_archived",
+        "exercises.method",
+        "exercises.bilateral",
+        "exercises.unilateral",
+        "exercises.reps",
+        "exercises.time",
+        "exercises.sessions",
+        "exercises.days_since",
+        "exercises.edit"
+      ],
+      "how": "seeded history",
+      "expected_files": [
+        "screens/exercises--default--1280x800--light.webp",
+        "screens/exercises--default--1280x800--dark.webp",
+        "screens/exercises--default--pixel7--light.webp",
+        "screens/exercises--default--pixel7--dark.webp"
+      ],
+      "files": [
+        "screens/exercises--default--1280x800--light.webp",
+        "screens/exercises--default--1280x800--dark.webp",
+        "screens/exercises--default--pixel7--light.webp",
+        "screens/exercises--default--pixel7--dark.webp"
+      ],
+      "status": "captured",
+      "reason": "",
+      "blocks": [
+        "app-shell",
+        "button",
+        "exercises-page",
+        "nav-bar",
+        "page-header",
+        "panel",
+        "visually-hidden"
+      ]
+    },
+    {
+      "id": "exercises--show-archived",
+      "route": "exercises",
+      "state": "show-archived",
+      "section": "05-ux-and-design.md, Exercises",
+      "keys": [
+        "exercises.archived"
+      ],
+      "how": "one exercise archived, Show archived ticked",
+      "expected_files": [
+        "screens/exercises--show-archived--1280x800--light.webp",
+        "screens/exercises--show-archived--1280x800--dark.webp",
+        "screens/exercises--show-archived--pixel7--light.webp",
+        "screens/exercises--show-archived--pixel7--dark.webp"
+      ],
+      "files": [
+        "screens/exercises--show-archived--1280x800--light.webp",
+        "screens/exercises--show-archived--1280x800--dark.webp",
+        "screens/exercises--show-archived--pixel7--light.webp",
+        "screens/exercises--show-archived--pixel7--dark.webp"
+      ],
+      "status": "captured",
+      "reason": "",
+      "blocks": [
+        "app-shell",
+        "badge",
+        "button",
+        "exercises-page",
+        "nav-bar",
+        "page-header",
+        "panel",
+        "visually-hidden"
+      ],
+      "note": "Pistol squat archived through PATCH exercises/<id>"
+    },
+    {
+      "id": "exercises--empty",
+      "route": "exercises",
+      "state": "empty",
+      "section": "05-ux-and-design.md, Exercises",
+      "keys": [
+        "exercises.empty",
+        "exercises.new"
+      ],
+      "how": "empty database",
+      "expected_files": [
+        "screens/exercises--empty--1280x800--light.webp",
+        "screens/exercises--empty--1280x800--dark.webp",
+        "screens/exercises--empty--pixel7--light.webp",
+        "screens/exercises--empty--pixel7--dark.webp"
+      ],
+      "files": [
+        "screens/exercises--empty--1280x800--light.webp",
+        "screens/exercises--empty--1280x800--dark.webp",
+        "screens/exercises--empty--pixel7--light.webp",
+        "screens/exercises--empty--pixel7--dark.webp"
+      ],
+      "status": "captured",
+      "reason": "",
+      "blocks": [
+        "app-shell",
+        "button",
+        "empty-state",
+        "exercises-page",
+        "nav-bar",
+        "page-header",
+        "panel",
+        "visually-hidden"
+      ]
+    },
+    {
+      "id": "exercise-new--default",
+      "route": "exercise-new",
+      "state": "default",
+      "section": "05-ux-and-design.md, Exercise form",
+      "keys": [
+        "exercise_form.new_title",
+        "exercise_form.name",
+        "exercise_form.laterality",
+        "exercise_form.bilateral",
+        "exercise_form.unilateral",
+        "exercise_form.measure",
+        "exercise_form.reps",
+        "exercise_form.time",
+        "exercise_form.load_mode",
+        "exercise_form.bodyweight",
+        "exercise_form.external",
+        "exercise_form.default_sets",
+        "exercise_form.rest",
+        "exercise_form.create",
+        "exercise_form.cancel"
+      ],
+      "how": "/exercises/new",
+      "expected_files": [
+        "screens/exercise-new--default--1280x800--light.webp",
+        "screens/exercise-new--default--1280x800--dark.webp",
+        "screens/exercise-new--default--pixel7--light.webp",
+        "screens/exercise-new--default--pixel7--dark.webp"
+      ],
+      "files": [
+        "screens/exercise-new--default--1280x800--light.webp",
+        "screens/exercise-new--default--1280x800--dark.webp",
+        "screens/exercise-new--default--pixel7--light.webp",
+        "screens/exercise-new--default--pixel7--dark.webp"
+      ],
+      "status": "captured",
+      "reason": "",
+      "blocks": [
+        "app-shell",
+        "button",
+        "exercise-form-page",
+        "form-field",
+        "nav-bar",
+        "page-header",
+        "segmented",
+        "stepper",
+        "text-input",
+        "visually-hidden"
+      ]
+    },
+    {
+      "id": "exercise-new--name-taken",
+      "route": "exercise-new",
+      "state": "name-taken",
+      "section": "05-ux-and-design.md, Exercise form",
+      "keys": [
+        "exercise_form.name_taken"
+      ],
+      "how": "a name that exists, submit",
+      "expected_files": [
+        "screens/exercise-new--name-taken--1280x800--light.webp",
+        "screens/exercise-new--name-taken--1280x800--dark.webp",
+        "screens/exercise-new--name-taken--pixel7--light.webp",
+        "screens/exercise-new--name-taken--pixel7--dark.webp"
+      ],
+      "files": [
+        "screens/exercise-new--name-taken--1280x800--light.webp",
+        "screens/exercise-new--name-taken--1280x800--dark.webp",
+        "screens/exercise-new--name-taken--pixel7--light.webp",
+        "screens/exercise-new--name-taken--pixel7--dark.webp"
+      ],
+      "status": "captured",
+      "reason": "",
+      "blocks": [
+        "app-shell",
+        "button",
+        "exercise-form-page",
+        "form-field",
+        "nav-bar",
+        "page-header",
+        "segmented",
+        "stepper",
+        "text-input",
+        "visually-hidden"
+      ]
+    },
+    {
+      "id": "exercise-edit--default",
+      "route": "exercise-edit",
+      "state": "default",
+      "section": "05-ux-and-design.md, Exercise form",
+      "keys": [
+        "exercise_form.edit_title",
+        "exercise_form.save",
+        "exercise_form.archive"
+      ],
+      "how": "an exercise without sets",
+      "expected_files": [
+        "screens/exercise-edit--default--1280x800--light.webp",
+        "screens/exercise-edit--default--1280x800--dark.webp",
+        "screens/exercise-edit--default--pixel7--light.webp",
+        "screens/exercise-edit--default--pixel7--dark.webp"
+      ],
+      "files": [
+        "screens/exercise-edit--default--1280x800--light.webp",
+        "screens/exercise-edit--default--1280x800--dark.webp",
+        "screens/exercise-edit--default--pixel7--light.webp",
+        "screens/exercise-edit--default--pixel7--dark.webp"
+      ],
+      "status": "captured",
+      "reason": "",
+      "blocks": [
+        "app-shell",
+        "button",
+        "exercise-form-page",
+        "form-field",
+        "nav-bar",
+        "page-header",
+        "segmented",
+        "stepper",
+        "text-input",
+        "visually-hidden"
+      ],
+      "note": "Ring row, created through the API, has no sets"
+    },
+    {
+      "id": "exercise-edit--has-sets",
+      "route": "exercise-edit",
+      "state": "has-sets",
+      "section": "05-ux-and-design.md, Exercise form",
+      "keys": [
+        "exercise_form.edit_title",
+        "exercise_form.archive"
+      ],
+      "how": "Pull-up: laterality and measure disabled with the hint",
+      "expected_files": [
+        "screens/exercise-edit--has-sets--1280x800--light.webp",
+        "screens/exercise-edit--has-sets--1280x800--dark.webp",
+        "screens/exercise-edit--has-sets--pixel7--light.webp",
+        "screens/exercise-edit--has-sets--pixel7--dark.webp"
+      ],
+      "files": [
+        "screens/exercise-edit--has-sets--1280x800--light.webp",
+        "screens/exercise-edit--has-sets--1280x800--dark.webp",
+        "screens/exercise-edit--has-sets--pixel7--light.webp",
+        "screens/exercise-edit--has-sets--pixel7--dark.webp"
+      ],
+      "status": "not-reproducible",
+      "reason": "Not implemented in the app: 05 says laterality and measure are disabled with the hint \"Can't change once you have logged sets.\" for an exercise with sets, but ExerciseFormPage.vue never disables them and en-US.json has no such key. The files show Pull-up's edit form (which has sets) as the app renders it.",
+      "blocks": [
+        "app-shell",
+        "button",
+        "exercise-form-page",
+        "form-field",
+        "nav-bar",
+        "page-header",
+        "segmented",
+        "stepper",
+        "text-input",
+        "visually-hidden"
+      ],
+      "note": "Pull-up has logged sets, but the app does not disable How is it done? / What do you count? nor show the hint \"Can't change once you have logged sets.\" (no such key in en-US.json)"
+    },
+    {
+      "id": "exercise-edit--archived",
+      "route": "exercise-edit",
+      "state": "archived",
+      "section": "05-ux-and-design.md, Exercise form",
+      "keys": [
+        "exercise_form.unarchive"
+      ],
+      "how": "an archived exercise",
+      "expected_files": [
+        "screens/exercise-edit--archived--1280x800--light.webp",
+        "screens/exercise-edit--archived--1280x800--dark.webp",
+        "screens/exercise-edit--archived--pixel7--light.webp",
+        "screens/exercise-edit--archived--pixel7--dark.webp"
+      ],
+      "files": [
+        "screens/exercise-edit--archived--1280x800--light.webp",
+        "screens/exercise-edit--archived--1280x800--dark.webp",
+        "screens/exercise-edit--archived--pixel7--light.webp",
+        "screens/exercise-edit--archived--pixel7--dark.webp"
+      ],
+      "status": "captured",
+      "reason": "",
+      "blocks": [
+        "app-shell",
+        "button",
+        "exercise-form-page",
+        "form-field",
+        "nav-bar",
+        "page-header",
+        "segmented",
+        "stepper",
+        "text-input",
+        "visually-hidden"
+      ],
+      "note": "Pistol squat archived through PATCH exercises/<id>"
+    },
+    {
+      "id": "exercise--default",
+      "route": "exercise",
+      "state": "default",
+      "section": "05-ux-and-design.md, Exercise progress",
+      "keys": [
+        "exercise_progress.both_sides",
+        "exercise_progress.counted_reps",
+        "exercise_progress.meta_sessions",
+        "exercise_progress.best_session",
+        "exercise_progress.last_session",
+        "exercise_progress.vs_previous",
+        "exercise_progress.days_since",
+        "exercise_progress.typical_change",
+        "exercise_progress.a_week",
+        "exercise_progress.chart_title",
+        "exercise_progress.show_table",
+        "exercise_progress.legend_total",
+        "exercise_progress.legend_pr",
+        "exercise_progress.legend_gap",
+        "exercise_progress.trend",
+        "exercise_progress.sessions_title",
+        "exercise_progress.col_date",
+        "exercise_progress.col_sets",
+        "exercise_progress.col_total",
+        "exercise_progress.col_change",
+        "exercise_progress.col_note",
+        "exercise_progress.next_title",
+        "exercise_progress.target_label",
+        "exercise_progress.breaks_title",
+        "exercises.edit"
+      ],
+      "how": "Pull-up",
+      "expected_files": [
+        "screens/exercise--default--1280x800--light.webp",
+        "screens/exercise--default--1280x800--dark.webp",
+        "screens/exercise--default--pixel7--light.webp",
+        "screens/exercise--default--pixel7--dark.webp"
+      ],
+      "files": [
+        "screens/exercise--default--1280x800--light.webp",
+        "screens/exercise--default--1280x800--dark.webp",
+        "screens/exercise--default--pixel7--light.webp",
+        "screens/exercise--default--pixel7--dark.webp"
+      ],
+      "status": "captured",
+      "reason": "",
+      "blocks": [
+        "app-shell",
+        "badge",
+        "button",
+        "chart",
+        "data-table",
+        "exercise-progress-page",
+        "nav-bar",
+        "next-target",
+        "page-header",
+        "panel",
+        "stat",
+        "stat-grid",
+        "target-sets",
+        "trend-note",
+        "visually-hidden"
+      ]
+    },
+    {
+      "id": "exercise--table-view",
+      "route": "exercise",
+      "state": "table-view",
+      "section": "05-ux-and-design.md, Exercise progress",
+      "keys": [
+        "exercise_progress.show_chart",
+        "exercise_progress.sessions_title"
+      ],
+      "how": "press Show as table",
+      "expected_files": [
+        "screens/exercise--table-view--1280x800--light.webp",
+        "screens/exercise--table-view--1280x800--dark.webp",
+        "screens/exercise--table-view--pixel7--light.webp",
+        "screens/exercise--table-view--pixel7--dark.webp"
+      ],
+      "files": [
+        "screens/exercise--table-view--1280x800--light.webp",
+        "screens/exercise--table-view--1280x800--dark.webp",
+        "screens/exercise--table-view--pixel7--light.webp",
+        "screens/exercise--table-view--pixel7--dark.webp"
+      ],
+      "status": "captured",
+      "reason": "",
+      "blocks": [
+        "app-shell",
+        "badge",
+        "button",
+        "data-table",
+        "exercise-progress-page",
+        "nav-bar",
+        "next-target",
+        "page-header",
+        "panel",
+        "stat",
+        "stat-grid",
+        "target-sets",
+        "trend-note",
+        "visually-hidden"
+      ]
+    },
+    {
+      "id": "exercise--dot-tooltip",
+      "route": "exercise",
+      "state": "dot-tooltip",
+      "section": "05-ux-and-design.md, Exercise progress",
+      "keys": [
+        "exercise_progress.chart_point",
+        "exercise_progress.chart_point_pr"
+      ],
+      "how": "focus a chart dot",
+      "expected_files": [
+        "screens/exercise--dot-tooltip--1280x800--light.webp",
+        "screens/exercise--dot-tooltip--1280x800--dark.webp",
+        "screens/exercise--dot-tooltip--pixel7--light.webp",
+        "screens/exercise--dot-tooltip--pixel7--dark.webp"
+      ],
+      "files": [
+        "screens/exercise--dot-tooltip--1280x800--light.webp",
+        "screens/exercise--dot-tooltip--1280x800--dark.webp",
+        "screens/exercise--dot-tooltip--pixel7--light.webp",
+        "screens/exercise--dot-tooltip--pixel7--dark.webp"
+      ],
+      "status": "captured",
+      "reason": "",
+      "blocks": [
+        "app-shell",
+        "badge",
+        "button",
+        "chart",
+        "data-table",
+        "exercise-progress-page",
+        "nav-bar",
+        "next-target",
+        "page-header",
+        "panel",
+        "stat",
+        "stat-grid",
+        "target-sets",
+        "trend-note",
+        "visually-hidden"
+      ]
+    },
+    {
+      "id": "exercise--timed",
+      "route": "exercise",
+      "state": "timed",
+      "section": "05-ux-and-design.md, Exercise progress",
+      "keys": [
+        "exercise_progress.counted_time",
+        "exercise_progress.col_total_time",
+        "exercise_progress.seconds"
+      ],
+      "how": "Plank",
+      "expected_files": [
+        "screens/exercise--timed--1280x800--light.webp",
+        "screens/exercise--timed--1280x800--dark.webp",
+        "screens/exercise--timed--pixel7--light.webp",
+        "screens/exercise--timed--pixel7--dark.webp"
+      ],
+      "files": [
+        "screens/exercise--timed--1280x800--light.webp",
+        "screens/exercise--timed--1280x800--dark.webp",
+        "screens/exercise--timed--pixel7--light.webp",
+        "screens/exercise--timed--pixel7--dark.webp"
+      ],
+      "status": "captured",
+      "reason": "",
+      "blocks": [
+        "app-shell",
+        "badge",
+        "button",
+        "chart",
+        "data-table",
+        "exercise-progress-page",
+        "nav-bar",
+        "next-target",
+        "page-header",
+        "panel",
+        "stat",
+        "stat-grid",
+        "target-sets",
+        "trend-note",
+        "visually-hidden"
+      ]
+    },
+    {
+      "id": "exercise--unilateral",
+      "route": "exercise",
+      "state": "unilateral",
+      "section": "05-ux-and-design.md, Exercise progress",
+      "keys": [
+        "exercise_progress.per_side"
+      ],
+      "how": "Pistol squat",
+      "expected_files": [
+        "screens/exercise--unilateral--1280x800--light.webp",
+        "screens/exercise--unilateral--1280x800--dark.webp",
+        "screens/exercise--unilateral--pixel7--light.webp",
+        "screens/exercise--unilateral--pixel7--dark.webp"
+      ],
+      "files": [
+        "screens/exercise--unilateral--1280x800--light.webp",
+        "screens/exercise--unilateral--1280x800--dark.webp",
+        "screens/exercise--unilateral--pixel7--light.webp",
+        "screens/exercise--unilateral--pixel7--dark.webp"
+      ],
+      "status": "captured",
+      "reason": "",
+      "blocks": [
+        "app-shell",
+        "badge",
+        "button",
+        "chart",
+        "data-table",
+        "exercise-progress-page",
+        "nav-bar",
+        "next-target",
+        "page-header",
+        "panel",
+        "stat",
+        "stat-grid",
+        "target-sets",
+        "trend-note",
+        "visually-hidden"
+      ]
+    },
+    {
+      "id": "exercise--trend-not-shown",
+      "route": "exercise",
+      "state": "trend-not-shown",
+      "section": "05-ux-and-design.md, Exercise progress",
+      "keys": [
+        "exercise_progress.not_enough_data",
+        "exercise_progress.needs_sessions",
+        "exercise_progress.trend_insufficient"
+      ],
+      "how": "an exercise with fewer than 6 sessions",
+      "expected_files": [
+        "screens/exercise--trend-not-shown--1280x800--light.webp",
+        "screens/exercise--trend-not-shown--1280x800--dark.webp",
+        "screens/exercise--trend-not-shown--pixel7--light.webp",
+        "screens/exercise--trend-not-shown--pixel7--dark.webp"
+      ],
+      "files": [
+        "screens/exercise--trend-not-shown--1280x800--light.webp",
+        "screens/exercise--trend-not-shown--1280x800--dark.webp",
+        "screens/exercise--trend-not-shown--pixel7--light.webp",
+        "screens/exercise--trend-not-shown--pixel7--dark.webp"
+      ],
+      "status": "captured",
+      "reason": "",
+      "blocks": [
+        "app-shell",
+        "button",
+        "chart",
+        "data-table",
+        "exercise-progress-page",
+        "nav-bar",
+        "next-target",
+        "page-header",
+        "panel",
+        "stat",
+        "stat-grid",
+        "target-sets",
+        "trend-note",
+        "visually-hidden"
+      ],
+      "note": "an extra exercise (Ring row) with three workouts added through the API on top of the fixture"
+    },
+    {
+      "id": "exercise--no-sessions",
+      "route": "exercise",
+      "state": "no-sessions",
+      "section": "05-ux-and-design.md, Exercise progress",
+      "keys": [
+        "exercise_progress.no_sessions",
+        "exercise_progress.log_now"
+      ],
+      "how": "an exercise never trained",
+      "expected_files": [
+        "screens/exercise--no-sessions--1280x800--light.webp",
+        "screens/exercise--no-sessions--1280x800--dark.webp",
+        "screens/exercise--no-sessions--pixel7--light.webp",
+        "screens/exercise--no-sessions--pixel7--dark.webp"
+      ],
+      "files": [
+        "screens/exercise--no-sessions--1280x800--light.webp",
+        "screens/exercise--no-sessions--1280x800--dark.webp",
+        "screens/exercise--no-sessions--pixel7--light.webp",
+        "screens/exercise--no-sessions--pixel7--dark.webp"
+      ],
+      "status": "captured",
+      "reason": "",
+      "blocks": [
+        "app-shell",
+        "button",
+        "empty-state",
+        "exercise-progress-page",
+        "nav-bar",
+        "page-header",
+        "panel",
+        "visually-hidden"
+      ],
+      "note": "an extra exercise (Hollow hold) created through the API, never logged"
+    },
+    {
+      "id": "exercise--loading-title",
+      "route": "exercise",
+      "state": "loading-title",
+      "section": "05-ux-and-design.md, Exercise progress",
+      "keys": [
+        "exercise_progress.title"
+      ],
+      "how": "analytics request held: header reads Exercise progress",
+      "expected_files": [
+        "screens/exercise--loading-title--1280x800--light.webp",
+        "screens/exercise--loading-title--1280x800--dark.webp",
+        "screens/exercise--loading-title--pixel7--light.webp",
+        "screens/exercise--loading-title--pixel7--dark.webp"
+      ],
+      "files": [
+        "screens/exercise--loading-title--1280x800--light.webp",
+        "screens/exercise--loading-title--1280x800--dark.webp",
+        "screens/exercise--loading-title--pixel7--light.webp",
+        "screens/exercise--loading-title--pixel7--dark.webp"
+      ],
+      "status": "captured",
+      "reason": "",
+      "blocks": [
+        "app-shell",
+        "exercise-progress-page",
+        "nav-bar",
+        "page-header",
+        "panel",
+        "skeleton",
+        "visually-hidden"
+      ]
+    },
+    {
+      "id": "settings--default",
+      "route": "settings",
+      "state": "default",
+      "section": "05-ux-and-design.md, Settings, Security, Data",
+      "keys": [
+        "settings.title",
+        "settings.profile_title",
+        "settings.security_link",
+        "settings.data_link",
+        "profile.time_zone",
+        "profile.units",
+        "theme.legend",
+        "theme.system",
+        "theme.light",
+        "theme.dark",
+        "settings.language",
+        "settings.language_en_us",
+        "settings.change_password"
+      ],
+      "how": "/settings",
+      "expected_files": [
+        "screens/settings--default--1280x800--light.webp",
+        "screens/settings--default--1280x800--dark.webp",
+        "screens/settings--default--pixel7--light.webp",
+        "screens/settings--default--pixel7--dark.webp"
+      ],
+      "files": [
+        "screens/settings--default--1280x800--light.webp",
+        "screens/settings--default--1280x800--dark.webp",
+        "screens/settings--default--pixel7--light.webp",
+        "screens/settings--default--pixel7--dark.webp"
+      ],
+      "status": "captured",
+      "reason": "",
+      "blocks": [
+        "app-shell",
+        "button",
+        "change-password",
+        "form-field",
+        "nav-bar",
+        "page-header",
+        "panel",
+        "profile-fields",
+        "segmented",
+        "select-input",
+        "settings-page",
+        "text-input",
+        "visually-hidden"
+      ]
+    },
+    {
+      "id": "settings--saved",
+      "route": "settings",
+      "state": "saved",
+      "section": "05-ux-and-design.md, Settings, Security, Data",
+      "keys": [
+        "settings.saved"
+      ],
+      "how": "change units",
+      "expected_files": [
+        "screens/settings--saved--1280x800--light.webp",
+        "screens/settings--saved--1280x800--dark.webp",
+        "screens/settings--saved--pixel7--light.webp",
+        "screens/settings--saved--pixel7--dark.webp"
+      ],
+      "files": [
+        "screens/settings--saved--1280x800--light.webp",
+        "screens/settings--saved--1280x800--dark.webp",
+        "screens/settings--saved--pixel7--light.webp",
+        "screens/settings--saved--pixel7--dark.webp"
+      ],
+      "status": "captured",
+      "reason": "",
+      "blocks": [
+        "app-shell",
+        "button",
+        "change-password",
+        "form-field",
+        "form-message",
+        "nav-bar",
+        "page-header",
+        "panel",
+        "profile-fields",
+        "segmented",
+        "select-input",
+        "settings-page",
+        "text-input",
+        "visually-hidden"
+      ]
+    },
+    {
+      "id": "settings--save-refused",
+      "route": "settings",
+      "state": "save-refused",
+      "section": "05-ux-and-design.md, Settings, Security, Data",
+      "keys": [
+        "api.error.internal"
+      ],
+      "how": "PATCH profile answered 500",
+      "expected_files": [
+        "screens/settings--save-refused--1280x800--light.webp",
+        "screens/settings--save-refused--1280x800--dark.webp",
+        "screens/settings--save-refused--pixel7--light.webp",
+        "screens/settings--save-refused--pixel7--dark.webp"
+      ],
+      "files": [
+        "screens/settings--save-refused--1280x800--light.webp",
+        "screens/settings--save-refused--1280x800--dark.webp",
+        "screens/settings--save-refused--pixel7--light.webp",
+        "screens/settings--save-refused--pixel7--dark.webp"
+      ],
+      "status": "captured",
+      "reason": "",
+      "blocks": [
+        "app-shell",
+        "button",
+        "change-password",
+        "form-field",
+        "form-message",
+        "nav-bar",
+        "page-header",
+        "panel",
+        "profile-fields",
+        "segmented",
+        "select-input",
+        "settings-page",
+        "text-input",
+        "visually-hidden"
+      ],
+      "note": "PATCH /profile answered 500 by the capture (route fulfilled)"
+    },
+    {
+      "id": "settings--password-changed",
+      "route": "settings",
+      "state": "password-changed",
+      "section": "05-ux-and-design.md, Settings, Security, Data",
+      "keys": [
+        "settings.password_changed"
+      ],
+      "how": "change the password",
+      "expected_files": [
+        "screens/settings--password-changed--1280x800--light.webp",
+        "screens/settings--password-changed--1280x800--dark.webp",
+        "screens/settings--password-changed--pixel7--light.webp",
+        "screens/settings--password-changed--pixel7--dark.webp"
+      ],
+      "files": [
+        "screens/settings--password-changed--1280x800--light.webp",
+        "screens/settings--password-changed--1280x800--dark.webp",
+        "screens/settings--password-changed--pixel7--light.webp",
+        "screens/settings--password-changed--pixel7--dark.webp"
+      ],
+      "status": "captured",
+      "reason": "",
+      "blocks": [
+        "app-shell",
+        "button",
+        "change-password",
+        "form-field",
+        "form-message",
+        "nav-bar",
+        "page-header",
+        "panel",
+        "profile-fields",
+        "segmented",
+        "select-input",
+        "settings-page",
+        "text-input",
+        "visually-hidden"
+      ]
+    },
+    {
+      "id": "settings--password-mismatch",
+      "route": "settings",
+      "state": "password-mismatch",
+      "section": "05-ux-and-design.md, Settings, Security, Data",
+      "keys": [
+        "change_password.mismatch"
+      ],
+      "how": "confirm differs",
+      "expected_files": [
+        "screens/settings--password-mismatch--1280x800--light.webp",
+        "screens/settings--password-mismatch--1280x800--dark.webp",
+        "screens/settings--password-mismatch--pixel7--light.webp",
+        "screens/settings--password-mismatch--pixel7--dark.webp"
+      ],
+      "files": [
+        "screens/settings--password-mismatch--1280x800--light.webp",
+        "screens/settings--password-mismatch--1280x800--dark.webp",
+        "screens/settings--password-mismatch--pixel7--light.webp",
+        "screens/settings--password-mismatch--pixel7--dark.webp"
+      ],
+      "status": "captured",
+      "reason": "",
+      "blocks": [
+        "app-shell",
+        "button",
+        "change-password",
+        "form-field",
+        "form-message",
+        "nav-bar",
+        "page-header",
+        "panel",
+        "profile-fields",
+        "segmented",
+        "select-input",
+        "settings-page",
+        "text-input",
+        "visually-hidden"
+      ]
+    },
+    {
+      "id": "security--default",
+      "route": "security",
+      "state": "default",
+      "section": "05-ux-and-design.md, Settings, Security, Data",
+      "keys": [
+        "security.title",
+        "security.sessions_title",
+        "security.this_device",
+        "security.last_seen",
+        "security.log_out",
+        "security.tokens_title",
+        "security.token_prefix",
+        "security.scopes_list",
+        "security.last_used",
+        "security.never_used",
+        "security.revoke",
+        "security.token_name",
+        "security.token_scopes",
+        "security.scope_read",
+        "security.scope_write",
+        "security.scope_admin",
+        "security.create_token"
+      ],
+      "how": "two sessions, three tokens",
+      "expected_files": [
+        "screens/security--default--1280x800--light.webp",
+        "screens/security--default--1280x800--dark.webp",
+        "screens/security--default--pixel7--light.webp",
+        "screens/security--default--pixel7--dark.webp"
+      ],
+      "files": [
+        "screens/security--default--1280x800--light.webp",
+        "screens/security--default--1280x800--dark.webp",
+        "screens/security--default--pixel7--light.webp",
+        "screens/security--default--pixel7--dark.webp"
+      ],
+      "status": "captured",
+      "reason": "",
+      "blocks": [
+        "app-shell",
+        "badge",
+        "button",
+        "checkbox-group",
+        "form-field",
+        "nav-bar",
+        "page-header",
+        "panel",
+        "security-page",
+        "text-input",
+        "token-list",
+        "visually-hidden"
+      ]
+    },
+    {
+      "id": "security--token-created",
+      "route": "security",
+      "state": "token-created",
+      "section": "05-ux-and-design.md, Settings, Security, Data",
+      "keys": [
+        "security.new_token",
+        "security.copy",
+        "security.copy_warning"
+      ],
+      "how": "create a token",
+      "expected_files": [
+        "screens/security--token-created--1280x800--light.webp",
+        "screens/security--token-created--1280x800--dark.webp",
+        "screens/security--token-created--pixel7--light.webp",
+        "screens/security--token-created--pixel7--dark.webp"
+      ],
+      "files": [
+        "screens/security--token-created--1280x800--light.webp",
+        "screens/security--token-created--1280x800--dark.webp",
+        "screens/security--token-created--pixel7--light.webp",
+        "screens/security--token-created--pixel7--dark.webp"
+      ],
+      "status": "captured",
+      "reason": "",
+      "blocks": [
+        "app-shell",
+        "badge",
+        "button",
+        "checkbox-group",
+        "form-field",
+        "nav-bar",
+        "page-header",
+        "panel",
+        "security-page",
+        "text-input",
+        "token-list",
+        "visually-hidden"
+      ]
+    },
+    {
+      "id": "security--token-copied",
+      "route": "security",
+      "state": "token-copied",
+      "section": "05-ux-and-design.md, Settings, Security, Data",
+      "keys": [
+        "security.copied"
+      ],
+      "how": "press Copy",
+      "expected_files": [
+        "screens/security--token-copied--1280x800--light.webp",
+        "screens/security--token-copied--1280x800--dark.webp",
+        "screens/security--token-copied--pixel7--light.webp",
+        "screens/security--token-copied--pixel7--dark.webp"
+      ],
+      "files": [
+        "screens/security--token-copied--1280x800--light.webp",
+        "screens/security--token-copied--1280x800--dark.webp",
+        "screens/security--token-copied--pixel7--light.webp",
+        "screens/security--token-copied--pixel7--dark.webp"
+      ],
+      "status": "captured",
+      "reason": "",
+      "blocks": [
+        "app-shell",
+        "badge",
+        "button",
+        "checkbox-group",
+        "form-field",
+        "nav-bar",
+        "page-header",
+        "panel",
+        "security-page",
+        "text-input",
+        "token-list",
+        "visually-hidden"
+      ]
+    },
+    {
+      "id": "security--revoked-expired",
+      "route": "security",
+      "state": "revoked-expired",
+      "section": "05-ux-and-design.md, Settings, Security, Data",
+      "keys": [
+        "security.revoked",
+        "security.expired"
+      ],
+      "how": "one token revoked, one expired",
+      "expected_files": [
+        "screens/security--revoked-expired--1280x800--light.webp",
+        "screens/security--revoked-expired--1280x800--dark.webp",
+        "screens/security--revoked-expired--pixel7--light.webp",
+        "screens/security--revoked-expired--pixel7--dark.webp"
+      ],
+      "files": [
+        "screens/security--revoked-expired--1280x800--light.webp",
+        "screens/security--revoked-expired--1280x800--dark.webp",
+        "screens/security--revoked-expired--pixel7--light.webp",
+        "screens/security--revoked-expired--pixel7--dark.webp"
+      ],
+      "status": "captured",
+      "reason": "",
+      "blocks": [
+        "app-shell",
+        "badge",
+        "button",
+        "checkbox-group",
+        "form-field",
+        "nav-bar",
+        "page-header",
+        "panel",
+        "security-page",
+        "text-input",
+        "token-list",
+        "visually-hidden"
+      ],
+      "note": "the expired token was created through the API with an expiry 3 s ahead, then left to expire"
+    },
+    {
+      "id": "security--no-tokens",
+      "route": "security",
+      "state": "no-tokens",
+      "section": "05-ux-and-design.md, Settings, Security, Data",
+      "keys": [
+        "security.no_tokens"
+      ],
+      "how": "no tokens",
+      "expected_files": [
+        "screens/security--no-tokens--1280x800--light.webp",
+        "screens/security--no-tokens--1280x800--dark.webp",
+        "screens/security--no-tokens--pixel7--light.webp",
+        "screens/security--no-tokens--pixel7--dark.webp"
+      ],
+      "files": [
+        "screens/security--no-tokens--1280x800--light.webp",
+        "screens/security--no-tokens--1280x800--dark.webp",
+        "screens/security--no-tokens--pixel7--light.webp",
+        "screens/security--no-tokens--pixel7--dark.webp"
+      ],
+      "status": "captured",
+      "reason": "",
+      "blocks": [
+        "app-shell",
+        "badge",
+        "button",
+        "checkbox-group",
+        "form-field",
+        "nav-bar",
+        "page-header",
+        "panel",
+        "security-page",
+        "text-input",
+        "token-list",
+        "visually-hidden"
+      ]
+    },
+    {
+      "id": "security--unknown-browser",
+      "route": "security",
+      "state": "unknown-browser",
+      "section": "05-ux-and-design.md, Settings, Security, Data",
+      "keys": [
+        "security.unknown_browser"
+      ],
+      "how": "a session with an empty user agent",
+      "expected_files": [
+        "screens/security--unknown-browser--1280x800--light.webp",
+        "screens/security--unknown-browser--1280x800--dark.webp",
+        "screens/security--unknown-browser--pixel7--light.webp",
+        "screens/security--unknown-browser--pixel7--dark.webp"
+      ],
+      "files": [
+        "screens/security--unknown-browser--1280x800--light.webp",
+        "screens/security--unknown-browser--1280x800--dark.webp",
+        "screens/security--unknown-browser--pixel7--light.webp",
+        "screens/security--unknown-browser--pixel7--dark.webp"
+      ],
+      "status": "captured",
+      "reason": "",
+      "blocks": [
+        "app-shell",
+        "badge",
+        "button",
+        "checkbox-group",
+        "form-field",
+        "nav-bar",
+        "page-header",
+        "panel",
+        "security-page",
+        "text-input",
+        "token-list",
+        "visually-hidden"
+      ]
+    },
+    {
+      "id": "data--default",
+      "route": "data",
+      "state": "default",
+      "section": "05-ux-and-design.md, Settings, Security, Data",
+      "keys": [
+        "data.title",
+        "data.exports_title",
+        "data.sets_csv",
+        "data.sets_csv_hint",
+        "data.full_json",
+        "data.full_json_hint",
+        "data.backup_title",
+        "data.backup",
+        "data.backup_hint"
+      ],
+      "how": "/settings/data",
+      "expected_files": [
+        "screens/data--default--1280x800--light.webp",
+        "screens/data--default--1280x800--dark.webp",
+        "screens/data--default--pixel7--light.webp",
+        "screens/data--default--pixel7--dark.webp"
+      ],
+      "files": [
+        "screens/data--default--1280x800--light.webp",
+        "screens/data--default--1280x800--dark.webp",
+        "screens/data--default--pixel7--light.webp",
+        "screens/data--default--pixel7--dark.webp"
+      ],
+      "status": "captured",
+      "reason": "",
+      "blocks": [
+        "app-shell",
+        "button",
+        "data-page",
+        "nav-bar",
+        "page-header",
+        "panel",
+        "visually-hidden"
+      ]
+    },
+    {
+      "id": "not-found--default",
+      "route": "not-found",
+      "state": "default",
+      "section": "05-ux-and-design.md, Not found",
+      "keys": [
+        "not_found.title",
+        "not_found.text",
+        "not_found.go_today"
+      ],
+      "how": "/no/such/page",
+      "expected_files": [
+        "screens/not-found--default--1280x800--light.webp",
+        "screens/not-found--default--1280x800--dark.webp",
+        "screens/not-found--default--pixel7--light.webp",
+        "screens/not-found--default--pixel7--dark.webp"
+      ],
+      "files": [
+        "screens/not-found--default--1280x800--light.webp",
+        "screens/not-found--default--1280x800--dark.webp",
+        "screens/not-found--default--pixel7--light.webp",
+        "screens/not-found--default--pixel7--dark.webp"
+      ],
+      "status": "captured",
+      "reason": "",
+      "blocks": [
+        "app-shell",
+        "nav-bar",
+        "not-found-page",
+        "page-header",
+        "visually-hidden"
+      ]
+    },
+    {
+      "id": "today--loading",
+      "route": "today",
+      "state": "loading",
+      "section": "05-ux-and-design.md, Screens (the four states of every data screen)",
+      "keys": [
+        "common.loading"
+      ],
+      "how": "every GET held past 300 ms",
+      "expected_files": [
+        "screens/today--loading--1280x800--light.webp",
+        "screens/today--loading--1280x800--dark.webp",
+        "screens/today--loading--pixel7--light.webp",
+        "screens/today--loading--pixel7--dark.webp"
+      ],
+      "files": [
+        "screens/today--loading--1280x800--light.webp",
+        "screens/today--loading--1280x800--dark.webp",
+        "screens/today--loading--pixel7--light.webp",
+        "screens/today--loading--pixel7--dark.webp"
+      ],
+      "status": "captured",
+      "reason": "",
+      "blocks": [
+        "app-shell",
+        "dialog",
+        "exercise-picker",
+        "nav-bar",
+        "page-header",
+        "panel",
+        "skeleton",
+        "today-page",
+        "visually-hidden"
+      ]
+    },
+    {
+      "id": "today--error",
+      "route": "today",
+      "state": "error",
+      "section": "05-ux-and-design.md, Screens (the four states of every data screen)",
+      "keys": [
+        "common.retry",
+        "api.error.internal"
+      ],
+      "how": "every GET answered 500",
+      "expected_files": [
+        "screens/today--error--1280x800--light.webp",
+        "screens/today--error--1280x800--dark.webp",
+        "screens/today--error--pixel7--light.webp",
+        "screens/today--error--pixel7--dark.webp"
+      ],
+      "files": [
+        "screens/today--error--1280x800--light.webp",
+        "screens/today--error--1280x800--dark.webp",
+        "screens/today--error--pixel7--light.webp",
+        "screens/today--error--pixel7--dark.webp"
+      ],
+      "status": "captured",
+      "reason": "",
+      "blocks": [
+        "app-shell",
+        "button",
+        "dialog",
+        "error-state",
+        "exercise-picker",
+        "nav-bar",
+        "page-header",
+        "panel",
+        "today-page",
+        "visually-hidden"
+      ]
+    },
+    {
+      "id": "today--offline-cached",
+      "route": "today",
+      "state": "offline-cached",
+      "section": "05-ux-and-design.md, Screens (the four states of every data screen)",
+      "keys": [
+        "sync.offline"
+      ],
+      "how": "loaded once, then context offline and reload from the service worker",
+      "expected_files": [
+        "screens/today--offline-cached--1280x800--light.webp",
+        "screens/today--offline-cached--1280x800--dark.webp",
+        "screens/today--offline-cached--pixel7--light.webp",
+        "screens/today--offline-cached--pixel7--dark.webp"
+      ],
+      "files": [
+        "screens/today--offline-cached--1280x800--light.webp",
+        "screens/today--offline-cached--1280x800--dark.webp",
+        "screens/today--offline-cached--pixel7--light.webp",
+        "screens/today--offline-cached--pixel7--dark.webp"
+      ],
+      "status": "captured",
+      "reason": "",
+      "blocks": [
+        "app-shell",
+        "badge",
+        "button",
+        "connection-banner",
+        "dialog",
+        "exercise-picker",
+        "insight-list",
+        "nav-bar",
+        "next-target",
+        "page-header",
+        "panel",
+        "since-list",
+        "stat",
+        "target-sets",
+        "today-page",
+        "visually-hidden",
+        "week-bars"
+      ]
+    },
+    {
+      "id": "today--offline-uncached",
+      "route": "today",
+      "state": "offline-uncached",
+      "section": "05-ux-and-design.md, Screens (the four states of every data screen)",
+      "keys": [
+        "common.offline_uncached",
+        "common.retry"
+      ],
+      "how": "every GET aborted as a network failure",
+      "expected_files": [
+        "screens/today--offline-uncached--1280x800--light.webp",
+        "screens/today--offline-uncached--1280x800--dark.webp",
+        "screens/today--offline-uncached--pixel7--light.webp",
+        "screens/today--offline-uncached--pixel7--dark.webp"
+      ],
+      "files": [
+        "screens/today--offline-uncached--1280x800--light.webp",
+        "screens/today--offline-uncached--1280x800--dark.webp",
+        "screens/today--offline-uncached--pixel7--light.webp",
+        "screens/today--offline-uncached--pixel7--dark.webp"
+      ],
+      "status": "captured",
+      "reason": "",
+      "blocks": [
+        "app-shell",
+        "button",
+        "connection-banner",
+        "dialog",
+        "error-state",
+        "exercise-picker",
+        "nav-bar",
+        "page-header",
+        "panel",
+        "today-page",
+        "visually-hidden"
+      ]
+    },
+    {
+      "id": "log--loading",
+      "route": "log",
+      "state": "loading",
+      "section": "05-ux-and-design.md, Screens (the four states of every data screen)",
+      "keys": [
+        "common.loading"
+      ],
+      "how": "every GET held past 300 ms",
+      "expected_files": [
+        "screens/log--loading--1280x800--light.webp",
+        "screens/log--loading--1280x800--dark.webp",
+        "screens/log--loading--pixel7--light.webp",
+        "screens/log--loading--pixel7--dark.webp"
+      ],
+      "files": [
+        "screens/log--loading--1280x800--light.webp",
+        "screens/log--loading--1280x800--dark.webp",
+        "screens/log--loading--pixel7--light.webp",
+        "screens/log--loading--pixel7--dark.webp"
+      ],
+      "status": "captured",
+      "reason": "",
+      "blocks": [
+        "app-shell",
+        "button",
+        "log-page",
+        "page-header",
+        "skeleton",
+        "visually-hidden"
+      ]
+    },
+    {
+      "id": "log--error",
+      "route": "log",
+      "state": "error",
+      "section": "05-ux-and-design.md, Screens (the four states of every data screen)",
+      "keys": [
+        "common.retry",
+        "api.error.internal"
+      ],
+      "how": "every GET answered 500",
+      "expected_files": [
+        "screens/log--error--1280x800--light.webp",
+        "screens/log--error--1280x800--dark.webp",
+        "screens/log--error--pixel7--light.webp",
+        "screens/log--error--pixel7--dark.webp"
+      ],
+      "files": [
+        "screens/log--error--1280x800--light.webp",
+        "screens/log--error--1280x800--dark.webp",
+        "screens/log--error--pixel7--light.webp",
+        "screens/log--error--pixel7--dark.webp"
+      ],
+      "status": "captured",
+      "reason": "",
+      "blocks": [
+        "app-shell",
+        "button",
+        "error-state",
+        "log-page",
+        "page-header",
+        "visually-hidden"
+      ],
+      "note": "every read but the workout answered 500: when the workout read fails too, the screen keeps its skeleton for ever (the exercise and prefill queries never enable)"
+    },
+    {
+      "id": "log--offline-cached",
+      "route": "log",
+      "state": "offline-cached",
+      "section": "05-ux-and-design.md, Screens (the four states of every data screen)",
+      "keys": [
+        "sync.offline"
+      ],
+      "how": "loaded once, then context offline and reload from the service worker",
+      "expected_files": [
+        "screens/log--offline-cached--1280x800--light.webp",
+        "screens/log--offline-cached--1280x800--dark.webp",
+        "screens/log--offline-cached--pixel7--light.webp",
+        "screens/log--offline-cached--pixel7--dark.webp"
+      ],
+      "files": [
+        "screens/log--offline-cached--1280x800--light.webp",
+        "screens/log--offline-cached--1280x800--dark.webp",
+        "screens/log--offline-cached--pixel7--light.webp",
+        "screens/log--offline-cached--pixel7--dark.webp"
+      ],
+      "status": "captured",
+      "reason": "",
+      "blocks": [
+        "action-bar",
+        "app-shell",
+        "button",
+        "connection-banner",
+        "dialog",
+        "exercise-picker",
+        "log-page",
+        "page-header",
+        "segmented",
+        "set-list",
+        "stepper",
+        "visually-hidden"
+      ]
+    },
+    {
+      "id": "log--offline-uncached",
+      "route": "log",
+      "state": "offline-uncached",
+      "section": "05-ux-and-design.md, Screens (the four states of every data screen)",
+      "keys": [
+        "common.offline_uncached",
+        "common.retry"
+      ],
+      "how": "every GET aborted as a network failure",
+      "expected_files": [
+        "screens/log--offline-uncached--1280x800--light.webp",
+        "screens/log--offline-uncached--1280x800--dark.webp",
+        "screens/log--offline-uncached--pixel7--light.webp",
+        "screens/log--offline-uncached--pixel7--dark.webp"
+      ],
+      "files": [
+        "screens/log--offline-uncached--1280x800--light.webp",
+        "screens/log--offline-uncached--1280x800--dark.webp",
+        "screens/log--offline-uncached--pixel7--light.webp",
+        "screens/log--offline-uncached--pixel7--dark.webp"
+      ],
+      "status": "captured",
+      "reason": "",
+      "blocks": [
+        "app-shell",
+        "button",
+        "connection-banner",
+        "error-state",
+        "log-page",
+        "page-header",
+        "visually-hidden"
+      ],
+      "note": "browser offline with every API call failing but the workout read, which the capture answers from the server: with no workout the screen keeps its skeleton for ever"
+    },
+    {
+      "id": "workout--loading",
+      "route": "workout",
+      "state": "loading",
+      "section": "05-ux-and-design.md, Screens (the four states of every data screen)",
+      "keys": [
+        "common.loading"
+      ],
+      "how": "every GET held past 300 ms",
+      "expected_files": [
+        "screens/workout--loading--1280x800--light.webp",
+        "screens/workout--loading--1280x800--dark.webp",
+        "screens/workout--loading--pixel7--light.webp",
+        "screens/workout--loading--pixel7--dark.webp"
+      ],
+      "files": [
+        "screens/workout--loading--1280x800--light.webp",
+        "screens/workout--loading--1280x800--dark.webp",
+        "screens/workout--loading--pixel7--light.webp",
+        "screens/workout--loading--pixel7--dark.webp"
+      ],
+      "status": "captured",
+      "reason": "",
+      "blocks": [
+        "app-shell",
+        "dialog",
+        "nav-bar",
+        "page-header",
+        "skeleton",
+        "visually-hidden",
+        "workout-page"
+      ]
+    },
+    {
+      "id": "workout--error",
+      "route": "workout",
+      "state": "error",
+      "section": "05-ux-and-design.md, Screens (the four states of every data screen)",
+      "keys": [
+        "common.retry",
+        "api.error.internal"
+      ],
+      "how": "every GET answered 500",
+      "expected_files": [
+        "screens/workout--error--1280x800--light.webp",
+        "screens/workout--error--1280x800--dark.webp",
+        "screens/workout--error--pixel7--light.webp",
+        "screens/workout--error--pixel7--dark.webp"
+      ],
+      "files": [
+        "screens/workout--error--1280x800--light.webp",
+        "screens/workout--error--1280x800--dark.webp",
+        "screens/workout--error--pixel7--light.webp",
+        "screens/workout--error--pixel7--dark.webp"
+      ],
+      "status": "captured",
+      "reason": "",
+      "blocks": [
+        "app-shell",
+        "button",
+        "dialog",
+        "error-state",
+        "nav-bar",
+        "page-header",
+        "visually-hidden",
+        "workout-page"
+      ]
+    },
+    {
+      "id": "workout--offline-cached",
+      "route": "workout",
+      "state": "offline-cached",
+      "section": "05-ux-and-design.md, Screens (the four states of every data screen)",
+      "keys": [
+        "sync.offline"
+      ],
+      "how": "loaded once, then context offline and reload from the service worker",
+      "expected_files": [
+        "screens/workout--offline-cached--1280x800--light.webp",
+        "screens/workout--offline-cached--1280x800--dark.webp",
+        "screens/workout--offline-cached--pixel7--light.webp",
+        "screens/workout--offline-cached--pixel7--dark.webp"
+      ],
+      "files": [
+        "screens/workout--offline-cached--1280x800--light.webp",
+        "screens/workout--offline-cached--1280x800--dark.webp",
+        "screens/workout--offline-cached--pixel7--light.webp",
+        "screens/workout--offline-cached--pixel7--dark.webp"
+      ],
+      "status": "captured",
+      "reason": "",
+      "blocks": [
+        "app-shell",
+        "badge",
+        "button",
+        "connection-banner",
+        "dialog",
+        "nav-bar",
+        "page-header",
+        "panel",
+        "session-summary",
+        "visually-hidden",
+        "workout-page",
+        "workout-sets"
+      ]
+    },
+    {
+      "id": "workout--offline-uncached",
+      "route": "workout",
+      "state": "offline-uncached",
+      "section": "05-ux-and-design.md, Screens (the four states of every data screen)",
+      "keys": [
+        "common.offline_uncached",
+        "common.retry"
+      ],
+      "how": "every GET aborted as a network failure",
+      "expected_files": [
+        "screens/workout--offline-uncached--1280x800--light.webp",
+        "screens/workout--offline-uncached--1280x800--dark.webp",
+        "screens/workout--offline-uncached--pixel7--light.webp",
+        "screens/workout--offline-uncached--pixel7--dark.webp"
+      ],
+      "files": [
+        "screens/workout--offline-uncached--1280x800--light.webp",
+        "screens/workout--offline-uncached--1280x800--dark.webp",
+        "screens/workout--offline-uncached--pixel7--light.webp",
+        "screens/workout--offline-uncached--pixel7--dark.webp"
+      ],
+      "status": "captured",
+      "reason": "",
+      "blocks": [
+        "app-shell",
+        "button",
+        "connection-banner",
+        "dialog",
+        "error-state",
+        "nav-bar",
+        "page-header",
+        "visually-hidden",
+        "workout-page"
+      ]
+    },
+    {
+      "id": "history--loading",
+      "route": "history",
+      "state": "loading",
+      "section": "05-ux-and-design.md, Screens (the four states of every data screen)",
+      "keys": [
+        "common.loading"
+      ],
+      "how": "every GET held past 300 ms",
+      "expected_files": [
+        "screens/history--loading--1280x800--light.webp",
+        "screens/history--loading--1280x800--dark.webp",
+        "screens/history--loading--pixel7--light.webp",
+        "screens/history--loading--pixel7--dark.webp"
+      ],
+      "files": [
+        "screens/history--loading--1280x800--light.webp",
+        "screens/history--loading--1280x800--dark.webp",
+        "screens/history--loading--pixel7--light.webp",
+        "screens/history--loading--pixel7--dark.webp"
+      ],
+      "status": "captured",
+      "reason": "",
+      "blocks": [
+        "app-shell",
+        "form-field",
+        "history-page",
+        "nav-bar",
+        "page-header",
+        "select-input",
+        "skeleton",
+        "text-input",
+        "visually-hidden"
+      ]
+    },
+    {
+      "id": "history--error",
+      "route": "history",
+      "state": "error",
+      "section": "05-ux-and-design.md, Screens (the four states of every data screen)",
+      "keys": [
+        "common.retry",
+        "api.error.internal"
+      ],
+      "how": "every GET answered 500",
+      "expected_files": [
+        "screens/history--error--1280x800--light.webp",
+        "screens/history--error--1280x800--dark.webp",
+        "screens/history--error--pixel7--light.webp",
+        "screens/history--error--pixel7--dark.webp"
+      ],
+      "files": [
+        "screens/history--error--1280x800--light.webp",
+        "screens/history--error--1280x800--dark.webp",
+        "screens/history--error--pixel7--light.webp",
+        "screens/history--error--pixel7--dark.webp"
+      ],
+      "status": "captured",
+      "reason": "",
+      "blocks": [
+        "app-shell",
+        "button",
+        "error-state",
+        "form-field",
+        "history-page",
+        "nav-bar",
+        "page-header",
+        "select-input",
+        "text-input",
+        "visually-hidden"
+      ]
+    },
+    {
+      "id": "history--offline-cached",
+      "route": "history",
+      "state": "offline-cached",
+      "section": "05-ux-and-design.md, Screens (the four states of every data screen)",
+      "keys": [
+        "sync.offline"
+      ],
+      "how": "loaded once, then context offline and reload from the service worker",
+      "expected_files": [
+        "screens/history--offline-cached--1280x800--light.webp",
+        "screens/history--offline-cached--1280x800--dark.webp",
+        "screens/history--offline-cached--pixel7--light.webp",
+        "screens/history--offline-cached--pixel7--dark.webp"
+      ],
+      "files": [
+        "screens/history--offline-cached--1280x800--light.webp",
+        "screens/history--offline-cached--1280x800--dark.webp",
+        "screens/history--offline-cached--pixel7--light.webp",
+        "screens/history--offline-cached--pixel7--dark.webp"
+      ],
+      "status": "captured",
+      "reason": "",
+      "blocks": [
+        "app-shell",
+        "connection-banner",
+        "form-field",
+        "history-page",
+        "nav-bar",
+        "page-header",
+        "select-input",
+        "text-input",
+        "visually-hidden",
+        "workout-list"
+      ]
+    },
+    {
+      "id": "history--offline-uncached",
+      "route": "history",
+      "state": "offline-uncached",
+      "section": "05-ux-and-design.md, Screens (the four states of every data screen)",
+      "keys": [
+        "common.offline_uncached",
+        "common.retry"
+      ],
+      "how": "every GET aborted as a network failure",
+      "expected_files": [
+        "screens/history--offline-uncached--1280x800--light.webp",
+        "screens/history--offline-uncached--1280x800--dark.webp",
+        "screens/history--offline-uncached--pixel7--light.webp",
+        "screens/history--offline-uncached--pixel7--dark.webp"
+      ],
+      "files": [
+        "screens/history--offline-uncached--1280x800--light.webp",
+        "screens/history--offline-uncached--1280x800--dark.webp",
+        "screens/history--offline-uncached--pixel7--light.webp",
+        "screens/history--offline-uncached--pixel7--dark.webp"
+      ],
+      "status": "captured",
+      "reason": "",
+      "blocks": [
+        "app-shell",
+        "button",
+        "connection-banner",
+        "error-state",
+        "form-field",
+        "history-page",
+        "nav-bar",
+        "page-header",
+        "select-input",
+        "text-input",
+        "visually-hidden"
+      ]
+    },
+    {
+      "id": "exercises--loading",
+      "route": "exercises",
+      "state": "loading",
+      "section": "05-ux-and-design.md, Screens (the four states of every data screen)",
+      "keys": [
+        "common.loading"
+      ],
+      "how": "every GET held past 300 ms",
+      "expected_files": [
+        "screens/exercises--loading--1280x800--light.webp",
+        "screens/exercises--loading--1280x800--dark.webp",
+        "screens/exercises--loading--pixel7--light.webp",
+        "screens/exercises--loading--pixel7--dark.webp"
+      ],
+      "files": [
+        "screens/exercises--loading--1280x800--light.webp",
+        "screens/exercises--loading--1280x800--dark.webp",
+        "screens/exercises--loading--pixel7--light.webp",
+        "screens/exercises--loading--pixel7--dark.webp"
+      ],
+      "status": "captured",
+      "reason": "",
+      "blocks": [
+        "app-shell",
+        "button",
+        "exercises-page",
+        "nav-bar",
+        "page-header",
+        "panel",
+        "skeleton",
+        "visually-hidden"
+      ]
+    },
+    {
+      "id": "exercises--error",
+      "route": "exercises",
+      "state": "error",
+      "section": "05-ux-and-design.md, Screens (the four states of every data screen)",
+      "keys": [
+        "common.retry",
+        "api.error.internal"
+      ],
+      "how": "every GET answered 500",
+      "expected_files": [
+        "screens/exercises--error--1280x800--light.webp",
+        "screens/exercises--error--1280x800--dark.webp",
+        "screens/exercises--error--pixel7--light.webp",
+        "screens/exercises--error--pixel7--dark.webp"
+      ],
+      "files": [
+        "screens/exercises--error--1280x800--light.webp",
+        "screens/exercises--error--1280x800--dark.webp",
+        "screens/exercises--error--pixel7--light.webp",
+        "screens/exercises--error--pixel7--dark.webp"
+      ],
+      "status": "captured",
+      "reason": "",
+      "blocks": [
+        "app-shell",
+        "button",
+        "error-state",
+        "exercises-page",
+        "nav-bar",
+        "page-header",
+        "panel",
+        "visually-hidden"
+      ]
+    },
+    {
+      "id": "exercises--offline-cached",
+      "route": "exercises",
+      "state": "offline-cached",
+      "section": "05-ux-and-design.md, Screens (the four states of every data screen)",
+      "keys": [
+        "sync.offline"
+      ],
+      "how": "loaded once, then context offline and reload from the service worker",
+      "expected_files": [
+        "screens/exercises--offline-cached--1280x800--light.webp",
+        "screens/exercises--offline-cached--1280x800--dark.webp",
+        "screens/exercises--offline-cached--pixel7--light.webp",
+        "screens/exercises--offline-cached--pixel7--dark.webp"
+      ],
+      "files": [
+        "screens/exercises--offline-cached--1280x800--light.webp",
+        "screens/exercises--offline-cached--1280x800--dark.webp",
+        "screens/exercises--offline-cached--pixel7--light.webp",
+        "screens/exercises--offline-cached--pixel7--dark.webp"
+      ],
+      "status": "captured",
+      "reason": "",
+      "blocks": [
+        "app-shell",
+        "button",
+        "connection-banner",
+        "exercises-page",
+        "nav-bar",
+        "page-header",
+        "panel",
+        "visually-hidden"
+      ]
+    },
+    {
+      "id": "exercises--offline-uncached",
+      "route": "exercises",
+      "state": "offline-uncached",
+      "section": "05-ux-and-design.md, Screens (the four states of every data screen)",
+      "keys": [
+        "common.offline_uncached",
+        "common.retry"
+      ],
+      "how": "every GET aborted as a network failure",
+      "expected_files": [
+        "screens/exercises--offline-uncached--1280x800--light.webp",
+        "screens/exercises--offline-uncached--1280x800--dark.webp",
+        "screens/exercises--offline-uncached--pixel7--light.webp",
+        "screens/exercises--offline-uncached--pixel7--dark.webp"
+      ],
+      "files": [
+        "screens/exercises--offline-uncached--1280x800--light.webp",
+        "screens/exercises--offline-uncached--1280x800--dark.webp",
+        "screens/exercises--offline-uncached--pixel7--light.webp",
+        "screens/exercises--offline-uncached--pixel7--dark.webp"
+      ],
+      "status": "captured",
+      "reason": "",
+      "blocks": [
+        "app-shell",
+        "button",
+        "connection-banner",
+        "error-state",
+        "exercises-page",
+        "nav-bar",
+        "page-header",
+        "panel",
+        "visually-hidden"
+      ]
+    },
+    {
+      "id": "exercise--loading",
+      "route": "exercise",
+      "state": "loading",
+      "section": "05-ux-and-design.md, Screens (the four states of every data screen)",
+      "keys": [
+        "common.loading"
+      ],
+      "how": "every GET held past 300 ms",
+      "expected_files": [
+        "screens/exercise--loading--1280x800--light.webp",
+        "screens/exercise--loading--1280x800--dark.webp",
+        "screens/exercise--loading--pixel7--light.webp",
+        "screens/exercise--loading--pixel7--dark.webp"
+      ],
+      "files": [
+        "screens/exercise--loading--1280x800--light.webp",
+        "screens/exercise--loading--1280x800--dark.webp",
+        "screens/exercise--loading--pixel7--light.webp",
+        "screens/exercise--loading--pixel7--dark.webp"
+      ],
+      "status": "captured",
+      "reason": "",
+      "blocks": [
+        "app-shell",
+        "exercise-progress-page",
+        "nav-bar",
+        "page-header",
+        "panel",
+        "skeleton",
+        "visually-hidden"
+      ]
+    },
+    {
+      "id": "exercise--error",
+      "route": "exercise",
+      "state": "error",
+      "section": "05-ux-and-design.md, Screens (the four states of every data screen)",
+      "keys": [
+        "common.retry",
+        "api.error.internal"
+      ],
+      "how": "every GET answered 500",
+      "expected_files": [
+        "screens/exercise--error--1280x800--light.webp",
+        "screens/exercise--error--1280x800--dark.webp",
+        "screens/exercise--error--pixel7--light.webp",
+        "screens/exercise--error--pixel7--dark.webp"
+      ],
+      "files": [
+        "screens/exercise--error--1280x800--light.webp",
+        "screens/exercise--error--1280x800--dark.webp",
+        "screens/exercise--error--pixel7--light.webp",
+        "screens/exercise--error--pixel7--dark.webp"
+      ],
+      "status": "captured",
+      "reason": "",
+      "blocks": [
+        "app-shell",
+        "button",
+        "error-state",
+        "exercise-progress-page",
+        "nav-bar",
+        "page-header",
+        "panel",
+        "visually-hidden"
+      ]
+    },
+    {
+      "id": "exercise--offline-cached",
+      "route": "exercise",
+      "state": "offline-cached",
+      "section": "05-ux-and-design.md, Screens (the four states of every data screen)",
+      "keys": [
+        "sync.offline"
+      ],
+      "how": "loaded once, then context offline and reload from the service worker",
+      "expected_files": [
+        "screens/exercise--offline-cached--1280x800--light.webp",
+        "screens/exercise--offline-cached--1280x800--dark.webp",
+        "screens/exercise--offline-cached--pixel7--light.webp",
+        "screens/exercise--offline-cached--pixel7--dark.webp"
+      ],
+      "files": [
+        "screens/exercise--offline-cached--1280x800--light.webp",
+        "screens/exercise--offline-cached--1280x800--dark.webp",
+        "screens/exercise--offline-cached--pixel7--light.webp",
+        "screens/exercise--offline-cached--pixel7--dark.webp"
+      ],
+      "status": "captured",
+      "reason": "",
+      "blocks": [
+        "app-shell",
+        "badge",
+        "button",
+        "chart",
+        "connection-banner",
+        "data-table",
+        "exercise-progress-page",
+        "nav-bar",
+        "next-target",
+        "page-header",
+        "panel",
+        "stat",
+        "stat-grid",
+        "target-sets",
+        "trend-note",
+        "visually-hidden"
+      ]
+    },
+    {
+      "id": "exercise--offline-uncached",
+      "route": "exercise",
+      "state": "offline-uncached",
+      "section": "05-ux-and-design.md, Screens (the four states of every data screen)",
+      "keys": [
+        "common.offline_uncached",
+        "common.retry"
+      ],
+      "how": "every GET aborted as a network failure",
+      "expected_files": [
+        "screens/exercise--offline-uncached--1280x800--light.webp",
+        "screens/exercise--offline-uncached--1280x800--dark.webp",
+        "screens/exercise--offline-uncached--pixel7--light.webp",
+        "screens/exercise--offline-uncached--pixel7--dark.webp"
+      ],
+      "files": [
+        "screens/exercise--offline-uncached--1280x800--light.webp",
+        "screens/exercise--offline-uncached--1280x800--dark.webp",
+        "screens/exercise--offline-uncached--pixel7--light.webp",
+        "screens/exercise--offline-uncached--pixel7--dark.webp"
+      ],
+      "status": "captured",
+      "reason": "",
+      "blocks": [
+        "app-shell",
+        "button",
+        "connection-banner",
+        "error-state",
+        "exercise-progress-page",
+        "nav-bar",
+        "page-header",
+        "panel",
+        "visually-hidden"
+      ]
+    },
+    {
+      "id": "exercise-edit--loading",
+      "route": "exercise-edit",
+      "state": "loading",
+      "section": "05-ux-and-design.md, Screens (the four states of every data screen)",
+      "keys": [
+        "common.loading"
+      ],
+      "how": "every GET held past 300 ms",
+      "expected_files": [
+        "screens/exercise-edit--loading--1280x800--light.webp",
+        "screens/exercise-edit--loading--1280x800--dark.webp",
+        "screens/exercise-edit--loading--pixel7--light.webp",
+        "screens/exercise-edit--loading--pixel7--dark.webp"
+      ],
+      "files": [
+        "screens/exercise-edit--loading--1280x800--light.webp",
+        "screens/exercise-edit--loading--1280x800--dark.webp",
+        "screens/exercise-edit--loading--pixel7--light.webp",
+        "screens/exercise-edit--loading--pixel7--dark.webp"
+      ],
+      "status": "captured",
+      "reason": "",
+      "blocks": [
+        "app-shell",
+        "exercise-form-page",
+        "nav-bar",
+        "page-header",
+        "skeleton",
+        "visually-hidden"
+      ]
+    },
+    {
+      "id": "exercise-edit--error",
+      "route": "exercise-edit",
+      "state": "error",
+      "section": "05-ux-and-design.md, Screens (the four states of every data screen)",
+      "keys": [
+        "common.retry",
+        "api.error.internal"
+      ],
+      "how": "every GET answered 500",
+      "expected_files": [
+        "screens/exercise-edit--error--1280x800--light.webp",
+        "screens/exercise-edit--error--1280x800--dark.webp",
+        "screens/exercise-edit--error--pixel7--light.webp",
+        "screens/exercise-edit--error--pixel7--dark.webp"
+      ],
+      "files": [
+        "screens/exercise-edit--error--1280x800--light.webp",
+        "screens/exercise-edit--error--1280x800--dark.webp",
+        "screens/exercise-edit--error--pixel7--light.webp",
+        "screens/exercise-edit--error--pixel7--dark.webp"
+      ],
+      "status": "captured",
+      "reason": "",
+      "blocks": [
+        "app-shell",
+        "button",
+        "error-state",
+        "exercise-form-page",
+        "nav-bar",
+        "page-header",
+        "visually-hidden"
+      ]
+    },
+    {
+      "id": "exercise-edit--offline-cached",
+      "route": "exercise-edit",
+      "state": "offline-cached",
+      "section": "05-ux-and-design.md, Screens (the four states of every data screen)",
+      "keys": [
+        "sync.offline"
+      ],
+      "how": "loaded once, then context offline and reload from the service worker",
+      "expected_files": [
+        "screens/exercise-edit--offline-cached--1280x800--light.webp",
+        "screens/exercise-edit--offline-cached--1280x800--dark.webp",
+        "screens/exercise-edit--offline-cached--pixel7--light.webp",
+        "screens/exercise-edit--offline-cached--pixel7--dark.webp"
+      ],
+      "files": [
+        "screens/exercise-edit--offline-cached--1280x800--light.webp",
+        "screens/exercise-edit--offline-cached--1280x800--dark.webp",
+        "screens/exercise-edit--offline-cached--pixel7--light.webp",
+        "screens/exercise-edit--offline-cached--pixel7--dark.webp"
+      ],
+      "status": "captured",
+      "reason": "",
+      "blocks": [
+        "app-shell",
+        "button",
+        "connection-banner",
+        "exercise-form-page",
+        "form-field",
+        "nav-bar",
+        "page-header",
+        "segmented",
+        "stepper",
+        "text-input",
+        "visually-hidden"
+      ]
+    },
+    {
+      "id": "exercise-edit--offline-uncached",
+      "route": "exercise-edit",
+      "state": "offline-uncached",
+      "section": "05-ux-and-design.md, Screens (the four states of every data screen)",
+      "keys": [
+        "common.offline_uncached",
+        "common.retry"
+      ],
+      "how": "every GET aborted as a network failure",
+      "expected_files": [
+        "screens/exercise-edit--offline-uncached--1280x800--light.webp",
+        "screens/exercise-edit--offline-uncached--1280x800--dark.webp",
+        "screens/exercise-edit--offline-uncached--pixel7--light.webp",
+        "screens/exercise-edit--offline-uncached--pixel7--dark.webp"
+      ],
+      "files": [
+        "screens/exercise-edit--offline-uncached--1280x800--light.webp",
+        "screens/exercise-edit--offline-uncached--1280x800--dark.webp",
+        "screens/exercise-edit--offline-uncached--pixel7--light.webp",
+        "screens/exercise-edit--offline-uncached--pixel7--dark.webp"
+      ],
+      "status": "captured",
+      "reason": "",
+      "blocks": [
+        "app-shell",
+        "button",
+        "connection-banner",
+        "error-state",
+        "exercise-form-page",
+        "nav-bar",
+        "page-header",
+        "visually-hidden"
+      ]
+    },
+    {
+      "id": "settings--loading",
+      "route": "settings",
+      "state": "loading",
+      "section": "05-ux-and-design.md, Screens (the four states of every data screen)",
+      "keys": [
+        "common.loading"
+      ],
+      "how": "every GET held past 300 ms",
+      "expected_files": [
+        "screens/settings--loading--1280x800--light.webp",
+        "screens/settings--loading--1280x800--dark.webp",
+        "screens/settings--loading--pixel7--light.webp",
+        "screens/settings--loading--pixel7--dark.webp"
+      ],
+      "files": [
+        "screens/settings--loading--1280x800--light.webp",
+        "screens/settings--loading--1280x800--dark.webp",
+        "screens/settings--loading--pixel7--light.webp",
+        "screens/settings--loading--pixel7--dark.webp"
+      ],
+      "status": "captured",
+      "reason": "",
+      "blocks": [
+        "app-shell",
+        "button",
+        "change-password",
+        "form-field",
+        "nav-bar",
+        "page-header",
+        "panel",
+        "settings-page",
+        "skeleton",
+        "text-input",
+        "visually-hidden"
+      ]
+    },
+    {
+      "id": "settings--error",
+      "route": "settings",
+      "state": "error",
+      "section": "05-ux-and-design.md, Screens (the four states of every data screen)",
+      "keys": [
+        "common.retry",
+        "api.error.internal"
+      ],
+      "how": "every GET answered 500",
+      "expected_files": [
+        "screens/settings--error--1280x800--light.webp",
+        "screens/settings--error--1280x800--dark.webp",
+        "screens/settings--error--pixel7--light.webp",
+        "screens/settings--error--pixel7--dark.webp"
+      ],
+      "files": [
+        "screens/settings--error--1280x800--light.webp",
+        "screens/settings--error--1280x800--dark.webp",
+        "screens/settings--error--pixel7--light.webp",
+        "screens/settings--error--pixel7--dark.webp"
+      ],
+      "status": "captured",
+      "reason": "",
+      "blocks": [
+        "app-shell",
+        "button",
+        "change-password",
+        "error-state",
+        "form-field",
+        "nav-bar",
+        "page-header",
+        "panel",
+        "settings-page",
+        "text-input",
+        "visually-hidden"
+      ]
+    },
+    {
+      "id": "settings--offline-cached",
+      "route": "settings",
+      "state": "offline-cached",
+      "section": "05-ux-and-design.md, Screens (the four states of every data screen)",
+      "keys": [
+        "sync.offline"
+      ],
+      "how": "loaded once, then context offline and reload from the service worker",
+      "expected_files": [
+        "screens/settings--offline-cached--1280x800--light.webp",
+        "screens/settings--offline-cached--1280x800--dark.webp",
+        "screens/settings--offline-cached--pixel7--light.webp",
+        "screens/settings--offline-cached--pixel7--dark.webp"
+      ],
+      "files": [
+        "screens/settings--offline-cached--1280x800--light.webp",
+        "screens/settings--offline-cached--1280x800--dark.webp",
+        "screens/settings--offline-cached--pixel7--light.webp",
+        "screens/settings--offline-cached--pixel7--dark.webp"
+      ],
+      "status": "captured",
+      "reason": "",
+      "blocks": [
+        "app-shell",
+        "button",
+        "change-password",
+        "connection-banner",
+        "form-field",
+        "nav-bar",
+        "page-header",
+        "panel",
+        "profile-fields",
+        "segmented",
+        "select-input",
+        "settings-page",
+        "text-input",
+        "visually-hidden"
+      ]
+    },
+    {
+      "id": "settings--offline-uncached",
+      "route": "settings",
+      "state": "offline-uncached",
+      "section": "05-ux-and-design.md, Screens (the four states of every data screen)",
+      "keys": [
+        "common.offline_uncached",
+        "common.retry"
+      ],
+      "how": "every GET aborted as a network failure",
+      "expected_files": [
+        "screens/settings--offline-uncached--1280x800--light.webp",
+        "screens/settings--offline-uncached--1280x800--dark.webp",
+        "screens/settings--offline-uncached--pixel7--light.webp",
+        "screens/settings--offline-uncached--pixel7--dark.webp"
+      ],
+      "files": [
+        "screens/settings--offline-uncached--1280x800--light.webp",
+        "screens/settings--offline-uncached--1280x800--dark.webp",
+        "screens/settings--offline-uncached--pixel7--light.webp",
+        "screens/settings--offline-uncached--pixel7--dark.webp"
+      ],
+      "status": "captured",
+      "reason": "",
+      "blocks": [
+        "app-shell",
+        "button",
+        "change-password",
+        "connection-banner",
+        "error-state",
+        "form-field",
+        "nav-bar",
+        "page-header",
+        "panel",
+        "settings-page",
+        "text-input",
+        "visually-hidden"
+      ]
+    },
+    {
+      "id": "security--loading",
+      "route": "security",
+      "state": "loading",
+      "section": "05-ux-and-design.md, Screens (the four states of every data screen)",
+      "keys": [
+        "common.loading"
+      ],
+      "how": "every GET held past 300 ms",
+      "expected_files": [
+        "screens/security--loading--1280x800--light.webp",
+        "screens/security--loading--1280x800--dark.webp",
+        "screens/security--loading--pixel7--light.webp",
+        "screens/security--loading--pixel7--dark.webp"
+      ],
+      "files": [
+        "screens/security--loading--1280x800--light.webp",
+        "screens/security--loading--1280x800--dark.webp",
+        "screens/security--loading--pixel7--light.webp",
+        "screens/security--loading--pixel7--dark.webp"
+      ],
+      "status": "captured",
+      "reason": "",
+      "blocks": [
+        "app-shell",
+        "button",
+        "checkbox-group",
+        "form-field",
+        "nav-bar",
+        "page-header",
+        "panel",
+        "security-page",
+        "skeleton",
+        "text-input",
+        "visually-hidden"
+      ]
+    },
+    {
+      "id": "security--error",
+      "route": "security",
+      "state": "error",
+      "section": "05-ux-and-design.md, Screens (the four states of every data screen)",
+      "keys": [
+        "common.retry",
+        "api.error.internal"
+      ],
+      "how": "every GET answered 500",
+      "expected_files": [
+        "screens/security--error--1280x800--light.webp",
+        "screens/security--error--1280x800--dark.webp",
+        "screens/security--error--pixel7--light.webp",
+        "screens/security--error--pixel7--dark.webp"
+      ],
+      "files": [
+        "screens/security--error--1280x800--light.webp",
+        "screens/security--error--1280x800--dark.webp",
+        "screens/security--error--pixel7--light.webp",
+        "screens/security--error--pixel7--dark.webp"
+      ],
+      "status": "captured",
+      "reason": "",
+      "blocks": [
+        "app-shell",
+        "button",
+        "checkbox-group",
+        "error-state",
+        "form-field",
+        "nav-bar",
+        "page-header",
+        "panel",
+        "security-page",
+        "text-input",
+        "visually-hidden"
+      ]
+    },
+    {
+      "id": "security--offline-cached",
+      "route": "security",
+      "state": "offline-cached",
+      "section": "05-ux-and-design.md, Screens (the four states of every data screen)",
+      "keys": [
+        "sync.offline"
+      ],
+      "how": "loaded once, then context offline and reload from the service worker",
+      "expected_files": [
+        "screens/security--offline-cached--1280x800--light.webp",
+        "screens/security--offline-cached--1280x800--dark.webp",
+        "screens/security--offline-cached--pixel7--light.webp",
+        "screens/security--offline-cached--pixel7--dark.webp"
+      ],
+      "files": [
+        "screens/security--offline-cached--1280x800--light.webp",
+        "screens/security--offline-cached--1280x800--dark.webp",
+        "screens/security--offline-cached--pixel7--light.webp",
+        "screens/security--offline-cached--pixel7--dark.webp"
+      ],
+      "status": "captured",
+      "reason": "",
+      "blocks": [
+        "app-shell",
+        "badge",
+        "button",
+        "checkbox-group",
+        "connection-banner",
+        "form-field",
+        "nav-bar",
+        "page-header",
+        "panel",
+        "security-page",
+        "text-input",
+        "token-list",
+        "visually-hidden"
+      ]
+    },
+    {
+      "id": "security--offline-uncached",
+      "route": "security",
+      "state": "offline-uncached",
+      "section": "05-ux-and-design.md, Screens (the four states of every data screen)",
+      "keys": [
+        "common.offline_uncached",
+        "common.retry"
+      ],
+      "how": "every GET aborted as a network failure",
+      "expected_files": [
+        "screens/security--offline-uncached--1280x800--light.webp",
+        "screens/security--offline-uncached--1280x800--dark.webp",
+        "screens/security--offline-uncached--pixel7--light.webp",
+        "screens/security--offline-uncached--pixel7--dark.webp"
+      ],
+      "files": [
+        "screens/security--offline-uncached--1280x800--light.webp",
+        "screens/security--offline-uncached--1280x800--dark.webp",
+        "screens/security--offline-uncached--pixel7--light.webp",
+        "screens/security--offline-uncached--pixel7--dark.webp"
+      ],
+      "status": "captured",
+      "reason": "",
+      "blocks": [
+        "app-shell",
+        "button",
+        "checkbox-group",
+        "connection-banner",
+        "error-state",
+        "form-field",
+        "nav-bar",
+        "page-header",
+        "panel",
+        "security-page",
+        "text-input",
+        "visually-hidden"
+      ]
+    }
+  ]
+}
