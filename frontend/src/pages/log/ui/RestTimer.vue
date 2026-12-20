@@ -2,6 +2,7 @@
 import { useId, watch } from "vue";
 import { useI18n } from "vue-i18n";
 import { formatDuration, useAnnouncer } from "@/shared/lib";
+import { AppButton } from "@/shared/ui";
 
 const props = defineProps<{
   afterSet: number;
@@ -32,7 +33,7 @@ watch(
     aria-live="off"
     :aria-labelledby="labelId"
   >
-    <div>
+    <div class="rest-timer__text">
       <p :id="labelId" class="rest-timer__label">
         {{ t("log.rest_label", { n: afterSet }) }}
       </p>
@@ -41,12 +42,12 @@ watch(
       </p>
     </div>
     <div class="rest-timer__actions">
-      <button class="rest-timer__button" type="button" @click="emit('add')">
+      <AppButton v-if="!done" variant="minimal" large @click="emit('add')">
         {{ t("log.rest_add") }}
-      </button>
-      <button class="rest-timer__button" type="button" @click="emit('skip')">
+      </AppButton>
+      <AppButton variant="minimal" large @click="emit('skip')">
         {{ t("log.rest_skip") }}
-      </button>
+      </AppButton>
     </div>
   </div>
 </template>
@@ -55,26 +56,39 @@ watch(
 @reference "@/shared/ui/tailwind.css";
 
 .rest-timer {
-  @apply flex items-center justify-between gap-3 rounded-lg bg-ink px-4 py-3 text-bg;
+  @apply flex items-center gap-12 pt-8 pr-8 pb-8 pl-20 rounded-pill bg-popover shadow-floating;
+}
+
+.rest-timer__text {
+  @apply flex flex-col;
+
+  min-width: 0;
+
+  @apply mr-auto;
 }
 
 .rest-timer__label {
-  @apply text-sm;
+  @apply text-meta font-body text-muted;
 }
 
 .rest-timer__time {
-  @apply text-2xl font-bold tabular-nums;
+  @apply text-num-stat font-numeric text-ink tabular-nums;
 }
 
 .rest-timer__actions {
-  @apply flex gap-2;
-}
-
-.rest-timer__button {
-  @apply min-h-11 cursor-pointer rounded-md border border-muted bg-transparent px-3 font-body text-sm font-bold text-bg;
+  @apply flex gap-8;
 }
 
 .rest-timer--done {
-  @apply bg-positive text-surface;
+  @apply bg-accent-wash inset-ring-2 inset-ring-accent shadow-floating;
+}
+
+.rest-timer--done .rest-timer__label,
+.rest-timer--done .rest-timer__time {
+  @apply text-accent-wash-ink;
+}
+
+.rest-timer--done .rest-timer__time {
+  @apply text-title font-body;
 }
 </style>

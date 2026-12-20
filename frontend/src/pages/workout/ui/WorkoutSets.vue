@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
-import { formatDuration } from "@/shared/lib";
+import { formatDuration, icons } from "@/shared/lib";
 import { AppButton, NumberStepper } from "@/shared/ui";
 
 export interface WorkoutSetRow {
@@ -28,44 +28,67 @@ function value(set: WorkoutSetRow): string {
 </script>
 
 <template>
-  <div class="workout-sets">
-    <template v-if="editable && measure === 'time'">
-      <NumberStepper
-        v-for="set in sets"
-        :key="set.id"
-        :model-value="(set.durationMs ?? 0) / 1000"
-        :label="t('workout.stepper_label_time', { name, n: set.position + 1 })"
-        :display="formatDuration((set.durationMs ?? 0) / 1000)"
-        :value-text="formatDuration((set.durationMs ?? 0) / 1000)"
-        :step="5"
-        :max="86_400"
-        :decrement-label="t('workout.decrement_time')"
-        :increment-label="t('workout.increment_time')"
-        compact
-        @update:model-value="emit('change', set.id, $event)"
-      />
-    </template>
-    <template v-else-if="editable">
-      <NumberStepper
-        v-for="set in sets"
-        :key="set.id"
-        :model-value="set.reps ?? 0"
-        :label="t('workout.stepper_label', { name, n: set.position + 1 })"
-        :unit="t('workout.reps_unit')"
-        :value-text="t('workout.reps', set.reps ?? 0)"
-        :decrement-label="t('workout.decrement')"
-        :increment-label="t('workout.increment')"
-        compact
-        @update:model-value="emit('change', set.id, $event)"
-      />
-    </template>
+  <div class="workout-sets" :class="{ 'workout-sets--editing': editable }">
+    <ul
+      v-if="editable"
+      class="workout-sets__list"
+      :aria-label="t('workout.sets', { name })"
+    >
+      <template v-if="measure === 'time'">
+        <li v-for="set in sets" :key="set.id">
+          <NumberStepper
+            :model-value="(set.durationMs ?? 0) / 1000"
+            :label="
+              t('workout.stepper_label_time', { name, n: set.position + 1 })
+            "
+            :display="formatDuration((set.durationMs ?? 0) / 1000)"
+            :value-text="formatDuration((set.durationMs ?? 0) / 1000)"
+            :step="5"
+            :max="86_400"
+            :decrement-label="t('workout.decrement_time')"
+            :increment-label="t('workout.increment_time')"
+            compact
+            @update:model-value="emit('change', set.id, $event)"
+          />
+        </li>
+      </template>
+      <template v-else>
+        <li v-for="set in sets" :key="set.id">
+          <NumberStepper
+            :model-value="set.reps ?? 0"
+            :label="t('workout.stepper_label', { name, n: set.position + 1 })"
+            :unit="t('workout.reps_unit')"
+            :value-text="t('workout.reps', set.reps ?? 0)"
+            :decrement-label="t('workout.decrement')"
+            :increment-label="t('workout.increment')"
+            compact
+            @update:model-value="emit('change', set.id, $event)"
+          />
+        </li>
+      </template>
+    </ul>
     <AppButton
       v-if="editable"
       class="workout-sets__add"
-      variant="secondary"
+      variant="minimal"
       @click="emit('add')"
-    >{{ t("workout.add_set") }}</AppButton
     >
+      <svg
+        class="workout-sets__icon"
+        viewBox="0 0 24 24"
+        width="20"
+        height="20"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.3"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path v-for="d in icons.plus" :key="d" :d="d" />
+      </svg>
+      {{ t("workout.add_set") }}
+    </AppButton>
     <ol
       v-else
       class="workout-sets__list"
@@ -84,24 +107,37 @@ function value(set: WorkoutSetRow): string {
 <style scoped>
 @reference "@/shared/ui/tailwind.css";
 
+.workout-sets__icon {
+  @apply block flex-none;
+}
+
 .workout-sets {
-  @apply flex flex-col gap-4;
+  @apply flex flex-col gap-8;
 }
 
 .workout-sets__list {
-  @apply flex flex-col divide-y divide-line;
+  @apply flex flex-wrap gap-8;
 }
 
 .workout-sets__item {
-  @apply flex items-baseline justify-between gap-4 py-3;
+  @apply inline-flex items-center gap-6;
+
+  height: var(--size-chip-reaction);
+  padding: 0 var(--space-10);
+
+  @apply rounded-pill bg-sunken;
 }
 
 .workout-sets__index {
-  @apply text-sm font-semibold text-muted;
+  @apply text-meta font-body text-muted;
 }
 
 .workout-sets__value {
-  @apply font-display text-xl text-ink tabular-nums;
+  @apply text-num-small font-numeric text-ink tabular-nums;
+}
+
+.workout-sets--editing .workout-sets__list {
+  @apply flex-col flex-nowrap gap-12;
 }
 
 .workout-sets__add {

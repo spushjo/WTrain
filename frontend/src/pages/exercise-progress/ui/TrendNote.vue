@@ -70,14 +70,14 @@ const established = computed(() => props.trend.reliability === "established");
 @reference "@/shared/ui/tailwind.css";
 
 .trend-note {
-  @apply flex flex-col gap-2 border-t border-line pt-4;
+  @apply flex flex-col gap-4;
 }
 
 .trend-note__text {
-  @apply text-base font-bold text-ink;
+  @apply text-body font-body text-ink;
 }
 
 .trend-note__meta {
-  @apply flex flex-wrap items-center gap-2 text-sm text-muted;
+  @apply flex items-center gap-8 text-meta font-body text-muted;
 }
 </style>

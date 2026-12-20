@@ -7,7 +7,6 @@ import { rememberMe } from "@/entities/owner";
 import { ApiError, queryKeys } from "@/shared/api";
 import {
   AppButton,
-  AppPanel,
   FormField,
   FormMessage,
   TextInput,
@@ -58,8 +57,8 @@ function submit() {
 
 <template>
   <div class="login">
-    <AppPanel class="login__panel">
-      <p class="login__brand">{{ t("app.name") }}</p>
+    <div class="login__panel">
+      <span class="login__brand">{{ t("app.name") }}</span>
       <h1 class="login__title">{{ t("login.title") }}</h1>
       <form class="login__form" @submit.prevent="submit">
         <FormMessage v-if="error" ref="message">{{ error }}</FormMessage>
@@ -82,9 +81,16 @@ function submit() {
               :type="passwordShown ? 'text' : 'password'"
               autocomplete="current-password"
               required
+              trailing
               :disabled="busy"
             />
-            <AppButton variant="ghost" @click="passwordShown = !passwordShown">
+            <AppButton
+              class="login__toggle"
+              variant="ghost"
+              small
+              :aria-pressed="passwordShown"
+              @click="passwordShown = !passwordShown"
+            >
               {{
                 passwordShown
                   ? t("login.hide_password")
@@ -93,11 +99,11 @@ function submit() {
             </AppButton>
           </div>
         </FormField>
-        <AppButton type="submit" variant="primary" block :busy="busy">
+        <AppButton type="submit" variant="primary" large block :busy="busy">
           {{ t("login.submit") }}
         </AppButton>
       </form>
-    </AppPanel>
+    </div>
   </div>
 </template>
 
@@ -105,26 +111,42 @@ function submit() {
 @reference "@/shared/ui/tailwind.css";
 
 .login {
-  @apply flex flex-1 items-center justify-center;
+  @apply grid justify-items-center bg-bg;
+
+  min-height: 100%;
+  padding: var(--layout-overlay-top) var(--space-16) var(--space-16);
 }
 
 .login__panel {
-  @apply w-full max-w-96;
+  @apply flex flex-col items-center gap-16 rounded-island bg-surface;
+
+  width: min(100%, var(--layout-field-max));
+  padding: var(--space-24) var(--space-20) var(--space-20);
+  corner-shape: superellipse(1.3);
 }
 
 .login__brand {
-  @apply font-display text-2xl font-semibold text-accent;
+  @apply text-wordmark font-wordmark text-ink;
 }
 
 .login__title {
-  @apply text-3xl text-ink;
+  @apply text-center text-dialog-title font-body text-ink;
 }
 
 .login__form {
-  @apply flex flex-col gap-4;
+  @apply flex flex-col gap-16;
+
+  width: min(100%, var(--layout-form));
 }
 
 .login__password {
-  @apply flex gap-2;
+  @apply relative;
+}
+
+.login__toggle {
+  @apply absolute right-4;
+
+  top: 50%;
+  transform: translateY(-50%);
 }
 </style>

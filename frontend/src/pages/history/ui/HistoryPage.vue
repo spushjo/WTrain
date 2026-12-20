@@ -7,6 +7,7 @@ import { exercisesQuery } from "@/entities/exercise";
 import { type WorkoutFilters, workoutListQuery } from "@/entities/workout";
 import {
   AppButton,
+  AppPanel,
   AppSkeleton,
   EmptyState,
   ErrorState,
@@ -88,56 +89,68 @@ async function loadMore() {
 <template>
   <div class="history-page">
     <PageHeader :title="t('history.title')" />
-    <form
-      class="history-page__filters"
-      role="search"
-      :aria-label="t('history.filters')"
-      @submit.prevent
-    >
-      <FormField
-        v-slot="{ id }"
-        class="history-page__exercise"
-        :label="t('history.exercise')"
+    <AppPanel>
+      <form
+        class="history-page__filters"
+        role="search"
+        :aria-label="t('history.filters')"
+        @submit.prevent
       >
-        <SelectInput :id="id" v-model="exerciseId" :options="exerciseOptions" />
-      </FormField>
-      <FormField v-slot="{ id }" :label="t('history.from')">
-        <TextInput :id="id" v-model="from" type="date" />
-      </FormField>
-      <FormField v-slot="{ id }" :label="t('history.to')">
-        <TextInput :id="id" v-model="to" type="date" />
-      </FormField>
-    </form>
-    <AppSkeleton v-if="list.isPending.value || exercises.isPending.value" />
-    <ErrorState
-      v-else-if="failed"
-      :error="failed.error.value"
-      :busy="failed.isFetching.value"
-      @retry="failed.refetch()"
-    />
-    <EmptyState
-      v-else-if="!workouts.length"
-      :message="filtered ? t('history.no_match') : t('history.empty')"
-    >
-      <AppButton v-if="!filtered" :to="{ name: 'today' }">
-        {{ t("history.go_today") }}
-      </AppButton>
-    </EmptyState>
+        <FormField
+          v-slot="{ id }"
+          class="history-page__exercise"
+          :label="t('history.exercise')"
+        >
+          <SelectInput
+            :id="id"
+            v-model="exerciseId"
+            :options="exerciseOptions"
+          />
+        </FormField>
+        <FormField v-slot="{ id }" :label="t('history.from')">
+          <TextInput :id="id" v-model="from" type="date" />
+        </FormField>
+        <FormField v-slot="{ id }" :label="t('history.to')">
+          <TextInput :id="id" v-model="to" type="date" />
+        </FormField>
+      </form>
+    </AppPanel>
+    <AppPanel v-if="list.isPending.value || exercises.isPending.value">
+      <AppSkeleton />
+    </AppPanel>
+    <AppPanel v-else-if="failed">
+      <ErrorState
+        :error="failed.error.value"
+        :busy="failed.isFetching.value"
+        @retry="failed.refetch()"
+      />
+    </AppPanel>
+    <AppPanel v-else-if="!workouts.length">
+      <EmptyState
+        :message="filtered ? t('history.no_match') : t('history.empty')"
+      >
+        <AppButton v-if="!filtered" variant="primary" :to="{ name: 'today' }">
+          {{ t("history.go_today") }}
+        </AppButton>
+      </EmptyState>
+    </AppPanel>
     <template v-else>
       <WorkoutList
         ref="workoutList"
         :workouts="workouts"
         :measures="measures"
       />
-      <ErrorState
-        v-if="list.isFetchNextPageError.value"
-        :error="list.error.value"
-        :busy="list.isFetchingNextPage.value"
-        @retry="loadMore"
-      />
+      <AppPanel v-if="list.isFetchNextPageError.value">
+        <ErrorState
+          :error="list.error.value"
+          :busy="list.isFetchingNextPage.value"
+          @retry="loadMore"
+        />
+      </AppPanel>
       <AppButton
         v-else-if="list.hasNextPage.value"
         class="history-page__more"
+        variant="minimal"
         :busy="list.isFetchingNextPage.value"
         @click="loadMore"
       >
@@ -151,18 +164,19 @@ async function loadMore() {
 @reference "@/shared/ui/tailwind.css";
 
 .history-page {
-  @apply flex flex-col gap-6;
+  @apply flex flex-col gap-8;
 }
 
+/* The exercise select takes a row of its own; the two dates share the next, at every width. */
 .history-page__filters {
-  @apply grid grid-cols-2 gap-4 md:grid-cols-3;
+  @apply grid grid-cols-2 gap-12;
 }
 
 .history-page__exercise {
-  @apply col-span-2 md:col-span-1;
+  @apply col-span-2;
 }
 
 .history-page__more {
-  @apply self-start;
+  @apply self-center;
 }
 </style>

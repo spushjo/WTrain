@@ -7,7 +7,7 @@ import { useProfileMutation } from "@/entities/owner";
 import { ChangePasswordForm } from "@/features/change-password";
 import { ProfileFields } from "@/features/edit-profile";
 import { type Me, messageKeyOf, queryKeys } from "@/shared/api";
-import { AppButton, FormMessage, PageHeader } from "@/shared/ui";
+import { AppButton, FormMessage } from "@/shared/ui";
 
 const { t } = useI18n();
 const router = useRouter();
@@ -53,41 +53,76 @@ async function finish() {
 
 <template>
   <div ref="root" class="setup">
-    <PageHeader
-      :eyebrow="t('setup.step', { step })"
-      :title="step === 1 ? t('setup.password_title') : t('setup.profile_title')"
-    />
-    <ChangePasswordForm
-      v-if="step === 1"
-      :submit-label="t('setup.continue')"
-      @changed="passwordChanged"
-    />
-    <form v-else class="setup__form" @submit.prevent="finish">
-      <FormMessage v-if="failure" ref="message">{{ failure }}</FormMessage>
-      <ProfileFields
-        v-model:time-zone="timeZone"
-        v-model:unit-system="unitSystem"
+    <div class="setup__panel">
+      <span class="setup__brand">{{ t("app.name") }}</span>
+      <p class="setup__meta">{{ t("setup.step", { step }) }}</p>
+      <h1 class="setup__title">
+        {{ step === 1 ? t("setup.password_title") : t("setup.profile_title") }}
+      </h1>
+      <ChangePasswordForm
+        v-if="step === 1"
+        class="setup__password"
+        :submit-label="t('setup.continue')"
+        @changed="passwordChanged"
       />
-      <AppButton
-        type="submit"
-        variant="primary"
-        block
-        :busy="profile.isPending.value"
-      >
-        {{ t("setup.finish") }}
-      </AppButton>
-    </form>
+      <form v-else class="setup__form" @submit.prevent="finish">
+        <FormMessage v-if="failure" ref="message">{{ failure }}</FormMessage>
+        <ProfileFields
+          v-model:time-zone="timeZone"
+          v-model:unit-system="unitSystem"
+        />
+        <AppButton
+          type="submit"
+          variant="primary"
+          large
+          block
+          :busy="profile.isPending.value"
+        >
+          {{ t("setup.finish") }}
+        </AppButton>
+      </form>
+    </div>
   </div>
 </template>
 
 <style scoped>
 @reference "@/shared/ui/tailwind.css";
 
+/* The login card (05, "Setup"): the same wordmark, step line, title and 300 px form. */
 .setup {
-  @apply flex flex-col gap-6;
+  @apply grid justify-items-center bg-bg;
+
+  min-height: 100%;
+  padding: var(--layout-overlay-top) var(--space-16) var(--space-16);
+}
+
+.setup__panel {
+  @apply flex flex-col items-center gap-16 rounded-island bg-surface;
+
+  width: min(100%, var(--layout-field-max));
+  padding: var(--space-24) var(--space-20) var(--space-20);
+  corner-shape: superellipse(1.3);
+}
+
+.setup__brand {
+  @apply text-wordmark font-wordmark text-ink;
+}
+
+.setup__meta {
+  @apply text-meta font-body text-muted;
+}
+
+.setup__title {
+  @apply text-center text-dialog-title font-body text-ink;
+}
+
+.setup__password {
+  width: min(100%, var(--layout-form));
 }
 
 .setup__form {
-  @apply flex flex-col gap-6;
+  @apply flex flex-col gap-16;
+
+  width: min(100%, var(--layout-form));
 }
 </style>

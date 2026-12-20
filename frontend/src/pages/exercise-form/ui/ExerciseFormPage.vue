@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { useQuery } from "@tanstack/vue-query";
-import { computed, ref, watch } from "vue";
+import { computed, ref, useId, watch } from "vue";
 import { useI18n } from "vue-i18n";
 import { useRoute, useRouter } from "vue-router";
 import {
@@ -11,7 +11,9 @@ import {
 import { ApiError, ExerciseCreateSchema, messageKeyOf } from "@/shared/api";
 import { formatDuration, useForm } from "@/shared/lib";
 import {
+  AppBadge,
   AppButton,
+  AppPanel,
   AppSkeleton,
   ErrorState,
   FormField,
@@ -38,6 +40,7 @@ const existing = useQuery(
 const createExercise = useCreateExercise();
 const patchExercise = usePatchExercise();
 const failure = ref<string | null>(null);
+const formId = useId();
 
 const { values, errors, busy, submit } = useForm(ExerciseCreateSchema, {
   name: "",
@@ -129,84 +132,99 @@ async function setArchived(archived: boolean) {
 <template>
   <div class="exercise-form-page">
     <PageHeader
+      :eyebrow="t('exercises.title')"
       :title="
         id === null
           ? t('exercise_form.new_title')
           : t('exercise_form.edit_title')
       "
-    />
-    <AppSkeleton v-if="id !== null && existing.isPending.value" />
-    <ErrorState
-      v-else-if="existing.isError.value"
-      :error="existing.error.value"
-      :busy="existing.isFetching.value"
-      @retry="existing.refetch()"
-    />
-    <form
-      v-else
-      class="exercise-form-page__form"
-      novalidate
-      @submit.prevent="save"
     >
-      <FormMessage v-if="failure">{{ failure }}</FormMessage>
-      <FormField
-        v-slot="{ id: fieldId, describedBy, invalid }"
-        :label="t('exercise_form.name')"
-        :error="errors.name"
+      <template v-if="existing.data.value?.archived" #actions>
+        <AppBadge>{{ t("exercises.archived") }}</AppBadge>
+      </template>
+    </PageHeader>
+    <AppPanel v-if="id !== null && existing.isPending.value">
+      <AppSkeleton />
+    </AppPanel>
+    <AppPanel v-else-if="existing.isError.value">
+      <ErrorState
+        :error="existing.error.value"
+        :busy="existing.isFetching.value"
+        @retry="existing.refetch()"
+      />
+    </AppPanel>
+    <AppPanel v-else>
+      <form
+        :id="formId"
+        class="exercise-form-page__form"
+        novalidate
+        @submit.prevent="save"
       >
-        <TextInput
-          :id="fieldId"
-          v-model="values.name"
-          required
-          :aria-describedby="describedBy"
-          :invalid="invalid"
-          :disabled="busy"
+        <FormMessage v-if="failure">{{ failure }}</FormMessage>
+        <FormField
+          v-slot="{ id: fieldId, describedBy, invalid }"
+          :label="t('exercise_form.name')"
+          :error="errors.name"
+        >
+          <TextInput
+            :id="fieldId"
+            v-model="values.name"
+            required
+            :aria-describedby="describedBy"
+            :invalid="invalid"
+            :disabled="busy"
+          />
+        </FormField>
+        <SegmentedControl
+          v-model="values.laterality"
+          :legend="t('exercise_form.laterality')"
+          :options="lateralityOptions"
         />
-      </FormField>
-      <SegmentedControl
-        v-model="values.laterality"
-        :legend="t('exercise_form.laterality')"
-        :options="lateralityOptions"
-      />
-      <SegmentedControl
-        v-model="values.measure"
-        :legend="t('exercise_form.measure')"
-        :options="measureOptions"
-      />
-      <SegmentedControl
-        v-model="values.load_mode"
-        :legend="t('exercise_form.load_mode')"
-        :options="loadModeOptions"
-      />
-      <div class="exercise-form-page__steppers">
-        <NumberStepper
-          v-model="sets"
-          compact
-          :label="t('exercise_form.default_sets')"
-          :unit="t('exercise_form.sets_unit')"
-          :min="1"
-          :max="20"
-          :decrement-label="t('exercise_form.fewer_sets')"
-          :increment-label="t('exercise_form.more_sets')"
+        <SegmentedControl
+          v-model="values.measure"
+          :legend="t('exercise_form.measure')"
+          :options="measureOptions"
         />
-        <NumberStepper
-          v-model="rest"
-          compact
-          :label="t('exercise_form.rest')"
-          :unit="t('exercise_form.rest_unit')"
-          :display="formatDuration(rest)"
-          :value-text="
-            t('exercise_form.rest_value', { time: formatDuration(rest) })
-          "
-          :min="0"
-          :max="900"
-          :step="15"
-          :decrement-label="t('exercise_form.less_rest')"
-          :increment-label="t('exercise_form.more_rest')"
+        <SegmentedControl
+          v-model="values.load_mode"
+          :legend="t('exercise_form.load_mode')"
+          :options="loadModeOptions"
         />
-      </div>
-      <div class="exercise-form-page__actions">
-        <AppButton type="submit" variant="primary" :busy="busy">
+        <div class="exercise-form-page__steppers">
+          <NumberStepper
+            v-model="sets"
+            compact
+            :label="t('exercise_form.default_sets')"
+            :unit="t('exercise_form.sets_unit')"
+            :min="1"
+            :max="20"
+            :decrement-label="t('exercise_form.fewer_sets')"
+            :increment-label="t('exercise_form.more_sets')"
+          />
+          <NumberStepper
+            v-model="rest"
+            compact
+            :label="t('exercise_form.rest')"
+            :unit="t('exercise_form.rest_unit')"
+            :display="formatDuration(rest)"
+            :value-text="
+              t('exercise_form.rest_value', { time: formatDuration(rest) })
+            "
+            :min="0"
+            :max="900"
+            :step="15"
+            :decrement-label="t('exercise_form.less_rest')"
+            :increment-label="t('exercise_form.more_rest')"
+          />
+        </div>
+      </form>
+      <template #footer>
+        <AppButton
+          type="submit"
+          variant="primary"
+          :form="formId"
+          :busy="busy"
+        >
           {{
             id === null ? t("exercise_form.create") : t("exercise_form.save")
           }}
@@ -216,7 +234,6 @@ async function setArchived(archived: boolean) {
         </AppButton>
         <AppButton
           v-if="existing.data.value"
-          class="exercise-form-page__archive"
           :busy="patchExercise.isPending.value && !busy"
           @click="setArchived(!existing.data.value.archived)"
         >
@@ -226,8 +243,8 @@ async function setArchived(archived: boolean) {
               : t("exercise_form.archive")
           }}
         </AppButton>
-      </div>
-    </form>
+      </template>
+    </AppPanel>
   </div>
 </template>
 
@@ -235,22 +252,20 @@ async function setArchived(archived: boolean) {
 @reference "@/shared/ui/tailwind.css";
 
 .exercise-form-page {
-  @apply flex flex-col gap-6;
+  @apply flex flex-col gap-16;
 }
 
 .exercise-form-page__form {
-  @apply flex max-w-xl flex-col gap-5;
+  @apply flex flex-col gap-20;
 }
 
 .exercise-form-page__steppers {
-  @apply grid gap-4 md:grid-cols-2;
+  @apply grid grid-cols-2 gap-16;
 }
 
-.exercise-form-page__actions {
-  @apply flex flex-wrap gap-2;
-}
-
-.exercise-form-page__archive {
-  @apply ml-auto;
+@container shell (width < 640px) {
+  .exercise-form-page__steppers {
+    @apply grid-cols-1;
+  }
 }
 </style>

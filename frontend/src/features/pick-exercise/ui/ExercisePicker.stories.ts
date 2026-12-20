@@ -41,12 +41,13 @@ export const SortedByDaysSince: Story = {
   play: async ({ canvasElement }) => {
     const frame = within(canvasElement);
     const dialog = frame.getByRole("dialog", { name: "Choose an exercise" });
-    await expect(
-      within(dialog)
-        .getAllByRole("listitem")
-        .map((item) => item.textContent?.trim()),
-      "the longest untrained comes first, never trained last",
-    ).toEqual(["Pull-up", "Bar dip", "L-sit"]);
+    const items = within(dialog).getAllByRole("listitem");
+    // Each row's name is the exercise followed by how long since it was trained.
+    const order = [/^Pull-up \d+ days? since last trained$/, /^Bar dip \d+ days? since last trained$/, /^L-sit Not trained yet$/];
+    await expect(items, "the longest untrained comes first, never trained last").toHaveLength(order.length);
+    for (const [i, name] of order.entries()) {
+      await expect(within(items[i]!).getByRole("button")).toHaveAccessibleName(name);
+    }
   },
 };
 

@@ -5,6 +5,8 @@ withDefaults(
     invalid?: boolean;
     // A textarea for free text such as a workout's notes (R5-14).
     multiline?: boolean;
+    // Room at the end for a control drawn over the field, such as Show on a password.
+    trailing?: boolean;
   }>(),
   { type: "text" },
 );
@@ -17,7 +19,10 @@ const model = defineModel<string>({ required: true });
     v-if="multiline"
     v-model="model"
     class="text-input text-input--multiline"
-    :class="{ 'text-input--invalid': invalid }"
+    :class="{
+      'text-input--invalid': invalid,
+      'text-input--trailing': trailing,
+    }"
     rows="4"
     :aria-invalid="invalid || undefined"
   />
@@ -25,7 +30,10 @@ const model = defineModel<string>({ required: true });
     v-else
     v-model="model"
     class="text-input"
-    :class="{ 'text-input--invalid': invalid }"
+    :class="{
+      'text-input--invalid': invalid,
+      'text-input--trailing': trailing,
+    }"
     :type="type"
     :aria-invalid="invalid || undefined"
   />
@@ -76,6 +84,10 @@ const model = defineModel<string>({ required: true });
   .text-input {
     transition: none;
   }
+}
+
+.text-input--trailing {
+  padding-right: calc(var(--space-20) + var(--size-control-s) * 2);
 }
 
 .text-input--multiline {

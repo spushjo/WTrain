@@ -4,8 +4,13 @@ import { ref, watch } from "vue";
 import { useI18n } from "vue-i18n";
 import { profileQuery, useProfileMutation } from "@/entities/owner";
 import { ChangePasswordForm } from "@/features/change-password";
-import { ProfileFields } from "@/features/edit-profile";
-import { applyTheme, isTheme, ThemeSwitch } from "@/features/switch-theme";
+import { AppearancePicker, ProfileFields } from "@/features/edit-profile";
+import {
+  applyAccent,
+  applyTheme,
+  isAccent,
+  isTheme,
+} from "@/features/switch-theme";
 import { messageKeyOf, type ProfilePatch } from "@/shared/api";
 import {
   AppPanel,
@@ -23,6 +28,7 @@ const patch = useProfileMutation();
 const timeZone = ref("");
 const unitSystem = ref("");
 const theme = ref("");
+const accent = ref("");
 const locale = ref("");
 const status = ref<{ text: string; error: boolean } | null>(null);
 const passwordChanged = ref(false);
@@ -33,6 +39,7 @@ function showStored() {
   timeZone.value = p.time_zone;
   unitSystem.value = p.unit_system;
   theme.value = p.theme;
+  accent.value = p.accent;
   locale.value = p.locale;
 }
 watch(profile.data, showStored, { immediate: true });
@@ -46,8 +53,9 @@ async function save(change: ProfilePatch) {
   } catch (e) {
     status.value = { text: t(messageKeyOf(e)), error: true };
     showStored();
-    const stored = profile.data.value?.theme;
-    if (change.theme && isTheme(stored)) applyTheme(stored);
+    const stored = profile.data.value;
+    if (change.theme && isTheme(stored?.theme)) applyTheme(stored.theme);
+    if (change.accent && isAccent(stored?.accent)) applyAccent(stored.accent);
   }
 }
 
@@ -65,6 +73,12 @@ function changeTheme(choice: string) {
   if (!isTheme(choice) || choice === profile.data.value?.theme) return;
   applyTheme(choice);
   void save({ theme: choice });
+}
+
+function changeAccent(choice: string) {
+  if (!isAccent(choice) || choice === profile.data.value?.accent) return;
+  applyAccent(choice);
+  void save({ accent: choice });
 }
 </script>
 
@@ -97,7 +111,6 @@ function changeTheme(choice: string) {
           @update:time-zone="changeTimeZone"
           @update:unit-system="changeUnits"
         />
-        <ThemeSwitch v-model="theme" @update:model-value="changeTheme" />
         <FormField v-slot="{ id }" :label="t('settings.language')">
           <SelectInput
             :id="id"
@@ -111,6 +124,16 @@ function changeTheme(choice: string) {
         >
           {{ status.text }}
         </FormMessage>
+      </div>
+    </AppPanel>
+    <AppPanel v-if="profile.data.value">
+      <div class="settings-page__section">
+        <AppearancePicker
+          v-model:theme="theme"
+          v-model:accent="accent"
+          @update:theme="changeTheme"
+          @update:accent="changeAccent"
+        />
       </div>
     </AppPanel>
     <AppPanel :title="t('settings.change_password')">
@@ -131,18 +154,20 @@ function changeTheme(choice: string) {
 @reference "@/shared/ui/tailwind.css";
 
 .settings-page {
-  @apply flex flex-col gap-6;
+  @apply flex flex-col gap-16;
 }
 
 .settings-page__links {
-  @apply flex flex-col items-end gap-1;
+  @apply flex flex-col items-end gap-2;
 }
 
 .settings-page__link {
-  @apply font-bold text-accent underline-offset-4 hover:underline;
+  @apply flex items-center text-label font-body text-accent;
+
+  min-height: var(--size-target-min);
 }
 
 .settings-page__section {
-  @apply flex flex-col gap-4;
+  @apply flex flex-col gap-16;
 }
 </style>

@@ -112,6 +112,6 @@ async function send() {
 @reference "@/shared/ui/tailwind.css";
 
 .change-password {
-  @apply flex flex-col gap-4;
+  @apply flex flex-col gap-16;
 }
 </style>

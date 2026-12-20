@@ -12,7 +12,7 @@ const props = defineProps<{
 const { t } = useI18n();
 const titleId = useId();
 
-// The mockup's geometry (docs/mockups/build_mockups.py, week_bars): a 340 × 170 view box.
+// The mockup's geometry (docs/mockups/generator/screens.py, week_svg): a 340 × 170 view box.
 const width = 340;
 const height = 170;
 const [left, right, top, bottom] = [26, 8, 10, 26];
@@ -137,35 +137,44 @@ const rows = computed(() =>
 @reference "@/shared/ui/tailwind.css";
 
 .week-bars {
-  @apply flex flex-col gap-2;
+  @apply flex flex-col gap-8;
 }
 
 .week-bars__svg {
-  @apply block h-auto w-full overflow-visible;
+  @apply block w-full;
+
+  height: auto;
+  overflow: visible;
 }
 
 .week-bars__grid {
   @apply stroke-line;
 
-  stroke-width: 1;
+  stroke-width: var(--border-1);
+}
+
+.week-bars__axis {
+  @apply fill-muted text-num-meta font-numeric;
 }
 
 .week-bars__bar {
   @apply fill-accent;
+
+  rx: var(--radius-xs);
 }
 
 .week-bars__bar--incomplete {
-  @apply fill-accent-wash stroke-accent;
+  @apply fill-surface stroke-accent;
 
-  stroke-width: 1.5;
-  stroke-dasharray: 3 2;
+  stroke-width: var(--border-2);
+  stroke-dasharray: var(--space-4) var(--space-2);
 }
 
-.week-bars__axis {
-  @apply fill-muted text-xs;
+.week-bars__value {
+  @apply fill-ink text-num-meta font-numeric;
 }
 
 .week-bars__note {
-  @apply text-sm text-muted;
+  @apply text-meta font-body text-muted;
 }
 </style>

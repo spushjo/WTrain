@@ -199,7 +199,7 @@ async function copy() {
               readonly
               :aria-describedby="warningId"
             />
-            <AppButton @click="copy">
+            <AppButton variant="secondary" small @click="copy">
               {{ copied ? t("security.copied") : t("security.copy") }}
             </AppButton>
           </div>
@@ -230,11 +230,11 @@ async function copy() {
 @reference "@/shared/ui/tailwind.css";
 
 .security-page {
-  @apply flex flex-col gap-6;
+  @apply flex flex-col gap-16;
 }
 
 .security-page__form {
-  @apply flex flex-col gap-4;
+  @apply flex flex-col gap-16;
 }
 
 .security-page__submit {
@@ -242,14 +242,14 @@ async function copy() {
 }
 
 .security-page__created {
-  @apply flex flex-col gap-2 rounded-md border border-caution p-4;
+  @apply flex flex-col gap-8 rounded-island bg-sunken p-16;
 }
 
 .security-page__plaintext {
-  @apply flex gap-2;
+  @apply flex items-center gap-8;
 }
 
 .security-page__warning {
-  @apply text-sm font-bold text-caution;
+  @apply text-meta font-body text-ink;
 }
 </style>

@@ -47,13 +47,11 @@ const model = defineModel<string>({ required: true });
 <style scoped>
 @reference "@/shared/ui/tailwind.css";
 
-.select-input {
-  @apply relative;
-
-  max-width: var(--layout-field-max);
-}
-
 .select-input__input {
+  transition-property: background-color, border-color, box-shadow;
+  transition-duration: var(--duration-fast);
+  transition-timing-function: var(--easing-linear);
+
   @apply w-full;
 
   height: var(--size-control-xl);
@@ -61,10 +59,6 @@ const model = defineModel<string>({ required: true });
   border: var(--border-1) solid var(--wt-control);
 
   @apply rounded-pill bg-field text-ink text-body font-body appearance-none;
-
-  transition-property: background-color, border-color, box-shadow;
-  transition-duration: var(--duration-fast);
-  transition-timing-function: var(--easing-linear);
 }
 
 .select-input__input:focus-visible {
@@ -73,6 +67,12 @@ const model = defineModel<string>({ required: true });
 
 .select-input__input:focus {
   @apply border-accent bg-field-focus inset-ring-1 inset-ring-accent ring-3 ring-focus-halo;
+}
+
+.select-input {
+  @apply relative;
+
+  max-width: var(--layout-field-max);
 }
 
 .select-input__chevron {
@@ -93,7 +93,6 @@ const model = defineModel<string>({ required: true });
 
   animation: wt-popover-in var(--duration-popover) var(--easing-emphasized-out);
   transform-origin: top center;
-  corner-shape: superellipse(1.3);
 }
 
 .select-input__option {

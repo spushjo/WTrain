@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { useId } from "vue";
 import { useI18n } from "vue-i18n";
+import { AppBadge } from "@/shared/ui";
 
 defineProps<{ hasExercises: boolean }>();
 const emit = defineEmits<{ start: [] }>();
@@ -12,21 +13,22 @@ const logStatus = useId();
 
 <template>
   <ul class="checklist">
-    <li class="checklist__item">
+    <li class="checklist__item" :class="{ 'checklist__item--done': hasExercises }">
       <RouterLink
         class="checklist__task"
         :to="{ name: 'exercise-new' }"
         :aria-describedby="addStatus"
       >{{ t("today.checklist_add") }}</RouterLink
       >
-      <span
-        :id="addStatus"
-        class="checklist__status"
-        :class="{ 'checklist__status--done': hasExercises }"
-      >{{
-        hasExercises ? t("today.checklist_done") : t("today.checklist_todo")
-      }}</span
-      >
+      <span :id="addStatus" class="checklist__status">
+        <AppBadge
+          :variant="hasExercises ? 'established' : 'neutral'"
+          :icon="hasExercises ? 'check' : undefined"
+        >{{
+          hasExercises ? t("today.checklist_done") : t("today.checklist_todo")
+        }}</AppBadge
+        >
+      </span>
     </li>
     <li class="checklist__item">
       <button
@@ -38,9 +40,9 @@ const logStatus = useId();
       >
         {{ t("today.checklist_log") }}
       </button>
-      <span :id="logStatus" class="checklist__status">{{
-        t("today.checklist_todo")
-      }}</span>
+      <span :id="logStatus" class="checklist__status">
+        <AppBadge>{{ t("today.checklist_todo") }}</AppBadge>
+      </span>
     </li>
   </ul>
 </template>
@@ -49,26 +51,34 @@ const logStatus = useId();
 @reference "@/shared/ui/tailwind.css";
 
 .checklist {
-  @apply m-0 flex list-none flex-col p-0;
+  @apply flex flex-col gap-4;
 }
 
 .checklist__item {
-  @apply flex min-h-12 items-center justify-between gap-3 border-b border-line py-2 last:border-b-0;
+  @apply flex items-center justify-between gap-12;
+
+  min-height: var(--size-row);
 }
 
 .checklist__task {
-  @apply flex min-h-12 flex-1 cursor-pointer items-center rounded-sm border-0 bg-transparent p-0 text-left font-body text-base font-bold text-ink no-underline underline-offset-4 hover:underline;
+  @apply inline-flex items-center;
+
+  min-height: var(--size-target-min);
+
+  @apply text-body font-body text-accent;
 }
 
 .checklist__task:disabled {
-  @apply cursor-not-allowed font-regular text-muted no-underline;
+  opacity: var(--opacity-disabled);
+
+  @apply cursor-not-allowed;
 }
 
 .checklist__status {
-  @apply text-sm text-muted;
+  @apply flex-none;
 }
 
-.checklist__status--done {
-  @apply font-bold text-positive;
+.checklist__item--done .checklist__task {
+  @apply text-muted;
 }
 </style>

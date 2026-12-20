@@ -35,17 +35,20 @@ function line(row: SessionSummaryRow): string {
 <template>
   <ul class="session-summary">
     <li v-for="row in rows" :key="row.id" class="session-summary__item">
-      <span class="session-summary__name">{{ row.name }}</span>
-      <span class="session-summary__change">{{ line(row) }}</span>
-      <AppBadge v-if="row.isPR" class="session-summary__badge" variant="pr">{{
-        t("workout.new_best")
-      }}</AppBadge>
+      <span class="session-summary__text">
+        <span class="session-summary__name">{{ row.name }}</span>
+        <span class="session-summary__change">{{ line(row) }}</span>
+      </span>
       <AppBadge
-        v-else-if="row.delta === null"
+        v-if="row.isPR"
         class="session-summary__badge"
-        variant="neutral"
-      >{{ t("workout.first_session") }}</AppBadge
+        variant="pr"
+        icon="new-best"
+      >{{ t("workout.new_best") }}</AppBadge
       >
+      <AppBadge v-else-if="row.delta === null" class="session-summary__badge">{{
+        t("workout.first_session")
+      }}</AppBadge>
     </li>
   </ul>
 </template>
@@ -54,22 +57,30 @@ function line(row: SessionSummaryRow): string {
 @reference "@/shared/ui/tailwind.css";
 
 .session-summary {
-  @apply m-0 flex list-none flex-col p-0;
+  @apply flex flex-col gap-12;
 }
 
 .session-summary__item {
-  @apply flex flex-wrap items-baseline gap-x-3 gap-y-1 border-b border-line py-3 first:pt-0 last:border-b-0 last:pb-0;
+  @apply flex items-center justify-between gap-12;
+
+  min-height: var(--size-row);
+}
+
+.session-summary__text {
+  @apply flex flex-col;
+
+  min-width: 0;
 }
 
 .session-summary__name {
-  @apply w-full font-bold text-ink;
+  @apply text-body font-body text-ink;
 }
 
 .session-summary__change {
-  @apply text-ink tabular-nums;
+  @apply text-meta font-body text-muted;
 }
 
 .session-summary__badge {
-  @apply self-center;
+  @apply flex-none;
 }
 </style>

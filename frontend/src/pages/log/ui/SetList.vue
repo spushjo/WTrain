@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
-import { formatDuration, formatMass } from "@/shared/lib";
+import { formatDuration, formatMass, icons } from "@/shared/lib";
 import { AppButton, VisuallyHidden } from "@/shared/ui";
 import type { SetRow } from "../model/prefill";
 
@@ -64,42 +64,74 @@ function side(row: SetRow): string | null {
         <span class="set-list__index">{{
           t("log.set_index", { n: row.position + 1 })
         }}</span>
-        <span class="set-list__value"
-        ><template v-if="row.value !== null && measure === 'time'">{{
-          formatDuration(row.value)
-        }}</template
-        ><template v-else-if="row.value !== null"
-        >{{ row.value
-        }}<span class="set-list__unit">{{
-          t("log.reps_unit")
-        }}</span></template
-        ></span
-        >
-        <span v-if="load(row.loadG)" class="set-list__detail">{{
-          load(row.loadG)
-        }}</span>
-        <span v-if="side(row)" class="set-list__detail">{{ side(row) }}</span>
+        <span class="set-list__main">
+          <span class="set-list__value"
+          ><template v-if="row.value !== null && measure === 'time'">{{
+            formatDuration(row.value)
+          }}</template
+          ><template v-else-if="row.value !== null"
+          >{{ row.value
+          }}<span class="set-list__unit">{{
+            t("log.reps_unit")
+          }}</span></template
+          ></span
+          >
+          <span v-if="load(row.loadG)" class="set-list__detail">{{
+            load(row.loadG)
+          }}</span>
+          <span v-if="side(row)" class="set-list__detail">{{ side(row) }}</span>
+        </span>
         <span v-if="row.status === 'saved'" class="set-list__status">
           <svg
             class="set-list__icon"
             viewBox="0 0 24 24"
+            width="16"
+            height="16"
             fill="none"
             stroke="currentColor"
-            stroke-width="1.8"
+            stroke-width="2.1"
             stroke-linecap="round"
             stroke-linejoin="round"
             aria-hidden="true"
           >
-            <path d="M5 12.5 10 17l9-10" />
+            <path v-for="d in icons.check" :key="d" :d="d" />
           </svg>
           <VisuallyHidden>{{ t("log.status_saved") }}</VisuallyHidden>
         </span>
-        <span v-else-if="row.status === 'pending'" class="set-list__status">{{
-          t("log.status_pending")
-        }}</span>
-        <span v-else-if="row.status === 'failed'" class="set-list__status">{{
-          t("log.status_failed")
-        }}</span>
+        <span v-else-if="row.status === 'pending'" class="set-list__status">
+          <svg
+            class="set-list__icon"
+            viewBox="0 0 24 24"
+            width="16"
+            height="16"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.1"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path v-for="d in icons.sync" :key="d" :d="d" />
+          </svg>
+          {{ t("log.status_pending") }}
+        </span>
+        <span v-else-if="row.status === 'failed'" class="set-list__status">
+          <svg
+            class="set-list__icon"
+            viewBox="0 0 24 24"
+            width="16"
+            height="16"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.1"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path v-for="d in icons.alert" :key="d" :d="d" />
+          </svg>
+          {{ t("log.status_failed") }}
+        </span>
         <span v-else-if="row.status === 'current'" class="set-list__status">{{
           t("log.status_now")
         }}</span>
@@ -108,6 +140,7 @@ function side(row: SetRow): string | null {
         v-if="row.status === 'failed'"
         class="set-list__action"
         variant="secondary"
+        small
         :aria-label="t('log.retry_set', { n: row.position + 1 })"
         @click="emit('retry', row.position)"
       >{{ t("log.retry") }}</AppButton
@@ -120,70 +153,97 @@ function side(row: SetRow): string | null {
 @reference "@/shared/ui/tailwind.css";
 
 .set-list {
-  @apply m-0 flex list-none flex-col p-0;
+  @apply flex flex-col gap-4;
 }
 
 .set-list__item {
-  @apply border-b border-line;
+  @apply flex items-center gap-8;
 }
 
 .set-list__row {
-  @apply flex min-h-14 w-full items-center gap-4 border-0 bg-transparent py-2 text-left font-body;
+  @apply grid flex-1;
+
+  grid-template-columns: var(--size-control-xl) minmax(0, 1fr) auto;
+
+  @apply items-center gap-8 w-full;
+
+  min-height: var(--size-target-workout);
+  padding: 0 var(--space-16);
+  border: 0;
+
+  @apply rounded-pill bg-transparent text-ink text-left text-body font-body;
 }
 
-.set-list__row:enabled {
+.set-list__row[type="button"] {
   @apply cursor-pointer;
 }
 
+.set-list__row[type="button"]:hover {
+  @apply bg-sunken;
+}
+
+.set-list__row[type="button"]:active {
+  @apply bg-sunken-pressed;
+}
+
+.set-list__main {
+  @apply flex flex-wrap items-baseline;
+
+  min-width: 0;
+}
+
 .set-list__index {
-  @apply w-14 text-sm text-muted;
+  @apply text-meta font-body text-muted;
 }
 
 .set-list__value {
-  @apply flex-1 text-xl font-bold text-ink tabular-nums;
+  @apply text-num-body font-numeric tabular-nums;
 }
 
 .set-list__unit {
-  @apply ml-1 text-sm font-regular text-muted;
+  @apply ml-4 text-body-small font-body text-muted;
 }
 
 .set-list__detail {
-  @apply text-sm text-muted tabular-nums;
+  @apply ml-8 text-meta font-body text-muted;
 }
 
 .set-list__status {
-  @apply flex items-center text-sm text-positive;
+  @apply inline-flex items-center gap-6 text-meta-strong font-body text-muted;
 }
 
 .set-list__icon {
-  @apply size-5;
+  @apply text-positive;
 }
 
-.set-list__item--pending .set-list__status {
+.set-list__item--current .set-list__row,
+.set-list__item--current .set-list__row[type="button"]:hover {
+  @apply bg-accent-wash inset-ring-2 inset-ring-accent;
+}
+
+.set-list__item--current .set-list__status,
+.set-list__item--current .set-list__index,
+.set-list__item--current .set-list__unit,
+.set-list__item--current .set-list__detail {
+  @apply text-accent-wash-ink;
+}
+
+.set-list__item--pending .set-list__status,
+.set-list__item--pending .set-list__icon {
   @apply text-caution;
 }
 
-.set-list__item--failed {
-  @apply flex items-center gap-3;
+.set-list__item--upcoming .set-list__value,
+.set-list__item--upcoming .set-list__index {
+  @apply text-muted font-regular;
 }
 
-.set-list__item--failed .set-list__status {
-  @apply font-bold text-negative;
+.set-list__item--failed .set-list__status,
+.set-list__item--failed .set-list__icon {
+  @apply text-negative;
 }
 
 .set-list__action {
-  @apply shrink-0;
-}
-
-.set-list__item--upcoming .set-list__value {
-  @apply font-regular text-muted;
-}
-
-.set-list__item--current {
-  @apply -mx-3 rounded-md border-b-0 bg-accent-wash px-3;
-}
-
-.set-list__item--current .set-list__status {
-  @apply font-bold text-accent-strong;
+  @apply flex-none;
 }
 </style>

@@ -27,7 +27,7 @@ function last(item: DaysSince): string {
       <span>
         <span class="since-list__name"
         >{{ item.name }}
-          <AppBadge v-if="item.exercise_id === nextId">{{
+          <AppBadge v-if="item.exercise_id === nextId" variant="next">{{
             t("today.next_badge")
           }}</AppBadge></span
         >
@@ -57,26 +57,26 @@ function last(item: DaysSince): string {
 @reference "@/shared/ui/tailwind.css";
 
 .since-list {
-  @apply m-0 flex list-none flex-col p-0;
+  @apply flex flex-col gap-12;
 }
 
 .since-list__item {
-  @apply flex min-h-12 items-center justify-between gap-3 border-b border-line py-2 last:border-b-0;
+  @apply flex items-center justify-between gap-12;
 }
 
 .since-list__name {
-  @apply font-bold text-ink;
+  @apply text-label font-body text-ink;
 }
 
 .since-list__last {
-  @apply block text-sm text-muted;
+  @apply text-meta font-body text-muted;
 }
 
 .since-list__days {
-  @apply text-right text-xl font-bold text-ink tabular-nums;
+  @apply flex-none text-right text-num-body font-numeric text-ink tabular-nums;
 }
 
 .since-list__days-unit {
-  @apply ml-1 text-sm font-regular text-muted;
+  @apply ml-4 text-meta font-body text-muted;
 }
 </style>

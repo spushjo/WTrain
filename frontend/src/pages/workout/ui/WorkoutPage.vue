@@ -17,7 +17,13 @@ import {
   type WorkoutExercise,
   type WorkoutPatch,
 } from "@/shared/api";
-import { formatLongDate, formatTime, massValue, uuidv7 } from "@/shared/lib";
+import {
+  formatLongDate,
+  formatTime,
+  icons,
+  massValue,
+  uuidv7,
+} from "@/shared/lib";
 import {
   AppButton,
   AppDialog,
@@ -312,13 +318,16 @@ async function remove(): Promise<void> {
         }}</AppButton>
       </template>
     </PageHeader>
-    <AppSkeleton v-if="queries.some((q) => q.isPending.value)" />
-    <ErrorState
-      v-else-if="queries.some((q) => q.isError.value)"
-      :error="queries.find((q) => q.isError.value)?.error.value"
-      :busy="queries.some((q) => q.isFetching.value)"
-      @retry="queries.forEach((q) => q.refetch())"
-    />
+    <AppPanel v-if="queries.some((q) => q.isPending.value)">
+      <AppSkeleton />
+    </AppPanel>
+    <AppPanel v-else-if="queries.some((q) => q.isError.value)">
+      <ErrorState
+        :error="queries.find((q) => q.isError.value)?.error.value"
+        :busy="queries.some((q) => q.isFetching.value)"
+        @retry="queries.forEach((q) => q.refetch())"
+      />
+    </AppPanel>
     <template v-else-if="workout.data.value">
       <FormMessage v-if="failed" variant="error">{{
         t(messageKeyOf(failed))
@@ -418,16 +427,35 @@ async function remove(): Promise<void> {
         class="workout-page__delete"
         variant="ghost"
         @click="confirming = true"
-      >{{ t("workout.delete") }}</AppButton
       >
+        <svg
+          class="workout-page__icon"
+          viewBox="0 0 24 24"
+          width="20"
+          height="20"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.3"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path v-for="d in icons.trash" :key="d" :d="d" />
+        </svg>
+        {{ t("workout.delete") }}
+      </AppButton>
     </template>
-    <AppDialog v-model:open="confirming" :title="t('workout.delete')">
+    <AppDialog
+      v-model:open="confirming"
+      :title="t('workout.delete')"
+      :close-label="t('workout.cancel')"
+    >
       <p>{{ t("workout.delete_confirm") }}</p>
       <template #actions>
         <AppButton variant="ghost" @click="confirming = false">{{
           t("workout.cancel")
         }}</AppButton>
-        <AppButton variant="primary" :busy="busy" @click="remove">{{
+        <AppButton variant="danger" :busy="busy" @click="remove">{{
           t("workout.delete")
         }}</AppButton>
       </template>
@@ -439,39 +467,44 @@ async function remove(): Promise<void> {
 @reference "@/shared/ui/tailwind.css";
 
 .workout-page {
-  @apply flex flex-col gap-6;
+  @apply flex flex-col gap-8;
 }
 
 .workout-page__details {
-  @apply flex flex-col gap-1;
+  @apply grid gap-x-16 gap-y-8;
+
+  grid-template-columns: auto 1fr;
+  margin: 0;
 }
 
 .workout-page__term {
-  @apply text-sm font-bold text-ink;
+  @apply text-meta font-body text-muted;
 }
 
-.workout-page__term + .workout-page__description,
-.workout-page__term + .workout-page__notes {
-  @apply mb-3;
-}
+.workout-page__description,
+.workout-page__notes {
+  @apply text-body font-body text-ink;
 
-.workout-page__description {
-  @apply text-ink;
+  margin: 0;
 }
 
 .workout-page__notes {
-  @apply whitespace-pre-line text-ink;
+  white-space: pre-line;
 }
 
 .workout-page__form {
-  @apply flex flex-col gap-5;
+  @apply flex flex-col gap-20;
 }
 
 .workout-page__delete {
   @apply self-start;
 }
 
+.workout-page__icon {
+  @apply block flex-none;
+}
+
 .workout-page__actions {
-  @apply flex flex-wrap gap-3;
+  @apply flex flex-wrap gap-8;
 }
 </style>

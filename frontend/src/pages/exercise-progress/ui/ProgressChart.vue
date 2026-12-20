@@ -14,7 +14,7 @@ const props = defineProps<{
 const { t } = useI18n();
 const titleId = useId();
 
-// The mockup's geometry (docs/mockups/build_mockups.py, progress_chart): one view box per width.
+// The mockup's geometry (docs/mockups/generator/screens.py, chart_svg): one view box per width.
 const variants = [
   { key: "narrow", width: 340, height: 220 },
   { key: "wide", width: 520, height: 260 },
@@ -277,45 +277,86 @@ const hide = () => (active.value = null);
 @reference "@/shared/ui/tailwind.css";
 
 .chart {
-  @apply m-0 flex flex-col gap-3;
-}
-
-.chart__plot {
-  @apply relative;
-}
-
-.chart__plot--wide {
-  @apply hidden;
-}
-
-@media (width >= 48rem) {
-  .chart__plot--narrow {
-    @apply hidden;
-  }
-
-  .chart__plot--wide {
-    @apply block;
-  }
+  @apply flex flex-col gap-8;
 }
 
 .chart__svg {
-  @apply block h-auto w-full overflow-visible;
+  @apply block w-full;
+
+  height: auto;
+  overflow: visible;
 }
 
 .chart__grid {
   @apply stroke-line;
 
-  stroke-width: 1;
+  stroke-width: var(--border-1);
 }
 
 .chart__axis {
-  @apply fill-muted text-xs tabular-nums;
+  @apply fill-muted text-num-meta font-numeric;
+}
+
+.chart__note {
+  @apply text-meta font-body text-muted;
+}
+
+.chart__plot {
+  @apply relative pt-12 px-12 pb-4 rounded-media bg-sunken;
+}
+
+.chart__plot--narrow {
+  @apply hidden pt-8 px-8 pb-2;
+}
+
+@container shell (width < 640px) {
+  .chart__plot--narrow {
+    @apply block;
+  }
+
+  .chart__plot--wide {
+    @apply hidden;
+  }
+}
+
+.chart__legend {
+  @apply flex flex-wrap gap-y-8 gap-x-16 text-meta font-body text-muted;
+}
+
+.chart__key {
+  @apply inline-flex items-center gap-6;
+}
+
+.chart__swatch {
+  width: var(--size-icon-sm);
+  height: var(--border-2);
+
+  @apply rounded-xs bg-accent;
+}
+
+.chart__swatch--pr {
+  width: var(--space-12);
+  height: var(--space-12);
+  border: var(--border-2) solid var(--wt-accent);
+
+  @apply rounded-full bg-surface;
+}
+
+.chart__swatch--gap {
+  width: var(--size-icon-sm);
+  height: var(--space-12);
+
+  @apply rounded-xs bg-line;
+}
+
+.chart__gap {
+  @apply fill-line;
 }
 
 .chart__line {
   @apply fill-none stroke-accent;
 
-  stroke-width: 2;
+  stroke-width: var(--border-2);
   stroke-linejoin: round;
   stroke-linecap: round;
 }
@@ -323,60 +364,48 @@ const hide = () => (active.value = null);
 .chart__dot {
   @apply fill-accent stroke-surface;
 
-  stroke-width: 2;
+  stroke-width: var(--border-2);
+}
+
+.chart__dot:focus-visible {
+  @apply stroke-focus;
+
+  outline: none;
+}
+
+.chart__label {
+  @apply fill-ink text-num-meta font-numeric;
 }
 
 .chart__dot--pr {
   @apply fill-surface stroke-accent;
 
-  stroke-width: 2.5;
-}
-
-.chart__gap {
-  @apply fill-sunken;
-}
-
-.chart__label {
-  @apply fill-ink text-sm font-bold;
-}
-
-.chart__legend {
-  @apply flex flex-wrap items-center gap-4 text-sm text-muted;
-}
-
-.chart__key {
-  @apply inline-flex items-center gap-2;
-}
-
-.chart__swatch {
-  @apply inline-block size-3 rounded-md border-2 border-accent bg-accent;
-}
-
-.chart__swatch--pr {
-  @apply bg-surface;
-}
-
-.chart__swatch--gap {
-  @apply rounded-sm border-0 bg-sunken;
+  stroke-width: var(--border-2);
 }
 
 .chart__tooltip {
-  @apply pointer-events-none absolute m-0 rounded-md border border-line bg-surface px-2 py-1 text-xs font-bold whitespace-nowrap text-ink shadow-raised;
+  @apply absolute py-8 px-12 rounded-md bg-popover shadow-floating text-label font-body text-ink whitespace-nowrap;
 
   left: var(--x);
   top: var(--y);
-  translate: -50% calc(-100% - 0.5rem);
+  translate: -50% calc(-100% - var(--space-8));
+  pointer-events: none;
+  animation: wt-popover-in var(--duration-popover) var(--easing-emphasized-out);
 }
 
 .chart__tooltip--start {
-  translate: -0.75rem calc(-100% - 0.5rem);
+  translate: calc(-1 * var(--space-12)) calc(-100% - var(--space-8));
+  transform-origin: left bottom;
 }
 
 .chart__tooltip--end {
-  translate: calc(-100% + 0.75rem) calc(-100% - 0.5rem);
+  translate: calc(-100% + var(--space-12)) calc(-100% - var(--space-8));
+  transform-origin: right bottom;
 }
 
-.chart__note {
-  @apply text-sm text-muted;
+@media (prefers-reduced-motion: reduce) {
+  .chart__tooltip {
+    animation: none;
+  }
 }
 </style>

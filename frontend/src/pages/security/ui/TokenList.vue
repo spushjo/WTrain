@@ -38,6 +38,8 @@ const id = useId();
       <AppButton
         v-if="item.action"
         class="token-list__action"
+        variant="secondary"
+        small
         :busy="item.busy"
         :aria-describedby="`${id}-${item.id}`"
         @click="$emit('action', item.id)"
@@ -53,34 +55,51 @@ const id = useId();
 @reference "@/shared/ui/tailwind.css";
 
 .token-list {
-  @apply m-0 flex list-none flex-col p-0;
+  @apply flex flex-col;
 }
 
 .token-list__item {
-  @apply flex items-center justify-between gap-4 border-b border-line py-3 last:border-b-0;
+  @apply flex items-center justify-between gap-12;
+
+  padding: var(--space-12) 0;
+  border-bottom: var(--border-1) solid var(--wt-line);
+}
+
+.token-list__item:last-child {
+  border-bottom: 0;
 }
 
 .token-list__text {
-  @apply flex min-w-0 flex-col gap-1;
+  @apply flex flex-col gap-2;
+
+  min-width: 0;
 }
 
 .token-list__title {
-  @apply flex flex-wrap items-center gap-2 font-bold text-ink;
+  @apply flex flex-wrap items-center gap-8;
 }
 
 .token-list__name {
-  @apply min-w-0 break-words;
+  @apply text-label font-body text-ink;
 }
 
 .token-list__detail {
-  @apply text-sm break-words text-muted;
+  @apply text-meta font-body text-muted;
+}
+
+.token-list__secret {
+  @apply flex items-center gap-8 mt-4 pt-8 pr-8 pb-8 pl-16 rounded-pill bg-sunken text-num-small font-numeric;
+
+  overflow-wrap: anywhere;
 }
 
 .token-list__action {
-  @apply shrink-0;
+  @apply flex-none;
 }
 
 .token-list__empty {
-  @apply py-3 text-muted;
+  padding: var(--space-12) 0;
+
+  @apply text-body-small font-body text-muted;
 }
 </style>

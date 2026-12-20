@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
-import { basePath } from "@/shared/lib";
+import { basePath, icons } from "@/shared/lib";
 import { AppButton, AppPanel, PageHeader } from "@/shared/ui";
 
 const { t } = useI18n();
@@ -14,49 +14,69 @@ const backupUrl = `${basePath()}api/v1/backup`;
   <div class="data-page">
     <PageHeader :title="t('data.title')" />
     <AppPanel :title="t('data.exports_title')">
-      <ul class="data-page__downloads">
-        <li class="data-page__download">
-          <p id="data-sets-csv-hint" class="data-page__hint">
-            {{ t("data.sets_csv_hint") }}
-          </p>
+      <ul class="data-page__list">
+        <li class="data-page__item">
+          <span class="data-page__text">
+            <span class="data-page__name">{{ t("data.sets_csv") }}</span>
+            <span id="data-sets-csv-hint" class="data-page__detail">{{
+              t("data.sets_csv_hint")
+            }}</span>
+          </span>
           <AppButton
-            class="data-page__button"
+            icon
             :href="exportUrl('sets.csv')"
             download
+            :aria-label="t('data.sets_csv')"
             aria-describedby="data-sets-csv-hint"
           >
-            {{ t("data.sets_csv") }}
+            <svg class="data-page__icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path v-for="d in icons.download" :key="d" :d="d" />
+            </svg>
           </AppButton>
         </li>
-        <li class="data-page__download">
-          <p id="data-full-json-hint" class="data-page__hint">
-            {{ t("data.full_json_hint") }}
-          </p>
+        <li class="data-page__item">
+          <span class="data-page__text">
+            <span class="data-page__name">{{ t("data.full_json") }}</span>
+            <span id="data-full-json-hint" class="data-page__detail">{{
+              t("data.full_json_hint")
+            }}</span>
+          </span>
           <AppButton
-            class="data-page__button"
+            icon
             :href="exportUrl('full.json')"
             download
+            :aria-label="t('data.full_json')"
             aria-describedby="data-full-json-hint"
           >
-            {{ t("data.full_json") }}
+            <svg class="data-page__icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path v-for="d in icons.download" :key="d" :d="d" />
+            </svg>
           </AppButton>
         </li>
       </ul>
     </AppPanel>
     <AppPanel :title="t('data.backup_title')">
-      <div class="data-page__download">
-        <p id="data-backup-hint" class="data-page__hint">
-          {{ t("data.backup_hint") }}
-        </p>
-        <AppButton
-          class="data-page__button"
-          :href="backupUrl"
-          download
-          aria-describedby="data-backup-hint"
-        >
-          {{ t("data.backup") }}
-        </AppButton>
-      </div>
+      <ul class="data-page__list">
+        <li class="data-page__item">
+          <span class="data-page__text">
+            <span class="data-page__name">{{ t("data.backup") }}</span>
+            <span id="data-backup-hint" class="data-page__detail">{{
+              t("data.backup_hint")
+            }}</span>
+          </span>
+          <AppButton
+            icon
+            :href="backupUrl"
+            download
+            :aria-label="t('data.backup')"
+            aria-describedby="data-backup-hint"
+          >
+            <svg class="data-page__icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path v-for="d in icons.download" :key="d" :d="d" />
+            </svg>
+          </AppButton>
+        </li>
+      </ul>
     </AppPanel>
   </div>
 </template>
@@ -65,22 +85,39 @@ const backupUrl = `${basePath()}api/v1/backup`;
 @reference "@/shared/ui/tailwind.css";
 
 .data-page {
-  @apply flex flex-col gap-6;
+  @apply flex flex-col gap-16;
 }
 
-.data-page__downloads {
-  @apply m-0 flex list-none flex-col gap-6 p-0;
+.data-page__list {
+  @apply flex flex-col;
 }
 
-.data-page__download {
-  @apply flex flex-col gap-3;
+.data-page__item {
+  @apply flex items-center justify-between gap-12;
+
+  padding: var(--space-12) 0;
+  border-bottom: var(--border-1) solid var(--wt-line);
 }
 
-.data-page__hint {
-  @apply m-0 text-muted;
+.data-page__item:last-child {
+  border-bottom: 0;
 }
 
-.data-page__button {
-  @apply self-start;
+.data-page__text {
+  @apply flex flex-col gap-2;
+
+  min-width: 0;
+}
+
+.data-page__name {
+  @apply text-label font-body text-ink;
+}
+
+.data-page__detail {
+  @apply text-meta font-body text-muted;
+}
+
+.data-page__icon {
+  @apply block flex-none;
 }
 </style>

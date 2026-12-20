@@ -47,15 +47,15 @@ function history(e: Exercise): string {
         </AppButton>
       </template>
     </PageHeader>
-    <label class="exercises-page__toggle">
-      <input
-        v-model="showArchived"
-        class="exercises-page__checkbox"
-        type="checkbox"
-      />
-      {{ t("exercises.show_archived") }}
-    </label>
     <AppPanel>
+      <label class="exercises-page__toggle">
+        <input
+          v-model="showArchived"
+          class="exercises-page__checkbox"
+          type="checkbox"
+        />
+        {{ t("exercises.show_archived") }}
+      </label>
       <AppSkeleton v-if="exercises.isPending.value" />
       <ErrorState
         v-else-if="exercises.isError.value"
@@ -82,9 +82,9 @@ function history(e: Exercise): string {
           class="exercises-page__item"
         >
           <div class="exercises-page__text">
-            <p class="exercises-page__name">
+            <p class="exercises-page__title">
               <RouterLink
-                class="exercises-page__link"
+                class="exercises-page__name"
                 :to="{ name: 'exercise', params: { id: e.id } }"
               >{{ e.name }}</RouterLink
               >
@@ -96,7 +96,9 @@ function history(e: Exercise): string {
             <p class="exercises-page__detail">{{ history(e) }}</p>
           </div>
           <AppButton
-            variant="ghost"
+            class="exercises-page__action"
+            variant="secondary"
+            small
             :to="{ name: 'exercise-edit', params: { id: e.id } }"
             :aria-label="t('exercises.edit_label', { name: e.name })"
           >
@@ -112,38 +114,62 @@ function history(e: Exercise): string {
 @reference "@/shared/ui/tailwind.css";
 
 .exercises-page {
-  @apply flex flex-col gap-6;
+  @apply flex flex-col gap-8;
 }
 
 .exercises-page__toggle {
-  @apply flex min-h-12 cursor-pointer items-center gap-3 self-start rounded-md px-2 text-base text-ink hover:bg-sunken;
+  @apply flex items-center gap-12 self-start rounded-pill px-12 text-body-small font-body text-ink;
+
+  min-height: var(--size-target-min);
+  cursor: pointer;
+}
+
+.exercises-page__toggle:hover {
+  @apply bg-sunken;
 }
 
 .exercises-page__checkbox {
-  @apply size-5 shrink-0 cursor-pointer accent-accent;
+  @apply flex-none cursor-pointer accent-accent;
+
+  width: var(--size-checkbox);
+  height: var(--size-checkbox);
 }
 
 .exercises-page__list {
-  @apply m-0 flex list-none flex-col p-0;
+  @apply flex flex-col;
 }
 
 .exercises-page__item {
-  @apply flex items-center justify-between gap-4 border-b border-line py-3 last:border-b-0;
+  @apply flex items-center justify-between gap-12 py-12;
+
+  border-bottom: var(--border-1) solid var(--wt-line);
+}
+
+.exercises-page__item:last-child {
+  border-bottom: 0;
 }
 
 .exercises-page__text {
-  @apply flex min-w-0 flex-col gap-1;
+  @apply flex flex-col gap-2;
+
+  min-width: 0;
+}
+
+.exercises-page__title {
+  @apply flex flex-wrap items-center gap-8;
 }
 
 .exercises-page__name {
-  @apply flex flex-wrap items-center gap-2 font-bold text-ink;
-}
+  @apply inline-flex items-center text-label font-body text-ink;
 
-.exercises-page__link {
-  @apply inline-flex min-h-6 items-center text-ink underline-offset-4 hover:underline;
+  min-height: var(--size-target-min);
 }
 
 .exercises-page__detail {
-  @apply text-sm text-muted;
+  @apply text-meta font-body text-muted;
+}
+
+.exercises-page__action {
+  @apply flex-none;
 }
 </style>

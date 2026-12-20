@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
-import { PageHeader } from "@/shared/ui";
+import { AppButton, AppPanel, EmptyState, PageHeader } from "@/shared/ui";
 
 const { t } = useI18n();
 </script>
@@ -8,10 +8,13 @@ const { t } = useI18n();
 <template>
   <div class="not-found-page">
     <PageHeader :title="t('not_found.title')" />
-    <p class="not-found-page__text">{{ t("not_found.text") }}</p>
-    <RouterLink class="not-found-page__link" :to="{ name: 'today' }">
-      {{ t("not_found.go_today") }}
-    </RouterLink>
+    <AppPanel>
+      <EmptyState :message="t('not_found.text')">
+        <AppButton variant="primary" :to="{ name: 'today' }">
+          {{ t("not_found.go_today") }}
+        </AppButton>
+      </EmptyState>
+    </AppPanel>
   </div>
 </template>
 
@@ -19,14 +22,6 @@ const { t } = useI18n();
 @reference "@/shared/ui/tailwind.css";
 
 .not-found-page {
-  @apply flex flex-col items-start gap-4;
-}
-
-.not-found-page__text {
-  @apply text-muted;
-}
-
-.not-found-page__link {
-  @apply font-bold text-accent underline-offset-4 hover:underline;
+  @apply flex flex-col gap-8;
 }
 </style>

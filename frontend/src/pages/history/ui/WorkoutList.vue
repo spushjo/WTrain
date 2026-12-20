@@ -5,6 +5,7 @@ import type { WorkoutSummary, WorkoutSummaryExercise } from "@/shared/api";
 import {
   formatLocalLongDate,
   formatLocalMonth,
+  formatTime,
   formatValue,
 } from "@/shared/lib";
 
@@ -34,6 +35,9 @@ function total(e: WorkoutSummaryExercise): string {
   });
 }
 
+const dayOf = (w: WorkoutSummary) => Number(w.local_date.slice(8, 10));
+const names = (w: WorkoutSummary) => w.exercises.map((e) => e.name).join(" \u00b7 ");
+
 const linkId = (id: string) => `workout-list-${id}`;
 
 // Load more puts focus on the first workout it brought, where the button was.
@@ -55,13 +59,22 @@ defineExpose({
       </h2>
       <ol class="workout-list__items">
         <li v-for="w in m.workouts" :key="w.id" class="workout-list__item">
-          <RouterLink
-            :id="linkId(w.id)"
-            class="workout-list__link"
-            :to="{ name: 'workout', params: { id: w.id } }"
-          >{{ formatLocalLongDate(w.local_date) }}</RouterLink
-          >
-          <ul class="workout-list__exercises">
+          <div class="workout-list__author">
+            <span class="workout-list__day" aria-hidden="true">{{ dayOf(w) }}</span>
+            <span class="workout-list__when">
+              <RouterLink
+                :id="linkId(w.id)"
+                class="workout-list__link"
+                :to="{ name: 'workout', params: { id: w.id } }"
+              >{{ formatLocalLongDate(w.local_date) }}</RouterLink
+              >
+              <span class="workout-list__time">{{
+                formatTime(w.started_at, w.time_zone)
+              }}</span>
+            </span>
+          </div>
+          <h3 class="workout-list__exercises">{{ names(w) }}</h3>
+          <ul>
             <li
               v-for="(e, i) in w.exercises"
               :key="`${e.exercise_id}-${i}`"
@@ -80,34 +93,99 @@ defineExpose({
 @reference "@/shared/ui/tailwind.css";
 
 .workout-list {
-  @apply flex flex-col gap-6;
+  @apply flex flex-col gap-8;
 }
 
 .workout-list__month {
-  @apply flex flex-col;
+  @apply flex flex-col gap-8;
 }
 
 .workout-list__heading {
-  @apply sticky top-0 z-10 bg-bg py-2 text-xl text-ink;
+  @apply sticky;
+
+  top: var(--size-header);
+  z-index: var(--z-feed);
+
+  @apply flex items-center;
+
+  height: var(--size-navbar);
+  padding: 0 var(--space-20);
+
+  @apply bg-bg text-heading font-body text-ink;
 }
 
 .workout-list__items {
-  @apply m-0 flex list-none flex-col rounded-lg border border-line bg-surface px-5 py-0;
+  @apply flex flex-col gap-8;
 }
 
 .workout-list__item {
-  @apply flex flex-col gap-1 border-b border-line py-3 last:border-b-0;
+  @apply relative flex flex-col gap-12 rounded-island bg-surface p-20;
+
+  corner-shape: superellipse(1.3);
+}
+
+.workout-list__author {
+  @apply flex items-center gap-12;
+}
+
+.workout-list__day {
+  @apply grid place-items-center flex-none;
+
+  width: var(--size-avatar);
+  height: var(--size-avatar);
+
+  @apply rounded-full bg-sunken text-num-body font-numeric text-ink;
+}
+
+.workout-list__when {
+  @apply flex flex-col;
+
+  min-width: 0;
 }
 
 .workout-list__link {
-  @apply inline-flex min-h-6 items-center self-start font-bold text-ink underline-offset-4 hover:underline;
+  @apply text-label font-body text-ink;
+}
+
+.workout-list__link::after {
+  content: "";
+
+  @apply absolute;
+
+  inset: 0;
+  border-radius: inherit;
+}
+
+.workout-list__link:focus-visible {
+  @apply outline-none;
+}
+
+.workout-list__link:focus-visible::after {
+  outline: var(--border-2) solid var(--wt-focus);
+  outline-offset: var(--border-2);
+}
+
+.workout-list__time {
+  @apply text-meta font-body text-muted;
 }
 
 .workout-list__exercises {
-  @apply m-0 flex list-none flex-col gap-0.5 p-0;
+  @apply text-title font-body text-ink;
 }
 
 .workout-list__exercise {
-  @apply text-sm text-muted tabular-nums;
+  @apply text-body-small font-body text-ink;
+}
+
+@container shell (width < 640px) {
+  .workout-list__item {
+    border-radius: 0;
+
+    @apply p-16;
+  }
+
+  .workout-list__heading {
+    padding: 0 var(--space-16);
+  }
 }
 </style>

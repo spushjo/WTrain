@@ -11,8 +11,11 @@ import {
   formatLocalShortDate,
   formatSigned,
   formatValue,
+  icons,
+  useShellRail,
 } from "@/shared/lib";
 import {
+  ActionBar,
   AppButton,
   AppPanel,
   AppSkeleton,
@@ -34,6 +37,7 @@ const analytics = useQuery(
   computed(() => exerciseAnalyticsQuery(exerciseId.value)),
 );
 const { start, busy, error } = useStartWorkout();
+const rail = useShellRail();
 const chartHidden = ref(false);
 const sessionsTable = ref<{ $el: HTMLElement } | null>(null);
 
@@ -172,7 +176,7 @@ async function toggleTable() {
       :eyebrow="t('exercises.title')"
       :meta="meta"
     >
-      <template v-if="data" #actions>
+      <template v-if="data && series.length === 0" #actions>
         <AppButton
           variant="secondary"
           :to="{ name: 'exercise-edit', params: { id: data.exercise.id } }"
@@ -201,106 +205,147 @@ async function toggleTable() {
       <FormMessage v-if="error">{{ t(messageKeyOf(error)) }}</FormMessage>
     </AppPanel>
     <template v-else>
-      <StatGrid>
-        <StatValue
-          v-if="data.prs.current"
-          :label="t('exercise_progress.best_session')"
-          :value="reps(data.prs.current.value).value"
-          :unit="reps(data.prs.current.value).unit"
-          :delta="formatLocalShortDate(data.prs.current.local_date)"
-        />
-        <StatValue
-          :label="t('exercise_progress.last_session')"
-          :value="reps(series.at(-1)!.value).value"
-          :unit="reps(series.at(-1)!.value).unit"
-          :delta="lastVsPrevious?.text"
-          :trend="lastVsPrevious?.trend"
-        />
-        <StatValue
-          :label="t('exercise_progress.days_since')"
-          :value="data.days_since ?? 0"
-          :delta="formatLocalShortDate(series.at(-1)!.local_date)"
-        />
-        <StatValue
-          v-if="data.trend.shown"
-          :label="t('exercise_progress.typical_change')"
-          :value="formatSigned(data.trend.slope_per_week ?? 0, 1)"
-          :unit="t('exercise_progress.a_week')"
-          :delta="reliabilityWord(data)"
-        />
-        <StatValue
-          v-else
-          :label="t('exercise_progress.typical_change')"
-          :value="t('exercise_progress.not_enough_data')"
-          :delta="t('exercise_progress.needs_sessions')"
-        />
-      </StatGrid>
-      <div class="exercise-progress-page__columns">
-        <div class="exercise-progress-page__column">
-          <AppPanel :title="t('exercise_progress.chart_title')">
-            <template #link>
-              <button
-                type="button"
-                class="exercise-progress-page__link"
-                @click="toggleTable"
-              >
-                {{
-                  chartHidden
-                    ? t("exercise_progress.show_chart")
-                    : t("exercise_progress.show_table")
-                }}
-              </button>
-            </template>
-            <ProgressChart
-              v-if="!chartHidden"
-              :name="data.exercise.name"
-              :measure="measure"
-              :series="series"
-              :gaps="data.gaps.events"
-              :skipped="data.skipped_sessions"
-            />
-            <TrendNote
-              :trend="data.trend"
-              :measure="measure"
-              :sessions="series.length"
-            />
-          </AppPanel>
-          <AppPanel :title="t('exercise_progress.sessions_title')">
-            <DataTable
-              ref="sessionsTable"
-              tabindex="-1"
-              :aria-label="t('exercise_progress.sessions_title')"
-              :columns="columns"
-              :rows="rows"
-            />
-          </AppPanel>
-        </div>
-        <div
-          class="exercise-progress-page__column exercise-progress-page__column--narrow"
-        >
-          <AppPanel
-            v-if="data.next_target"
-            :title="t('exercise_progress.next_title')"
+      <ActionBar above-tabbar>
+        <template #secondary>
+          <AppButton variant="secondary" large @click="toggleTable">
+            <svg
+              class="exercise-progress-page__icon"
+              viewBox="0 0 24 24"
+              width="20"
+              height="20"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.3"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path
+                v-for="d in icons[chartHidden ? 'chart' : 'table']"
+                :key="d"
+                :d="d"
+              />
+            </svg>
+            {{
+              chartHidden
+                ? t("exercise_progress.show_chart")
+                : t("exercise_progress.show_table")
+            }}
+          </AppButton>
+          <AppButton
+            variant="secondary"
+            large
+            :to="{ name: 'exercise-edit', params: { id: data.exercise.id } }"
+            :aria-label="
+              t('exercises.edit_label', { name: data.exercise.name })
+            "
           >
-            <NextTarget
-              :next="data.next_target"
-              :measure="measure"
-              :label="t('exercise_progress.target_label')"
-            />
-          </AppPanel>
-          <AppPanel :title="t('exercise_progress.breaks_title')">
-            <ul class="exercise-progress-page__breaks">
-              <li
-                v-for="line in breaks"
-                :key="line"
-                class="exercise-progress-page__break"
-              >
-                {{ line }}
-              </li>
-            </ul>
-          </AppPanel>
-        </div>
-      </div>
+            <svg
+              class="exercise-progress-page__icon"
+              viewBox="0 0 24 24"
+              width="20"
+              height="20"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.3"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path v-for="d in icons.edit" :key="d" :d="d" />
+            </svg>
+            {{ t("exercises.edit") }}
+          </AppButton>
+        </template>
+      </ActionBar>
+      <AppPanel>
+        <StatGrid>
+          <StatValue
+            v-if="data.prs.current"
+            :label="t('exercise_progress.best_session')"
+            :value="reps(data.prs.current.value).value"
+            :unit="reps(data.prs.current.value).unit"
+            :delta="formatLocalShortDate(data.prs.current.local_date)"
+          />
+          <StatValue
+            :label="t('exercise_progress.last_session')"
+            :value="reps(series.at(-1)!.value).value"
+            :unit="reps(series.at(-1)!.value).unit"
+            :delta="lastVsPrevious?.text"
+            :trend="lastVsPrevious?.trend"
+          />
+          <StatValue
+            :label="t('exercise_progress.days_since')"
+            :value="data.days_since ?? 0"
+            :delta="formatLocalShortDate(series.at(-1)!.local_date)"
+          />
+          <StatValue
+            v-if="data.trend.shown"
+            :label="t('exercise_progress.typical_change')"
+            :value="formatSigned(data.trend.slope_per_week ?? 0, 1)"
+            :unit="t('exercise_progress.a_week')"
+            :delta="reliabilityWord(data)"
+          />
+          <StatValue
+            v-else
+            :label="t('exercise_progress.typical_change')"
+            :value="t('exercise_progress.not_enough_data')"
+            :delta="t('exercise_progress.needs_sessions')"
+          />
+        </StatGrid>
+      </AppPanel>
+      <AppPanel :title="t('exercise_progress.chart_title')">
+        <ProgressChart
+          v-if="!chartHidden"
+          :name="data.exercise.name"
+          :measure="measure"
+          :series="series"
+          :gaps="data.gaps.events"
+          :skipped="data.skipped_sessions"
+        />
+        <TrendNote
+          :trend="data.trend"
+          :measure="measure"
+          :sessions="series.length"
+        />
+      </AppPanel>
+      <AppPanel :title="t('exercise_progress.sessions_title')">
+        <DataTable
+          ref="sessionsTable"
+          tabindex="-1"
+          :aria-label="t('exercise_progress.sessions_title')"
+          :columns="columns"
+          :rows="rows"
+        />
+      </AppPanel>
+      <!-- From 1240 px these two stand in the shell's rail; below it they follow the feed. -->
+      <Teleport :to="rail.to" :disabled="rail.disabled" defer>
+        <AppPanel
+          v-if="data.next_target"
+          rail
+          :title="t('exercise_progress.next_title')"
+        >
+          <NextTarget
+            :next="data.next_target"
+            :measure="measure"
+            :label="t('exercise_progress.target_label')"
+          />
+        </AppPanel>
+        <AppPanel rail :title="t('exercise_progress.breaks_title')">
+          <ul class="exercise-progress-page__breaks">
+            <li
+              v-for="(line, i) in breaks"
+              :key="line"
+              class="exercise-progress-page__break"
+              :class="{
+                'exercise-progress-page__break--meta': i === breaks.length - 1,
+              }"
+            >
+              {{ line }}
+            </li>
+          </ul>
+        </AppPanel>
+      </Teleport>
     </template>
   </div>
 </template>
@@ -309,40 +354,29 @@ async function toggleTable() {
 @reference "@/shared/ui/tailwind.css";
 
 .exercise-progress-page {
-  @apply flex flex-col gap-6;
+  @apply flex flex-col gap-8;
 }
 
-.exercise-progress-page__columns {
-  @apply grid items-start gap-6;
-}
-
-.exercise-progress-page__column {
-  @apply flex min-w-0 flex-col gap-6;
-}
-
-@media (width >= 64rem) {
-  .exercise-progress-page__columns {
-    @apply grid-cols-12;
-  }
-
-  .exercise-progress-page__column {
-    @apply col-span-7;
-  }
-
-  .exercise-progress-page__column--narrow {
-    @apply col-span-5;
-  }
-}
-
-.exercise-progress-page__link {
-  @apply inline-flex min-h-6 cursor-pointer items-center;
+.exercise-progress-page__icon {
+  @apply block flex-none;
 }
 
 .exercise-progress-page__breaks {
-  @apply m-0 flex list-none flex-col gap-3 p-0;
+  @apply flex flex-col gap-8;
 }
 
 .exercise-progress-page__break {
-  @apply text-sm text-ink;
+  @apply text-body font-body text-ink;
+}
+
+.exercise-progress-page__break--meta {
+  @apply text-meta font-body text-muted;
+}
+
+/* The action pill floats above the tab bar under 925 px; keep the last island clear of it. */
+@container shell (width < 925px) {
+  .exercise-progress-page {
+    padding-bottom: calc(var(--size-control-xl) + var(--space-24));
+  }
 }
 </style>

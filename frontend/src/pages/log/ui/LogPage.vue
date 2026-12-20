@@ -35,6 +35,7 @@ import {
 import {
   ActionBar,
   AppButton,
+  AppPanel,
   AppSkeleton,
   ErrorState,
   FormMessage,
@@ -450,12 +451,14 @@ function keep(set: SetEntry): void {
 <template>
   <div class="log-page">
     <PageHeader
+      compact
       :eyebrow="eyebrow"
       :title="entry?.exercise_name ?? t('log.title')"
     >
       <template #actions>
         <AppButton
           variant="ghost"
+          large
           :busy="busy"
           :disabled="!workout.data.value"
           @click="finish"
@@ -463,78 +466,91 @@ function keep(set: SetEntry): void {
         >
       </template>
     </PageHeader>
-    <AppSkeleton v-if="queries.some((q) => q.isPending.value)" />
-    <ErrorState
-      v-else-if="queries.some((q) => q.isError.value)"
-      :error="queries.find((q) => q.isError.value)?.error.value"
-      :busy="queries.some((q) => q.isFetching.value)"
-      @retry="queries.forEach((q) => q.refetch())"
-    />
+    <AppPanel v-if="queries.some((q) => q.isPending.value)">
+      <AppSkeleton />
+    </AppPanel>
+    <AppPanel v-else-if="queries.some((q) => q.isError.value)">
+      <ErrorState
+        :error="queries.find((q) => q.isError.value)?.error.value"
+        :busy="queries.some((q) => q.isFetching.value)"
+        @retry="queries.forEach((q) => q.refetch())"
+      />
+    </AppPanel>
     <template v-else>
-      <SegmentedControl
-        v-if="entries.length > 1"
-        v-model="chosen"
-        :legend="t('log.exercise_legend')"
-        :options="entryOptions"
-      />
-      <SetList
-        :rows="rows"
-        :measure="measure"
-        :load-mode="exercise.data.value?.load_mode ?? 'bodyweight'"
-        :unit-system="units"
-        @select="select"
-        @retry="retry"
-      />
-      <template v-if="!finishing">
-        <NumberStepper
-          v-if="timed"
-          v-model="value"
-          :label="t('log.stepper_label_time', { n: current + 1 })"
-          :target="hint"
-          :display="formatDuration(value)"
-          :value-text="formatDuration(value)"
-          :step="5"
-          :max="86_400"
-          :decrement-label="t('log.decrement_time')"
-          :increment-label="t('log.increment_time')"
+      <AppPanel>
+        <div class="log-page__controls">
+          <SegmentedControl
+            v-if="entries.length > 1"
+            v-model="chosen"
+            :legend="t('log.exercise_legend')"
+            :options="entryOptions"
+          />
+          <template v-if="!finishing">
+            <NumberStepper
+              v-if="timed"
+              v-model="value"
+              :label="t('log.stepper_label_time', { n: current + 1 })"
+              :target="hint"
+              :display="formatDuration(value)"
+              :value-text="formatDuration(value)"
+              :step="5"
+              :max="86_400"
+              :decrement-label="t('log.decrement_time')"
+              :increment-label="t('log.increment_time')"
+            />
+            <NumberStepper
+              v-else
+              v-model="value"
+              :label="t('log.stepper_label', { n: current + 1 })"
+              :target="hint"
+              :unit="t('log.reps_unit')"
+              :value-text="t('log.reps_value', value)"
+              :decrement-label="t('log.decrement')"
+              :increment-label="t('log.increment')"
+            />
+            <SegmentedControl
+              v-if="unilateral"
+              v-model="side"
+              :legend="t('log.side_legend')"
+              :options="sideOptions"
+            />
+            <NumberStepper
+              v-model="load"
+              :label="
+                external ? t('log.load_label') : t('log.added_load_label')
+              "
+              :unit="
+                units === 'imperial'
+                  ? t('log.unit_imperial')
+                  : t('log.unit_metric')
+              "
+              :display="formatMass(gramsOf(load, units), units)"
+              :value-text="loadText"
+              :step="loadStep(units)"
+              :max="massValue(1_000_000, units)"
+              :decrement-label="t('log.load_decrement')"
+              :increment-label="t('log.load_increment')"
+              compact
+            />
+            <SegmentedControl
+              v-model="rir"
+              track
+              :legend="t('log.rir_legend')"
+              :options="rirOptions"
+            />
+          </template>
+        </div>
+      </AppPanel>
+      <AppPanel :title="t('log.sets')">
+        <SetList
+          :rows="rows"
+          :measure="measure"
+          :load-mode="exercise.data.value?.load_mode ?? 'bodyweight'"
+          :unit-system="units"
+          @select="select"
+          @retry="retry"
         />
-        <NumberStepper
-          v-else
-          v-model="value"
-          :label="t('log.stepper_label', { n: current + 1 })"
-          :target="hint"
-          :unit="t('log.reps_unit')"
-          :value-text="t('log.reps_value', value)"
-          :decrement-label="t('log.decrement')"
-          :increment-label="t('log.increment')"
-        />
-        <SegmentedControl
-          v-if="unilateral"
-          v-model="side"
-          :legend="t('log.side_legend')"
-          :options="sideOptions"
-        />
-        <NumberStepper
-          v-model="load"
-          :label="external ? t('log.load_label') : t('log.added_load_label')"
-          :unit="
-            units === 'imperial' ? t('log.unit_imperial') : t('log.unit_metric')
-          "
-          :display="formatMass(gramsOf(load, units), units)"
-          :value-text="loadText"
-          :step="loadStep(units)"
-          :max="massValue(1_000_000, units)"
-          :decrement-label="t('log.load_decrement')"
-          :increment-label="t('log.load_increment')"
-          compact
-        />
-      </template>
-      <SegmentedControl
-        v-if="!finishing"
-        v-model="rir"
-        :legend="t('log.rir_legend')"
-        :options="rirOptions"
-      />
+      </AppPanel>
       <RestTimer
         v-if="timer.visible"
         :after-set="timer.afterSet"
@@ -547,21 +563,25 @@ function keep(set: SetEntry): void {
         t(messageKeyOf(failed))
       }}</FormMessage>
       <ActionBar>
-        <template v-if="finishing">
-          <AppButton
-            variant="primary"
-            large
-            block
-            :busy="busy"
-            @click="finish"
-          >{{
-            entries.length > 1
-              ? t("log.finish_workout")
-              : t("log.finish_exercise", {
-                name: entry?.exercise_name.toLocaleLowerCase(),
-              })
-          }}</AppButton
-          >
+        <AppButton
+          v-if="finishing"
+          variant="primary"
+          large
+          block
+          :busy="busy"
+          @click="finish"
+        >{{
+          entries.length > 1
+            ? t("log.finish_workout")
+            : t("log.finish_exercise", {
+              name: entry?.exercise_name.toLocaleLowerCase(),
+            })
+        }}</AppButton
+        >
+        <AppButton v-else variant="primary" large block @click="logSet">{{
+          logLabel
+        }}</AppButton>
+        <template v-if="finishing" #secondary>
           <AppButton variant="secondary" large block @click="addSet">{{
             t("log.add_set")
           }}</AppButton>
@@ -574,13 +594,11 @@ function keep(set: SetEntry): void {
           >{{ t("log.add_exercise") }}</AppButton
           >
         </template>
-        <AppButton v-else variant="primary" large block @click="logSet">{{
-          logLabel
-        }}</AppButton>
       </ActionBar>
       <ExercisePicker
         v-model:open="picking"
         :exercises="offered"
+        :time-zone="profile.data.value?.time_zone"
         @pick="addExercise"
       />
     </template>
@@ -591,6 +609,10 @@ function keep(set: SetEntry): void {
 @reference "@/shared/ui/tailwind.css";
 
 .log-page {
-  @apply flex flex-col gap-6;
+  @apply flex flex-col gap-8;
+}
+
+.log-page__controls {
+  @apply flex flex-col gap-20;
 }
 </style>
