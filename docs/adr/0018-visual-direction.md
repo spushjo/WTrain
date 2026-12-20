@@ -1,6 +1,6 @@
 # ADR-0018: Visual direction: a high-contrast gym tool with one accent
 
-Status: Accepted. Date: 2026-12-13.
+Status: Superseded by ADR-0023 (2026-12-20). Date: 2026-12-13.
 
 Summary: The interface is plain, flat and high-contrast, with one burnt-orange accent, Barlow Condensed for titles, Atkinson Hyperlegible Next for everything else, large touch targets and a short list of excluded patterns.
 Read this when: you design a new screen, add a colour or font, or review a UI change for the excluded patterns.

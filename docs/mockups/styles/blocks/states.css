@@ -1,0 +1,12 @@
+/* skeleton, error-state, empty-state */
+.skeleton { width: 100%; border-radius: var(--radius-pill); background: var(--wt-line); animation: wt-pulse var(--duration-pulse) var(--easing-linear) infinite alternate; }
+.skeleton--line { height: var(--space-10); }
+.skeleton--block { height: var(--size-skeleton-block); border-radius: var(--radius-md); }
+.skeleton--circle { width: var(--size-avatar); height: var(--size-avatar); border-radius: 50%; }
+@media (prefers-reduced-motion: reduce) { .skeleton { animation: none; } }
+.error-state, .empty-state { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-12); }
+.error-state__message { display: flex; gap: var(--space-8); font: var(--type-body); color: var(--wt-ink); }
+.error-state__message .icon { margin-top: var(--space-2); color: var(--wt-negative); }
+.empty-state__message { font: var(--type-body); color: var(--wt-muted); }
+.empty-state__actions { display: flex; flex-wrap: wrap; gap: var(--space-8); }
+

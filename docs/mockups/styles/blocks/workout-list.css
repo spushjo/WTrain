@@ -1,0 +1,19 @@
+/* workout-list */
+.workout-list { display: flex; flex-direction: column; gap: var(--space-8); }
+.workout-list__month { display: flex; flex-direction: column; gap: var(--space-8); }
+.workout-list__heading { position: sticky; top: var(--size-header); z-index: var(--z-feed); display: flex; align-items: center; height: var(--size-navbar); padding: 0 var(--space-20); background: var(--wt-bg); font: var(--type-heading); color: var(--wt-ink); }
+.workout-list__items { display: flex; flex-direction: column; gap: var(--space-8); }
+.workout-list__item { position: relative; display: flex; flex-direction: column; gap: var(--space-12); padding: var(--space-20); border-radius: var(--radius-island); background: var(--wt-surface); }
+.workout-list__author { display: flex; align-items: center; gap: var(--space-12); }
+.workout-list__day { display: grid; place-items: center; flex: none; width: var(--size-avatar); height: var(--size-avatar); border-radius: 50%; background: var(--wt-sunken); font: var(--type-num-body); color: var(--wt-ink); }
+.workout-list__when { display: flex; flex-direction: column; min-width: 0; }
+.workout-list__link { font: var(--type-label); color: var(--wt-ink); }
+.workout-list__link::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.workout-list__link:focus-visible { outline: none; }
+.workout-list__link:focus-visible::after, .workout-list__link.is-focus::after { outline: var(--border-2) solid var(--wt-focus); outline-offset: var(--border-2); }
+.workout-list__time { font: var(--type-meta); color: var(--wt-muted); }
+.workout-list__exercises { font: var(--type-title); color: var(--wt-ink); }
+.workout-list__exercise { font: var(--type-body-small); color: var(--wt-ink); }
+.workout-list__footer { display: flex; flex-wrap: wrap; gap: var(--space-8); }
+@container shell (width < 640px) { .workout-list__item { border-radius: 0; padding: var(--space-16); } .workout-list__heading { padding: 0 var(--space-16); } }
+

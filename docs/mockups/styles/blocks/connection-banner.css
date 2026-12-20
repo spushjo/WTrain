@@ -1,0 +1,12 @@
+/* connection-banner */
+.connection-banner { display: flex; align-items: center; gap: var(--space-8); min-height: var(--size-banner); padding: var(--space-10) var(--space-16); background: var(--wt-caution-wash); color: var(--wt-ink); font: var(--type-body-small); }
+.connection-banner__icon { color: var(--wt-caution); }
+.connection-banner__text { min-width: 0; margin-right: auto; }
+.connection-banner__link { position: relative; flex: none; font: var(--type-label); color: var(--wt-ink); text-decoration: underline; }
+.connection-banner__link:hover, .connection-banner__link.is-hover { opacity: var(--opacity-hover); }
+.connection-banner__link::after { content: ""; position: absolute; left: 50%; top: 50%; width: max(100%, var(--size-target-workout)); height: var(--size-target-workout); transform: translate(-50%, -50%); }
+.connection-banner--failed { background: var(--wt-negative-wash); }
+.connection-banner--failed .connection-banner__icon { color: var(--wt-negative); }
+.connection-banner--syncing .connection-banner__icon { animation: wt-spin var(--duration-pulse) var(--easing-linear) infinite; }
+@media (prefers-reduced-motion: reduce) { .connection-banner--syncing .connection-banner__icon { animation: none; } }
+

@@ -1,0 +1,10 @@
+/* rest-timer */
+.rest-timer { display: flex; align-items: center; gap: var(--space-12); padding: var(--space-8) var(--space-8) var(--space-8) var(--space-20); border-radius: var(--radius-pill); background: var(--wt-popover); box-shadow: var(--shadow-floating); }
+.rest-timer__text { display: flex; flex-direction: column; min-width: 0; margin-right: auto; }
+.rest-timer__label { font: var(--type-meta); color: var(--wt-muted); }
+.rest-timer__time { font: var(--type-num-stat); color: var(--wt-ink); font-variant-numeric: tabular-nums; }
+.rest-timer__actions { display: flex; gap: var(--space-8); }
+.rest-timer--done { background: var(--wt-accent-wash); box-shadow: inset 0 0 0 var(--border-2) var(--wt-accent), var(--shadow-floating); }
+.rest-timer--done .rest-timer__label, .rest-timer--done .rest-timer__time { color: var(--wt-accent-wash-ink); }
+.rest-timer--done .rest-timer__time { font: var(--type-title); }
+

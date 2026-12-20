@@ -1,0 +1,31 @@
+/* app-shell */
+.app-shell { container: shell / inline-size; min-height: 100%; background: var(--wt-bg); }
+.app-shell__skip { position: absolute; left: var(--space-16); top: var(--space-8); z-index: var(--z-alerts); display: inline-flex; align-items: center; height: var(--size-control-l); padding: 0 var(--space-20); border-radius: var(--radius-pill); background: var(--wt-raised); box-shadow: var(--shadow-floating); color: var(--wt-ink); font: var(--type-button-l); transform: translateY(-200%); }
+.app-shell__skip:focus-visible, .app-shell__skip.is-focus { transform: none; }
+.app-shell__header { position: sticky; top: 0; z-index: var(--z-header); height: var(--size-header); background: var(--wt-header); }
+.app-shell__header-inner { display: flex; align-items: center; gap: var(--space-12); max-width: var(--layout-frame); height: 100%; margin: 0 auto; padding: 0 var(--space-10); }
+.app-shell__wordmark { display: inline-flex; align-items: center; min-height: var(--size-target-min); padding: 0 var(--space-10); font: var(--type-wordmark); color: var(--wt-ink); }
+.app-shell__columns { display: grid; grid-template-columns: var(--layout-nav) var(--layout-main) var(--layout-rail); column-gap: var(--layout-gutter); max-width: var(--layout-frame); margin: 0 auto; padding-top: var(--space-20); }
+.app-shell__nav { position: sticky; top: calc(var(--size-header) + var(--space-20)); align-self: start; padding-left: var(--space-10); }
+.app-shell__main { display: flex; flex-direction: column; gap: var(--space-8); min-width: 0; padding-bottom: var(--space-24); }
+.app-shell__column--narrow { display: flex; flex-direction: column; gap: var(--space-16); width: var(--layout-widget); }
+.app-shell__main--focused { grid-column: 1 / -1; width: 100%; max-width: var(--layout-main); margin: 0 auto; }
+@container shell (width < 1240px) {
+  .app-shell__columns { grid-template-columns: var(--layout-nav) var(--layout-main); column-gap: var(--layout-gutter-compact); justify-content: center; }
+  .app-shell__column--narrow { grid-column: 2; width: auto; }
+}
+@container shell (width < 925px) {
+  .app-shell__columns { grid-template-columns: minmax(0, var(--layout-main)); }
+  .app-shell__column--narrow { grid-column: 1; gap: var(--space-8); }
+  .app-shell__nav { position: static; padding: 0; }
+  .app-shell__main { padding-bottom: var(--space-8); }
+  .app-shell__columns { padding-bottom: calc(var(--size-tabbar) + var(--space-24)); }
+  .app-shell__columns:has(.app-shell__main--focused) { padding-bottom: 0; }
+  .app-shell__main--focused { padding-bottom: calc(var(--size-control-xl) * 4 + var(--space-24)); }
+  .app-shell__columns:has(.action-bar--above-tabbar) { padding-bottom: calc(var(--size-tabbar) + var(--size-control-xl) + var(--space-24) + var(--space-24)); }
+  .app-shell__header-inner { justify-content: center; }
+}
+@container shell (width < 640px) {
+  .app-shell__columns { padding-top: 0; }
+}
+

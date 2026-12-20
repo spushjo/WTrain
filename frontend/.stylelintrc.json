@@ -1,6 +1,11 @@
 {
-  "extends": ["stylelint-config-standard", "stylelint-config-recommended-vue"],
-  "plugins": ["stylelint-declaration-strict-value"],
+  "extends": [
+    "stylelint-config-standard",
+    "stylelint-config-recommended-vue"
+  ],
+  "plugins": [
+    "stylelint-declaration-strict-value"
+  ],
   "rules": {
     "selector-class-pattern": [
       "^[a-z][a-z0-9]*(-[a-z0-9]+)*(__[a-z0-9]+(-[a-z0-9]+)*)?(--[a-z0-9]+(-[a-z0-9]+)*)?$",
@@ -31,10 +36,16 @@
         "lch",
         "oklab",
         "oklch",
-        "color"
+        "color",
+        "linear-gradient",
+        "radial-gradient",
+        "conic-gradient",
+        "repeating-linear-gradient",
+        "repeating-radial-gradient",
+        "repeating-conic-gradient"
       ],
       {
-        "message": "Color function outside tokens.css (ADR-0020)."
+        "message": "Colour function or gradient outside tokens.css (ADR-0020, ADR-0023)."
       }
     ],
     "declaration-no-important": true,
@@ -71,7 +82,12 @@
         "/^margin/",
         "/^padding/",
         "gap",
-        "z-index"
+        "z-index",
+        "backdrop-filter",
+        "/^border(-top|-bottom)?-width$/",
+        "outline-width",
+        "outline-offset",
+        "opacity"
       ],
       {
         "ignoreValues": [
@@ -82,9 +98,10 @@
           "0",
           "initial",
           "unset",
-          "auto"
+          "auto",
+          "1"
         ],
-        "message": "\"${property}\" must use a token via @apply or var(--…), not \"${value}\" (ADR-0020)."
+        "message": "\"${property}\" must use a token via @apply or var(--\u2026), not \"${value}\" (ADR-0020)."
       }
     ],
     "at-rule-prelude-no-invalid": [
@@ -103,29 +120,89 @@
           "config"
         ]
       }
+    ],
+    "property-disallowed-list": [
+      [
+        "border-left",
+        "border-right",
+        "border-inline-start",
+        "border-inline-end",
+        "border-left-width",
+        "border-right-width",
+        "border-inline-start-width",
+        "border-inline-end-width",
+        "border-left-color",
+        "border-right-color"
+      ],
+      {
+        "message": "One side's border: coloured side stripes are excluded (ADR-0023)."
+      }
+    ],
+    "declaration-property-value-disallowed-list": [
+      {
+        "font-style": [
+          "italic",
+          "oblique"
+        ],
+        "font-family": [
+          "/mono/i",
+          "/Inter/"
+        ],
+        "/^(transition|animation)(-duration|-delay)?$/": [
+          "/\\b\\d+(\\.\\d+)?m?s\\b/"
+        ],
+        "/^(transition|animation)(-timing-function)?$/": [
+          "/\\b(ease|ease-in|ease-out|ease-in-out|cubic-bezier)\\b/"
+        ]
+      },
+      {
+        "message": "Italics, monospace and Inter are excluded, and motion is timed with --duration-* and --easing-* tokens (ADR-0023)."
+      }
+    ],
+    "media-feature-name-allowed-list": [
+      [
+        "prefers-reduced-motion"
+      ],
+      {
+        "message": "Layout follows the shell container (@container shell); @media is for prefers-reduced-motion only (ADR-0023)."
+      }
     ]
   },
   "overrides": [
     {
-      "files": ["**/tokens.css"],
+      "files": [
+        "**/tokens.css"
+      ],
       "rules": {
         "color-no-hex": null,
         "function-disallowed-list": null,
         "custom-property-pattern": null,
         "scale-unlimited/declaration-strict-value": null,
         "declaration-property-value-no-unknown": null,
-        "custom-property-empty-line-before": null
+        "custom-property-empty-line-before": null,
+        "media-feature-name-allowed-list": null,
+        "declaration-property-value-disallowed-list": null,
+        "color-hex-length": null,
+        "color-function-notation": null,
+        "color-function-alias-notation": null,
+        "alpha-value-notation": null,
+        "value-keyword-case": null,
+        "comment-empty-line-before": null
       }
     },
     {
-      "files": ["**/fonts.css"],
+      "files": [
+        "**/fonts.css"
+      ],
       "rules": {
         "scale-unlimited/declaration-strict-value": null,
         "font-family-name-quotes": null
       }
     },
     {
-      "files": ["**/*.vue"],
+      "files": [
+        "**/*.vue"
+      ],
       "rules": {
         "selector-max-type": [
           0,

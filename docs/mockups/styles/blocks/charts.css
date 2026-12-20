@@ -1,0 +1,27 @@
+/* week-bars, chart (SVG) */
+.week-bars, .chart { display: flex; flex-direction: column; gap: var(--space-8); }
+.week-bars__svg, .chart__svg { display: block; width: 100%; height: auto; overflow: visible; }
+.week-bars__grid, .chart__grid { stroke: var(--wt-line); stroke-width: var(--border-1); }
+.week-bars__axis, .chart__axis { fill: var(--wt-muted); font: var(--type-num-meta); }
+.week-bars__bar { fill: var(--wt-accent); rx: var(--radius-xs); }
+.week-bars__bar--incomplete { fill: var(--wt-surface); stroke: var(--wt-accent); stroke-width: var(--border-2); stroke-dasharray: var(--space-4) var(--space-2); }
+.week-bars__value { fill: var(--wt-ink); font: var(--type-num-meta); }
+.week-bars__note, .chart__note { font: var(--type-meta); color: var(--wt-muted); }
+.chart__plot { position: relative; padding: var(--space-12) var(--space-12) var(--space-4); border-radius: var(--radius-media); background: var(--wt-sunken); }
+.chart__plot--narrow { display: none; padding: var(--space-8) var(--space-8) var(--space-2); }
+@container shell (width < 640px) { .chart__plot--narrow { display: block; } .chart__plot--wide { display: none; } }
+.chart__legend { display: flex; flex-wrap: wrap; gap: var(--space-8) var(--space-16); font: var(--type-meta); color: var(--wt-muted); }
+.chart__key { display: inline-flex; align-items: center; gap: var(--space-6); }
+.chart__swatch { width: var(--size-icon-sm); height: var(--border-2); border-radius: var(--radius-xs); background: var(--wt-accent); }
+.chart__swatch--pr { width: var(--space-12); height: var(--space-12); border: var(--border-2) solid var(--wt-accent); border-radius: 50%; background: var(--wt-surface); }
+.chart__swatch--gap { width: var(--size-icon-sm); height: var(--space-12); border-radius: var(--radius-xs); background: var(--wt-line); }
+.chart__gap { fill: var(--wt-line); }
+.chart__line { fill: none; stroke: var(--wt-accent); stroke-width: var(--border-2); stroke-linejoin: round; stroke-linecap: round; }
+.chart__dot { fill: var(--wt-accent); }
+.chart__dot--pr { fill: var(--wt-surface); stroke: var(--wt-accent); stroke-width: var(--border-2); }
+.chart__dot.is-focus { outline: none; stroke: var(--wt-focus); stroke-width: var(--border-2); }
+.chart__tooltip { position: absolute; padding: var(--space-8) var(--space-12); border-radius: var(--radius-md); background: var(--wt-popover); box-shadow: var(--shadow-floating); font: var(--type-label); color: var(--wt-ink); white-space: nowrap; animation: wt-popover-in var(--duration-popover) var(--easing-emphasized-out); }
+.chart__tooltip--start { transform-origin: left bottom; }
+.chart__tooltip--end { transform-origin: right bottom; }
+@media (prefers-reduced-motion: reduce) { .chart__tooltip { animation: none; } }
+

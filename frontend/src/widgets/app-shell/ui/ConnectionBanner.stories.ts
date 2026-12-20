@@ -33,7 +33,7 @@ type Story = StoryObj<typeof meta>;
 const light = (canvas: HTMLElement) =>
   within(canvas.querySelector<HTMLElement>('[data-theme="light"]') ?? canvas);
 
-// The mockup's offline banner (docs/mockups/log-session-offline.html).
+// The mockup's offline banner (docs/mockups/pages/3c-log--banner-offline-390-light.html).
 export const Offline: Story = {
   play: async ({ canvasElement }) => {
     await expect(

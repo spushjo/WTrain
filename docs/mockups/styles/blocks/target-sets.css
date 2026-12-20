@@ -1,0 +1,8 @@
+/* target-sets */
+.target-sets { display: flex; flex-direction: column; gap: var(--space-8); }
+.target-sets__label { font: var(--type-meta); color: var(--wt-muted); }
+.target-sets__list { display: flex; flex-wrap: wrap; gap: var(--space-8); }
+.target-sets__set { display: inline-flex; align-items: center; gap: var(--space-6); height: var(--size-chip-reaction); padding: 0 var(--space-10); border-radius: var(--radius-pill); background: var(--wt-sunken); }
+.target-sets__index { font: var(--type-meta); color: var(--wt-muted); }
+.target-sets__reps { font: var(--type-num-small); color: var(--wt-ink); font-variant-numeric: tabular-nums; }
+

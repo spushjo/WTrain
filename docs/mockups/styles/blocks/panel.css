@@ -1,0 +1,17 @@
+/* panel (island) */
+.panel { display: flex; flex-direction: column; gap: var(--space-12); padding: var(--space-20); border-radius: var(--radius-island); background: var(--wt-surface); }
+@supports (corner-shape: superellipse(1.3)) { .panel, .dialog__content, .login__panel, .workout-list__item, .select-input__content { corner-shape: superellipse(1.3); } }
+.panel__header { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-12); }
+.panel__title { font: var(--type-heading); color: var(--wt-ink); }
+.panel__meta { font: var(--type-meta); color: var(--wt-muted); }
+.panel__link { margin-left: auto; font: var(--type-label); }
+.panel__link a { display: inline-flex; align-items: center; min-height: var(--size-target-min); }
+.panel__body { display: flex; flex-direction: column; gap: var(--space-12); }
+.panel__footer { display: flex; flex-wrap: wrap; gap: var(--space-8); }
+.panel--hero { gap: var(--space-16); }
+.panel--hero .panel__title { font: var(--type-title); }
+.panel--rail { padding: var(--space-16); gap: var(--space-12); }
+.panel--rail .panel__title { font: var(--type-label); }
+.panel--flush { padding: 0; background: transparent; }
+@container shell (width < 640px) { .panel { border-radius: 0; padding: var(--space-16); } .panel--flush { padding: 0; } }
+

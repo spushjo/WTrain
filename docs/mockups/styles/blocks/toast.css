@@ -1,0 +1,6 @@
+/* toast */
+.toast { display: inline-flex; align-items: center; gap: var(--space-10); min-height: var(--size-target-min); padding: 0 var(--space-16) 0 var(--space-12); border-radius: var(--radius-pill); background: var(--wt-popover); box-shadow: var(--shadow-floating); color: var(--wt-ink); font: var(--type-body-small); animation: wt-toast-in var(--duration-popover) var(--easing-emphasized-out); }
+.toast .icon { color: var(--wt-positive); }
+.toast--error .icon { color: var(--wt-negative); }
+@media (prefers-reduced-motion: reduce) { .toast { animation: none; } }
+

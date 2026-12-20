@@ -1,0 +1,13 @@
+/* data-table */
+.data-table { width: 100%; border-collapse: separate; border-spacing: 0; overflow: clip; font: var(--type-body-small); }
+.data-table__head { padding: var(--space-8) var(--space-12) var(--space-8) 0; border-bottom: var(--border-1) solid var(--wt-line); text-align: left; font: var(--type-meta); color: var(--wt-muted); }
+.data-table__cell { padding: var(--space-10) var(--space-12) var(--space-10) 0; border-bottom: var(--border-1) solid var(--wt-line); color: var(--wt-ink); }
+.data-table__row { vertical-align: baseline; }
+.data-table__head--numeric, .data-table__cell--numeric { text-align: right; }
+.data-table__cell--numeric { font: var(--type-num-small); font-variant-numeric: tabular-nums; }
+.data-table__cell--date { white-space: nowrap; }
+th.data-table__cell { text-align: left; font-weight: inherit; }
+.data-table__row--gap .data-table__cell { background: var(--wt-sunken); }
+.data-table__head:first-child, .data-table__cell:first-child { position: sticky; left: 0; padding-left: 0; background: inherit; }
+.data-table__row--gap .data-table__cell:first-child { background: var(--wt-sunken); }
+

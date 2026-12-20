@@ -1,0 +1,8 @@
+/* action-bar */
+.action-bar { display: flex; flex-direction: column; gap: var(--space-8); }
+.action-bar__secondary { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-8); }
+@container shell (width < 925px) {
+  .action-bar { position: fixed; left: var(--space-16); right: var(--space-16); bottom: var(--space-8); z-index: var(--z-tabbar); padding: var(--space-8); border-radius: calc(var(--size-control-xl) / 2 + var(--space-8)); background: var(--wt-glass); backdrop-filter: var(--blur-glass); -webkit-backdrop-filter: var(--blur-glass); box-shadow: inset 0 0 0 var(--border-1) var(--wt-glass-border), var(--shadow-floating); }
+  .action-bar--above-tabbar { bottom: calc(var(--size-tabbar) + var(--space-16)); }
+}
+

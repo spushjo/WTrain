@@ -6,7 +6,7 @@ import { completeSetup } from "./support/setup";
 
 const wtrain = serveFreshBinary();
 
-// F-042: Today on the fixture as of reference.json's as-of instant, as docs/mockups/dashboard.html shows it.
+// F-042: Today on the fixture as of reference.json's as-of instant, as docs/mockups/pages/3c-today--default-1280-light.html shows it.
 test("Today shows the next session, what changed and the weeks, as a table too", async ({
   page,
   request,

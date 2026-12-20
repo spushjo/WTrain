@@ -1,0 +1,30 @@
+/* button */
+.button { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: var(--space-8); height: var(--size-control-l); padding: 0 var(--space-20); border: 0; border-radius: var(--radius-pill); font: var(--type-button-l); white-space: nowrap; cursor: pointer; text-decoration: none; }
+.button::after { content: ""; position: absolute; inset: calc((var(--size-target-min) - var(--size-control-l)) / -2) 0; }
+.button:hover { opacity: 1; }
+.button--primary { background: var(--wt-accent); color: var(--wt-accent-ink); }
+.button--primary:hover, .button--primary.is-hover { background: var(--wt-accent-strong); }
+.button--primary:active, .button--primary.is-pressed { background: var(--wt-accent-pressed); }
+.button--secondary { background: var(--wt-raised); color: var(--wt-ink); box-shadow: var(--shadow-raised); }
+.button--secondary:hover, .button--secondary.is-hover { box-shadow: var(--shadow-raised-hover); }
+.button--secondary:active, .button--secondary.is-pressed { box-shadow: var(--shadow-raised-pressed); }
+.button--minimal { background: var(--wt-sunken); color: var(--wt-ink); }
+.button--minimal:hover, .button--minimal.is-hover { background: var(--wt-sunken-hover); }
+.button--minimal:active, .button--minimal.is-pressed { background: var(--wt-sunken-pressed); }
+.button--ghost { background: transparent; color: var(--wt-ink); }
+.button--ghost:hover, .button--ghost.is-hover { background: var(--wt-sunken-hover); }
+.button--ghost:active, .button--ghost.is-pressed { background: var(--wt-sunken-pressed); }
+.button--danger { background: var(--wt-negative); color: var(--wt-negative-ink); }
+.button--danger:hover, .button--danger.is-hover, .button--danger:active, .button--danger.is-pressed { background: var(--wt-negative-strong); }
+.button--large { height: var(--size-control-xl); padding: 0 var(--space-24); }
+.button--large::after { inset: 0; }
+.button--small { height: var(--size-control-s); padding: 0 var(--space-12); font: var(--type-button-s); }
+.button--small::after { inset: calc((var(--size-target-min) - var(--size-control-s)) / -2) 0; }
+.button--icon { width: var(--size-control-l); padding: 0; }
+.button--icon.button--large { width: var(--size-control-xl); }
+.button--block { width: 100%; }
+.button[disabled], .button[aria-disabled="true"] { opacity: var(--opacity-disabled); cursor: not-allowed; }
+.button--busy { cursor: progress; }
+.button__spinner { width: var(--size-icon-sm); height: var(--size-icon-sm); border: var(--border-2) solid currentColor; border-right-color: transparent; border-radius: 50%; animation: wt-spin var(--duration-spin) var(--easing-linear) infinite; }
+@media (prefers-reduced-motion: reduce) { .button__spinner { animation: none; border-right-color: currentColor; border-bottom-color: transparent; } }
+

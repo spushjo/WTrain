@@ -1,0 +1,11 @@
+/* exercise-picker */
+.exercise-picker { display: flex; flex-direction: column; gap: var(--space-4); }
+.exercise-picker__item { display: flex; align-items: center; gap: var(--space-12); width: 100%; min-height: var(--size-row); padding: var(--space-8) var(--space-12) var(--space-8) var(--space-8); border: 0; border-radius: var(--radius-pill); background: transparent; color: var(--wt-ink); text-align: left; cursor: pointer; }
+.exercise-picker__item:hover, .exercise-picker__item.is-hover { background: var(--wt-sunken); }
+.exercise-picker__item:active, .exercise-picker__item.is-pressed { background: var(--wt-sunken-pressed); }
+.exercise-picker__days { display: grid; place-items: center; flex: none; width: var(--size-avatar-sm); height: var(--size-avatar-sm); border-radius: 50%; background: var(--wt-sunken); font: var(--type-num-meta); color: var(--wt-ink); }
+.exercise-picker__item:hover .exercise-picker__days, .exercise-picker__item.is-hover .exercise-picker__days { background: var(--wt-surface); }
+.exercise-picker__text { display: flex; flex-direction: column; min-width: 0; }
+.exercise-picker__name { font: var(--type-label); }
+.exercise-picker__meta { font: var(--type-meta); color: var(--wt-muted); }
+

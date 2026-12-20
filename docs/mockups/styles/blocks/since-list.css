@@ -1,0 +1,8 @@
+/* since-list */
+.since-list { display: flex; flex-direction: column; gap: var(--space-12); }
+.since-list__item { display: flex; align-items: center; justify-content: space-between; gap: var(--space-12); }
+.since-list__name { font: var(--type-label); color: var(--wt-ink); }
+.since-list__last { font: var(--type-meta); color: var(--wt-muted); }
+.since-list__days { flex: none; text-align: right; font: var(--type-num-body); color: var(--wt-ink); font-variant-numeric: tabular-nums; }
+.since-list__days-unit { margin-left: var(--space-4); font: var(--type-meta); color: var(--wt-muted); }
+

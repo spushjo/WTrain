@@ -1,0 +1,7 @@
+/* checklist */
+.checklist { display: flex; flex-direction: column; gap: var(--space-4); }
+.checklist__item { display: flex; align-items: center; justify-content: space-between; gap: var(--space-12); min-height: var(--size-row); }
+.checklist__task { display: inline-flex; align-items: center; min-height: var(--size-target-min); font: var(--type-body); color: var(--wt-accent); }
+.checklist__status { flex: none; }
+.checklist__item--done .checklist__task { color: var(--wt-muted); }
+

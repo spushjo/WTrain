@@ -1,0 +1,27 @@
+/* WTrain v2 component styles (redesign Phase 2). Every length, colour, duration and easing comes from tokens.css; the --type-* shorthands below mirror tokens.json type styles.
+   Not tokens, by design: percentages and fractions of the box (50% circles, 100% widths, translate(-50%)), keyframe scale values taken from motion/motion.md, the 1 fr grid tracks, and the container-query widths, which CSS cannot read from variables: 640, 925 and 1240 px are bp-sm, bp-md and bp-lg.
+   Responsive rules key off the `shell` container (the app shell is full width, so it equals the viewport) at bp-sm 640, bp-md 925 and bp-lg 1240.
+   Preview-only: the classes is-hover, is-pressed and is-focus force a state for the design-system cards; they are not part of the BEM API. */
+
+:root {
+  --type-dialog-title: 500 22px/30px var(--font-body);
+  --type-title: 500 20px/26px var(--font-body);
+  --type-heading: 500 18px/24px var(--font-body);
+  --type-body: 400 17px/26px var(--font-body);
+  --type-body-strong: 500 17px/26px var(--font-body);
+  --type-label: 500 15px/22px var(--font-body);
+  --type-body-small: 400 15px/22px var(--font-body);
+  --type-caption: 400 16px/24px var(--font-body);
+  --type-meta: 400 13px/18px var(--font-body);
+  --type-meta-strong: 500 13px/18px var(--font-body);
+  --type-button-l: 500 17px/17px var(--font-body);
+  --type-button-m: 500 15px/15px var(--font-body);
+  --type-button-s: 500 13px/13px var(--font-body);
+  --type-num-hero: 700 56px/60px var(--font-numeric);
+  --type-num-stat: 700 28px/32px var(--font-numeric);
+  --type-num-body: 700 17px/26px var(--font-numeric);
+  --type-num-small: 400 15px/22px var(--font-numeric);
+  --type-num-meta: 400 13px/18px var(--font-numeric);
+  --type-wordmark: 600 28px/28px var(--font-wordmark);
+}
+

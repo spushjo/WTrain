@@ -1,0 +1,12 @@
+/* insight-list (headline card) */
+.insight-list { display: flex; flex-direction: column; gap: var(--space-12); }
+.insight-list__item { position: relative; display: flex; gap: var(--space-12); min-height: var(--size-row); }
+.insight-list__icon { margin-top: var(--space-2); color: var(--wt-muted); }
+.insight-list__item--pr .insight-list__icon { color: var(--wt-accent); }
+.insight-list__item--trend-down .insight-list__icon { color: var(--wt-negative); }
+.insight-list__text { display: flex; flex-direction: column; min-width: 0; }
+.insight-list__headline { font: var(--type-body); color: var(--wt-ink); }
+.insight-list__headline::after { content: ""; position: absolute; inset: 0; }
+.insight-list__headline:hover, .insight-list__headline.is-hover { opacity: var(--opacity-hover); }
+.insight-list__detail { font: var(--type-meta); color: var(--wt-muted); }
+

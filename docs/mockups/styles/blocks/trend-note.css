@@ -1,0 +1,5 @@
+/* trend-note */
+.trend-note { display: flex; flex-direction: column; gap: var(--space-4); }
+.trend-note__text { font: var(--type-body); color: var(--wt-ink); }
+.trend-note__meta { display: flex; align-items: center; gap: var(--space-8); font: var(--type-meta); color: var(--wt-muted); }
+

@@ -24,7 +24,7 @@ ROOT = Path(__file__).resolve().parents[2]
 SPEC = ROOT / "docs/spec"
 FEATURES = ROOT / ".github/claude/feature_list.json"
 SCHEMA = ROOT / ".github/claude/feature_list.schema.json"
-TOKENS_CSS = ROOT / "docs/mockups/src/styles/tokens.css"
+TOKENS_CSS = ROOT / "frontend/src/shared/ui/tokens.css"  # ADR-0023: the app file is the source; the mockups use the design system's plain-CSS export
 MERMAID_CLI = "@mermaid-js/mermaid-cli@12.2.0"
 MILESTONES = ["M0", "M1", "M2", "M3", "M4", "M5", "M6"]
 
@@ -363,24 +363,47 @@ def check_reference() -> None:
 
 
 def check_tokens() -> None:
-    css = TOKENS_CSS.read_text()
-    light_part, _, rest = css.partition('\n[data-theme="dark"] {')
-    light = dict(re.findall(r"(--wt-[a-z-]+):\s*([^;]+);", light_part))
-    dark = dict(re.findall(r"(--wt-[a-z-]+):\s*([^;]+);", rest.split("@theme")[0]))
+    # tokens.css (ADR-0023): a light block on :root and [data-theme="light"], a dark block, then per accent preset a light and a dark block
+    # that set only the accent-dependent tokens. 05's colour table ("Token | Light | Dark") lists Classic; its preset table
+    # ("Token | Preset | Light | Dark") lists what Contrast and Ember change.
+    css = TOKENS_CSS.read_text().split("@theme")[0]
+    blocks = {sel.strip(): dict(re.findall(r"(--wt-[a-z-]+):\s*([^;]+);", body))
+              for sel, body in re.findall(r"([^{}]+)\{([^{}]*)\}", re.sub(r"/\*.*?\*/", "", css, flags=re.S))}
+    light = next((b for s, b in blocks.items() if '[data-theme="light"]' in s and "data-accent" not in s), {})
+    dark = blocks.get('[data-theme="dark"]', {})
+    presets = {}
+    for sel, body in blocks.items():
+        m = re.search(r'data-accent="([a-z]+)"', sel)
+        if m:
+            presets.setdefault(m[1].capitalize(), {})["Dark" if sel.startswith('[data-theme="dark"]') else "Light"] = body
     if not light or not dark:
         fail("tokens", "could not find the light and dark blocks in tokens.css")
     lines = strip_fences((SPEC / "05-ux-and-design.md").read_text())
-    seen = set()
+    seen, seen_preset = set(), set()
     for _, header, rows in tables(lines):
-        if header[:3] != ["Token", "Light", "Dark"]:
-            continue
-        for row in rows:
-            tok = row[0].strip("`")
-            seen.add(tok)
-            if light.get(tok) != row[1].strip("`") or dark.get(tok) != row[2].strip("`"):
-                fail("tokens", f"{tok}: doc says {row[1]} / {row[2]}, tokens.css says {light.get(tok)} / {dark.get(tok)}")
+        if header[:3] == ["Token", "Light", "Dark"]:
+            for row in rows:
+                tok = row[0].strip("`")
+                if not tok.startswith("--wt-"):
+                    continue
+                seen.add(tok)
+                if light.get(tok) != row[1].strip("`") or dark.get(tok) != row[2].strip("`"):
+                    fail("tokens", f"{tok}: doc says {row[1]} / {row[2]}, tokens.css says {light.get(tok)} / {dark.get(tok)}")
+        if header[:4] == ["Token", "Preset", "Light", "Dark"]:
+            for row in rows:
+                tok, preset = row[0].strip("`"), row[1].strip()
+                seen_preset.add((tok, preset))
+                got = presets.get(preset, {})
+                if got.get("Light", {}).get(tok) != row[2].strip("`") or got.get("Dark", {}).get(tok) != row[3].strip("`"):
+                    fail("tokens", f"{tok} ({preset}): doc says {row[2]} / {row[3]}, tokens.css says "
+                                   f"{got.get('Light', {}).get(tok)} / {got.get('Dark', {}).get(tok)}")
     for tok in set(light) - seen:
         fail("tokens", f"{tok} is in tokens.css but not in the 05-ux-and-design.md colour table")
+    for preset, modes in presets.items():
+        for tok in set(modes.get("Light", {})) | set(modes.get("Dark", {})):
+            differs = modes.get("Light", {}).get(tok) != light.get(tok) or modes.get("Dark", {}).get(tok) != dark.get(tok)
+            if differs and (tok, preset) not in seen_preset:
+                fail("tokens", f"{tok} ({preset}) differs from Classic in tokens.css but is not in the 05-ux-and-design.md preset table")
 
 
 def check_mermaid() -> None:

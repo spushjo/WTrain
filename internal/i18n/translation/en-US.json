@@ -302,7 +302,11 @@
     "legend": "Theme",
     "system": "System",
     "light": "Light",
-    "dark": "Dark"
+    "dark": "Dark",
+    "accent_legend": "Accent",
+    "accent_classic": "Classic",
+    "accent_contrast": "Contrast",
+    "accent_ember": "Ember"
   },
   "history": {
     "title": "History",

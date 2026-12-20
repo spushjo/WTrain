@@ -1,0 +1,19 @@
+/* set-list */
+.set-list { display: flex; flex-direction: column; gap: var(--space-4); }
+.set-list__row { display: grid; grid-template-columns: var(--size-control-xl) minmax(0, 1fr) auto; align-items: center; gap: var(--space-8); width: 100%; min-height: var(--size-target-workout); padding: 0 var(--space-16); border: 0; border-radius: var(--radius-pill); background: transparent; color: var(--wt-ink); text-align: left; font: var(--type-body); cursor: pointer; }
+.set-list__row:hover, .set-list__row.is-hover { background: var(--wt-sunken); }
+.set-list__row:active, .set-list__row.is-pressed { background: var(--wt-sunken-pressed); }
+.set-list__index { font: var(--type-meta); color: var(--wt-muted); }
+.set-list__value { font: var(--type-num-body); font-variant-numeric: tabular-nums; }
+.set-list__unit { margin-left: var(--space-4); font: var(--type-body-small); color: var(--wt-muted); }
+.set-list__detail { margin-left: var(--space-8); font: var(--type-meta); color: var(--wt-muted); }
+.set-list__status { display: inline-flex; align-items: center; gap: var(--space-6); font: var(--type-meta-strong); color: var(--wt-muted); }
+.set-list__icon { color: var(--wt-positive); }
+.set-list__item--current .set-list__row { background: var(--wt-accent-wash); box-shadow: inset 0 0 0 var(--border-2) var(--wt-accent); }
+.set-list__item--current .set-list__status, .set-list__item--current .set-list__index, .set-list__item--current .set-list__unit, .set-list__item--current .set-list__detail { color: var(--wt-accent-wash-ink); }
+.set-list__item--pending .set-list__status, .set-list__item--pending .set-list__icon { color: var(--wt-caution); }
+.set-list__item--upcoming .set-list__value, .set-list__item--upcoming .set-list__index { color: var(--wt-muted); font-weight: 400; }
+.set-list__item--failed .set-list__row { grid-template-columns: var(--size-control-xl) minmax(0, 1fr) auto auto; }
+.set-list__item--failed .set-list__status, .set-list__item--failed .set-list__icon { color: var(--wt-negative); }
+.set-list__action { margin-left: var(--space-8); }
+

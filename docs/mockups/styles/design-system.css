@@ -1,0 +1,357 @@
+/* WTrain v2 design tokens as plain CSS, for the static mockups: data-theme light|dark|contrast-light|contrast-dark|ember-light|ember-dark.
+   Generated from the design system's tokens.json, like frontend/src/shared/ui/tokens.css (which the app and make spec-check use). */
+:root, [data-theme="light"] {
+  --wt-bg: #F2F2F2;
+  --wt-surface: #FFFFFF;
+  --wt-sunken: #F2F2F2;
+  --wt-sunken-hover: #E5E5E5;
+  --wt-sunken-pressed: #DBDBDB;
+  --wt-field: #F5F5F5;
+  --wt-field-focus: #FFFFFF;
+  --wt-popover: #FFFFFF;
+  --wt-raised: #FFFFFF;
+  --wt-header: #D9F0FF;
+  --wt-tabbar-icon: #000000;
+  --wt-ink: #000000;
+  --wt-muted: #595959;
+  --wt-line: #E5E5E5;
+  --wt-control: #808080;
+  --wt-accent: #0B5DD7;
+  --wt-accent-strong: #2664BF;
+  --wt-accent-pressed: #2A6DD1;
+  --wt-accent-ink: #FFFFFF;
+  --wt-accent-wash: #E5F0FF;
+  --wt-accent-wash-ink: #0B5DD7;
+  --wt-focus: var(--wt-accent);
+  --wt-focus-halo: #E6EFFD;
+  --wt-positive: #237F2C;
+  --wt-positive-wash: #E5F7E7;
+  --wt-caution: #986400;
+  --wt-caution-wash: #FFF8E0;
+  --wt-negative: #DD101E;
+  --wt-negative-strong: #B20D18;
+  --wt-negative-wash: #FFE7E9;
+  --wt-negative-ink: #FFFFFF;
+  --wt-overlay: rgba(0, 0, 0, .5);
+  --wt-glass: rgba(255, 255, 255, .5);
+  --wt-glass-border: rgba(218, 218, 218, .31);
+  --shadow-raised: 0 0 2px rgba(0, 0, 0, .04), 0 1px 2px rgba(0, 0, 0, .1), inset 0 -1px 0 rgba(0, 0, 0, .06);
+  --shadow-raised-hover: 0 2px 4px rgba(0, 0, 0, .09), inset 0 -1px 0 rgba(0, 0, 0, .06);
+  --shadow-raised-pressed: 0 0 2px rgba(0, 0, 0, .05), inset 0 -1px 0 rgba(0, 0, 0, .06);
+  --shadow-floating: 0 4px 20px rgba(0, 0, 0, .08), 0 0 1px rgba(0, 0, 0, .16);
+}
+[data-theme="dark"] {
+  --wt-bg: #161617;
+  --wt-surface: #232324;
+  --wt-sunken: #333333;
+  --wt-sunken-hover: #2C2C2D;
+  --wt-sunken-pressed: #2C2C2D;
+  --wt-field: #2C2C2D;
+  --wt-field-focus: #1C1C1C;
+  --wt-popover: #1F1F1F;
+  --wt-raised: #2C2C2D;
+  --wt-header: #26282B;
+  --wt-tabbar-icon: #FFFFFF;
+  --wt-ink: #C9CCCF;
+  --wt-muted: #969C9D;
+  --wt-line: #353436;
+  --wt-control: #808080;
+  --wt-accent: #418AF4;
+  --wt-accent-strong: #598FDE;
+  --wt-accent-pressed: #4D8CE9;
+  --wt-accent-ink: #161617;
+  --wt-accent-wash: #39393A;
+  --wt-accent-wash-ink: #C9CCCF;
+  --wt-focus: var(--wt-accent);
+  --wt-focus-halo: rgba(255, 255, 255, .06);
+  --wt-positive: #38B044;
+  --wt-positive-wash: #263629;
+  --wt-caution: #FFA800;
+  --wt-caution-wash: #303031;
+  --wt-negative: #E26F77;
+  --wt-negative-strong: #EB8D93;
+  --wt-negative-wash: #463536;
+  --wt-negative-ink: #161617;
+  --wt-overlay: rgba(0, 0, 0, .5);
+  --wt-glass: rgba(59, 59, 59, .26);
+  --wt-glass-border: rgba(255, 255, 255, .01);
+  --shadow-raised: inset 0 0 0 1px rgba(255, 255, 255, .02), 0 1px 3px rgba(0, 0, 0, .14);
+  --shadow-raised-hover: inset 0 0 0 1px rgba(255, 255, 255, .05), 0 1px 4px rgba(0, 0, 0, .22);
+  --shadow-raised-pressed: inset 0 0 0 1px rgba(255, 255, 255, .1), 0 1px 4px rgba(0, 0, 0, .29);
+  --shadow-floating: 0 4px 20px rgba(103, 103, 103, .32), 0 0 0 1px #363636;
+}
+[data-theme="contrast-light"] {
+  --wt-bg: #F2F2F2;
+  --wt-surface: #FFFFFF;
+  --wt-sunken: #F2F2F2;
+  --wt-sunken-hover: #E5E5E5;
+  --wt-sunken-pressed: #DBDBDB;
+  --wt-field: #F5F5F5;
+  --wt-field-focus: #FFFFFF;
+  --wt-popover: #FFFFFF;
+  --wt-raised: #FFFFFF;
+  --wt-header: #F5F5F5;
+  --wt-tabbar-icon: #000000;
+  --wt-ink: #000000;
+  --wt-muted: #595959;
+  --wt-line: #E5E5E5;
+  --wt-control: #808080;
+  --wt-accent: #0B5DD7;
+  --wt-accent-strong: #2664BF;
+  --wt-accent-pressed: #2A6DD1;
+  --wt-accent-ink: #FFFFFF;
+  --wt-accent-wash: #E5F0FF;
+  --wt-accent-wash-ink: #0B5DD7;
+  --wt-focus: var(--wt-accent);
+  --wt-focus-halo: #E6EFFD;
+  --wt-positive: #237F2C;
+  --wt-positive-wash: #E5F7E7;
+  --wt-caution: #986400;
+  --wt-caution-wash: #FFF8E0;
+  --wt-negative: #DD101E;
+  --wt-negative-strong: #B20D18;
+  --wt-negative-wash: #FFE7E9;
+  --wt-negative-ink: #FFFFFF;
+  --wt-overlay: rgba(0, 0, 0, .5);
+  --wt-glass: rgba(255, 255, 255, .5);
+  --wt-glass-border: rgba(218, 218, 218, .31);
+  --shadow-raised: 0 0 2px rgba(0, 0, 0, .04), 0 1px 2px rgba(0, 0, 0, .1), inset 0 -1px 0 rgba(0, 0, 0, .06);
+  --shadow-raised-hover: 0 2px 4px rgba(0, 0, 0, .09), inset 0 -1px 0 rgba(0, 0, 0, .06);
+  --shadow-raised-pressed: 0 0 2px rgba(0, 0, 0, .05), inset 0 -1px 0 rgba(0, 0, 0, .06);
+  --shadow-floating: 0 4px 20px rgba(0, 0, 0, .08), 0 0 1px rgba(0, 0, 0, .16);
+}
+[data-theme="contrast-dark"] {
+  --wt-bg: #161617;
+  --wt-surface: #232324;
+  --wt-sunken: #333333;
+  --wt-sunken-hover: #2C2C2D;
+  --wt-sunken-pressed: #2C2C2D;
+  --wt-field: #2C2C2D;
+  --wt-field-focus: #1C1C1C;
+  --wt-popover: #1F1F1F;
+  --wt-raised: #2C2C2D;
+  --wt-header: #121212;
+  --wt-tabbar-icon: #FFFFFF;
+  --wt-ink: #C9CCCF;
+  --wt-muted: #969C9D;
+  --wt-line: #353436;
+  --wt-control: #808080;
+  --wt-accent: #418AF4;
+  --wt-accent-strong: #598FDE;
+  --wt-accent-pressed: #4D8CE9;
+  --wt-accent-ink: #161617;
+  --wt-accent-wash: #39393A;
+  --wt-accent-wash-ink: #C9CCCF;
+  --wt-focus: var(--wt-accent);
+  --wt-focus-halo: rgba(255, 255, 255, .06);
+  --wt-positive: #38B044;
+  --wt-positive-wash: #263629;
+  --wt-caution: #FFA800;
+  --wt-caution-wash: #303031;
+  --wt-negative: #E26F77;
+  --wt-negative-strong: #EB8D93;
+  --wt-negative-wash: #463536;
+  --wt-negative-ink: #161617;
+  --wt-overlay: rgba(0, 0, 0, .5);
+  --wt-glass: rgba(59, 59, 59, .26);
+  --wt-glass-border: rgba(255, 255, 255, .01);
+  --shadow-raised: inset 0 0 0 1px rgba(255, 255, 255, .02), 0 1px 3px rgba(0, 0, 0, .14);
+  --shadow-raised-hover: inset 0 0 0 1px rgba(255, 255, 255, .05), 0 1px 4px rgba(0, 0, 0, .22);
+  --shadow-raised-pressed: inset 0 0 0 1px rgba(255, 255, 255, .1), 0 1px 4px rgba(0, 0, 0, .29);
+  --shadow-floating: 0 4px 20px rgba(103, 103, 103, .32), 0 0 0 1px #363636;
+}
+[data-theme="ember-light"] {
+  --wt-bg: #F2F2F2;
+  --wt-surface: #FFFFFF;
+  --wt-sunken: #F2F2F2;
+  --wt-sunken-hover: #E5E5E5;
+  --wt-sunken-pressed: #DBDBDB;
+  --wt-field: #F5F5F5;
+  --wt-field-focus: #FFFFFF;
+  --wt-popover: #FFFFFF;
+  --wt-raised: #FFFFFF;
+  --wt-header: #FFE4D9;
+  --wt-tabbar-icon: #000000;
+  --wt-ink: #000000;
+  --wt-muted: #595959;
+  --wt-line: #E5E5E5;
+  --wt-control: #808080;
+  --wt-accent: #C2410C;
+  --wt-accent-strong: #9A3412;
+  --wt-accent-pressed: #AE3A0F;
+  --wt-accent-ink: #FFFFFF;
+  --wt-accent-wash: #FBE9E1;
+  --wt-accent-wash-ink: #9A3412;
+  --wt-focus: var(--wt-accent);
+  --wt-focus-halo: #FBE9E1;
+  --wt-positive: #237F2C;
+  --wt-positive-wash: #E5F7E7;
+  --wt-caution: #986400;
+  --wt-caution-wash: #FFF8E0;
+  --wt-negative: #DD101E;
+  --wt-negative-strong: #B20D18;
+  --wt-negative-wash: #FFE7E9;
+  --wt-negative-ink: #FFFFFF;
+  --wt-overlay: rgba(0, 0, 0, .5);
+  --wt-glass: rgba(255, 255, 255, .5);
+  --wt-glass-border: rgba(218, 218, 218, .31);
+  --shadow-raised: 0 0 2px rgba(0, 0, 0, .04), 0 1px 2px rgba(0, 0, 0, .1), inset 0 -1px 0 rgba(0, 0, 0, .06);
+  --shadow-raised-hover: 0 2px 4px rgba(0, 0, 0, .09), inset 0 -1px 0 rgba(0, 0, 0, .06);
+  --shadow-raised-pressed: 0 0 2px rgba(0, 0, 0, .05), inset 0 -1px 0 rgba(0, 0, 0, .06);
+  --shadow-floating: 0 4px 20px rgba(0, 0, 0, .08), 0 0 1px rgba(0, 0, 0, .16);
+}
+[data-theme="ember-dark"] {
+  --wt-bg: #161617;
+  --wt-surface: #232324;
+  --wt-sunken: #333333;
+  --wt-sunken-hover: #2C2C2D;
+  --wt-sunken-pressed: #2C2C2D;
+  --wt-field: #2C2C2D;
+  --wt-field-focus: #1C1C1C;
+  --wt-popover: #1F1F1F;
+  --wt-raised: #2C2C2D;
+  --wt-header: #2B2726;
+  --wt-tabbar-icon: #FFFFFF;
+  --wt-ink: #C9CCCF;
+  --wt-muted: #969C9D;
+  --wt-line: #353436;
+  --wt-control: #808080;
+  --wt-accent: #F06A2E;
+  --wt-accent-strong: #FF9A68;
+  --wt-accent-pressed: #F8824B;
+  --wt-accent-ink: #1A0B03;
+  --wt-accent-wash: #3A1D10;
+  --wt-accent-wash-ink: #C9CCCF;
+  --wt-focus: var(--wt-accent);
+  --wt-focus-halo: rgba(255, 255, 255, .06);
+  --wt-positive: #38B044;
+  --wt-positive-wash: #263629;
+  --wt-caution: #FFA800;
+  --wt-caution-wash: #303031;
+  --wt-negative: #E26F77;
+  --wt-negative-strong: #EB8D93;
+  --wt-negative-wash: #463536;
+  --wt-negative-ink: #161617;
+  --wt-overlay: rgba(0, 0, 0, .5);
+  --wt-glass: rgba(59, 59, 59, .26);
+  --wt-glass-border: rgba(255, 255, 255, .01);
+  --shadow-raised: inset 0 0 0 1px rgba(255, 255, 255, .02), 0 1px 3px rgba(0, 0, 0, .14);
+  --shadow-raised-hover: inset 0 0 0 1px rgba(255, 255, 255, .05), 0 1px 4px rgba(0, 0, 0, .22);
+  --shadow-raised-pressed: inset 0 0 0 1px rgba(255, 255, 255, .1), 0 1px 4px rgba(0, 0, 0, .29);
+  --shadow-floating: 0 4px 20px rgba(103, 103, 103, .32), 0 0 0 1px #363636;
+}
+:root {
+  --space-2: 2px;
+  --space-4: 4px;
+  --space-6: 6px;
+  --space-8: 8px;
+  --space-10: 10px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-20: 20px;
+  --space-24: 24px;
+  --space-35: 35px;
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-media: 10px;
+  --radius-md: 12px;
+  --radius-island: 24px;
+  --radius-pill: 9999px;
+  --size-control-s: 28px;
+  --size-control-m: 34px;
+  --size-control-l: 42px;
+  --size-control-xl: 48px;
+  --size-target-min: 44px;
+  --size-target-workout: 48px;
+  --size-nav-item: 48px;
+  --size-tabbar: 50px;
+  --size-navbar: 56px;
+  --size-header: 60px;
+  --size-icon-sm: 16px;
+  --size-icon-md: 20px;
+  --size-icon-lg: 24px;
+  --size-icon-tabbar: 28px;
+  --size-chip-reaction: 30px;
+  --size-banner: 42px;
+  --size-row: 52px;
+  --size-dialog-header: 72px;
+  --size-close: 32px;
+  --size-avatar: 40px;
+  --size-avatar-sm: 36px;
+  --size-radio: 18px;
+  --size-checkbox: 20px;
+  --size-tile-preview: 116px;
+  --size-nav-list: 202px;
+  --size-skeleton-block: 96px;
+  --size-textarea-min: 120px;
+  --size-popover-max: 320px;
+  --layout-frame: 1280px;
+  --layout-nav: 220px;
+  --layout-main: 640px;
+  --layout-rail: 320px;
+  --layout-gutter: 50px;
+  --layout-gutter-compact: 24px;
+  --layout-modal: 520px;
+  --layout-field-max: 390px;
+  --layout-widget: 300px;
+  --layout-form: 300px;
+  --layout-overlay-top: 60px;
+  --bp-sm: 640px;
+  --bp-md: 925px;
+  --bp-lg: 1240px;
+  --duration-instant: 0ms;
+  --duration-fast: 100ms;
+  --duration-base: 150ms;
+  --duration-popover: 180ms;
+  --duration-overlay: 200ms;
+  --duration-playful: 300ms;
+  --duration-pulse: 1000ms;
+  --duration-spin: 500ms;
+  --easing-standard: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --easing-emphasized-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --easing-overshoot: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --easing-linear: linear;
+  --opacity-hover: 0.72;
+  --opacity-disabled: 0.5;
+  --opacity-pulse-low: 0.5;
+  --blur-overlay: blur(15px);
+  --blur-glass: blur(17px);
+  --blur-control: blur(20px);
+  --border-1: 1px;
+  --border-2: 2px;
+  --border-3: 3px;
+  --z-feed: 1;
+  --z-tabbar: 2;
+  --z-scroll-top: 8;
+  --z-header: 10;
+  --z-overlay: 11;
+  --z-alerts: 12;
+  --font-body: Roboto, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-numeric: "Atkinson Hyperlegible Next", Roboto, sans-serif;
+  --font-wordmark: "Barlow Condensed", "Arial Narrow", sans-serif;
+}
+.dialog-title { font-family: var(--font-body); font-size: 22px; line-height: 30px; font-weight: 500; letter-spacing: 0px; }
+.title { font-family: var(--font-body); font-size: 20px; line-height: 26px; font-weight: 500; letter-spacing: 0px; }
+.heading { font-family: var(--font-body); font-size: 18px; line-height: 24px; font-weight: 500; letter-spacing: 0px; }
+.body { font-family: var(--font-body); font-size: 17px; line-height: 26px; font-weight: 400; letter-spacing: 0px; }
+.body-strong { font-family: var(--font-body); font-size: 17px; line-height: 26px; font-weight: 500; letter-spacing: 0px; }
+.label { font-family: var(--font-body); font-size: 15px; line-height: 22px; font-weight: 500; letter-spacing: 0px; }
+.body-small { font-family: var(--font-body); font-size: 15px; line-height: 22px; font-weight: 400; letter-spacing: 0px; }
+.caption { font-family: var(--font-body); font-size: 16px; line-height: 24px; font-weight: 400; letter-spacing: 0px; }
+.meta { font-family: var(--font-body); font-size: 13px; line-height: 18px; font-weight: 400; letter-spacing: 0px; }
+.meta-strong { font-family: var(--font-body); font-size: 13px; line-height: 18px; font-weight: 500; letter-spacing: 0px; }
+.button-l { font-family: var(--font-body); font-size: 17px; line-height: 17px; font-weight: 500; letter-spacing: 0px; }
+.button-m { font-family: var(--font-body); font-size: 15px; line-height: 15px; font-weight: 500; letter-spacing: 0px; }
+.button-s { font-family: var(--font-body); font-size: 13px; line-height: 13px; font-weight: 500; letter-spacing: 0px; }
+.num-hero { font-family: var(--font-numeric); font-size: 56px; line-height: 60px; font-weight: 700; letter-spacing: 0px; }
+.num-stat { font-family: var(--font-numeric); font-size: 28px; line-height: 32px; font-weight: 700; letter-spacing: 0px; }
+.num-body { font-family: var(--font-numeric); font-size: 17px; line-height: 26px; font-weight: 700; letter-spacing: 0px; }
+.num-small { font-family: var(--font-numeric); font-size: 15px; line-height: 22px; font-weight: 400; letter-spacing: 0px; }
+.num-meta { font-family: var(--font-numeric); font-size: 13px; line-height: 18px; font-weight: 400; letter-spacing: 0px; }
+.wordmark { font-family: var(--font-wordmark); font-size: 28px; line-height: 28px; font-weight: 600; letter-spacing: 0px; }
+@font-face { font-family: "Roboto"; src: url("../fonts/roboto-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Roboto"; src: url("../fonts/roboto-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "Roboto"; src: url("../fonts/roboto-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Atkinson Hyperlegible Next"; src: url("../fonts/atkinson-hyperlegible-next-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Atkinson Hyperlegible Next"; src: url("../fonts/atkinson-hyperlegible-next-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Barlow Condensed"; src: url("../fonts/barlow-condensed-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }

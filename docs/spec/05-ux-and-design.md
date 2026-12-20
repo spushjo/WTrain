@@ -6,11 +6,15 @@ Read this when you build or change any screen, component, block stylesheet, toke
 
 ## Design direction
 
-WTrain is a tool used standing up, between sets, often with sweaty hands, in a basement gym with bad signal. The design follows from that. Targets are large (at least 48 by 48 CSS pixels for anything used during a workout, 44 elsewhere). The number that matters on each screen is the biggest thing on it. Contrast is high in both themes. There is one accent colour, a burnt orange, and it marks the single primary action and the data series; everything else is ink on neutral surfaces. Status colours (positive green, caution amber, negative red) appear only with an icon or a word, never alone.
+WTrain is a tool used standing up, between sets, often with sweaty hands, in a basement gym with bad signal. Visual direction v2 (ADR-0023) takes the measured design language of a large reading-first site (the dtf-research capture that ADR-0023 cites) and applies it to that use: one dense reading column, white islands on a grey canvas, pill-shaped controls, near-monochrome colour with one accent, and almost no motion. Where the research falls short of what a training log needs, WTrain does better and the deviation is recorded in ADR-0023. The research supplies measurements and patterns only; its name, logo, icon geometry, illustrations, emoji and content stay out.
 
-Type uses two families, both self-hosted under the SIL Open Font License from `@fontsource`. Barlow Condensed SemiBold is the display face, used only for page titles, panel titles and the brand. Atkinson Hyperlegible Next is the body face for everything else, including every number, because its digits are unambiguous at a glance (the slashed zero and open 1 matter when reading "10" from arm's length). Numbers use tabular figures wherever they line up in columns.
+Targets are large: at least 48 by 48 CSS pixels for anything used during a workout and 44 elsewhere. The number that matters on each screen is the one hero number, set in `num-hero`, and nothing else on that screen is larger. Text reaches 4.5:1 and control borders and focus indicators 3:1 in both themes and all three accent presets. There is one accent colour per preset; it marks every interactive thing (links, the primary button, the active nav icon, selected borders, the data series and the focus ring) and nothing else. Status colours (positive, caution, negative) always come with an icon or a word, never alone. Selection is a wash, a 2 px accent ring and a check, never colour alone.
 
-The look is flat and plain: panels are one level deep with a hairline border and no shadow; shadows exist only for overlays (dialogs, menus). The following patterns are excluded and REVIEW.md treats them as blocking: purple or multi-stop gradients, a cream or beige page background, Inter or Roboto as the only font, pill shapes on everything (the radius scale tops out at 10 px and `rounded-full` is rejected by `check-styles.mjs`), numbered section labels such as "01 / 02", monospace used for decoration, and cards nested inside cards. A coloured stripe down one side of a card is also out; the hero panel is marked by its content and its primary button, not by a border.
+Type uses three families, all self-hosted under the SIL Open Font License from `@fontsource`. Roboto (400, 500 and 700) sets all text; hierarchy comes from weight and colour rather than size, and the largest text style is the 22 px dialog title. Atkinson Hyperlegible Next 700 with tabular figures sets every number read at arm's length (`--font-numeric`), because Roboto's zero is unslashed and "10" must read at a glance. Barlow Condensed 600 is kept for the WTrain wordmark and the app icon only.
+
+Islands carry content: `wt-surface` panels with a 24 px radius (a superellipse where `corner-shape` is supported) separated by 8 px of `wt-bg` canvas, never by shadows or borders. Under 640 px they run edge to edge without a radius. Every control is a pill whose radius equals its height. Only floating things have a shadow: the tab bar, the action pill, the rest timer, popovers, toasts and dialogs. The bars are frosted glass (`wt-glass` with `blur-glass`).
+
+The following patterns are excluded and REVIEW.md treats them as blocking: purple or multi-stop gradient accents; a cream, beige or off-white page background (`wt-bg` is a neutral grey); Inter, or a system font standing in for Roboto; shadows on cards or panels; numbered section labels such as "01 / 02"; monospace or italic text used as an accent; a card inside a card; a coloured stripe down one side of a card; and dense dashboard grids (every screen is one reading column, with an optional rail from 1240 px). The pill shape, excluded by ADR-0018, is now the control shape; `rounded-full` is no longer rejected, while arbitrary radii still are.
 
 ## Information architecture
 
@@ -90,7 +94,7 @@ Four states apply to every data screen and are not repeated below. Loading: the 
 
 ### Login
 
-A single centred panel (max width 24 rem) with the WTrain wordmark, username and password fields, and a "Log in" primary button. No navigation. The password field has a "Show" toggle button. States: idle; submitting (button busy, fields disabled); invalid credentials (an inline `form-message--error` above the fields, focus moves to it); throttled (429, the message names the wait in whole seconds from `Retry-After`).
+A single centred card (at most 390 px, `layout-field-max`) with the WTrain wordmark, username and password fields, and a "Log in" primary button. No navigation. The password field has a "Show" toggle button. States: idle; submitting (button busy, fields disabled); invalid credentials (an inline `form-message--error` above the fields, focus moves to it); throttled (429, the message names the wait in whole seconds from `Retry-After`).
 
 | Element | Copy | Key |
 | --- | --- | --- |
@@ -174,7 +178,7 @@ First run. When `first_run.has_workouts` is false the hero and the analytics pan
 
 ### Log session
 
-Mockups: `docs/mockups/log-session.html` and `docs/mockups/log-session-offline.html`. This is the focused layout: the main column is at most 36 rem wide on every screen size, and the primary action is pinned to the bottom of the viewport on phones (`action-bar`) and sits in the flow on desktop.
+Mockups: `docs/mockups/log-session.html` and `docs/mockups/log-session-offline.html`. This is the focused layout: the main column is the 640 px reading column on every screen size, and the primary action floats at the bottom of the viewport in a glass pill under 925 px (`action-bar`) and sits in the flow from 925 px.
 
 The page header has the eyebrow "Workout · target {total} reps", the exercise name as title and a "Finish" ghost button. When the workout has more than one exercise, a `segmented` "Exercise" row under the header lists them in position order and switches between them; the latest added is selected, and the choice is the query string's `exercise` (the workout exercise's id), so a reload keeps it. Switching shows that exercise's logged sets and continues at its next set; a correction left open stays behind (F-020, I20-2).
 
@@ -240,7 +244,7 @@ Layout, top to bottom: the page header (eyebrow "Workout", the long date as titl
 
 A reverse-chronological list of workouts (`GET /api/v1/workouts`, 30 per page, "Load more" button, no infinite scroll), grouped by month with the month as a sticky subheading. Each row: the date, the exercise names, and each exercise's total. A filter row above the list has an exercise select and a date range; filters are reflected in the query string. Empty: "No workouts yet. Workouts you log appear here." with a link to Today.
 
-Layout, top to bottom: the page header; the filter row, a `search` landmark named "Filter workouts" with "Exercise" (a native select: "All exercises", then every exercise by name, archived ones included because they have history), "From" and "To" (native date inputs; the two share a row under `md`, the three share one from `md`); then the `workout-list`, one section per month named by its `h2`, "December 2026", which sticks to the top of the viewport while its rows scroll. Each row's date is its local date written long ("Friday, December 11") as a link to the Workout screen, above one line per exercise in position order, "{name} · {value} reps" (`m:ss` for a timed exercise), or the name alone when the exercise has no work set. The query string uses the API's names, `exercise_id`, `from` and `to`, and leaves out an empty filter. "Load more" shows while `next_cursor` is set; the next page joins its month under the same heading, and focus moves to the first workout it brought, since the button is gone or busy. A failed next page shows the error state in its place, whose "Try again" asks for the same page. With a filter set and nothing found, "No workouts match these filters." shows instead of the empty state, without the link (I46-2). Totals read their measure from the exercise list (I46-4).
+Layout, top to bottom: the page header; the filter row, a `search` landmark named "Filter workouts" with "Exercise" (a native select: "All exercises", then every exercise by name, archived ones included because they have history), "From" and "To" (native date inputs; the exercise select takes a row of its own and the two dates share the next, at every width); then the `workout-list`, one section per month named by its `h2`, "December 2026", which sticks to the top of the viewport while its rows scroll. Each row's date is its local date written long ("Friday, December 11") as a link to the Workout screen, above one line per exercise in position order, "{name} · {value} reps" (`m:ss` for a timed exercise), or the name alone when the exercise has no work set. The query string uses the API's names, `exercise_id`, `from` and `to`, and leaves out an empty filter. "Load more" shows while `next_cursor` is set; the next page joins its month under the same heading, and focus moves to the first workout it brought, since the button is gone or busy. A failed next page shows the error state in its place, whose "Try again" asks for the same page. With a filter set and nothing found, "No workouts match these filters." shows instead of the empty state, without the link (I46-2). Totals read their measure from the exercise list (I46-4).
 
 | Element | Copy | Key |
 | --- | --- | --- |
@@ -266,9 +270,9 @@ The catalogue: a list sorted by name with, for each exercise, its name as a link
 
 Mockup: `docs/mockups/exercise-progress.html`. Data: `GET /api/v1/analytics/exercises/{id}`, as of the device's clock like the dashboard (I32-2). Opened from an exercise's name in the Exercises list and from the insight cards.
 
-The header shows the breadcrumb eyebrow "Exercises", the name, a meta line ("Both sides · counted in reps · {n} sessions since {first date}"; unilateral reads "Per side", timed "counted in time"; without sessions the count is left out, I43-3) and "Edit" (named "Edit {name}"). Under it, `stat-grid` with four stats: Best session (`prs.current`: value and date), Last session (value and "+{d} vs previous" in positive colour, "−{d} vs previous" in negative colour when below, "Same as previous" when equal; nothing with one session), Days since (number and last date), Typical change (`trend.slope_per_week` with sign and one decimal, unit "a week", and the reliability word; when `trend.shown` is false the stat reads "Not enough data" with the detail "Needs 6 sessions over 3 weeks", 03-analytics.md's `MinSessionsTrend` and `MinSpanDaysTrend`). Signs are `+` or the minus sign U+2212, as 03-analytics.md writes them (`formatSigned` in `format.ts`); a timed value is `m:ss` and has no unit word.
+The header shows the breadcrumb eyebrow "Exercises", the name, a meta line ("Both sides · counted in reps · {n} sessions since {first date}"; unilateral reads "Per side", timed "counted in time"; without sessions the count is left out, I43-3), then an action pill with "Show as table" ("Show as chart" in the table view) and "Edit" (named "Edit {name}"), which floats above the tab bar under 925 px (`action-bar--above-tabbar`) and sits under the header from 925 px. With no sessions there is no pill and "Edit" stays in the header. Under it, `stat-grid` with four stats: Best session (`prs.current`: value and date), Last session (value and "+{d} vs previous" in positive colour, "−{d} vs previous" in negative colour when below, "Same as previous" when equal; nothing with one session), Days since (number and last date), Typical change (`trend.slope_per_week` with sign and one decimal, unit "a week", and the reliability word; when `trend.shown` is false the stat reads "Not enough data" with the detail "Needs 6 sessions over 3 weeks", 03-analytics.md's `MinSessionsTrend` and `MinSpanDaysTrend`). Signs are `+` or the minus sign U+2212, as 03-analytics.md writes them (`formatSigned` in `format.ts`); a timed value is `m:ss` and has no unit word.
 
-The "Session totals" panel holds the chart and the trend note. The chart is a single-series line of `series` values by local date: a 2 px accent line, 8 px dots ringed in the surface colour, hollow larger dots for PRs (`is_pr`), a shaded band with its own `<title>` ("Break of 17 days, Nov 13 to Nov 30") for each long gap (≥ 14 days) of `gaps.events`, a hairline horizontal grid, month ticks on the x axis, and only the last point labelled with its value. The grid steps by 5; a range needing more than six steps takes the first of 10, 15, 30, 60, 120, 300 or 600 that fits, so timed exercises read in quarter minutes (I43-5). A one-line legend above explains the three marks; there is no legend box. Each dot has a `<title>` ("{date}: {value} reps (new best)"), which the browser shows on hover; while fewer than 60 points, each dot is focusable and focus draws the same text as a tooltip (`chart__tooltip`), since focus has no native one (I43-6). The SVG has a `<title>` summarising the range ("{name} session totals from {first date} to {last date}: {first} to {last} reps over {n} sessions"). Phone and desktop use two SVG viewBoxes (340 by 220 and 520 by 260) in `chart__plot--narrow` and `chart__plot--wide`, switched by CSS at the `md` breakpoint, so that axis text renders at its token size. Sessions without a value (03-analytics.md, M-01) are left out and the chart says how many under it. "Show as table" hides the chart, moves focus to the Sessions table and becomes "Show as chart". The trend note below reads the generated copy of 03-analytics.md, "Trend", as one sentence in which the reliability word is drawn as its badge, then the badge's explanation; a constant series reads "No change over {n} sessions." and a trend not shown yet "Trend appears after 6 sessions over 3 weeks (you have {n})." (I43-4).
+The "Session totals" panel holds the chart and the trend note. The chart is a single-series line of `series` values by local date: a 2 px accent line, 8 px dots ringed in the surface colour, hollow larger dots for PRs (`is_pr`), a shaded band with its own `<title>` ("Break of 17 days, Nov 13 to Nov 30") for each long gap (≥ 14 days) of `gaps.events`, a hairline horizontal grid, month ticks on the x axis, and only the last point labelled with its value. The grid steps by 5; a range needing more than six steps takes the first of 10, 15, 30, 60, 120, 300 or 600 that fits, so timed exercises read in quarter minutes (I43-5). A one-line legend above explains the three marks; there is no legend box. Each dot has a `<title>` ("{date}: {value} reps (new best)"), which the browser shows on hover; while fewer than 60 points, each dot is focusable and focus draws the same text as a tooltip (`chart__tooltip`), since focus has no native one (I43-6). The SVG has a `<title>` summarising the range ("{name} session totals from {first date} to {last date}: {first} to {last} reps over {n} sessions"). Phone and desktop use two SVG viewBoxes (340 by 220 and 520 by 260) in `chart__plot--narrow` and `chart__plot--wide`, switched by the shell's container query at `bp-sm` (640 px), so that axis text renders at its token size. Sessions without a value (03-analytics.md, M-01) are left out and the chart says how many under it. "Show as table", in the action pill, hides the chart, moves focus to the Sessions table and becomes "Show as chart". The trend note below reads the generated copy of 03-analytics.md, "Trend", as one sentence in which the reliability word is drawn as its badge, then the badge's explanation; a constant series reads "No change over {n} sessions." and a trend not shown yet "Trend appears after 6 sessions over 3 weeks (you have {n})." (I43-4).
 
 "Sessions" is a `data-table` of every session with a value, newest last: Date, Sets (`work_sets`), Total reps, Change (signed, empty on the first row), Note ("First session", "New best", "After {n}-day break", joined with " · "); a row after a long gap has the sunken background. The table is labelled "Sessions" and takes focus from "Show as table". The narrow column holds "Next time" (the target labelled "Target", the reason line and the per-set targets, `NextTarget` from `entities/analytics`) and "Breaks" (the gap-effect lines of 03-analytics.md, "Gap effect": this exercise's long gaps, then the pooled aggregate or the count of long breaks so far).
 
@@ -300,11 +304,11 @@ Fields: Name (required, unique, 1–80 characters after trimming, 01-domain-mode
 
 ### Settings, Security, Data
 
-Settings has the profile (time zone, units, theme `segmented` System · Light · Dark, language select with the one shipped locale) and "Change password". Time zone and units, like the theme, are saved as soon as they are chosen, and "Saved." (`settings.saved`) confirms it; a refused save shows the envelope's message and puts the stored value back. A changed password shows "Password changed. Your other devices have been logged out." (`settings.password_changed`). Titles: "Settings", "Profile", "Change password" (`settings.title`, `settings.profile_title`, `settings.change_password`, also the button). Theme changes apply immediately by setting `data-theme` on `<html>` and are saved with `PATCH /api/v1/profile`; `system` follows `prefers-color-scheme`. Security lists sessions ("This device" first, then user agent, last seen; "Log out" each) and API tokens (name, scopes, prefix `wtr_xxxx…`, last used; "Revoke"); creating a token shows the plaintext once in a read-only field with "Copy" and the warning "Copy it now. You won't see it again." Revoking needs no confirmation; a revoked or expired token stays listed with its status and no "Revoke". "Log out" on this device ends it through `POST /api/v1/auth/logout` and opens `login` (R5-8). The form has a name and scopes (`checkbox-group`) and no expiry; `wtrain token create --expires` sets one. Settings links to Security and to Data from its header, one link above the other; the navigation marks Settings on all three (I11-9). Data has "Download all sets (CSV)", "Download everything (JSON)" and, in its own "Backup" panel, "Download a backup (SQLite)", with one-line explanations of each, each a link styled as a button (`AppButton` with `href`) to its endpoint with `download`, the explanation as its description (F-026 the two exports, F-050 the backup).
+Settings has the profile (time zone, units, language select with the one shipped locale), the `appearance` block (Theme as radios System · Light · Dark, and Accent as three preview tiles Classic · Contrast · Ember, ADR-0023) and "Change password". Time zone and units, like the theme, are saved as soon as they are chosen, and "Saved." (`settings.saved`) confirms it; a refused save shows the envelope's message and puts the stored value back. A changed password shows "Password changed. Your other devices have been logged out." (`settings.password_changed`). Titles: "Settings", "Profile", "Change password" (`settings.title`, `settings.profile_title`, `settings.change_password`, also the button). Theme and accent changes apply immediately by setting `data-theme` and `data-accent` on `<html>` and are saved with `PATCH /api/v1/profile` (`theme`, `accent`); `system` follows `prefers-color-scheme`. Security lists sessions ("This device" first, then user agent, last seen; "Log out" each) and API tokens (name, scopes, prefix `wtr_xxxx…`, last used; "Revoke"); creating a token shows the plaintext once in a read-only field with "Copy" and the warning "Copy it now. You won't see it again." Revoking needs no confirmation; a revoked or expired token stays listed with its status and no "Revoke". "Log out" on this device ends it through `POST /api/v1/auth/logout` and opens `login` (R5-8). The form has a name and scopes (`checkbox-group`) and no expiry; `wtrain token create --expires` sets one. Settings links to Security and to Data from its header, one link above the other; the navigation marks Settings on all three (I11-9). Data has "Download all sets (CSV)", "Download everything (JSON)" and, in its own "Backup" panel, "Download a backup (SQLite)", with one-line explanations of each, each a link styled as a button (`AppButton` with `href`) to its endpoint with `download`, the explanation as its description (F-026 the two exports, F-050 the backup).
 
 | Element | Copy | Key |
 | --- | --- | --- |
-| Settings profile | Theme · System · Light · Dark · Language · English (US) | `theme.legend`, `theme.system`, `theme.light`, `theme.dark`, `settings.language`, `settings.language_en_us` |
+| Settings profile | Theme · System · Light · Dark · Accent · Classic · Contrast · Ember · Language · English (US) | `theme.legend`, `theme.system`, `theme.light`, `theme.dark`, `theme.accent_legend` (new), `theme.accent_classic` (new), `theme.accent_contrast` (new), `theme.accent_ember` (new), `settings.language`, `settings.language_en_us` |
 | Title, panels | Security · Sessions · API tokens | `security.title`, `security.sessions_title`, `security.tokens_title` |
 | Settings links | Sessions and API tokens · Download your data | `settings.security_link`, `settings.data_link` |
 | Data | Data · Exports · Download all sets (CSV) · One line per set with its date, exercise, reps, time and load, for any spreadsheet. · Download everything (JSON) · Your profile, exercises, workouts and sets as stored, for scripts and other apps. | `data.title`, `data.exports_title`, `data.sets_csv`, `data.sets_csv_hint`, `data.full_json`, `data.full_json_hint` |
@@ -322,136 +326,279 @@ Title "Page not found", text "There's nothing at this address.", link "Go to Tod
 
 ## Design tokens
 
-`frontend/src/shared/ui/tokens.css` is the only file that may contain raw colour values (ADR-0020). It starts as a verbatim copy of `docs/mockups/src/styles/tokens.css`. The tables below mirror it; `make spec-check` fails if a value here differs from the file.
+`frontend/src/shared/ui/tokens.css` is the only file that may contain raw colour values (ADR-0020). It is generated from the WTrain v2 design system's `tokens.json`; the tables below mirror it, and `make spec-check` fails if a value here differs from the file. The design system also exports every token in W3C Design Tokens format (`docs/design/wtrain-v2.tokens.json`), with all six theme and preset combinations as modes.
 
 ### Colour
 
-Each colour token is defined as a raw variable `--wt-<name>` per theme and exposed to Tailwind as `--color-<name>` in `@theme inline`, which makes utilities such as `bg-surface` and `text-muted` available to `@apply`. Contrast ratios were computed for every text token against `surface` and `bg` in both themes and are at least 4.5:1, except that `accent` text on `sunken` in the light theme is 4.30:1 and is therefore not used; `control` meets 3:1 against `surface` and `bg` in both themes (WCAG 1.4.11, input borders), and `focus` meets it with margin (5.5:1 light, 8.2:1 dark). `line` is decorative only (hairlines between rows that are also separated by spacing) and is never the sole boundary of a control.
+Each colour token is a raw variable `--wt-<name>`, defined for the light theme on `:root` and `[data-theme="light"]` and for the dark theme on `[data-theme="dark"]`, and exposed to Tailwind as `--color-<name>` in `@theme inline` (so `bg-surface`, `text-muted` and `ring-accent` work with `@apply`). The values below are the Classic preset, which is the default. Every text token reaches 4.5:1 against every surface it is drawn on, and `wt-control`, `wt-focus` and icons reach 3:1, in both themes and all three presets: 288 drawn pairs, checked by the contrast test (F-005). The tightest pair is `wt-negative` on `wt-bg` in light, at 4.50:1. `wt-line` is decorative only and is never the sole boundary of a control.
 
 | Token | Light | Dark | Use |
 | --- | --- | --- | --- |
-| `--wt-bg` | `#f2f3f5` | `#0d0f11` | Page background |
-| `--wt-surface` | `#fff` | `#16191c` | Panels, nav, action bar |
-| `--wt-sunken` | `#e8eaed` | `#1e2226` | Inactive segments, target cells, gap rows and bands |
-| `--wt-ink` | `#14171a` | `#eceef0` | Body text and numbers |
-| `--wt-muted` | `#555d66` | `#a1a9b2` | Secondary text, labels, axis text |
-| `--wt-line` | `#d5d9de` | `#2e343a` | Hairlines, panel borders, chart grid |
-| `--wt-control` | `#7b848d` | `#6b747d` | Borders of inputs and secondary buttons |
-| `--wt-accent` | `#c2410c` | `#f06a2e` | Primary button fill, data series, links, active nav icon |
-| `--wt-accent-strong` | `#9a3412` | `#ff9a68` | Primary hover, "Now" status, accent text on wash |
-| `--wt-accent-ink` | `#fff` | `#1a0b03` | Text on accent fills |
-| `--wt-accent-wash` | `#fbe9e1` | `#3a1d10` | Current set highlight, "next" badge |
-| `--wt-positive` | `#16794a` | `#3db27b` | Saved check, positive change |
-| `--wt-caution` | `#94580a` | `#e5a93d` | Waiting to sync, tentative badge, offline banner |
-| `--wt-negative` | `#b42318` | `#ff6b61` | Errors, negative change |
-| `--wt-focus` | `#1f5fbf` | `#7fb2ff` | Focus ring |
-| `--wt-overlay` | `rgb(20 23 26 / 48%)` | `rgb(0 0 0 / 64%)` | Dialog backdrop |
-| `--wt-shadow-color` | `rgb(20 23 26 / 16%)` | `rgb(0 0 0 / 50%)` | Overlay shadows only |
+| `--wt-bg` | `#f2f2f2` | `#161617` | Page canvas behind every island; cards are separated by it, never by shadows |
+| `--wt-surface` | `#ffffff` | `#232324` | Islands: cards, panels, rail widgets, nav item hover and active pill, secondary buttons |
+| `--wt-sunken` | `#f2f2f2` | `#333333` | Chip, minimal button and segmented-track fill on `wt-surface`; gap rows |
+| `--wt-sunken-hover` | `#e5e5e5` | `#2c2c2d` | Hover on chips, minimal buttons and list rows |
+| `--wt-sunken-pressed` | `#dbdbdb` | `#2c2c2d` | Pressed chips, minimal buttons and rows |
+| `--wt-field` | `#f5f5f5` | `#2c2c2d` | Text input and select fill, always with a `wt-control` border |
+| `--wt-field-focus` | `#ffffff` | `#1c1c1c` | Text input and select fill while focused |
+| `--wt-popover` | `#ffffff` | `#1f1f1f` | Popovers, dropdowns, toasts and the chart tooltip |
+| `--wt-raised` | `#ffffff` | `#2c2c2d` | Secondary button fill (raised by `shadow-raised`) |
+| `--wt-header` | `#d9f0ff` | `#26282b` | The tinted app header behind the wordmark; set per accent preset |
+| `--wt-tabbar-icon` | `#000000` | `#ffffff` | Inactive icons on the glass tab bar |
+| `--wt-ink` | `#000000` | `#c9cccf` | Primary text and numbers on `wt-bg`, `wt-surface`, `wt-sunken`, `wt-header` and every wash (≥7:1 everywhere) |
+| `--wt-muted` | `#595959` | `#969c9d` | Secondary text: meta lines, labels, inactive tabs, axis text. ≥4.5:1 on `wt-bg`, `wt-surface`, `wt-sunken`, `wt-header` |
+| `--wt-line` | `#e5e5e5` | `#353436` | Hairlines between rows, chart grid, skeleton bars. Decorative only |
+| `--wt-control` | `#808080` | `#808080` | 1 px border of inputs, selects, checkboxes and the stepper: ≥3:1 on `wt-surface` and `wt-field` in both modes. dtf draws no field border (1.09:1); this is a recorded deviation |
+| `--wt-accent` | `#0b5dd7` | `#418af4` | Links, primary buttons, active nav icon, selected borders, data series. Text on `wt-surface` and `wt-bg` only |
+| `--wt-accent-strong` | `#2664bf` | `#598fde` | Primary button and link hover |
+| `--wt-accent-pressed` | `#2a6dd1` | `#4d8ce9` | Primary button pressed. Classic dark deviates from dtf's #3367B5, which fails with the dark label |
+| `--wt-accent-ink` | `#ffffff` | `#161617` | Label on `wt-accent`, `wt-accent-strong` and `wt-accent-pressed` fills (≥5:1). Near-black in dark presets because white on dtf's dark blue is 3.41:1 |
+| `--wt-accent-wash` | `#e5f0ff` | `#39393a` | Selected chip and segment, current set, "next" chip ground |
+| `--wt-accent-wash-ink` | `#0b5dd7` | `#c9cccf` | Text on `wt-accent-wash` (≥4.5:1) |
+| `--wt-focus` | `var(--wt-accent)` | `var(--wt-accent)` | Focus ring: 2 px solid, 2 px offset, on every control. Equals `wt-accent` in every preset; ≥3:1 on page, surface and header |
+| `--wt-focus-halo` | `#e6effd` | `rgba(255, 255, 255, .06)` | The soft 3 px halo around a focused field and a hovered radio. Ember light uses its own wash, derived |
+| `--wt-positive` | `#237f2c` | `#38b044` | Saved, positive change, established. Always with an icon or word. Darkened from dtf's #30B03D (2.84:1) |
+| `--wt-positive-wash` | `#e5f7e7` | `#263629` | Ground of positive chips and messages; text on it is `wt-ink` |
+| `--wt-caution` | `#986400` | `#ffa800` | Waiting to sync, tentative, offline. Darkened from dtf's #FFA800 in light (1.93:1) |
+| `--wt-caution-wash` | `#fff8e0` | `#303031` | Ground of the offline, syncing and signed-out banners; text and links on it are `wt-ink`. Dark is rgba(255, 255, 255, .06) over `wt-surface` |
+| `--wt-negative` | `#dd101e` | `#e26f77` | Errors, invalid fields, negative change, failed sets. Darkened (light) and lightened (dark) from dtf to reach 4.5:1 |
+| `--wt-negative-strong` | `#b20d18` | `#eb8d93` | Danger button hover and pressed fill, as the accent steps to `wt-accent-strong` (7.1:1 light, 7.6:1 dark with `wt-negative-ink`) |
+| `--wt-negative-wash` | `#ffe7e9` | `#463536` | Ground of error messages and the failed banner; text on it is `wt-ink` |
+| `--wt-negative-ink` | `#ffffff` | `#161617` | Label on a `wt-negative` fill (the danger button) |
+| `--wt-overlay` | `rgba(0, 0, 0, .5)` | `rgba(0, 0, 0, .5)` | Dialog underlay, with `blur-overlay` |
+| `--wt-glass` | `rgba(255, 255, 255, .5)` | `rgba(59, 59, 59, .26)` | Floating tab bar and action pill, with `blur-glass` |
+| `--wt-glass-border` | `rgba(218, 218, 218, .31)` | `rgba(255, 255, 255, .01)` | Hairline around glass bars |
 
-### Type, space, shape
+### Accent presets
 
-| Token | Value | Use |
+`<html>` also carries `data-accent="classic|contrast|ember"`, stored in the profile beside the theme (`accent`, default `classic`) and kept in `localStorage['wtrain.accent']` so the inline script in `index.html` sets it before first paint. A preset changes only the accent-dependent tokens. Contrast keeps Classic's blue with a neutral header; Ember brings back WTrain's orange, with a header tint and focus halo derived at the same lightness as Classic's. In the dark theme the label on an accent fill is near-black (`wt-accent-ink`), because white on the dark blue is 3.4:1.
+
+| Token | Preset | Light | Dark |
+| --- | --- | --- | --- |
+| `--wt-header` | Contrast | `#f5f5f5` | `#121212` |
+| `--wt-header` | Ember | `#ffe4d9` | `#2b2726` |
+| `--wt-accent` | Ember | `#c2410c` | `#f06a2e` |
+| `--wt-accent-strong` | Ember | `#9a3412` | `#ff9a68` |
+| `--wt-accent-pressed` | Ember | `#ae3a0f` | `#f8824b` |
+| `--wt-accent-ink` | Ember | `#ffffff` | `#1a0b03` |
+| `--wt-accent-wash` | Ember | `#fbe9e1` | `#3a1d10` |
+| `--wt-accent-wash-ink` | Ember | `#9a3412` | `#c9cccf` |
+| `--wt-focus-halo` | Ember | `#fbe9e1` | `rgba(255, 255, 255, .06)` |
+
+### Elevation
+
+| Token | Light | Dark | Use |
+| --- | --- | --- | --- |
+| `--wt-shadow-raised` | `0 0 2px rgba(0, 0, 0, .04), 0 1px 2px rgba(0, 0, 0, .1), inset 0 -1px 0 rgba(0, 0, 0, .06)` | `inset 0 0 0 1px rgba(255, 255, 255, .02), 0 1px 3px rgba(0, 0, 0, .14)` | Secondary buttons and the selected segment |
+| `--wt-shadow-raised-hover` | `0 2px 4px rgba(0, 0, 0, .09), inset 0 -1px 0 rgba(0, 0, 0, .06)` | `inset 0 0 0 1px rgba(255, 255, 255, .05), 0 1px 4px rgba(0, 0, 0, .22)` | Secondary button hover |
+| `--wt-shadow-raised-pressed` | `0 0 2px rgba(0, 0, 0, .05), inset 0 -1px 0 rgba(0, 0, 0, .06)` | `inset 0 0 0 1px rgba(255, 255, 255, .1), 0 1px 4px rgba(0, 0, 0, .29)` | Secondary button pressed |
+| `--wt-shadow-floating` | `0 4px 20px rgba(0, 0, 0, .08), 0 0 1px rgba(0, 0, 0, .16)` | `0 4px 20px rgba(103, 103, 103, .32), 0 0 0 1px #363636` | Popovers, toasts, glass bars. Never on cards |
+
+Islands have no shadow. `shadow-raised` lifts secondary buttons and the selected segment by a pixel or two; `shadow-floating` is for the floating bars, popovers, toasts and dialogs only.
+
+### Type
+
+`--font-body` is Roboto, `--font-numeric` is Atkinson Hyperlegible Next, `--font-wordmark` is Barlow Condensed. Each style is one Tailwind `--text-*` token carrying size, line height and weight (`@apply text-label`), and no style uses letter-spacing. Numeric styles add `tabular-nums` wherever numbers line up. Text sizes do not change between breakpoints.
+
+| Style | Family | Size / line | Weight | Use |
+| --- | --- | --- | --- | --- |
+| `dialog-title` | body | 22px / 30px | 500 | Dialog and login card titles. typography.dialog-title |
+| `title` | body | 20px / 26px | 500 | Page titles (h1), card and article titles. typography.title; dtf's article title is no larger than its card title |
+| `heading` | body | 18px / 24px | 500 | Section headings inside a page (h2) and island headings. typography.heading |
+| `body` | body | 17px / 26px | 400 | Body copy, nav labels, headline items. typography.body |
+| `body-strong` | body | 17px / 26px | 500 | Emphasis in body copy, show-more links. typography.body-strong |
+| `label` | body | 15px / 22px | 500 | Names, field labels, legends, widget titles. typography.label |
+| `body-small` | body | 15px / 22px | 400 | Secondary body, tabs, table cells, hints. typography.body-small |
+| `caption` | body | 16px / 24px | 400 | Radio captions in Settings. typography from components/settings-radio.md |
+| `meta` | body | 13px / 18px | 400 | Time, dates, counts, axis labels. typography.meta |
+| `meta-strong` | body | 13px / 18px | 500 | Chips, compact names. typography.meta-strong |
+| `button-l` | body | 17px / 17px | 500 | Labels of l and xl buttons. typography.button-l |
+| `button-m` | body | 15px / 15px | 500 | Labels of m buttons and chips. typography.button-m |
+| `button-s` | body | 13px / 13px | 500 | Labels of s buttons. typography.button-s |
+| `num-hero` | numeric | 56px / 60px | 700 | The one hero number per screen: Today's target, the stepper value. Off dtf's scale (its largest text is 22 px) by design: deviation recorded |
+| `num-stat` | numeric | 28px / 32px | 700 | Stat values and the rest timer. Off-scale, on the 4 px grid |
+| `num-body` | numeric | 17px / 26px | 700 | Numbers inside body text and set values |
+| `num-small` | numeric | 15px / 22px | 400 | Table cells and target-set pills |
+| `num-meta` | numeric | 13px / 18px | 400 | Axis values and counts |
+| `wordmark` | wordmark | 28px / 28px | 600 | The WTrain wordmark in the header and on the login card only |
+
+### Space, shape, size and motion
+
+Spacing is a set of named steps on a 4 px grid with 2, 6 and 10 px half-steps; there is no `--spacing` multiplier, so `p-8` is 8 px and `p-3` does not exist. Radii, sizes, layout widths, breakpoints, durations, easings, opacities, blurs, line widths and layers are tokens too. Tokens without a Tailwind namespace (size, layout, duration, opacity, blur, line width, layer) are used as `var(--…)` in the few declarations Tailwind has no utility for (ADR-0020, as amended by ADR-0023).
+
+| Group | Tokens | Use |
 | --- | --- | --- |
-| `--font-display` | Barlow Condensed (600), fallback Arial Narrow | Page, panel and brand titles only |
-| `--font-body` | Atkinson Hyperlegible Next (400, 700), fallback Segoe UI, system-ui | Everything else, including numbers |
-| `--text-xs` | 0.8125rem / 1.25rem | Axis labels, captions |
-| `--text-sm` | 0.875rem / 1.25rem | Labels, meta lines, table cells |
-| `--text-base` | 1rem / 1.5rem | Body |
-| `--text-lg` | 1.125rem / 1.625rem | Emphasised body, list names |
-| `--text-xl` | 1.375rem / 1.75rem | Panel titles |
-| `--text-2xl` | 1.75rem / 2rem | Stat values, days in since-list |
-| `--text-3xl` | 2.5rem / 2.75rem | Page titles, stepper value |
-| `--text-hero` | 3.5rem / 3.75rem | The one hero number per screen |
-| `--font-weight-regular` / `semibold` / `bold` | 400 / 600 / 700 | |
-| `--tracking-label` | 0.02em | Uppercase-free small labels |
-| `--radius-sm` / `md` / `lg` | 4px / 6px / 10px | Badges and bars / controls / panels |
-| `--spacing` | 0.25rem | The spacing unit; `p-4` is 1rem |
-| `--breakpoint-md` | 48rem | Wide chart variant, two-up stat grid becomes four-up |
-| `--breakpoint-lg` | 64rem | Side navigation, two-column layout |
-| `--ease-out` | cubic-bezier(0.2, 0, 0, 1) | All transitions (150 ms), disabled under `prefers-reduced-motion` |
-| `--shadow-raised` / `--shadow-overlay` | see tokens.css | Menus / dialogs only |
+| Space | `--space-2` 2px | Hairline offsets |
+| Space | `--space-4` 4px | Gap between list items and nav items |
+| Space | `--space-6` 6px | Half-step: chip icon gap |
+| Space | `--space-8` 8px | Gap between islands and between chips |
+| Space | `--space-10` 10px | Half-step: nav item inner padding, dot gaps |
+| Space | `--space-12` 12px | Under titles; icon to label |
+| Space | `--space-16` 16px | Phone side padding, rail widget padding and gap |
+| Space | `--space-20` 20px | Island padding |
+| Space | `--space-24` 24px | Large gaps; 1024 px column gutter |
+| Space | `--space-35` 35px | Extra right padding of article text blocks |
+| Radius | `--radius-xs` 2px | Chart bars |
+| Radius | `--radius-sm` 4px | Checkbox control |
+| Radius | `--radius-media` 10px | Media and the chart frame |
+| Radius | `--radius-md` 12px | Theme tile previews, rail skeleton bars |
+| Radius | `--radius-island` 24px | Islands: cards, panels, widgets, popovers, dialogs. Renders 28.656px with corner-shape superellipse |
+| Radius | `--radius-pill` 9999px | Every button, chip, field and bar: radius equals the control height |
+| Size | `--size-control-s` 28px | Small buttons and chips (visual); hit area extended to 44px |
+| Size | `--size-control-m` 34px | Medium buttons and chips |
+| Size | `--size-control-l` 42px | Default buttons; hit area extended to 44px |
+| Size | `--size-control-xl` 48px | Workout controls: Log-screen pills, RIR track segments, stepper buttons, set rows. Decision 3 |
+| Size | `--size-target-min` 44px | Minimum hit area outside a workout (WTrain requirement) |
+| Size | `--size-target-workout` 48px | Minimum hit area during a workout (WTrain requirement) |
+| Size | `--size-nav-item` 48px | Left nav items |
+| Size | `--size-tabbar` 50px | Phone glass tab bar, icon only (decision 4) |
+| Size | `--size-navbar` 56px | Tab strip and the sticky month header |
+| Size | `--size-header` 60px | App header |
+| Size | `--size-icon-sm` 16px | Icons in s buttons and compact counters |
+| Size | `--size-icon-md` 20px | Icons in rows, chips and counters |
+| Size | `--size-icon-lg` 24px | Nav and header icons |
+| Size | `--size-icon-tabbar` 28px | Tab bar icons; also the width of the active tab underline |
+| Size | `--size-chip-reaction` 30px | Target-set and workout-set pills |
+| Size | `--size-banner` 42px | Minimum height of the connection banner |
+| Size | `--size-row` 52px | Headline-list, checklist, summary and picker rows |
+| Size | `--size-dialog-header` 72px | Dialog header row |
+| Size | `--size-close` 32px | Dialog close button (hit area 48) |
+| Size | `--size-avatar` 40px | Author slot of a workout card |
+| Size | `--size-avatar-sm` 36px | Days-since slot in picker rows |
+| Size | `--size-radio` 18px | Radio control |
+| Size | `--size-checkbox` 20px | Checkbox control. Derived: dtf has no checkbox; the settings radio is 18 |
+| Size | `--size-tile-preview` 116px | Theme tile preview height |
+| Size | `--size-nav-list` 202px | Desktop nav item width |
+| Size | `--size-skeleton-block` 96px | Skeleton block placeholder. WTrain |
+| Size | `--size-textarea-min` 120px | Minimum height of a multiline input. WTrain |
+| Size | `--size-popover-max` 320px | Maximum height of a dropdown list before it scrolls. WTrain |
+| Layout | `--layout-frame` 1280px | Page frame: 220 + 50 + 640 + 50 + 320 |
+| Layout | `--layout-nav` 220px | Left nav column |
+| Layout | `--layout-main` 640px | The reading column; never grows |
+| Layout | `--layout-rail` 320px | Right rail column; widgets are 300px |
+| Layout | `--layout-gutter` 50px | Column gutters from 1240px |
+| Layout | `--layout-gutter-compact` 24px | Nav-to-main gutter at 925–1239px |
+| Layout | `--layout-modal` 520px | Dialog and login card width |
+| Layout | `--layout-field-max` 390px | Settings field max width |
+| Layout | `--layout-widget` 300px | Rail widget width |
+| Layout | `--layout-form` 300px | Login and setup form column |
+| Layout | `--layout-overlay-top` 60px | Top inset of the dialog layer and the login page |
+| Breakpoint | `--bp-sm` 640px | Islands get radius and side margins; dialogs scale in instead of sliding up. Replaces nothing (new) |
+| Breakpoint | `--bp-md` 925px | Left nav appears, tab bar hides, action bar joins the flow. Replaces breakpoint-md 48rem |
+| Breakpoint | `--bp-lg` 1240px | Right rail appears. Replaces breakpoint-lg 64rem |
+| Duration | `--duration-instant` 0ms | Hover and pressed colour, opacity and shadow changes |
+| Duration | `--duration-fast` 100ms | Field focus, radio, image fade |
+| Duration | `--duration-base` 150ms | Dialog window, popover close, reveal, tab colour |
+| Duration | `--duration-popover` 180ms | Popover and dropdown open, nav group collapse, scroll-to-top fade |
+| Duration | `--duration-overlay` 200ms | Underlay fade |
+| Duration | `--duration-playful` 300ms | Tab bar bounce on press |
+| Duration | `--duration-pulse` 1000ms | Skeleton pulse, one direction; one turn of the syncing icon |
+| Duration | `--duration-spin` 500ms | One turn of a button spinner, linear |
+| Easing | `--easing-standard` cubic-bezier(0.25, 0.1, 0.25, 1) | Dialogs, underlay, reveals (CSS ease) |
+| Easing | `--easing-emphasized-out` cubic-bezier(0.22, 1, 0.36, 1) | Popovers, dropdowns, nav collapse |
+| Easing | `--easing-overshoot` cubic-bezier(0.34, 1.56, 0.64, 1) | Tab bar icon pop |
+| Easing | `--easing-linear` linear | Colour and opacity fades, skeleton pulse |
+| Opacity | `--opacity-hover` 0.72 | Hover on links, text buttons and icon buttons |
+| Opacity | `--opacity-disabled` 0.5 | Disabled controls |
+| Opacity | `--opacity-pulse-low` 0.5 | Low end of the skeleton pulse |
+| Blur | `--blur-overlay` blur(15px) | Dialog underlay |
+| Blur | `--blur-glass` blur(17px) | Tab bar and action pill |
+| Blur | `--blur-control` blur(20px) | Translucent close button |
+| Line width | `--border-1` 1px | Hairlines, field and control borders |
+| Line width | `--border-2` 2px | Focus outline, selected rings, chart strokes. WTrain focus rule |
+| Line width | `--border-3` 3px | Active tab underline and the field focus halo |
+| Layer | `--z-feed` 1 | Feed |
+| Layer | `--z-tabbar` 2 | Tab bar and floating action pill |
+| Layer | `--z-scroll-top` 8 | Scroll-to-top strip |
+| Layer | `--z-header` 10 | Header |
+| Layer | `--z-overlay` 11 | Dialog overlay |
+| Layer | `--z-alerts` 12 | Toasts |
 
-Every namespace is reset with `initial` before the tokens are declared, so a utility that is not a token (`bg-red-500`, `shadow-xl`, `font-mono`, `rounded-full` excepted as noted) fails the build with "Cannot apply unknown utility class".
+Every namespace is reset with `initial` before the tokens are declared, so a utility that is not a token (`bg-red-500`, `shadow-xl`, `font-mono`, `p-3`, `rounded-3xl`) fails the build with "Cannot apply unknown utility class".
 
 ## Components and BEM blocks
 
-A Vue component holds its own markup, logic and styles (ADR-0020). Its root element's class is its BEM block. Its template uses only that block's classes, elements and modifiers. Its rules live in its own `<style scoped>` block, which begins with `@reference "@/shared/ui/tailwind.css";` and composes token utilities with `@apply`. It uses other blocks only through their components, and places a child component only by putting one of its own element classes, limited to placement, on the child's tag. Modifiers are toggled with object syntax in `:class` (`{ 'button--busy': busy }`), never by concatenating strings, so `check-styles.mjs` can see every class.
+A Vue component holds its own markup, logic and styles (ADR-0020). Its root element's class is its BEM block. Its template uses only that block's classes, elements and modifiers. Its rules live in its own `<style scoped>` block, which begins with `@reference "@/shared/ui/tailwind.css";` and composes token utilities with `@apply`. It uses other blocks only through their components, and places a child component only by putting one of its own element classes, limited to placement, on the child's tag. Modifiers are toggled with object syntax in `:class`, never by concatenating strings, so `check-styles.mjs` can see every class.
 
-The first table lists the blocks proven in the mockups. The feature that builds each component starts its style block from `docs/mockups/src/styles/blocks/<block>.css`, without the `@layer components` wrapper. The second table lists the blocks the app needs that the mockups do not show. The Slice column says where each component lives (06-architecture.md, "Frontend slices"); `shared/ui` components each have their own folder named after the block (`shared/ui/stepper/NumberStepper.vue`).
+Two kinds of rule are new in v2 (ADR-0023). Responsive rules are container queries on the shell, `@container shell (width < 640px)`, `(width < 925px)` and `(width < 1240px)`, so a component adapts to the width it is given, not the window; the shell declares `container: shell / inline-size`. And every animation or transition has a `@media (prefers-reduced-motion: reduce)` rule in the same style block that removes it.
 
-| Block | Elements and modifiers | Component | Slice | Feature | Used on |
-| --- | --- | --- | --- | --- | --- |
-| `app-shell` | `__skip`, `__main`, `__main--focused`, `__columns`, `__column--wide`, `__column--narrow` | `AppShell.vue` | `widgets/app-shell` | F-011 | Every signed-in route |
-| `nav-bar` | `__brand`, `__item`, `__item--active`, `__icon` | `NavBar.vue` | `widgets/app-shell` | F-011 | Bottom bar under `lg`, side bar from `lg` |
-| `page-header` | `__eyebrow`, `__title`, `__meta`, `__actions`, `--compact` | `PageHeader.vue` | `shared/ui` | F-005 | Every screen |
-| `panel` | `__header`, `__title`, `__meta`, `__link`, `__body`, `__footer`, `--hero`, `--flush` | `AppPanel.vue` | `shared/ui` | F-005 | Every grouped section |
-| `button` | `--primary`, `--secondary`, `--ghost`, `--large`, `--block`, `--busy` | `AppButton.vue` | `shared/ui` | F-005 | Everywhere |
-| `badge` | `--neutral`, `--pr`, `--tentative`, `--established` | `AppBadge.vue` | `shared/ui` | F-005 | "next", "New best", trend reliability |
-| `stat` | `__label`, `__value`, `__unit`, `__delta`, `__delta--positive`, `__delta--negative`, `--hero` | `StatValue.vue` | `shared/ui` | F-005 | Hero target, exercise stats |
-| `stat-grid` | none | `StatGrid.vue` | `shared/ui` | F-005 | Exercise progress header |
-| `target-sets` | `__set`, `__index`, `__reps` | `TargetSets.vue` | `entities/analytics` | F-042 | Hero, Next time |
-| `since-list` | `__item`, `__name`, `__last`, `__days`, `__days-unit` | `SinceList.vue` | `pages/today` | F-042 | Today |
-| `insight-list` | `__item`, `__item--pr`, `__item--trend-down`, `__icon`, `__text`, `__headline` (the card's link), `__detail` | `InsightList.vue` | `entities/analytics` | F-042 | Today, Breaks |
-| `week-bars` | `__svg`, `__grid`, `__axis`, `__bar`, `__bar--incomplete`, `__value`, `__note` | `WeekBars.vue` | `pages/today` | F-042 | Today |
-| `chart` | `__legend`, `__key`, `__swatch`, `__swatch--pr`, `__swatch--gap`, `__plot`, `__plot--narrow`, `__plot--wide`, `__svg`, `__grid`, `__axis`, `__gap`, `__line`, `__dot`, `__dot--pr`, `__label`, `__tooltip`, `__tooltip--start`, `__tooltip--end`, `__note` | `ProgressChart.vue` | `pages/exercise-progress` | F-043 | Exercise progress |
-| `trend-note` | `__text`, `__meta` | `TrendNote.vue` | `pages/exercise-progress` | F-043 | Exercise progress |
-| `data-table` | `__head`, `__head--numeric`, `__row`, `__row--gap`, `__cell`, `__cell--numeric`, `__cell--date` | `DataTable.vue` | `shared/ui` | F-005 | Sessions, chart table views |
-| `set-list` | `__item`, `__item--current`, `__item--pending`, `__item--upcoming`, `__item--failed` (F-031, status in `negative`), `__row` (a button for a logged set), `__index`, `__value`, `__unit`, `__detail`, `__status`, `__icon`, `__action` (F-031, the Retry `AppButton`) | `SetList.vue` | `pages/log` | F-017 | Log session |
-| `stepper` | `__label`, `__target`, `__control`, `__button`, `__value`, `__unit`, `--compact` | `NumberStepper.vue` | `shared/ui` | F-005 | Log session, workout edit, exercise form |
-| `segmented` | `__legend`, `__options`, `__option`, `__option--selected` | `SegmentedControl.vue` | `shared/ui` | F-005 | RIR, side, the Log screen's exercise, units, theme, exercise form |
-| `rest-timer` | `__label`, `__time`, `__actions`, `__button`, `--done` | `RestTimer.vue` | `pages/log` | F-018 | Log session |
-| `action-bar` | `__secondary` | `ActionBar.vue` | `shared/ui` | F-005 | Log session |
-| `connection-banner` | `__icon`, `__link`, `--offline`, `--syncing`, `--signed-out`, `--failed` | `ConnectionBanner.vue` | `widgets/app-shell` | F-031 | Every signed-in route |
-| `visually-hidden` | none | `VisuallyHidden.vue` | `shared/ui` | F-005 | Text for screen readers only |
+The design system "WTrain v2" draws every block below in every state (default, hover, pressed, focus-visible, selected, disabled, busy, loading, empty and error where they apply) in all six theme and preset combinations; it is the visual reference for each component's style block. "Changes" names what v2 adds, renames or removes against the old table.
 
-| Block | Purpose | Component | Slice | Feature |
-| --- | --- | --- | --- | --- |
-| `form-field` | Label, control slot, hint, error message; `--invalid` | `FormField.vue` | `shared/ui` | F-008 |
-| `text-input` | Text, password, search, `date` (F-046) and `datetime-local` inputs; `--invalid`; `--multiline`, a textarea (F-019) | `TextInput.vue` | `shared/ui` | F-008 |
-| `select-input` | Native select styled to tokens, and the searchable time-zone combobox (Reka UI `Combobox`): `__input`, `__content`, `__empty`, `__option` | `SelectInput.vue`, `TimeZoneSelect.vue` | `shared/ui`; `TimeZoneSelect` in `features/edit-profile` | F-009 `TimeZoneSelect`, F-011 `SelectInput` (language) |
-| `form-message` | Inline form-level message; `--error`, `--success` | `FormMessage.vue` | `shared/ui` | F-008 |
-| `login` | The login screen: `__panel` (the centred panel, at most 24 rem), `__brand` (wordmark), `__title`, `__form`, `__password` (input and "Show" toggle) | `LoginPage.vue` | `pages/login` | F-008 |
-| `skeleton` | Loading placeholder lines and blocks; `--line`, `--block` | `AppSkeleton.vue` | `shared/ui` | F-011 |
-| `error-state` | Panel-body error with retry: `__message` (the envelope's message, or `common.offline_uncached` without an answer, F-032) and a "Try again" `AppButton` | `ErrorState.vue` | `shared/ui` | F-011 |
-| `empty-state` | Panel-body empty message with actions: `__message`, `__actions` (the default slot) | `EmptyState.vue` | `shared/ui` | F-012 |
-| `dialog` | Modal dialog (Reka UI `Dialog`): `__overlay`, `__content`, `__title`, `__body`, `__actions` | `AppDialog.vue` | `shared/ui` | F-015, its first user (I12-1) |
-| `workout-sets` | One exercise's sets on the Workout screen: `__list`, `__item`, `__index`, `__value`, and in Edit compact steppers with `__add` | `WorkoutSets.vue` | `pages/workout` | F-019 |
-| `session-summary` | The Workout screen's comparison with last time (M-10): `__item`, `__name`, `__change`, `__badge` (places the "New best" or "First session" `AppBadge`) | `SessionSummary.vue` | `pages/workout` | F-045 |
-| `toast` | Short confirmation after an action, `role="status"`; `--error` | `AppToast.vue` | `shared/ui` | the first feature that shows one (I11-1) |
-| `checklist` | First-run checklist rows with status words: `__item`, `__task` (the row's link or button), `__status`, `__status--done` | `FirstRunChecklist.vue` | `pages/today` | F-042 |
-| `exercise-picker` | Dialog list of exercises sorted by days since; on the Log screen, those not in the workout (F-020) | `ExercisePicker.vue` | `features/pick-exercise` | F-015 |
-| `workout-list` | History rows grouped by month: `__month` (a month's section), `__heading` (its sticky `h2`), `__items`, `__item`, `__link` (the date), `__exercises`, `__exercise` | `WorkoutList.vue` | `pages/history` | F-046 |
-| `checkbox-group` | Native checkboxes in a `fieldset` with its legend and an error described on the group: `__legend`, `__options`, `__option`, `__input`, `__error`, `--invalid` | `CheckboxGroup.vue` | `shared/ui` | F-010 |
-| `token-list` | API tokens and sessions with revoke: `__item`, `__text`, `__title`, `__name`, `__detail`, `__action`, `__empty`; each row's action is described by its name | `TokenList.vue` | `pages/security` | F-010 |
+| Block | Elements and modifiers | Component | Slice | Feature | Used on | Changes |
+| --- | --- | --- | --- | --- | --- | --- |
+| `app-shell` | `__skip`, `__header`, `__header-inner`, `__wordmark`, `__columns`, `__nav`, `__main`, `__main--focused`, `__column--narrow` | `AppShell.vue` | `widgets/app-shell` | F-011 | Every signed-in route | New `__header`, `__header-inner`, `__nav`; `__wordmark` moved from `nav-bar__brand`; `__column--wide` removed (the reading column is `__main`). Declares the `shell` container. |
+| `nav-bar` | `__list`, `__item`, `__item--active`, `__icon`, `__label` | `NavBar.vue` | `widgets/app-shell` | F-011 | Bottom bar under `lg`, side bar from `lg` | New `__list`, `__label`; `__brand` moved to `app-shell__wordmark`. Under 925 px a floating glass tab bar, icon only, active item an accent icon with a 3 × 28 px underline. |
+| `page-header` | `__eyebrow`, `__title`, `__meta`, `__actions`, `--compact` | `PageHeader.vue` | `shared/ui` | F-005 | Every screen | Restyled only. |
+| `panel` | `__header`, `__title`, `__meta`, `__link`, `__body`, `__footer`, `--hero`, `--flush`, `--rail` | `AppPanel.vue` | `shared/ui` | F-005 | Every grouped section | New `--rail` (a 300 px rail widget). Panels are islands: 24 px radius, no border, no shadow. |
+| `button` | `--primary`, `--secondary`, `--ghost`, `--minimal`, `--danger`, `--large`, `--small`, `--icon`, `--block`, `--busy` | `AppButton.vue` | `shared/ui` | F-005 | Everywhere | New `--minimal`, `--danger`, `--small`, `--icon`. Every button is a pill; `--large` is 48 px. |
+| `badge` | `--neutral`, `--pr`, `--tentative`, `--established`, `--next` | `AppBadge.vue` | `shared/ui` | F-005 | "next", "New best", trend reliability | New `--next`. |
+| `stat` | `__label`, `__value`, `__unit`, `__delta`, `__delta--positive`, `__delta--negative`, `--hero` | `StatValue.vue` | `shared/ui` | F-005 | Hero target, exercise stats | Values in `--font-numeric`; `--hero` is `num-hero`. Deltas carry a trend arrow. |
+| `stat-grid` | none | `StatGrid.vue` | `shared/ui` | F-005 | Exercise progress header | Two-up in the reading column at every width (no four-up). |
+| `target-sets` | `__label`, `__list`, `__set`, `__index`, `__reps` | `TargetSets.vue` | `entities/analytics` | F-042 | Hero, Next time | New `__label`, `__list`. |
+| `since-list` | `__item`, `__name`, `__last`, `__days`, `__days-unit` | `SinceList.vue` | `pages/today` | F-042 | Today | Restyled only. |
+| `insight-list` | `__item`, `__item--pr`, `__item--trend-down`, `__icon`, `__text`, `__headline`, `__detail` | `InsightList.vue` | `entities/analytics` | F-042 | Today, Breaks | The headline's hit area covers the whole row. |
+| `week-bars` | `__svg`, `__grid`, `__axis`, `__bar`, `__bar--incomplete`, `__value`, `__note` | `WeekBars.vue` | `pages/today` | F-042 | Today | Restyled only. |
+| `chart` | `__legend`, `__key`, `__swatch`, `__swatch--pr`, `__swatch--gap`, `__plot`, `__plot--narrow`, `__plot--wide`, `__svg`, `__grid`, `__axis`, `__gap`, `__line`, `__dot`, `__dot--pr`, `__label`, `__tooltip`, `__tooltip--start`, `__tooltip--end`, `__note` | `ProgressChart.vue` | `pages/exercise-progress` | F-043 | Exercise progress | Both plots stay in the markup; the shell's container query shows `__plot--narrow` under 640 px. |
+| `trend-note` | `__text`, `__meta` | `TrendNote.vue` | `pages/exercise-progress` | F-043 | Exercise progress | Restyled only. |
+| `data-table` | `__head`, `__head--numeric`, `__row`, `__row--gap`, `__cell`, `__cell--numeric`, `__cell--date` | `DataTable.vue` | `shared/ui` | F-005 | Sessions, chart table views | Each body row's first cell is a `<th scope="row">`; borders on cells, one side each, `border-collapse: separate`. |
+| `set-list` | `__item`, `__item--current`, `__item--pending`, `__item--upcoming`, `__item--failed` (F-031, status in `negative`), `__row` (a button for a logged set), `__index`, `__value`, `__unit`, `__detail`, `__status`, `__icon`, `__action` (F-031, the Retry `AppButton`) | `SetList.vue` | `pages/log` | F-017 | Log session | Rows are 52 px pills; the current row is the accent wash with a 2 px ring. |
+| `stepper` | `__label`, `__target`, `__control`, `__button`, `__value`, `__unit`, `--compact` | `NumberStepper.vue` | `shared/ui` | F-005 | Log session, workout edit, exercise form | Buttons are 48 px tall and fill the width beside the value; value in `num-hero`. |
+| `segmented` | `__legend`, `__options`, `__option`, `__option--selected`, `__check`, `__hint`, `--track` | `SegmentedControl.vue` | `shared/ui` | F-005 | RIR, side, the Log screen's exercise, units, theme, exercise form | New `__check`, `__hint`, `--track` (the joined RIR track of six 48 px segments). |
+| `rest-timer` | `__text`, `__label`, `__time`, `__actions`, `__button`, `--done` | `RestTimer.vue` | `pages/log` | F-018 | Log session | New `__text`. A floating popover pill; the inverse light surface is removed. |
+| `action-bar` | `__secondary`, `--above-tabbar` | `ActionBar.vue` | `shared/ui` | F-005 | Log session | New `--above-tabbar` (Exercise progress). Under 925 px a floating glass pill. |
+| `connection-banner` | `__icon`, `__text`, `__link`, `--offline`, `--syncing`, `--signed-out`, `--failed` | `ConnectionBanner.vue` | `widgets/app-shell` | F-031 | Every signed-in route | New `__text`. Links are ink, underlined, with a 48 px hit area. |
+| `visually-hidden` | none | `VisuallyHidden.vue` | `shared/ui` | F-005 | Text for screen readers only | Unchanged. |
+| `form-field` | `__label`, `__hint`, `__error`, `--invalid` | `FormField.vue` | `shared/ui` | F-008 |  | Restyled only. |
+| `text-input` | `--invalid`, `--multiline` | `TextInput.vue` | `shared/ui` | F-008 |  | Pill fields with the dtf focus ring. |
+| `select-input` | `__input`, `__chevron`, `__content`, `__empty`, `__option` | `SelectInput.vue`, `TimeZoneSelect.vue` | `shared/ui`; `TimeZoneSelect` in `features/edit-profile` | F-009 `TimeZoneSelect`, F-011 `SelectInput` (language) |  | New `__chevron`. |
+| `form-message` | `--error`, `--success` | `FormMessage.vue` | `shared/ui` | F-008 |  | Status wash with ink text and an icon. |
+| `login` | `__panel`, `__brand`, `__title`, `__meta`, `__form`, `__password` | `LoginPage.vue` | `pages/login` | F-008 |  | New `__meta` ("Step 1 of 2"); Setup reuses the card; the card is 390 px. |
+| `skeleton` | `--line`, `--block`, `--circle` | `AppSkeleton.vue` | `shared/ui` | F-011 |  | New `--circle`. Pulse removed under reduced motion. |
+| `error-state` | `__message` | `ErrorState.vue` | `shared/ui` | F-011 |  | The message carries an icon. |
+| `empty-state` | `__message`, `__actions` | `EmptyState.vue` | `shared/ui` | F-012 |  | Restyled only. |
+| `dialog` | `__layer`, `__overlay`, `__content`, `__header`, `__title`, `__close`, `__body`, `__actions` | `AppDialog.vue` | `shared/ui` | F-015, its first user (I12-1) |  | New `__layer`, `__header`, `__close` (48 px hit area). A bottom sheet under 640 px. |
+| `workout-sets` | `__name`, `__list`, `__item`, `__index`, `__value`, `__add`, `--editing` | `WorkoutSets.vue` | `pages/workout` | F-019 |  | New `__name`, `--editing`. |
+| `session-summary` | `__item`, `__text`, `__name`, `__change`, `__badge` | `SessionSummary.vue` | `pages/workout` | F-045 |  | New `__text`. |
+| `toast` | `--error` | `AppToast.vue` | `shared/ui` | the first feature that shows one (I11-1) |  | A floating popover pill. |
+| `checklist` | `__item`, `__item--done`, `__task`, `__status` | `FirstRunChecklist.vue` | `pages/today` | F-042 |  | `__status--done` renamed `__item--done`, since it now styles the task as well as the status chip. |
+| `exercise-picker` | `__item`, `__days`, `__text`, `__name`, `__meta` | `ExercisePicker.vue` | `features/pick-exercise` | F-015 |  | New `__days`, `__text`, `__name`, `__meta`. |
+| `workout-list` | `__month`, `__heading`, `__items`, `__item`, `__author`, `__day`, `__when`, `__link`, `__time`, `__exercises`, `__exercise`, `__footer` | `WorkoutList.vue` | `pages/history` | F-046 |  | New `__author`, `__day`, `__when`, `__time`, `__footer`. Each workout is an island; the date link's hit area covers it. |
+| `checkbox-group` | `__legend`, `__options`, `__option`, `__input`, `__error`, `--invalid` | `CheckboxGroup.vue` | `shared/ui` | F-010 |  | Restyled only. |
+| `token-list` | `__item`, `__text`, `__title`, `__name`, `__detail`, `__secret`, `__action`, `__empty` | `TokenList.vue` | `pages/security` | F-010 |  | New `__secret` (the new token, with Copy). Also lists exercises on Exercises. |
+| `appearance` | `__section`, `__legend`, `__radios`, `__radio`, `__input`, `__control`, `__tiles`, `__tile`, `__tile--selected`, `__frame`, `__preview`, `__header`, `__island`, `__line`, `__bar`, `__label` | `AppearancePicker.vue` | `features/edit-profile` | F-011 (restyle) | Settings | New block. Theme radios and the accent preset tiles in Settings; replaces the theme `segmented`. |
 
-Every component has a Storybook story per state (default, loading, empty, error, and each modifier), run as browser tests with the a11y addon (07-testing-strategy.md).
+Every component has a Storybook story per state (default, loading, empty, error, and each modifier), run as browser tests with the a11y addon, in light and dark and with each accent preset (07-testing-strategy.md).
 
 ## Responsive rules
 
-There are two breakpoints. Under `md` (48 rem) the layout is a single column with 16 px side padding, the bottom navigation bar is fixed, and `app-shell__main` has 112 px bottom padding so content clears the bar (or the action bar on the log screen, which replaces the navigation there). From `md`, the stat grid becomes four columns and the progress chart switches to its wide SVG. From `lg` (64 rem), the navigation becomes a 240 px side bar, the page uses a 12-column grid with the wide (7) and narrow (5) columns, and the action bar sits in the flow. The focused layout (Log session, Setup, Login) is at most 36 rem wide at every size and has no navigation bar; a route opts in with `meta: { focused: true }`. Content never scrolls horizontally at 320 px; tables wider than the screen scroll inside their panel with the first column sticky. Text sizes do not change between breakpoints.
+The page is a centred 1280 px frame of three columns: a 220 px navigation (`layout-nav`), a 640 px reading column (`layout-main`, never wider) and a 320 px rail (`layout-rail`, 300 px widgets), with 50 px gutters. There are three breakpoints, applied as container queries on the shell. From `bp-lg` (1240 px) the rail stands beside the reading column; below it the rail's islands join the feed after the main content. From `bp-md` (925 px) the navigation is a list in the left column; below it the navigation is a floating glass tab bar, 16 px from the sides and 8 px from the bottom, icons only with an accent underline under the active one, and the Log screen's action bar floats in its place. Exercise progress keeps the tab bar and floats its action pill above it (`action-bar--above-tabbar`). From `bp-sm` (640 px) islands have a 24 px radius and side margins and dialogs scale in; below it islands run edge to edge and dialogs slide up from the bottom as sheets. The 60 px header is sticky at every width.
+
+The focused layout (Log session, Setup, Login) has no navigation; Log session uses the 640 px reading column at every width, Login and Setup a 390 px card. A route opts in with `meta: { focused: true }`. Under 925 px the shell reserves room at the bottom for whatever floats there, so the last row is never covered. Content never scrolls horizontally at 320 px; tables wider than their island scroll inside it with the first column sticky. Text sizes do not change between breakpoints.
 
 ## Themes
 
-Light is the default. `data-theme="light"` or `"dark"` on `<html>` selects the raw variables; `theme = system` sets the attribute from `matchMedia('(prefers-color-scheme: dark)')` and follows its changes. An inline script in `index.html` sets the attribute from `localStorage['wtrain.theme']` before first paint so there is no flash; the composable `useTheme` keeps `localStorage`, the attribute and the profile in step. The dark theme is its own palette, not an inversion: the accent is lighter (`#f06a2e`) so it keeps 4.5:1 on the dark surface, and the rest timer, which is an inverse element, swaps to a light surface. Charts read their colours from CSS variables, so a theme change needs no re-render.
+Light is the default. `data-theme="light"` or `"dark"` on `<html>` selects the raw variables, and `data-accent` the preset; `theme = system` sets the attribute from `matchMedia('(prefers-color-scheme: dark)')` and follows its changes. An inline script in `index.html` sets both attributes from `localStorage['wtrain.theme']` and `localStorage['wtrain.accent']` before first paint, so there is no flash; the composables `useTheme` and `useAccent` keep `localStorage`, the attributes and the profile in step. Settings shows both in the `appearance` block: Theme as three radios (System, Light, Dark) and Accent as three preview tiles (Classic, Contrast, Ember), each tile drawn in its own preset. The dark theme is its own palette, not an inversion: surfaces step lighter as they rise (`wt-bg` #161617, `wt-surface` #232324, `wt-popover` #1f1f1f), and text is a soft `wt-ink` #c9cccf rather than white. The rest timer is a floating popover surface in both themes; the old inverse light timer is gone. Charts read their colours from CSS variables, so a change of theme or preset needs no re-render. Theme and preset changes swap instantly, with no transition.
 
 ## Accessibility
 
-The target is WCAG 2.2 level AA, checked by axe in Storybook tests and in every e2e journey (`@axe-core/playwright`, zero violations allowed) and by the manual checks below before a release.
+The target is WCAG 2.2 level AA, checked by axe in Storybook tests and in every e2e journey (`@axe-core/playwright`, zero violations allowed), in both themes and every preset, and by the manual checks below before a release.
 
-Structure. Each view has one `h1` (the page title); panel titles are `h2`. Landmarks: `nav` (labelled "Main"), `main` (with `id="main"` and a "Skip to content" link as the first focusable element), and `header` per page. Route changes move focus to the `h1` and announce the new title through a polite live region in `AppShell.vue` (`useAnnouncer` from `shared/lib`), and name the document "{page} · WTrain" (`app.document_title`). The first load leaves focus at the top, on "Skip to content" (`nav.skip`). The navigation's labels are `nav.label` ("Main"), `nav.today`, `nav.history`, `nav.exercises` and `nav.settings`.
+Structure. Each view has one `h1` (the page title); panel titles are `h2`. Landmarks: `header` (the app header with the wordmark), `nav` (labelled "Main"), `main` (with `id="main"` and a "Skip to content" link as the first focusable element) and, on History, a `search` landmark. Route changes move focus to the `h1` and announce the new title through a polite live region in `AppShell.vue` (`useAnnouncer` from `shared/lib`), and name the document "{page} · WTrain" (`app.document_title`). The tab bar is icon only, so each item keeps its label as its accessible name (`nav.today`, `nav.history`, `nav.exercises`, `nav.settings`) and the current one has `aria-current="page"`.
 
-Keyboard. Everything is reachable and operable with the keyboard in a logical order. The stepper value is a `role="spinbutton"` with `aria-valuenow`, `aria-valuemin`, `aria-valuemax` and `aria-valuetext` ("9 reps"); Arrow Up and Down change it by one step, Page Up and Down by five, Home and End jump to the bounds, and typing digits replaces the value. `segmented` controls are radio groups (Reka UI `RadioGroup`): Tab enters the group, arrows move the selection. Dialogs trap focus, close on Escape and return focus to the control that opened them. The focus ring is a 2 px `focus` outline with a 2 px offset, visible in both themes, and never removed.
+Keyboard. Everything is reachable and operable with the keyboard in a logical order. The stepper value is a `role="spinbutton"` with `aria-valuenow`, `aria-valuemin`, `aria-valuemax` and `aria-valuetext` ("9 reps"); Arrow Up and Down change it by one step, Page Up and Down by five, Home and End jump to the bounds, and typing digits replaces the value. `segmented` controls, the RIR track and the accent tiles are radio groups (Reka UI `RadioGroup`): Tab enters the group, arrows move the selection. Dialogs trap focus, close on Escape and return focus to the control that opened them. The focus ring is a 2 px `wt-focus` outline with a 2 px offset on every control, radios and tiles included; text inputs and selects use the field ring instead (a 1 px accent border, a 1 px inset accent line and the `wt-focus-halo`), which is 2 px of accent. It is visible in both themes and every preset, and never removed.
 
-Target size. At least 24 by 24 CSS pixels everywhere (WCAG 2.5.8), and 48 by 48 for the stepper buttons, set rows, segmented options and primary actions on the log screen.
+Target size. At least 44 by 44 CSS pixels everywhere: a control drawn smaller (28 px chips and small buttons, 32 px dialog close, 42 px default buttons) extends its hit area to 44 with a pseudo-element. At least 48 by 48 for everything used during a workout: the stepper buttons (48 px tall, filling the width beside the value), set rows, every RIR segment, the segmented options, Finish, the primary action, the rest timer's buttons, and the connection banner's links.
 
-Colour and text. Status is never conveyed by colour alone: saved sets have an icon and text, "Waiting to sync" is a word, chart PR points are hollow and larger as well as labelled in tooltips and the table. Text resizes to 200 % without loss; the layout reflows at 320 px (WCAG 1.4.10). Motion is limited to 150 ms transitions and is removed under `prefers-reduced-motion`.
+Colour and text. Status is never conveyed by colour alone: saved sets have a check and the visually hidden word "Saved", "Waiting to sync" and "Not saved" are words with an icon, selection adds a check and a ring, the active tab adds an underline, chart PR points are hollow and larger as well as named in their titles and the table, and the trend arrows carry signed numbers. Text resizes to 200 % without loss; the layout reflows at 320 px (WCAG 1.4.10).
+
+Motion. Almost nothing moves: hover and press change colour, opacity or shadow instantly. Popovers and the chart tooltip scale from 0.96 and fade over `duration-popover`; dialogs fade their underlay over `duration-overlay` and scale from 0.9 (slide up under 640 px); the tab bar bounces and its icon pops over `duration-playful` on press; skeletons pulse over `duration-pulse`; the busy spinner turns once per `duration-spin`; the syncing icon turns once per `duration-pulse`. Under `prefers-reduced-motion: reduce` every one of these is removed and the element shows its end state; the skeleton is a still block and the spinner a still ring.
 
 Charts. Each SVG has `role="img"` and a `<title>` that states the range and the change in words. Every chart has a "Show as table" toggle with the same data. Dots are focusable only when the chart has fewer than 60 points; beyond that the table is the accessible path.
 
-Screen reader copy. Icons are `aria-hidden` unless they are the only content of a button, in which case the button has an accessible name (the stepper's "One rep fewer" and "One rep more"). Live updates (set saved, sync state, rest over) go through one polite live region; errors that block a form go through an assertive one and also move focus to the form message.
+Screen reader copy. Icons are `aria-hidden` unless they are the only content of a button, in which case the button has an accessible name (the stepper's "One rep fewer" and "One rep more", the tab bar's labels, the dialog's close). Live updates (set saved, sync state, rest over) go through one polite live region; errors that block a form go through an assertive one and also move focus to the form message.
 
-Manual release checks, recorded in the release PR: VoiceOver on iOS Safari logs a full session; NVDA with Firefox creates an exercise and reads the Exercise progress table; keyboard only completes first-run, creating an exercise and logging; 200 % zoom and 320 px width on Today and Exercise progress.
+Manual release checks, recorded in the release PR: VoiceOver on iOS Safari logs a full session; NVDA with Firefox creates an exercise and reads the Exercise progress table; keyboard only completes first-run, creating an exercise and logging; 200 % zoom and 320 px width on Today and Exercise progress; the Ember preset in dark on the Log screen.
 
 ## The mockups
 
-`docs/mockups/` holds four static pages generated by `build_mockups.py` from `tools/reference/expected/reference.json`, so every number on them is computed, not typed: `dashboard.html` (Today), `exercise-progress.html` (Pull-up), `log-session.html` and `log-session-offline.html` (Bar dip, set 3 of 5). Append `?theme=dark` for the dark theme. `npm run build` in that folder regenerates the pages and `dist/app.css` with the real Tailwind build and the same tokens; `npm run lint:css` runs Stylelint and the mockups' own `check-styles.mjs`. The mockups are static HTML, so their styles sit in one CSS file per block under `docs/mockups/src/styles/blocks/`. That layout belongs to the mockups only: in the app, each block's rules live in its component's `<style scoped>` block (ADR-0020). Screenshots at 390 and 1280 px in both themes are in `docs/mockups/screenshots/` and were reviewed for layout faults and the excluded patterns listed under "Design direction". The mockups are references for layout, hierarchy and copy; where this document and a mockup disagree, this document wins and the mockup is fixed.
+`docs/mockups/` holds the v2 screens: one static page per route and coverage state, generated from the same BEM markup and tokens as the app, and `screenshots/` with every route at 390 and 1280 px in light and dark and every remaining state at 390 px light (`wtrain/coverage.json` lists them). `index.html` links them all. The clickable first-workout flow (first run, add an exercise, log three sets offline, sync, finish, summary) and the design directions considered live on the design canvas "WTrain redesign screens" that ADR-0023 links. They are references for layout, hierarchy and copy; where this document and a mockup disagree, this document wins and the mockup is fixed.

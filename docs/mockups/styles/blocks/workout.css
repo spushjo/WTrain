@@ -1,0 +1,16 @@
+/* workout-sets, session-summary */
+.workout-sets { display: flex; flex-direction: column; gap: var(--space-8); }
+.workout-sets__name { font: var(--type-label); color: var(--wt-ink); }
+.workout-sets__list { display: flex; flex-wrap: wrap; gap: var(--space-8); }
+.workout-sets__item { display: inline-flex; align-items: center; gap: var(--space-6); height: var(--size-chip-reaction); padding: 0 var(--space-10); border-radius: var(--radius-pill); background: var(--wt-sunken); }
+.workout-sets__index { font: var(--type-meta); color: var(--wt-muted); }
+.workout-sets__value { font: var(--type-num-small); color: var(--wt-ink); font-variant-numeric: tabular-nums; }
+.workout-sets--editing .workout-sets__list { flex-direction: column; flex-wrap: nowrap; gap: var(--space-12); }
+.workout-sets__add { align-self: flex-start; }
+.session-summary { display: flex; flex-direction: column; gap: var(--space-12); }
+.session-summary__item { display: flex; align-items: center; justify-content: space-between; gap: var(--space-12); min-height: var(--size-row); }
+.session-summary__text { display: flex; flex-direction: column; min-width: 0; }
+.session-summary__name { font: var(--type-body); color: var(--wt-ink); }
+.session-summary__change { font: var(--type-meta); color: var(--wt-muted); }
+.session-summary__badge { flex: none; }
+

@@ -1,0 +1,2018 @@
+[
+ {
+  "theme": "light",
+  "fg": "wt-ink",
+  "bg": "wt-bg",
+  "ratio": 18.76,
+  "min": 4.5
+ },
+ {
+  "theme": "light",
+  "fg": "wt-ink",
+  "bg": "wt-surface",
+  "ratio": 21.0,
+  "min": 4.5
+ },
+ {
+  "theme": "light",
+  "fg": "wt-ink",
+  "bg": "wt-sunken",
+  "ratio": 18.76,
+  "min": 4.5
+ },
+ {
+  "theme": "light",
+  "fg": "wt-ink",
+  "bg": "wt-header",
+  "ratio": 17.86,
+  "min": 4.5
+ },
+ {
+  "theme": "light",
+  "fg": "wt-ink",
+  "bg": "wt-field",
+  "ratio": 19.26,
+  "min": 4.5
+ },
+ {
+  "theme": "light",
+  "fg": "wt-ink",
+  "bg": "wt-popover",
+  "ratio": 21.0,
+  "min": 4.5
+ },
+ {
+  "theme": "light",
+  "fg": "wt-ink",
+  "bg": "wt-positive-wash",
+  "ratio": 18.79,
+  "min": 4.5
+ },
+ {
+  "theme": "light",
+  "fg": "wt-ink",
+  "bg": "wt-caution-wash",
+  "ratio": 19.76,
+  "min": 4.5
+ },
+ {
+  "theme": "light",
+  "fg": "wt-ink",
+  "bg": "wt-negative-wash",
+  "ratio": 17.86,
+  "min": 4.5
+ },
+ {
+  "theme": "light",
+  "fg": "wt-ink",
+  "bg": "wt-accent-wash",
+  "ratio": 18.24,
+  "min": 4.5
+ },
+ {
+  "theme": "light",
+  "fg": "wt-muted",
+  "bg": "wt-bg",
+  "ratio": 6.26,
+  "min": 4.5
+ },
+ {
+  "theme": "light",
+  "fg": "wt-muted",
+  "bg": "wt-surface",
+  "ratio": 7.0,
+  "min": 4.5
+ },
+ {
+  "theme": "light",
+  "fg": "wt-muted",
+  "bg": "wt-sunken",
+  "ratio": 6.26,
+  "min": 4.5
+ },
+ {
+  "theme": "light",
+  "fg": "wt-muted",
+  "bg": "wt-header",
+  "ratio": 5.96,
+  "min": 4.5
+ },
+ {
+  "theme": "light",
+  "fg": "wt-muted",
+  "bg": "wt-field",
+  "ratio": 6.42,
+  "min": 4.5
+ },
+ {
+  "theme": "light",
+  "fg": "wt-accent",
+  "bg": "wt-bg",
+  "ratio": 5.27,
+  "min": 4.5
+ },
+ {
+  "theme": "light",
+  "fg": "wt-accent",
+  "bg": "wt-surface",
+  "ratio": 5.9,
+  "min": 4.5
+ },
+ {
+  "theme": "light",
+  "fg": "wt-accent-wash-ink",
+  "bg": "wt-accent-wash",
+  "ratio": 5.12,
+  "min": 4.5
+ },
+ {
+  "theme": "light",
+  "fg": "wt-accent-ink",
+  "bg": "wt-accent",
+  "ratio": 5.9,
+  "min": 4.5
+ },
+ {
+  "theme": "light",
+  "fg": "wt-accent-ink",
+  "bg": "wt-accent-strong",
+  "ratio": 5.74,
+  "min": 4.5
+ },
+ {
+  "theme": "light",
+  "fg": "wt-accent-ink",
+  "bg": "wt-accent-pressed",
+  "ratio": 4.99,
+  "min": 4.5
+ },
+ {
+  "theme": "light",
+  "fg": "wt-negative-ink",
+  "bg": "wt-negative-strong",
+  "ratio": 7.09,
+  "min": 4.5
+ },
+ {
+  "theme": "light",
+  "fg": "wt-ink",
+  "bg": "wt-field-focus",
+  "ratio": 21.0,
+  "min": 4.5
+ },
+ {
+  "theme": "light",
+  "fg": "wt-muted",
+  "bg": "wt-field-focus",
+  "ratio": 7.0,
+  "min": 4.5
+ },
+ {
+  "theme": "light",
+  "fg": "wt-negative-ink",
+  "bg": "wt-negative",
+  "ratio": 5.04,
+  "min": 4.5
+ },
+ {
+  "theme": "light",
+  "fg": "wt-ink",
+  "bg": "wt-raised",
+  "ratio": 21.0,
+  "min": 4.5
+ },
+ {
+  "theme": "light",
+  "fg": "wt-muted",
+  "bg": "wt-raised",
+  "ratio": 7.0,
+  "min": 4.5
+ },
+ {
+  "theme": "light",
+  "fg": "wt-positive",
+  "bg": "wt-bg",
+  "ratio": 4.53,
+  "min": 4.5
+ },
+ {
+  "theme": "light",
+  "fg": "wt-positive",
+  "bg": "wt-surface",
+  "ratio": 5.07,
+  "min": 4.5
+ },
+ {
+  "theme": "light",
+  "fg": "wt-caution",
+  "bg": "wt-bg",
+  "ratio": 4.51,
+  "min": 4.5
+ },
+ {
+  "theme": "light",
+  "fg": "wt-caution",
+  "bg": "wt-surface",
+  "ratio": 5.05,
+  "min": 4.5
+ },
+ {
+  "theme": "light",
+  "fg": "wt-negative",
+  "bg": "wt-bg",
+  "ratio": 4.5,
+  "min": 4.5
+ },
+ {
+  "theme": "light",
+  "fg": "wt-negative",
+  "bg": "wt-surface",
+  "ratio": 5.04,
+  "min": 4.5
+ },
+ {
+  "theme": "light",
+  "fg": "wt-control",
+  "bg": "wt-surface",
+  "ratio": 3.95,
+  "min": 3.0
+ },
+ {
+  "theme": "light",
+  "fg": "wt-control",
+  "bg": "wt-field",
+  "ratio": 3.62,
+  "min": 3.0
+ },
+ {
+  "theme": "light",
+  "fg": "wt-control",
+  "bg": "wt-bg",
+  "ratio": 3.53,
+  "min": 3.0
+ },
+ {
+  "theme": "light",
+  "fg": "wt-focus",
+  "bg": "wt-bg",
+  "ratio": 5.27,
+  "min": 3.0
+ },
+ {
+  "theme": "light",
+  "fg": "wt-focus",
+  "bg": "wt-surface",
+  "ratio": 5.9,
+  "min": 3.0
+ },
+ {
+  "theme": "light",
+  "fg": "wt-focus",
+  "bg": "wt-header",
+  "ratio": 5.01,
+  "min": 3.0
+ },
+ {
+  "theme": "light",
+  "fg": "wt-focus",
+  "bg": "wt-popover",
+  "ratio": 5.9,
+  "min": 3.0
+ },
+ {
+  "theme": "light",
+  "fg": "wt-accent",
+  "bg": "wt-accent-wash",
+  "ratio": 5.12,
+  "min": 3.0
+ },
+ {
+  "theme": "light",
+  "fg": "wt-accent",
+  "bg": "wt-sunken",
+  "ratio": 5.27,
+  "min": 3.0
+ },
+ {
+  "theme": "light",
+  "fg": "wt-accent",
+  "bg": "wt-field-focus",
+  "ratio": 5.9,
+  "min": 3.0
+ },
+ {
+  "theme": "light",
+  "fg": "wt-accent",
+  "bg": "wt-surface",
+  "ratio": 5.9,
+  "min": 3.0
+ },
+ {
+  "theme": "light",
+  "fg": "wt-negative",
+  "bg": "wt-field",
+  "ratio": 4.62,
+  "min": 3.0
+ },
+ {
+  "theme": "light",
+  "fg": "wt-caution",
+  "bg": "wt-caution-wash",
+  "ratio": 4.75,
+  "min": 3.0
+ },
+ {
+  "theme": "light",
+  "fg": "wt-negative",
+  "bg": "wt-negative-wash",
+  "ratio": 4.29,
+  "min": 3.0
+ },
+ {
+  "theme": "light",
+  "fg": "wt-positive",
+  "bg": "wt-positive-wash",
+  "ratio": 4.53,
+  "min": 3.0
+ },
+ {
+  "theme": "dark",
+  "fg": "wt-ink",
+  "bg": "wt-bg",
+  "ratio": 11.21,
+  "min": 4.5
+ },
+ {
+  "theme": "dark",
+  "fg": "wt-ink",
+  "bg": "wt-surface",
+  "ratio": 9.74,
+  "min": 4.5
+ },
+ {
+  "theme": "dark",
+  "fg": "wt-ink",
+  "bg": "wt-sunken",
+  "ratio": 7.83,
+  "min": 4.5
+ },
+ {
+  "theme": "dark",
+  "fg": "wt-ink",
+  "bg": "wt-header",
+  "ratio": 9.16,
+  "min": 4.5
+ },
+ {
+  "theme": "dark",
+  "fg": "wt-ink",
+  "bg": "wt-field",
+  "ratio": 8.65,
+  "min": 4.5
+ },
+ {
+  "theme": "dark",
+  "fg": "wt-ink",
+  "bg": "wt-popover",
+  "ratio": 10.22,
+  "min": 4.5
+ },
+ {
+  "theme": "dark",
+  "fg": "wt-ink",
+  "bg": "wt-positive-wash",
+  "ratio": 7.93,
+  "min": 4.5
+ },
+ {
+  "theme": "dark",
+  "fg": "wt-ink",
+  "bg": "wt-caution-wash",
+  "ratio": 8.18,
+  "min": 4.5
+ },
+ {
+  "theme": "dark",
+  "fg": "wt-ink",
+  "bg": "wt-negative-wash",
+  "ratio": 7.14,
+  "min": 4.5
+ },
+ {
+  "theme": "dark",
+  "fg": "wt-ink",
+  "bg": "wt-accent-wash",
+  "ratio": 7.15,
+  "min": 4.5
+ },
+ {
+  "theme": "dark",
+  "fg": "wt-muted",
+  "bg": "wt-bg",
+  "ratio": 6.49,
+  "min": 4.5
+ },
+ {
+  "theme": "dark",
+  "fg": "wt-muted",
+  "bg": "wt-surface",
+  "ratio": 5.64,
+  "min": 4.5
+ },
+ {
+  "theme": "dark",
+  "fg": "wt-muted",
+  "bg": "wt-sunken",
+  "ratio": 4.54,
+  "min": 4.5
+ },
+ {
+  "theme": "dark",
+  "fg": "wt-muted",
+  "bg": "wt-header",
+  "ratio": 5.31,
+  "min": 4.5
+ },
+ {
+  "theme": "dark",
+  "fg": "wt-muted",
+  "bg": "wt-field",
+  "ratio": 5.01,
+  "min": 4.5
+ },
+ {
+  "theme": "dark",
+  "fg": "wt-accent",
+  "bg": "wt-bg",
+  "ratio": 5.31,
+  "min": 4.5
+ },
+ {
+  "theme": "dark",
+  "fg": "wt-accent",
+  "bg": "wt-surface",
+  "ratio": 4.61,
+  "min": 4.5
+ },
+ {
+  "theme": "dark",
+  "fg": "wt-accent-wash-ink",
+  "bg": "wt-accent-wash",
+  "ratio": 7.15,
+  "min": 4.5
+ },
+ {
+  "theme": "dark",
+  "fg": "wt-accent-ink",
+  "bg": "wt-accent",
+  "ratio": 5.31,
+  "min": 4.5
+ },
+ {
+  "theme": "dark",
+  "fg": "wt-accent-ink",
+  "bg": "wt-accent-strong",
+  "ratio": 5.52,
+  "min": 4.5
+ },
+ {
+  "theme": "dark",
+  "fg": "wt-accent-ink",
+  "bg": "wt-accent-pressed",
+  "ratio": 5.38,
+  "min": 4.5
+ },
+ {
+  "theme": "dark",
+  "fg": "wt-negative-ink",
+  "bg": "wt-negative-strong",
+  "ratio": 7.55,
+  "min": 4.5
+ },
+ {
+  "theme": "dark",
+  "fg": "wt-ink",
+  "bg": "wt-field-focus",
+  "ratio": 10.57,
+  "min": 4.5
+ },
+ {
+  "theme": "dark",
+  "fg": "wt-muted",
+  "bg": "wt-field-focus",
+  "ratio": 6.12,
+  "min": 4.5
+ },
+ {
+  "theme": "dark",
+  "fg": "wt-negative-ink",
+  "bg": "wt-negative",
+  "ratio": 5.83,
+  "min": 4.5
+ },
+ {
+  "theme": "dark",
+  "fg": "wt-ink",
+  "bg": "wt-raised",
+  "ratio": 8.65,
+  "min": 4.5
+ },
+ {
+  "theme": "dark",
+  "fg": "wt-muted",
+  "bg": "wt-raised",
+  "ratio": 5.01,
+  "min": 4.5
+ },
+ {
+  "theme": "dark",
+  "fg": "wt-positive",
+  "bg": "wt-bg",
+  "ratio": 6.43,
+  "min": 4.5
+ },
+ {
+  "theme": "dark",
+  "fg": "wt-positive",
+  "bg": "wt-surface",
+  "ratio": 5.58,
+  "min": 4.5
+ },
+ {
+  "theme": "dark",
+  "fg": "wt-caution",
+  "bg": "wt-bg",
+  "ratio": 9.35,
+  "min": 4.5
+ },
+ {
+  "theme": "dark",
+  "fg": "wt-caution",
+  "bg": "wt-surface",
+  "ratio": 8.12,
+  "min": 4.5
+ },
+ {
+  "theme": "dark",
+  "fg": "wt-negative",
+  "bg": "wt-bg",
+  "ratio": 5.83,
+  "min": 4.5
+ },
+ {
+  "theme": "dark",
+  "fg": "wt-negative",
+  "bg": "wt-surface",
+  "ratio": 5.07,
+  "min": 4.5
+ },
+ {
+  "theme": "dark",
+  "fg": "wt-control",
+  "bg": "wt-surface",
+  "ratio": 3.98,
+  "min": 3.0
+ },
+ {
+  "theme": "dark",
+  "fg": "wt-control",
+  "bg": "wt-field",
+  "ratio": 3.53,
+  "min": 3.0
+ },
+ {
+  "theme": "dark",
+  "fg": "wt-control",
+  "bg": "wt-bg",
+  "ratio": 4.58,
+  "min": 3.0
+ },
+ {
+  "theme": "dark",
+  "fg": "wt-focus",
+  "bg": "wt-bg",
+  "ratio": 5.31,
+  "min": 3.0
+ },
+ {
+  "theme": "dark",
+  "fg": "wt-focus",
+  "bg": "wt-surface",
+  "ratio": 4.61,
+  "min": 3.0
+ },
+ {
+  "theme": "dark",
+  "fg": "wt-focus",
+  "bg": "wt-header",
+  "ratio": 4.34,
+  "min": 3.0
+ },
+ {
+  "theme": "dark",
+  "fg": "wt-focus",
+  "bg": "wt-popover",
+  "ratio": 4.84,
+  "min": 3.0
+ },
+ {
+  "theme": "dark",
+  "fg": "wt-accent",
+  "bg": "wt-accent-wash",
+  "ratio": 3.39,
+  "min": 3.0
+ },
+ {
+  "theme": "dark",
+  "fg": "wt-accent",
+  "bg": "wt-sunken",
+  "ratio": 3.71,
+  "min": 3.0
+ },
+ {
+  "theme": "dark",
+  "fg": "wt-accent",
+  "bg": "wt-field-focus",
+  "ratio": 5.0,
+  "min": 3.0
+ },
+ {
+  "theme": "dark",
+  "fg": "wt-accent",
+  "bg": "wt-surface",
+  "ratio": 4.61,
+  "min": 3.0
+ },
+ {
+  "theme": "dark",
+  "fg": "wt-negative",
+  "bg": "wt-field",
+  "ratio": 4.5,
+  "min": 3.0
+ },
+ {
+  "theme": "dark",
+  "fg": "wt-caution",
+  "bg": "wt-caution-wash",
+  "ratio": 6.81,
+  "min": 3.0
+ },
+ {
+  "theme": "dark",
+  "fg": "wt-negative",
+  "bg": "wt-negative-wash",
+  "ratio": 3.72,
+  "min": 3.0
+ },
+ {
+  "theme": "dark",
+  "fg": "wt-positive",
+  "bg": "wt-positive-wash",
+  "ratio": 4.54,
+  "min": 3.0
+ },
+ {
+  "theme": "contrast-light",
+  "fg": "wt-ink",
+  "bg": "wt-bg",
+  "ratio": 18.76,
+  "min": 4.5
+ },
+ {
+  "theme": "contrast-light",
+  "fg": "wt-ink",
+  "bg": "wt-surface",
+  "ratio": 21.0,
+  "min": 4.5
+ },
+ {
+  "theme": "contrast-light",
+  "fg": "wt-ink",
+  "bg": "wt-sunken",
+  "ratio": 18.76,
+  "min": 4.5
+ },
+ {
+  "theme": "contrast-light",
+  "fg": "wt-ink",
+  "bg": "wt-header",
+  "ratio": 19.26,
+  "min": 4.5
+ },
+ {
+  "theme": "contrast-light",
+  "fg": "wt-ink",
+  "bg": "wt-field",
+  "ratio": 19.26,
+  "min": 4.5
+ },
+ {
+  "theme": "contrast-light",
+  "fg": "wt-ink",
+  "bg": "wt-popover",
+  "ratio": 21.0,
+  "min": 4.5
+ },
+ {
+  "theme": "contrast-light",
+  "fg": "wt-ink",
+  "bg": "wt-positive-wash",
+  "ratio": 18.79,
+  "min": 4.5
+ },
+ {
+  "theme": "contrast-light",
+  "fg": "wt-ink",
+  "bg": "wt-caution-wash",
+  "ratio": 19.76,
+  "min": 4.5
+ },
+ {
+  "theme": "contrast-light",
+  "fg": "wt-ink",
+  "bg": "wt-negative-wash",
+  "ratio": 17.86,
+  "min": 4.5
+ },
+ {
+  "theme": "contrast-light",
+  "fg": "wt-ink",
+  "bg": "wt-accent-wash",
+  "ratio": 18.24,
+  "min": 4.5
+ },
+ {
+  "theme": "contrast-light",
+  "fg": "wt-muted",
+  "bg": "wt-bg",
+  "ratio": 6.26,
+  "min": 4.5
+ },
+ {
+  "theme": "contrast-light",
+  "fg": "wt-muted",
+  "bg": "wt-surface",
+  "ratio": 7.0,
+  "min": 4.5
+ },
+ {
+  "theme": "contrast-light",
+  "fg": "wt-muted",
+  "bg": "wt-sunken",
+  "ratio": 6.26,
+  "min": 4.5
+ },
+ {
+  "theme": "contrast-light",
+  "fg": "wt-muted",
+  "bg": "wt-header",
+  "ratio": 6.42,
+  "min": 4.5
+ },
+ {
+  "theme": "contrast-light",
+  "fg": "wt-muted",
+  "bg": "wt-field",
+  "ratio": 6.42,
+  "min": 4.5
+ },
+ {
+  "theme": "contrast-light",
+  "fg": "wt-accent",
+  "bg": "wt-bg",
+  "ratio": 5.27,
+  "min": 4.5
+ },
+ {
+  "theme": "contrast-light",
+  "fg": "wt-accent",
+  "bg": "wt-surface",
+  "ratio": 5.9,
+  "min": 4.5
+ },
+ {
+  "theme": "contrast-light",
+  "fg": "wt-accent-wash-ink",
+  "bg": "wt-accent-wash",
+  "ratio": 5.12,
+  "min": 4.5
+ },
+ {
+  "theme": "contrast-light",
+  "fg": "wt-accent-ink",
+  "bg": "wt-accent",
+  "ratio": 5.9,
+  "min": 4.5
+ },
+ {
+  "theme": "contrast-light",
+  "fg": "wt-accent-ink",
+  "bg": "wt-accent-strong",
+  "ratio": 5.74,
+  "min": 4.5
+ },
+ {
+  "theme": "contrast-light",
+  "fg": "wt-accent-ink",
+  "bg": "wt-accent-pressed",
+  "ratio": 4.99,
+  "min": 4.5
+ },
+ {
+  "theme": "contrast-light",
+  "fg": "wt-negative-ink",
+  "bg": "wt-negative-strong",
+  "ratio": 7.09,
+  "min": 4.5
+ },
+ {
+  "theme": "contrast-light",
+  "fg": "wt-ink",
+  "bg": "wt-field-focus",
+  "ratio": 21.0,
+  "min": 4.5
+ },
+ {
+  "theme": "contrast-light",
+  "fg": "wt-muted",
+  "bg": "wt-field-focus",
+  "ratio": 7.0,
+  "min": 4.5
+ },
+ {
+  "theme": "contrast-light",
+  "fg": "wt-negative-ink",
+  "bg": "wt-negative",
+  "ratio": 5.04,
+  "min": 4.5
+ },
+ {
+  "theme": "contrast-light",
+  "fg": "wt-ink",
+  "bg": "wt-raised",
+  "ratio": 21.0,
+  "min": 4.5
+ },
+ {
+  "theme": "contrast-light",
+  "fg": "wt-muted",
+  "bg": "wt-raised",
+  "ratio": 7.0,
+  "min": 4.5
+ },
+ {
+  "theme": "contrast-light",
+  "fg": "wt-positive",
+  "bg": "wt-bg",
+  "ratio": 4.53,
+  "min": 4.5
+ },
+ {
+  "theme": "contrast-light",
+  "fg": "wt-positive",
+  "bg": "wt-surface",
+  "ratio": 5.07,
+  "min": 4.5
+ },
+ {
+  "theme": "contrast-light",
+  "fg": "wt-caution",
+  "bg": "wt-bg",
+  "ratio": 4.51,
+  "min": 4.5
+ },
+ {
+  "theme": "contrast-light",
+  "fg": "wt-caution",
+  "bg": "wt-surface",
+  "ratio": 5.05,
+  "min": 4.5
+ },
+ {
+  "theme": "contrast-light",
+  "fg": "wt-negative",
+  "bg": "wt-bg",
+  "ratio": 4.5,
+  "min": 4.5
+ },
+ {
+  "theme": "contrast-light",
+  "fg": "wt-negative",
+  "bg": "wt-surface",
+  "ratio": 5.04,
+  "min": 4.5
+ },
+ {
+  "theme": "contrast-light",
+  "fg": "wt-control",
+  "bg": "wt-surface",
+  "ratio": 3.95,
+  "min": 3.0
+ },
+ {
+  "theme": "contrast-light",
+  "fg": "wt-control",
+  "bg": "wt-field",
+  "ratio": 3.62,
+  "min": 3.0
+ },
+ {
+  "theme": "contrast-light",
+  "fg": "wt-control",
+  "bg": "wt-bg",
+  "ratio": 3.53,
+  "min": 3.0
+ },
+ {
+  "theme": "contrast-light",
+  "fg": "wt-focus",
+  "bg": "wt-bg",
+  "ratio": 5.27,
+  "min": 3.0
+ },
+ {
+  "theme": "contrast-light",
+  "fg": "wt-focus",
+  "bg": "wt-surface",
+  "ratio": 5.9,
+  "min": 3.0
+ },
+ {
+  "theme": "contrast-light",
+  "fg": "wt-focus",
+  "bg": "wt-header",
+  "ratio": 5.41,
+  "min": 3.0
+ },
+ {
+  "theme": "contrast-light",
+  "fg": "wt-focus",
+  "bg": "wt-popover",
+  "ratio": 5.9,
+  "min": 3.0
+ },
+ {
+  "theme": "contrast-light",
+  "fg": "wt-accent",
+  "bg": "wt-accent-wash",
+  "ratio": 5.12,
+  "min": 3.0
+ },
+ {
+  "theme": "contrast-light",
+  "fg": "wt-accent",
+  "bg": "wt-sunken",
+  "ratio": 5.27,
+  "min": 3.0
+ },
+ {
+  "theme": "contrast-light",
+  "fg": "wt-accent",
+  "bg": "wt-field-focus",
+  "ratio": 5.9,
+  "min": 3.0
+ },
+ {
+  "theme": "contrast-light",
+  "fg": "wt-accent",
+  "bg": "wt-surface",
+  "ratio": 5.9,
+  "min": 3.0
+ },
+ {
+  "theme": "contrast-light",
+  "fg": "wt-negative",
+  "bg": "wt-field",
+  "ratio": 4.62,
+  "min": 3.0
+ },
+ {
+  "theme": "contrast-light",
+  "fg": "wt-caution",
+  "bg": "wt-caution-wash",
+  "ratio": 4.75,
+  "min": 3.0
+ },
+ {
+  "theme": "contrast-light",
+  "fg": "wt-negative",
+  "bg": "wt-negative-wash",
+  "ratio": 4.29,
+  "min": 3.0
+ },
+ {
+  "theme": "contrast-light",
+  "fg": "wt-positive",
+  "bg": "wt-positive-wash",
+  "ratio": 4.53,
+  "min": 3.0
+ },
+ {
+  "theme": "contrast-dark",
+  "fg": "wt-ink",
+  "bg": "wt-bg",
+  "ratio": 11.21,
+  "min": 4.5
+ },
+ {
+  "theme": "contrast-dark",
+  "fg": "wt-ink",
+  "bg": "wt-surface",
+  "ratio": 9.74,
+  "min": 4.5
+ },
+ {
+  "theme": "contrast-dark",
+  "fg": "wt-ink",
+  "bg": "wt-sunken",
+  "ratio": 7.83,
+  "min": 4.5
+ },
+ {
+  "theme": "contrast-dark",
+  "fg": "wt-ink",
+  "bg": "wt-header",
+  "ratio": 11.62,
+  "min": 4.5
+ },
+ {
+  "theme": "contrast-dark",
+  "fg": "wt-ink",
+  "bg": "wt-field",
+  "ratio": 8.65,
+  "min": 4.5
+ },
+ {
+  "theme": "contrast-dark",
+  "fg": "wt-ink",
+  "bg": "wt-popover",
+  "ratio": 10.22,
+  "min": 4.5
+ },
+ {
+  "theme": "contrast-dark",
+  "fg": "wt-ink",
+  "bg": "wt-positive-wash",
+  "ratio": 7.93,
+  "min": 4.5
+ },
+ {
+  "theme": "contrast-dark",
+  "fg": "wt-ink",
+  "bg": "wt-caution-wash",
+  "ratio": 8.18,
+  "min": 4.5
+ },
+ {
+  "theme": "contrast-dark",
+  "fg": "wt-ink",
+  "bg": "wt-negative-wash",
+  "ratio": 7.14,
+  "min": 4.5
+ },
+ {
+  "theme": "contrast-dark",
+  "fg": "wt-ink",
+  "bg": "wt-accent-wash",
+  "ratio": 7.15,
+  "min": 4.5
+ },
+ {
+  "theme": "contrast-dark",
+  "fg": "wt-muted",
+  "bg": "wt-bg",
+  "ratio": 6.49,
+  "min": 4.5
+ },
+ {
+  "theme": "contrast-dark",
+  "fg": "wt-muted",
+  "bg": "wt-surface",
+  "ratio": 5.64,
+  "min": 4.5
+ },
+ {
+  "theme": "contrast-dark",
+  "fg": "wt-muted",
+  "bg": "wt-sunken",
+  "ratio": 4.54,
+  "min": 4.5
+ },
+ {
+  "theme": "contrast-dark",
+  "fg": "wt-muted",
+  "bg": "wt-header",
+  "ratio": 6.73,
+  "min": 4.5
+ },
+ {
+  "theme": "contrast-dark",
+  "fg": "wt-muted",
+  "bg": "wt-field",
+  "ratio": 5.01,
+  "min": 4.5
+ },
+ {
+  "theme": "contrast-dark",
+  "fg": "wt-accent",
+  "bg": "wt-bg",
+  "ratio": 5.31,
+  "min": 4.5
+ },
+ {
+  "theme": "contrast-dark",
+  "fg": "wt-accent",
+  "bg": "wt-surface",
+  "ratio": 4.61,
+  "min": 4.5
+ },
+ {
+  "theme": "contrast-dark",
+  "fg": "wt-accent-wash-ink",
+  "bg": "wt-accent-wash",
+  "ratio": 7.15,
+  "min": 4.5
+ },
+ {
+  "theme": "contrast-dark",
+  "fg": "wt-accent-ink",
+  "bg": "wt-accent",
+  "ratio": 5.31,
+  "min": 4.5
+ },
+ {
+  "theme": "contrast-dark",
+  "fg": "wt-accent-ink",
+  "bg": "wt-accent-strong",
+  "ratio": 5.52,
+  "min": 4.5
+ },
+ {
+  "theme": "contrast-dark",
+  "fg": "wt-accent-ink",
+  "bg": "wt-accent-pressed",
+  "ratio": 5.38,
+  "min": 4.5
+ },
+ {
+  "theme": "contrast-dark",
+  "fg": "wt-negative-ink",
+  "bg": "wt-negative-strong",
+  "ratio": 7.55,
+  "min": 4.5
+ },
+ {
+  "theme": "contrast-dark",
+  "fg": "wt-ink",
+  "bg": "wt-field-focus",
+  "ratio": 10.57,
+  "min": 4.5
+ },
+ {
+  "theme": "contrast-dark",
+  "fg": "wt-muted",
+  "bg": "wt-field-focus",
+  "ratio": 6.12,
+  "min": 4.5
+ },
+ {
+  "theme": "contrast-dark",
+  "fg": "wt-negative-ink",
+  "bg": "wt-negative",
+  "ratio": 5.83,
+  "min": 4.5
+ },
+ {
+  "theme": "contrast-dark",
+  "fg": "wt-ink",
+  "bg": "wt-raised",
+  "ratio": 8.65,
+  "min": 4.5
+ },
+ {
+  "theme": "contrast-dark",
+  "fg": "wt-muted",
+  "bg": "wt-raised",
+  "ratio": 5.01,
+  "min": 4.5
+ },
+ {
+  "theme": "contrast-dark",
+  "fg": "wt-positive",
+  "bg": "wt-bg",
+  "ratio": 6.43,
+  "min": 4.5
+ },
+ {
+  "theme": "contrast-dark",
+  "fg": "wt-positive",
+  "bg": "wt-surface",
+  "ratio": 5.58,
+  "min": 4.5
+ },
+ {
+  "theme": "contrast-dark",
+  "fg": "wt-caution",
+  "bg": "wt-bg",
+  "ratio": 9.35,
+  "min": 4.5
+ },
+ {
+  "theme": "contrast-dark",
+  "fg": "wt-caution",
+  "bg": "wt-surface",
+  "ratio": 8.12,
+  "min": 4.5
+ },
+ {
+  "theme": "contrast-dark",
+  "fg": "wt-negative",
+  "bg": "wt-bg",
+  "ratio": 5.83,
+  "min": 4.5
+ },
+ {
+  "theme": "contrast-dark",
+  "fg": "wt-negative",
+  "bg": "wt-surface",
+  "ratio": 5.07,
+  "min": 4.5
+ },
+ {
+  "theme": "contrast-dark",
+  "fg": "wt-control",
+  "bg": "wt-surface",
+  "ratio": 3.98,
+  "min": 3.0
+ },
+ {
+  "theme": "contrast-dark",
+  "fg": "wt-control",
+  "bg": "wt-field",
+  "ratio": 3.53,
+  "min": 3.0
+ },
+ {
+  "theme": "contrast-dark",
+  "fg": "wt-control",
+  "bg": "wt-bg",
+  "ratio": 4.58,
+  "min": 3.0
+ },
+ {
+  "theme": "contrast-dark",
+  "fg": "wt-focus",
+  "bg": "wt-bg",
+  "ratio": 5.31,
+  "min": 3.0
+ },
+ {
+  "theme": "contrast-dark",
+  "fg": "wt-focus",
+  "bg": "wt-surface",
+  "ratio": 4.61,
+  "min": 3.0
+ },
+ {
+  "theme": "contrast-dark",
+  "fg": "wt-focus",
+  "bg": "wt-header",
+  "ratio": 5.5,
+  "min": 3.0
+ },
+ {
+  "theme": "contrast-dark",
+  "fg": "wt-focus",
+  "bg": "wt-popover",
+  "ratio": 4.84,
+  "min": 3.0
+ },
+ {
+  "theme": "contrast-dark",
+  "fg": "wt-accent",
+  "bg": "wt-accent-wash",
+  "ratio": 3.39,
+  "min": 3.0
+ },
+ {
+  "theme": "contrast-dark",
+  "fg": "wt-accent",
+  "bg": "wt-sunken",
+  "ratio": 3.71,
+  "min": 3.0
+ },
+ {
+  "theme": "contrast-dark",
+  "fg": "wt-accent",
+  "bg": "wt-field-focus",
+  "ratio": 5.0,
+  "min": 3.0
+ },
+ {
+  "theme": "contrast-dark",
+  "fg": "wt-accent",
+  "bg": "wt-surface",
+  "ratio": 4.61,
+  "min": 3.0
+ },
+ {
+  "theme": "contrast-dark",
+  "fg": "wt-negative",
+  "bg": "wt-field",
+  "ratio": 4.5,
+  "min": 3.0
+ },
+ {
+  "theme": "contrast-dark",
+  "fg": "wt-caution",
+  "bg": "wt-caution-wash",
+  "ratio": 6.81,
+  "min": 3.0
+ },
+ {
+  "theme": "contrast-dark",
+  "fg": "wt-negative",
+  "bg": "wt-negative-wash",
+  "ratio": 3.72,
+  "min": 3.0
+ },
+ {
+  "theme": "contrast-dark",
+  "fg": "wt-positive",
+  "bg": "wt-positive-wash",
+  "ratio": 4.54,
+  "min": 3.0
+ },
+ {
+  "theme": "ember-light",
+  "fg": "wt-ink",
+  "bg": "wt-bg",
+  "ratio": 18.76,
+  "min": 4.5
+ },
+ {
+  "theme": "ember-light",
+  "fg": "wt-ink",
+  "bg": "wt-surface",
+  "ratio": 21.0,
+  "min": 4.5
+ },
+ {
+  "theme": "ember-light",
+  "fg": "wt-ink",
+  "bg": "wt-sunken",
+  "ratio": 18.76,
+  "min": 4.5
+ },
+ {
+  "theme": "ember-light",
+  "fg": "wt-ink",
+  "bg": "wt-header",
+  "ratio": 17.35,
+  "min": 4.5
+ },
+ {
+  "theme": "ember-light",
+  "fg": "wt-ink",
+  "bg": "wt-field",
+  "ratio": 19.26,
+  "min": 4.5
+ },
+ {
+  "theme": "ember-light",
+  "fg": "wt-ink",
+  "bg": "wt-popover",
+  "ratio": 21.0,
+  "min": 4.5
+ },
+ {
+  "theme": "ember-light",
+  "fg": "wt-ink",
+  "bg": "wt-positive-wash",
+  "ratio": 18.79,
+  "min": 4.5
+ },
+ {
+  "theme": "ember-light",
+  "fg": "wt-ink",
+  "bg": "wt-caution-wash",
+  "ratio": 19.76,
+  "min": 4.5
+ },
+ {
+  "theme": "ember-light",
+  "fg": "wt-ink",
+  "bg": "wt-negative-wash",
+  "ratio": 17.86,
+  "min": 4.5
+ },
+ {
+  "theme": "ember-light",
+  "fg": "wt-ink",
+  "bg": "wt-accent-wash",
+  "ratio": 17.84,
+  "min": 4.5
+ },
+ {
+  "theme": "ember-light",
+  "fg": "wt-muted",
+  "bg": "wt-bg",
+  "ratio": 6.26,
+  "min": 4.5
+ },
+ {
+  "theme": "ember-light",
+  "fg": "wt-muted",
+  "bg": "wt-surface",
+  "ratio": 7.0,
+  "min": 4.5
+ },
+ {
+  "theme": "ember-light",
+  "fg": "wt-muted",
+  "bg": "wt-sunken",
+  "ratio": 6.26,
+  "min": 4.5
+ },
+ {
+  "theme": "ember-light",
+  "fg": "wt-muted",
+  "bg": "wt-header",
+  "ratio": 5.79,
+  "min": 4.5
+ },
+ {
+  "theme": "ember-light",
+  "fg": "wt-muted",
+  "bg": "wt-field",
+  "ratio": 6.42,
+  "min": 4.5
+ },
+ {
+  "theme": "ember-light",
+  "fg": "wt-accent",
+  "bg": "wt-bg",
+  "ratio": 4.63,
+  "min": 4.5
+ },
+ {
+  "theme": "ember-light",
+  "fg": "wt-accent",
+  "bg": "wt-surface",
+  "ratio": 5.18,
+  "min": 4.5
+ },
+ {
+  "theme": "ember-light",
+  "fg": "wt-accent-wash-ink",
+  "bg": "wt-accent-wash",
+  "ratio": 6.21,
+  "min": 4.5
+ },
+ {
+  "theme": "ember-light",
+  "fg": "wt-accent-ink",
+  "bg": "wt-accent",
+  "ratio": 5.18,
+  "min": 4.5
+ },
+ {
+  "theme": "ember-light",
+  "fg": "wt-accent-ink",
+  "bg": "wt-accent-strong",
+  "ratio": 7.31,
+  "min": 4.5
+ },
+ {
+  "theme": "ember-light",
+  "fg": "wt-accent-ink",
+  "bg": "wt-accent-pressed",
+  "ratio": 6.16,
+  "min": 4.5
+ },
+ {
+  "theme": "ember-light",
+  "fg": "wt-negative-ink",
+  "bg": "wt-negative-strong",
+  "ratio": 7.09,
+  "min": 4.5
+ },
+ {
+  "theme": "ember-light",
+  "fg": "wt-ink",
+  "bg": "wt-field-focus",
+  "ratio": 21.0,
+  "min": 4.5
+ },
+ {
+  "theme": "ember-light",
+  "fg": "wt-muted",
+  "bg": "wt-field-focus",
+  "ratio": 7.0,
+  "min": 4.5
+ },
+ {
+  "theme": "ember-light",
+  "fg": "wt-negative-ink",
+  "bg": "wt-negative",
+  "ratio": 5.04,
+  "min": 4.5
+ },
+ {
+  "theme": "ember-light",
+  "fg": "wt-ink",
+  "bg": "wt-raised",
+  "ratio": 21.0,
+  "min": 4.5
+ },
+ {
+  "theme": "ember-light",
+  "fg": "wt-muted",
+  "bg": "wt-raised",
+  "ratio": 7.0,
+  "min": 4.5
+ },
+ {
+  "theme": "ember-light",
+  "fg": "wt-positive",
+  "bg": "wt-bg",
+  "ratio": 4.53,
+  "min": 4.5
+ },
+ {
+  "theme": "ember-light",
+  "fg": "wt-positive",
+  "bg": "wt-surface",
+  "ratio": 5.07,
+  "min": 4.5
+ },
+ {
+  "theme": "ember-light",
+  "fg": "wt-caution",
+  "bg": "wt-bg",
+  "ratio": 4.51,
+  "min": 4.5
+ },
+ {
+  "theme": "ember-light",
+  "fg": "wt-caution",
+  "bg": "wt-surface",
+  "ratio": 5.05,
+  "min": 4.5
+ },
+ {
+  "theme": "ember-light",
+  "fg": "wt-negative",
+  "bg": "wt-bg",
+  "ratio": 4.5,
+  "min": 4.5
+ },
+ {
+  "theme": "ember-light",
+  "fg": "wt-negative",
+  "bg": "wt-surface",
+  "ratio": 5.04,
+  "min": 4.5
+ },
+ {
+  "theme": "ember-light",
+  "fg": "wt-control",
+  "bg": "wt-surface",
+  "ratio": 3.95,
+  "min": 3.0
+ },
+ {
+  "theme": "ember-light",
+  "fg": "wt-control",
+  "bg": "wt-field",
+  "ratio": 3.62,
+  "min": 3.0
+ },
+ {
+  "theme": "ember-light",
+  "fg": "wt-control",
+  "bg": "wt-bg",
+  "ratio": 3.53,
+  "min": 3.0
+ },
+ {
+  "theme": "ember-light",
+  "fg": "wt-focus",
+  "bg": "wt-bg",
+  "ratio": 4.63,
+  "min": 3.0
+ },
+ {
+  "theme": "ember-light",
+  "fg": "wt-focus",
+  "bg": "wt-surface",
+  "ratio": 5.18,
+  "min": 3.0
+ },
+ {
+  "theme": "ember-light",
+  "fg": "wt-focus",
+  "bg": "wt-header",
+  "ratio": 4.28,
+  "min": 3.0
+ },
+ {
+  "theme": "ember-light",
+  "fg": "wt-focus",
+  "bg": "wt-popover",
+  "ratio": 5.18,
+  "min": 3.0
+ },
+ {
+  "theme": "ember-light",
+  "fg": "wt-accent",
+  "bg": "wt-accent-wash",
+  "ratio": 4.4,
+  "min": 3.0
+ },
+ {
+  "theme": "ember-light",
+  "fg": "wt-accent",
+  "bg": "wt-sunken",
+  "ratio": 4.63,
+  "min": 3.0
+ },
+ {
+  "theme": "ember-light",
+  "fg": "wt-accent",
+  "bg": "wt-field-focus",
+  "ratio": 5.18,
+  "min": 3.0
+ },
+ {
+  "theme": "ember-light",
+  "fg": "wt-accent",
+  "bg": "wt-surface",
+  "ratio": 5.18,
+  "min": 3.0
+ },
+ {
+  "theme": "ember-light",
+  "fg": "wt-negative",
+  "bg": "wt-field",
+  "ratio": 4.62,
+  "min": 3.0
+ },
+ {
+  "theme": "ember-light",
+  "fg": "wt-caution",
+  "bg": "wt-caution-wash",
+  "ratio": 4.75,
+  "min": 3.0
+ },
+ {
+  "theme": "ember-light",
+  "fg": "wt-negative",
+  "bg": "wt-negative-wash",
+  "ratio": 4.29,
+  "min": 3.0
+ },
+ {
+  "theme": "ember-light",
+  "fg": "wt-positive",
+  "bg": "wt-positive-wash",
+  "ratio": 4.53,
+  "min": 3.0
+ },
+ {
+  "theme": "ember-dark",
+  "fg": "wt-ink",
+  "bg": "wt-bg",
+  "ratio": 11.21,
+  "min": 4.5
+ },
+ {
+  "theme": "ember-dark",
+  "fg": "wt-ink",
+  "bg": "wt-surface",
+  "ratio": 9.74,
+  "min": 4.5
+ },
+ {
+  "theme": "ember-dark",
+  "fg": "wt-ink",
+  "bg": "wt-sunken",
+  "ratio": 7.83,
+  "min": 4.5
+ },
+ {
+  "theme": "ember-dark",
+  "fg": "wt-ink",
+  "bg": "wt-header",
+  "ratio": 9.16,
+  "min": 4.5
+ },
+ {
+  "theme": "ember-dark",
+  "fg": "wt-ink",
+  "bg": "wt-field",
+  "ratio": 8.65,
+  "min": 4.5
+ },
+ {
+  "theme": "ember-dark",
+  "fg": "wt-ink",
+  "bg": "wt-popover",
+  "ratio": 10.22,
+  "min": 4.5
+ },
+ {
+  "theme": "ember-dark",
+  "fg": "wt-ink",
+  "bg": "wt-positive-wash",
+  "ratio": 7.93,
+  "min": 4.5
+ },
+ {
+  "theme": "ember-dark",
+  "fg": "wt-ink",
+  "bg": "wt-caution-wash",
+  "ratio": 8.18,
+  "min": 4.5
+ },
+ {
+  "theme": "ember-dark",
+  "fg": "wt-ink",
+  "bg": "wt-negative-wash",
+  "ratio": 7.14,
+  "min": 4.5
+ },
+ {
+  "theme": "ember-dark",
+  "fg": "wt-ink",
+  "bg": "wt-accent-wash",
+  "ratio": 9.55,
+  "min": 4.5
+ },
+ {
+  "theme": "ember-dark",
+  "fg": "wt-muted",
+  "bg": "wt-bg",
+  "ratio": 6.49,
+  "min": 4.5
+ },
+ {
+  "theme": "ember-dark",
+  "fg": "wt-muted",
+  "bg": "wt-surface",
+  "ratio": 5.64,
+  "min": 4.5
+ },
+ {
+  "theme": "ember-dark",
+  "fg": "wt-muted",
+  "bg": "wt-sunken",
+  "ratio": 4.54,
+  "min": 4.5
+ },
+ {
+  "theme": "ember-dark",
+  "fg": "wt-muted",
+  "bg": "wt-header",
+  "ratio": 5.31,
+  "min": 4.5
+ },
+ {
+  "theme": "ember-dark",
+  "fg": "wt-muted",
+  "bg": "wt-field",
+  "ratio": 5.01,
+  "min": 4.5
+ },
+ {
+  "theme": "ember-dark",
+  "fg": "wt-accent",
+  "bg": "wt-bg",
+  "ratio": 5.86,
+  "min": 4.5
+ },
+ {
+  "theme": "ember-dark",
+  "fg": "wt-accent",
+  "bg": "wt-surface",
+  "ratio": 5.09,
+  "min": 4.5
+ },
+ {
+  "theme": "ember-dark",
+  "fg": "wt-accent-wash-ink",
+  "bg": "wt-accent-wash",
+  "ratio": 9.55,
+  "min": 4.5
+ },
+ {
+  "theme": "ember-dark",
+  "fg": "wt-accent-ink",
+  "bg": "wt-accent",
+  "ratio": 6.23,
+  "min": 4.5
+ },
+ {
+  "theme": "ember-dark",
+  "fg": "wt-accent-ink",
+  "bg": "wt-accent-strong",
+  "ratio": 9.22,
+  "min": 4.5
+ },
+ {
+  "theme": "ember-dark",
+  "fg": "wt-accent-ink",
+  "bg": "wt-accent-pressed",
+  "ratio": 7.58,
+  "min": 4.5
+ },
+ {
+  "theme": "ember-dark",
+  "fg": "wt-negative-ink",
+  "bg": "wt-negative-strong",
+  "ratio": 7.55,
+  "min": 4.5
+ },
+ {
+  "theme": "ember-dark",
+  "fg": "wt-ink",
+  "bg": "wt-field-focus",
+  "ratio": 10.57,
+  "min": 4.5
+ },
+ {
+  "theme": "ember-dark",
+  "fg": "wt-muted",
+  "bg": "wt-field-focus",
+  "ratio": 6.12,
+  "min": 4.5
+ },
+ {
+  "theme": "ember-dark",
+  "fg": "wt-negative-ink",
+  "bg": "wt-negative",
+  "ratio": 5.83,
+  "min": 4.5
+ },
+ {
+  "theme": "ember-dark",
+  "fg": "wt-ink",
+  "bg": "wt-raised",
+  "ratio": 8.65,
+  "min": 4.5
+ },
+ {
+  "theme": "ember-dark",
+  "fg": "wt-muted",
+  "bg": "wt-raised",
+  "ratio": 5.01,
+  "min": 4.5
+ },
+ {
+  "theme": "ember-dark",
+  "fg": "wt-positive",
+  "bg": "wt-bg",
+  "ratio": 6.43,
+  "min": 4.5
+ },
+ {
+  "theme": "ember-dark",
+  "fg": "wt-positive",
+  "bg": "wt-surface",
+  "ratio": 5.58,
+  "min": 4.5
+ },
+ {
+  "theme": "ember-dark",
+  "fg": "wt-caution",
+  "bg": "wt-bg",
+  "ratio": 9.35,
+  "min": 4.5
+ },
+ {
+  "theme": "ember-dark",
+  "fg": "wt-caution",
+  "bg": "wt-surface",
+  "ratio": 8.12,
+  "min": 4.5
+ },
+ {
+  "theme": "ember-dark",
+  "fg": "wt-negative",
+  "bg": "wt-bg",
+  "ratio": 5.83,
+  "min": 4.5
+ },
+ {
+  "theme": "ember-dark",
+  "fg": "wt-negative",
+  "bg": "wt-surface",
+  "ratio": 5.07,
+  "min": 4.5
+ },
+ {
+  "theme": "ember-dark",
+  "fg": "wt-control",
+  "bg": "wt-surface",
+  "ratio": 3.98,
+  "min": 3.0
+ },
+ {
+  "theme": "ember-dark",
+  "fg": "wt-control",
+  "bg": "wt-field",
+  "ratio": 3.53,
+  "min": 3.0
+ },
+ {
+  "theme": "ember-dark",
+  "fg": "wt-control",
+  "bg": "wt-bg",
+  "ratio": 4.58,
+  "min": 3.0
+ },
+ {
+  "theme": "ember-dark",
+  "fg": "wt-focus",
+  "bg": "wt-bg",
+  "ratio": 5.86,
+  "min": 3.0
+ },
+ {
+  "theme": "ember-dark",
+  "fg": "wt-focus",
+  "bg": "wt-surface",
+  "ratio": 5.09,
+  "min": 3.0
+ },
+ {
+  "theme": "ember-dark",
+  "fg": "wt-focus",
+  "bg": "wt-header",
+  "ratio": 4.79,
+  "min": 3.0
+ },
+ {
+  "theme": "ember-dark",
+  "fg": "wt-focus",
+  "bg": "wt-popover",
+  "ratio": 5.34,
+  "min": 3.0
+ },
+ {
+  "theme": "ember-dark",
+  "fg": "wt-accent",
+  "bg": "wt-accent-wash",
+  "ratio": 4.99,
+  "min": 3.0
+ },
+ {
+  "theme": "ember-dark",
+  "fg": "wt-accent",
+  "bg": "wt-sunken",
+  "ratio": 4.09,
+  "min": 3.0
+ },
+ {
+  "theme": "ember-dark",
+  "fg": "wt-accent",
+  "bg": "wt-field-focus",
+  "ratio": 5.52,
+  "min": 3.0
+ },
+ {
+  "theme": "ember-dark",
+  "fg": "wt-accent",
+  "bg": "wt-surface",
+  "ratio": 5.09,
+  "min": 3.0
+ },
+ {
+  "theme": "ember-dark",
+  "fg": "wt-negative",
+  "bg": "wt-field",
+  "ratio": 4.5,
+  "min": 3.0
+ },
+ {
+  "theme": "ember-dark",
+  "fg": "wt-caution",
+  "bg": "wt-caution-wash",
+  "ratio": 6.81,
+  "min": 3.0
+ },
+ {
+  "theme": "ember-dark",
+  "fg": "wt-negative",
+  "bg": "wt-negative-wash",
+  "ratio": 3.72,
+  "min": 3.0
+ },
+ {
+  "theme": "ember-dark",
+  "fg": "wt-positive",
+  "bg": "wt-positive-wash",
+  "ratio": 4.54,
+  "min": 3.0
+ }
+]

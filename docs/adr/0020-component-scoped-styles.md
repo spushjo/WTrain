@@ -1,6 +1,6 @@
 # ADR-0020: Keep each component's styles in its own `<style scoped>` block
 
-Status: Accepted. Date: 2026-12-14. Supersedes ADR-0006.
+Status: Accepted, amended by ADR-0023 (container queries, reduced motion, token declarations, `rounded-full`). Date: 2026-12-14. Supersedes ADR-0006.
 
 Summary: A Vue single-file component holds its own markup, logic and styles. Its styles go in one `<style scoped>` block that starts with `@reference "@/shared/ui/tailwind.css";` and composes token-only Tailwind utilities with `@apply` under BEM class names. The block's name is the component root's class. The only stylesheets outside components are the tokens in `shared/ui` and the global entry, fonts and base styles in `app/styles`. Stylelint (over `.vue` and `.css`) and `check-styles.mjs` enforce the rules.
 Read this when: you write or change a component's markup or styles, add a token, or see a lint error that cites ADR-0020.
@@ -63,7 +63,8 @@ Enforcement, all in `make lint-css`, runs two tools. Stylelint runs over `src/**
 - Every selector starts with the root element's class.
 - Every class in the template is defined in the same file.
 - No `:deep(` or `:global(`.
-- No arbitrary values (`[`), no `!important` and no `rounded-full` inside `@apply`.
+- No arbitrary values (`[`) and no `!important` inside `@apply`. (`rounded-full` was banned here until ADR-0023 made the pill the control shape.)
+- Since ADR-0023: `@container` only as `shell (width < N px)` with N one of the `--bp-*` widths, `@media` only for `prefers-reduced-motion`, every animation or transition removed under reduced motion and timed by `--duration-*` and `--easing-*` tokens, floating shadows and glass only in floating blocks, `shadow-raised` only in buttons, segments and the appearance tiles, no italic, gradient or one-sided border utilities, no numbered "01 / 02" labels in templates, and no island component inside another.
 - No string concatenation in `:class`.
 - No `.css` file other than the five above.
 

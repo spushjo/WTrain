@@ -30,7 +30,7 @@ function generated(block: string, lead: string): string {
   return line.slice(line.indexOf('"') + 1, line.lastIndexOf('"'));
 }
 
-// F-043 and 07, "Critical end-to-end journeys": Pull-up as docs/mockups/exercise-progress.html shows it.
+// F-043 and 07, "Critical end-to-end journeys": Pull-up as docs/mockups/pages/3c-exercise--default-1280-light.html shows it.
 test("Pull-up shows 13 points, PRs and the trend sentence", async ({
   page,
   request,

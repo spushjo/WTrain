@@ -1,0 +1,1835 @@
+{
+  "$description": "WTrain v2 design tokens (W3C Design Tokens format). $value = Classic · Light; every theme in $extensions.modes. Derived from dtf-research/design-tokens.json; status = kept | new | renamed | changed.",
+  "$extensions": {
+    "wtrain.themes": [
+      "light",
+      "dark",
+      "contrast-light",
+      "contrast-dark",
+      "ember-light",
+      "ember-dark"
+    ],
+    "wtrain.selectors": "data-theme light|dark × data-accent classic|contrast|ember"
+  },
+  "color": {
+    "bg": {
+      "$type": "color",
+      "$value": "#F2F2F2",
+      "$description": "Page canvas behind every island; cards are separated by it, never by shadows. Source: color.background.page. Status: kept.",
+      "$extensions": {
+        "wtrain.status": "kept",
+        "wtrain.source": "color.background.page",
+        "wtrain.css": "--wt-bg",
+        "modes": {
+          "light": "#F2F2F2",
+          "dark": "#161617",
+          "contrast-light": "#F2F2F2",
+          "contrast-dark": "#161617",
+          "ember-light": "#F2F2F2",
+          "ember-dark": "#161617"
+        }
+      }
+    },
+    "surface": {
+      "$type": "color",
+      "$value": "#FFFFFF",
+      "$description": "Islands: cards, panels, rail widgets, nav item hover and active pill, secondary buttons. Source: color.background.surface. Status: kept.",
+      "$extensions": {
+        "wtrain.status": "kept",
+        "wtrain.source": "color.background.surface",
+        "wtrain.css": "--wt-surface",
+        "modes": {
+          "light": "#FFFFFF",
+          "dark": "#232324",
+          "contrast-light": "#FFFFFF",
+          "contrast-dark": "#232324",
+          "ember-light": "#FFFFFF",
+          "ember-dark": "#232324"
+        }
+      }
+    },
+    "sunken": {
+      "$type": "color",
+      "$value": "#F2F2F2",
+      "$description": "Chip, minimal button and segmented-track fill on `wt-surface`; gap rows. Source: color.button.minimal. Status: kept.",
+      "$extensions": {
+        "wtrain.status": "kept",
+        "wtrain.source": "color.button.minimal",
+        "wtrain.css": "--wt-sunken",
+        "modes": {
+          "light": "#F2F2F2",
+          "dark": "#333333",
+          "contrast-light": "#F2F2F2",
+          "contrast-dark": "#333333",
+          "ember-light": "#F2F2F2",
+          "ember-dark": "#333333"
+        }
+      }
+    },
+    "sunken-hover": {
+      "$type": "color",
+      "$value": "#E5E5E5",
+      "$description": "Hover on chips, minimal buttons and list rows. Source: color.button.minimal-hover. Status: new.",
+      "$extensions": {
+        "wtrain.status": "new",
+        "wtrain.source": "color.button.minimal-hover",
+        "wtrain.css": "--wt-sunken-hover",
+        "modes": {
+          "light": "#E5E5E5",
+          "dark": "#2C2C2D",
+          "contrast-light": "#E5E5E5",
+          "contrast-dark": "#2C2C2D",
+          "ember-light": "#E5E5E5",
+          "ember-dark": "#2C2C2D"
+        }
+      }
+    },
+    "sunken-pressed": {
+      "$type": "color",
+      "$value": "#DBDBDB",
+      "$description": "Pressed chips, minimal buttons and rows. Source: color.button.minimal-pressed. Status: new.",
+      "$extensions": {
+        "wtrain.status": "new",
+        "wtrain.source": "color.button.minimal-pressed",
+        "wtrain.css": "--wt-sunken-pressed",
+        "modes": {
+          "light": "#DBDBDB",
+          "dark": "#2C2C2D",
+          "contrast-light": "#DBDBDB",
+          "contrast-dark": "#2C2C2D",
+          "ember-light": "#DBDBDB",
+          "ember-dark": "#2C2C2D"
+        }
+      }
+    },
+    "field": {
+      "$type": "color",
+      "$value": "#F5F5F5",
+      "$description": "Text input and select fill, always with a `wt-control` border. Source: color.background.field. Status: new.",
+      "$extensions": {
+        "wtrain.status": "new",
+        "wtrain.source": "color.background.field",
+        "wtrain.css": "--wt-field",
+        "modes": {
+          "light": "#F5F5F5",
+          "dark": "#2C2C2D",
+          "contrast-light": "#F5F5F5",
+          "contrast-dark": "#2C2C2D",
+          "ember-light": "#F5F5F5",
+          "ember-dark": "#2C2C2D"
+        }
+      }
+    },
+    "field-focus": {
+      "$type": "color",
+      "$value": "#FFFFFF",
+      "$description": "Text input and select fill while focused. Source: components/modal.md; gray.gray-23 (dark, sampled from modal/input-focus--dark). Status: new.",
+      "$extensions": {
+        "wtrain.status": "new",
+        "wtrain.source": "components/modal",
+        "wtrain.css": "--wt-field-focus",
+        "modes": {
+          "light": "#FFFFFF",
+          "dark": "#1C1C1C",
+          "contrast-light": "#FFFFFF",
+          "contrast-dark": "#1C1C1C",
+          "ember-light": "#FFFFFF",
+          "ember-dark": "#1C1C1C"
+        }
+      }
+    },
+    "popover": {
+      "$type": "color",
+      "$value": "#FFFFFF",
+      "$description": "Popovers, dropdowns, toasts and the chart tooltip. Source: color.background.popover. Status: new.",
+      "$extensions": {
+        "wtrain.status": "new",
+        "wtrain.source": "color.background.popover",
+        "wtrain.css": "--wt-popover",
+        "modes": {
+          "light": "#FFFFFF",
+          "dark": "#1F1F1F",
+          "contrast-light": "#FFFFFF",
+          "contrast-dark": "#1F1F1F",
+          "ember-light": "#FFFFFF",
+          "ember-dark": "#1F1F1F"
+        }
+      }
+    },
+    "raised": {
+      "$type": "color",
+      "$value": "#FFFFFF",
+      "$description": "Secondary button fill (raised by `shadow-raised`). Source: color.button.secondary. Status: new.",
+      "$extensions": {
+        "wtrain.status": "new",
+        "wtrain.source": "color.button.secondary",
+        "wtrain.css": "--wt-raised",
+        "modes": {
+          "light": "#FFFFFF",
+          "dark": "#2C2C2D",
+          "contrast-light": "#FFFFFF",
+          "contrast-dark": "#2C2C2D",
+          "ember-light": "#FFFFFF",
+          "ember-dark": "#2C2C2D"
+        }
+      }
+    },
+    "header": {
+      "$type": "color",
+      "$value": "#D9F0FF",
+      "$description": "The tinted app header behind the wordmark; set per accent preset. Source: color.background.header-brand; tokens-raw.json presets. Status: new.",
+      "$extensions": {
+        "wtrain.status": "new",
+        "wtrain.source": "color.background",
+        "wtrain.css": "--wt-header",
+        "modes": {
+          "light": "#D9F0FF",
+          "dark": "#26282B",
+          "contrast-light": "#F5F5F5",
+          "contrast-dark": "#121212",
+          "ember-light": "#FFE4D9",
+          "ember-dark": "#2B2726"
+        }
+      }
+    },
+    "tabbar-icon": {
+      "$type": "color",
+      "$value": "#000000",
+      "$description": "Inactive icons on the glass tab bar. Source: components/mobile-tabbar.md (item colour #000000 / #FFFFFF). Status: new.",
+      "$extensions": {
+        "wtrain.status": "new",
+        "wtrain.source": "components/mobile-tabbar",
+        "wtrain.css": "--wt-tabbar-icon",
+        "modes": {
+          "light": "#000000",
+          "dark": "#FFFFFF",
+          "contrast-light": "#000000",
+          "contrast-dark": "#FFFFFF",
+          "ember-light": "#000000",
+          "ember-dark": "#FFFFFF"
+        }
+      }
+    },
+    "ink": {
+      "$type": "color",
+      "$value": "#000000",
+      "$description": "Primary text and numbers on `wt-bg`, `wt-surface`, `wt-sunken`, `wt-header` and every wash (≥7:1 everywhere). Source: color.text.primary. Status: kept.",
+      "$extensions": {
+        "wtrain.status": "kept",
+        "wtrain.source": "color.text.primary",
+        "wtrain.css": "--wt-ink",
+        "modes": {
+          "light": "#000000",
+          "dark": "#C9CCCF",
+          "contrast-light": "#000000",
+          "contrast-dark": "#C9CCCF",
+          "ember-light": "#000000",
+          "ember-dark": "#C9CCCF"
+        }
+      }
+    },
+    "muted": {
+      "$type": "color",
+      "$value": "#595959",
+      "$description": "Secondary text: meta lines, labels, inactive tabs, axis text. ≥4.5:1 on `wt-bg`, `wt-surface`, `wt-sunken`, `wt-header`. Source: color.text.secondary. Status: kept.",
+      "$extensions": {
+        "wtrain.status": "kept",
+        "wtrain.source": "color.text.secondary",
+        "wtrain.css": "--wt-muted",
+        "modes": {
+          "light": "#595959",
+          "dark": "#969C9D",
+          "contrast-light": "#595959",
+          "contrast-dark": "#969C9D",
+          "ember-light": "#595959",
+          "ember-dark": "#969C9D"
+        }
+      }
+    },
+    "line": {
+      "$type": "color",
+      "$value": "#E5E5E5",
+      "$description": "Hairlines between rows, chart grid, skeleton bars. Decorative only. Source: color.border.default. Status: kept.",
+      "$extensions": {
+        "wtrain.status": "kept",
+        "wtrain.source": "color.border.default",
+        "wtrain.css": "--wt-line",
+        "modes": {
+          "light": "#E5E5E5",
+          "dark": "#353436",
+          "contrast-light": "#E5E5E5",
+          "contrast-dark": "#353436",
+          "ember-light": "#E5E5E5",
+          "ember-dark": "#353436"
+        }
+      }
+    },
+    "control": {
+      "$type": "color",
+      "$value": "#808080",
+      "$description": "1 px border of inputs, selects, checkboxes and the stepper: ≥3:1 on `wt-surface` and `wt-field` in both modes. dtf draws no field border (1.09:1); this is a recorded deviation. Source: gray-60 (color.text.tertiary). Status: kept.",
+      "$extensions": {
+        "wtrain.status": "kept",
+        "wtrain.source": "gray-60 (color.text.tertiary)",
+        "wtrain.css": "--wt-control",
+        "modes": {
+          "light": "#808080",
+          "dark": "#808080",
+          "contrast-light": "#808080",
+          "contrast-dark": "#808080",
+          "ember-light": "#808080",
+          "ember-dark": "#808080"
+        }
+      }
+    },
+    "accent": {
+      "$type": "color",
+      "$value": "#0B5DD7",
+      "$description": "Links, primary buttons, active nav icon, selected borders, data series. Text on `wt-surface` and `wt-bg` only. Source: color.accent.default. Status: kept.",
+      "$extensions": {
+        "wtrain.status": "kept",
+        "wtrain.source": "color.accent.default",
+        "wtrain.css": "--wt-accent",
+        "modes": {
+          "light": "#0B5DD7",
+          "dark": "#418AF4",
+          "contrast-light": "#0B5DD7",
+          "contrast-dark": "#418AF4",
+          "ember-light": "#C2410C",
+          "ember-dark": "#F06A2E"
+        }
+      }
+    },
+    "accent-strong": {
+      "$type": "color",
+      "$value": "#2664BF",
+      "$description": "Primary button and link hover. Source: color.accent.hover. Status: kept.",
+      "$extensions": {
+        "wtrain.status": "kept",
+        "wtrain.source": "color.accent.hover",
+        "wtrain.css": "--wt-accent-strong",
+        "modes": {
+          "light": "#2664BF",
+          "dark": "#598FDE",
+          "contrast-light": "#2664BF",
+          "contrast-dark": "#598FDE",
+          "ember-light": "#9A3412",
+          "ember-dark": "#FF9A68"
+        }
+      }
+    },
+    "accent-pressed": {
+      "$type": "color",
+      "$value": "#2A6DD1",
+      "$description": "Primary button pressed. Classic dark deviates from dtf's #3367B5, which fails with the dark label. Source: color.accent.pressed. Status: new.",
+      "$extensions": {
+        "wtrain.status": "new",
+        "wtrain.source": "color.accent.pressed",
+        "wtrain.css": "--wt-accent-pressed",
+        "modes": {
+          "light": "#2A6DD1",
+          "dark": "#4D8CE9",
+          "contrast-light": "#2A6DD1",
+          "contrast-dark": "#4D8CE9",
+          "ember-light": "#AE3A0F",
+          "ember-dark": "#F8824B"
+        }
+      }
+    },
+    "accent-ink": {
+      "$type": "color",
+      "$value": "#FFFFFF",
+      "$description": "Label on `wt-accent`, `wt-accent-strong` and `wt-accent-pressed` fills (≥5:1). Near-black in dark presets because white on dtf's dark blue is 3.41:1. Source: color.text.on-accent; accessibility.md. Status: kept.",
+      "$extensions": {
+        "wtrain.status": "kept",
+        "wtrain.source": "color.text",
+        "wtrain.css": "--wt-accent-ink",
+        "modes": {
+          "light": "#FFFFFF",
+          "dark": "#161617",
+          "contrast-light": "#FFFFFF",
+          "contrast-dark": "#161617",
+          "ember-light": "#FFFFFF",
+          "ember-dark": "#1A0B03"
+        }
+      }
+    },
+    "accent-wash": {
+      "$type": "color",
+      "$value": "#E5F0FF",
+      "$description": "Selected chip and segment, current set, \"next\" chip ground. Source: color.background.selected. Status: kept.",
+      "$extensions": {
+        "wtrain.status": "kept",
+        "wtrain.source": "color.background.selected",
+        "wtrain.css": "--wt-accent-wash",
+        "modes": {
+          "light": "#E5F0FF",
+          "dark": "#39393A",
+          "contrast-light": "#E5F0FF",
+          "contrast-dark": "#39393A",
+          "ember-light": "#FBE9E1",
+          "ember-dark": "#3A1D10"
+        }
+      }
+    },
+    "accent-wash-ink": {
+      "$type": "color",
+      "$value": "#0B5DD7",
+      "$description": "Text on `wt-accent-wash` (≥4.5:1). Source: color.background.selected; contrast check. Status: new.",
+      "$extensions": {
+        "wtrain.status": "new",
+        "wtrain.source": "color.background",
+        "wtrain.css": "--wt-accent-wash-ink",
+        "modes": {
+          "light": "#0B5DD7",
+          "dark": "#C9CCCF",
+          "contrast-light": "#0B5DD7",
+          "contrast-dark": "#C9CCCF",
+          "ember-light": "#9A3412",
+          "ember-dark": "#C9CCCF"
+        }
+      }
+    },
+    "focus": {
+      "$type": "color",
+      "$value": "{wt-accent}",
+      "$description": "Focus ring: 2 px solid, 2 px offset, on every control. Equals `wt-accent` in every preset; ≥3:1 on page, surface and header. Source: accessibility.md (dtf has no focus style). Status: kept.",
+      "$extensions": {
+        "wtrain.status": "kept",
+        "wtrain.source": "accessibility",
+        "wtrain.css": "--wt-focus",
+        "modes": {
+          "light": "{wt-accent}",
+          "dark": "{wt-accent}",
+          "contrast-light": "{wt-accent}",
+          "contrast-dark": "{wt-accent}",
+          "ember-light": "{wt-accent}",
+          "ember-dark": "{wt-accent}"
+        }
+      }
+    },
+    "focus-halo": {
+      "$type": "color",
+      "$value": "#E6EFFD",
+      "$description": "The soft 3 px halo around a focused field and a hovered radio. Ember light uses its own wash, derived. Source: color-measured.focus-ring-field; shadow.field-focus. Status: new.",
+      "$extensions": {
+        "wtrain.status": "new",
+        "wtrain.source": "color-measured",
+        "wtrain.css": "--wt-focus-halo",
+        "modes": {
+          "light": "#E6EFFD",
+          "dark": "rgba(255, 255, 255, .06)",
+          "contrast-light": "#E6EFFD",
+          "contrast-dark": "rgba(255, 255, 255, .06)",
+          "ember-light": "#FBE9E1",
+          "ember-dark": "rgba(255, 255, 255, .06)"
+        }
+      }
+    },
+    "positive": {
+      "$type": "color",
+      "$value": "#237F2C",
+      "$description": "Saved, positive change, established. Always with an icon or word. Darkened from dtf's #30B03D (2.84:1). Source: color.status.positive. Status: kept.",
+      "$extensions": {
+        "wtrain.status": "kept",
+        "wtrain.source": "color.status.positive",
+        "wtrain.css": "--wt-positive",
+        "modes": {
+          "light": "#237F2C",
+          "dark": "#38B044",
+          "contrast-light": "#237F2C",
+          "contrast-dark": "#38B044",
+          "ember-light": "#237F2C",
+          "ember-dark": "#38B044"
+        }
+      }
+    },
+    "positive-wash": {
+      "$type": "color",
+      "$value": "#E5F7E7",
+      "$description": "Ground of positive chips and messages; text on it is `wt-ink`. Source: color.status.positive-subtle. Status: new.",
+      "$extensions": {
+        "wtrain.status": "new",
+        "wtrain.source": "color.status.positive-subtle",
+        "wtrain.css": "--wt-positive-wash",
+        "modes": {
+          "light": "#E5F7E7",
+          "dark": "#263629",
+          "contrast-light": "#E5F7E7",
+          "contrast-dark": "#263629",
+          "ember-light": "#E5F7E7",
+          "ember-dark": "#263629"
+        }
+      }
+    },
+    "caution": {
+      "$type": "color",
+      "$value": "#986400",
+      "$description": "Waiting to sync, tentative, offline. Darkened from dtf's #FFA800 in light (1.93:1). Source: color.status.rating. Status: kept.",
+      "$extensions": {
+        "wtrain.status": "kept",
+        "wtrain.source": "color.status.rating",
+        "wtrain.css": "--wt-caution",
+        "modes": {
+          "light": "#986400",
+          "dark": "#FFA800",
+          "contrast-light": "#986400",
+          "contrast-dark": "#FFA800",
+          "ember-light": "#986400",
+          "ember-dark": "#FFA800"
+        }
+      }
+    },
+    "caution-wash": {
+      "$type": "color",
+      "$value": "#FFF8E0",
+      "$description": "Ground of the offline, syncing and signed-out banners; text and links on it are `wt-ink`. Dark is rgba(255, 255, 255, .06) over `wt-surface`. Source: color.background.warning. Status: new.",
+      "$extensions": {
+        "wtrain.status": "new",
+        "wtrain.source": "color.background.warning",
+        "wtrain.css": "--wt-caution-wash",
+        "modes": {
+          "light": "#FFF8E0",
+          "dark": "#303031",
+          "contrast-light": "#FFF8E0",
+          "contrast-dark": "#303031",
+          "ember-light": "#FFF8E0",
+          "ember-dark": "#303031"
+        }
+      }
+    },
+    "negative": {
+      "$type": "color",
+      "$value": "#DD101E",
+      "$description": "Errors, invalid fields, negative change, failed sets. Darkened (light) and lightened (dark) from dtf to reach 4.5:1. Source: color.status.negative. Status: kept.",
+      "$extensions": {
+        "wtrain.status": "kept",
+        "wtrain.source": "color.status.negative",
+        "wtrain.css": "--wt-negative",
+        "modes": {
+          "light": "#DD101E",
+          "dark": "#E26F77",
+          "contrast-light": "#DD101E",
+          "contrast-dark": "#E26F77",
+          "ember-light": "#DD101E",
+          "ember-dark": "#E26F77"
+        }
+      }
+    },
+    "negative-strong": {
+      "$type": "color",
+      "$value": "#B20D18",
+      "$description": "Danger button hover and pressed fill, as the accent steps to `wt-accent-strong` (7.1:1 light, 7.6:1 dark with `wt-negative-ink`). Source: color.accent.hover pattern; contrast check. Status: new.",
+      "$extensions": {
+        "wtrain.status": "new",
+        "wtrain.source": "color.accent",
+        "wtrain.css": "--wt-negative-strong",
+        "modes": {
+          "light": "#B20D18",
+          "dark": "#EB8D93",
+          "contrast-light": "#B20D18",
+          "contrast-dark": "#EB8D93",
+          "ember-light": "#B20D18",
+          "ember-dark": "#EB8D93"
+        }
+      }
+    },
+    "negative-wash": {
+      "$type": "color",
+      "$value": "#FFE7E9",
+      "$description": "Ground of error messages and the failed banner; text on it is `wt-ink`. Source: color.status.negative-subtle. Status: new.",
+      "$extensions": {
+        "wtrain.status": "new",
+        "wtrain.source": "color.status.negative-subtle",
+        "wtrain.css": "--wt-negative-wash",
+        "modes": {
+          "light": "#FFE7E9",
+          "dark": "#463536",
+          "contrast-light": "#FFE7E9",
+          "contrast-dark": "#463536",
+          "ember-light": "#FFE7E9",
+          "ember-dark": "#463536"
+        }
+      }
+    },
+    "negative-ink": {
+      "$type": "color",
+      "$value": "#FFFFFF",
+      "$description": "Label on a `wt-negative` fill (the danger button). Source: contrast check. Status: new.",
+      "$extensions": {
+        "wtrain.status": "new",
+        "wtrain.source": "contrast check",
+        "wtrain.css": "--wt-negative-ink",
+        "modes": {
+          "light": "#FFFFFF",
+          "dark": "#161617",
+          "contrast-light": "#FFFFFF",
+          "contrast-dark": "#161617",
+          "ember-light": "#FFFFFF",
+          "ember-dark": "#161617"
+        }
+      }
+    },
+    "overlay": {
+      "$type": "color",
+      "$value": "rgba(0, 0, 0, .5)",
+      "$description": "Dialog underlay, with `blur-overlay`. Source: modal.md. Status: kept.",
+      "$extensions": {
+        "wtrain.status": "kept",
+        "wtrain.source": "modal.md",
+        "wtrain.css": "--wt-overlay",
+        "modes": {
+          "light": "rgba(0, 0, 0, .5)",
+          "dark": "rgba(0, 0, 0, .5)",
+          "contrast-light": "rgba(0, 0, 0, .5)",
+          "contrast-dark": "rgba(0, 0, 0, .5)",
+          "ember-light": "rgba(0, 0, 0, .5)",
+          "ember-dark": "rgba(0, 0, 0, .5)"
+        }
+      }
+    },
+    "glass": {
+      "$type": "color",
+      "$value": "rgba(255, 255, 255, .5)",
+      "$description": "Floating tab bar and action pill, with `blur-glass`. Source: color.glass.floating. Status: new.",
+      "$extensions": {
+        "wtrain.status": "new",
+        "wtrain.source": "color.glass.floating",
+        "wtrain.css": "--wt-glass",
+        "modes": {
+          "light": "rgba(255, 255, 255, .5)",
+          "dark": "rgba(59, 59, 59, .26)",
+          "contrast-light": "rgba(255, 255, 255, .5)",
+          "contrast-dark": "rgba(59, 59, 59, .26)",
+          "ember-light": "rgba(255, 255, 255, .5)",
+          "ember-dark": "rgba(59, 59, 59, .26)"
+        }
+      }
+    },
+    "glass-border": {
+      "$type": "color",
+      "$value": "rgba(218, 218, 218, .31)",
+      "$description": "Hairline around glass bars. Source: color.glass.floating-border. Status: new.",
+      "$extensions": {
+        "wtrain.status": "new",
+        "wtrain.source": "color.glass.floating-border",
+        "wtrain.css": "--wt-glass-border",
+        "modes": {
+          "light": "rgba(218, 218, 218, .31)",
+          "dark": "rgba(255, 255, 255, .01)",
+          "contrast-light": "rgba(218, 218, 218, .31)",
+          "contrast-dark": "rgba(255, 255, 255, .01)",
+          "ember-light": "rgba(218, 218, 218, .31)",
+          "ember-dark": "rgba(255, 255, 255, .01)"
+        }
+      }
+    }
+  },
+  "shadow": {
+    "raised": {
+      "$type": "shadow",
+      "$value": "0 0 2px rgba(0, 0, 0, .04), 0 1px 2px rgba(0, 0, 0, .1), inset 0 -1px 0 rgba(0, 0, 0, .06)",
+      "$description": "Secondary buttons and the selected segment. Status: changed. Source: shadow.button-secondary.",
+      "$extensions": {
+        "wtrain.status": "changed",
+        "wtrain.source": "shadow.button-secondary",
+        "wtrain.css": "--shadow-raised",
+        "modes": {
+          "light": "0 0 2px rgba(0, 0, 0, .04), 0 1px 2px rgba(0, 0, 0, .1), inset 0 -1px 0 rgba(0, 0, 0, .06)",
+          "dark": "inset 0 0 0 1px rgba(255, 255, 255, .02), 0 1px 3px rgba(0, 0, 0, .14)",
+          "contrast-light": "0 0 2px rgba(0, 0, 0, .04), 0 1px 2px rgba(0, 0, 0, .1), inset 0 -1px 0 rgba(0, 0, 0, .06)",
+          "contrast-dark": "inset 0 0 0 1px rgba(255, 255, 255, .02), 0 1px 3px rgba(0, 0, 0, .14)",
+          "ember-light": "0 0 2px rgba(0, 0, 0, .04), 0 1px 2px rgba(0, 0, 0, .1), inset 0 -1px 0 rgba(0, 0, 0, .06)",
+          "ember-dark": "inset 0 0 0 1px rgba(255, 255, 255, .02), 0 1px 3px rgba(0, 0, 0, .14)"
+        }
+      }
+    },
+    "raised-hover": {
+      "$type": "shadow",
+      "$value": "0 2px 4px rgba(0, 0, 0, .09), inset 0 -1px 0 rgba(0, 0, 0, .06)",
+      "$description": "Secondary button hover. Status: new. Source: shadow.button-secondary-hover.",
+      "$extensions": {
+        "wtrain.status": "new",
+        "wtrain.source": "shadow.button-secondary-hover",
+        "wtrain.css": "--shadow-raised-hover",
+        "modes": {
+          "light": "0 2px 4px rgba(0, 0, 0, .09), inset 0 -1px 0 rgba(0, 0, 0, .06)",
+          "dark": "inset 0 0 0 1px rgba(255, 255, 255, .05), 0 1px 4px rgba(0, 0, 0, .22)",
+          "contrast-light": "0 2px 4px rgba(0, 0, 0, .09), inset 0 -1px 0 rgba(0, 0, 0, .06)",
+          "contrast-dark": "inset 0 0 0 1px rgba(255, 255, 255, .05), 0 1px 4px rgba(0, 0, 0, .22)",
+          "ember-light": "0 2px 4px rgba(0, 0, 0, .09), inset 0 -1px 0 rgba(0, 0, 0, .06)",
+          "ember-dark": "inset 0 0 0 1px rgba(255, 255, 255, .05), 0 1px 4px rgba(0, 0, 0, .22)"
+        }
+      }
+    },
+    "raised-pressed": {
+      "$type": "shadow",
+      "$value": "0 0 2px rgba(0, 0, 0, .05), inset 0 -1px 0 rgba(0, 0, 0, .06)",
+      "$description": "Secondary button pressed. Status: new. Source: shadow.button-secondary-pressed.",
+      "$extensions": {
+        "wtrain.status": "new",
+        "wtrain.source": "shadow.button-secondary-pressed",
+        "wtrain.css": "--shadow-raised-pressed",
+        "modes": {
+          "light": "0 0 2px rgba(0, 0, 0, .05), inset 0 -1px 0 rgba(0, 0, 0, .06)",
+          "dark": "inset 0 0 0 1px rgba(255, 255, 255, .1), 0 1px 4px rgba(0, 0, 0, .29)",
+          "contrast-light": "0 0 2px rgba(0, 0, 0, .05), inset 0 -1px 0 rgba(0, 0, 0, .06)",
+          "contrast-dark": "inset 0 0 0 1px rgba(255, 255, 255, .1), 0 1px 4px rgba(0, 0, 0, .29)",
+          "ember-light": "0 0 2px rgba(0, 0, 0, .05), inset 0 -1px 0 rgba(0, 0, 0, .06)",
+          "ember-dark": "inset 0 0 0 1px rgba(255, 255, 255, .1), 0 1px 4px rgba(0, 0, 0, .29)"
+        }
+      }
+    },
+    "floating": {
+      "$type": "shadow",
+      "$value": "0 4px 20px rgba(0, 0, 0, .08), 0 0 1px rgba(0, 0, 0, .16)",
+      "$description": "Popovers, toasts, glass bars. Never on cards. Status: renamed from shadow-overlay. Source: shadow.floating.",
+      "$extensions": {
+        "wtrain.status": "renamed from shadow-overlay",
+        "wtrain.source": "shadow.floating",
+        "wtrain.css": "--shadow-floating",
+        "modes": {
+          "light": "0 4px 20px rgba(0, 0, 0, .08), 0 0 1px rgba(0, 0, 0, .16)",
+          "dark": "0 4px 20px rgba(103, 103, 103, .32), 0 0 0 1px #363636",
+          "contrast-light": "0 4px 20px rgba(0, 0, 0, .08), 0 0 1px rgba(0, 0, 0, .16)",
+          "contrast-dark": "0 4px 20px rgba(103, 103, 103, .32), 0 0 0 1px #363636",
+          "ember-light": "0 4px 20px rgba(0, 0, 0, .08), 0 0 1px rgba(0, 0, 0, .16)",
+          "ember-dark": "0 4px 20px rgba(103, 103, 103, .32), 0 0 0 1px #363636"
+        }
+      }
+    }
+  },
+  "spacing": {
+    "space-2": {
+      "$type": "dimension",
+      "$value": "2px",
+      "$description": "Hairline offsets. Source: space.2.",
+      "$extensions": {
+        "wtrain.status": null,
+        "wtrain.source": "space",
+        "wtrain.css": "--space-2"
+      }
+    },
+    "space-4": {
+      "$type": "dimension",
+      "$value": "4px",
+      "$description": "Gap between list items and nav items. Source: space.4.",
+      "$extensions": {
+        "wtrain.status": null,
+        "wtrain.source": "space",
+        "wtrain.css": "--space-4"
+      }
+    },
+    "space-6": {
+      "$type": "dimension",
+      "$value": "6px",
+      "$description": "Half-step: chip icon gap. Source: space.6.",
+      "$extensions": {
+        "wtrain.status": null,
+        "wtrain.source": "space",
+        "wtrain.css": "--space-6"
+      }
+    },
+    "space-8": {
+      "$type": "dimension",
+      "$value": "8px",
+      "$description": "Gap between islands and between chips. Source: space.8.",
+      "$extensions": {
+        "wtrain.status": null,
+        "wtrain.source": "space",
+        "wtrain.css": "--space-8"
+      }
+    },
+    "space-10": {
+      "$type": "dimension",
+      "$value": "10px",
+      "$description": "Half-step: nav item inner padding, dot gaps. Source: space.10.",
+      "$extensions": {
+        "wtrain.status": null,
+        "wtrain.source": "space",
+        "wtrain.css": "--space-10"
+      }
+    },
+    "space-12": {
+      "$type": "dimension",
+      "$value": "12px",
+      "$description": "Under titles; icon to label. Source: space.12.",
+      "$extensions": {
+        "wtrain.status": null,
+        "wtrain.source": "space",
+        "wtrain.css": "--space-12"
+      }
+    },
+    "space-16": {
+      "$type": "dimension",
+      "$value": "16px",
+      "$description": "Phone side padding, rail widget padding and gap. Source: space.16.",
+      "$extensions": {
+        "wtrain.status": null,
+        "wtrain.source": "space",
+        "wtrain.css": "--space-16"
+      }
+    },
+    "space-20": {
+      "$type": "dimension",
+      "$value": "20px",
+      "$description": "Island padding. Source: space.20.",
+      "$extensions": {
+        "wtrain.status": null,
+        "wtrain.source": "space",
+        "wtrain.css": "--space-20"
+      }
+    },
+    "space-24": {
+      "$type": "dimension",
+      "$value": "24px",
+      "$description": "Large gaps; 1024 px column gutter. Source: space.24.",
+      "$extensions": {
+        "wtrain.status": null,
+        "wtrain.source": "space",
+        "wtrain.css": "--space-24"
+      }
+    },
+    "space-35": {
+      "$type": "dimension",
+      "$value": "35px",
+      "$description": "Extra right padding of article text blocks. Source: space.35.",
+      "$extensions": {
+        "wtrain.status": null,
+        "wtrain.source": "space",
+        "wtrain.css": "--space-35"
+      }
+    }
+  },
+  "radius": {
+    "radius-xs": {
+      "$type": "dimension",
+      "$value": "2px",
+      "$description": "Chart bars. Status: new. Source: radius.xs.",
+      "$extensions": {
+        "wtrain.status": "new",
+        "wtrain.source": "radius.xs",
+        "wtrain.css": "--radius-xs"
+      }
+    },
+    "radius-sm": {
+      "$type": "dimension",
+      "$value": "4px",
+      "$description": "Checkbox control. Status: kept. Source: radius.sm.",
+      "$extensions": {
+        "wtrain.status": "kept",
+        "wtrain.source": "radius.sm",
+        "wtrain.css": "--radius-sm"
+      }
+    },
+    "radius-media": {
+      "$type": "dimension",
+      "$value": "10px",
+      "$description": "Media and the chart frame. Status: renamed from radius-lg (same value). Source: radius.media.",
+      "$extensions": {
+        "wtrain.status": "renamed from radius-lg (same value)",
+        "wtrain.source": "radius.media",
+        "wtrain.css": "--radius-media"
+      }
+    },
+    "radius-md": {
+      "$type": "dimension",
+      "$value": "12px",
+      "$description": "Theme tile previews, rail skeleton bars. Status: changed (was 6px). Source: radius.md.",
+      "$extensions": {
+        "wtrain.status": "changed (was 6px)",
+        "wtrain.source": "radius.md",
+        "wtrain.css": "--radius-md"
+      }
+    },
+    "radius-island": {
+      "$type": "dimension",
+      "$value": "24px",
+      "$description": "Islands: cards, panels, widgets, popovers, dialogs. Renders 28.656px with corner-shape superellipse. Status: new. Source: radius.island.",
+      "$extensions": {
+        "wtrain.status": "new",
+        "wtrain.source": "radius.island",
+        "wtrain.css": "--radius-island"
+      }
+    },
+    "radius-pill": {
+      "$type": "dimension",
+      "$value": "9999px",
+      "$description": "Every button, chip, field and bar: radius equals the control height. Status: new. Source: radius.pill.",
+      "$extensions": {
+        "wtrain.status": "new",
+        "wtrain.source": "radius.pill",
+        "wtrain.css": "--radius-pill"
+      }
+    }
+  },
+  "size": {
+    "size-control-s": {
+      "$type": "dimension",
+      "$value": "28px",
+      "$description": "Small buttons and chips (visual); hit area extended to 44px. Source: size.button-s.",
+      "$extensions": {
+        "wtrain.status": null,
+        "wtrain.source": "size.button-s",
+        "wtrain.css": "--size-control-s"
+      }
+    },
+    "size-control-m": {
+      "$type": "dimension",
+      "$value": "34px",
+      "$description": "Medium buttons and chips. Source: size.button-m.",
+      "$extensions": {
+        "wtrain.status": null,
+        "wtrain.source": "size.button-m",
+        "wtrain.css": "--size-control-m"
+      }
+    },
+    "size-control-l": {
+      "$type": "dimension",
+      "$value": "42px",
+      "$description": "Default buttons; hit area extended to 44px. Source: size.button-l.",
+      "$extensions": {
+        "wtrain.status": null,
+        "wtrain.source": "size.button-l",
+        "wtrain.css": "--size-control-l"
+      }
+    },
+    "size-control-xl": {
+      "$type": "dimension",
+      "$value": "48px",
+      "$description": "Workout controls: Log-screen pills, RIR track segments, stepper buttons, set rows. Decision 3. Source: size.button-xl.",
+      "$extensions": {
+        "wtrain.status": null,
+        "wtrain.source": "size.button-xl",
+        "wtrain.css": "--size-control-xl"
+      }
+    },
+    "size-target-min": {
+      "$type": "dimension",
+      "$value": "44px",
+      "$description": "Minimum hit area outside a workout (WTrain requirement).",
+      "$extensions": {
+        "wtrain.status": null,
+        "wtrain.source": null,
+        "wtrain.css": "--size-target-min"
+      }
+    },
+    "size-target-workout": {
+      "$type": "dimension",
+      "$value": "48px",
+      "$description": "Minimum hit area during a workout (WTrain requirement).",
+      "$extensions": {
+        "wtrain.status": null,
+        "wtrain.source": null,
+        "wtrain.css": "--size-target-workout"
+      }
+    },
+    "size-nav-item": {
+      "$type": "dimension",
+      "$value": "48px",
+      "$description": "Left nav items. Source: size.nav-item.",
+      "$extensions": {
+        "wtrain.status": null,
+        "wtrain.source": "size.nav-item",
+        "wtrain.css": "--size-nav-item"
+      }
+    },
+    "size-tabbar": {
+      "$type": "dimension",
+      "$value": "50px",
+      "$description": "Phone glass tab bar, icon only (decision 4). Source: size.tabbar.",
+      "$extensions": {
+        "wtrain.status": null,
+        "wtrain.source": "size.tabbar",
+        "wtrain.css": "--size-tabbar"
+      }
+    },
+    "size-navbar": {
+      "$type": "dimension",
+      "$value": "56px",
+      "$description": "Tab strip and the sticky month header. Source: size.navbar.",
+      "$extensions": {
+        "wtrain.status": null,
+        "wtrain.source": "size.navbar",
+        "wtrain.css": "--size-navbar"
+      }
+    },
+    "size-header": {
+      "$type": "dimension",
+      "$value": "60px",
+      "$description": "App header. Source: size.header.",
+      "$extensions": {
+        "wtrain.status": null,
+        "wtrain.source": "size.header",
+        "wtrain.css": "--size-header"
+      }
+    },
+    "size-icon-sm": {
+      "$type": "dimension",
+      "$value": "16px",
+      "$description": "Icons in s buttons and compact counters. Source: size.icon-sm.",
+      "$extensions": {
+        "wtrain.status": null,
+        "wtrain.source": "size.icon-sm",
+        "wtrain.css": "--size-icon-sm"
+      }
+    },
+    "size-icon-md": {
+      "$type": "dimension",
+      "$value": "20px",
+      "$description": "Icons in rows, chips and counters. Source: size.icon-md.",
+      "$extensions": {
+        "wtrain.status": null,
+        "wtrain.source": "size.icon-md",
+        "wtrain.css": "--size-icon-md"
+      }
+    },
+    "size-icon-lg": {
+      "$type": "dimension",
+      "$value": "24px",
+      "$description": "Nav and header icons. Source: size.icon-lg.",
+      "$extensions": {
+        "wtrain.status": null,
+        "wtrain.source": "size.icon-lg",
+        "wtrain.css": "--size-icon-lg"
+      }
+    },
+    "size-icon-tabbar": {
+      "$type": "dimension",
+      "$value": "28px",
+      "$description": "Tab bar icons; also the width of the active tab underline. Source: size.icon-tabbar.",
+      "$extensions": {
+        "wtrain.status": null,
+        "wtrain.source": "size.icon-tabbar",
+        "wtrain.css": "--size-icon-tabbar"
+      }
+    },
+    "size-chip-reaction": {
+      "$type": "dimension",
+      "$value": "30px",
+      "$description": "Target-set and workout-set pills. Source: components/post-card.md (reaction pill).",
+      "$extensions": {
+        "wtrain.status": null,
+        "wtrain.source": "components/post-card",
+        "wtrain.css": "--size-chip-reaction"
+      }
+    },
+    "size-banner": {
+      "$type": "dimension",
+      "$value": "42px",
+      "$description": "Minimum height of the connection banner. Source: components/header.md (promo strip).",
+      "$extensions": {
+        "wtrain.status": null,
+        "wtrain.source": "components/header",
+        "wtrain.css": "--size-banner"
+      }
+    },
+    "size-row": {
+      "$type": "dimension",
+      "$value": "52px",
+      "$description": "Headline-list, checklist, summary and picker rows. Source: components/headline-card.md.",
+      "$extensions": {
+        "wtrain.status": null,
+        "wtrain.source": "components/headline-card.md",
+        "wtrain.css": "--size-row"
+      }
+    },
+    "size-dialog-header": {
+      "$type": "dimension",
+      "$value": "72px",
+      "$description": "Dialog header row. Source: components/modal.md.",
+      "$extensions": {
+        "wtrain.status": null,
+        "wtrain.source": "components/modal.md",
+        "wtrain.css": "--size-dialog-header"
+      }
+    },
+    "size-close": {
+      "$type": "dimension",
+      "$value": "32px",
+      "$description": "Dialog close button (hit area 48). Source: components/modal.md.",
+      "$extensions": {
+        "wtrain.status": null,
+        "wtrain.source": "components/modal.md",
+        "wtrain.css": "--size-close"
+      }
+    },
+    "size-avatar": {
+      "$type": "dimension",
+      "$value": "40px",
+      "$description": "Author slot of a workout card. Source: components/post-card.md (avatar).",
+      "$extensions": {
+        "wtrain.status": null,
+        "wtrain.source": "components/post-card",
+        "wtrain.css": "--size-avatar"
+      }
+    },
+    "size-avatar-sm": {
+      "$type": "dimension",
+      "$value": "36px",
+      "$description": "Days-since slot in picker rows. Source: components/search.md (result avatar).",
+      "$extensions": {
+        "wtrain.status": null,
+        "wtrain.source": "components/search",
+        "wtrain.css": "--size-avatar-sm"
+      }
+    },
+    "size-radio": {
+      "$type": "dimension",
+      "$value": "18px",
+      "$description": "Radio control. Source: components/settings-radio.md.",
+      "$extensions": {
+        "wtrain.status": null,
+        "wtrain.source": "components/settings-radio.md",
+        "wtrain.css": "--size-radio"
+      }
+    },
+    "size-checkbox": {
+      "$type": "dimension",
+      "$value": "20px",
+      "$description": "Checkbox control. Derived: dtf has no checkbox; the settings radio is 18.",
+      "$extensions": {
+        "wtrain.status": null,
+        "wtrain.source": null,
+        "wtrain.css": "--size-checkbox"
+      }
+    },
+    "size-tile-preview": {
+      "$type": "dimension",
+      "$value": "116px",
+      "$description": "Theme tile preview height. Source: components/theme-tiles.md.",
+      "$extensions": {
+        "wtrain.status": null,
+        "wtrain.source": "components/theme-tiles.md",
+        "wtrain.css": "--size-tile-preview"
+      }
+    },
+    "size-nav-list": {
+      "$type": "dimension",
+      "$value": "202px",
+      "$description": "Desktop nav item width. Source: components/nav-item.md.",
+      "$extensions": {
+        "wtrain.status": null,
+        "wtrain.source": "components/nav-item.md",
+        "wtrain.css": "--size-nav-list"
+      }
+    },
+    "size-skeleton-block": {
+      "$type": "dimension",
+      "$value": "96px",
+      "$description": "Skeleton block placeholder. WTrain.",
+      "$extensions": {
+        "wtrain.status": null,
+        "wtrain.source": null,
+        "wtrain.css": "--size-skeleton-block"
+      }
+    },
+    "size-textarea-min": {
+      "$type": "dimension",
+      "$value": "120px",
+      "$description": "Minimum height of a multiline input. WTrain.",
+      "$extensions": {
+        "wtrain.status": null,
+        "wtrain.source": null,
+        "wtrain.css": "--size-textarea-min"
+      }
+    },
+    "size-popover-max": {
+      "$type": "dimension",
+      "$value": "320px",
+      "$description": "Maximum height of a dropdown list before it scrolls. WTrain.",
+      "$extensions": {
+        "wtrain.status": null,
+        "wtrain.source": null,
+        "wtrain.css": "--size-popover-max"
+      }
+    }
+  },
+  "layout": {
+    "layout-frame": {
+      "$type": "dimension",
+      "$value": "1280px",
+      "$description": "Page frame: 220 + 50 + 640 + 50 + 320. Source: layout.max-width-three-columns.",
+      "$extensions": {
+        "wtrain.status": null,
+        "wtrain.source": "layout.max-width-three-columns",
+        "wtrain.css": "--layout-frame"
+      }
+    },
+    "layout-nav": {
+      "$type": "dimension",
+      "$value": "220px",
+      "$description": "Left nav column. Source: layout.left-aside-width.",
+      "$extensions": {
+        "wtrain.status": null,
+        "wtrain.source": "layout.left-aside-width",
+        "wtrain.css": "--layout-nav"
+      }
+    },
+    "layout-main": {
+      "$type": "dimension",
+      "$value": "640px",
+      "$description": "The reading column; never grows. Source: layout.max-content-width.",
+      "$extensions": {
+        "wtrain.status": null,
+        "wtrain.source": "layout.max-content-width",
+        "wtrain.css": "--layout-main"
+      }
+    },
+    "layout-rail": {
+      "$type": "dimension",
+      "$value": "320px",
+      "$description": "Right rail column; widgets are 300px. Source: layout.right-aside-width.",
+      "$extensions": {
+        "wtrain.status": null,
+        "wtrain.source": "layout.right-aside-width",
+        "wtrain.css": "--layout-rail"
+      }
+    },
+    "layout-gutter": {
+      "$type": "dimension",
+      "$value": "50px",
+      "$description": "Column gutters from 1240px. Source: layout.md.",
+      "$extensions": {
+        "wtrain.status": null,
+        "wtrain.source": "layout.md",
+        "wtrain.css": "--layout-gutter"
+      }
+    },
+    "layout-gutter-compact": {
+      "$type": "dimension",
+      "$value": "24px",
+      "$description": "Nav-to-main gutter at 925–1239px. Source: layout.md.",
+      "$extensions": {
+        "wtrain.status": null,
+        "wtrain.source": "layout.md",
+        "wtrain.css": "--layout-gutter-compact"
+      }
+    },
+    "layout-modal": {
+      "$type": "dimension",
+      "$value": "520px",
+      "$description": "Dialog and login card width. Source: layout.modal-view-width.",
+      "$extensions": {
+        "wtrain.status": null,
+        "wtrain.source": "layout.modal-view-width",
+        "wtrain.css": "--layout-modal"
+      }
+    },
+    "layout-field-max": {
+      "$type": "dimension",
+      "$value": "390px",
+      "$description": "Settings field max width. Source: layout.settings-input-max-width.",
+      "$extensions": {
+        "wtrain.status": null,
+        "wtrain.source": "layout.settings-input-max-width",
+        "wtrain.css": "--layout-field-max"
+      }
+    },
+    "layout-widget": {
+      "$type": "dimension",
+      "$value": "300px",
+      "$description": "Rail widget width. Source: components/right-rail-widget.md.",
+      "$extensions": {
+        "wtrain.status": null,
+        "wtrain.source": "components/right-rail-widget.md",
+        "wtrain.css": "--layout-widget"
+      }
+    },
+    "layout-form": {
+      "$type": "dimension",
+      "$value": "300px",
+      "$description": "Login and setup form column. Source: components/modal.md (fields 300 wide).",
+      "$extensions": {
+        "wtrain.status": null,
+        "wtrain.source": "components/modal",
+        "wtrain.css": "--layout-form"
+      }
+    },
+    "layout-overlay-top": {
+      "$type": "dimension",
+      "$value": "60px",
+      "$description": "Top inset of the dialog layer and the login page. Source: components/modal.md.",
+      "$extensions": {
+        "wtrain.status": null,
+        "wtrain.source": "components/modal.md",
+        "wtrain.css": "--layout-overlay-top"
+      }
+    }
+  },
+  "breakpoint": {
+    "bp-sm": {
+      "$type": "dimension",
+      "$value": "640px",
+      "$description": "Islands get radius and side margins; dialogs scale in instead of sliding up. Replaces nothing (new). Source: layout.md breakpoints.",
+      "$extensions": {
+        "wtrain.status": null,
+        "wtrain.source": "layout",
+        "wtrain.css": "--bp-sm"
+      }
+    },
+    "bp-md": {
+      "$type": "dimension",
+      "$value": "925px",
+      "$description": "Left nav appears, tab bar hides, action bar joins the flow. Replaces breakpoint-md 48rem. Source: layout.md.",
+      "$extensions": {
+        "wtrain.status": null,
+        "wtrain.source": "layout.md",
+        "wtrain.css": "--bp-md"
+      }
+    },
+    "bp-lg": {
+      "$type": "dimension",
+      "$value": "1240px",
+      "$description": "Right rail appears. Replaces breakpoint-lg 64rem. Source: layout.md.",
+      "$extensions": {
+        "wtrain.status": null,
+        "wtrain.source": "layout.md",
+        "wtrain.css": "--bp-lg"
+      }
+    }
+  },
+  "duration": {
+    "duration-instant": {
+      "$type": "duration",
+      "$value": "0ms",
+      "$description": "Hover and pressed colour, opacity and shadow changes. Source: motion.md.",
+      "$extensions": {
+        "wtrain.status": null,
+        "wtrain.source": "motion.md",
+        "wtrain.css": "--duration-instant"
+      }
+    },
+    "duration-fast": {
+      "$type": "duration",
+      "$value": "100ms",
+      "$description": "Field focus, radio, image fade. Source: duration.fast.",
+      "$extensions": {
+        "wtrain.status": null,
+        "wtrain.source": "duration.fast",
+        "wtrain.css": "--duration-fast"
+      }
+    },
+    "duration-base": {
+      "$type": "duration",
+      "$value": "150ms",
+      "$description": "Dialog window, popover close, reveal, tab colour. Source: duration.base.",
+      "$extensions": {
+        "wtrain.status": null,
+        "wtrain.source": "duration.base",
+        "wtrain.css": "--duration-base"
+      }
+    },
+    "duration-popover": {
+      "$type": "duration",
+      "$value": "180ms",
+      "$description": "Popover and dropdown open, nav group collapse, scroll-to-top fade. Source: duration.popover.",
+      "$extensions": {
+        "wtrain.status": null,
+        "wtrain.source": "duration.popover",
+        "wtrain.css": "--duration-popover"
+      }
+    },
+    "duration-overlay": {
+      "$type": "duration",
+      "$value": "200ms",
+      "$description": "Underlay fade. Source: duration.overlay.",
+      "$extensions": {
+        "wtrain.status": null,
+        "wtrain.source": "duration.overlay",
+        "wtrain.css": "--duration-overlay"
+      }
+    },
+    "duration-playful": {
+      "$type": "duration",
+      "$value": "300ms",
+      "$description": "Tab bar bounce on press. Source: duration.playful.",
+      "$extensions": {
+        "wtrain.status": null,
+        "wtrain.source": "duration.playful",
+        "wtrain.css": "--duration-playful"
+      }
+    },
+    "duration-pulse": {
+      "$type": "duration",
+      "$value": "1000ms",
+      "$description": "Skeleton pulse, one direction; one turn of the syncing icon. Source: duration.pulse.",
+      "$extensions": {
+        "wtrain.status": null,
+        "wtrain.source": "duration.pulse",
+        "wtrain.css": "--duration-pulse"
+      }
+    },
+    "duration-spin": {
+      "$type": "duration",
+      "$value": "500ms",
+      "$description": "One turn of a button spinner, linear. Source: components/skeleton-loader.md.",
+      "$extensions": {
+        "wtrain.status": null,
+        "wtrain.source": "components/skeleton-loader.md",
+        "wtrain.css": "--duration-spin"
+      }
+    }
+  },
+  "easing": {
+    "easing-standard": {
+      "$type": "cubicBezier",
+      "$value": [
+        0.25,
+        0.1,
+        0.25,
+        1.0
+      ],
+      "$description": "Dialogs, underlay, reveals (CSS ease). Source: easing.standard.",
+      "$extensions": {
+        "wtrain.status": null,
+        "wtrain.source": "easing.standard",
+        "wtrain.css": "--easing-standard"
+      }
+    },
+    "easing-emphasized-out": {
+      "$type": "cubicBezier",
+      "$value": [
+        0.22,
+        1.0,
+        0.36,
+        1.0
+      ],
+      "$description": "Popovers, dropdowns, nav collapse. Source: easing.emphasized-out.",
+      "$extensions": {
+        "wtrain.status": null,
+        "wtrain.source": "easing.emphasized-out",
+        "wtrain.css": "--easing-emphasized-out"
+      }
+    },
+    "easing-overshoot": {
+      "$type": "cubicBezier",
+      "$value": [
+        0.34,
+        1.56,
+        0.64,
+        1.0
+      ],
+      "$description": "Tab bar icon pop. Source: easing.overshoot.",
+      "$extensions": {
+        "wtrain.status": null,
+        "wtrain.source": "easing.overshoot",
+        "wtrain.css": "--easing-overshoot"
+      }
+    },
+    "easing-linear": {
+      "$type": "cubicBezier",
+      "$value": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "$description": "Colour and opacity fades, skeleton pulse. Source: easing.linear.",
+      "$extensions": {
+        "wtrain.status": null,
+        "wtrain.source": "easing.linear",
+        "wtrain.css": "--easing-linear"
+      }
+    }
+  },
+  "opacity": {
+    "opacity-hover": {
+      "$type": "number",
+      "$value": 0.72,
+      "$description": "Hover on links, text buttons and icon buttons. Source: opacity.hover.",
+      "$extensions": {
+        "wtrain.status": null,
+        "wtrain.source": "opacity.hover",
+        "wtrain.css": "--opacity-hover"
+      }
+    },
+    "opacity-disabled": {
+      "$type": "number",
+      "$value": 0.5,
+      "$description": "Disabled controls. Source: opacity.disabled.",
+      "$extensions": {
+        "wtrain.status": null,
+        "wtrain.source": "opacity.disabled",
+        "wtrain.css": "--opacity-disabled"
+      }
+    },
+    "opacity-pulse-low": {
+      "$type": "number",
+      "$value": 0.5,
+      "$description": "Low end of the skeleton pulse. Source: motion.md.",
+      "$extensions": {
+        "wtrain.status": null,
+        "wtrain.source": "motion.md",
+        "wtrain.css": "--opacity-pulse-low"
+      }
+    }
+  },
+  "blur": {
+    "blur-overlay": {
+      "$type": "string",
+      "$value": "blur(15px)",
+      "$description": "Dialog underlay. Source: blur.overlay.",
+      "$extensions": {
+        "wtrain.status": null,
+        "wtrain.source": "blur.overlay",
+        "wtrain.css": "--blur-overlay"
+      }
+    },
+    "blur-glass": {
+      "$type": "string",
+      "$value": "blur(17px)",
+      "$description": "Tab bar and action pill. Source: blur.glass.",
+      "$extensions": {
+        "wtrain.status": null,
+        "wtrain.source": "blur.glass",
+        "wtrain.css": "--blur-glass"
+      }
+    },
+    "blur-control": {
+      "$type": "string",
+      "$value": "blur(20px)",
+      "$description": "Translucent close button. Source: blur.control.",
+      "$extensions": {
+        "wtrain.status": null,
+        "wtrain.source": "blur.control",
+        "wtrain.css": "--blur-control"
+      }
+    }
+  },
+  "borderWidth": {
+    "border-1": {
+      "$type": "dimension",
+      "$value": "1px",
+      "$description": "Hairlines, field and control borders. Source: scales.md (borders).",
+      "$extensions": {
+        "wtrain.status": null,
+        "wtrain.source": "scales",
+        "wtrain.css": "--border-1"
+      }
+    },
+    "border-2": {
+      "$type": "dimension",
+      "$value": "2px",
+      "$description": "Focus outline, selected rings, chart strokes. WTrain focus rule.",
+      "$extensions": {
+        "wtrain.status": null,
+        "wtrain.source": null,
+        "wtrain.css": "--border-2"
+      }
+    },
+    "border-3": {
+      "$type": "dimension",
+      "$value": "3px",
+      "$description": "Active tab underline and the field focus halo. Source: components/feed-tabs.md; shadow.field-focus.",
+      "$extensions": {
+        "wtrain.status": null,
+        "wtrain.source": "components/feed-tabs",
+        "wtrain.css": "--border-3"
+      }
+    }
+  },
+  "zIndex": {
+    "z-feed": {
+      "$type": "number",
+      "$value": 1.0,
+      "$description": "Feed. Source: z-index.feed.",
+      "$extensions": {
+        "wtrain.status": null,
+        "wtrain.source": "z-index.feed",
+        "wtrain.css": "--z-feed"
+      }
+    },
+    "z-tabbar": {
+      "$type": "number",
+      "$value": 2.0,
+      "$description": "Tab bar and floating action pill. Source: z-index.tabbar.",
+      "$extensions": {
+        "wtrain.status": null,
+        "wtrain.source": "z-index.tabbar",
+        "wtrain.css": "--z-tabbar"
+      }
+    },
+    "z-scroll-top": {
+      "$type": "number",
+      "$value": 8.0,
+      "$description": "Scroll-to-top strip. Source: z-index.scroll-to-top.",
+      "$extensions": {
+        "wtrain.status": null,
+        "wtrain.source": "z-index.scroll-to-top",
+        "wtrain.css": "--z-scroll-top"
+      }
+    },
+    "z-header": {
+      "$type": "number",
+      "$value": 10.0,
+      "$description": "Header. Source: z-index.header.",
+      "$extensions": {
+        "wtrain.status": null,
+        "wtrain.source": "z-index.header",
+        "wtrain.css": "--z-header"
+      }
+    },
+    "z-overlay": {
+      "$type": "number",
+      "$value": 11.0,
+      "$description": "Dialog overlay. Source: z-index.modal-overlay.",
+      "$extensions": {
+        "wtrain.status": null,
+        "wtrain.source": "z-index.modal-overlay",
+        "wtrain.css": "--z-overlay"
+      }
+    },
+    "z-alerts": {
+      "$type": "number",
+      "$value": 12.0,
+      "$description": "Toasts. Source: z-index.alerts.",
+      "$extensions": {
+        "wtrain.status": null,
+        "wtrain.source": "z-index.alerts",
+        "wtrain.css": "--z-alerts"
+      }
+    }
+  },
+  "font": {
+    "family": {
+      "body": {
+        "$type": "fontFamily",
+        "$value": [
+          "Roboto",
+          "system-ui",
+          "-apple-system",
+          "Segoe UI",
+          "sans-serif"
+        ]
+      },
+      "numeric": {
+        "$type": "fontFamily",
+        "$value": [
+          "Atkinson Hyperlegible Next",
+          "Roboto",
+          "sans-serif"
+        ]
+      },
+      "wordmark": {
+        "$type": "fontFamily",
+        "$value": [
+          "Barlow Condensed",
+          "Arial Narrow",
+          "sans-serif"
+        ]
+      }
+    }
+  },
+  "typography": {
+    "dialog-title": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.body}",
+        "fontSize": "22px",
+        "lineHeight": "30px",
+        "fontWeight": 500,
+        "letterSpacing": "0px"
+      },
+      "$description": "Dialog and login card titles. typography.dialog-title."
+    },
+    "title": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.body}",
+        "fontSize": "20px",
+        "lineHeight": "26px",
+        "fontWeight": 500,
+        "letterSpacing": "0px"
+      },
+      "$description": "Page titles (h1), card and article titles. typography.title; dtf's article title is no larger than its card title."
+    },
+    "heading": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.body}",
+        "fontSize": "18px",
+        "lineHeight": "24px",
+        "fontWeight": 500,
+        "letterSpacing": "0px"
+      },
+      "$description": "Section headings inside a page (h2) and island headings. typography.heading."
+    },
+    "body": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.body}",
+        "fontSize": "17px",
+        "lineHeight": "26px",
+        "fontWeight": 400,
+        "letterSpacing": "0px"
+      },
+      "$description": "Body copy, nav labels, headline items. typography.body."
+    },
+    "body-strong": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.body}",
+        "fontSize": "17px",
+        "lineHeight": "26px",
+        "fontWeight": 500,
+        "letterSpacing": "0px"
+      },
+      "$description": "Emphasis in body copy, show-more links. typography.body-strong."
+    },
+    "label": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.body}",
+        "fontSize": "15px",
+        "lineHeight": "22px",
+        "fontWeight": 500,
+        "letterSpacing": "0px"
+      },
+      "$description": "Names, field labels, legends, widget titles. typography.label."
+    },
+    "body-small": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.body}",
+        "fontSize": "15px",
+        "lineHeight": "22px",
+        "fontWeight": 400,
+        "letterSpacing": "0px"
+      },
+      "$description": "Secondary body, tabs, table cells, hints. typography.body-small."
+    },
+    "caption": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.body}",
+        "fontSize": "16px",
+        "lineHeight": "24px",
+        "fontWeight": 400,
+        "letterSpacing": "0px"
+      },
+      "$description": "Radio captions in Settings. typography from components/settings-radio.md."
+    },
+    "meta": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.body}",
+        "fontSize": "13px",
+        "lineHeight": "18px",
+        "fontWeight": 400,
+        "letterSpacing": "0px"
+      },
+      "$description": "Time, dates, counts, axis labels. typography.meta."
+    },
+    "meta-strong": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.body}",
+        "fontSize": "13px",
+        "lineHeight": "18px",
+        "fontWeight": 500,
+        "letterSpacing": "0px"
+      },
+      "$description": "Chips, compact names. typography.meta-strong."
+    },
+    "button-l": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.body}",
+        "fontSize": "17px",
+        "lineHeight": "17px",
+        "fontWeight": 500,
+        "letterSpacing": "0px"
+      },
+      "$description": "Labels of l and xl buttons. typography.button-l."
+    },
+    "button-m": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.body}",
+        "fontSize": "15px",
+        "lineHeight": "15px",
+        "fontWeight": 500,
+        "letterSpacing": "0px"
+      },
+      "$description": "Labels of m buttons and chips. typography.button-m."
+    },
+    "button-s": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.body}",
+        "fontSize": "13px",
+        "lineHeight": "13px",
+        "fontWeight": 500,
+        "letterSpacing": "0px"
+      },
+      "$description": "Labels of s buttons. typography.button-s."
+    },
+    "num-hero": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.numeric}",
+        "fontSize": "56px",
+        "lineHeight": "60px",
+        "fontWeight": 700,
+        "letterSpacing": "0px"
+      },
+      "$description": "The one hero number per screen: Today's target, the stepper value. Off dtf's scale (its largest text is 22 px) by design: deviation recorded."
+    },
+    "num-stat": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.numeric}",
+        "fontSize": "28px",
+        "lineHeight": "32px",
+        "fontWeight": 700,
+        "letterSpacing": "0px"
+      },
+      "$description": "Stat values and the rest timer. Off-scale, on the 4 px grid."
+    },
+    "num-body": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.numeric}",
+        "fontSize": "17px",
+        "lineHeight": "26px",
+        "fontWeight": 700,
+        "letterSpacing": "0px"
+      },
+      "$description": "Numbers inside body text and set values."
+    },
+    "num-small": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.numeric}",
+        "fontSize": "15px",
+        "lineHeight": "22px",
+        "fontWeight": 400,
+        "letterSpacing": "0px"
+      },
+      "$description": "Table cells and target-set pills."
+    },
+    "num-meta": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.numeric}",
+        "fontSize": "13px",
+        "lineHeight": "18px",
+        "fontWeight": 400,
+        "letterSpacing": "0px"
+      },
+      "$description": "Axis values and counts."
+    },
+    "wordmark": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.wordmark}",
+        "fontSize": "28px",
+        "lineHeight": "28px",
+        "fontWeight": 600,
+        "letterSpacing": "0px"
+      },
+      "$description": "The WTrain wordmark in the header and on the login card only."
+    }
+  }
+}

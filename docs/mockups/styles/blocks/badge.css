@@ -1,0 +1,10 @@
+/* badge (chip) */
+.badge { display: inline-flex; align-items: center; gap: var(--space-6); height: var(--size-control-s); padding: 0 var(--space-10); border-radius: var(--radius-pill); background: var(--wt-sunken); color: var(--wt-ink); font: var(--type-button-s); white-space: nowrap; }
+.badge--pr { background: var(--wt-accent-wash); color: var(--wt-accent-wash-ink); }
+.badge--pr .icon { color: var(--wt-accent); }
+.badge--tentative { background: var(--wt-caution-wash); }
+.badge--tentative .icon { color: var(--wt-caution); }
+.badge--established { background: var(--wt-positive-wash); }
+.badge--established .icon { color: var(--wt-positive); }
+.badge--next { background: var(--wt-accent-wash); color: var(--wt-accent-wash-ink); box-shadow: inset 0 0 0 var(--border-1) var(--wt-accent); }
+

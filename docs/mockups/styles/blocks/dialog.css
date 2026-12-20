@@ -1,0 +1,18 @@
+/* dialog */
+.dialog { display: contents; }
+.dialog__layer { position: fixed; inset: 0; z-index: var(--z-overlay); display: flex; align-items: center; justify-content: center; padding: var(--layout-overlay-top) var(--space-16) var(--space-16); overflow-y: auto; }
+.dialog__overlay { position: fixed; inset: 0; background: var(--wt-overlay); backdrop-filter: var(--blur-overlay); -webkit-backdrop-filter: var(--blur-overlay); animation: wt-fade-in var(--duration-overlay) var(--easing-standard); }
+.dialog__content { position: relative; display: flex; flex-direction: column; width: min(100%, var(--layout-modal)); padding: 0 var(--space-20) var(--space-20); border-radius: var(--radius-island); background: var(--wt-surface); color: var(--wt-ink); animation: wt-modal-in var(--duration-base) var(--easing-standard); }
+.dialog__header { display: flex; align-items: center; justify-content: space-between; gap: var(--space-12); min-height: var(--size-dialog-header); }
+.dialog__title { font: var(--type-dialog-title); }
+.dialog__close { position: relative; display: grid; place-items: center; width: var(--size-close); height: var(--size-close); border: 0; border-radius: 50%; background: var(--wt-sunken); color: var(--wt-ink); cursor: pointer; }
+.dialog__close::after { content: ""; position: absolute; inset: calc((var(--size-target-workout) - var(--size-close)) / -2); }
+.dialog__close:hover, .dialog__close.is-hover { background: var(--wt-sunken-hover); }
+.dialog__body { display: flex; flex-direction: column; gap: var(--space-8); padding-bottom: var(--space-4); font: var(--type-body); }
+.dialog__actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--space-8); margin-top: var(--space-16); }
+@container shell (width < 640px) {
+  .dialog__layer { align-items: flex-end; padding: 0; }
+  .dialog__content { width: 100%; border-radius: var(--radius-island) var(--radius-island) 0 0; animation: wt-modal-slide var(--duration-base) var(--easing-standard); }
+}
+@media (prefers-reduced-motion: reduce) { .dialog__overlay, .dialog__content { animation: none; } }
+

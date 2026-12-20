@@ -1,127 +1,372 @@
 /*
- * WTrain design tokens. The only file in the project allowed to contain raw colors (ADR-0020).
- * Copied verbatim to frontend/src/shared/ui/tokens.css (a test keeps them identical); the table in 05-ux-and-design.md mirrors it.
+ * WTrain design tokens, visual direction v2 (ADR-0023). The only file in the project allowed to contain raw colours (ADR-0020).
+ * Generated from the WTrain v2 design system's tokens.json; the tables in 05-ux-and-design.md mirror it (make spec-check).
+ * <html> carries data-theme="light|dark" (useTheme) and data-accent="classic|contrast|ember" (useAccent); Classic is the default.
  */
 
-/* Raw theme values. Light is the default; [data-theme="dark"] is set on <html> by the theme composable. */
+
 :root,
 [data-theme="light"] {
-  --wt-bg: #f2f3f5;
-  --wt-surface: #fff;
-  --wt-sunken: #e8eaed;
-  --wt-ink: #14171a;
-  --wt-muted: #555d66;
-  --wt-line: #d5d9de;
-  --wt-control: #7b848d;
-  --wt-accent: #c2410c;
-  --wt-accent-strong: #9a3412;
-  --wt-accent-ink: #fff;
-  --wt-accent-wash: #fbe9e1;
-  --wt-positive: #16794a;
-  --wt-caution: #94580a;
-  --wt-negative: #b42318;
-  --wt-focus: #1f5fbf;
-  --wt-overlay: rgb(20 23 26 / 48%);
-  --wt-shadow-color: rgb(20 23 26 / 16%);
+  --wt-bg: #f2f2f2;
+  --wt-surface: #ffffff;
+  --wt-sunken: #f2f2f2;
+  --wt-sunken-hover: #e5e5e5;
+  --wt-sunken-pressed: #dbdbdb;
+  --wt-field: #f5f5f5;
+  --wt-field-focus: #ffffff;
+  --wt-popover: #ffffff;
+  --wt-raised: #ffffff;
+  --wt-header: #d9f0ff;
+  --wt-tabbar-icon: #000000;
+  --wt-ink: #000000;
+  --wt-muted: #595959;
+  --wt-line: #e5e5e5;
+  --wt-control: #808080;
+  --wt-accent: #0b5dd7;
+  --wt-accent-strong: #2664bf;
+  --wt-accent-pressed: #2a6dd1;
+  --wt-accent-ink: #ffffff;
+  --wt-accent-wash: #e5f0ff;
+  --wt-accent-wash-ink: #0b5dd7;
+  --wt-focus: var(--wt-accent);
+  --wt-focus-halo: #e6effd;
+  --wt-positive: #237f2c;
+  --wt-positive-wash: #e5f7e7;
+  --wt-caution: #986400;
+  --wt-caution-wash: #fff8e0;
+  --wt-negative: #dd101e;
+  --wt-negative-strong: #b20d18;
+  --wt-negative-wash: #ffe7e9;
+  --wt-negative-ink: #ffffff;
+  --wt-overlay: rgba(0, 0, 0, .5);
+  --wt-glass: rgba(255, 255, 255, .5);
+  --wt-glass-border: rgba(218, 218, 218, .31);
+  --wt-shadow-raised: 0 0 2px rgba(0, 0, 0, .04), 0 1px 2px rgba(0, 0, 0, .1), inset 0 -1px 0 rgba(0, 0, 0, .06);
+  --wt-shadow-raised-hover: 0 2px 4px rgba(0, 0, 0, .09), inset 0 -1px 0 rgba(0, 0, 0, .06);
+  --wt-shadow-raised-pressed: 0 0 2px rgba(0, 0, 0, .05), inset 0 -1px 0 rgba(0, 0, 0, .06);
+  --wt-shadow-floating: 0 4px 20px rgba(0, 0, 0, .08), 0 0 1px rgba(0, 0, 0, .16);
 
   color-scheme: light;
 }
 
 [data-theme="dark"] {
-  --wt-bg: #0d0f11;
-  --wt-surface: #16191c;
-  --wt-sunken: #1e2226;
-  --wt-ink: #eceef0;
-  --wt-muted: #a1a9b2;
-  --wt-line: #2e343a;
-  --wt-control: #6b747d;
-  --wt-accent: #f06a2e;
-  --wt-accent-strong: #ff9a68;
-  --wt-accent-ink: #1a0b03;
-  --wt-accent-wash: #3a1d10;
-  --wt-positive: #3db27b;
-  --wt-caution: #e5a93d;
-  --wt-negative: #ff6b61;
-  --wt-focus: #7fb2ff;
-  --wt-overlay: rgb(0 0 0 / 64%);
-  --wt-shadow-color: rgb(0 0 0 / 50%);
+  --wt-bg: #161617;
+  --wt-surface: #232324;
+  --wt-sunken: #333333;
+  --wt-sunken-hover: #2c2c2d;
+  --wt-sunken-pressed: #2c2c2d;
+  --wt-field: #2c2c2d;
+  --wt-field-focus: #1c1c1c;
+  --wt-popover: #1f1f1f;
+  --wt-raised: #2c2c2d;
+  --wt-header: #26282b;
+  --wt-tabbar-icon: #ffffff;
+  --wt-ink: #c9cccf;
+  --wt-muted: #969c9d;
+  --wt-line: #353436;
+  --wt-control: #808080;
+  --wt-accent: #418af4;
+  --wt-accent-strong: #598fde;
+  --wt-accent-pressed: #4d8ce9;
+  --wt-accent-ink: #161617;
+  --wt-accent-wash: #39393a;
+  --wt-accent-wash-ink: #c9cccf;
+  --wt-focus: var(--wt-accent);
+  --wt-focus-halo: rgba(255, 255, 255, .06);
+  --wt-positive: #38b044;
+  --wt-positive-wash: #263629;
+  --wt-caution: #ffa800;
+  --wt-caution-wash: #303031;
+  --wt-negative: #e26f77;
+  --wt-negative-strong: #eb8d93;
+  --wt-negative-wash: #463536;
+  --wt-negative-ink: #161617;
+  --wt-overlay: rgba(0, 0, 0, .5);
+  --wt-glass: rgba(59, 59, 59, .26);
+  --wt-glass-border: rgba(255, 255, 255, .01);
+  --wt-shadow-raised: inset 0 0 0 1px rgba(255, 255, 255, .02), 0 1px 3px rgba(0, 0, 0, .14);
+  --wt-shadow-raised-hover: inset 0 0 0 1px rgba(255, 255, 255, .05), 0 1px 4px rgba(0, 0, 0, .22);
+  --wt-shadow-raised-pressed: inset 0 0 0 1px rgba(255, 255, 255, .1), 0 1px 4px rgba(0, 0, 0, .29);
+  --wt-shadow-floating: 0 4px 20px rgba(103, 103, 103, .32), 0 0 0 1px #363636;
 
   color-scheme: dark;
 }
 
+/* Accent preset: Contrast. Only the accent-dependent tokens change. */
+
+[data-accent="contrast"]:not([data-theme="dark"]) {
+  --wt-header: #f5f5f5;
+  --wt-accent: #0b5dd7;
+  --wt-accent-strong: #2664bf;
+  --wt-accent-pressed: #2a6dd1;
+  --wt-accent-ink: #ffffff;
+  --wt-accent-wash: #e5f0ff;
+  --wt-accent-wash-ink: #0b5dd7;
+  --wt-focus-halo: #e6effd;
+}
+
+[data-theme="dark"][data-accent="contrast"] {
+  --wt-header: #121212;
+  --wt-accent: #418af4;
+  --wt-accent-strong: #598fde;
+  --wt-accent-pressed: #4d8ce9;
+  --wt-accent-ink: #161617;
+  --wt-accent-wash: #39393a;
+  --wt-accent-wash-ink: #c9cccf;
+  --wt-focus-halo: rgba(255, 255, 255, .06);
+}
+
+/* Accent preset: Ember. Only the accent-dependent tokens change. */
+
+[data-accent="ember"]:not([data-theme="dark"]) {
+  --wt-header: #ffe4d9;
+  --wt-accent: #c2410c;
+  --wt-accent-strong: #9a3412;
+  --wt-accent-pressed: #ae3a0f;
+  --wt-accent-ink: #ffffff;
+  --wt-accent-wash: #fbe9e1;
+  --wt-accent-wash-ink: #9a3412;
+  --wt-focus-halo: #fbe9e1;
+}
+
+[data-theme="dark"][data-accent="ember"] {
+  --wt-header: #2b2726;
+  --wt-accent: #f06a2e;
+  --wt-accent-strong: #ff9a68;
+  --wt-accent-pressed: #f8824b;
+  --wt-accent-ink: #1a0b03;
+  --wt-accent-wash: #3a1d10;
+  --wt-accent-wash-ink: #c9cccf;
+  --wt-focus-halo: rgba(255, 255, 255, .06);
+}
+
+:root {
+  --size-control-s: 28px;
+  --size-control-m: 34px;
+  --size-control-l: 42px;
+  --size-control-xl: 48px;
+  --size-target-min: 44px;
+  --size-target-workout: 48px;
+  --size-nav-item: 48px;
+  --size-tabbar: 50px;
+  --size-navbar: 56px;
+  --size-header: 60px;
+  --size-icon-sm: 16px;
+  --size-icon-md: 20px;
+  --size-icon-lg: 24px;
+  --size-icon-tabbar: 28px;
+  --size-chip-reaction: 30px;
+  --size-banner: 42px;
+  --size-row: 52px;
+  --size-dialog-header: 72px;
+  --size-close: 32px;
+  --size-avatar: 40px;
+  --size-avatar-sm: 36px;
+  --size-radio: 18px;
+  --size-checkbox: 20px;
+  --size-tile-preview: 116px;
+  --size-nav-list: 202px;
+  --size-skeleton-block: 96px;
+  --size-textarea-min: 120px;
+  --size-popover-max: 320px;
+  --layout-frame: 1280px;
+  --layout-nav: 220px;
+  --layout-main: 640px;
+  --layout-rail: 320px;
+  --layout-gutter: 50px;
+  --layout-gutter-compact: 24px;
+  --layout-modal: 520px;
+  --layout-field-max: 390px;
+  --layout-widget: 300px;
+  --layout-form: 300px;
+  --layout-overlay-top: 60px;
+  --duration-instant: 0ms;
+  --duration-fast: 100ms;
+  --duration-base: 150ms;
+  --duration-popover: 180ms;
+  --duration-overlay: 200ms;
+  --duration-playful: 300ms;
+  --duration-pulse: 1000ms;
+  --duration-spin: 500ms;
+  --easing-standard: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --easing-emphasized-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --easing-overshoot: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --easing-linear: linear;
+  --opacity-hover: 0.72;
+  --opacity-disabled: 0.5;
+  --opacity-pulse-low: 0.5;
+  --blur-overlay: blur(15px);
+  --blur-glass: blur(17px);
+  --blur-control: blur(20px);
+  --border-1: 1px;
+  --border-2: 2px;
+  --border-3: 3px;
+  --z-feed: 1;
+  --z-tabbar: 2;
+  --z-scroll-top: 8;
+  --z-header: 10;
+  --z-overlay: 11;
+  --z-alerts: 12;
+  /* Breakpoints, for reference only: container queries cannot read custom properties, so components write these widths literally (check-styles.mjs compares them). */
+  --bp-sm: 640px;
+  --bp-md: 925px;
+  --bp-lg: 1240px;
+}
+
 /*
  * Tailwind theme. Every namespace is reset first, so a utility that is not a token
- * (bg-red-500, rounded-full, shadow-xl, font-mono) does not exist and @apply fails the build.
+ * (bg-red-500, shadow-xl, font-mono, p-3) does not exist and @apply fails the build.
  */
 @theme inline {
   --color-*: initial;
   --color-bg: var(--wt-bg);
   --color-surface: var(--wt-surface);
   --color-sunken: var(--wt-sunken);
+  --color-sunken-hover: var(--wt-sunken-hover);
+  --color-sunken-pressed: var(--wt-sunken-pressed);
+  --color-field: var(--wt-field);
+  --color-field-focus: var(--wt-field-focus);
+  --color-popover: var(--wt-popover);
+  --color-raised: var(--wt-raised);
+  --color-header: var(--wt-header);
+  --color-tabbar-icon: var(--wt-tabbar-icon);
   --color-ink: var(--wt-ink);
   --color-muted: var(--wt-muted);
   --color-line: var(--wt-line);
   --color-control: var(--wt-control);
   --color-accent: var(--wt-accent);
   --color-accent-strong: var(--wt-accent-strong);
+  --color-accent-pressed: var(--wt-accent-pressed);
   --color-accent-ink: var(--wt-accent-ink);
   --color-accent-wash: var(--wt-accent-wash);
-  --color-positive: var(--wt-positive);
-  --color-caution: var(--wt-caution);
-  --color-negative: var(--wt-negative);
+  --color-accent-wash-ink: var(--wt-accent-wash-ink);
   --color-focus: var(--wt-focus);
+  --color-focus-halo: var(--wt-focus-halo);
+  --color-positive: var(--wt-positive);
+  --color-positive-wash: var(--wt-positive-wash);
+  --color-caution: var(--wt-caution);
+  --color-caution-wash: var(--wt-caution-wash);
+  --color-negative: var(--wt-negative);
+  --color-negative-strong: var(--wt-negative-strong);
+  --color-negative-wash: var(--wt-negative-wash);
+  --color-negative-ink: var(--wt-negative-ink);
   --color-overlay: var(--wt-overlay);
+  --color-glass: var(--wt-glass);
+  --color-glass-border: var(--wt-glass-border);
   --color-transparent: transparent;
+  --color-current: currentColor;
 
   --shadow-*: initial;
-  --shadow-overlay: 0 12px 32px -8px var(--wt-shadow-color);
-  --shadow-raised: 0 2px 6px -2px var(--wt-shadow-color);
+  --shadow-raised: var(--wt-shadow-raised);
+  --shadow-raised-hover: var(--wt-shadow-raised-hover);
+  --shadow-raised-pressed: var(--wt-shadow-raised-pressed);
+  --shadow-floating: var(--wt-shadow-floating);
 }
 
 @theme {
   --font-*: initial;
-  --font-display: "Barlow Condensed", "Arial Narrow", sans-serif;
-  --font-body: "Atkinson Hyperlegible Next", "Segoe UI", system-ui, sans-serif;
+  --font-body: Roboto, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-numeric: "Atkinson Hyperlegible Next", Roboto, sans-serif;
+  --font-wordmark: "Barlow Condensed", "Arial Narrow", sans-serif;
 
   --text-*: initial;
-  --text-xs: 0.8125rem;
-  --text-xs--line-height: 1.25rem;
-  --text-sm: 0.875rem;
-  --text-sm--line-height: 1.25rem;
-  --text-base: 1rem;
-  --text-base--line-height: 1.5rem;
-  --text-lg: 1.125rem;
-  --text-lg--line-height: 1.625rem;
-  --text-xl: 1.375rem;
-  --text-xl--line-height: 1.75rem;
-  --text-2xl: 1.75rem;
-  --text-2xl--line-height: 2rem;
-  --text-3xl: 2.5rem;
-  --text-3xl--line-height: 2.75rem;
-  --text-hero: 3.5rem;
-  --text-hero--line-height: 3.75rem;
+  --text-dialog-title: 22px;
+  --text-dialog-title--line-height: 30px;
+  --text-dialog-title--font-weight: 500;
+  --text-title: 20px;
+  --text-title--line-height: 26px;
+  --text-title--font-weight: 500;
+  --text-heading: 18px;
+  --text-heading--line-height: 24px;
+  --text-heading--font-weight: 500;
+  --text-body: 17px;
+  --text-body--line-height: 26px;
+  --text-body--font-weight: 400;
+  --text-body-strong: 17px;
+  --text-body-strong--line-height: 26px;
+  --text-body-strong--font-weight: 500;
+  --text-label: 15px;
+  --text-label--line-height: 22px;
+  --text-label--font-weight: 500;
+  --text-body-small: 15px;
+  --text-body-small--line-height: 22px;
+  --text-body-small--font-weight: 400;
+  --text-caption: 16px;
+  --text-caption--line-height: 24px;
+  --text-caption--font-weight: 400;
+  --text-meta: 13px;
+  --text-meta--line-height: 18px;
+  --text-meta--font-weight: 400;
+  --text-meta-strong: 13px;
+  --text-meta-strong--line-height: 18px;
+  --text-meta-strong--font-weight: 500;
+  --text-button-l: 17px;
+  --text-button-l--line-height: 17px;
+  --text-button-l--font-weight: 500;
+  --text-button-m: 15px;
+  --text-button-m--line-height: 15px;
+  --text-button-m--font-weight: 500;
+  --text-button-s: 13px;
+  --text-button-s--line-height: 13px;
+  --text-button-s--font-weight: 500;
+  --text-num-hero: 56px;
+  --text-num-hero--line-height: 60px;
+  --text-num-hero--font-weight: 700;
+  --text-num-stat: 28px;
+  --text-num-stat--line-height: 32px;
+  --text-num-stat--font-weight: 700;
+  --text-num-body: 17px;
+  --text-num-body--line-height: 26px;
+  --text-num-body--font-weight: 700;
+  --text-num-small: 15px;
+  --text-num-small--line-height: 22px;
+  --text-num-small--font-weight: 400;
+  --text-num-meta: 13px;
+  --text-num-meta--line-height: 18px;
+  --text-num-meta--font-weight: 400;
+  --text-wordmark: 28px;
+  --text-wordmark--line-height: 28px;
+  --text-wordmark--font-weight: 600;
 
   --font-weight-*: initial;
   --font-weight-regular: 400;
-  --font-weight-semibold: 600;
+  --font-weight-medium: 500;
   --font-weight-bold: 700;
 
   --tracking-*: initial;
-  --tracking-label: 0.02em;
+  --leading-*: initial;
+
+  /* Named steps only: p-8 is 8px, p-3 does not exist. There is no --spacing multiplier. */
+  --spacing-*: initial;
+  --spacing-2: 2px;
+  --spacing-4: 4px;
+  --spacing-6: 6px;
+  --spacing-8: 8px;
+  --spacing-10: 10px;
+  --spacing-12: 12px;
+  --spacing-16: 16px;
+  --spacing-20: 20px;
+  --spacing-24: 24px;
+  --spacing-35: 35px;
 
   --radius-*: initial;
+  --radius-xs: 2px;
   --radius-sm: 4px;
-  --radius-md: 6px;
-  --radius-lg: 10px;
-
-  --spacing: 0.25rem;
+  --radius-media: 10px;
+  --radius-md: 12px;
+  --radius-island: 24px;
+  --radius-pill: 9999px;
 
   --breakpoint-*: initial;
-  --breakpoint-md: 48rem;
-  --breakpoint-lg: 64rem;
+  --breakpoint-sm: 640px;
+  --breakpoint-md: 925px;
+  --breakpoint-lg: 1240px;
 
   --ease-*: initial;
-  --ease-out: cubic-bezier(0.2, 0, 0, 1);
+  --ease-standard: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --ease-emphasized-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-overshoot: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-linear: linear;
 
   --animate-*: initial;
 }

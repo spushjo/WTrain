@@ -1,0 +1,20 @@
+/* base */
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--wt-bg); color: var(--wt-ink); font: var(--type-body); -webkit-font-smoothing: antialiased; }
+h1, h2, h3, p, ul, ol, figure { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+a { color: var(--wt-accent); text-decoration: none; }
+a:hover { opacity: var(--opacity-hover); }
+:focus-visible, .is-focus { outline: var(--border-2) solid var(--wt-focus); outline-offset: var(--border-2); }
+.icon { display: block; flex: none; }
+[data-icon] { display: inline-flex; flex: none; }
+@keyframes wt-pulse { from { opacity: 1; } to { opacity: var(--opacity-pulse-low); } }
+@keyframes wt-spin { to { transform: rotate(360deg); } }
+@keyframes wt-fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes wt-popover-in { from { opacity: 0; transform: scale(.96); } to { opacity: 1; transform: scale(1); } }
+@keyframes wt-modal-in { from { opacity: 0; transform: scale(.9); } to { opacity: 1; transform: scale(1); } }
+@keyframes wt-modal-slide { from { transform: translateY(100%); } to { transform: translateY(0); } }
+@keyframes wt-bar-bounce { 0% { transform: scale(.98); } 60% { transform: scale(1.034); } 100% { transform: scale(1); } }
+@keyframes wt-icon-pop { 0% { transform: scale(.86); } 60% { transform: scale(1.18); } 100% { transform: scale(1); } }
+@keyframes wt-toast-in { from { opacity: 0; transform: translateY(var(--space-8)); } to { opacity: 1; transform: translateY(0); } }
+
