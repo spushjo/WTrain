@@ -1,6 +1,6 @@
 @layer components {
   .rest-timer {
-    @apply flex items-center justify-between gap-3;
+    @apply flex flex-wrap items-center justify-between gap-x-3 gap-y-2;
   }
 
   .rest-timer__label {
@@ -9,6 +9,11 @@
 
   .rest-timer__time {
     @apply text-2xl leading-none font-medium whitespace-nowrap text-ink tabular-nums;
+  }
+
+  /* A phone may not vibrate, so the end of the rest also has to be seen. */
+  .rest-timer__time--over {
+    @apply text-accent;
   }
 
   .rest-timer__actions {

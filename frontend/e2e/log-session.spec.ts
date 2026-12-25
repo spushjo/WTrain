@@ -69,8 +69,15 @@ test("logs the suggested session and sees the summary", async ({
   ).toEqual(Array.from({ length: 6 }, () => ({ row: 0, target: true })));
   await page.setViewportSize(phone);
 
-  // One tap logs the prefilled set.
-  await page.getByRole("button", { name: `Log set 1 · ${first} reps` }).click();
+  // One tap logs the prefilled set. Safari on an iPhone SE, the page at its top: with the rest
+  // showing, the controls reach below the screen (I57-2).
+  await page.setViewportSize({ width: 375, height: 547 });
+  await page.evaluate(() => scrollTo(0, 0));
+  // By position, as a thumb does: click() would scroll the page itself.
+  const thumb = (await page
+    .getByRole("button", { name: `Log set 1 · ${first} reps` })
+    .boundingBox())!;
+  await page.mouse.click(thumb.x + thumb.width / 2, thumb.y + 24);
   await expect(sets.getByRole("listitem").nth(0)).toHaveText(
     new RegExp(`Set 1\\s*${first}\\s*reps\\s*Saved`),
   );
@@ -84,11 +91,6 @@ test("logs the suggested session and sees the summary", async ({
     page.getByRole("timer", { name: "Rest after set 1" }),
     "the rest timer starts with the first set",
   ).toContainText(/2:00|1:5\d/);
-  await checkA11y(page);
-
-  // Safari on an iPhone SE, the page at its top: the controls reach below the screen (I57-2).
-  await page.setViewportSize({ width: 375, height: 547 });
-  await page.evaluate(() => scrollTo(0, 0));
   const edges = async (role: "button" | "timer", name: RegExp) => {
     const box = (await page.getByRole(role, { name }).boundingBox())!;
     return { top: box.y, bottom: box.y + box.height };
@@ -100,13 +102,21 @@ test("logs the suggested session and sees the summary", async ({
     resting.bottom,
     "the rest is in view above the log button, not behind it",
   ).toBeLessThanOrEqual(log.top);
+  expect(
+    (await edges("button", /^One rep fewer$/)).bottom,
+    "the bar that grew by the rest does not cover the next set's reps",
+  ).toBeLessThanOrEqual(resting.top);
+  await page.evaluate(() => scrollTo(0, 0));
   await sets.getByRole("button", { name: /^Set 1/ }).focus();
   await page.keyboard.press("Tab");
-  await expect(page.getByRole("button", { name: "One rep fewer" })).toBeFocused();
+  await expect(
+    page.getByRole("button", { name: "One rep fewer" }),
+  ).toBeFocused();
   expect(
     (await edges("button", /^One rep fewer$/)).bottom,
     "a control reached by keyboard scrolls clear of the bar and its timer",
   ).toBeLessThanOrEqual((await edges("timer", /^Rest after set 1/)).top);
+  await checkA11y(page);
   await page.setViewportSize(phone);
 
   await page.getByRole("button", { name: "One rep fewer" }).click();

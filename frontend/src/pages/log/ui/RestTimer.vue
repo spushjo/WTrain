@@ -35,7 +35,7 @@ watch(
       <p :id="labelId" class="rest-timer__label">
         {{ t("log.rest_label", { n: afterSet }) }}
       </p>
-      <p class="rest-timer__time">
+      <p class="rest-timer__time" :class="{ 'rest-timer__time--over': done }">
         {{ done ? t("log.rest_done") : formatDuration(remaining) }}
       </p>
     </div>
@@ -44,7 +44,7 @@ watch(
         {{ t("log.rest_add") }}
       </button>
       <button class="rest-timer__button" type="button" @click="emit('skip')">
-        {{ t("log.rest_skip") }}
+        {{ done ? t("log.rest_close") : t("log.rest_skip") }}
       </button>
     </div>
   </div>
@@ -54,7 +54,7 @@ watch(
 @reference "@/shared/ui/tailwind.css";
 
 .rest-timer {
-  @apply flex items-center justify-between gap-3;
+  @apply flex flex-wrap items-center justify-between gap-x-3 gap-y-2;
 }
 
 .rest-timer__label {
@@ -63,6 +63,11 @@ watch(
 
 .rest-timer__time {
   @apply text-2xl leading-none font-medium whitespace-nowrap text-ink tabular-nums;
+}
+
+/* A phone may not vibrate, so the end of the rest also has to be seen. */
+.rest-timer__time--over {
+  @apply text-accent;
 }
 
 .rest-timer__actions {

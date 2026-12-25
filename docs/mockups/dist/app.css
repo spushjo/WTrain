@@ -376,11 +376,28 @@
     }
     corner-shape: superellipse(1.3);
   }
+  .action-bar__primary {
+    display: grid;
+    gap: calc(var(--spacing) * 2);
+  }
   .action-bar__secondary {
     display: grid;
     grid-auto-columns: minmax(0, 1fr);
     grid-auto-flow: column;
     gap: calc(var(--spacing) * 2);
+  }
+  @media (height <= 30rem) and (width >= 40rem) {
+    .action-bar__primary {
+      grid-auto-columns: minmax(0, 1fr);
+      grid-auto-flow: column;
+      align-items: center;
+      gap: calc(var(--spacing) * 5);
+    }
+  }
+  @media (height <= 25rem) and (width < 40rem) {
+    .action-bar {
+      position: static;
+    }
   }
   .app-shell {
     display: flex;
@@ -1750,9 +1767,11 @@
   }
   .rest-timer {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: calc(var(--spacing) * 3);
+    column-gap: calc(var(--spacing) * 3);
+    row-gap: calc(var(--spacing) * 2);
   }
   .rest-timer__label {
     font-size: var(--text-xs);
@@ -1770,6 +1789,9 @@
     color: var(--wt-ink);
     --tw-numeric-spacing: tabular-nums;
     font-variant-numeric: var(--tw-ordinal, ) var(--tw-slashed-zero, ) var(--tw-numeric-figure, ) var(--tw-numeric-spacing, ) var(--tw-numeric-fraction, );
+  }
+  .rest-timer__time--over {
+    color: var(--wt-accent);
   }
   .rest-timer__actions {
     display: flex;

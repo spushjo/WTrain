@@ -1,8 +1,10 @@
 /* Element defaults. No classes here: each component styles its own block (ADR-0020). */
 @layer base {
   html {
-    /* A focused control scrolls clear of the header, and of the tallest bar at the bottom of a phone. */
-    @apply scroll-pt-15 scroll-pb-44 bg-bg antialiased md:scroll-pb-0;
+    /* A focused control and its ring scroll clear of the header, and of the bar at the bottom. */
+    scroll-padding-bottom: calc(var(--wt-action-bar, 4.5rem) + 0.5rem);
+
+    @apply scroll-pt-15 bg-bg antialiased md:scroll-pb-0;
   }
 
   body {

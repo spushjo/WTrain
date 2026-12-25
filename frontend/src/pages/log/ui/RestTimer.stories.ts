@@ -34,9 +34,12 @@ export const Running: Story = {
 
 export const Done: Story = {
   args: { remaining: 0, done: true },
-  play: async ({ canvasElement }) => {
-    await expect(
-      light(canvasElement).getByRole("timer", { name: "Rest after set 2" }),
-    ).toHaveTextContent("Rest over");
+  play: async ({ canvasElement, args }) => {
+    const timer = light(canvasElement).getByRole("timer", {
+      name: "Rest after set 2",
+    });
+    await expect(timer).toHaveTextContent("Rest over");
+    await userEvent.click(within(timer).getByRole("button", { name: "Close" }));
+    await expect(args.onSkip).toHaveBeenCalledOnce();
   },
 };

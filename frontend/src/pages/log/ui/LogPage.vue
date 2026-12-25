@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { useQuery, useQueryClient } from "@tanstack/vue-query";
-import { computed, ref, watch } from "vue";
+import { type ComponentPublicInstance, computed, ref, watch } from "vue";
 import { useI18n } from "vue-i18n";
 import { useRoute, useRouter } from "vue-router";
 import { exerciseQuery, exercisesQuery } from "@/entities/exercise";
@@ -132,6 +132,16 @@ const prefill = useQuery(
 );
 const target = computed(() => prefill.data.value?.target ?? null);
 const timer = useRestTimer();
+const reps = ref<ComponentPublicInstance>();
+const rest = ref<ComponentPublicInstance>();
+// The rest makes the bar taller; on a small phone that would cover the next set's reps.
+watch(rest, (shown) => {
+  if (!shown || !reps.value) return;
+  const covered =
+    reps.value.$el.getBoundingClientRect().bottom -
+    shown.$el.getBoundingClientRect().top;
+  if (covered > 0) scrollBy({ top: covered + 16 });
+});
 // The workout exercise's own rest, else the exercise's default that the prefill carries (01).
 const restTarget = computed(
   () => entry.value?.rest_target_s ?? prefill.data.value?.rest_target_s ?? 0,
@@ -503,6 +513,7 @@ function keep(set: SetEntry): void {
       <AppPanel v-if="!finishing">
         <NumberStepper
           v-if="timed"
+          ref="reps"
           v-model="value"
           :label="t('log.stepper_label_time', { n: current + 1 })"
           :target="hint"
@@ -515,6 +526,7 @@ function keep(set: SetEntry): void {
         />
         <NumberStepper
           v-else
+          ref="reps"
           v-model="value"
           :label="t('log.stepper_label', { n: current + 1 })"
           :target="hint"
@@ -558,6 +570,7 @@ function keep(set: SetEntry): void {
       <ActionBar>
         <RestTimer
           v-if="timer.visible"
+          ref="rest"
           :after-set="timer.afterSet"
           :remaining="timer.remaining"
           :done="timer.done"
