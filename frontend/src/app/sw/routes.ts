@@ -1,6 +1,7 @@
 // ADR-0007's cached reads: what Today and the Log screen need to open mid-workout without signal.
 const cachedPaths = [
   /^api\/v1\/workouts\/[^/]+$/,
+  /^api\/v1\/exercises$/,
   /^api\/v1\/exercises\/[^/]+$/,
   /^api\/v1\/exercises\/[^/]+\/prefill$/,
   /^api\/v1\/profile$/,
@@ -19,7 +20,11 @@ function pathIn(url: URL, scope: string): string | null {
 export function cachedRead(method: string, url: URL, scope: string): boolean {
   const path = pathIn(url, scope);
   return (
-    method === "GET" && path !== null && cachedPaths.some((p) => p.test(path))
+    method === "GET" &&
+    path !== null &&
+    // It shares its path, and so its cache key, with the list Today reads.
+    !url.searchParams.has("include_archived") &&
+    cachedPaths.some((p) => p.test(path))
   );
 }
 
@@ -31,4 +36,11 @@ export function cacheKey(url: URL): string {
 export function appNavigation(url: URL, scope: string): boolean {
   const path = pathIn(url, scope);
   return path !== null && !/^(api\/|healthz$)/.test(path);
+}
+
+// shared/api/client.ts reads the header.
+export function markCached(response: Response): Response {
+  const headers = new Headers(response.headers);
+  headers.set("X-WTrain-Cached", "true");
+  return new Response(response.body, { status: response.status, headers });
 }

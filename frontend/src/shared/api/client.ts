@@ -21,6 +21,7 @@ export class ApiError extends Error {
 
 // The translation key of what went wrong; anything but an envelope is the server's fault.
 export function messageKeyOf(error: unknown): string {
+  if (isNetworkError(error)) return "common.offline_write";
   return error instanceof ApiError ? error.messageKey : "api.error.internal";
 }
 
@@ -42,6 +43,13 @@ let csrfToken: string | null = null;
 // The token of the current session, from Me; every write sends it as X-CSRF-Token.
 export function setCsrfToken(token: string | null): void {
   csrfToken = token;
+}
+
+let cachedAnswer = () => {};
+
+// Told of each read the service worker answered from its cache, as the server gave no answer.
+export function onCachedAnswer(listener: () => void): void {
+  cachedAnswer = listener;
 }
 
 export function apiRequest<S extends z.ZodType>(
@@ -71,6 +79,7 @@ export async function apiRequest(
         options.body === undefined ? undefined : JSON.stringify(options.body),
     },
   );
+  if (response.headers.has("X-WTrain-Cached")) cachedAnswer();
   if (!response.ok) throw await errorOf(response);
   if (!options.schema) return undefined;
   const parsed = options.schema.safeParse(await response.json());

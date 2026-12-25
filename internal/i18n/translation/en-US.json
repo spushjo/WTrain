@@ -36,6 +36,7 @@
   },
   "common": {
     "loading": "Loading…",
+    "offline_write": "You're offline. Try again once you're connected.",
     "offline_uncached": "You're offline and this hasn't been loaded before.",
     "retry": "Try again"
   },
@@ -157,6 +158,7 @@
     "since_days": "today | day | days",
     "not_trained": "Not trained yet",
     "changed_title": "What changed",
+    "as_of": "Numbers from {date}",
     "weekly_title": "Workouts per week",
     "weekly_chart": "Workouts per week from the week of {from} to the week of {to}: {first} in the first week, {last} so far in this one.",
     "weekly_value": "{n} workout | {n} workouts",

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { useQuery } from "@tanstack/vue-query";
-import { computed, ref } from "vue";
+import { computed, ref, watch } from "vue";
 import { useI18n } from "vue-i18n";
 import { dashboardQuery, InsightList, NextTarget } from "@/entities/analytics";
 import { exercisesQuery } from "@/entities/exercise";
@@ -34,16 +34,25 @@ const picking = ref(false);
 const workout = computed(() => active.data.value?.workout ?? null);
 const items = computed(() => exercises.data.value?.items ?? []);
 const data = computed(() => dashboard.data.value);
-// Known without the answer, so the header does not grow when it arrives.
+// The device's own day, also while loading and beside numbers kept from an earlier visit.
+const now = ref(new Date());
+// Each refresh reads the clock again, for a page left open over midnight.
+watch(dashboard.isFetching, () => {
+  now.value = new Date();
+});
 const date = computed(() =>
-  data.value
-    ? formatLocalLongDate(data.value.local_date)
-    : formatLongDate(
-        new Date().toISOString(),
-        profile.data.value?.time_zone ??
-        Intl.DateTimeFormat().resolvedOptions().timeZone,
-      ),
+  formatLongDate(
+    now.value.toISOString(),
+    profile.data.value?.time_zone ??
+    Intl.DateTimeFormat().resolvedOptions().timeZone,
+  ),
 );
+// Offline the numbers can be days old, and the day counts with them.
+const asOf = computed(() => {
+  if (!data.value || !profile.data.value || dashboard.isFetching.value) return;
+  const day = formatLocalLongDate(data.value.local_date);
+  return day === date.value ? undefined : t("today.as_of", { date: day });
+});
 // Resume needs only the active workout, so it shows offline without the rest (ADR-0007).
 const loading = computed(
   () =>
@@ -93,6 +102,7 @@ function retry() {
     <PageHeader
       :title="t('today.title')"
       :eyebrow="date"
+      :meta="asOf"
     />
     <AppPanel v-if="loading" joined>
       <AppSkeleton :bars="4" />

@@ -2,9 +2,12 @@ import { QueryCache, QueryClient } from "@tanstack/vue-query";
 import {
   ApiError,
   isNetworkError,
+  onCachedAnswer,
   queryDefaults,
   useOutbox,
 } from "@/shared/api";
+
+onCachedAnswer(() => useOutbox().lost("offline"));
 
 // One client for the app; the router guard reads Me through it too.
 export const queryClient = new QueryClient({

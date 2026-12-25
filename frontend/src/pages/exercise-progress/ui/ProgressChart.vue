@@ -2,7 +2,7 @@
 import { computed } from "vue";
 import { useI18n } from "vue-i18n";
 import type { GapEvent, SeriesPoint } from "@/shared/api";
-import { formatLocalShortDate, formatValue } from "@/shared/lib";
+import { formatLocalDay, formatLocalShortDate, formatLocalShortMonth, formatValue } from "@/shared/lib";
 import { type ChartPoint, LineChart } from "@/shared/ui";
 import ChartLegend from "./ChartLegend.vue";
 
@@ -67,7 +67,7 @@ const ticks = computed(() => {
   });
 });
 
-// The first of each month; over a longer time, of every second or third one, so they stay apart.
+// The first of each month, thinned out so they stay apart; past a year a month needs its year.
 const labels = computed(() => {
   const last = props.series.at(-1)!.local_date;
   const months: string[] = [];
@@ -82,10 +82,16 @@ const labels = computed(() => {
     if (first > last) break;
     months.push(first);
   }
-  const every = Math.ceil(months.length / 6);
+  // The first weeks of an exercise may hold no first of a month.
+  if (months.length === 0) {
+    const ends = new Set([props.series[0]!.local_date, last]);
+    return [...ends].map((d) => ({ x: x(d), text: formatLocalDay(d) }));
+  }
+  const years = months.length > 12;
+  const every = Math.ceil(months.length / (years ? 3 : 6));
   return months
     .filter((_, i) => i % every === 0)
-    .map((m) => ({ x: x(m), text: formatLocalShortDate(m) }));
+    .map((m) => ({ x: x(m), text: years ? formatLocalShortMonth(m) : formatLocalDay(m) }));
 });
 
 const summary = computed(() => {

@@ -741,6 +741,9 @@
     font-variant-numeric: var(--tw-ordinal, ) var(--tw-slashed-zero, ) var(--tw-numeric-figure, ) var(--tw-numeric-spacing, ) var(--tw-numeric-fraction, );
     left: max(1.25rem, var(--x) * 1%);
   }
+  .chart__label--wide {
+    left: max(1.75rem, var(--x) * 1%);
+  }
   .chart__drawing {
     position: absolute;
     inset: 0px;
@@ -1047,9 +1050,6 @@
     padding-right: calc(var(--spacing) * 3);
     color: var(--wt-ink);
   }
-  .data-table__cell--date {
-    white-space: nowrap;
-  }
   .data-table__row {
     vertical-align: baseline;
   }
@@ -1060,6 +1060,17 @@
   }
   .data-table__row--gap .data-table__cell {
     background-color: var(--wt-sunken);
+  }
+  @media (width < 22rem) {
+    .data-table__head, .data-table__cell {
+      padding-right: calc(var(--spacing) * 2);
+      &:last-child {
+        width: 100%;
+      }
+      &:last-child {
+        padding-right: 0px;
+      }
+    }
   }
   .dialog__overlay {
     position: fixed;
@@ -2301,6 +2312,12 @@
     color: var(--wt-ink);
     --tw-numeric-spacing: tabular-nums;
     font-variant-numeric: var(--tw-ordinal, ) var(--tw-slashed-zero, ) var(--tw-numeric-figure, ) var(--tw-numeric-spacing, ) var(--tw-numeric-fraction, );
+  }
+  .stat--text .stat__value {
+    font-size: var(--text-base);
+    line-height: var(--tw-leading, var(--text-base--line-height));
+    --tw-leading: calc(var(--spacing) * 10);
+    line-height: calc(var(--spacing) * 10);
   }
   .stat__unit {
     margin-left: calc(var(--spacing) * 2);
