@@ -9,14 +9,6 @@ const plank = fixtureAnalytics("plank");
 const meta = {
   title: "pages/exercise-progress/ProgressChart",
   component: ProgressChart,
-  // The fixture's as-of day, or its dates carry their year from January on.
-  beforeEach: () => {
-    const now = Date.now;
-    Date.now = () => Date.parse("2026-12-13T12:00:00Z");
-    return () => {
-      Date.now = now;
-    };
-  },
   args: {
     name: pullUp.exercise.name,
     measure: "reps",
@@ -95,6 +87,23 @@ export const OneSession: Story = {
       "aria-valuetext",
       "Sep 28 · First session: 30 reps",
     );
+    await expect(texts(chart, ".chart__label")).toEqual(["Sep 28"]);
+  },
+};
+
+// The first two weeks of an exercise hold no first of a month.
+export const FirstWeeks: Story = {
+  args: {
+    series: pullUp.series.slice(1, 5),
+    notes: ["", "", "", ""],
+    gaps: [],
+  },
+  play: async ({ canvasElement }) => {
+    const chart = light(canvasElement).getByRole("slider");
+    await expect(
+      texts(chart, ".chart__label"),
+      "the axis names the first and the last session",
+    ).toEqual(["Oct 2", "Oct 16"]);
   },
 };
 
@@ -114,9 +123,8 @@ export const Years: Story = {
     const chart = light(canvasElement).getByRole("slider");
     await expect(texts(chart, ".chart__label")).toEqual([
       "Feb 2024",
-      "Nov 2024",
-      "Aug 2025",
-      "May 2026",
+      "Feb 2025",
+      "Feb 2026",
     ]);
     chart.focus();
     await userEvent.keyboard("{Home}");

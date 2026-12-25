@@ -45,6 +45,13 @@ export function setCsrfToken(token: string | null): void {
   csrfToken = token;
 }
 
+let cachedAnswer = () => {};
+
+// Told of each read the service worker answered from its cache, as the server gave no answer.
+export function onCachedAnswer(listener: () => void): void {
+  cachedAnswer = listener;
+}
+
 export function apiRequest<S extends z.ZodType>(
   method: Method,
   path: string,
@@ -72,6 +79,7 @@ export async function apiRequest(
         options.body === undefined ? undefined : JSON.stringify(options.body),
     },
   );
+  if (response.headers.has("X-WTrain-Cached")) cachedAnswer();
   if (!response.ok) throw await errorOf(response);
   if (!options.schema) return undefined;
   const parsed = options.schema.safeParse(await response.json());

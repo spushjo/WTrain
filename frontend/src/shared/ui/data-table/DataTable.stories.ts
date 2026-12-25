@@ -6,7 +6,7 @@ const meta = {
   component: DataTable,
   args: {
     columns: [
-      { key: "date", label: "Date", date: true },
+      { key: "date", label: "Date" },
       { key: "sets", label: "Sets", numeric: true },
       { key: "total", label: "Total reps", numeric: true },
       { key: "change", label: "Change", numeric: true },

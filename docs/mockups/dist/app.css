@@ -741,6 +741,9 @@
     font-variant-numeric: var(--tw-ordinal, ) var(--tw-slashed-zero, ) var(--tw-numeric-figure, ) var(--tw-numeric-spacing, ) var(--tw-numeric-fraction, );
     left: max(1.25rem, var(--x) * 1%);
   }
+  .chart__label--wide {
+    left: max(1.75rem, var(--x) * 1%);
+  }
   .chart__drawing {
     position: absolute;
     inset: 0px;
@@ -1046,9 +1049,6 @@
     padding-block: calc(var(--spacing) * 2);
     padding-right: calc(var(--spacing) * 3);
     color: var(--wt-ink);
-  }
-  .data-table__cell--date {
-    white-space: nowrap;
   }
   .data-table__row {
     vertical-align: baseline;

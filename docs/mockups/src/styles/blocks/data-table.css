@@ -11,10 +11,6 @@
     @apply border-b border-line py-2 pr-3 text-ink;
   }
 
-  .data-table__cell--date {
-    @apply whitespace-nowrap;
-  }
-
   .data-table__row {
     @apply align-baseline;
   }

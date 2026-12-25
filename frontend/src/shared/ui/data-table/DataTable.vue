@@ -3,7 +3,6 @@ export interface DataTableColumn {
   key: string;
   label: string;
   numeric?: boolean;
-  date?: boolean;
 }
 
 export interface DataTableRow {
@@ -41,10 +40,7 @@ defineProps<{ columns: DataTableColumn[]; rows: DataTableRow[] }>();
           v-for="column in columns"
           :key="column.key"
           class="data-table__cell"
-          :class="{
-            'data-table__cell--numeric': column.numeric,
-            'data-table__cell--date': column.date,
-          }"
+          :class="{ 'data-table__cell--numeric': column.numeric }"
         >
           {{ row.cells[column.key] }}
         </td>
@@ -66,10 +62,6 @@ defineProps<{ columns: DataTableColumn[]; rows: DataTableRow[] }>();
 
 .data-table__cell {
   @apply border-b border-line py-2 pr-3 text-ink;
-}
-
-.data-table__cell--date {
-  @apply whitespace-nowrap;
 }
 
 .data-table__row {

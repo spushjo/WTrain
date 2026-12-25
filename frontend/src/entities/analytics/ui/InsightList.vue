@@ -2,7 +2,7 @@
 import { useId } from "vue";
 import { useI18n } from "vue-i18n";
 import type { Insight } from "@/shared/api";
-import { formatLocalDay, formatValue } from "@/shared/lib";
+import { formatLocalDay, formatLocalShortDate, formatValue } from "@/shared/lib";
 import { AppIcon, type IconName } from "@/shared/ui";
 
 // measureOf names each exercise's measure, so a timed best reads m:ss (05, "Measure").
@@ -87,8 +87,8 @@ function words({ headline_key, params: p }: Insight): {
           p.longest_gap_from && p.longest_gap_to
             ? t("insight.consistency.detail", {
                 longest_gap_days: p.longest_gap_days,
-                longest_gap_from: formatLocalDay(p.longest_gap_from),
-                longest_gap_to: formatLocalDay(p.longest_gap_to),
+                longest_gap_from: formatLocalShortDate(p.longest_gap_from),
+                longest_gap_to: formatLocalShortDate(p.longest_gap_to),
               })
             : null,
       };

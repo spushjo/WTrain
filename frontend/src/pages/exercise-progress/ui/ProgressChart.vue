@@ -82,8 +82,13 @@ const labels = computed(() => {
     if (first > last) break;
     months.push(first);
   }
+  // The first weeks of an exercise may hold no first of a month.
+  if (months.length === 0) {
+    const ends = new Set([props.series[0]!.local_date, last]);
+    return [...ends].map((d) => ({ x: x(d), text: formatLocalDay(d) }));
+  }
   const years = months.length > 12;
-  const every = Math.ceil(months.length / (years ? 4 : 6));
+  const every = Math.ceil(months.length / (years ? 3 : 6));
   return months
     .filter((_, i) => i % every === 0)
     .map((m) => ({ x: x(m), text: years ? formatLocalShortMonth(m) : formatLocalDay(m) }));

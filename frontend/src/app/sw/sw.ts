@@ -6,7 +6,7 @@ import {
 } from "workbox-precaching";
 import { registerRoute } from "workbox-routing";
 import { NetworkFirst } from "workbox-strategies";
-import { appNavigation, cachedRead, cacheKey } from "./routes";
+import { appNavigation, cachedRead, cacheKey, markCached } from "./routes";
 
 declare const self: ServiceWorkerGlobalScope;
 
@@ -24,6 +24,9 @@ registerRoute(
       {
         cacheKeyWillBeUsed: async ({ request }) =>
           cacheKey(new URL(request.url)),
+        // Only a request without an answer gets here, which the page would otherwise not notice.
+        cachedResponseWillBeUsed: async ({ cachedResponse }) =>
+          cachedResponse ? markCached(cachedResponse) : null,
       },
     ],
   }),

@@ -37,3 +37,10 @@ export function appNavigation(url: URL, scope: string): boolean {
   const path = pathIn(url, scope);
   return path !== null && !/^(api\/|healthz$)/.test(path);
 }
+
+// shared/api/client.ts reads the header.
+export function markCached(response: Response): Response {
+  const headers = new Headers(response.headers);
+  headers.set("X-WTrain-Cached", "true");
+  return new Response(response.body, { status: response.status, headers });
+}

@@ -31,6 +31,14 @@ setup((app) => {
 // Every story renders once per theme, so one axe run covers light and dark. A modal hides all
 // but itself, so a dialog story names one theme in parameters.theme and has a story per theme.
 const preview: Preview = {
+  // The fixture's as-of day, or its dates carry their year from January on.
+  beforeEach: () => {
+    const now = Date.now;
+    Date.now = () => Date.parse("2026-12-13T12:00:00Z");
+    return () => {
+      Date.now = now;
+    };
+  },
   decorators: [
     (_, { parameters }) => ({
       template: parameters.theme

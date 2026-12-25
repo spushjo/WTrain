@@ -88,7 +88,7 @@ const reliabilityWord = (a: ExerciseAnalytics) =>
     : t("exercise_progress.tentative");
 
 const columns = computed(() => [
-  { key: "date", label: t("exercise_progress.col_date"), date: true },
+  { key: "date", label: t("exercise_progress.col_date") },
   { key: "sets", label: t("exercise_progress.col_sets"), numeric: true },
   {
     key: "total",
@@ -120,7 +120,8 @@ const rows = computed(() =>
       id: p.workout_id,
       gap: gapBefore(p) !== undefined,
       cells: {
-        date: formatLocalShortDate(p.local_date),
+        // On a phone only the year may go to a second line.
+        date: formatLocalShortDate(p.local_date).replace(" ", "\u00a0"),
         sets: p.work_sets,
         total: value(p.value),
         change: previous ? signed(p.value - previous.value) : "",
