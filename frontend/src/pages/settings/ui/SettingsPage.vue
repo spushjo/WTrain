@@ -85,7 +85,7 @@ function changeTheme(choice: string) {
     <AppPanel :title="t('settings.profile_title')">
       <AppSkeleton v-if="profile.isPending.value" />
       <ErrorState
-        v-else-if="profile.isError.value"
+        v-else-if="profile.isLoadingError.value"
         :error="profile.error.value"
         :busy="profile.isFetching.value"
         @retry="profile.refetch()"

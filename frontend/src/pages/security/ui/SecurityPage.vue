@@ -155,7 +155,7 @@ async function copy() {
     <AppPanel :joined="!failure" :title="t('security.sessions_title')">
       <AppSkeleton v-if="sessions.isPending.value" />
       <ErrorState
-        v-else-if="sessions.isError.value"
+        v-else-if="sessions.isLoadingError.value"
         :error="sessions.error.value"
         :busy="sessions.isFetching.value"
         @retry="sessions.refetch()"
@@ -230,7 +230,7 @@ async function copy() {
         </FormField>
         <AppSkeleton v-if="tokens.isPending.value" />
         <ErrorState
-          v-else-if="tokens.isError.value"
+          v-else-if="tokens.isLoadingError.value"
           :error="tokens.error.value"
           :busy="tokens.isFetching.value"
           @retry="tokens.refetch()"

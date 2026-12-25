@@ -71,10 +71,9 @@ const exerciseOptions = computed(() => [
     label: e.name,
   })),
 ]);
-const failed = computed(() => {
-  if (list.isError.value && !list.data.value) return list;
-  return exercises.isError.value ? exercises : null;
-});
+const failed = computed(() =>
+  [list, exercises].find((q) => q.isLoadingError.value),
+);
 
 const workoutList = ref<InstanceType<typeof WorkoutList> | null>(null);
 async function loadMore() {
