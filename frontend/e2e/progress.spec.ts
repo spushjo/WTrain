@@ -80,30 +80,48 @@ test("Pull-up shows 13 points, PRs and the trend sentence", async ({
     ).toHaveText(`${label}${text}`);
 
   const panel = page.getByRole("region", { name: "Session totals" });
-  const chart = panel.getByRole("img");
-  await expect(chart, "only the desktop chart shows at 1280 px").toHaveCount(1);
+  const chart = panel.getByRole("slider");
   await expect(chart).toHaveAccessibleName(
     `Pull-up session totals from Sep 28 to Dec 4: ${pullUp.values[0]} to ${pullUp.last.value} reps over ${pullUp.sessions} sessions`,
   );
-  await expect(chart.locator("circle"), "one dot per session").toHaveCount(
-    pullUp.sessions,
+  await expect(chart, "one stop per session").toHaveAttribute(
+    "aria-valuemax",
+    String(pullUp.sessions),
   );
   const celebrated = pullUp.pr_events.filter(
     (e: { first_session: boolean }) => !e.first_session,
   );
   await expect(
-    chart.locator("circle > title", { hasText: /\(new best\)$/ }),
-    "the pr_events after the first session",
+    chart.locator(".chart__best"),
+    "a hollow dot on the pr_events after the first session",
   ).toHaveCount(celebrated.length);
-  await expect(chart.locator("rect > title")).toHaveText([
-    "Break of 17 days, Nov 13 to Nov 30",
-  ]);
-  await expect(chart.locator("text", { hasText: /^39$/ })).toHaveCount(1);
-
   await expect(
-    panel.getByText(generated("copy-trend", "Pull-up:"), { exact: true }),
-    "03-analytics.md's copy-trend line for Pull-up",
-  ).toBeVisible();
+    chart,
+    "at rest the chart reads the last session",
+  ).toHaveAttribute("aria-valuetext", "Dec 4 · New best: 39 reps");
+  await chart.focus();
+  await page.keyboard.press("ArrowLeft");
+  await expect(
+    chart,
+    "the arrow keys reach every session, here the one after the long break",
+  ).toHaveAttribute("aria-valuetext", "Nov 30 · After 17-day break: 37 reps");
+  await expect(panel.getByText("37 reps", { exact: true })).toBeVisible();
+  await page.keyboard.press("Home");
+  await expect(chart).toHaveAttribute(
+    "aria-valuetext",
+    "Sep 28 · First session: 30 reps",
+  );
+  await page.keyboard.press("Escape");
+  await expect(chart).toHaveAttribute("aria-valuenow", String(pullUp.sessions));
+
+  const [rate, basis] = generated("copy-trend", "Pull-up:").split(/ (?=Established)/);
+  await expect(
+    panel.locator(".trend-note").getByRole("paragraph"),
+    "03-analytics.md's copy-trend line for Pull-up, then what its word means",
+  ).toHaveText([
+    rate!,
+    `${basis} From 10 sessions on, a trend is established.`,
+  ]);
   await expect(
     page
       .getByRole("region", { name: "Breaks" })
@@ -114,9 +132,6 @@ test("Pull-up shows 13 points, PRs and the trend sentence", async ({
   ).toBeVisible();
   await checkA11y(page);
 
-  await panel.getByRole("button", { name: "Show as table" }).click();
-  await expect(page.getByRole("table", { name: "Sessions" })).toBeFocused();
-  await expect(chart, "the chart is hidden").toHaveCount(0);
   await expect(
     page.getByRole("table", { name: "Sessions" }).getByRole("row"),
     "a header and one row per session",

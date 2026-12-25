@@ -130,8 +130,7 @@ for (const width of [390, 1280] as const) {
 }
 
 // What F-057 has not restyled yet. Its last part drops this filter.
-const later =
-  "since-list insight-list login checklist workout-list link-list";
+const later = "login link-list";
 const restyled = checks.filter(({ block }) => !later.split(" ").includes(block));
 
 test("screens match the DTF measurements", async ({
@@ -140,7 +139,8 @@ test("screens match the DTF measurements", async ({
   request,
 }) => {
   test.setTimeout(120_000);
-  await seedHistory(page, await completeSetup(request, wtrain().owner));
+  const owner = await completeSetup(request, wtrain().owner);
+  await page.request.post("api/v1/auth/login", { data: owner });
   const click = (role: "button" | "radio" | "checkbox", name: string) =>
     page.getByRole(role, { name, exact: true }).click();
   const newest = `./workouts/${history.workouts.at(-1)!.id}`;
@@ -153,9 +153,28 @@ test("screens match the DTF measurements", async ({
       await page.goto("./");
       await expect(page.getByText("Loading…").first()).toBeAttached();
     },
-    dashboard: async () => {
+    "dashboard-first-run": async () => {
       await page.unrouteAll();
+      const me = await (await page.request.get("api/v1/auth/me")).json();
+      const made = await page.request.post("api/v1/exercises", {
+        headers: { "X-CSRF-Token": me.csrf_token },
+        data: {
+          name: "Ring row",
+          laterality: "bilateral",
+          measure: "reps",
+          load_mode: "bodyweight",
+          default_sets: 3,
+          default_rest_s: 120,
+        },
+      });
+      expect(made.status(), "one exercise, no workout yet").toBe(201);
       await page.goto("./");
+      await expect(page.getByText("Done", { exact: true })).toBeVisible();
+    },
+    dashboard: async () => {
+      await seedHistory(page, owner);
+      await page.goto("./");
+      await expect(page.getByText("Since last trained")).toBeVisible();
     },
     "dashboard-picker": async () => {
       await page.goto("./");

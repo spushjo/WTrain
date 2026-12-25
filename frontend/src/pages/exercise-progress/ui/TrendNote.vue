@@ -3,7 +3,7 @@ import { computed } from "vue";
 import { useI18n } from "vue-i18n";
 import type { Trend } from "@/shared/api";
 import { formatSigned } from "@/shared/lib";
-import { AppBadge } from "@/shared/ui";
+import { AppBadge, VisuallyHidden } from "@/shared/ui";
 
 const props = defineProps<{
   trend: Trend;
@@ -46,16 +46,18 @@ const established = computed(() => props.trend.reliability === "established");
         }}</template>
         <template #p25>{{ rate(trend.p25_per_week) }}</template>
         <template #p75>{{ rate(trend.p75_per_week) }}</template>
-        <template #reliability
-        ><AppBadge>{{
-          established
-            ? t("exercise_progress.established")
-            : t("exercise_progress.tentative")
-        }}</AppBadge></template
-        >
-        <template #n>{{ trend.sessions }}</template>
       </i18n-t>
       <p class="trend-note__meta">
+        <i18n-t keypath="exercise_progress.trend_basis">
+          <template #reliability
+          ><AppBadge>{{
+            established
+              ? t("exercise_progress.established")
+              : t("exercise_progress.tentative")
+          }}</AppBadge><VisuallyHidden>{{ ":" }}</VisuallyHidden></template
+          >
+          <template #n>{{ trend.sessions }}</template>
+        </i18n-t>
         {{
           established
             ? t("exercise_progress.trend_established_note")
@@ -74,10 +76,10 @@ const established = computed(() => props.trend.reliability === "established");
 }
 
 .trend-note__text {
-  @apply text-base font-bold text-ink;
+  @apply text-base text-ink;
 }
 
 .trend-note__meta {
-  @apply flex flex-wrap items-center gap-2 text-sm text-muted;
+  @apply text-xs text-muted;
 }
 </style>

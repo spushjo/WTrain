@@ -25,12 +25,10 @@ function last(item: DaysSince): string {
   <ul class="since-list">
     <li v-for="item in items" :key="item.exercise_id" class="since-list__item">
       <span>
-        <span class="since-list__name"
-        >{{ item.name }}
-          <AppBadge v-if="item.exercise_id === nextId">{{
-            t("today.next_badge")
-          }}</AppBadge></span
-        >
+        <span class="since-list__name">{{ item.name }}</span
+        >{{ " " }}<AppBadge v-if="item.exercise_id === nextId">{{
+          t("today.next_badge")
+        }}</AppBadge>
         <span class="since-list__last">{{ last(item) }}</span>
       </span>
       <span class="since-list__days"
@@ -57,26 +55,26 @@ function last(item: DaysSince): string {
 @reference "@/shared/ui/tailwind.css";
 
 .since-list {
-  @apply m-0 flex list-none flex-col p-0;
+  @apply m-0 flex list-none flex-col gap-3 p-0;
 }
 
 .since-list__item {
-  @apply flex min-h-12 items-center justify-between gap-3 border-b border-line py-2 last:border-b-0;
+  @apply flex items-center justify-between gap-3;
 }
 
 .since-list__name {
-  @apply font-bold text-ink;
+  @apply mr-2 text-base text-ink no-underline;
 }
 
 .since-list__last {
-  @apply block text-sm text-muted;
+  @apply block text-xs text-muted;
 }
 
 .since-list__days {
-  @apply text-right text-xl font-bold text-ink tabular-nums;
+  @apply shrink-0 text-right text-xl font-medium text-ink tabular-nums;
 }
 
 .since-list__days-unit {
-  @apply ml-1 text-sm font-regular text-muted;
+  @apply ml-1 text-xs font-regular text-muted;
 }
 </style>

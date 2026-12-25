@@ -81,10 +81,10 @@
   }
 
   .chart__cursor {
-    @apply absolute -top-4 bottom-0 w-0.5 -translate-x-1/2 bg-accent opacity-0;
+    @apply absolute -top-4 bottom-0 w-0.5 -translate-x-1/2 bg-accent opacity-0 duration-100 ease-out;
 
+    transition-property: left, opacity;
     left: calc(var(--x) * 1%);
-    transition: left 100ms var(--ease-out), opacity 150ms ease;
   }
 
   .chart--active .chart__cursor {
@@ -92,10 +92,10 @@
   }
 
   .chart__dot {
-    @apply absolute size-3 -translate-1/2 rounded-pill border-2 border-surface bg-accent;
+    @apply absolute size-3 -translate-1/2 rounded-pill border-2 border-surface bg-accent duration-100 ease-out;
 
+    transition-property: left, top;
     left: calc(var(--x) * 1%);
     top: calc(var(--y) * 1%);
-    transition: left 100ms var(--ease-out), top 100ms var(--ease-out);
   }
 }

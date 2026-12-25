@@ -78,3 +78,13 @@ export const LongBreakAndUp: Story = {
     ).toHaveAttribute("href", "/history");
   },
 };
+
+// Exercise progress lists its breaks the same way, as lines without a link.
+export const Breaks: Story = {
+  args: { insights: [], breaks: ["No long breaks so far."] },
+  play: async ({ canvasElement }) => {
+    const canvas = light(canvasElement);
+    await expect(canvas.getByText("No long breaks so far.")).toBeVisible();
+    await expect(canvas.queryByRole("link")).toBeNull();
+  },
+};

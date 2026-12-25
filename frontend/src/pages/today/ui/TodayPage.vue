@@ -9,7 +9,7 @@ import { activeWorkoutQuery } from "@/entities/workout";
 import { ExercisePicker } from "@/features/pick-exercise";
 import { useStartWorkout } from "@/features/start-workout";
 import { messageKeyOf } from "@/shared/api";
-import { formatLocalLongDate, formatTime } from "@/shared/lib";
+import { formatLocalLongDate, formatLongDate, formatTime } from "@/shared/lib";
 import {
   AppButton,
   AppPanel,
@@ -30,11 +30,20 @@ const profile = useQuery(profileQuery);
 const dashboard = useQuery(dashboardQuery);
 const { start, busy, error } = useStartWorkout();
 const picking = ref(false);
-const weeklyTable = ref(false);
 
 const workout = computed(() => active.data.value?.workout ?? null);
 const items = computed(() => exercises.data.value?.items ?? []);
 const data = computed(() => dashboard.data.value);
+// Known without the answer, so the header does not grow when it arrives.
+const date = computed(() =>
+  data.value
+    ? formatLocalLongDate(data.value.local_date)
+    : formatLongDate(
+        new Date().toISOString(),
+        profile.data.value?.time_zone ??
+        Intl.DateTimeFormat().resolvedOptions().timeZone,
+      ),
+);
 // Resume needs only the active workout, so it shows offline without the rest (ADR-0007).
 const loading = computed(
   () =>
@@ -42,6 +51,8 @@ const loading = computed(
     (!workout.value &&
       (exercises.isPending.value || dashboard.isPending.value)),
 );
+// The panels under the first one wait for the dashboard, also beside a workout in progress.
+const waiting = computed(() => loading.value || dashboard.isPending.value);
 // A failed refresh keeps what is on screen; only a read that never loaded is an error.
 const failed = computed(
   () =>
@@ -81,7 +92,7 @@ function retry() {
   <div class="today-page">
     <PageHeader
       :title="t('today.title')"
-      :eyebrow="data ? formatLocalLongDate(data.local_date) : undefined"
+      :eyebrow="date"
     />
     <AppPanel v-if="loading" joined>
       <AppSkeleton :bars="4" />
@@ -110,7 +121,7 @@ function retry() {
     </AppPanel>
     <template v-else>
       <AppPanel v-if="workout" joined :title="t('today.active_title')">
-        <p class="today-page__meta">{{ activeMeta }}</p>
+        <p>{{ activeMeta }}</p>
         <AppButton
           class="today-page__action"
           variant="primary"
@@ -174,6 +185,21 @@ function retry() {
           </AppButton>
         </EmptyState>
       </AppPanel>
+    </template>
+    <template v-if="waiting">
+      <AppPanel :title="t('today.since_title')">
+        <AppSkeleton />
+      </AppPanel>
+      <Teleport defer to="#aside">
+        <AppPanel aside :title="t('today.changed_title')">
+          <AppSkeleton />
+        </AppPanel>
+        <AppPanel aside :title="t('today.weekly_title')">
+          <AppSkeleton />
+        </AppPanel>
+      </Teleport>
+    </template>
+    <template v-else-if="!failed && !firstRun">
       <AppPanel v-if="dashboard.error.value && !data">
         <ErrorState
           :error="dashboard.error.value"
@@ -210,16 +236,7 @@ function retry() {
           <InsightList :insights="data.insights" :measure-of="measureOf" />
         </AppPanel>
         <AppPanel aside :title="t('today.weekly_title')">
-          <template #link>
-            <button
-              type="button"
-              class="today-page__link"
-              @click="weeklyTable = !weeklyTable"
-            >
-              {{ weeklyTable ? t("today.show_chart") : t("today.show_table") }}
-            </button>
-          </template>
-          <WeekBars :weeks="data.weekly" :table="weeklyTable" />
+          <WeekBars :weeks="data.weekly" />
         </AppPanel>
       </Teleport>
     </template>
@@ -232,10 +249,6 @@ function retry() {
 
 .today-page {
   @apply flex flex-col gap-2;
-}
-
-.today-page__meta {
-  @apply text-muted;
 }
 
 .today-page__action {

@@ -1,11 +1,15 @@
 <script setup lang="ts">
 import { useQuery } from "@tanstack/vue-query";
-import { computed, nextTick, ref } from "vue";
+import { computed } from "vue";
 import { useI18n } from "vue-i18n";
 import { useRoute } from "vue-router";
-import { exerciseAnalyticsQuery, NextTarget } from "@/entities/analytics";
+import { exerciseAnalyticsQuery, InsightList, NextTarget } from "@/entities/analytics";
 import { useStartWorkout } from "@/features/start-workout";
-import { type ExerciseAnalytics, messageKeyOf } from "@/shared/api";
+import {
+  type ExerciseAnalytics,
+  messageKeyOf,
+  type SeriesPoint,
+} from "@/shared/api";
 import {
   formatChange,
   formatLocalShortDate,
@@ -34,8 +38,6 @@ const analytics = useQuery(
   computed(() => exerciseAnalyticsQuery(exerciseId.value)),
 );
 const { start, busy, error } = useStartWorkout();
-const chartHidden = ref(false);
-const sessionsTable = ref<{ $el: HTMLElement } | null>(null);
 
 const data = computed(() => analytics.data.value);
 const series = computed(() => data.value?.series ?? []);
@@ -98,29 +100,35 @@ const columns = computed(() => [
   { key: "change", label: t("exercise_progress.col_change"), numeric: true },
   { key: "note", label: t("exercise_progress.col_note") },
 ]);
-const rows = computed(() => {
-  const gaps = data.value?.gaps.events ?? [];
-  return series.value.map((p, i) => {
-    const gap = gaps.find((g) => g.to === p.local_date);
-    const notes = [
+const gapBefore = (p: SeriesPoint) =>
+  data.value?.gaps.events.find((g) => g.to === p.local_date);
+// Read under "Sessions" and in the chart's readout.
+const notes = computed(() =>
+  series.value.map((p, i) => {
+    const gap = gapBefore(p);
+    return [
       ...(i === 0 ? [t("exercise_progress.note_first")] : []),
       ...(p.is_pr ? [t("exercise_progress.note_pr")] : []),
       ...(gap ? [t("exercise_progress.note_gap", { days: gap.days })] : []),
-    ];
+    ].join(" · ");
+  }),
+);
+const rows = computed(() =>
+  series.value.map((p, i) => {
     const previous = series.value[i - 1];
     return {
       id: p.workout_id,
-      gap: Boolean(gap),
+      gap: gapBefore(p) !== undefined,
       cells: {
         date: formatLocalShortDate(p.local_date),
         sets: p.work_sets,
         total: value(p.value),
         change: previous ? signed(p.value - previous.value) : "",
-        note: notes.join(" · "),
+        note: notes.value[i]!,
       },
     };
-  });
-});
+  }),
+);
 
 // 03-analytics.md, M-08: this exercise's long gaps, then the pooled aggregate or why there is none.
 const breaks = computed(() => {
@@ -153,13 +161,6 @@ const breaks = computed(() => {
   );
   return lines;
 });
-
-async function toggleTable() {
-  chartHidden.value = !chartHidden.value;
-  if (!chartHidden.value) return;
-  await nextTick();
-  sessionsTable.value?.$el.focus();
-}
 </script>
 
 <template>
@@ -192,7 +193,12 @@ async function toggleTable() {
     </AppPanel>
     <AppPanel v-else-if="series.length === 0" joined>
       <EmptyState :message="t('exercise_progress.no_sessions')">
-        <AppButton variant="primary" :busy="busy" @click="start(data.exercise)">
+        <AppButton
+          variant="primary"
+          large
+          :busy="busy"
+          @click="start(data.exercise)"
+        >
           {{ t("exercise_progress.log_now") }}
         </AppButton>
       </EmptyState>
@@ -233,24 +239,11 @@ async function toggleTable() {
         />
       </StatGrid>
       <AppPanel :title="t('exercise_progress.chart_title')">
-        <template #link>
-          <button
-            type="button"
-            class="exercise-progress-page__link"
-            @click="toggleTable"
-          >
-            {{
-              chartHidden
-                ? t("exercise_progress.show_chart")
-                : t("exercise_progress.show_table")
-            }}
-          </button>
-        </template>
         <ProgressChart
-          v-if="!chartHidden"
           :name="data.exercise.name"
           :measure="measure"
           :series="series"
+          :notes="notes"
           :gaps="data.gaps.events"
           :skipped="data.skipped_sessions"
         />
@@ -262,8 +255,6 @@ async function toggleTable() {
       </AppPanel>
       <AppPanel :title="t('exercise_progress.sessions_title')">
         <DataTable
-          ref="sessionsTable"
-          tabindex="-1"
           :aria-label="t('exercise_progress.sessions_title')"
           :columns="columns"
           :rows="rows"
@@ -282,15 +273,7 @@ async function toggleTable() {
           />
         </AppPanel>
         <AppPanel aside :title="t('exercise_progress.breaks_title')">
-          <ul class="exercise-progress-page__breaks">
-            <li
-              v-for="line in breaks"
-              :key="line"
-              class="exercise-progress-page__break"
-            >
-              {{ line }}
-            </li>
-          </ul>
+          <InsightList :breaks="breaks" />
         </AppPanel>
       </Teleport>
     </template>
@@ -302,17 +285,5 @@ async function toggleTable() {
 
 .exercise-progress-page {
   @apply flex flex-col gap-2;
-}
-
-.exercise-progress-page__link {
-  @apply cursor-pointer after:absolute after:-inset-3;
-}
-
-.exercise-progress-page__breaks {
-  @apply m-0 flex list-none flex-col gap-3 p-0;
-}
-
-.exercise-progress-page__break {
-  @apply text-sm text-ink;
 }
 </style>

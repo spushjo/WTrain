@@ -15,67 +15,52 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-const light = (canvas: HTMLElement) =>
-  within(canvas.querySelector<HTMLElement>('[data-theme="light"]') ?? canvas);
-
-const barTitles = (canvas: HTMLElement) =>
-  within(light(canvas).getByRole("img"))
-    .getAllByText(/^Week of /)
-    .map((title) => title.textContent);
+const chartOf = (canvas: HTMLElement) =>
+  within(
+    canvas.querySelector<HTMLElement>('[data-theme="light"]') ?? canvas,
+  ).getByRole("slider");
+const ticksOf = (chart: HTMLElement) =>
+  [...chart.querySelectorAll(".chart__tick")].map((tick) => tick.textContent);
 
 export const Fixture: Story = {
   play: async ({ canvasElement }) => {
-    const titles = barTitles(canvasElement);
-    await expect(titles, "one bar per week").toHaveLength(fixture.length);
+    const chart = chartOf(canvasElement);
+    await expect(chart, "one point per week").toHaveAttribute(
+      "aria-valuemax",
+      String(fixture.length),
+    );
     await expect(
-      titles.at(-1),
+      chart,
       "the week that isn't over is counted so far",
-    ).toBe("Week of Dec 7: 3 workouts so far");
-    await expect(
-      titles.filter((title) => title?.endsWith("so far")),
-      "only the current week is outlined",
-    ).toHaveLength(1);
-    await expect(
-      light(canvasElement).getByText(
-        "This week so far: 3. The outlined bar is a week that isn't over yet.",
-      ),
-    ).toBeVisible();
+    ).toHaveAttribute("aria-valuetext", "Week of Dec 7: 3 workouts so far");
   },
 };
 
-// A first week with nothing logged: every bar is zero and the axis still reads 0 to 1.
+// A first week with nothing logged: every point is zero and the axis still reads 0 to 1.
 export const Empty: Story = {
   args: { weeks: fixture.map((w) => ({ ...w, workouts: 0 })) },
   play: async ({ canvasElement }) => {
-    await expect(barTitles(canvasElement)[0]).toBe(
-      "Week of Sep 21: 0 workouts",
-    );
-    await expect(
-      light(canvasElement).getByText(/^This week so far: 0\./),
-    ).toBeVisible();
+    await expect(ticksOf(chartOf(canvasElement))).toEqual(["0", "1"]);
   },
 };
 
-// Every week over, as when the as-of week has ended: no outlined bar.
+export const ManyWorkouts: Story = {
+  args: { weeks: fixture.map((w, i) => ({ ...w, workouts: i })) },
+  play: async ({ canvasElement }) => {
+    await expect(
+      ticksOf(chartOf(canvasElement)),
+      "at most four steps, of whole workouts",
+    ).toEqual(["0", "3", "6", "9", "12"]);
+  },
+};
+
+// Every week over, as when the as-of week has ended.
 export const AllComplete: Story = {
   args: { weeks: fixture.map((w) => ({ ...w, complete: true })) },
   play: async ({ canvasElement }) => {
-    await expect(
-      barTitles(canvasElement).filter((title) => title?.endsWith("so far")),
-      "no bar is drawn as a week in progress",
-    ).toEqual([]);
-  },
-};
-
-export const Table: Story = {
-  args: { table: true },
-  play: async ({ canvasElement }) => {
-    const rows = within(light(canvasElement).getByRole("table")).getAllByRole(
-      "row",
+    await expect(chartOf(canvasElement)).toHaveAttribute(
+      "aria-valuetext",
+      "Week of Dec 7: 3 workouts",
     );
-    await expect(rows, "a header and one row per week").toHaveLength(
-      fixture.length + 1,
-    );
-    await expect(rows.at(-1)).toHaveTextContent("Week of Dec 73");
   },
 };
