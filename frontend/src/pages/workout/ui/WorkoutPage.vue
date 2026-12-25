@@ -316,9 +316,9 @@ async function remove(): Promise<void> {
     <AppPanel v-if="queries.some((q) => q.isPending.value)" joined>
       <AppSkeleton />
     </AppPanel>
-    <AppPanel v-else-if="queries.some((q) => q.isError.value)" joined>
+    <AppPanel v-else-if="queries.some((q) => q.isLoadingError.value)" joined>
       <ErrorState
-        :error="queries.find((q) => q.isError.value)?.error.value"
+        :error="queries.find((q) => q.isLoadingError.value)?.error.value"
         :busy="queries.some((q) => q.isFetching.value)"
         @retry="queries.forEach((q) => q.refetch())"
       />
@@ -334,7 +334,7 @@ async function remove(): Promise<void> {
       >
         <AppSkeleton v-if="summary.isPending.value" />
         <ErrorState
-          v-else-if="summary.isError.value"
+          v-else-if="summary.isLoadingError.value"
           :error="summary.error.value"
           :busy="summary.isFetching.value"
           @retry="summary.refetch()"

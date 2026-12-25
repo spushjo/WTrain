@@ -470,9 +470,9 @@ function keep(set: SetEntry): void {
     <AppPanel v-if="queries.some((q) => q.isPending.value)" joined>
       <AppSkeleton />
     </AppPanel>
-    <AppPanel v-else-if="queries.some((q) => q.isError.value)" joined>
+    <AppPanel v-else-if="queries.some((q) => q.isLoadingError.value)" joined>
       <ErrorState
-        :error="queries.find((q) => q.isError.value)?.error.value"
+        :error="queries.find((q) => q.isLoadingError.value)?.error.value"
         :busy="queries.some((q) => q.isFetching.value)"
         @retry="queries.forEach((q) => q.refetch())"
       />
