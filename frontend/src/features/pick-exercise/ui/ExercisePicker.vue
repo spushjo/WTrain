@@ -58,10 +58,10 @@ function pick(exercise: Exercise) {
 }
 
 .exercise-picker__option {
-  @apply flex min-h-12 w-full items-center rounded-sm px-3 text-left text-base text-ink;
+  @apply flex min-h-12 w-full items-center rounded-pill px-3 text-left text-base text-ink;
 }
 
 .exercise-picker__option:hover {
-  @apply bg-sunken;
+  @apply bg-selected;
 }
 </style>

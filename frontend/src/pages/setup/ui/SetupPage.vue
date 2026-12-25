@@ -54,6 +54,7 @@ async function finish() {
 <template>
   <div ref="root" class="setup">
     <PageHeader
+      class="setup__header"
       :eyebrow="t('setup.step', { step })"
       :title="step === 1 ? t('setup.password_title') : t('setup.profile_title')"
     />
@@ -84,7 +85,13 @@ async function finish() {
 @reference "@/shared/ui/tailwind.css";
 
 .setup {
-  @apply flex flex-col gap-6;
+  @apply -mx-4 flex flex-col gap-6 bg-surface px-4 pb-5 sm:mx-0 sm:rounded-panel sm:px-5;
+
+  corner-shape: superellipse(1.3);
+}
+
+.setup__header {
+  @apply sm:-mx-5;
 }
 
 .setup__form {

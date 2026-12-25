@@ -16,7 +16,7 @@ WTrain keeps its own name, wordmark and icons. Nothing of DTF's identity or code
 
 The following patterns are excluded, and REVIEW.md treats them as blocking: a second typeface or decorative monospace; a border, ring, underline or shadow the reference component does not have; a colour, size or radius that is not a token; cards nested inside cards; a coloured stripe down one side of a card; gradients, except the fades under the chart's line and behind the tab bar; numbered section labels such as "01 / 02".
 
-The app still has the previous look (ADR-0018: burnt orange, two typefaces, square corners) until F-057 rebuilds it from this document. Until then, a fix to an existing screen keeps the look it finds.
+F-057 rebuilds the app from this document in six parts. The first gave it the tokens, Roboto, the icons and the base styles; each later part brings its components and screens to their mockups. Until then, a fix to an existing screen keeps the look it finds.
 
 ## Information architecture
 
@@ -330,9 +330,9 @@ Mockup: `not-found.html`. Title "Page not found", text "There's nothing at this 
 
 ## Design tokens
 
-Every value here is a value of the DTF design system. `docs/design/dtf-tokens.json` holds DTF's own tokens and `docs/design/dtf-measurements.json` the computed styles of its rendered components; both are written by `tools/dtfmeasure/measure.mjs`. `docs/design/dtf-map.json`, kept by hand, names the DTF source of every `--wt-*` token and of every block, and lists the accepted deviations with their reasons. `make spec-check` fails when `docs/mockups/src/styles/tokens.css` differs from the tables below or from the DTF value it is mapped to, and `frontend/e2e/fidelity.spec.ts` compares the rendered mockups with the measurements.
+Every value here is a value of the DTF design system. `docs/design/dtf-tokens.json` holds DTF's own tokens and `docs/design/dtf-measurements.json` the computed styles of its rendered components; both are written by `tools/dtfmeasure/measure.mjs`. `docs/design/dtf-map.json`, kept by hand, names the DTF source of every `--wt-*` token and of every block, and lists the accepted deviations with their reasons. `make spec-check` fails when `docs/mockups/src/styles/tokens.css` differs from the tables below, from the DTF value it is mapped to or from the app's copy, and `frontend/e2e/fidelity.spec.ts` compares the rendered mockups, and the screens F-057 has restyled, with the measurements.
 
-The mockups' `tokens.css` is the reference. The app still has the previous design: `frontend/src/shared/ui/tokens.css`, the only file in the app that may contain raw colour values (ADR-0020), becomes a verbatim copy of it in F-057.
+The mockups' `tokens.css` is the reference. `frontend/src/shared/ui/tokens.css`, the only file in the app that may contain raw colour values (ADR-0020), is a verbatim copy of it: change the mockups' file first, then copy it.
 
 ### Colour
 
@@ -416,7 +416,7 @@ Icons work as on dtf.ru. One sprite file, `icons.svg`, holds a `<symbol id="icon
 - Sizes: 28 in the tab bar; 24 in the side bar, the set list, the stepper, banners and form messages; 22 in a select and in a dialog's close button; 20 in insight cards; 16 beside a label in a control and in a field's error.
 - Which sign: a cross in a disc for an error, an exclamation mark in a disc for a warning (offline, signed out, not saved), a tick in a disc for saved and done.
 - Colour is `currentColor`, taken from the text around the icon. The class a parent puts on an icon may set `color` too.
-- In the app (F-057): `AppIcon` in `shared/ui` with the props `name` (typed by the sprite's names) and `size`. The sprite is a copy of `docs/mockups/icons.svg` in `frontend/src/shared/ui/icon/`, imported with `?no-inline`: Vite would turn so small a file into a `data:` URI, and browsers refuse `<use>` from one. The build gives it a hashed name under `assets/`, so it is cached like every asset, and the service worker precaches it for offline use. Until F-057 the app still has its old paths inside four components.
+- In the app: `AppIcon` in `shared/ui` with the props `name` (typed by the sprite's names) and `size`. The sprite is a copy of `docs/mockups/icons.svg` in `frontend/src/shared/ui/icon/`, imported with `?no-inline`: Vite would turn so small a file into a `data:` URI, and browsers refuse `<use>` from one. `make spec-check` compares the two files. The build gives the sprite a hashed name under `assets/`, so it is cached like every asset, and the service worker precaches it for offline use.
 - The mockups put the sprite inside each page, because browsers also refuse an external `<use>` over `file://`.
 
 ### Charts
@@ -487,7 +487,7 @@ The table lists every block; each is on at least one mockup. A component's style
 | `form-field` | `__label`, `__hint`, `__error` (with `__icon`); the control sits in the default slot | `FormField.vue` | `shared/ui` | F-008 | Every labelled control |
 | `text-input` | `__input`, `__action` (a text button inside the field: "Show", "Copy"), `--invalid`, `--empty` (an empty date, muted like a placeholder), `--multiline` (a textarea, F-019). Text, password, search, `date` (F-046) and `datetime-local` | `TextInput.vue` | `shared/ui` | F-008 | Every form, History |
 | `select-input` | `__input`, `__icon`; the time-zone search (Reka UI `Combobox`) adds `__content`, `__option`, `__option--selected`, `__tick`, `__empty` | `SelectInput.vue`, `TimeZoneSelect.vue` | `shared/ui`; `TimeZoneSelect` in `features/edit-profile` | F-009 `TimeZoneSelect`, F-011 `SelectInput` (language) | Setup, Settings, History |
-| `checkbox-group` | Native checkboxes in a `fieldset`: `__legend`, `__options`, `__option`, `__input`, `__tick`, `__error` (described on the group), `--invalid` | `CheckboxGroup.vue` | `shared/ui` | F-010 | Security, Exercises |
+| `checkbox-group` | Native checkboxes in a `fieldset`: `__legend`, `__options`, `__option`, `__input`, `__tick`, `__error` (with `__icon`, described on the group) | `CheckboxGroup.vue` | `shared/ui` | F-010 | Security, Exercises |
 | `form-message` | `__icon`, `__text`, `--error`, `--success` | `FormMessage.vue` | `shared/ui` | F-008 | Login, Setup, Settings, Security |
 | `login` | `__panel` (at most 24 rem), `__title` | `LoginPage.vue` | `pages/login` | F-008 | Login |
 | `skeleton` | `__bar` | `AppSkeleton.vue` | `shared/ui` | F-011 | A panel that loads |

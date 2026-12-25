@@ -28,14 +28,14 @@ defineExpose({ focus: () => root.value?.focus() });
 @reference "@/shared/ui/tailwind.css";
 
 .form-message {
-  @apply rounded-md border bg-surface px-4 py-3 text-base font-bold;
+  @apply rounded-alert border bg-popover px-4 py-3 text-base font-bold text-ink;
 }
 
 .form-message--error {
-  @apply border-negative text-negative;
+  @apply border-negative;
 }
 
 .form-message--success {
-  @apply border-positive text-positive;
+  @apply border-positive;
 }
 </style>

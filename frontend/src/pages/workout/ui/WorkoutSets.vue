@@ -97,11 +97,11 @@ function value(set: WorkoutSetRow): string {
 }
 
 .workout-sets__index {
-  @apply text-sm font-semibold text-muted;
+  @apply text-sm font-medium text-muted;
 }
 
 .workout-sets__value {
-  @apply font-display text-xl text-ink tabular-nums;
+  @apply text-xl font-medium text-ink tabular-nums;
 }
 
 .workout-sets__add {

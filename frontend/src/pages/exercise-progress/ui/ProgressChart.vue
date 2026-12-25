@@ -333,7 +333,7 @@ const hide = () => (active.value = null);
 }
 
 .chart__gap {
-  @apply fill-sunken;
+  @apply fill-line;
 }
 
 .chart__label {
@@ -349,7 +349,7 @@ const hide = () => (active.value = null);
 }
 
 .chart__swatch {
-  @apply inline-block size-3 rounded-md border-2 border-accent bg-accent;
+  @apply inline-block size-3 rounded-pill border-2 border-accent bg-accent;
 }
 
 .chart__swatch--pr {
@@ -357,11 +357,11 @@ const hide = () => (active.value = null);
 }
 
 .chart__swatch--gap {
-  @apply rounded-sm border-0 bg-sunken;
+  @apply rounded-none border-0 bg-line;
 }
 
 .chart__tooltip {
-  @apply pointer-events-none absolute m-0 rounded-md border border-line bg-surface px-2 py-1 text-xs font-bold whitespace-nowrap text-ink shadow-raised;
+  @apply pointer-events-none absolute m-0 rounded-item bg-popover px-2 py-1 text-xs font-bold whitespace-nowrap text-ink shadow-floating;
 
   left: var(--x);
   top: var(--y);

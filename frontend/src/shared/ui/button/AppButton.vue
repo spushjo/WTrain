@@ -44,19 +44,19 @@ withDefaults(
 @reference "@/shared/ui/tailwind.css";
 
 .button {
-  @apply inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-md border border-transparent px-5 font-body text-base font-bold no-underline transition-colors duration-150 ease-out;
+  @apply inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-pill border-0 px-5 font-body text-base font-bold no-underline transition-colors duration-150 ease-out;
 }
 
 .button--primary {
-  @apply bg-accent text-accent-ink hover:bg-accent-strong;
+  @apply bg-accent-fill text-accent-ink hover:bg-accent-fill-hover active:bg-accent-fill-pressed;
 }
 
 .button--secondary {
-  @apply border-control bg-surface text-ink hover:bg-sunken;
+  @apply bg-fill text-ink hover:bg-fill-hover active:bg-fill-pressed;
 }
 
 .button--ghost {
-  @apply bg-transparent text-ink hover:bg-sunken;
+  @apply bg-transparent text-ink hover:bg-fill-hover active:bg-fill-pressed;
 }
 
 .button--large {

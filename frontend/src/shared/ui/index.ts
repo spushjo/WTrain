@@ -5,6 +5,8 @@ export { default as CheckboxGroup } from "./checkbox-group/CheckboxGroup.vue";
 export type { CheckboxOption } from "./checkbox-group/CheckboxGroup.vue";
 export { default as DataTable } from "./data-table/DataTable.vue";
 export type { DataTableColumn, DataTableRow } from "./data-table/DataTable.vue";
+export { default as AppIcon } from "./icon/AppIcon.vue";
+export type { IconName } from "./icon/iconNames";
 export { default as PageHeader } from "./page-header/PageHeader.vue";
 export { default as AppPanel } from "./panel/AppPanel.vue";
 export { default as SegmentedControl } from "./segmented/SegmentedControl.vue";

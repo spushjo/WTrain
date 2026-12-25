@@ -57,7 +57,7 @@ const logStatus = useId();
 }
 
 .checklist__task {
-  @apply flex min-h-12 flex-1 cursor-pointer items-center rounded-sm border-0 bg-transparent p-0 text-left font-body text-base font-bold text-ink no-underline underline-offset-4 hover:underline;
+  @apply flex min-h-12 flex-1 cursor-pointer items-center rounded-pill border-0 bg-transparent p-0 text-left font-body text-base font-bold text-ink no-underline underline-offset-4 hover:underline;
 }
 
 .checklist__task:disabled {
@@ -69,6 +69,6 @@ const logStatus = useId();
 }
 
 .checklist__status--done {
-  @apply font-bold text-positive;
+  @apply font-bold text-ink;
 }
 </style>

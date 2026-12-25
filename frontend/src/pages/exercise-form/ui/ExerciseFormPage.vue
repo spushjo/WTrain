@@ -12,6 +12,7 @@ import { ApiError, ExerciseCreateSchema, messageKeyOf } from "@/shared/api";
 import { formatDuration, useForm } from "@/shared/lib";
 import {
   AppButton,
+  AppPanel,
   AppSkeleton,
   ErrorState,
   FormField,
@@ -136,12 +137,13 @@ async function setArchived(archived: boolean) {
       "
     />
     <AppSkeleton v-if="id !== null && existing.isPending.value" />
-    <ErrorState
-      v-else-if="existing.isError.value"
-      :error="existing.error.value"
-      :busy="existing.isFetching.value"
-      @retry="existing.refetch()"
-    />
+    <AppPanel v-else-if="existing.isError.value">
+      <ErrorState
+        :error="existing.error.value"
+        :busy="existing.isFetching.value"
+        @retry="existing.refetch()"
+      />
+    </AppPanel>
     <form
       v-else
       class="exercise-form-page__form"
@@ -239,11 +241,13 @@ async function setArchived(archived: boolean) {
 }
 
 .exercise-form-page__form {
-  @apply flex max-w-xl flex-col gap-5;
+  @apply flex max-w-xl flex-col gap-5 rounded-panel bg-surface px-4 py-5;
+
+  corner-shape: superellipse(1.3);
 }
 
 .exercise-form-page__steppers {
-  @apply grid gap-4 md:grid-cols-2;
+  @apply grid gap-4 sm:grid-cols-2;
 }
 
 .exercise-form-page__actions {

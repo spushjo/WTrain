@@ -313,12 +313,13 @@ async function remove(): Promise<void> {
       </template>
     </PageHeader>
     <AppSkeleton v-if="queries.some((q) => q.isPending.value)" />
-    <ErrorState
-      v-else-if="queries.some((q) => q.isError.value)"
-      :error="queries.find((q) => q.isError.value)?.error.value"
-      :busy="queries.some((q) => q.isFetching.value)"
-      @retry="queries.forEach((q) => q.refetch())"
-    />
+    <AppPanel v-else-if="queries.some((q) => q.isError.value)">
+      <ErrorState
+        :error="queries.find((q) => q.isError.value)?.error.value"
+        :busy="queries.some((q) => q.isFetching.value)"
+        @retry="queries.forEach((q) => q.refetch())"
+      />
+    </AppPanel>
     <template v-else-if="workout.data.value">
       <FormMessage v-if="failed" variant="error">{{
         t(messageKeyOf(failed))

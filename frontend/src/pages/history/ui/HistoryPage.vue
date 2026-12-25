@@ -7,6 +7,7 @@ import { exercisesQuery } from "@/entities/exercise";
 import { type WorkoutFilters, workoutListQuery } from "@/entities/workout";
 import {
   AppButton,
+  AppPanel,
   AppSkeleton,
   EmptyState,
   ErrorState,
@@ -109,40 +110,46 @@ async function loadMore() {
       </FormField>
     </form>
     <AppSkeleton v-if="list.isPending.value || exercises.isPending.value" />
-    <ErrorState
-      v-else-if="failed"
-      :error="failed.error.value"
-      :busy="failed.isFetching.value"
-      @retry="failed.refetch()"
-    />
-    <EmptyState
-      v-else-if="!workouts.length"
-      :message="filtered ? t('history.no_match') : t('history.empty')"
-    >
-      <AppButton v-if="!filtered" :to="{ name: 'today' }">
-        {{ t("history.go_today") }}
-      </AppButton>
-    </EmptyState>
+    <AppPanel v-else-if="failed">
+      <ErrorState
+        :error="failed.error.value"
+        :busy="failed.isFetching.value"
+        @retry="failed.refetch()"
+      />
+    </AppPanel>
+    <AppPanel v-else-if="!workouts.length">
+      <EmptyState
+        :message="filtered ? t('history.no_match') : t('history.empty')"
+      >
+        <AppButton v-if="!filtered" :to="{ name: 'today' }">
+          {{ t("history.go_today") }}
+        </AppButton>
+      </EmptyState>
+    </AppPanel>
     <template v-else>
       <WorkoutList
         ref="workoutList"
         :workouts="workouts"
         :measures="measures"
       />
-      <ErrorState
-        v-if="list.isFetchNextPageError.value"
-        :error="list.error.value"
-        :busy="list.isFetchingNextPage.value"
-        @retry="loadMore"
-      />
-      <AppButton
-        v-else-if="list.hasNextPage.value"
-        class="history-page__more"
-        :busy="list.isFetchingNextPage.value"
-        @click="loadMore"
+      <AppPanel
+        v-if="list.isFetchNextPageError.value || list.hasNextPage.value"
       >
-        {{ t("history.load_more") }}
-      </AppButton>
+        <ErrorState
+          v-if="list.isFetchNextPageError.value"
+          :error="list.error.value"
+          :busy="list.isFetchingNextPage.value"
+          @retry="loadMore"
+        />
+        <AppButton
+          v-else
+          class="history-page__more"
+          :busy="list.isFetchingNextPage.value"
+          @click="loadMore"
+        >
+          {{ t("history.load_more") }}
+        </AppButton>
+      </AppPanel>
     </template>
   </div>
 </template>
@@ -155,11 +162,13 @@ async function loadMore() {
 }
 
 .history-page__filters {
-  @apply grid grid-cols-2 gap-4 md:grid-cols-3;
+  @apply grid grid-cols-2 gap-3 rounded-panel bg-surface px-4 py-5 sm:grid-cols-3;
+
+  corner-shape: superellipse(1.3);
 }
 
 .history-page__exercise {
-  @apply col-span-2 md:col-span-1;
+  @apply col-span-2 sm:col-span-1;
 }
 
 .history-page__more {

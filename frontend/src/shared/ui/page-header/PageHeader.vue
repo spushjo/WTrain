@@ -24,15 +24,17 @@ defineProps<{
 @reference "@/shared/ui/tailwind.css";
 
 .page-header {
-  @apply flex items-start justify-between gap-4;
+  @apply -mx-4 flex items-center justify-between gap-4 bg-surface px-4 py-3 sm:mx-0 sm:rounded-panel sm:px-5;
+
+  corner-shape: superellipse(1.3);
 }
 
 .page-header__eyebrow {
-  @apply text-sm font-semibold text-muted;
+  @apply text-sm font-medium text-muted;
 }
 
 .page-header__title {
-  @apply text-3xl text-ink;
+  @apply text-2xl text-ink;
 }
 
 .page-header__meta {
@@ -44,6 +46,6 @@ defineProps<{
 }
 
 .page-header--compact .page-header__title {
-  @apply text-2xl;
+  @apply text-xl;
 }
 </style>

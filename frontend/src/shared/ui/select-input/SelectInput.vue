@@ -36,6 +36,6 @@ const model = defineModel<string>({ required: true });
 }
 
 .select-input__input {
-  @apply min-h-12 w-full min-w-0 rounded-md border border-control bg-surface px-4 font-body text-base text-ink;
+  @apply min-h-12 w-full min-w-0 rounded-field border border-field-line bg-field px-4 font-body text-base text-ink;
 }
 </style>

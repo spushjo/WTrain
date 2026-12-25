@@ -32,7 +32,9 @@ const titleId = useId();
 @reference "@/shared/ui/tailwind.css";
 
 .panel {
-  @apply flex flex-col gap-4 rounded-lg border border-line bg-surface p-5;
+  @apply flex flex-col gap-4 rounded-panel bg-surface p-5;
+
+  corner-shape: superellipse(1.3);
 }
 
 .panel__header {
@@ -64,6 +66,6 @@ const titleId = useId();
 }
 
 .panel--flush {
-  @apply border-0 bg-transparent p-0;
+  @apply bg-transparent p-0;
 }
 </style>

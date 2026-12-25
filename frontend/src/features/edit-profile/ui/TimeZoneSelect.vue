@@ -58,11 +58,11 @@ const zones = computed(() => timeZones(model.value));
 }
 
 .select-input__input {
-  @apply min-h-12 w-full min-w-0 rounded-md border border-control bg-surface px-4 font-body text-base text-ink;
+  @apply min-h-12 w-full min-w-0 rounded-field border border-field-line bg-field px-4 font-body text-base text-ink;
 }
 
 .select-input__content {
-  @apply absolute inset-x-0 top-full z-30 mt-1 max-h-72 overflow-y-auto rounded-md border border-line bg-surface p-1 shadow-overlay;
+  @apply absolute inset-x-0 top-full z-30 mt-1 max-h-72 overflow-y-auto rounded-panel bg-popover p-1.5 shadow-floating;
 }
 
 .select-input__empty {
@@ -70,11 +70,11 @@ const zones = computed(() => timeZones(model.value));
 }
 
 .select-input__option {
-  @apply flex min-h-11 cursor-pointer items-center rounded-sm px-3 text-base text-ink;
+  @apply flex min-h-11 cursor-pointer items-center rounded-item px-3 text-base text-ink;
 }
 
 .select-input__option[data-highlighted] {
-  @apply bg-sunken;
+  @apply bg-selected;
 }
 
 .select-input__option[data-state="checked"] {

@@ -1,7 +1,12 @@
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
 import { formatDuration, formatMass } from "@/shared/lib";
-import { AppButton, VisuallyHidden } from "@/shared/ui";
+import {
+  AppButton,
+  AppIcon,
+  type IconName,
+  VisuallyHidden,
+} from "@/shared/ui";
 import type { SetRow } from "../model/prefill";
 
 const props = defineProps<{
@@ -30,6 +35,14 @@ function load(grams: number | null): string | null {
     : t("log.added_load_metric", { value });
 }
 
+const icons: Record<SetRow["status"], IconName> = {
+  saved: "circle-tick",
+  pending: "clock",
+  failed: "circle-cross",
+  current: "radio-on",
+  upcoming: "radio-off",
+};
+
 // A logged row opens the set for correction, whatever became of its write.
 function logged(row: SetRow): boolean {
   return row.status !== "current" && row.status !== "upcoming";
@@ -49,7 +62,6 @@ function side(row: SetRow): string | null {
       class="set-list__item"
       :class="{
         'set-list__item--current': row.status === 'current',
-        'set-list__item--pending': row.status === 'pending',
         'set-list__item--upcoming': row.status === 'upcoming',
         'set-list__item--failed': row.status === 'failed',
       }"
@@ -61,6 +73,11 @@ function side(row: SetRow): string | null {
         :type="logged(row) ? 'button' : undefined"
         @click="emit('select', row.position)"
       >
+        <AppIcon
+          class="set-list__icon"
+          :class="{ 'set-list__icon--saved': row.status === 'saved' }"
+          :name="icons[row.status]"
+        />
         <span class="set-list__index">{{
           t("log.set_index", { n: row.position + 1 })
         }}</span>
@@ -80,18 +97,6 @@ function side(row: SetRow): string | null {
         }}</span>
         <span v-if="side(row)" class="set-list__detail">{{ side(row) }}</span>
         <span v-if="row.status === 'saved'" class="set-list__status">
-          <svg
-            class="set-list__icon"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.8"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-          >
-            <path d="M5 12.5 10 17l9-10" />
-          </svg>
           <VisuallyHidden>{{ t("log.status_saved") }}</VisuallyHidden>
         </span>
         <span v-else-if="row.status === 'pending'" class="set-list__status">{{
@@ -128,7 +133,7 @@ function side(row: SetRow): string | null {
 }
 
 .set-list__row {
-  @apply flex min-h-14 w-full items-center gap-4 border-0 bg-transparent py-2 text-left font-body;
+  @apply flex min-h-14 w-full items-center gap-3 border-0 bg-transparent py-2 text-left font-body;
 }
 
 .set-list__row:enabled {
@@ -136,7 +141,7 @@ function side(row: SetRow): string | null {
 }
 
 .set-list__index {
-  @apply w-14 text-sm text-muted;
+  @apply w-14 text-sm text-ink;
 }
 
 .set-list__value {
@@ -152,15 +157,27 @@ function side(row: SetRow): string | null {
 }
 
 .set-list__status {
-  @apply flex items-center text-sm text-positive;
+  @apply flex items-center text-sm text-ink;
 }
 
 .set-list__icon {
-  @apply size-5;
+  @apply text-muted;
 }
 
-.set-list__item--pending .set-list__status {
-  @apply text-caution;
+.set-list__icon--saved {
+  @apply text-positive;
+}
+
+.set-list__item--current .set-list__icon {
+  @apply text-accent;
+}
+
+.set-list__item--upcoming .set-list__icon {
+  @apply text-check;
+}
+
+.set-list__item--failed .set-list__icon {
+  @apply text-negative;
 }
 
 .set-list__item--failed {
@@ -168,7 +185,7 @@ function side(row: SetRow): string | null {
 }
 
 .set-list__item--failed .set-list__status {
-  @apply font-bold text-negative;
+  @apply font-bold text-ink;
 }
 
 .set-list__action {
@@ -180,10 +197,10 @@ function side(row: SetRow): string | null {
 }
 
 .set-list__item--current {
-  @apply -mx-3 rounded-md border-b-0 bg-accent-wash px-3;
+  @apply -mx-3 rounded-pill border-b-0 bg-selected px-3;
 }
 
 .set-list__item--current .set-list__status {
-  @apply font-bold text-accent-strong;
+  @apply font-bold text-ink;
 }
 </style>

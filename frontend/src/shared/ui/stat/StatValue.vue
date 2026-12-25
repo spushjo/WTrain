@@ -4,7 +4,6 @@ defineProps<{
   value: string | number;
   unit?: string;
   delta?: string;
-  trend?: "positive" | "negative";
   hero?: boolean;
 }>();
 </script>
@@ -15,15 +14,7 @@ defineProps<{
     <span class="stat__value"
     >{{ value }}<span v-if="unit" class="stat__unit">{{ unit }}</span></span
     >
-    <span
-      v-if="delta"
-      class="stat__delta"
-      :class="{
-        'stat__delta--positive': trend === 'positive',
-        'stat__delta--negative': trend === 'negative',
-      }"
-    >{{ delta }}</span
-    >
+    <span v-if="delta" class="stat__delta">{{ delta }}</span>
   </div>
 </template>
 
@@ -39,7 +30,7 @@ defineProps<{
 }
 
 .stat__value {
-  @apply text-3xl font-bold text-ink;
+  @apply text-2xl font-bold text-ink;
 }
 
 .stat__unit {
@@ -47,15 +38,7 @@ defineProps<{
 }
 
 .stat__delta {
-  @apply text-sm font-bold text-muted;
-}
-
-.stat__delta--positive {
-  @apply text-positive;
-}
-
-.stat__delta--negative {
-  @apply text-negative;
+  @apply text-sm font-bold text-ink;
 }
 
 .stat--hero .stat__value {

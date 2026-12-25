@@ -116,7 +116,7 @@ function history(e: Exercise): string {
 }
 
 .exercises-page__toggle {
-  @apply flex min-h-12 cursor-pointer items-center gap-3 self-start rounded-md px-2 text-base text-ink hover:bg-sunken;
+  @apply flex min-h-12 cursor-pointer items-center gap-3 self-start rounded-item px-2 text-base text-ink hover:bg-sunken;
 }
 
 .exercises-page__checkbox {

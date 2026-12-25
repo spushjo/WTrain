@@ -3,6 +3,7 @@ import { useId } from "vue";
 import { useI18n } from "vue-i18n";
 import type { Insight } from "@/shared/api";
 import { formatLocalShortDate, formatValue } from "@/shared/lib";
+import { AppIcon, type IconName } from "@/shared/ui";
 
 // measureOf names each exercise's measure, so a timed best reads m:ss (05, "Measure").
 const props = defineProps<{
@@ -18,6 +19,15 @@ const value = (n: number, exerciseId: string) =>
     time: (v) => v,
   });
 const oneDecimal = (n: number | null) => (n ?? 0).toFixed(1);
+
+function icon({ kind, headline_key }: Insight): IconName {
+  if (kind === "new_pr") return "trophy";
+  if (kind === "plateau") return "arrow-right";
+  if (kind === "long_break") return "clock";
+  return headline_key === "insight.consistency.headline_down"
+    ? "trend-down"
+    : "trend-up";
+}
 
 // Keys and parameters per kind: 03-analytics.md, "Insight cards".
 function words({ headline_key, params: p }: Insight): {
@@ -94,43 +104,7 @@ function words({ headline_key, params: p }: Insight): {
           insight.headline_key === 'insight.consistency.headline_down',
       }"
     >
-      <svg
-        class="insight-list__icon"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="1.8"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        aria-hidden="true"
-      >
-        <template v-if="insight.kind === 'new_pr'">
-          <path d="M8 4h8v5a4 4 0 0 1-8 0z" />
-          <path
-            d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8.5 20h7"
-          />
-        </template>
-        <template v-else-if="insight.kind === 'plateau'">
-          <path d="M3 12h15" />
-          <path d="M15 8l4 4-4 4" />
-        </template>
-        <template v-else-if="insight.kind === 'long_break'">
-          <circle cx="12" cy="12" r="8.5" />
-          <path d="M12 7v5l3 2" />
-        </template>
-        <template
-          v-else-if="
-            insight.headline_key === 'insight.consistency.headline_down'
-          "
-        >
-          <path d="M3 7l6 6 4-4 8 8" />
-          <path d="M21 12v5h-5" />
-        </template>
-        <template v-else>
-          <path d="M3 17l6-6 4 4 8-8" />
-          <path d="M21 12V7h-5" />
-        </template>
-      </svg>
+      <AppIcon class="insight-list__icon" :name="icon(insight)" :size="20" />
       <span class="insight-list__text">
         <RouterLink
           class="insight-list__headline"
@@ -159,23 +133,23 @@ function words({ headline_key, params: p }: Insight): {
 }
 
 .insight-list__item {
-  @apply flex gap-3 border-b border-line py-3 first:pt-0 last:border-b-0 last:pb-0;
+  @apply flex gap-2.5 border-b border-line py-3 first:pt-0 last:border-b-0 last:pb-0;
 }
 
 .insight-list__icon {
-  @apply mt-0.5 size-5 shrink-0 text-muted;
+  @apply box-content self-start rounded-pill bg-fill p-2.5 text-ink;
 }
 
 .insight-list__item--pr .insight-list__icon {
-  @apply text-accent;
+  @apply bg-accent-wash text-accent;
 }
 
 .insight-list__item--trend-down .insight-list__icon {
-  @apply text-caution;
+  @apply text-ink;
 }
 
 .insight-list__text {
-  @apply flex flex-col gap-1;
+  @apply flex min-w-0 flex-col gap-1 self-center;
 }
 
 .insight-list__headline {

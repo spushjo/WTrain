@@ -1,9 +1,14 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
-import { expect, test } from "@playwright/test";
+import { expect, type Page, test } from "@playwright/test";
 import { type ComputedLook, computedLook } from "./support/computedStyle";
 import { type IconMetrics, iconMetrics } from "./support/iconMetrics";
+import { seedHistory } from "./support/seed";
+import { serveFreshBinary } from "./support/server";
+import { completeSetup } from "./support/setup";
+
+const wtrain = serveFreshBinary();
 
 type Width = 390 | 1280;
 type Theme = "light" | "dark";
@@ -58,6 +63,41 @@ const matches = (prop: Prop, got: string, wanted: string) => {
   );
 };
 
+/** The differences between the open page, a mockup or its screen, and DTF. */
+async function compare(
+  page: Page,
+  name: string,
+  width: Width,
+  theme: Theme,
+  wantedChecks = checks,
+): Promise<string[]> {
+  const differences: string[] = [];
+  for (const check of wantedChecks) {
+    if (!check.pages.includes(name)) continue;
+    if (check.width !== undefined && check.width !== width) continue;
+    const at = `${name}, ${check.block}, ${check.selector}`;
+    const found = await page.locator(check.selector).all();
+    if (found.length === 0) differences.push(`${at}: not on the page`);
+    const specimen = specimens[check.look];
+    const wanted = { ...specimen.base, ...specimen[`${width}-${theme}`] };
+    for (const element of found) {
+      if (/:(hover|focus)$/.test(check.look)) await element.hover();
+      if (check.look.endsWith(":focus")) await element.click();
+      const got = await element.evaluate(computedLook);
+      for (const prop of Object.keys(wanted) as Prop[]) {
+        const [mine, theirs] = [String(got[prop]), String(wanted[prop])];
+        if (isExcepted(check, prop, theme)) continue;
+        if (!matches(prop, mine, theirs))
+          differences.push(
+            `${at}: ${prop} is ${mine}, ${check.look} has ${theirs}`,
+          );
+      }
+    }
+    await page.mouse.move(0, 0);
+  }
+  return [...new Set(differences)];
+}
+
 for (const width of [390, 1280] as const) {
   for (const theme of ["light", "dark"] as const) {
     test(`mockups match the DTF measurements at ${width} px, ${theme}`, async ({
@@ -69,37 +109,41 @@ for (const width of [390, 1280] as const) {
       for (const name of new Set(checks.flatMap(({ pages }) => pages))) {
         const file = pathToFileURL(resolve(docs, `mockups/${name}.html`));
         await page.goto(`${file.href}?theme=${theme}`);
-        for (const check of checks) {
-          if (!check.pages.includes(name)) continue;
-          if (check.width !== undefined && check.width !== width) continue;
-          const at = `${name}, ${check.block}, ${check.selector}`;
-          const found = await page.locator(check.selector).all();
-          if (found.length === 0) differences.push(`${at}: not on the page`);
-          const specimen = specimens[check.look];
-          const wanted = { ...specimen.base, ...specimen[`${width}-${theme}`] };
-          for (const element of found) {
-            if (/:(hover|focus)$/.test(check.look)) await element.hover();
-            if (check.look.endsWith(":focus")) await element.click();
-            const got = await element.evaluate(computedLook);
-            for (const prop of Object.keys(wanted) as Prop[]) {
-              const [mine, theirs] = [String(got[prop]), String(wanted[prop])];
-              if (isExcepted(check, prop, theme)) continue;
-              if (!matches(prop, mine, theirs))
-                differences.push(
-                  `${at}: ${prop} is ${mine}, ${check.look} has ${theirs}`,
-                );
-            }
-          }
-          await page.mouse.move(0, 0);
-        }
+        differences.push(...(await compare(page, name, width, theme)));
       }
       expect(
-        [...new Set(differences)],
+        differences,
         "a mockup differs from the DTF component it follows, and dtf-map.json lists no deviation",
       ).toEqual([]);
     });
   }
 }
+
+// The app's screen for a mockup page. Each part of F-057 adds the screens it restyles.
+const screens: Record<string, string> = { dashboard: "./" };
+// What F-057 has restyled so far: the icons of the navigation. Its last part drops this filter.
+const restyled = checks.filter(({ selector }) => /nav-bar__icon/.test(selector));
+
+test("screens match the DTF measurements", async ({ page, request }) => {
+  await seedHistory(page, await completeSetup(request, wtrain().owner));
+  const differences: string[] = [];
+  for (const width of [390, 1280] as const) {
+    for (const theme of ["light", "dark"] as const) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.emulateMedia({ colorScheme: theme, reducedMotion: "reduce" });
+      for (const [name, path] of Object.entries(screens)) {
+        await page.goto(path);
+        await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+        for (const line of await compare(page, name, width, theme, restyled))
+          differences.push(`${width} px, ${theme}: ${line}`);
+      }
+    }
+  }
+  expect(
+    differences,
+    "a screen differs from the DTF component its mockup follows",
+  ).toEqual([]);
+});
 
 test("icons have the weight and size of the DTF icons they are drawn after", async ({
   page,

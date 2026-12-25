@@ -31,7 +31,7 @@ onUnmounted(() => clearTimeout(timer));
 @reference "@/shared/ui/tailwind.css";
 
 .skeleton {
-  @apply w-full rounded-md bg-sunken;
+  @apply w-full rounded-check bg-line;
 }
 
 .skeleton--line {

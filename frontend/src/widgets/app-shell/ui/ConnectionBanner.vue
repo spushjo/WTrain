@@ -4,6 +4,7 @@ import { useI18n } from "vue-i18n";
 import { useRoute } from "vue-router";
 import type { OutboxStatus } from "@/shared/api";
 import { useAnnouncer } from "@/shared/lib";
+import { AppIcon } from "@/shared/ui";
 
 const props = defineProps<{ status: OutboxStatus }>();
 const { t } = useI18n();
@@ -49,21 +50,11 @@ watch(kind, (now) => {
       'connection-banner--failed': kind === 'failed',
     }"
   >
-    <svg
-      v-if="kind === 'offline'"
+    <AppIcon
+      v-if="kind !== 'syncing'"
       class="connection-banner__icon"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      stroke-width="1.8"
-      stroke-linecap="round"
-      stroke-linejoin="round"
-      aria-hidden="true"
-    >
-      <path
-        d="M2 8.5a15 15 0 0 1 5-3M22 8.5a15 15 0 0 0-11-4M5.5 12a10 10 0 0 1 3-1.8M18.5 12a10 10 0 0 0-5-2.4M9 15.5a5 5 0 0 1 6 0M12 19h0M3 3l18 18"
-      />
-    </svg>
+      name="circle-attention"
+    />
     <RouterLink
       v-if="kind === 'signed_out'"
       class="connection-banner__link"
@@ -84,27 +75,27 @@ watch(kind, (now) => {
 @reference "@/shared/ui/tailwind.css";
 
 .connection-banner {
-  @apply flex items-center gap-3 rounded-md border px-4 py-3 text-sm font-bold;
+  @apply flex items-center gap-3 rounded-alert border px-4 py-3 text-sm font-bold;
 }
 
 .connection-banner--offline,
 .connection-banner--signed-out {
-  @apply border-caution bg-surface text-ink;
+  @apply border-line bg-popover text-ink;
 }
 
 .connection-banner--syncing {
-  @apply border-line bg-surface text-muted;
+  @apply border-line bg-popover text-muted;
 }
 
 .connection-banner--failed {
-  @apply border-negative bg-surface text-ink;
+  @apply border-negative bg-popover text-ink;
 }
 
 .connection-banner__icon {
-  @apply size-5 shrink-0 text-caution;
+  @apply text-negative;
 }
 
 .connection-banner__link {
-  @apply text-accent-strong underline;
+  @apply text-accent underline;
 }
 </style>
