@@ -33,6 +33,7 @@ export const Tentative: Story = {
     await expect(
       light(canvasElement).getByText(
         "Trends stay tentative until 10 sessions.",
+        { exact: false },
       ),
     ).toBeVisible();
   },
@@ -43,10 +44,15 @@ export const Timed: Story = {
   play: async ({ canvasElement }) => {
     await expect(
       light(canvasElement).getByText(
+        "About +7.8 seconds a week (typically +4.8 to +10.0).",
+      ),
+    ).toBeVisible();
+    await expect(
+      light(canvasElement).getByText(
         (_, el) =>
           el?.tagName === "P" &&
           el.textContent ===
-          "About +7.8 seconds a week (typically +4.8 to +10.0). Established: based on 13 sessions.",
+          "Established: based on 13 sessions. From 10 sessions on, a trend is established.",
       ),
     ).toBeVisible();
   },

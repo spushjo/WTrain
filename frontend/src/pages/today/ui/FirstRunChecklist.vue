@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { useId } from "vue";
 import { useI18n } from "vue-i18n";
+import { AppIcon } from "@/shared/ui";
 
 defineProps<{ hasExercises: boolean }>();
 const emit = defineEmits<{ start: [] }>();
@@ -13,22 +14,24 @@ const logStatus = useId();
 <template>
   <ul class="checklist">
     <li class="checklist__item">
+      <AppIcon
+        class="checklist__icon"
+        :class="{ 'checklist__icon--done': hasExercises }"
+        :name="hasExercises ? 'circle-tick' : 'radio-off'"
+      />
       <RouterLink
         class="checklist__task"
         :to="{ name: 'exercise-new' }"
         :aria-describedby="addStatus"
       >{{ t("today.checklist_add") }}</RouterLink
       >
-      <span
-        :id="addStatus"
-        class="checklist__status"
-        :class="{ 'checklist__status--done': hasExercises }"
-      >{{
+      <span :id="addStatus" class="checklist__status">{{
         hasExercises ? t("today.checklist_done") : t("today.checklist_todo")
       }}</span
       >
     </li>
     <li class="checklist__item">
+      <AppIcon class="checklist__icon" name="radio-off" />
       <button
         type="button"
         class="checklist__task"
@@ -53,22 +56,26 @@ const logStatus = useId();
 }
 
 .checklist__item {
-  @apply flex min-h-12 items-center justify-between gap-3 border-b border-line py-2 last:border-b-0;
+  @apply flex h-12 items-center;
+}
+
+.checklist__icon {
+  @apply mr-3 text-check;
+}
+
+.checklist__icon--done {
+  @apply text-positive;
 }
 
 .checklist__task {
-  @apply flex min-h-12 flex-1 cursor-pointer items-center rounded-pill border-0 bg-transparent p-0 text-left font-body text-base font-bold text-ink no-underline underline-offset-4 hover:underline;
-}
-
-.checklist__task:disabled {
-  @apply cursor-not-allowed font-regular text-muted no-underline;
+  @apply flex h-12 flex-1 cursor-pointer items-center border-0 bg-transparent p-0 font-body text-base text-ink no-underline;
 }
 
 .checklist__status {
   @apply text-sm text-muted;
 }
 
-.checklist__status--done {
-  @apply font-bold text-ink;
+.checklist__task:disabled {
+  @apply cursor-not-allowed text-muted;
 }
 </style>

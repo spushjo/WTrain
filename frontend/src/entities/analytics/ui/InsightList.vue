@@ -6,10 +6,15 @@ import { formatLocalShortDate, formatValue } from "@/shared/lib";
 import { AppIcon, type IconName } from "@/shared/ui";
 
 // measureOf names each exercise's measure, so a timed best reads m:ss (05, "Measure").
-const props = defineProps<{
-  insights: readonly Insight[];
-  measureOf: (exerciseId: string) => string;
-}>();
+const props = withDefaults(
+  defineProps<{
+    insights?: readonly Insight[];
+    measureOf?: (exerciseId: string) => string;
+    // Lines without a headline, each about a break.
+    breaks?: readonly string[];
+  }>(),
+  { insights: () => [], measureOf: () => "reps", breaks: () => [] },
+);
 const { t } = useI18n();
 const idPrefix = useId();
 
@@ -122,6 +127,12 @@ function words({ headline_key, params: p }: Insight): {
         >
       </span>
     </li>
+    <li v-for="line in breaks" :key="line" class="insight-list__item">
+      <AppIcon class="insight-list__icon" name="clock" :size="20" />
+      <span class="insight-list__text">
+        <span class="insight-list__detail">{{ line }}</span>
+      </span>
+    </li>
   </ul>
 </template>
 
@@ -129,15 +140,15 @@ function words({ headline_key, params: p }: Insight): {
 @reference "@/shared/ui/tailwind.css";
 
 .insight-list {
-  @apply m-0 flex list-none flex-col gap-0 p-0;
+  @apply m-0 flex list-none flex-col gap-3.5 p-0;
 }
 
 .insight-list__item {
-  @apply flex gap-2.5 border-b border-line py-3 first:pt-0 last:border-b-0 last:pb-0;
+  @apply flex gap-2.5;
 }
 
 .insight-list__icon {
-  @apply box-content self-start rounded-pill bg-fill p-2.5 text-ink;
+  @apply box-content rounded-pill bg-fill p-2.5 text-ink;
 }
 
 .insight-list__item--pr .insight-list__icon {
@@ -149,14 +160,14 @@ function words({ headline_key, params: p }: Insight): {
 }
 
 .insight-list__text {
-  @apply flex min-w-0 flex-col gap-1 self-center;
+  @apply flex min-w-0 flex-col self-center;
 }
 
 .insight-list__headline {
-  @apply font-bold text-ink underline-offset-4 hover:underline;
+  @apply relative text-sm font-medium text-ink no-underline after:absolute after:-inset-1.75;
 }
 
 .insight-list__detail {
-  @apply text-sm text-muted;
+  @apply text-xs text-muted;
 }
 </style>

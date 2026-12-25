@@ -303,8 +303,8 @@ def week_chart() -> str:
     weeks = ANA["dashboard_weekly"]  # Dashboard.weekly: 12 ISO weeks
     points = []
     for i, w in enumerate(weeks):
-        title = t("today.weekly_bar" if w["complete"] else "today.weekly_bar_so_far", w["workouts"], week=short(w["monday"]))
-        date, count = title.split(": ")  # F-057 adds a key for each half (05, "Today")
+        date = t("today.week_of", date=short(w["monday"]))
+        count = t("today.weekly_value" if w["complete"] else "today.weekly_value_so_far", w["workouts"])
         points.append({"x": 100 * i / (len(weeks) - 1), "v": w["workouts"], "date": date, "value": count, "dashed": not w["complete"]})
     summary = t("today.weekly_chart", **{"from": short(weeks[0]["monday"])}, to=short(weeks[-1]["monday"]),
                 first=weeks[0]["workouts"], last=weeks[-1]["workouts"])
@@ -436,8 +436,9 @@ def progress() -> str:
     lines.append(T("gap_aggregate", long=signed(effect["median_pct_after_long_gap"]), normal=signed(effect["median_pct_after_normal_gap"]))
                  if effect["aggregate_shown"] else T("gap_too_few", effect["event_count"], count=effect["event_count"]))
     word = T(trend["reliability"])
-    rate, basis = T("trend", trend=signed(trend["slope_per_week"]), unit=T("reps"), p25=signed(trend["slope_per_week_p25"]),
-                    p75=signed(trend["slope_per_week_p75"]), reliability=word, n=e["sessions"]).split(f" {word}: ")
+    rate = T("trend", trend=signed(trend["slope_per_week"]), unit=T("reps"), p25=signed(trend["slope_per_week_p25"]),
+             p75=signed(trend["slope_per_week_p75"]))
+    basis = T("trend_basis", e["sessions"], reliability="[badge]").replace("[badge]", f'<span class="badge">{word}</span>')
     stats = (stat(T("best_session"), e["current_pr"]["value"], T("reps"), short(e["current_pr"]["date"]))
              + stat(T("last_session"), last["last"], T("reps"), T("vs_previous", delta=signed(last["delta"], 0)))
              + stat(T("days_since"), e["days_since_last"], "", short(e["last"]["date"]))
@@ -448,7 +449,7 @@ def progress() -> str:
         <span class="chart-legend__key"><span class="chart-legend__break"></span>{T("legend_gap")}</span>
       </div>
       <div class="trend-note"><p class="trend-note__text">{rate}</p>
-        <p class="trend-note__meta"><span class="badge">{word}</span> {basis} {T(f"trend_{trend['reliability']}_note")}</p></div>"""
+        <p class="trend-note__meta">{basis} {T(f"trend_{trend['reliability']}_note")}</p></div>"""
     table = f'<table class="data-table"><thead><tr>{heads}</tr></thead><tbody>{rows}</tbody></table>'
     next_time = (stat(T("target_label"), target["total"], t("today.target_unit", sets=target["sets"]), t(REASON_KEYS[target["reason"]], last=e["values"][-1]), " stat--aside")
                  + target_sets(target["per_set"]))

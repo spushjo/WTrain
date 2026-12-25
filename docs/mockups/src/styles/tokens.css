@@ -209,7 +209,7 @@
   --animate-dialog: dialog 150ms ease;
   --animate-skeleton: skeleton 1s linear infinite alternate;
   --animate-spin: spin 500ms linear infinite;
-  --animate-draw: draw 400ms var(--ease-out);
+  --animate-draw: draw 400ms cubic-bezier(0.22, 1, 0.36, 1);
 
   @keyframes tab {
     0% { scale: 0.86; }
