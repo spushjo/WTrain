@@ -79,7 +79,7 @@ A fresh clone has no `internal/web/dist/`, so `go build ./...` fails on the embe
 
     make verify   # gen-check reference-check spec-check lint typecheck test build build-storybook e2e
 
-That is the gate before every push meant for review. CI additionally runs `race` on every PR, `a11y` when `frontend/` changed, `install-test` when the installer changed, and the nightly jobs. Run `make race` when you touch concurrency and `make help` for every target.
+That is the gate before every push meant for review. CI runs only the jobs whose files changed (08-git-and-ci.md, "CI workflow outline"), and additionally `race`, `a11y`, `install-test` and the nightly jobs. Run `make race` when you touch concurrency and `make help` for every target.
 
 `make dev` runs the server with `WTRAIN_DEV=true` and Vite on :5173. After a frontend change, the binary serves new assets only after `make build`. `gen-check` compares with the index, so stage or commit `make gen` output first.
 

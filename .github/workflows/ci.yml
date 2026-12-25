@@ -1,10 +1,13 @@
 # One job per Makefile target (08-git-and-ci.md, "CI workflow outline"); `verify` is the required check.
 name: ci
 
+# Not on pushes to main: a branch must be up to date to merge, so its last run tested the same files.
 on:
   pull_request:
-  push:
-    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
 
 permissions:
   contents: read
@@ -13,7 +16,61 @@ env:
   NODE_VERSION: 26.15.0
 
 jobs:
+  changes:
+    runs-on: ubuntu-24.04
+    outputs:
+      app: ${{ steps.diff.outputs.app }}
+      docker: ${{ steps.diff.outputs.docker }}
+      frontend: ${{ steps.diff.outputs.frontend }}
+      generated: ${{ steps.diff.outputs.generated }}
+      go: ${{ steps.diff.outputs.go }}
+      go_tests: ${{ steps.diff.outputs.go_tests }}
+      installer: ${{ steps.diff.outputs.installer }}
+      reference: ${{ steps.diff.outputs.reference }}
+      shell: ${{ steps.diff.outputs.shell }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - id: diff
+        env:
+          BEFORE: ${{ github.event.before }}
+          GH_REPO: ${{ github.repository }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # Everything the pull request changes, or only the new commits when `verify` passed on the ones before.
+          since=HEAD^1
+          if [ -n "$BEFORE" ] && git cat-file -e "$BEFORE^{commit}"; then
+            passed=$(gh api "repos/$GH_REPO/commits/$BEFORE/check-runs?check_name=verify" --jq '.check_runs[0].conclusion') || passed=unknown
+            if [ "$passed" = success ]; then since=$BEFORE; fi
+          fi
+          echo "Files changed since $since:"
+          git diff --name-only "$since" HEAD
+          # An error in git diff counts as a change, so a job runs when in doubt.
+          changed() { ! git diff --quiet "$since" HEAD -- "$@"; }
+          all=false
+          if changed Makefile .github/workflows/ci.yml; then all=true; fi
+          area() {
+            name=$1
+            shift
+            if $all || changed "$@"; then echo "$name=true"; else echo "$name=false"; fi | tee -a "$GITHUB_OUTPUT"
+          }
+          # What each group of jobs reads (08-git-and-ci.md, "CI workflow outline").
+          go=('*.go' go.mod go.sum .golangci.yml internal/)
+          frontend=(frontend/ internal/i18n/ tools/reference/expected/ tests/testdata/history/)
+          area go "${go[@]}"
+          area go_tests "${go[@]}" tests/ tools/reference/expected/ docs/spec/04-api.md .claude/feature_list.json
+          area generated "${go[@]}" frontend/src/shared/api/generated/
+          area frontend "${frontend[@]}"
+          area app "${frontend[@]}" cmd/ internal/ go.mod go.sum docs/mockups/ docs/design/
+          area reference tools/reference/ tests/testdata/history/ docs/spec/
+          area shell '*.sh' frontend/.husky/ .github/workflows/
+          area docker Dockerfile .dockerignore docker-compose.yml deploy/docker-test.sh
+          area installer install.sh deploy/
+
   gen-check:
+    needs: changes
+    if: needs.changes.outputs.generated == 'true'
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -29,6 +86,8 @@ jobs:
       - run: make gen-check
 
   reference-check:
+    needs: changes
+    if: needs.changes.outputs.reference == 'true'
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -50,6 +109,8 @@ jobs:
       - run: make spec-check
 
   lint-go:
+    needs: changes
+    if: needs.changes.outputs.go == 'true'
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -59,6 +120,8 @@ jobs:
       - run: make lint-go
 
   lint-fe:
+    needs: changes
+    if: needs.changes.outputs.frontend == 'true'
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -72,6 +135,8 @@ jobs:
       - run: make lint-fe
 
   lint-css:
+    needs: changes
+    if: needs.changes.outputs.frontend == 'true'
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -85,6 +150,8 @@ jobs:
       - run: make lint-css
 
   lint-sh:
+    needs: changes
+    if: needs.changes.outputs.shell == 'true'
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -94,6 +161,8 @@ jobs:
       - run: make lint-sh
 
   typecheck:
+    needs: changes
+    if: needs.changes.outputs.frontend == 'true'
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -107,6 +176,8 @@ jobs:
       - run: make typecheck
 
   test-go:
+    needs: changes
+    if: needs.changes.outputs.go_tests == 'true'
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -116,6 +187,8 @@ jobs:
       - run: make test-go
 
   test-fe:
+    needs: changes
+    if: needs.changes.outputs.frontend == 'true'
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -131,6 +204,8 @@ jobs:
       - run: make test-fe
 
   race:
+    needs: changes
+    if: needs.changes.outputs.go == 'true'
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -139,22 +214,9 @@ jobs:
           go-version-file: go.mod
       - run: make race
 
-  build:
-    runs-on: ubuntu-24.04
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
-        with:
-          go-version-file: go.mod
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-        with:
-          node-version: ${{ env.NODE_VERSION }}
-          cache: npm
-          cache-dependency-path: frontend/package-lock.json
-      - run: make deps
-      - run: make build
-
   build-storybook:
+    needs: changes
+    if: needs.changes.outputs.frontend == 'true'
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -168,6 +230,8 @@ jobs:
       - run: make build-storybook
 
   e2e:
+    needs: changes
+    if: needs.changes.outputs.app == 'true'
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -190,6 +254,8 @@ jobs:
           path: frontend/test-results/
 
   vulncheck:
+    needs: changes
+    if: needs.changes.outputs.go == 'true'
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -197,36 +263,6 @@ jobs:
         with:
           go-version-file: go.mod
       - run: make vulncheck
-
-  changes:
-    runs-on: ubuntu-24.04
-    outputs:
-      docker: ${{ steps.diff.outputs.docker }}
-      frontend: ${{ steps.diff.outputs.frontend }}
-      installer: ${{ steps.diff.outputs.installer }}
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          fetch-depth: 0
-      - id: diff
-        env:
-          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
-        run: |
-          if git diff --quiet "$BASE" HEAD -- Dockerfile .dockerignore docker-compose.yml deploy/docker-test.sh; then
-            echo "docker=false" >> "$GITHUB_OUTPUT"
-          else
-            echo "docker=true" >> "$GITHUB_OUTPUT"
-          fi
-          if git diff --quiet "$BASE" HEAD -- frontend/; then
-            echo "frontend=false" >> "$GITHUB_OUTPUT"
-          else
-            echo "frontend=true" >> "$GITHUB_OUTPUT"
-          fi
-          if git diff --quiet "$BASE" HEAD -- install.sh deploy/; then
-            echo "installer=false" >> "$GITHUB_OUTPUT"
-          else
-            echo "installer=true" >> "$GITHUB_OUTPUT"
-          fi
 
   a11y:
     needs: changes
@@ -281,6 +317,7 @@ jobs:
 
   verify:
     needs:
+      - changes
       - gen-check
       - reference-check
       - spec-check
@@ -292,11 +329,9 @@ jobs:
       - test-go
       - test-fe
       - race
-      - build
       - build-storybook
       - e2e
       - vulncheck
-      - changes
       - a11y
       - docker
       - install-test
