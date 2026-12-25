@@ -81,10 +81,10 @@ function retry() {
       :title="t('today.title')"
       :eyebrow="data ? formatLocalLongDate(data.local_date) : undefined"
     />
-    <AppPanel v-if="loading" joined hero>
-      <AppSkeleton />
+    <AppPanel v-if="loading" joined>
+      <AppSkeleton :bars="4" />
     </AppPanel>
-    <AppPanel v-else-if="failed" joined hero>
+    <AppPanel v-else-if="failed" joined>
       <ErrorState
         :error="failed"
         :busy="
@@ -107,7 +107,7 @@ function retry() {
       <FormMessage v-if="error">{{ t(messageKeyOf(error)) }}</FormMessage>
     </AppPanel>
     <template v-else>
-      <AppPanel v-if="workout" joined hero :title="t('today.active_title')">
+      <AppPanel v-if="workout" joined :title="t('today.active_title')">
         <p class="today-page__meta">{{ activeMeta }}</p>
         <AppButton
           class="today-page__action"
@@ -121,7 +121,6 @@ function retry() {
       <AppPanel
         v-else-if="next && nextExercise"
         joined
-        hero
         :title="t('today.next_title', { name: next.name })"
         :meta="
           t(
@@ -154,7 +153,6 @@ function retry() {
       <AppPanel
         v-else-if="items.length > 0"
         joined
-        hero
         :title="t('today.pick_title')"
       >
         <FormMessage v-if="error">{{ t(messageKeyOf(error)) }}</FormMessage>
@@ -167,7 +165,7 @@ function retry() {
           {{ t("today.choose_another") }}
         </AppButton>
       </AppPanel>
-      <AppPanel v-else joined hero>
+      <AppPanel v-else joined>
         <EmptyState :message="t('today.no_exercises')">
           <AppButton variant="primary" :to="{ name: 'exercise-new' }">
             {{ t("exercises.new") }}
@@ -243,6 +241,6 @@ function retry() {
 }
 
 .today-page__link {
-  @apply inline-flex min-h-6 cursor-pointer items-center;
+  @apply cursor-pointer after:absolute after:-inset-3;
 }
 </style>

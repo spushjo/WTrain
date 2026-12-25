@@ -1,19 +1,25 @@
 <script setup lang="ts">
 import { RadioGroupItem, RadioGroupRoot } from "reka-ui";
 import { useId } from "vue";
+import AppIcon from "../icon/AppIcon.vue";
 
 export interface SegmentedOption {
   value: string;
   label: string;
 }
 
-defineProps<{ legend: string; options: SegmentedOption[] }>();
+defineProps<{
+  legend: string;
+  options: SegmentedOption[];
+  // Six short options on one row of a phone.
+  tight?: boolean;
+}>();
 const model = defineModel<string>({ required: true });
 const legendId = useId();
 </script>
 
 <template>
-  <fieldset class="segmented">
+  <fieldset class="segmented" :class="{ 'segmented--tight': tight }">
     <legend :id="legendId" class="segmented__legend">{{ legend }}</legend>
     <RadioGroupRoot
       v-model="model"
@@ -28,7 +34,12 @@ const legendId = useId();
         class="segmented__option"
         :class="{ 'segmented__option--selected': option.value === model }"
       >
-        {{ option.label }}
+        <AppIcon
+          v-if="option.value === model"
+          class="segmented__tick"
+          name="tick"
+          :size="16"
+        /><span class="segmented__label">{{ option.label }}</span>
       </RadioGroupItem>
     </RadioGroupRoot>
   </fieldset>
@@ -38,22 +49,39 @@ const legendId = useId();
 @reference "@/shared/ui/tailwind.css";
 
 .segmented {
-  @apply flex flex-col gap-2;
+  @apply m-0 flex min-w-0 flex-col border-0 p-0;
 }
 
 .segmented__legend {
-  @apply text-sm font-bold text-muted;
+  @apply mb-2 p-0 text-sm text-muted;
 }
 
 .segmented__options {
-  @apply grid auto-cols-fr grid-flow-col gap-1 rounded-pill bg-fill p-1;
+  @apply flex flex-wrap gap-2;
 }
 
 .segmented__option {
-  @apply flex min-h-12 cursor-pointer items-center justify-center rounded-pill border-0 bg-transparent font-body text-base font-medium text-muted;
+  @apply flex min-h-12 min-w-14 cursor-pointer items-center justify-center rounded-pill border-0 bg-fill px-5 font-body text-base leading-none font-medium text-ink transition-colors duration-100 ease-linear hover:bg-fill-hover active:bg-fill-pressed;
+}
+
+/* Room above and below a long name that wraps; one line keeps the height of the option. */
+.segmented__label {
+  @apply min-w-0 py-1.75 leading-5;
 }
 
 .segmented__option--selected {
-  @apply bg-surface text-ink shadow-raised;
+  @apply bg-accent-fill text-accent-ink hover:bg-accent-fill-hover active:bg-accent-fill-pressed;
+}
+
+.segmented--tight .segmented__option {
+  @apply max-sm:min-w-12 max-sm:flex-auto max-sm:px-1;
+}
+
+.segmented--tight .segmented__option--selected {
+  @apply max-sm:px-2.5;
+}
+
+.segmented__tick {
+  @apply mr-1;
 }
 </style>

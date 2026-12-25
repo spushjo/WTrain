@@ -14,12 +14,15 @@ export const Default: Story = {};
 export const WithoutUnit: Story = {
   args: { label: "Days since", value: 9, unit: undefined },
 };
+export const Aside: Story = {
+  args: { label: "Target", value: 40, unit: "reps in 5 sets", aside: true },
+};
 export const Hero: Story = {
   args: {
     label: "Target",
     value: 40,
     unit: "reps in 5 sets",
-    delta: undefined,
+    delta: "One more than last time (39).",
     hero: true,
   },
 };

@@ -8,7 +8,8 @@ export interface CheckboxOption {
 }
 
 defineProps<{
-  legend: string;
+  // Left out for a single checkbox, whose own label says enough.
+  legend?: string;
   options: CheckboxOption[];
   error?: string;
   disabled?: boolean;
@@ -18,12 +19,13 @@ const errorId = useId();
 </script>
 
 <template>
-  <fieldset
+  <component
+    :is="legend ? 'fieldset' : 'div'"
     class="checkbox-group"
     :aria-describedby="error ? errorId : undefined"
-    :disabled="disabled"
+    :disabled="disabled || undefined"
   >
-    <legend class="checkbox-group__legend">{{ legend }}</legend>
+    <legend v-if="legend" class="checkbox-group__legend">{{ legend }}</legend>
     <div class="checkbox-group__options">
       <label
         v-for="option in options"
@@ -35,8 +37,9 @@ const errorId = useId();
           class="checkbox-group__input"
           type="checkbox"
           :value="option.value"
-        />
-        {{ option.label }}
+        /><AppIcon class="checkbox-group__tick" name="tick" :size="16" />{{
+          option.label
+        }}
       </label>
     </div>
     <p v-if="error" :id="errorId" class="checkbox-group__error">
@@ -44,41 +47,57 @@ const errorId = useId();
         error
       }}
     </p>
-  </fieldset>
+  </component>
 </template>
 
 <style scoped>
 @reference "@/shared/ui/tailwind.css";
 
 .checkbox-group {
-  @apply m-0 flex min-w-0 flex-col gap-2 border-0 p-0;
+  @apply m-0 min-w-0 border-0 p-0;
 }
 
 .checkbox-group__legend {
-  @apply mb-2 p-0 text-sm font-bold text-ink;
+  @apply mb-1 p-0 text-sm text-muted;
 }
 
 .checkbox-group__options {
-  @apply flex flex-col gap-1;
+  @apply flex flex-col;
 }
 
 .checkbox-group__option {
-  @apply flex min-h-12 cursor-pointer items-center gap-3 rounded-item px-2 text-base text-ink hover:bg-sunken;
+  @apply relative min-h-8 cursor-pointer self-start py-1 pl-6.5 text-md text-ink;
 }
 
 .checkbox-group__input {
-  @apply size-5 shrink-0 cursor-pointer accent-accent;
+  @apply absolute top-1.75 left-0 m-0 size-4.5 cursor-pointer appearance-none rounded-check border border-field-line bg-check transition-colors duration-100 ease-linear checked:border-accent checked:bg-accent;
+}
+
+.checkbox-group__option:hover .checkbox-group__input {
+  @apply border-accent-subtle bg-field-hover shadow-field checked:border-accent-strong checked:bg-accent-strong;
+}
+
+.checkbox-group__tick {
+  @apply pointer-events-none absolute top-2 left-px hidden text-accent-ink;
+}
+
+.checkbox-group__input:checked + .checkbox-group__tick {
+  @apply block;
 }
 
 .checkbox-group__error {
-  @apply flex gap-1 text-sm font-bold text-ink;
+  @apply mt-1 flex animate-fade gap-1 text-xs text-ink;
 }
 
 .checkbox-group__icon {
-  @apply mt-0.75 text-negative;
+  @apply mt-px text-negative;
 }
 
 .checkbox-group:disabled .checkbox-group__option {
-  @apply cursor-not-allowed opacity-60;
+  @apply pointer-events-none text-muted;
+}
+
+.checkbox-group__input:disabled:not(:checked) {
+  @apply border-line bg-field;
 }
 </style>

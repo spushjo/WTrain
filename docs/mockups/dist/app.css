@@ -44,6 +44,7 @@
     --animate-sheet: sheet 150ms ease;
     --animate-dialog: dialog 150ms ease;
     --animate-skeleton: skeleton 1s linear infinite alternate;
+    --animate-spin: spin 500ms linear infinite;
     --animate-draw: draw 400ms var(--ease-out);
   }
 }
@@ -544,6 +545,12 @@
     color: var(--wt-ink);
     text-decoration-line: none;
   }
+  .button__label {
+    min-width: 0px;
+    padding-block: calc(var(--spacing) * 1.75);
+    --tw-leading: calc(var(--spacing) * 5);
+    line-height: calc(var(--spacing) * 5);
+  }
   .button--large {
     min-height: calc(var(--spacing) * 12);
     padding-inline: calc(var(--spacing) * 5);
@@ -602,9 +609,33 @@
   .button--block {
     width: 100%;
   }
-  .button[disabled], .button--busy {
+  .button[disabled] {
     pointer-events: none;
     opacity: 50%;
+  }
+  .button.button--busy {
+    pointer-events: none;
+    position: relative;
+    color: transparent;
+    opacity: 100%;
+  }
+  .button--busy::before {
+    position: absolute;
+    inset: 0px;
+    margin: auto;
+    width: calc(var(--spacing) * 5);
+    height: calc(var(--spacing) * 5);
+    animation: var(--animate-spin);
+    border-radius: var(--radius-pill);
+    border-style: var(--tw-border-style);
+    border-width: 2px;
+    border-color: var(--wt-ink);
+    border-top-color: transparent;
+    content: "";
+  }
+  .button--busy.button--primary::before {
+    border-color: var(--wt-accent-ink);
+    border-top-color: transparent;
   }
   .chart {
     display: flex;
@@ -1166,6 +1197,9 @@
       }
     }
   }
+  .exercise-picker__name {
+    padding-block: calc(var(--spacing) * 1.75);
+  }
   .form {
     display: flex;
     flex-direction: column;
@@ -1681,7 +1715,7 @@
     }
     &:hover {
       @media (hover: hover) {
-        opacity: 72%;
+        color: var(--wt-accent-strong);
       }
     }
   }
@@ -1870,6 +1904,12 @@
     &:active {
       background-color: var(--wt-fill-pressed);
     }
+  }
+  .segmented__label {
+    min-width: 0px;
+    padding-block: calc(var(--spacing) * 1.75);
+    --tw-leading: calc(var(--spacing) * 5);
+    line-height: calc(var(--spacing) * 5);
   }
   .segmented__option--selected {
     background-color: var(--wt-accent-fill);
@@ -2754,6 +2794,11 @@
   syntax: "*";
   inherits: false;
 }
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
 @keyframes tab {
   0% {
     scale: 0.86;
@@ -2790,6 +2835,11 @@
 @keyframes skeleton {
   100% {
     opacity: 0.5;
+  }
+}
+@keyframes spin {
+  100% {
+    rotate: 360deg;
   }
 }
 @keyframes draw {

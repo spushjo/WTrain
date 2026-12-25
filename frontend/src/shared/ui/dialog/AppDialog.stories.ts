@@ -1,19 +1,20 @@
 import type { Meta, StoryObj } from "@storybook/vue3-vite";
-import { expect, within } from "storybook/test";
+import { expect, userEvent, waitFor, within } from "storybook/test";
+import { ref } from "vue";
 import AppButton from "../button/AppButton.vue";
 import AppDialog from "./AppDialog.vue";
 
 const meta = {
   title: "shared/ui/AppDialog",
   component: AppDialog,
-  args: { title: "Choose an exercise", open: true },
+  args: { title: "Delete workout", closeLabel: "Cancel", open: true },
   parameters: { theme: "light" },
   render: (args) => ({
     components: { AppDialog, AppButton },
     setup: () => ({ args }),
     template: `<AppDialog v-bind="args">
-      <p>Pull-up</p>
-      <template #actions><AppButton variant="ghost">Cancel</AppButton></template>
+      <p>Delete this workout and its sets?</p>
+      <template #actions><AppButton variant="primary" large>Delete workout</AppButton><AppButton large>Cancel</AppButton></template>
     </AppDialog>`,
   }),
 } satisfies Meta<typeof AppDialog>;
@@ -24,11 +25,10 @@ type Story = StoryObj<typeof meta>;
 export const WithActions: Story = {
   play: async ({ canvasElement }) => {
     const frame = within(canvasElement);
-    const dialog = frame.getByRole("dialog", { name: "Choose an exercise" });
-    await expect(dialog, "the title names the dialog").toBeVisible();
-    await expect(
-      within(dialog).getByRole("button", { name: "Cancel" }),
-    ).toBeVisible();
+    const dialog = frame.getByRole("dialog", { name: "Delete workout" });
+    await waitFor(() =>
+      expect(dialog, "the title names the dialog").toBeVisible(),
+    );
   },
 };
 
@@ -41,8 +41,27 @@ export const BodyOnly: Story = {
   render: (args) => ({
     components: { AppDialog },
     setup: () => ({ args }),
-    template: `<AppDialog v-bind="args"><p>Pull-up</p></AppDialog>`,
+    template: `<AppDialog v-bind="args"><p>Delete this workout and its sets?</p></AppDialog>`,
   }),
+};
+
+export const ClosedByTheRoundButton: Story = {
+  ...BodyOnly,
+  render: (args) => ({
+    components: { AppDialog },
+    setup: () => ({ args, open: ref(true) }),
+    template: `<AppDialog v-bind="args" v-model:open="open"><p>Pull-up</p></AppDialog>`,
+  }),
+  play: async ({ canvasElement }) => {
+    const frame = within(canvasElement);
+    await userEvent.click(frame.getByRole("button", { name: "Cancel" }));
+    await waitFor(() =>
+      expect(
+        frame.queryByRole("dialog"),
+        "the cross closes the dialog",
+      ).toBeNull(),
+    );
+  },
 };
 
 export const BodyOnlyDark: Story = {

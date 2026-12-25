@@ -3,6 +3,15 @@ import { expect, type Page } from "@playwright/test";
 
 // WCAG 2.2 AA, the level 05-ux-and-design.md, "Accessibility", commits to.
 export async function checkA11y(page: Page): Promise<void> {
+  // Colours are measured at rest, not halfway through a fade; a skeleton or spinner never ends.
+  await page.evaluate(() =>
+    Promise.allSettled(
+      document
+        .getAnimations()
+        .filter((a) => a.effect?.getComputedTiming().endTime !== Infinity)
+        .map((a) => a.finished),
+    ),
+  );
   const { violations } = await new AxeBuilder({ page })
     .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
     .analyze();

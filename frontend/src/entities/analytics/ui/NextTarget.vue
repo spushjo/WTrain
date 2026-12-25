@@ -9,6 +9,7 @@ import TargetSets from "./TargetSets.vue";
 const props = defineProps<{
   next: NextSession;
   measure: string;
+  // The one large number of Today; without it the target stands in a right column.
   hero?: boolean;
   label?: string;
 }>();
@@ -45,6 +46,7 @@ const reason = computed(() => {
   <div class="next-target">
     <StatValue
       :hero="hero"
+      :aside="!hero"
       :label="label ?? t('today.target_label')"
       :value="target.value"
       :unit="target.unit"

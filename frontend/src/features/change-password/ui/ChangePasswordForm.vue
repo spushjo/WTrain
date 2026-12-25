@@ -8,7 +8,7 @@ import {
   messageKeyOf,
 } from "@/shared/api";
 import { useForm } from "@/shared/lib";
-import { AppButton, FormField, FormMessage, TextInput } from "@/shared/ui";
+import { AppButton, AppForm, FormField, FormMessage, TextInput } from "@/shared/ui";
 import { changePassword } from "../api/changePassword";
 
 defineProps<{ submitLabel: string }>();
@@ -51,7 +51,7 @@ async function send() {
 </script>
 
 <template>
-  <form class="change-password" novalidate @submit.prevent="send">
+  <AppForm novalidate @submit.prevent="send">
     <FormMessage v-if="failure" ref="message">{{ failure }}</FormMessage>
     <FormField
       v-slot="{ id, describedBy, invalid }"
@@ -102,16 +102,8 @@ async function send() {
         :disabled="busy"
       />
     </FormField>
-    <AppButton type="submit" variant="primary" block :busy="busy">
+    <AppButton type="submit" variant="primary" large block :busy="busy">
       {{ submitLabel }}
     </AppButton>
-  </form>
+  </AppForm>
 </template>
-
-<style scoped>
-@reference "@/shared/ui/tailwind.css";
-
-.change-password {
-  @apply flex flex-col gap-4;
-}
-</style>

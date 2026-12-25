@@ -20,6 +20,7 @@ import {
 import { formatLongDate, formatTime, massValue, uuidv7 } from "@/shared/lib";
 import {
   AppButton,
+  AppForm,
   AppDialog,
   AppPanel,
   AppSkeleton,
@@ -355,7 +356,7 @@ async function remove(): Promise<void> {
         />
       </AppPanel>
       <AppPanel :title="t('workout.details')">
-        <form v-if="editing" class="workout-page__form" @submit.prevent="save">
+        <AppForm v-if="editing" @submit.prevent="save">
           <FormField
             v-slot="field"
             :label="t('workout.start_time')"
@@ -399,15 +400,15 @@ async function remove(): Promise<void> {
               :invalid="field.invalid"
             />
           </FormField>
-          <div class="workout-page__actions">
-            <AppButton variant="primary" type="submit" :busy="busy">{{
+          <template #actions>
+            <AppButton variant="primary" type="submit" large :busy="busy">{{
               t("workout.save")
             }}</AppButton>
-            <AppButton variant="ghost" @click="editing = false">{{
+            <AppButton large @click="editing = false">{{
               t("workout.cancel")
             }}</AppButton>
-          </div>
-        </form>
+          </template>
+        </AppForm>
         <dl v-else class="workout-page__details">
           <dt class="workout-page__term">{{ t("workout.notes") }}</dt>
           <dd class="workout-page__notes">
@@ -418,22 +419,23 @@ async function remove(): Promise<void> {
         </dl>
       </AppPanel>
       <AppPanel v-if="!editing">
-        <AppButton
-          class="workout-page__delete"
-          variant="ghost"
-          @click="confirming = true"
-        >{{ t("workout.delete") }}</AppButton
-        >
+        <AppButton large block @click="confirming = true">{{
+          t("workout.delete")
+        }}</AppButton>
       </AppPanel>
     </template>
-    <AppDialog v-model:open="confirming" :title="t('workout.delete')">
+    <AppDialog
+      v-model:open="confirming"
+      :title="t('workout.delete')"
+      :close-label="t('workout.cancel')"
+    >
       <p>{{ t("workout.delete_confirm") }}</p>
       <template #actions>
-        <AppButton variant="ghost" @click="confirming = false">{{
-          t("workout.cancel")
-        }}</AppButton>
-        <AppButton variant="primary" :busy="busy" @click="remove">{{
+        <AppButton variant="primary" large :busy="busy" @click="remove">{{
           t("workout.delete")
+        }}</AppButton>
+        <AppButton large @click="confirming = false">{{
+          t("workout.cancel")
         }}</AppButton>
       </template>
     </AppDialog>
@@ -470,17 +472,5 @@ async function remove(): Promise<void> {
 
 .workout-page__notes {
   @apply whitespace-pre-line text-ink;
-}
-
-.workout-page__form {
-  @apply flex flex-col gap-5;
-}
-
-.workout-page__delete {
-  @apply self-start;
-}
-
-.workout-page__actions {
-  @apply flex flex-wrap gap-3;
 }
 </style>

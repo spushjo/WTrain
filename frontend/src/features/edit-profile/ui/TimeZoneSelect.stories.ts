@@ -40,7 +40,7 @@ export const Filtered: Story = {
     await expect(
       [list.top - field.bottom, list.left - field.left, list.height <= 288],
       "the list drops down under the input, at most 18 rem tall",
-    ).toEqual([4, 0, true]);
+    ).toEqual([8, 0, true]);
   },
 };
 

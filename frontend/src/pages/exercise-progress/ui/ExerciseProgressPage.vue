@@ -305,7 +305,7 @@ async function toggleTable() {
 }
 
 .exercise-progress-page__link {
-  @apply inline-flex min-h-6 cursor-pointer items-center;
+  @apply cursor-pointer after:absolute after:-inset-3;
 }
 
 .exercise-progress-page__breaks {

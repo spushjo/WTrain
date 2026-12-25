@@ -145,8 +145,8 @@ def columns(wide: str, narrow: str = "") -> str:
 def button(label: str, look: str = "secondary", href: str = "", attrs: str = "") -> str:
     classes = " ".join(["button", *(f"button--{x}" for x in look.split())])
     if href:
-        return f'<a class="{classes}" href="{href}" {attrs}>{label}</a>'
-    return f'<button class="{classes}" type="button" {attrs}>{label}</button>'
+        return f'<a class="{classes}" href="{href}" {attrs}><span class="button__label">{label}</span></a>'
+    return f'<button class="{classes}" type="button" {attrs}><span class="button__label">{label}</span></button>'
 
 
 def field(name: str, label: str, control: str, hint: str = "", error: str = "", cls: str = "") -> str:
@@ -185,7 +185,7 @@ def segmented(name: str, legend: str, options: list[str], selected: int = 0, loo
     tick = icon("tick", 16, "segmented__tick")
     items = "".join(
         f'<button class="segmented__option{" segmented__option--selected" if i == selected else ""}" type="button" role="radio" '
-        f'aria-checked="{"true" if i == selected else "false"}">{tick if i == selected else ""}{label}</button>'
+        f'aria-checked="{"true" if i == selected else "false"}">{tick if i == selected else ""}<span class="segmented__label">{label}</span></button>'
         for i, label in enumerate(options))
     return (f'<div class="segmented{look}" role="radiogroup" aria-labelledby="{name}"><span class="segmented__legend" id="{name}">{legend}</span>'
             f'<div class="segmented__options">{items}</div></div>')
@@ -336,7 +336,7 @@ def today(wide: str, narrow: str = "", over: str = "") -> str:
 
 
 def picker() -> str:
-    rows = "".join(f'<li><button class="exercise-picker__option" type="button">{EX[row["exercise"]]["name"]}</button></li>'
+    rows = "".join(f'<li><button class="exercise-picker__option" type="button"><span class="exercise-picker__name">{EX[row["exercise"]]["name"]}</span></button></li>'
                    for row in ANA["next_session"]["ranking"])
     return dialog(t("pick_exercise.title"), f'<ul class="exercise-picker">{rows}</ul>', t("pick_exercise.cancel"))
 

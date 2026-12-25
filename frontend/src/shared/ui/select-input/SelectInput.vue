@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import AppIcon from "../icon/AppIcon.vue";
+
 export interface SelectOption {
   value: string;
   label: string;
@@ -25,6 +27,7 @@ const model = defineModel<string>({ required: true });
         {{ option.label }}
       </option>
     </select>
+    <AppIcon class="select-input__icon" name="chevron-down" :size="22" />
   </div>
 </template>
 
@@ -36,6 +39,10 @@ const model = defineModel<string>({ required: true });
 }
 
 .select-input__input {
-  @apply min-h-12 w-full min-w-0 rounded-field border border-field-line bg-field px-4 font-body text-base text-ink;
+  @apply block h-11 w-full cursor-pointer appearance-none rounded-field border border-field-line bg-field pr-9 pl-4.25 font-body text-base text-ink outline-transparent transition-colors duration-100 ease-linear hover:border-accent-subtle hover:bg-field-hover hover:shadow-field focus:border-accent focus:bg-field-hover focus:shadow-field;
+}
+
+.select-input__icon {
+  @apply pointer-events-none absolute top-2.75 right-3 text-muted;
 }
 </style>

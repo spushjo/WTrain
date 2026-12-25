@@ -7,14 +7,12 @@ const meta = {
   render: (args) => ({
     components: { AppBadge },
     setup: () => ({ args }),
-    template: `<AppBadge v-bind="args">{{ args.variant }}</AppBadge>`,
+    template: `<AppBadge v-bind="args">{{ args.pr ? 'New best' : 'Archived' }}</AppBadge>`,
   }),
 } satisfies Meta<typeof AppBadge>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Neutral: Story = { args: { variant: "neutral" } };
-export const PersonalRecord: Story = { args: { variant: "pr" } };
-export const Tentative: Story = { args: { variant: "tentative" } };
-export const Established: Story = { args: { variant: "established" } };
+export const Default: Story = {};
+export const PersonalRecord: Story = { args: { pr: true } };

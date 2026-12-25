@@ -88,6 +88,13 @@
       "dtf": "every Alert ends in a cross that removes it, or in an action",
       "wtrain": "no cross on connection-banner and form-message",
       "reason": "they show a state, such as being offline or a refused login, and go when it ends (05); DTF's Alert reports something that has just happened"
+    },
+    {
+      "id": "D8",
+      "what": "A link in a panel header under the pointer",
+      "dtf": "the accent at 72 % opacity, 3.46:1 in light and 3.08:1 in dark",
+      "wtrain": "accent-strong, 5.74:1 and 4.79:1",
+      "reason": "contrast"
     }
   ],
   "icons": {

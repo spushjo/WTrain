@@ -31,11 +31,11 @@ const message = computed(() =>
 @reference "@/shared/ui/tailwind.css";
 
 .error-state {
-  @apply flex flex-col items-start gap-3;
+  @apply flex flex-col items-start gap-4;
 }
 
 .error-state__message {
-  @apply flex gap-2.5 text-ink;
+  @apply flex gap-2.5 text-base text-ink;
 }
 
 .error-state__icon {

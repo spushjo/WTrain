@@ -4,7 +4,6 @@ import { useId } from "vue";
 defineProps<{
   title?: string;
   meta?: string;
-  hero?: boolean;
   flush?: boolean;
   // Right under the page header, which it continues.
   joined?: boolean;
@@ -18,7 +17,6 @@ const titleId = useId();
   <section
     class="panel"
     :class="{
-      'panel--hero': hero,
       'panel--flush': flush,
       'panel--joined': joined,
       'panel--aside': aside,
@@ -46,12 +44,18 @@ const titleId = useId();
   corner-shape: superellipse(1.3);
 }
 
+/* Right under the page header: one surface, so its top corners are square. */
 .panel--joined {
   @apply sm:rounded-t-none;
 }
 
+/* In the right column of a wide screen a panel is smaller and quieter. */
 .panel--aside {
   @apply lg:p-4;
+}
+
+.panel--flush {
+  @apply bg-transparent p-0;
 }
 
 .panel__header {
@@ -59,7 +63,7 @@ const titleId = useId();
 }
 
 .panel__title {
-  @apply text-xl text-ink;
+  @apply text-xl font-medium text-ink;
 }
 
 .panel--aside .panel__title {
@@ -67,11 +71,11 @@ const titleId = useId();
 }
 
 .panel__link {
-  @apply text-sm font-bold text-accent underline-offset-4 hover:underline;
+  @apply relative shrink-0 text-sm text-accent hover:text-accent-strong;
 }
 
 .panel__meta {
-  @apply text-sm text-muted;
+  @apply shrink-0 text-xs text-muted;
 }
 
 .panel__body {
@@ -79,14 +83,6 @@ const titleId = useId();
 }
 
 .panel__footer {
-  @apply flex flex-wrap gap-3;
-}
-
-.panel--hero {
-  @apply gap-5;
-}
-
-.panel--flush {
-  @apply bg-transparent p-0;
+  @apply flex flex-wrap gap-2;
 }
 </style>

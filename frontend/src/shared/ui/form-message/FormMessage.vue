@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ref } from "vue";
+import AppIcon from "../icon/AppIcon.vue";
 
 withDefaults(defineProps<{ variant?: "error" | "success" }>(), {
   variant: "error",
@@ -20,7 +21,11 @@ defineExpose({ focus: () => root.value?.focus() });
     :role="variant === 'error' ? 'alert' : 'status'"
     tabindex="-1"
   >
-    <slot />
+    <AppIcon
+      class="form-message__icon"
+      :name="variant === 'error' ? 'circle-cross' : 'circle-tick'"
+    />
+    <p class="form-message__text"><slot /></p>
   </div>
 </template>
 
@@ -28,14 +33,18 @@ defineExpose({ focus: () => root.value?.focus() });
 @reference "@/shared/ui/tailwind.css";
 
 .form-message {
-  @apply rounded-alert border bg-popover px-4 py-3 text-base font-bold text-ink;
+  @apply flex animate-fade items-start gap-2.5 rounded-alert bg-popover p-2.5 text-sm text-ink shadow-floating;
 }
 
-.form-message--error {
-  @apply border-negative;
+.form-message__text {
+  @apply self-center;
 }
 
-.form-message--success {
-  @apply border-positive;
+.form-message--error .form-message__icon {
+  @apply text-negative;
+}
+
+.form-message--success .form-message__icon {
+  @apply text-positive;
 }
 </style>

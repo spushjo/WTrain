@@ -30,6 +30,7 @@ DTF is followed exactly unless axe fails on it, a control used during a workout 
 | D5 | Tertiary text: placeholders, field icons | `#808080`, 3.95:1 in light | DTF's secondary text | Contrast |
 | D6 | Keyboard focus | No visible ring on most controls | A 2 px accent outline through `:focus-visible` | Owner: focus stays visible |
 | D7 | Close button of an alert | Every alert ends in a cross or an action | No cross on banners and form messages | They show a state, such as being offline, and go when it ends; DTF's alert reports something that has just happened |
+| D8 | A link in a panel header under the pointer | The accent at 72 % opacity, 3.46:1 in light and 3.08:1 in dark | DTF's `accent-strong`, 5.74:1 and 4.79:1 | Contrast; found by axe in F-057 |
 
 D3 was withdrawn and its number is not reused. Larger hit areas around a control of DTF's size are not deviations, because nothing visible changes.
 

@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/vue3-vite";
-import { expect, within } from "storybook/test";
+import { expect, waitFor, within } from "storybook/test";
 import FormMessage from "./FormMessage.vue";
 
 const meta = {
@@ -31,6 +31,8 @@ export const Error: Story = {
 export const Success: Story = {
   args: { variant: "success" },
   play: async ({ canvasElement }) => {
-    await expect(light(canvasElement).getByRole("status")).toBeVisible();
+    await waitFor(() =>
+      expect(light(canvasElement).getByRole("status")).toBeVisible(),
+    );
   },
 };
