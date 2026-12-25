@@ -132,16 +132,6 @@ const prefill = useQuery(
 );
 const target = computed(() => prefill.data.value?.target ?? null);
 const timer = useRestTimer();
-const reps = ref<ComponentPublicInstance>();
-const rest = ref<ComponentPublicInstance>();
-// The rest makes the bar taller; on a small phone that would cover the next set's reps.
-watch(rest, (shown) => {
-  if (!shown || !reps.value) return;
-  const covered =
-    reps.value.$el.getBoundingClientRect().bottom -
-    shown.$el.getBoundingClientRect().top;
-  if (covered > 0) scrollBy({ top: covered + 16 });
-});
 // The workout exercise's own rest, else the exercise's default that the prefill carries (01).
 const restTarget = computed(
   () => entry.value?.rest_target_s ?? prefill.data.value?.rest_target_s ?? 0,
@@ -185,6 +175,20 @@ const finishing = computed(
     !adding.value &&
     prefill.data.value !== undefined &&
     next.value >= prefill.data.value.sets.length,
+);
+const stepper = ref<ComponentPublicInstance>();
+const bar = ref<ComponentPublicInstance>();
+// On a small phone the bar, taller while the owner rests, would cover the stepper of the open set.
+watch(
+  [stepper, bar, current, () => entry.value?.id, () => timer.visible],
+  () => {
+    if (!stepper.value || !bar.value) return;
+    const covered =
+      stepper.value.$el.getBoundingClientRect().bottom -
+      bar.value.$el.getBoundingClientRect().top;
+    if (covered > 0) scrollBy({ top: covered + 8 });
+  },
+  { flush: "post" },
 );
 const busy = ref(false);
 // value is reps, or seconds when timed; load is in the profile's kg or lb, startLoad in grams.
@@ -513,7 +517,7 @@ function keep(set: SetEntry): void {
       <AppPanel v-if="!finishing">
         <NumberStepper
           v-if="timed"
-          ref="reps"
+          ref="stepper"
           v-model="value"
           :label="t('log.stepper_label_time', { n: current + 1 })"
           :target="hint"
@@ -526,7 +530,7 @@ function keep(set: SetEntry): void {
         />
         <NumberStepper
           v-else
-          ref="reps"
+          ref="stepper"
           v-model="value"
           :label="t('log.stepper_label', { n: current + 1 })"
           :target="hint"
@@ -567,10 +571,9 @@ function keep(set: SetEntry): void {
       <FormMessage v-if="failed" class="log-page__message" variant="error">{{
         t(messageKeyOf(failed))
       }}</FormMessage>
-      <ActionBar>
+      <ActionBar ref="bar">
         <RestTimer
           v-if="timer.visible"
-          ref="rest"
           :after-set="timer.afterSet"
           :remaining="timer.remaining"
           :done="timer.done"

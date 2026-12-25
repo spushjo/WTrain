@@ -144,16 +144,18 @@ test("layout changes at the three breakpoints", async ({ page, request }) => {
     .click();
   const log = page.getByRole("button", { name: /^Log set 1/ });
   await expect(log).toBeVisible();
-  for (const [width, sticks] of [
-    [320, true],
-    [924, true],
-    [925, false],
+  for (const [width, screen, sticks] of [
+    [320, 400, true],
+    [924, 400, true],
+    [925, 600, false],
+    // A large phone held sideways is as wide as a small desktop window.
+    [932, 430, true],
   ] as const) {
-    await page.setViewportSize({ width, height: 400 });
+    await page.setViewportSize({ width, height: screen });
     const { y, height } = await box(log);
     expect(
-      y + height <= 400,
-      `at ${width} px the action bar ${sticks ? "sticks to the bottom edge" : "sits in the flow"}`,
+      y + height <= screen,
+      `at ${width} x ${screen} px the action bar ${sticks ? "sticks to the bottom edge" : "sits in the flow"}`,
     ).toBe(sticks);
   }
 

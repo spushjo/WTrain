@@ -387,6 +387,12 @@
     gap: calc(var(--spacing) * 2);
   }
   @media (height <= 30rem) and (width >= 40rem) {
+    .action-bar {
+      position: sticky;
+      padding-block: calc(var(--spacing) * 2);
+      --tw-shadow: inset 0 1px var(--tw-shadow-color, var(--wt-line));
+      box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+    }
     .action-bar__primary {
       grid-auto-columns: minmax(0, 1fr);
       grid-auto-flow: column;
@@ -394,7 +400,7 @@
       gap: calc(var(--spacing) * 5);
     }
   }
-  @media (height <= 25rem) and (width < 40rem) {
+  @media (height <= 20rem) and (width < 40rem) {
     .action-bar {
       position: static;
     }

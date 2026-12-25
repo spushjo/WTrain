@@ -6,17 +6,22 @@ const page = document.documentElement;
 let observer: ResizeObserver | undefined;
 
 // Its height changes with its rows, so the page scrolls a focused control clear of what is there.
+function measure(): void {
+  const { position, height } = getComputedStyle(bar.value!);
+  page.style.setProperty(
+    "--wt-action-bar",
+    position === "sticky" ? height : "0px",
+  );
+}
+
 onMounted(() => {
-  observer = new ResizeObserver(() => {
-    const { position, height } = getComputedStyle(bar.value!);
-    page.style.setProperty(
-      "--wt-action-bar",
-      position === "sticky" ? height : "0px",
-    );
-  });
+  observer = new ResizeObserver(measure);
   observer.observe(bar.value!, { box: "border-box" });
+  // A window that only gets taller can make the bar stick at the size it had.
+  addEventListener("resize", measure);
 });
 onBeforeUnmount(() => {
+  removeEventListener("resize", measure);
   observer?.disconnect();
   page.style.removeProperty("--wt-action-bar");
 });
@@ -50,15 +55,19 @@ onBeforeUnmount(() => {
   @apply grid auto-cols-fr grid-flow-col gap-2;
 }
 
-/* On its side, a phone has more room beside the button than above it. */
+/* On its side, a phone has more room beside the button than above it, and a large one is past md. */
 @media (height <= 30rem) and (width >= 40rem) {
+  .action-bar {
+    @apply sticky py-2 shadow-line-top;
+  }
+
   .action-bar__primary {
     @apply auto-cols-fr grid-flow-col items-center gap-5;
   }
 }
 
 /* Zoomed in, a bar that stays would leave no room to read the sets. */
-@media (height <= 25rem) and (width < 40rem) {
+@media (height <= 20rem) and (width < 40rem) {
   .action-bar {
     @apply static;
   }

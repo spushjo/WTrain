@@ -23,7 +23,7 @@ useTheme();
 const stopFollowing = router.afterEach(async (to, from, failure) => {
   if (failure) return;
   await nextTick();
-  // Focus alone does not scroll up to a title that sticks to the top.
+  // Another path starts at its top; a new query, such as Log's exercise, keeps the place.
   if (to.path !== from.path) scrollTo(0, 0);
   const title = main.value?.querySelector("h1");
   if (!title) return;
@@ -31,7 +31,7 @@ const stopFollowing = router.afterEach(async (to, from, failure) => {
   document.title = t("app.document_title", { page: text });
   if (from === START_LOCATION) return;
   title.tabIndex = -1;
-  title.focus();
+  title.focus({ preventScroll: true });
   void announce(text);
 });
 onUnmounted(stopFollowing);

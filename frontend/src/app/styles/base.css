@@ -4,7 +4,14 @@
     /* A focused control and its ring scroll clear of the header, and of the bar at the bottom. */
     scroll-padding-bottom: calc(var(--wt-action-bar, 4.5rem) + 0.5rem);
 
-    @apply scroll-pt-15 bg-bg antialiased md:scroll-pb-0;
+    @apply scroll-pt-15 bg-bg antialiased;
+  }
+
+  /* From md there is no tab bar. */
+  @variant md {
+    html {
+      scroll-padding-bottom: var(--wt-action-bar, 0);
+    }
   }
 
   body {
