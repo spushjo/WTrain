@@ -1,6 +1,6 @@
 # ADR-0022: Test only what the owner or a client sees, from tests/
 
-Status: Accepted. Date: 2026-12-19.
+Status: Accepted. Date: 2026-12-19. Amended 2026-12-25: scratch tests may sit beside the code while a feature is built, but are never committed, and a feature keeps only a few guard tests (07-testing-strategy.md, "Two kinds of tests").
 
 Summary: Every test is black-box and lives apart from the code. Go tests sit in `tests/` (`api`, `cli`, `migrations`, `analytics`) with their helpers in `tests/support/` and fixtures in `tests/testdata/`. They import only exported APIs and assert HTTP answers, exit codes and printed lines, upgraded databases, and analytics values against `reference.json`. The browser journeys stay in `frontend/e2e/`, and each component keeps its stories. Unit tests of services, pure packages, frontend modules and components are gone.
 Read this when: you add a test, wonder where it goes, or miss a unit test that used to exist.
@@ -28,7 +28,7 @@ Keeping unit tests but moving them into `_test` folders inside each package was 
 
 ## Consequences
 
-A test survives a refactor that leaves the output unchanged. A bug in a code path that no API call, CLI command or journey reaches goes unnoticed until one does, so a new feature adds its test at the surface it changes. Some checks were lost with the unit tests: name normalization fuzzing, the dead-translation-key check, offline outbox ordering outside the browser, and a component's states with mocked HTTP. `TestUserScoping` and `TestAuthMiddleware/an_expired_session_or_token_is_401` replace the service-level checks of I-01 and I-10.
+A test survives a refactor that leaves the output unchanged. A bug in a code path that no API call, CLI command or journey reaches goes unnoticed until one does, so a new feature guards its main path at the surface it changes. Some checks were lost with the unit tests: name normalization fuzzing, the dead-translation-key check, offline outbox ordering outside the browser, and a component's states with mocked HTTP. `TestUserScoping` and `TestAuthMiddleware/an_expired_session_or_token_is_401` replace the service-level checks of I-01 and I-10.
 
 ## Sources checked
 

@@ -74,7 +74,8 @@ flowchart LR
 │   ├── tsconfig.sw.json         the service worker's WebWorker types (src/app/sw/sw.ts)
 │   ├── tools/check-styles.mjs   component-style enforcement (ADR-0020)
 │   └── tools/icons/             icon.svg and render.mjs, which draws it with the tokens and Barlow Condensed
-├── .claude/                     agent files: CLAUDE.md (operational guide), SESSION_PROMPT.md, REVIEW.md, the backlog
+├── .github/                     CI workflows, the pull request template, CONTRIBUTING.md (working with the sessions)
+├── .claude/                     agent files: CLAUDE.md (operational guide), skills/feature/ (/feature), REVIEW.md, the backlog
 │                                (feature_list.json and its schema), rules/frontend.md, agents/design-reviewer.md,
 │                                settings.json (permissions)
 └── docs/                        spec/, adr/, mockups/

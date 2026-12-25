@@ -7,7 +7,7 @@ Read this when: you open a branch or pull request, or plan how to split a featur
 
 ## Context
 
-Agents implement one feature per session (.claude/SESSION_PROMPT.md). Long-lived branches would make agents merge each other's half-finished work.
+Agents implement one feature per session (.claude/skills/feature/SKILL.md). Long-lived branches would make agents merge each other's half-finished work.
 
 ## Decision
 

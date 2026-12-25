@@ -63,4 +63,4 @@ make dev                                     # Go server on :8484, Vite on :5173
 make verify                                  # every check CI runs before review
 ```
 
-`make help` lists every target. The specification is in [docs/spec](docs/spec/PLAN.md), the decisions behind it are in [docs/adr](docs/adr/README.md), and contributors and coding agents follow [.claude/](.claude/CLAUDE.md), starting from `CLAUDE.md` and `SESSION_PROMPT.md`.
+`make help` lists every target. The specification is in [docs/spec](docs/spec/PLAN.md), the decisions behind it are in [docs/adr](docs/adr/README.md), and [CONTRIBUTING](.github/CONTRIBUTING.md) explains how to work with the Claude Code sessions that build it.

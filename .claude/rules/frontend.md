@@ -48,7 +48,7 @@ Vue 3.5 + TypeScript 6.0 (strict) + Vite 8, one single-page app built into `../i
 
 ## Tests
 
-- No unit or component tests beside the code (ADR-0022). Behaviour is proven by the Playwright journeys in `e2e/`; `npm test` runs every story in headless Chromium via `@storybook/addon-vitest`, with the a11y addon failing on any violation.
+- No committed unit or component tests beside the code (ADR-0022); scratch tests while building are `*.scratch.test.ts`. Behaviour is proven by the Playwright journeys in `e2e/`; `npm test` runs every story in headless Chromium via `@storybook/addon-vitest`, with the a11y addon failing on any violation.
 - Query by role and accessible name; assert visible text from the translation file, not class names.
 - Copy that depends on data (trend sentences, insight cards, next-session targets) is asserted against `tools/reference/expected/reference.json`, never against literals you computed yourself.
 - Every new component gets stories for each state (default, loading, empty, error, each modifier) in both themes.

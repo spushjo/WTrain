@@ -39,7 +39,7 @@ Template, `.github/pull_request_template.md`:
 <!-- One paragraph. Link the feature (F-NNN) or issue. -->
 
 ## Test evidence
-<!-- Required. Paste the failing run from before the change and the passing run after. -->
+<!-- Required. The guard test: its failing run from before the change and its passing run after. -->
 Before (red):
 ```
 <command and its failing output, trimmed to the relevant test lines>
@@ -48,6 +48,9 @@ After (green):
 ```
 <the same command, passing>
 ```
+Tests kept, and what each guards:
+<!-- One line per new or extended test. Then the criteria no test guards, and why that is acceptable. -->
+
 End-to-end check, as a user would do it:
 <!-- Playwright spec name and result, or the manual steps and a screenshot for UI changes. -->
 
@@ -56,13 +59,13 @@ End-to-end check, as a user would do it:
 - [ ] Spec documents updated if behaviour or contract changed (the Handover names any scope change)
 - [ ] Migration + upgrade test included if the schema changed
 - [ ] `make gen` output committed if API structs or routes changed
-- [ ] No test was weakened, skipped or deleted to get green
+- [ ] No existing test was weakened, skipped or deleted to get green; the scratch tests of this change are gone
 
 ## Handover
 <!-- The next session starts from this section. -->
 - Status: DONE | PARTIAL | BLOCKED
 - Remaining: <PARTIAL only: exactly what is left>
-- Blocker: <BLOCKED only: the format in SESSION_PROMPT.md, step 5>
+- Blocker: <BLOCKED only: the format in .claude/skills/feature/SKILL.md, step 5>
 - Notes: <what the next session cannot learn from the diff, or "none">
 ~~~
 
@@ -186,7 +189,7 @@ A release that increases the schema version also commits `tests/testdata/migrati
 
 A pull request is done when all of these hold:
 
-1. The feature's acceptance criteria in `.claude/feature_list.json` are met, each by at least one test, and the tests were seen failing first (evidence in the pull request).
+1. The feature's acceptance criteria in `.claude/feature_list.json` are met. Each is guarded by a kept test that was seen failing, or the pull request names it as a gap with the reason, and no scratch test is left (07-testing-strategy.md, "Two kinds of tests").
 2. The user journey works end to end in a browser against the built binary (Playwright for every journey in 07-testing-strategy.md, or recorded manual steps for purely visual changes).
 3. `make verify` passes locally and the `verify` check is green.
 4. Spec documents, generated types, translations (every key used and present), migrations and their upgrade tests are updated in the same pull request.

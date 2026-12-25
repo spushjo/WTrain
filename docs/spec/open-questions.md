@@ -3,7 +3,7 @@
 Summary: questions only the owner can answer, ranked by how much a wrong guess would cost, each with the default adopted in `assumptions.md` and what changes under each answer. The last section holds non-blocking leftovers from the spec review.
 Read this when: you are about to make a decision that looks like product scope or data meaning, or the owner has answered one of these and you need to know what to change.
 
-An implementing agent never answers these itself. If a feature cannot be finished without an answer, it records a blocker as described in `.claude/SESSION_PROMPT.md` and moves to the next eligible feature.
+An implementing agent never answers these itself. If a feature cannot be finished without an answer, it records a blocker as described in `.claude/skills/feature/SKILL.md` and moves to the next eligible feature.
 
 ## The batch for the owner
 
@@ -105,7 +105,7 @@ Fixing the second gap added a `speccheck` rule: a feature that uses an endpoint 
 
 ### Round 4 (features F-001, F-008, F-032)
 
-Round 4 confirmed the round 3 fixes and found blocking gaps. Those in the spec are fixed: F-008's token test moved to F-010, and F-019 no longer asserts on History, which F-046 builds. One is operational: `main` holds only the initial commit, so the specification branch must be merged into `main` before session one (.claude/SESSION_PROMPT.md, "Notes for whoever starts the sessions").
+Round 4 confirmed the round 3 fixes and found blocking gaps. Those in the spec are fixed: F-008's token test moved to F-010, and F-019 no longer asserts on History, which F-046 builds. One is operational: `main` holds only the initial commit, so the specification branch must be merged into `main` before session one (.claude/skills/feature/SKILL.md, "Notes for whoever starts the sessions").
 
 | Item | Feature | Gap | Default to follow |
 | --- | --- | --- | --- |

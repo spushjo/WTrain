@@ -1,17 +1,13 @@
 # Sessions 2 and on: F-057, build the approved design in the frontend
 
-How the owner runs this: once per part, open a fresh session on an up-to-date `main` and send the command below, until F-057 passes. Look at each part on a phone before merging it. `/goal` keeps the session working until a second model, which sees only the conversation, finds the condition met.
-
-```text
-/goal Follow docs/redesign/dtf/2-frontend.md for the next part that is not merged. Done when the conversation shows the output of make verify and make a11y ending without an error, a design-reviewer PASS for every screen this part touches at 390 and 1280 px in light and dark, no blocking code-review finding left open, and the link of the pull request. Also done when a blocker is recorded in the pull request's Handover, or after 40 turns.
-```
+How the owner runs this: `/feature` in a fresh session, once per part, until F-057 passes. Look at each part on a phone before merging it. A part is finished when `make verify` and `make a11y` pass, the `design-reviewer` gave PASS to every screen the part touches at 390 and 1280 px in light and dark, no blocking code-review finding is open, and its pull request is open. Status PARTIAL, or DONE after part 6.
 
 <context>
 You are the frontend engineer for WTrain, a self-hosted training log that one person uses on a phone between sets. The owner has approved the design from F-056. Your job is to make the Vue app match it. The design decisions are made: 05-ux-and-design.md, the newest visual-direction ADR, `docs/mockups/` and `docs/design/` hold them. An earlier redesign was rejected because components drifted from the design one small choice at a time, so when the app and the design differ, the app is wrong.
 </context>
 
 <start>
-1. Read `.claude/SESSION_PROMPT.md` and `.claude/rules/frontend.md` and follow the session prompt's routine for F-057. This file adds what the routine cannot know.
+1. Read `.claude/rules/frontend.md` and follow the `/feature` routine (`.claude/skills/feature/SKILL.md`) for F-057. This file adds what the routine cannot know.
 2. Find where the work stands from git: `git log --oneline -20`, `gh pr list --state all --search "F-057 in:title"`, and the Handover section of the newest of those pull requests. Take the first part in `<parts>` that is not merged. If the previous part's pull request is still open, say so and stop, because the parts build on each other. If F-056 does not pass on `main`, stop: the design is not approved yet.
 3. Read the ADR and the parts of 05 for the blocks you will touch, and look at their mockup screenshots in `docs/mockups/screenshots/` before editing.
 </start>

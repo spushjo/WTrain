@@ -11,6 +11,6 @@
       "Bash(git commit -n *)",
       "Bash(git push *--no-verify*)"
     ],
-    "ask": ["Bash(gh pr merge *)"]
+    "ask": ["Bash(gh pr merge *)", "Bash(git clean *)"]
   }
 }

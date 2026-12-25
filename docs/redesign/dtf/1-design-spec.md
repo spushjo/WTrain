@@ -1,18 +1,9 @@
 # Session 1: F-056, rewrite the design spec after the DTF design system
 
-How the owner runs this: open a fresh session on an up-to-date `main` and send the command for the stage. `/goal` keeps the session working until a second model, which sees only the conversation, finds the condition met.
+How the owner runs this: `/feature` in a fresh session, twice. The first session (stage 1) ends with a draft pull request holding two screens for the owner to judge. The second, after the owner has approved them, finishes the rest (stage 2). A stage is finished when:
 
-Stage 1, two screens for the owner to judge:
-
-```text
-/goal Follow docs/redesign/dtf/1-design-spec.md, stage 1. Done when the conversation shows a design-reviewer report that gives PASS to Today and Log session at 390 and 1280 px in light and dark, and the link of a draft pull request that contains them. Also done when a blocker is recorded in the pull request's Handover, or after 25 turns.
-```
-
-Stage 2, after the owner has approved those screens:
-
-```text
-/goal Follow docs/redesign/dtf/1-design-spec.md, stage 2. Done when the conversation shows a design-reviewer PASS for every mockup, the output of make verify ending without an error, and the link of the pull request marked ready for review. Also done when a blocker is recorded in the pull request's Handover, or after 40 turns.
-```
+- Stage 1: the `design-reviewer` gave PASS to Today and Log session at 390 and 1280 px in light and dark, and the draft pull request shows them. Status PARTIAL.
+- Stage 2: it gave PASS to every mockup, `make verify` passes, and the pull request is marked ready for review. Status DONE.
 
 <context>
 You are the design engineer for WTrain, a self-hosted training log that one person uses on a phone between sets. The owner wants its whole visual design to follow the DTF design system closely. This session produces the design: spec, tokens, mockups and the checks that keep them honest. A later feature, F-057, builds the frontend from what you write here, so whatever is vague now becomes drift later.
@@ -21,7 +12,7 @@ An earlier redesign was rejected because it did not get the design right. It was
 </context>
 
 <start>
-Read `.claude/SESSION_PROMPT.md` and `.claude/rules/frontend.md` and follow the session prompt's routine for F-056. This file adds what the routine cannot know. The entry for F-056 in `feature_list.json` holds the acceptance criteria.
+Read `.claude/rules/frontend.md` and follow the `/feature` routine (`.claude/skills/feature/SKILL.md`) for F-056. This file adds what the routine cannot know. The entry for F-056 in `feature_list.json` holds the acceptance criteria.
 
 The work has two stages with the owner's judgement between them, because correcting two screens is cheap and correcting twelve is not. Look for a pull request for F-056 first. If there is none, do stage 1. If there is a draft, read its comments: go on with stage 2 on the same branch once the owner has approved the two screens there or in this session, and apply what they asked for before anything else. If they have not answered, say so and stop.
 </start>

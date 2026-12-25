@@ -316,7 +316,8 @@ def check_fields(feats) -> None:
 
 
 def agent_and_doc_files() -> list[Path]:
-    return [*ROOT.glob("docs/**/*.md"), *(ROOT / ".claude").glob("*.md"), *(ROOT / ".claude/rules").glob("*.md")]
+    return [*ROOT.glob("docs/**/*.md"), *(ROOT / ".github").glob("*.md"), *(ROOT / ".claude").glob("*.md"), *(ROOT / ".claude/rules").glob("*.md"),
+            *(ROOT / ".claude/skills").glob("*/SKILL.md")]
 
 
 def check_feature_mentions(feats) -> None:

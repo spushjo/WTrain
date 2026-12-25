@@ -37,7 +37,7 @@ flowchart TD
   GIT --> IMPL
   UX --> IMPL
   IMPL --> FL[.claude/feature_list.json]
-  FL --> AG[.claude/CLAUDE.md, .claude/rules/frontend.md, REVIEW.md, SESSION_PROMPT.md]
+  FL --> AG[.claude/CLAUDE.md, .claude/rules/frontend.md, REVIEW.md, skills/feature/SKILL.md]
 ```
 
 The domain model and the API contract were written first and by the main author, because every other document refers to their names. The reference script came before both, because it fixes the numbers. After the API was stable, four independent tracks could proceed in parallel, each given only the domain model, the API document and the conventions in this file: UX and design with the mockups; testing strategy; git and CI; ADRs. The implementation plan, the feature list and the agent files were integrated last, in the main context, because they cross-reference everything.
