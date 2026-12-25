@@ -1,0 +1,26 @@
+@layer components {
+  .form-field {
+    @apply flex min-w-0 flex-col;
+  }
+
+  .form-field__label {
+    @apply mb-2 text-sm text-muted;
+  }
+
+  .form-field__hint {
+    @apply mt-1 text-xs text-muted;
+  }
+
+  /* An open list lies over the hint and would cut it in half. */
+  .form-field:has([aria-expanded="true"]) .form-field__hint {
+    @apply invisible;
+  }
+
+  .form-field__error {
+    @apply mt-1 flex gap-1 text-xs text-ink;
+  }
+
+  .form-field__icon {
+    @apply mt-px text-negative;
+  }
+}

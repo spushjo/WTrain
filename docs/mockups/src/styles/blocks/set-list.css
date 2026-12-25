@@ -4,15 +4,31 @@
   }
 
   .set-list__item {
-    @apply flex min-h-14 items-center gap-4 border-b border-line py-2;
+    @apply flex h-12 items-center rounded-pill px-2;
+  }
+
+  .set-list__item--current {
+    @apply bg-selected;
+  }
+
+  .set-list__icon {
+    @apply mr-3 text-muted;
+  }
+
+  .set-list__icon--saved {
+    @apply text-positive;
+  }
+
+  .set-list__item--current .set-list__icon {
+    @apply text-accent;
   }
 
   .set-list__index {
-    @apply w-14 text-sm text-muted;
+    @apply w-16 text-ink;
   }
 
   .set-list__value {
-    @apply flex-1 text-xl font-bold text-ink tabular-nums;
+    @apply flex-1 font-medium text-ink tabular-nums;
   }
 
   .set-list__unit {
@@ -20,26 +36,18 @@
   }
 
   .set-list__status {
-    @apply flex items-center text-sm text-positive;
+    @apply mx-2 text-sm text-ink;
   }
 
-  .set-list__icon {
-    @apply size-5;
-  }
-
-  .set-list__item--pending .set-list__status {
-    @apply text-caution;
+  .set-list__item--upcoming .set-list__icon {
+    @apply text-check;
   }
 
   .set-list__item--upcoming .set-list__value {
     @apply font-regular text-muted;
   }
 
-  .set-list__item--current {
-    @apply -mx-3 rounded-md border-b-0 bg-accent-wash px-3;
-  }
-
-  .set-list__item--current .set-list__status {
-    @apply font-bold text-accent-strong;
+  .set-list__item--failed .set-list__icon {
+    @apply text-negative;
   }
 }

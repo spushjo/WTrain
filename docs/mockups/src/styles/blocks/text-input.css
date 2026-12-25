@@ -1,0 +1,36 @@
+@layer components {
+  .text-input {
+    @apply flex w-full items-center rounded-field border border-field-line bg-field pr-2.75 pl-4.25 text-base transition-colors duration-100 ease-linear focus-within:bg-field-hover focus-within:shadow-field hover:border-accent-subtle hover:bg-field-hover hover:shadow-field;
+  }
+
+  /* After the hover rules, so the pointer resting on a field does not hide these borders. */
+  .text-input:focus-within {
+    @apply border-accent;
+  }
+
+  .text-input--invalid {
+    @apply border-negative bg-field-hover hover:border-negative;
+  }
+
+  .text-input__input {
+    @apply m-0 h-10.5 w-full min-w-0 flex-1 resize-none border-0 bg-transparent p-0 font-body text-base leading-none text-ink outline-transparent placeholder:text-muted;
+  }
+
+  /* The browser writes "mm/dd/yyyy" into an empty date, so it must look like a placeholder. */
+  .text-input--empty .text-input__input {
+    @apply text-muted;
+  }
+
+  .text-input__input::-webkit-calendar-picker-indicator {
+    @apply opacity-60;
+  }
+
+  .text-input--multiline .text-input__input {
+    @apply h-17 py-2 text-base;
+  }
+
+  /* 22 px to look at, 44 px to hit. */
+  .text-input__action {
+    @apply relative ml-2 cursor-pointer border-0 bg-transparent p-0 pr-1 font-body text-sm font-medium text-ink after:absolute after:-inset-x-2 after:-inset-y-2.75;
+  }
+}

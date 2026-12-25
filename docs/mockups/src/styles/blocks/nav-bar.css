@@ -1,43 +1,53 @@
 @layer components {
   .nav-bar {
-    @apply fixed inset-x-0 bottom-0 z-20 grid grid-cols-4 border-t border-line bg-surface;
+    @apply fixed inset-x-0 bottom-0 z-20 px-4 py-2 md:sticky md:top-15 md:h-fit md:w-55 md:shrink-0 md:pt-4 md:pr-2 md:pb-4 md:pl-2.5;
+
+    /* What scrolls under the tab bar fades out towards the edge of the screen. */
+    @variant max-md {
+      background-image: linear-gradient(to top, var(--color-surface), var(--color-transparent));
+    }
   }
 
-  .nav-bar__brand {
-    @apply hidden;
+  .nav-bar__bar {
+    @apply grid h-12.5 grid-cols-4 rounded-pill bg-glass text-glass-ink shadow-glass backdrop-blur-glass md:flex md:h-auto md:flex-col md:gap-1 md:rounded-none md:bg-transparent md:text-ink md:shadow-none md:backdrop-blur-none;
   }
 
   .nav-bar__item {
-    @apply flex min-h-16 flex-col items-center justify-center gap-1 text-xs font-semibold text-muted no-underline;
+    @apply flex items-center justify-center rounded-pill text-base font-medium text-glass-ink no-underline md:h-12 md:justify-start md:pr-2.5 md:pl-3 md:font-regular md:text-ink md:hover:bg-surface;
   }
 
   .nav-bar__item--active {
-    @apply text-ink;
+    @apply text-tab-active md:bg-surface md:text-ink;
+  }
+
+  /* DTF's tab bar is icons only; the label stays for screen readers. */
+  .nav-bar__label {
+    @apply sr-only md:not-sr-only;
   }
 
   .nav-bar__icon {
-    @apply size-6;
+    @apply mr-3 hidden text-muted md:block;
   }
 
   .nav-bar__item--active .nav-bar__icon {
     @apply text-accent;
   }
 
-  @media (width >= 64rem) {
-    .nav-bar {
-      @apply sticky top-0 flex h-dvh w-60 flex-col gap-1 border-t-0 border-r px-4 py-6;
-    }
+  .nav-bar__icon--thin {
+    @apply mr-0 block text-glass-ink md:hidden;
+  }
 
-    .nav-bar__brand {
-      @apply mb-6 block px-3 font-display text-2xl font-semibold text-ink;
-    }
+  .nav-bar__bar--tapped {
+    @apply max-md:animate-tab-bar;
+  }
 
-    .nav-bar__item {
-      @apply min-h-12 flex-row justify-start gap-3 rounded-md px-3 text-base;
-    }
+  .nav-bar__item--tapped .nav-bar__icon--thin {
+    @apply animate-tab;
+  }
 
-    .nav-bar__item--active {
-      @apply bg-sunken;
-    }
+  .nav-bar__item--active .nav-bar__icon--thin {
+    @apply text-tab-active;
+
+    filter: drop-shadow(0 0 10px color-mix(in srgb, currentcolor 80%, transparent));
   }
 }

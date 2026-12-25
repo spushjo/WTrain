@@ -2521,7 +2521,7 @@
         "docs/adr/0018-visual-direction.md",
         "docs/adr/0020-component-scoped-styles.md"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "F-057",

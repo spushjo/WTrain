@@ -67,7 +67,7 @@ Round 2 found blocking gaps, now fixed: the outbox's failure rule (ADR-0007 now 
 | R2-19 | F-042 | The eyebrow date. | `Dashboard.as_of` through `formatLongDate` in the profile time zone. |
 | R2-20 | F-042 | A since-list row whose `last_value` is null. | "Last: {date}" with a new key `today.since_last_date`. |
 | R2-21 | F-042 | F-015's Today hero. | F-042 switches it to `Dashboard.next_session` and keeps F-015's "shows Resume" test green. |
-| R2-22 | F-042 | Insight icons. | Inline SVG copied from `docs/mockups/dashboard.html`, `aria-hidden`. |
+| R2-22 | F-042 | Insight icons. | Inline SVG copied from `docs/mockups/dashboard.html`, `aria-hidden`. Replaced by the icon sprite (05, "Icons") when F-057 builds it. |
 
 ### Round 3 (features F-031, F-032, F-041, F-042)
 
@@ -318,7 +318,7 @@ The confirmation sweep found that every fix of the first sweep holds, and six mo
 
 | Item | Feature | Gap | Default to follow |
 | --- | --- | --- | --- |
-| I11-1 | F-011 | 05 credits the `toast` block to F-011, but no F-011 screen shows a toast; Settings confirms with `FormMessage` ("Saved."). | Not built, as nothing would use it. 05 now gives it to the first feature that shows one. |
+| I11-1 | F-011 | 05 credits the `toast` block to F-011, but no F-011 screen shows a toast; Settings confirms with `FormMessage` ("Saved."). | Not built, as nothing would use it. 05 gave it to the first feature that shows one until F-056 removed it (I56-6). |
 | I11-2 | F-011 | 05 gives the shell to "every signed-in route" and the focused layout to Log session and Setup; it does not say whether setup and login show the navigation. | Both use the focused layout without navigation (`meta: { focused: true }`): during setup every destination redirects back, and login has none. The shell still gives them "Skip to content", `<main id="main">`, the live region and the focus move. |
 | I11-3 | F-011, F-007 | I7-7 left the document title to F-011 without a format. | "{page} · WTrain" (`app.document_title`), with the page's `h1` text, set after every navigation. `smoke.spec.ts` now expects "Log in to WTrain · WTrain". |
 | I11-4 | F-011 | 05 moves focus to the `h1` on route changes but does not say what the first load does. | The first load leaves focus at the document start, so "Skip to content" is the first Tab stop; every later navigation moves focus. |
@@ -650,3 +650,14 @@ The confirmation sweep found that every fix of the first sweep holds, and six mo
 | I55-3 | F-055, 07, 09 | 07 and 09 build each intermediate schema in the upgrade test only "until v1.0.0" commits a fixture. | The four `from_v<N>_with_an_owner` cases are gone: no owner's database is at schema 1 to 4. `v1.db` (schema 5) guards every later migration. |
 | I55-4 | F-055 | The mutation part of the first criterion has no job to run (IRC-6). | Skipped, as IRC-6 says. The rest of the criterion, `make verify` and the nightly jobs (`vulncheck`, `audit-fe`, `a11y`, `install-test`), ran locally; results in the pull request. |
 | I55-5 | F-055 | `seed` replays history through the services with `time.Now`, so `v1.db`'s `created_at_ms` and `updated_at_ms` and the owner's password hash differ between runs. | Kept: the fixture is made once and never rewritten (`fixture-db` refuses an existing file), and nothing reads those values. |
+
+### Implementation (F-056)
+
+| Item | Feature | Gap | Default to follow |
+| --- | --- | --- | --- |
+| I56-1 | F-031, F-017 | The Log screen can vanish when the connection drops. `LogPage.vue` shows `ErrorState` when any of its four queries `isError`, even with cached data, and a `GET /profile` refetch that fails as the network goes sets that. `log-offline.spec.ts` fails on it now and then (1 of 12 repeats). | Non-blocking for F-056. A `fix/` pull request of its own: show the error only when a query has no data. |
+| I56-2 | F-042, F-043, F-057 | The owner dropped "Show as table" and asked for better charts with a tooltip. The owner then wanted the weekly chart to look like the session totals. Acceptance criteria of F-042 and F-043 still ask for the table, 12 bars with the last outlined, the shaded break and the end label, and agents may change only `passes` in the backlog. | 05, "Charts", wins over those criteria. F-057 removes the toggle, its keys and its steps in `today.spec.ts` and `progress.spec.ts`, and tests the readout by pointer and keyboard instead. The "Sessions" table stays: it is a list of its own, with sets and changes the chart does not show. |
+| I56-3 | F-043, I43-6, R3-32 | I43-6 (native titles and a focus tooltip per dot) and R3-32 ("Show as table" as a button) describe the old charts. | Replaced by 05, "Charts", when F-057 builds it. |
+| I56-4 | F-005, F-057 | The app ignores `prefers-reduced-motion`: the rule in `app/styles/base.css` is in the base layer, so a component's own transition wins. In the built app a button still changes in 150 ms. | Non-blocking: only colours animate today. The mockups' `base.css` has the fix; F-057 takes it over in its first part, before it adds the motion of 05, and guards it. |
+| I56-5 | F-012, F-057 | 05, "Exercise form", locks "How is it done?" and "What do you count?" once an exercise has sets, with the hint "Can't change once you have logged sets." The app does neither: the string is not in `en-US.json`, and the refusal comes only from the server on save. | Non-blocking, and older than this feature. There is no mockup of the edit form, because its words do not exist yet. A `fix/` pull request of its own adds the key and the disabled state; a disabled `segmented` takes DTF's disabled button (half opacity). |
+| I56-6 | F-011, I11-1 | No feature shows a `toast`; confirmations use `form-message`. | Removed from 05 and `dtf-map.json`. A feature that needs one adds it again after DTF's Alert. |

@@ -1,0 +1,17 @@
+@layer components {
+  .form-message {
+    @apply flex items-start gap-2.5 rounded-alert bg-popover p-2.5 text-sm text-ink shadow-floating;
+  }
+
+  .form-message__text {
+    @apply self-center;
+  }
+
+  .form-message--error .form-message__icon {
+    @apply text-negative;
+  }
+
+  .form-message--success .form-message__icon {
+    @apply text-positive;
+  }
+}

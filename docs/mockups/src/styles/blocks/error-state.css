@@ -1,0 +1,13 @@
+@layer components {
+  .error-state {
+    @apply flex flex-col items-start gap-4;
+  }
+
+  .error-state__message {
+    @apply flex gap-2.5 text-base text-ink;
+  }
+
+  .error-state__icon {
+    @apply mt-px text-negative;
+  }
+}

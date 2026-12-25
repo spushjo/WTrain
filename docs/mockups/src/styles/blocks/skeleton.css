@@ -1,0 +1,13 @@
+@layer components {
+  .skeleton {
+    @apply flex animate-skeleton flex-col gap-3;
+  }
+
+  .skeleton__bar {
+    @apply h-2.5 w-5/6 rounded-check bg-line odd:w-2/3;
+  }
+
+  .skeleton__bar:last-child {
+    @apply w-1/2;
+  }
+}

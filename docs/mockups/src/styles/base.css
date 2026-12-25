@@ -1,17 +1,17 @@
-/* Element defaults. No classes here: classes live in blocks/ (ADR-0006). */
+/* Element defaults. No classes here: classes live in blocks/ (ADR-0020). */
 @layer base {
   html {
-    @apply bg-bg font-body text-base text-ink antialiased;
+    @apply bg-bg antialiased;
   }
 
   body {
-    @apply m-0 min-h-dvh;
+    @apply m-0 min-h-dvh font-body text-base text-ink;
   }
 
   h1,
   h2,
   h3 {
-    @apply m-0 font-display font-semibold tracking-label;
+    @apply m-0 text-xl font-medium;
   }
 
   p {
@@ -22,12 +22,15 @@
     @apply outline-2 outline-offset-2 outline-focus;
   }
 
+  /* Important, because every component's own transition would win over this layer. */
   @media (prefers-reduced-motion: reduce) {
     *,
     *::before,
     *::after {
-      transition-duration: 0s;
-      animation-duration: 0s;
+      /* stylelint-disable declaration-no-important -- the one rule that must beat every component */
+      transition-duration: 0s !important;
+      animation-duration: 0s !important;
+      /* stylelint-enable declaration-no-important */
     }
   }
 }

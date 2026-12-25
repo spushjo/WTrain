@@ -22,8 +22,9 @@ Read this when: a spec document cites an ADR, or you are about to change somethi
 | [0015](0015-one-route-registry.md) | One route registry generates the router, the OpenAPI document and the frontend types |
 | [0016](0016-postgresql-deferred.md) | PostgreSQL is deferred to an optional milestone M6 |
 | [0017](0017-trunk-based-development-with-squash-merge.md) | Trunk-based development with short branches and squash merge |
-| [0018](0018-visual-direction.md) | Visual direction: a high-contrast gym tool with one accent |
+| [0018](0018-visual-direction.md) | Superseded by ADR-0023. Visual direction: a high-contrast gym tool with one accent |
 | [0019](0019-feature-sliced-design-frontend.md) | Organise the frontend with Feature-Sliced Design; its Steiger check is superseded by ADR-0021 |
 | [0020](0020-component-scoped-styles.md) | Keep each component's styles in its own `<style scoped>` block (supersedes 0006) |
 | [0021](0021-eslint-as-the-only-frontend-linter.md) | ESLint is the frontend's only linter and formatter: no Prettier, no Steiger (supersedes parts of 0009 and 0019) |
 | [0022](0022-black-box-tests-in-tests.md) | Test only what the owner or a client sees, from tests/ |
+| [0023](0023-follow-the-dtf-design-system.md) | Follow the DTF design system, measured, with listed deviations (supersedes 0018) |

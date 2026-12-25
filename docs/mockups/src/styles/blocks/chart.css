@@ -1,34 +1,63 @@
+/* Everything is placed by --x and --y, percentages of the plot, so one drawing fits any width. */
 @layer components {
   .chart {
-    @apply flex flex-col gap-3;
+    @apply flex cursor-crosshair touch-pan-y flex-col gap-6 select-none;
   }
 
-  .chart__svg {
-    @apply block h-auto w-full overflow-visible;
+  .chart__readout {
+    @apply flex w-max flex-col text-center;
+
+    margin-left: var(--readout);
   }
 
-  .chart__svg--wide {
-    @apply hidden;
+  .chart__date {
+    @apply text-xs text-muted;
   }
 
-  @media (width >= 48rem) {
-    .chart__svg--narrow {
-      @apply hidden;
-    }
+  .chart__value {
+    @apply text-sm font-bold text-accent;
+  }
 
-    .chart__svg--wide {
-      @apply block;
-    }
+  /* Room for the tick labels on the right and the date labels below. */
+  .chart__plot {
+    @apply relative mr-8 mb-6 h-26;
+  }
+
+  .chart--tall .chart__plot {
+    @apply h-36 md:h-54;
   }
 
   .chart__grid {
-    @apply stroke-line;
+    @apply absolute left-0 -right-8 border-t border-line;
 
-    stroke-width: 1;
+    top: calc(var(--y) * 1%);
   }
 
-  .chart__axis {
-    @apply fill-muted text-xs tabular-nums;
+  .chart__tick {
+    @apply absolute right-0 bottom-0.5 text-xs text-muted tabular-nums;
+  }
+
+  .chart__label {
+    @apply absolute top-full mt-1.5 -translate-x-1/2 text-xs whitespace-nowrap text-muted tabular-nums;
+
+    left: max(1.25rem, var(--x) * 1%);
+  }
+
+  .chart__drawing {
+    @apply absolute inset-0 animate-draw;
+  }
+
+  .chart__svg {
+    @apply absolute inset-0 block size-full overflow-visible;
+  }
+
+  .chart__fade {
+    stop-color: var(--color-accent);
+    stop-opacity: 0.1;
+  }
+
+  .chart__fade--end {
+    stop-opacity: 0;
   }
 
   .chart__line {
@@ -37,46 +66,36 @@
     stroke-width: 2;
     stroke-linejoin: round;
     stroke-linecap: round;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .chart__line--dashed {
+    stroke-dasharray: 2 6;
+  }
+
+  .chart__best {
+    @apply absolute size-2.5 -translate-1/2 rounded-pill border-2 border-accent bg-surface;
+
+    left: calc(var(--x) * 1%);
+    top: calc(var(--y) * 1%);
+  }
+
+  .chart__cursor {
+    @apply absolute -top-4 bottom-0 w-0.5 -translate-x-1/2 bg-accent opacity-0;
+
+    left: calc(var(--x) * 1%);
+    transition: left 100ms var(--ease-out), opacity 150ms ease;
+  }
+
+  .chart--active .chart__cursor {
+    @apply opacity-72;
   }
 
   .chart__dot {
-    @apply fill-accent stroke-surface;
+    @apply absolute size-3 -translate-1/2 rounded-pill border-2 border-surface bg-accent;
 
-    stroke-width: 2;
-  }
-
-  .chart__dot--pr {
-    @apply fill-surface stroke-accent;
-
-    stroke-width: 2.5;
-  }
-
-  .chart__gap {
-    @apply fill-sunken;
-  }
-
-
-  .chart__label {
-    @apply fill-ink text-sm font-bold;
-  }
-
-  .chart__legend {
-    @apply flex flex-wrap items-center gap-4 text-sm text-muted;
-  }
-
-  .chart__key {
-    @apply inline-flex items-center gap-2;
-  }
-
-  .chart__swatch {
-    @apply inline-block size-3 rounded-md border-2 border-accent bg-accent;
-  }
-
-  .chart__swatch--pr {
-    @apply bg-surface;
-  }
-
-  .chart__swatch--gap {
-    @apply rounded-sm border-0 bg-sunken;
+    left: calc(var(--x) * 1%);
+    top: calc(var(--y) * 1%);
+    transition: left 100ms var(--ease-out), top 100ms var(--ease-out);
   }
 }

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where and how you train · WTrain mockup</title>
+<link rel="stylesheet" href="dist/app.css">
+<script>
+  const q = new URLSearchParams(location.search);
+  document.documentElement.dataset.theme = q.get("theme") === "dark" ? "dark" : "light";
+</script>
+</head>
+<body>
+<svg hidden xmlns="http://www.w3.org/2000/svg">
+  <!-- WTrain's icons, one symbol each, used through <use>. Drawn for WTrain to DTF's grid, stroke and size (05, "Icons"). -->
+  <symbol id="icon-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.7a2.5 2.5 0 0 1 .9-1.9l5.5-4.4a2.5 2.5 0 0 1 3.2 0l5.5 4.4a2.5 2.5 0 0 1 .9 1.9v6.8a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 17.5z"/><path d="M9.4 20v-4.6a1.8 1.8 0 0 1 1.8-1.8h1.6a1.8 1.8 0 0 1 1.8 1.8V20"/></symbol>
+  <symbol id="icon-home-thin" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.7 12.3a3 3 0 0 1 1.1-2.3l6.3-5a3 3 0 0 1 3.8 0l6.3 5a3 3 0 0 1 1.1 2.3v8a3 3 0 0 1-3 3H7.7a3 3 0 0 1-3-3z"/><path d="M11 23.3V18a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v5.3"/></symbol>
+  <symbol id="icon-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 1.5"/></symbol>
+  <symbol id="icon-clock-thin" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="14" cy="14" r="9.3"/><path d="M14 8.8V14l3.7 1.6"/></symbol>
+  <symbol id="icon-dumbbell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path stroke-width="3" d="M8.5 6.5v11M15.5 6.5v11M4.5 10v4M19.5 10v4"/><path d="M9 12h6"/></symbol>
+  <symbol id="icon-dumbbell-thin" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.7 11v6M23.3 11v6M11.4 14h5.2"/><rect x="7.6" y="5.2" width="3.8" height="17.6" rx="1.9"/><rect x="16.6" y="5.2" width="3.8" height="17.6" rx="1.9"/></symbol>
+  <symbol id="icon-settings" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4.4A2.2 2.2 0 0 1 14 4.4A3.3 3.3 0 0 0 17.6 6.4A2.2 2.2 0 0 1 19.6 10A3.3 3.3 0 0 0 19.6 14A2.2 2.2 0 0 1 17.6 17.6A3.3 3.3 0 0 0 14 19.6A2.2 2.2 0 0 1 10 19.6A3.3 3.3 0 0 0 6.4 17.6A2.2 2.2 0 0 1 4.4 14A3.3 3.3 0 0 0 4.4 10A2.2 2.2 0 0 1 6.4 6.4A3.3 3.3 0 0 0 10 4.4z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="icon-settings-thin" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11.8 6.2A2.3 2.3 0 0 1 16.2 6.2A3.2 3.2 0 0 0 19.7 8.2A2.3 2.3 0 0 1 21.8 12A3.2 3.2 0 0 0 21.8 16A2.3 2.3 0 0 1 19.7 19.8A3.2 3.2 0 0 0 16.2 21.8A2.3 2.3 0 0 1 11.8 21.8A3.2 3.2 0 0 0 8.3 19.8A2.3 2.3 0 0 1 6.2 16A3.2 3.2 0 0 0 6.2 12A2.3 2.3 0 0 1 8.3 8.2A3.2 3.2 0 0 0 11.8 6.2z"/><circle cx="14" cy="14" r="3"/></symbol>
+  <symbol id="icon-trophy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h10v7a5 5 0 0 1-10 0zM7 6H3v1.5A3.5 3.5 0 0 0 7 11M17 6h4v1.5A3.5 3.5 0 0 1 17 11M12 15v3M8 21a3 3 0 0 1 3-3h2a3 3 0 0 1 3 3z"/></symbol>
+  <symbol id="icon-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M13 5l7 7-7 7"/></symbol>
+  <symbol id="icon-chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7 9.5 5 5 5-5"/></symbol>
+  <symbol id="icon-chevron-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m10.5 7 5 5-5 5"/></symbol>
+  <symbol id="icon-cross" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="icon-trend-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 17.5 6-6 3.5 3.5L20 7M20 13V7h-6"/></symbol>
+  <symbol id="icon-trend-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 6 6 6 3.5-3.5L20 16.5M20 10.5v6h-6"/></symbol>
+  <symbol id="icon-minus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></symbol>
+  <symbol id="icon-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"/></symbol>
+  <symbol id="icon-tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 7"/></symbol>
+  <symbol id="icon-circle-tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" fill="currentColor" stroke="none"/><path d="m8 12.3 2.7 2.7L16 9.5" stroke="var(--wt-accent-ink)"/></symbol>
+  <symbol id="icon-circle-attention" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" fill="currentColor" stroke="none"/><path d="M12 7v5.5M12 16.5v.01" stroke="var(--wt-accent-ink)"/></symbol>
+  <symbol id="icon-circle-cross" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" fill="currentColor" stroke="none"/><path d="m9 9 6 6m0-6-6 6" stroke="var(--wt-accent-ink)"/></symbol>
+  <symbol id="icon-radio-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="4" fill="var(--wt-accent-ink)" stroke="none"/></symbol>
+  <symbol id="icon-radio-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="8.5" stroke="var(--wt-field-line)" stroke-width="1"/></symbol>
+</svg>
+<!-- Generated by docs/mockups/build_mockups.py from tools/reference/expected/reference.json. Do not edit. -->
+<div class="app-shell">
+<header class="app-shell__header app-shell__header--focused"><span class="app-shell__brand">WTrain</span></header>
+<div class="app-shell__body">
+
+<main class="app-shell__main app-shell__main--focused" id="main">
+<header class="page-header page-header--compact"><div><p class="page-header__eyebrow">Step 2 of 2</p><h1 class="page-header__title">Where and how you train</h1></div></header><div class="panel panel--joined"><form class="form"><div class="form-field"><label class="form-field__label" for="zone">Time zone</label><div class="select-input"><input class="select-input__input" id="zone" role="combobox" autofocus aria-expanded="true" aria-controls="zone-list" aria-autocomplete="list" aria-describedby="zone-hint" value="Europe/Is"><svg class="icon select-input__icon" width="22" height="22" aria-hidden="true"><use href="#icon-chevron-down"/></svg><div class="select-input__content" role="listbox" id="zone-list" aria-label="Time zone"><div class="select-input__option" role="option" aria-selected="false">Europe/Isle of Man</div><div class="select-input__option select-input__option--selected" role="option" aria-selected="true">Europe/Istanbul<svg class="icon select-input__tick" width="20" height="20" aria-hidden="true"><use href="#icon-tick"/></svg></div></div></div><p class="form-field__hint" id="zone-hint">Workouts are dated in this time zone. You can change it per workout later.</p></div><div class="segmented" role="radiogroup" aria-labelledby="units"><span class="segmented__legend" id="units">Units</span><div class="segmented__options"><button class="segmented__option segmented__option--selected" type="button" role="radio" aria-checked="true"><svg class="icon segmented__tick" width="16" height="16" aria-hidden="true"><use href="#icon-tick"/></svg>Metric (kg)</button><button class="segmented__option" type="button" role="radio" aria-checked="false">Imperial (lb)</button></div></div><button class="button button--primary button--large button--block" type="button" >Start using WTrain</button></form></div>
+</main>
+</div>
+</div>
+
+<script src="mockup.js"></script>
+</body>
+</html>

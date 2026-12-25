@@ -77,7 +77,7 @@ Inputs: M-01 series with local dates.
 
 Minimum data: n ≥ `MinSessionsTrend` (6) sessions with defined values, spanning ≥ `MinSpanDaysTrend` (21) days. Below that the trend is not computed and the interface says "Trend appears after 6 sessions over 3 weeks (you have {n})." From 6 to 9 sessions the reliability is `tentative`; from 10 it is `established`.
 
-Presentation: the chart shows the points and the PR markers only, never a regression line. The trend is a sentence with the pattern "About {trend} reps a week (typically {p25} to {p75}). {Reliability}: based on {n} sessions." The relative rate is shown on the exercise list so exercises of different sizes compare.
+Presentation: the chart shows the session values, the PR markers and the long breaks only, never a regression line. The trend is a sentence with the pattern "About {trend} reps a week (typically {p25} to {p75}). {Reliability}: based on {n} sessions." The relative rate is shown on the exercise list so exercises of different sizes compare.
 
 Edge cases: two sessions on the same local date contribute no slope between them. A constant series has trend 0 and the copy says "No change over {n} sessions."
 

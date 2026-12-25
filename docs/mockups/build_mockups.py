@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
-"""Render the static mockups from tools/reference/expected/reference.json.
+"""Render the static mockups, one HTML file per screen or state (PAGES at the end), next to this file.
 
-Every number on a mockup comes from the reference implementation, so the mockups cannot drift from
-03-analytics.md. Output: dashboard.html, exercise-progress.html, log-session.html next to this file.
-Query parameter ?theme=dark switches the theme. log-session-offline.html is the log screen with the connection down.
+Every training number comes from the reference implementation or the history fixture, and every word from the app's
+own strings, so the mockups cannot drift from 03-analytics.md or 05. Query parameter ?theme=dark switches the theme.
 """
 from __future__ import annotations
 
@@ -11,20 +10,49 @@ import datetime as dt
 import html
 import json
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 HERE = Path(__file__).resolve().parent
-REF = json.loads((HERE.parents[1] / "tools/reference/expected/reference.json").read_text())
+REF = json.loads((HERE.parents[1] / "tools/reference/expected/reference.json").read_text(encoding="utf-8"))
+COPY = json.loads((HERE.parents[1] / "internal/i18n/translation/en-US.json").read_text(encoding="utf-8"))
 ANA = REF["analytics"]
 EX = ANA["exercises"]
-AS_OF = dt.date.fromisoformat(ANA["as_of_local"][:10])
+NOW = dt.datetime.fromisoformat(ANA["as_of_local"])
+AS_OF = NOW.date()
+HISTORY = json.loads((HERE.parents[1] / "tests/testdata/history/history.json").read_text(encoding="utf-8"))
+ZONE = ZoneInfo(HISTORY["profile"]["time_zone"])
 
 
 def d(iso: str) -> dt.date:
     return dt.date.fromisoformat(iso)
 
 
+def short_date(day: dt.date) -> str:
+    return f"{day:%b} {day.day}"  # not %-d, which Windows rejects
+
+
 def short(iso: str) -> str:
-    return d(iso).strftime("%b %-d")
+    return short_date(d(iso))
+
+
+def long_date(day: dt.date) -> str:
+    return f"{day:%A, %B} {day.day}"
+
+
+def clock(at: dt.datetime) -> str:
+    return f"{at:%I:%M %p}".lstrip("0")
+
+
+def t(key: str, n: int | None = None, **params: object) -> str:
+    """The app's own string for a key; `n` picks a plural form as vue-i18n does."""
+    text = COPY
+    for part in key.split("."):
+        text = text[part]
+    forms = [form.strip() for form in text.split(" | ")]
+    if len(forms) > 1:
+        assert n is not None, f"{key} has plural forms"
+        text = forms[min(n, 2)] if len(forms) == 3 else forms[n != 1]
+    return html.escape(text.format(**({"n": n} | params)), quote=False)
 
 
 def value(v: int, measure: str) -> str:
@@ -32,43 +60,38 @@ def value(v: int, measure: str) -> str:
     return f"{v // 60}:{v % 60:02d}" if measure == "time" else f"{v} reps"
 
 
+def bare(v: int, measure: str) -> str:
+    return value(v, measure).removesuffix(" reps")
+
+
 def signed(x: float, nd: int = 1) -> str:
     return (f"+{x:.{nd}f}" if x >= 0 else f"−{abs(x):.{nd}f}") if nd else (f"+{x}" if x >= 0 else f"−{abs(x)}")
 
 
-ICONS = {
-    "today": '<path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z"/>',
-    "history": '<path d="M12 7v5l3 2"/><path d="M3.5 12a8.5 8.5 0 1 0 2.5-6"/><path d="M3 4v4h4"/>',
-    "exercises": '<path d="M6 8v8M3.5 10v4M18 8v8M20.5 10v4M6 12h12"/>',
-    "settings": '<circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M4.2 6.2l2.1 2.1M17.7 15.7l2.1 2.1M2.5 12h3M18.5 12h3M4.2 17.8l2.1-2.1M17.7 8.3l2.1-2.1"/>',
-    "trophy": '<path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8.5 20h7"/>',
-    "trend-flat": '<path d="M3 12h15"/><path d="M15 8l4 4-4 4"/>',
-    "trend-down": '<path d="M3 7l6 6 4-4 8 8"/><path d="M21 12v5h-5"/>',
-    "offline": '<path d="M2 8.5a15 15 0 0 1 5-3M22 8.5a15 15 0 0 0-11-4M5.5 12a10 10 0 0 1 3-1.8M18.5 12a10 10 0 0 0-5-2.4M9 15.5a5 5 0 0 1 6 0M12 19h0M3 3l18 18"/>',
-    "check": '<path d="M5 12.5 10 17l9-10"/>',
-}
+SPRITE = (Path(__file__).parent / "icons.svg").read_text(encoding="utf-8")
 
 
-def icon(name: str, cls: str) -> str:
-    return (f'<svg class="{cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" '
-            f'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ICONS[name]}</svg>')
+def icon(name: str, size: int, cls: str = "") -> str:
+    if f'id="icon-{name}"' not in SPRITE:
+        raise KeyError(f"icons.svg has no icon {name!r}")
+    return f'<svg class="{f'icon {cls}'.strip()}" width="{size}" height="{size}" aria-hidden="true"><use href="#icon-{name}"/></svg>'
 
 
-def page(title: str, body: str, shell: bool = True, active: str = "today", main_mod: str = "") -> str:
-    nav = ""
-    if shell:
-        items = [("today", "Today"), ("history", "History"), ("exercises", "Exercises"), ("settings", "Settings")]
-        links = "".join(
-            f'<a class="nav-bar__item{" nav-bar__item--active" if k == active else ""}" href="#"'
-            f'{" aria-current=page" if k == active else ""}>{icon(k, "nav-bar__icon")}<span>{label}</span></a>'
-            for k, label in items)
-        nav = f'<nav class="nav-bar" aria-label="Main"><span class="nav-bar__brand">WTrain</span>{links}</nav>'
+def page(title: str, body: str, active: str = "today", focused: bool = False, over: str = "") -> str:
+    """A page in the app's frame. The focused layout has no navigation; `over` is a dialog on top of the page."""
+    links = "".join(
+        f'<a class="nav-bar__item{" nav-bar__item--active" if k == active else ""}" href="#"'
+        f'{" aria-current=page" if k == active else ""}>{icon(f"{name}-thin", 28, "nav-bar__icon nav-bar__icon--thin")}{icon(name, 24, "nav-bar__icon")}<span class="nav-bar__label">{t(f"nav.{k}")}</span></a>'
+        for k, name in (("today", "home"), ("history", "clock"), ("exercises", "dumbbell"), ("settings", "settings")))
+    nav = "" if focused else f'<nav class="nav-bar" aria-label="{t("nav.label")}"><div class="nav-bar__bar">{links}</div></nav>'
+    # The app loads icons.svg as a file. Browsers refuse that over file://, so each mockup carries it.
+    sprite = SPRITE.strip().replace("<svg ", "<svg hidden ", 1)
     return f"""<!DOCTYPE html>
 <html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{html.escape(title)} · WTrain mockup</title>
+<title>{t("app.document_title", page=title)} mockup</title>
 <link rel="stylesheet" href="dist/app.css">
 <script>
   const q = new URLSearchParams(location.search);
@@ -76,339 +99,650 @@ def page(title: str, body: str, shell: bool = True, active: str = "today", main_
 </script>
 </head>
 <body>
+{sprite}
 <!-- Generated by docs/mockups/build_mockups.py from tools/reference/expected/reference.json. Do not edit. -->
-<div class="app-shell">
+<div class="app-shell"{" inert" if over else ""}>
+<header class="app-shell__header{" app-shell__header--focused" if focused and "page-header--compact" in body else ""}"><span class="app-shell__brand">{t("app.name")}</span></header>
+<div class="app-shell__body">
 {nav}
-<main class="app-shell__main{main_mod}" id="main">
+<main class="app-shell__main{" app-shell__main--focused" if focused else ""}" id="main">
 {body}
 </main>
 </div>
+</div>
+{over}
+<script src="mockup.js"></script>
 </body>
 </html>
 """
 
 
+# ---------- shared parts ----------
+
+def header(title: str, eyebrow: str = "", meta: str = "", actions: str = "", compact: bool = False) -> str:
+    above = f'<p class="page-header__eyebrow">{eyebrow}</p>' if eyebrow else ""
+    below = f'<p class="page-header__meta">{meta}</p>' if meta else ""
+    side = f'<div class="page-header__actions">{actions}</div>' if actions else ""
+    return (f'<header class="page-header{" page-header--compact" if compact else ""}"><div>{above}'
+            f'<h1 class="page-header__title">{title}</h1>{below}</div>{side}</header>')
+
+
+def panel(title: str, body: str, look: str = "", side: str = "") -> str:
+    """A panel, titled unless it continues the page header. `side` stands at the right of its title."""
+    classes = " ".join(["panel", *(f"panel--{x}" for x in look.split())])
+    if not title:
+        return f'<div class="{classes}">{body}</div>'
+    name = "".join(c if c.isalnum() else "-" for c in title.lower())
+    return (f'<section class="{classes}" aria-labelledby="{name}"><div class="panel__header">'
+            f'<h2 class="panel__title" id="{name}">{title}</h2>{side}</div>{body}</section>')
+
+
+def columns(wide: str, narrow: str = "") -> str:
+    right = f'<div class="app-shell__column--narrow">{narrow}</div>' if narrow else ""
+    return f'<div class="app-shell__columns"><div class="app-shell__column--wide">{wide}</div>{right}</div>'
+
+
+def button(label: str, look: str = "secondary", href: str = "", attrs: str = "") -> str:
+    classes = " ".join(["button", *(f"button--{x}" for x in look.split())])
+    if href:
+        return f'<a class="{classes}" href="{href}" {attrs}>{label}</a>'
+    return f'<button class="{classes}" type="button" {attrs}>{label}</button>'
+
+
+def field(name: str, label: str, control: str, hint: str = "", error: str = "", cls: str = "") -> str:
+    notes = f'<p class="form-field__hint" id="{name}-hint">{hint}</p>' if hint else ""
+    if error:
+        notes += f'<p class="form-field__error" id="{name}-error">{icon("circle-cross", 16, "form-field__icon")}{error}</p>'
+    return f'<div class="form-field{cls}"><label class="form-field__label" for="{name}">{label}</label>{control}{notes}</div>'
+
+
+def text_input(name: str, value: str = "", kind: str = "text", attrs: str = "", look: str = "", action: str = "") -> str:
+    control = (f'<textarea class="text-input__input" id="{name}" {attrs}>{value}</textarea>' if look == "multiline" else
+               f'<input class="text-input__input" id="{name}" type="{kind}" value="{html.escape(value)}" {attrs}>')
+    side = f'<button class="text-input__action" type="button">{action}</button>' if action else ""
+    return f'<div class="text-input{f" text-input--{look}" if look else ""}">{control}{side}</div>'
+
+
+def select(name: str, options: list[str]) -> str:
+    items = "".join(f"<option>{o}</option>" for o in options)
+    return (f'<div class="select-input"><select class="select-input__input" id="{name}">{items}</select>'
+            f'{icon("chevron-down", 22, "select-input__icon")}</div>')
+
+
+def zone_select(name: str, typed: str, zones: tuple[str, ...] = (), described: str = "") -> str:
+    """The searchable time zone field; with `zones` its list is open and the profile's zone is the chosen one."""
+    rows = "".join(
+        f'<div class="select-input__option{" select-input__option--selected" if z == ZONE.key else ""}" role="option" '
+        f'aria-selected="{"true" if z == ZONE.key else "false"}">{z.replace("_", " ")}{icon("tick", 20, "select-input__tick") if z == ZONE.key else ""}</div>'
+        for z in zones)
+    content = f'<div class="select-input__content" role="listbox" id="{name}-list" aria-label="{t("profile.time_zone")}">{rows}</div>' if zones else ""
+    opened = f'aria-expanded="true" aria-controls="{name}-list"' if zones else 'aria-expanded="false"'
+    return (f'<div class="select-input"><input class="select-input__input" id="{name}" role="combobox"{" autofocus" if zones else ""} {opened} aria-autocomplete="list" '
+            f'{f"""aria-describedby="{described}" """ if described else ""}value="{typed}">{icon("chevron-down", 22, "select-input__icon")}{content}</div>')
+
+
+def segmented(name: str, legend: str, options: list[str], selected: int = 0, look: str = "") -> str:
+    tick = icon("tick", 16, "segmented__tick")
+    items = "".join(
+        f'<button class="segmented__option{" segmented__option--selected" if i == selected else ""}" type="button" role="radio" '
+        f'aria-checked="{"true" if i == selected else "false"}">{tick if i == selected else ""}{label}</button>'
+        for i, label in enumerate(options))
+    return (f'<div class="segmented{look}" role="radiogroup" aria-labelledby="{name}"><span class="segmented__legend" id="{name}">{legend}</span>'
+            f'<div class="segmented__options">{items}</div></div>')
+
+
+def stepper(name: str, label: str, shown: str, unit: str, now: int, spoken: str, less: str, more: str, target: str = "",
+            high: int = 1000, spoken_label: str = "") -> str:
+    """The large stepper with a target beside its label, the compact one without."""
+    hint = f'<span class="stepper__target">{target}</span>' if target else ""
+    named = f'aria-label="{spoken_label}"' if spoken_label else f'aria-labelledby="{name}"'
+    return (f'<div class="stepper{"" if target else " stepper--compact"}"><div class="stepper__label"><span id="{name}">{label}</span>{hint}</div>'
+            f'<div class="stepper__control"><button class="stepper__button" type="button" aria-label="{less}">{icon("minus", 24)}</button>'
+            f'<div class="stepper__value" role="spinbutton" {named} aria-valuenow="{now}" aria-valuemin="0" aria-valuemax="{high}" '
+            f'aria-valuetext="{spoken}" tabindex="0">{shown}{f"""<span class="stepper__unit">{unit}</span>""" if unit else ""}</div>'
+            f'<button class="stepper__button" type="button" aria-label="{more}">{icon("plus", 24)}</button></div></div>')
+
+
+def message(kind: str, text: str) -> str:
+    name = "circle-tick" if kind == "success" else "circle-cross"
+    return (f'<div class="form-message form-message--{kind}">{icon(name, 24, "form-message__icon")}'
+            f'<p class="form-message__text">{text}</p></div>')
+
+
+def dialog(title: str, body: str, close: str, actions: str = "") -> str:
+    """`close` names the round button; it repeats the dialog's Cancel."""
+    row = f'<div class="dialog__actions">{actions}</div>' if actions else ""
+    return (f'<div class="dialog__overlay"><div class="dialog__content" role="dialog" aria-modal="true" aria-labelledby="dialog-title">'
+            f'<div class="dialog__header"><h2 class="dialog__title" id="dialog-title">{title}</h2>'
+            f'<button class="dialog__close" type="button" aria-label="{close}">{icon("cross", 22)}</button></div>'
+            f'<div class="dialog__body">{body}</div>{row}</div></div>')
+
+
+def skeleton(bars: int = 3) -> str:
+    bar = '<div class="skeleton__bar"></div>'
+    return f'<div class="skeleton"><span class="visually-hidden">{t("common.loading")}</span>{bar * bars}</div>'
+
+
+def error_state(text: str) -> str:
+    return (f'<div class="error-state"><p class="error-state__message">{icon("circle-cross", 24, "error-state__icon")}{text}</p>'
+            f'{button(t("common.retry"))}</div>')
+
+
+def empty_state(text: str, action: str) -> str:
+    return f'<div class="empty-state"><p class="empty-state__message">{text}</p><div class="empty-state__actions">{action}</div></div>'
+
+
 # ---------- charts ----------
 
-def progress_chart(key: str, width: int, height: int, variant: str) -> str:
+def smooth(points: list[tuple[float, float]]) -> list[str]:
+    """Curve segments through every point that never rise above or fall below their neighbours (monotone cubic)."""
+    slope = [(y1 - y0) / (x1 - x0) for (x0, y0), (x1, y1) in zip(points, points[1:])]
+    tangent = [slope[0], *(0 if m * n <= 0 else 2 * m * n / (m + n) for m, n in zip(slope, slope[1:])), slope[-1]]
+    out = []
+    for (x0, y0), (x1, y1), t0, t1 in zip(points, points[1:], tangent, tangent[1:]):
+        third = (x1 - x0) / 3
+        out.append(f"C{x0 + third:.2f},{y0 + third * t0:.2f} {x1 - third:.2f},{y1 - third * t1:.2f} {x1:.2f},{y1:.2f}")
+    return out
+
+
+def line_chart(summary: str, points: list[dict], ticks: list[int], labels: list[tuple[float, str]], tall: bool = False) -> str:
+    """The one chart (05, "Charts"). A point has x in percent, v, date and value; `dashed` marks the stretch that ends there."""
+    lo, hi = ticks[0], ticks[-1]
+    Y = lambda v: 100 * (hi - v) / (hi - lo)
+    at = [(p["x"], Y(p["v"])) for p in points]
+    curve = smooth(at)
+    start = f"M{at[0][0]:.2f},{at[0][1]:.2f}"
+    solid, dashed = start, ""
+    for (x, y), p, segment in zip(at, points[1:], curve):
+        dashed += f" M{x:.2f},{y:.2f} {segment}" if p.get("dashed") else ""
+        solid += f" M{p['x']:.2f},{Y(p['v']):.2f}" if p.get("dashed") else f" {segment}"
+    grid = "".join(f'<span class="chart__grid" style="--y: {Y(v):.2f}"><span class="chart__tick">{v}</span></span>' for v in ticks)
+    axis = "".join(f'<span class="chart__label" style="--x: {x:.2f}">{text}</span>' for x, text in labels)
+    bests = "".join(f'<span class="chart__best" style="--x: {x:.2f}; --y: {y:.2f}"></span>' for (x, y), p in zip(at, points) if p.get("best"))
+    last = points[-1]
+    data = [{"x": round(x, 2), "y": round(y, 2), "date": p["date"], "value": p["value"]} for (x, y), p in zip(at, points)]
+    fade = f"fade-{len(points)}"
+    return (f'<div class="chart{" chart--tall" if tall else ""}" role="slider" tabindex="0" aria-label="{html.escape(summary)}" aria-valuemin="1" '
+            f'aria-valuemax="{len(points)}" aria-valuenow="{len(points)}" aria-valuetext="{last["date"]}: {last["value"]}" '
+            f'style="--x: {at[-1][0]:.2f}; --y: {at[-1][1]:.2f}" data-points="{html.escape(json.dumps(data, ensure_ascii=False))}">'
+            f'<p class="chart__readout"><span class="chart__date">{last["date"]}</span><span class="chart__value">{last["value"]}</span></p>'
+            f'<div class="chart__plot">{grid}{axis}<div class="chart__drawing">'
+            f'<svg class="chart__svg" viewBox="0 0 100 100" preserveAspectRatio="none"><defs><linearGradient id="{fade}" x2="0" y2="1">'
+            f'<stop class="chart__fade" offset="0"/><stop class="chart__fade chart__fade--end" offset="1"/></linearGradient></defs>'
+            f'<path fill="url(#{fade})" d="{start} {" ".join(curve)} V100 H{at[0][0]:.2f} Z"/><path class="chart__line" d="{solid}"/>'
+            f'{f"""<path class="chart__line chart__line--dashed" d="{dashed.strip()}"/>""" if dashed else ""}</svg>{bests}'
+            f'<span class="chart__cursor"></span><span class="chart__dot"></span></div></div></div>')
+
+
+def progress_chart(key: str) -> str:
     e = EX[key]
-    dates = [d(x) for x in e["dates"]]
-    vals = e["values"]
+    first, span = d(e["dates"][0]), (d(e["dates"][-1]) - d(e["dates"][0])).days
+    X = lambda day: 100 * (day - first).days / span
     prs = {p["date"] for p in e["pr_events"] if not p["first_session"]}
-    ml, mr, mt, mb = 34, 40, 14, 28
-    pw, ph = width - ml - mr, height - mt - mb
-    lo = 5 * (min(vals) // 5)
-    hi = 5 * (-(-max(vals) // 5))
-    x0, x1 = dates[0], dates[-1]
-    span = (x1 - x0).days
-    X = lambda day: ml + pw * (day - x0).days / span
-    Y = lambda v: mt + ph * (hi - v) / (hi - lo)
-    out = [f'<svg class="chart__svg chart__svg--{variant}" viewBox="0 0 {width} {height}" role="img" '
-           f'aria-labelledby="chart-title-{variant}">'
-           f'<title id="chart-title-{variant}">{e["name"]} session totals from {short(e["dates"][0])} to {short(e["dates"][-1])}: '
-           f'{vals[0]} to {vals[-1]} reps over {e["sessions"]} sessions</title>']
-    for g in e["long_gaps"]:
-        gx0, gx1 = X(d(g["from"])), X(d(g["to"]))
-        out.append(f'<rect class="chart__gap" x="{gx0:.1f}" y="{mt}" width="{gx1 - gx0:.1f}" height="{ph}" rx="4"/>')
-    for t in range(int(lo), int(hi) + 1, 5):
-        out.append(f'<line class="chart__grid" x1="{ml}" x2="{ml + pw}" y1="{Y(t):.1f}" y2="{Y(t):.1f}"/>')
-        out.append(f'<text class="chart__axis" x="{ml - 8}" y="{Y(t) + 4:.1f}" text-anchor="end">{t}</text>')
-    month = dt.date(x0.year, x0.month, 1)
-    ticks = [x0]
-    while True:
-        month = dt.date(month.year + (month.month == 12), month.month % 12 + 1, 1)
-        if month > x1:
-            break
-        ticks.append(month)
-    if len(ticks) > 1 and (ticks[1] - ticks[0]).days < 10:
-        ticks.pop(0)  # the first session sits too close to the next month tick for both labels
-    for t in ticks:
-        out.append(f'<text class="chart__axis" x="{X(t):.1f}" y="{height - 6}" text-anchor="middle">{t.strftime("%b %-d")}</text>')
-    pts = " ".join(f"{X(a):.1f},{Y(v):.1f}" for a, v in zip(dates, vals))
-    out.append(f'<polyline class="chart__line" points="{pts}"/>')
-    for a, v in zip(dates, vals):
-        pr = a.isoformat() in prs
-        out.append(f'<circle class="chart__dot{" chart__dot--pr" if pr else ""}" cx="{X(a):.1f}" cy="{Y(v):.1f}" r="{5 if pr else 4}">'
-                   f'<title>{a.strftime("%b %-d")}: {v} reps{" (new best)" if pr else ""}</title></circle>')
-    out.append(f'<text class="chart__label" x="{X(dates[-1]) + 10:.1f}" y="{Y(vals[-1]) + 5:.1f}">{vals[-1]}</text>')
-    out.append("</svg>")
-    return "".join(out)
+    breaks = {g["to"]: g["days"] for g in e["long_gaps"]}
+    points = []
+    for i, (iso, v) in enumerate(zip(e["dates"], e["values"])):
+        notes = [t("exercise_progress.note_first")] if i == 0 else [t("exercise_progress.note_pr")] if iso in prs else []
+        if iso in breaks:
+            notes.append(t("exercise_progress.note_gap", days=breaks[iso]))
+        points.append({"x": X(d(iso)), "v": v, "date": " · ".join([short(iso), *notes]), "value": value(v, e["measure"]),
+                       "best": iso in prs, "dashed": iso in breaks})
+    labels, month = [], first
+    while (month := dt.date(month.year + (month.month == 12), month.month % 12 + 1, 1)) <= d(e["dates"][-1]):
+        labels.append((X(month), short_date(month)))
+    summary = t("exercise_progress.chart_summary", e["sessions"], name=e["name"], **{"from": short(e["dates"][0])}, to=short(e["dates"][-1]),
+                first=e["values"][0], last=e["values"][-1])
+    ticks = list(range(5 * (min(e["values"]) // 5), 5 * (-(-max(e["values"]) // 5)) + 1, 5))
+    return line_chart(summary, points, ticks, labels, tall=True)
 
 
-def week_bars(width: int, height: int, variant: str) -> str:
-    weeks = [(w["week"], w) for w in ANA["dashboard_weekly"]]  # Dashboard.weekly: 12 ISO weeks
-    ml, mr, mt, mb = 26, 8, 10, 26
-    pw, ph = width - ml - mr, height - mt - mb
-    hi = max(v["workouts"] for _, v in weeks) + 1
-    slot = pw / len(weeks)
-    bw = min(24, slot * 0.6)
-    Y = lambda v: mt + ph * (hi - v) / hi
-    out = [f'<svg class="week-bars__svg" viewBox="0 0 {width} {height}" role="img" aria-labelledby="wk-{variant}">'
-           f'<title id="wk-{variant}">Workouts per week for the last {len(weeks)} weeks: '
-           + ", ".join(f'{k} {v["workouts"]}' for k, v in weeks) + "</title>"]
-    for t in range(0, hi + 1):
-        out.append(f'<line class="week-bars__grid" x1="{ml}" x2="{ml + pw}" y1="{Y(t):.1f}" y2="{Y(t):.1f}"/>')
-        out.append(f'<text class="week-bars__axis" x="{ml - 8}" y="{Y(t) + 4:.1f}" text-anchor="end">{t}</text>')
-    for i, (k, v) in enumerate(weeks):
-        complete = v["complete"]
-        cx = ml + slot * (i + 0.5)
-        if v["workouts"] == 0:
-            if i % 2 == len(weeks) % 2:
-                out.append(f'<text class="week-bars__axis" x="{cx:.1f}" y="{height - 6}" text-anchor="middle">{short(v["monday"])}</text>')
-            continue
-        x, y, h = cx - bw / 2, Y(v["workouts"]), Y(0) - Y(v["workouts"])
-        r = min(4, h)
-        path = (f"M{x:.1f},{Y(0):.1f} V{y + r:.1f} Q{x:.1f},{y:.1f} {x + r:.1f},{y:.1f} H{x + bw - r:.1f} "
-                f"Q{x + bw:.1f},{y:.1f} {x + bw:.1f},{y + r:.1f} V{Y(0):.1f} Z")
-        cls = "week-bars__bar" + ("" if complete else " week-bars__bar--incomplete")
-        out.append(f'<path class="{cls}" d="{path}"><title>Week of {short(v["monday"])}: {v["workouts"]} workouts'
-                   f'{"" if complete else " so far"}</title></path>')
-        if i % 2 == len(weeks) % 2:
-            out.append(f'<text class="week-bars__axis" x="{cx:.1f}" y="{height - 6}" text-anchor="middle">{short(v["monday"])}</text>')
-    out.append("</svg>")
-    return "".join(out)
+def week_chart() -> str:
+    weeks = ANA["dashboard_weekly"]  # Dashboard.weekly: 12 ISO weeks
+    points = []
+    for i, w in enumerate(weeks):
+        title = t("today.weekly_bar" if w["complete"] else "today.weekly_bar_so_far", w["workouts"], week=short(w["monday"]))
+        date, count = title.split(": ")  # F-057 adds a key for each half (05, "Today")
+        points.append({"x": 100 * i / (len(weeks) - 1), "v": w["workouts"], "date": date, "value": count, "dashed": not w["complete"]})
+    summary = t("today.weekly_chart", **{"from": short(weeks[0]["monday"])}, to=short(weeks[-1]["monday"]),
+                first=weeks[0]["workouts"], last=weeks[-1]["workouts"])
+    labels = [(p["x"], short(w["monday"])) for p, w in list(zip(points, weeks))[::4]]
+    return line_chart(summary, points, list(range(max(w["workouts"] for w in weeks) + 1)), labels)
 
 
 # ---------- screens ----------
 
-# UI copy for the NS-2 reason codes; 05-ux-and-design.md holds the same table.
-REASON_COPY = {
-    "last total + 1": "Last time {last}. One more rep than that.",
-    "last total + 5 s": "Last time {last}. Five seconds more than that.",
-    "best of the last 3 sessions": "Last time {last}. Matches your best of the last 3 sessions.",
-    "re-entry after a long gap: repeat the last total": "Last time {last}. It has been a while, so repeat it.",
+REASON_KEYS = {
+    "last total + 1": "ns.reason.last_plus_one",
+    "last total + 5 s": "ns.reason.last_plus_one_time",
+    "best of the last 3 sessions": "ns.reason.best_of_last3",
+    "re-entry after a long gap: repeat the last total": "ns.reason.reentry",
 }
 
 
-def dashboard() -> str:
+def target_sets(per_set: list[int] | list[str], label: str = "") -> str:
+    cells = "".join(f'<li class="target-sets__set"><span class="target-sets__index">{t("target_sets.set", n=i)}</span>'
+                    f'<span class="target-sets__reps">{reps}</span></li>' for i, reps in enumerate(per_set, 1))
+    return f'<ol class="target-sets" aria-label="{label or t("target_sets.label")}">{cells}</ol>'
+
+
+def insight(kind: str, name: str, headline: str, detail: str = "") -> str:
+    line = f'<span class="insight-list__detail">{detail}</span>' if detail else ""
+    return (f'<li class="insight-list__item{kind}">{icon(name, 20, "insight-list__icon")}<span class="insight-list__text">'
+            f'<a class="insight-list__headline" href="#">{headline}</a>{line}</span></li>')
+
+
+def today(wide: str, narrow: str = "", over: str = "") -> str:
+    return page(t("today.title"), columns(header(t("today.title"), eyebrow=long_date(AS_OF)) + wide, narrow), over=over)
+
+
+def picker() -> str:
+    rows = "".join(f'<li><button class="exercise-picker__option" type="button">{EX[row["exercise"]]["name"]}</button></li>'
+                   for row in ANA["next_session"]["ranking"])
+    return dialog(t("pick_exercise.title"), f'<ul class="exercise-picker">{rows}</ul>', t("pick_exercise.cancel"))
+
+
+def dashboard(active: bool = False, picking: bool = False) -> str:
     ns = ANA["next_session"]
-    nx = EX[ns["exercise"]]
-    c = ANA["consistency"]
-    ranking = ns["ranking"]
-    since = "".join(
-        f'<li class="since-list__item">'
-        f'<span><span class="since-list__name">{EX[r["exercise"]]["name"]}'
-        f'{" <span class=\"badge badge--neutral\">next</span>" if r["exercise"] == ns["exercise"] else ""}</span>'
-        f'<span class="since-list__last">Last: {short(EX[r["exercise"]]["last"]["date"])}, {value(EX[r["exercise"]]["last"]["value"], EX[r["exercise"]]["measure"])}</span></span>'
-        f'<span class="since-list__days">{r["days_since_last"]}<span class="since-list__days-unit">days</span></span></li>'
-        for r in ranking)
+    since = ""
+    for row in ns["ranking"]:
+        e = EX[row["exercise"]]
+        last = {"date": short(e["last"]["date"]), "value": bare(e["last"]["value"], e["measure"])}
+        badge = f' <span class="badge">{t("today.next_badge")}</span>' if row["exercise"] == ns["exercise"] else ""
+        days = row["days_since_last"]
+        since += (f'<li class="since-list__item"><span><span class="since-list__name">{e["name"]}</span>{badge}'
+                  f'<span class="since-list__last">{t("today.since_last_time" if e["measure"] == "time" else "today.since_last", **last)}</span></span>'
+                  f'<span class="since-list__days">{days}<span class="since-list__days-unit">{t("today.since_days", days)}</span></span></li>')
     cards = {i["kind"]: i["params"] for i in ANA["dashboard"]["insights"]}
-    recent = cards["new_pr"]["items"]
-    prs = ", ".join(f'{i["exercise"]} {value(i["value"], EX[i["exercise_id"]]["measure"]).removesuffix(" reps")} ({short(i["local_date"])})' for i in recent)
-    plateau = cards.get("plateau")
-    lg = c["longest_gap_between_workouts"]
-    direction = "down" if c["last4_per_week"] < c["prev4_per_week"] else "up"
-    weeks = list(ANA["weeks"].items())
-    this_week = weeks[-1][1]["workouts"]
-    targets = "".join(f'<li class="target-sets__set"><span class="target-sets__index">Set {i + 1}</span>'
-                      f'<span class="target-sets__reps">{r}</span></li>' for i, r in enumerate(ns["per_set"]))
-    body = f"""
-<header class="page-header">
-  <div>
-    <p class="page-header__eyebrow">{AS_OF.strftime("%A, %B %-d")}</p>
-    <h1 class="page-header__title">Today</h1>
-  </div>
-</header>
-<div class="app-shell__columns">
-  <div class="app-shell__column--wide">
-    <section class="panel panel--hero" aria-labelledby="next-title">
-      <div class="panel__header">
-        <h2 class="panel__title" id="next-title">Next: {ns["name"]}</h2>
-        <span class="panel__meta">{ns["days_since_last"]} days since last time</span>
+    insights = ""
+    if "new_pr" in cards:
+        items = cards["new_pr"]["items"]
+        detail = ", ".join(t("insight.new_pr.item", exercise=i["exercise"], local_date=short(i["local_date"]),
+                             value=bare(i["value"], EX[i["exercise_id"]]["measure"])) for i in items)
+        insights += insight(" insight-list__item--pr", "trophy", t("insight.new_pr.headline", len(items), count=len(items)), detail)
+    if "plateau" in cards:
+        insights += insight("", "arrow-right", t("insight.plateau.headline", exercise=cards["plateau"]["exercise"]))
+    c = ANA["consistency"]
+    gap = c["longest_gap_between_workouts"]
+    down = c["last4_per_week"] < c["prev4_per_week"]
+    insights += insight(" insight-list__item--trend-down" if down else "", "trend-down" if down else "trend-up",
+                        t(f"insight.consistency.headline_{'down' if down else 'up'}", last4_per_week=f'{c["last4_per_week"]:.1f}',
+                          prev4_per_week=f'{c["prev4_per_week"]:.1f}'),
+                        t("insight.consistency.detail", longest_gap_days=gap["days"], longest_gap_from=short(gap["from"]),
+                          longest_gap_to=short(gap["to"])))
+    hero = f"""<div class="stat stat--hero">
+        <span class="stat__label">{t("today.target_label")}</span>
+        <span class="stat__value">{ns["total"]}<span class="stat__unit">{t("today.target_unit", sets=ns["sets"])}</span></span>
+        <span class="stat__delta">{t(REASON_KEYS[ns["reason"]], last=ns["last_value"])}</span>
       </div>
-      <div class="stat stat--hero">
-        <span class="stat__label">Target for today</span>
-        <span class="stat__value">{ns["total"]}<span class="stat__unit">reps in {ns["sets"]} sets</span></span>
-        <span class="stat__delta">{REASON_COPY[ns["reason"]].format(last=ns["last_value"])}</span>
-      </div>
-      <ol class="target-sets" aria-label="Target per set">{targets}</ol>
-      <div class="panel__footer">
-        <a class="button button--primary button--large" href="log-session.html">Start {ns["name"].lower()}</a>
-        <a class="button button--secondary button--large" href="#">Choose another</a>
-      </div>
-    </section>
-    <section class="panel" aria-labelledby="since-title">
-      <div class="panel__header">
-        <h2 class="panel__title" id="since-title">Since last trained</h2>
-        <a class="panel__link" href="exercise-progress.html">All exercises</a>
-      </div>
-      <ul class="since-list">{since}</ul>
-    </section>
-  </div>
-  <div class="app-shell__column--narrow">
-    <section class="panel" aria-labelledby="insights-title">
-      <div class="panel__header"><h2 class="panel__title" id="insights-title">What changed</h2></div>
-      <ul class="insight-list">
-        <li class="insight-list__item insight-list__item--pr">{icon("trophy", "insight-list__icon")}
-          <span class="insight-list__text"><span class="insight-list__headline">{len(recent)} new bests in the last 14 days</span>
-          <span class="insight-list__detail">{prs}</span></span></li>
-        <li class="insight-list__item">{icon("trend-flat", "insight-list__icon")}
-          <span class="insight-list__text"><span class="insight-list__headline">{plateau["exercise"]}: no new best in the last 3 sessions.</span></span></li>
-        <li class="insight-list__item insight-list__item--trend-down">{icon("trend-down", "insight-list__icon")}
-          <span class="insight-list__text"><span class="insight-list__headline">{c["last4_per_week"]:.1f} workouts a week over the last 4 weeks, {direction} from {c["prev4_per_week"]:.1f}.</span>
-          <span class="insight-list__detail">Longest break: {lg["days"]} days ({short(lg["from"])} – {short(lg["to"])}).</span></span></li>
-      </ul>
-    </section>
-    <section class="panel" aria-labelledby="weeks-title">
-      <div class="panel__header"><h2 class="panel__title" id="weeks-title">Workouts per week</h2><a class="panel__link" href="#">Show as table</a></div>
-      <div class="week-bars">
-        {week_bars(340, 170, "narrow")}
-        <p class="week-bars__note">This week so far: {this_week}. The outlined bar is a week that isn't over yet.</p>
-      </div>
-    </section>
-  </div>
-</div>"""
-    return page("Today", body, active="today")
+      {target_sets(ns["per_set"])}
+      <div class="panel__footer">{button(t("today.start", name=ns["name"].lower()), "primary large", href="log-session.html")}
+      {button(t("today.choose_another"), "secondary large")}</div>"""
+    meta = f'<span class="panel__meta">{t("today.days_since_meta", ns["days_since_last"], days=ns["days_since_last"])}</span>'
+    first = panel(t("today.next_title", name=ns["name"]), hero, "joined", meta)
+    if active:
+        first = panel(t("today.active_title"), f"""<p>{t("today.active_meta", time=clock(NOW), exercises=ns["name"])}</p>
+      <div class="panel__footer">{button(t("today.resume"), "primary large", href="log-session.html")}</div>""", "joined")
+    everything = f'<a class="panel__link" href="exercises.html">{t("today.all_exercises")}</a>'
+    return today(first + panel(t("today.since_title"), f'<ul class="since-list">{since}</ul>', side=everything),
+                 panel(t("today.changed_title"), f'<ul class="insight-list">{insights}</ul>', "aside")
+                 + panel(t("today.weekly_title"), week_chart(), "aside"), over=picker() if picking else "")
+
+
+def dashboard_loading() -> str:
+    return today(panel("", skeleton(4), "joined") + panel(t("today.since_title"), skeleton()),
+                 panel(t("today.changed_title"), skeleton(), "aside") + panel(t("today.weekly_title"), skeleton(), "aside"))
+
+
+def dashboard_error() -> str:
+    return today(panel("", error_state(t("api.error.unavailable")), "joined"))
+
+
+def first_run() -> str:
+    rows = "".join(
+        f'<li class="checklist__item">{icon("circle-tick" if done else "radio-off", 24, "checklist__icon" + (" checklist__icon--done" if done else ""))}'
+        f'<a class="checklist__task" href="#">{t(f"today.checklist_{key}")}</a>'
+        f'<span class="checklist__status">{t("today.checklist_done" if done else "today.checklist_todo")}</span></li>'
+        for key, done in (("add", True), ("log", False)))
+    return today(panel(t("today.checklist_title"), f'<ul class="checklist">{rows}</ul>', "joined"))
+
+
+def stat(label: str, shown: object, unit: str = "", delta: str = "", look: str = "") -> str:
+    small = f'<span class="stat__unit">{unit}</span>' if unit else ""
+    return (f'<div class="stat{look}"><span class="stat__label">{label}</span><span class="stat__value">{shown}{small}</span>'
+            f'<span class="stat__delta">{delta}</span></div>')
 
 
 def progress() -> str:
-    key = "pull-up"
-    e = EX[key]
-    t = e["trend"]
-    lvp = e["last_vs_previous"]
-    nt = e["next_target"]
-    gap_lines = []
-    for g in e["long_gaps"]:
-        verb = "matched your previous total" if g["delta"] == 0 else ("beat your previous total" if g["delta"] > 0 else "dropped below your previous total")
-        gap_lines.append(f"After {g['days']} days off {e['name'].lower()}s, you {verb}: {g['value_before']} → {g['value_after']}.")
-    ge = ANA["gap_effect"]
-    if ge["aggregate_shown"]:
-        gap_lines.append(f"After long breaks your next session is typically {signed(ge['median_pct_after_long_gap'])}% "
-                         f"compared with {signed(ge['median_pct_after_normal_gap'])}% otherwise.")
-    else:
-        gap_lines.append(f"{ge['event_count']} long breaks so far; too few to see a pattern.")
-    rows = []
+    e = EX["pull-up"]
+    T = lambda key, n=None, **params: t(f"exercise_progress.{key}", n, **params)
+    trend, last, target, effect = e["trend"], e["last_vs_previous"], e["next_target"], ANA["gap_effect"]
     prs = {p["date"] for p in e["pr_events"] if not p["first_session"]}
-    gap_to = {g["to"] for g in e["long_gaps"]}
+    breaks = {g["to"]: g["days"] for g in e["long_gaps"]}
+    numeric = "data-table__cell data-table__cell--numeric"
+    rows = ""
     for i, (day, v) in enumerate(zip(e["dates"], e["values"])):
-        change = "" if i == 0 else signed(v - e["values"][i - 1], 0)
-        note = "New best" if day in prs else ("First session" if i == 0 else "")
-        if day in gap_to:
-            note = (note + " · " if note else "") + f"After {e['gaps_days'][i - 1]}-day break"
-        rows.append(f'<tr class="data-table__row{" data-table__row--gap" if day in gap_to else ""}">'
-                    f'<td class="data-table__cell data-table__cell--date">{short(day)}</td><td class="data-table__cell data-table__cell--numeric">{e["work_sets"][i]}</td>'
-                    f'<td class="data-table__cell data-table__cell--numeric">{v}</td><td class="data-table__cell data-table__cell--numeric">{change}</td>'
-                    f'<td class="data-table__cell">{note}</td></tr>')
-    targets = "".join(f'<li class="target-sets__set"><span class="target-sets__index">Set {i + 1}</span>'
-                      f'<span class="target-sets__reps">{r}</span></li>' for i, r in enumerate(nt["per_set"]))
-    body = f"""
-<header class="page-header">
-  <div>
-    <p class="page-header__eyebrow">Exercises</p>
-    <h1 class="page-header__title">{e["name"]}</h1>
-    <p class="page-header__meta">Both sides · counted in reps · {e["sessions"]} sessions since {short(e["dates"][0])}</p>
-  </div>
-  <div class="page-header__actions"><a class="button button--secondary" href="#">Edit</a></div>
-</header>
-<div class="stat-grid">
-  <div class="stat"><span class="stat__label">Best session</span><span class="stat__value">{e["current_pr"]["value"]}<span class="stat__unit">reps</span></span><span class="stat__delta">{short(e["current_pr"]["date"])}</span></div>
-  <div class="stat"><span class="stat__label">Last session</span><span class="stat__value">{lvp["last"]}<span class="stat__unit">reps</span></span><span class="stat__delta stat__delta--positive">{signed(lvp["delta"], 0)} vs previous</span></div>
-  <div class="stat"><span class="stat__label">Days since</span><span class="stat__value">{e["days_since_last"]}</span><span class="stat__delta">{short(e["last"]["date"])}</span></div>
-  <div class="stat"><span class="stat__label">Typical change</span><span class="stat__value">{signed(t["slope_per_week"])}<span class="stat__unit">a week</span></span><span class="stat__delta">{t["reliability"].capitalize()}</span></div>
-</div>
-<div class="app-shell__columns">
-  <div class="app-shell__column--wide">
-    <section class="panel" aria-labelledby="chart-title">
-      <div class="panel__header"><h2 class="panel__title" id="chart-title">Session totals</h2><a class="panel__link" href="#sessions">Show as table</a></div>
-      <figure class="chart">
-        <div class="chart__legend" aria-hidden="true">
-          <span class="chart__key"><span class="chart__swatch"></span>Session total</span>
-          <span class="chart__key"><span class="chart__swatch chart__swatch--pr"></span>New best</span>
-          <span class="chart__key"><span class="chart__swatch chart__swatch--gap"></span>Break of 14+ days</span>
-        </div>
-        {progress_chart(key, 340, 220, "narrow")}
-        {progress_chart(key, 520, 260, "wide")}
-      </figure>
-      <div class="trend-note">
-        <p class="trend-note__text">About {signed(t["slope_per_week"])} reps a week (typically {signed(t["slope_per_week_p25"])} to {signed(t["slope_per_week_p75"])}).</p>
-        <p class="trend-note__meta"><span class="badge badge--{t["reliability"]}">{t["reliability"].capitalize()}</span>Based on {e["sessions"]} sessions.{"" if t["reliability"] == "established" else f' Trends stay tentative until {ANA["thresholds"]["established_sessions"]} sessions.'}</p>
+        notes = [T("note_first")] if i == 0 else [T("note_pr")] if day in prs else []
+        notes += [T("note_gap", days=breaks[day])] if day in breaks else []
+        rows += (f'<tr class="data-table__row{" data-table__row--gap" if day in breaks else ""}"><td class="data-table__cell data-table__cell--date">{short(day)}</td>'
+                 f'<td class="{numeric}">{e["work_sets"][i]}</td><td class="{numeric}">{v}</td><td class="{numeric}">{signed(v - e["values"][i - 1], 0) if i else ""}</td>'
+                 f'<td class="data-table__cell">{" · ".join(notes)}</td></tr>')
+    heads = "".join(f'<th class="data-table__head{" data-table__head--numeric" if key in ("sets", "total", "change") else ""}" scope="col">{T(f"col_{key}")}</th>'
+                    for key in ("date", "sets", "total", "change", "note"))
+    lines = [T("gap_matched" if g["delta"] == 0 else "gap_beat" if g["delta"] > 0 else "gap_dropped", days=g["days"], exercise=e["name"].lower(),
+               before=g["value_before"], after=g["value_after"]) for g in e["long_gaps"]]
+    lines.append(T("gap_aggregate", long=signed(effect["median_pct_after_long_gap"]), normal=signed(effect["median_pct_after_normal_gap"]))
+                 if effect["aggregate_shown"] else T("gap_too_few", effect["event_count"], count=effect["event_count"]))
+    word = T(trend["reliability"])
+    rate, basis = T("trend", trend=signed(trend["slope_per_week"]), unit=T("reps"), p25=signed(trend["slope_per_week_p25"]),
+                    p75=signed(trend["slope_per_week_p75"]), reliability=word, n=e["sessions"]).split(f" {word}: ")
+    stats = (stat(T("best_session"), e["current_pr"]["value"], T("reps"), short(e["current_pr"]["date"]))
+             + stat(T("last_session"), last["last"], T("reps"), T("vs_previous", delta=signed(last["delta"], 0)))
+             + stat(T("days_since"), e["days_since_last"], "", short(e["last"]["date"]))
+             + stat(T("typical_change"), signed(trend["slope_per_week"]), T("a_week"), word))
+    chart = f"""{progress_chart("pull-up")}
+      <div class="chart-legend" aria-hidden="true">
+        <span class="chart-legend__key"><span class="chart-legend__best"></span>{T("legend_pr")}</span>
+        <span class="chart-legend__key"><span class="chart-legend__break"></span>{T("legend_gap")}</span>
       </div>
-    </section>
-    <section class="panel" aria-labelledby="sessions-title" id="sessions">
-      <div class="panel__header"><h2 class="panel__title" id="sessions-title">Sessions</h2></div>
-      <table class="data-table">
-        <thead><tr><th class="data-table__head" scope="col">Date</th><th class="data-table__head data-table__head--numeric" scope="col">Sets</th>
-        <th class="data-table__head data-table__head--numeric" scope="col">Total reps</th><th class="data-table__head data-table__head--numeric" scope="col">Change</th>
-        <th class="data-table__head" scope="col">Note</th></tr></thead>
-        <tbody>{"".join(rows)}</tbody>
-      </table>
-    </section>
-  </div>
-  <div class="app-shell__column--narrow">
-    <section class="panel" aria-labelledby="next-title">
-      <div class="panel__header"><h2 class="panel__title" id="next-title">Next time</h2></div>
-      <div class="stat"><span class="stat__label">Target</span><span class="stat__value">{nt["total"]}<span class="stat__unit">reps in {nt["sets"]} sets</span></span>
-        <span class="stat__delta">{REASON_COPY[nt["reason"]].format(last=e["values"][-1])}</span></div>
-      <ol class="target-sets" aria-label="Target per set">{targets}</ol>
-    </section>
-    <section class="panel" aria-labelledby="breaks-title">
-      <div class="panel__header"><h2 class="panel__title" id="breaks-title">Breaks</h2></div>
-      <ul class="insight-list">{"".join(f'<li class="insight-list__item"><span class="insight-list__text"><span class="insight-list__detail">{html.escape(x)}</span></span></li>' for x in gap_lines)}</ul>
-    </section>
-  </div>
-</div>"""
-    return page(e["name"], body, active="exercises")
+      <div class="trend-note"><p class="trend-note__text">{rate}</p>
+        <p class="trend-note__meta"><span class="badge">{word}</span> {basis} {T(f"trend_{trend['reliability']}_note")}</p></div>"""
+    table = f'<table class="data-table"><thead><tr>{heads}</tr></thead><tbody>{rows}</tbody></table>'
+    next_time = (stat(T("target_label"), target["total"], t("today.target_unit", sets=target["sets"]), t(REASON_KEYS[target["reason"]], last=e["values"][-1]), " stat--aside")
+                 + target_sets(target["per_set"]))
+    gaps = "".join(f'<li class="insight-list__item">{icon("clock", 20, "insight-list__icon")}<span class="insight-list__text">'
+                   f'<span class="insight-list__detail">{line}</span></span></li>' for line in lines)
+    meta = T("meta_sessions", e["sessions"], side=T("both_sides"), measure=T("counted_reps"), date=short(e["dates"][0]))
+    edit = button(t("exercises.edit"), "secondary small", href="#", attrs=f'aria-label="{t("exercises.edit_label", name=e["name"])}"')
+    return page(e["name"], columns(
+        header(e["name"], t("exercises.title"), meta, edit) + f'<div class="stat-grid">{stats}</div>' + panel(T("chart_title"), chart)
+        + panel(T("sessions_title"), table),
+        panel(T("next_title"), next_time, "aside") + panel(T("breaks_title"), f'<ul class="insight-list">{gaps}</ul>', "aside")), active="exercises")
 
 
-def log_session(offline: bool = False) -> str:
+def progress_empty() -> str:
+    T = lambda key, **params: t(f"exercise_progress.{key}", **params)
+    title = "Ring row"  # an exercise the fixture does not have, so it has no sessions
+    top = header(title, t("exercises.title"), T("meta", side=T("both_sides"), measure=T("counted_reps")), button(t("exercises.edit"), "secondary small", href="#"))
+    return page(title, columns(top + panel("", empty_state(T("no_sessions"), button(T("log_now"), "primary large")), "joined")), active="exercises")
+
+
+def log_session(state: str = "") -> str:
+    """The third of five sets; "offline" has one set waiting, "finish" has them all, the last of them refused by the server."""
     ns = ANA["next_session"]
-    per = ns["per_set"]
-    current = 2
-    items = []
-    for i, reps in enumerate(per):
+    per_set, name = ns["per_set"], ns["name"]
+    current = len(per_set) if state == "finish" else 2
+    rows = ""
+    for i, reps in enumerate(per_set):
+        look, symbol, status, retry = " set-list__item--upcoming", "radio-off", "", ""
         if i < current:
-            pending = offline and i == current - 1
-            status = ('<span class="set-list__status">Waiting to sync</span>' if pending else
-                      f'<span class="set-list__status">{icon("check", "set-list__icon")}<span class="visually-hidden">Saved</span></span>')
-            items.append(f'<li class="set-list__item{" set-list__item--pending" if pending else ""}"><span class="set-list__index">Set {i + 1}</span>'
-                         f'<span class="set-list__value">{reps}<span class="set-list__unit">reps</span></span>{status}</li>')
+            look, symbol, status = "", "circle-tick", f'<span class="visually-hidden">{t("log.status_saved")}</span>'
+            if state and i == current - 1:
+                look, symbol, status = (("", "clock", t("log.status_pending")) if state == "offline" else
+                                        (" set-list__item--failed", "circle-cross", t("log.status_failed")))
+                retry = "" if state == "offline" else button(t("log.retry"), "secondary small", attrs=f'aria-label="{t("log.retry_set", n=i + 1)}"')
         elif i == current:
-            items.append(f'<li class="set-list__item set-list__item--current" aria-current="step"><span class="set-list__index">Set {i + 1}</span>'
-                         f'<span class="set-list__value">{reps}<span class="set-list__unit">target</span></span><span class="set-list__status">Now</span></li>')
-        else:
-            items.append(f'<li class="set-list__item set-list__item--upcoming"><span class="set-list__index">Set {i + 1}</span>'
-                         f'<span class="set-list__value">{reps}<span class="set-list__unit">target</span></span></li>')
-    banner = ('<div class="connection-banner connection-banner--offline" role="status">'
-              f'{icon("offline", "connection-banner__icon")}<span>Offline — 1 set waiting to sync. Keep logging; nothing is lost.</span></div>'
-              if offline else "")
-    rir = "".join(f'<button class="segmented__option{" segmented__option--selected" if o == "Skip" else ""}" type="button" '
-                  f'aria-pressed="{"true" if o == "Skip" else "false"}">{o}</button>' for o in ["Skip", "0", "1", "2", "3", "4+"])
-    body = f"""
-<header class="page-header page-header--compact">
-  <div>
-    <p class="page-header__eyebrow">Workout · target {ns["total"]} reps</p>
-    <h1 class="page-header__title">{ns["name"]}</h1>
-  </div>
-  <div class="page-header__actions"><button class="button button--ghost" type="button">Finish</button></div>
-</header>
-{banner}<ol class="set-list" aria-label="Sets">{"".join(items)}</ol>
-<div class="stepper">
-  <label class="stepper__label" for="reps">Set {current + 1} reps <span class="stepper__target">Last time {ns["last_value"]} in total</span></label>
-  <div class="stepper__control">
-    <button class="stepper__button" type="button" aria-label="One rep fewer">−</button>
-    <output class="stepper__value" id="reps" role="spinbutton" aria-valuenow="{per[current]}" aria-valuemin="0" aria-valuemax="1000" tabindex="0">{per[current]}<span class="stepper__unit">reps</span></output>
-    <button class="stepper__button" type="button" aria-label="One rep more">+</button>
-  </div>
-</div>
-<fieldset class="segmented">
-  <legend class="segmented__legend">Reps left in the tank (optional)</legend>
-  <div class="segmented__options">{rir}</div>
-</fieldset>
-<div class="rest-timer" role="timer" aria-live="off">
-  <div><p class="rest-timer__label">Rest after set {current}</p><p class="rest-timer__time">1:12</p></div>
-  <div class="rest-timer__actions"><button class="rest-timer__button" type="button">+30 s</button><button class="rest-timer__button" type="button">Skip</button></div>
-</div>
-<div class="action-bar">
-  <button class="button button--primary button--large button--block" type="button">Log set {current + 1} · {per[current]} reps</button>
+            look, symbol, status = ' set-list__item--current" aria-current="step', "radio-on", t("log.status_now")
+        saved = " set-list__icon--saved" if symbol == "circle-tick" else ""
+        rows += (f'<li class="set-list__item{look}">{icon(symbol, 24, f"set-list__icon{saved}")}<span class="set-list__index">{t("log.set_index", n=i + 1)}</span>'
+                 f'<span class="set-list__value">{reps}<span class="set-list__unit">{t("log.reps_unit")}</span></span>'
+                 f'{f"""<span class="set-list__status">{status}</span>""" if status else ""}{retry}</li>')
+    alert = icon("circle-cross" if state == "finish" else "circle-attention", 24, "connection-banner__icon")
+    banner = {"": "", "offline": f'<div class="connection-banner connection-banner--offline">{alert}<span>{t("sync.offline", 1)}</span></div>',
+              "finish": f'<div class="connection-banner connection-banner--failed">{alert}<span>{t("sync.failed", 1)}</span>'
+                        f'<a class="connection-banner__link" href="#">{t("sync.review")}</a></div>'}[state]
+    switch = panel("", segmented("exercise-label", t("log.exercise_legend"), [name, EX["plank"]["name"]]), "joined") if state == "finish" else ""
+    top = header(name, t("log.eyebrow", total=ns["total"]), actions=button(t("log.finish"), "secondary small on-header"), compact=True)
+    sets = panel("", f'<ol class="set-list" aria-label="{t("log.sets")}">{rows}</ol>', "" if switch else "joined")
+    if state == "finish":
+        work, resting = "", t("log.rest_done")
+        actions = (button(t("log.finish_workout"), "primary large block")
+                   + f'<div class="action-bar__secondary">{button(t("log.add_set"), "secondary large")}{button(t("log.add_exercise"), "secondary large")}</div>')
+    else:
+        n, reps = current + 1, per_set[current]
+        work = panel("", stepper("reps-label", t("log.stepper_label", n=n), str(reps), t("log.reps_unit"), reps, t("log.reps_value", reps), t("log.decrement"),
+                                 t("log.increment"), target=t("log.stepper_hint", total=ns["last_value"]))
+                     + segmented("rir-label", t("log.rir_legend"), [t("log.rir_skip"), "0", "1", "2", "3", t("log.rir_most")], look=" segmented--tight"))
+        resting = "1:12"
+        actions = button(t("log.log_set", n=n, value=reps), "primary large block")
+    timer = f"""<div class="rest-timer" role="timer" aria-live="off">
+  <div><p class="rest-timer__label">{t("log.rest_label", n=current)}</p><p class="rest-timer__time">{resting}</p></div>
+  <div class="rest-timer__actions"><button class="rest-timer__button" type="button">{t("log.rest_add")}</button><button class="rest-timer__button" type="button">{t("log.rest_skip")}</button></div>
 </div>"""
-    return page(f"Log {ns['name']}", body, active="today", main_mod=" app-shell__main--focused")
+    return page(name, f'{banner}{top}{switch}{sets}{work}{timer}<div class="action-bar">{actions}</div>', focused=True)
+
+
+# ---------- workouts ----------
+
+def workouts() -> list[dict]:
+    """The fixture's workouts, newest first, with the reference's total, change and new best of every exercise."""
+    out = []
+    for w in reversed(HISTORY["workouts"]):
+        start = dt.datetime.fromisoformat(w["started_at"]).astimezone(ZoneInfo(w["time_zone"]))
+        exercises = []
+        for entry in w["exercises"]:
+            e = EX[entry["exercise"]]
+            i = e["dates"].index(start.date().isoformat())
+            work = [s["reps"] if s["reps"] is not None else s["duration_ms"] // 1000 for s in entry["sets"] if s["kind"] == "work"]
+            exercises.append({"name": e["name"], "measure": e["measure"], "value": e["values"][i], "delta": e["values"][i] - e["values"][i - 1],
+                              "best": any(p["date"] == e["dates"][i] and not p["first_session"] for p in e["pr_events"]), "sets": work})
+        out.append({"start": start, "exercises": exercises})
+    return out
+
+
+def history(empty: bool = False) -> str:
+    names = sorted(e["name"] for e in EX.values())
+    filters = (f'<form class="form" role="search" aria-label="{t("history.filters")}"><div class="form__row">'
+               + field("exercise", t("history.exercise"), select("exercise", [t("history.all_exercises"), *names]), cls=" form__wide")
+               + field("from", t("history.from"), text_input("from", kind="date", look="empty")) + field("to", t("history.to"), text_input("to", kind="date", look="empty")) + "</div></form>")
+    top = header(t("history.title")) + panel("", filters, "joined")
+    if empty:
+        return page(t("history.title"), columns(top + panel("", empty_state(t("history.empty"), button(t("history.go_today"), href="dashboard.html")))), active="history")
+    months: dict[str, str] = {}
+    for w in workouts()[:10]:  # the app loads 30 at a time; ten are enough to show a month's end and "Load more"
+        lines = "".join(f'<li class="workout-list__exercise">'
+                        f'{t("history.total_time" if e["measure"] == "time" else "history.total", name=e["name"], value=bare(e["value"], e["measure"]))}</li>'
+                        for e in w["exercises"])
+        month = f'{w["start"]:%B %Y}'
+        months[month] = months.get(month, "") + (f'<li class="workout-list__item"><a class="workout-list__link" href="workout.html">{long_date(w["start"])}</a>'
+                                                 f'<ul class="workout-list__exercises">{lines}</ul></li>')
+    sections = "".join(f'<section aria-labelledby="month-{i}"><h2 class="workout-list__heading" id="month-{i}">{month}</h2>'
+                       f'<ol class="workout-list__items">{items}</ol></section>' for i, (month, items) in enumerate(months.items()))
+    more = panel("", button(t("history.load_more"), "secondary large block"))
+    return page(t("history.title"), columns(top + f'<div class="workout-list">{sections}</div>' + more), active="history")
+
+
+def workout(state: str = "") -> str:
+    """The newest workout with a new best; "edit" is its form, "delete" the question before it goes."""
+    w = next(w for w in workouts() if any(e["best"] for e in w["exercises"]))
+    T = lambda key, n=None, **params: t(f"workout.{key}", n, **params)
+    editing = state == "edit"
+    top = header(long_date(w["start"]), T("eyebrow"), clock(w["start"]), "" if editing else button(T("edit"), "secondary small"))
+    summary = ""
+    for e in w["exercises"]:
+        shown, unit = (value(e["value"], e["measure"]).split(" ") + [""])[:2]
+        change = T("summary_change", value="", delta=("−" if e["delta"] < 0 else "+") + bare(abs(e["delta"]), e["measure"])).removeprefix(", ")  # F-057 splits this key
+        badge = f'<span class="badge badge--pr session-summary__badge">{T("new_best")}</span>' if e["best"] else ""
+        summary += f'<li>{stat(e["name"], shown, unit, change).removesuffix("</div>")}{badge}</div></li>'
+    body = top + panel(T("summary"), f'<ul class="session-summary">{summary}</ul>', "joined")
+    for k, e in enumerate(w["exercises"]):
+        sets = target_sets([bare(v, e["measure"]) for v in e["sets"]], T("sets", name=e["name"]))
+        if editing:
+            timed = "_time" if e["measure"] == "time" else ""
+            sets = "".join(stepper(f"set-{k}-{i}", T("set_index", n=i), bare(v, e["measure"]), "" if timed else T("reps_unit"), v,
+                                   bare(v, "time") if timed else T("reps", v), T(f"decrement{timed}"), T(f"increment{timed}"),
+                                   high=86_400 if timed else 1000, spoken_label=T(f"stepper_label{timed}", name=e["name"], n=i))
+                           for i, v in enumerate(e["sets"], 1))
+            sets = f'<div class="workout-sets">{sets}{button(T("add_set"), "secondary workout-sets__add").replace("button--workout-sets__add", "workout-sets__add")}</div>'
+        body += panel(e["name"], sets)
+    if editing:
+        form = (field("start", T("start_time"), text_input("start", f'{w["start"]:%Y-%m-%dT%H:%M}', "datetime-local"))
+                + field("notes", T("notes"), text_input("notes", look="multiline"))
+                + field("bodyweight", T("bodyweight_metric"), text_input("bodyweight", attrs='inputmode="decimal"')))
+        body += panel(T("details"), f'<form class="form">{form}<div class="form__actions">{button(T("save"), "primary large")}{button(T("cancel"), "secondary large")}</div></form>')
+    else:
+        plain = "".join(f'<div class="stat"><span class="stat__label">{label}</span><span class="stat__delta">{text}</span></div>'
+                        for label, text in ((T("notes"), T("no_notes")), (T("bodyweight"), T("no_bodyweight"))))
+        body += panel(T("details"), plain) + panel("", button(T("delete"), "secondary large block"))
+    question = dialog(T("delete"), f"<p>{T('delete_confirm')}</p>", T("cancel"), button(T("delete"), "primary large") + button(T("cancel"), "secondary large"))
+    return page(long_date(w["start"]), columns(body), active="history", over=question if state == "delete" else "")
+
+
+# ---------- exercises ----------
+
+def row(name: str, details: list[str], action: str = "", badge: str = "", href: str = "") -> str:
+    title = f'<a class="row-list__name" href="{href}">{name}</a>' if href else f'<span class="row-list__name">{name}</span>'
+    mark = f'<span class="badge">{badge}</span>' if badge else ""
+    lines = "".join(f'<p class="row-list__detail">{line}</p>' for line in details)
+    return f'<li class="row-list__item"><div class="row-list__text"><p class="row-list__title">{title}{mark}</p>{lines}</div>{action}</li>'
+
+
+def checkbox(name: str, label: str, checked: bool = False) -> str:
+    return (f'<label class="checkbox-group__option"><input class="checkbox-group__input" type="checkbox" name="{name}"{" checked" if checked else ""}>'
+            f'{icon("tick", 16, "checkbox-group__tick")}{label}</label>')
+
+
+def exercises() -> str:
+    T = lambda key, n=None, **params: t(f"exercises.{key}", n, **params)
+    rows = "".join(row(e["name"], [T("method", laterality=T(e["laterality"]), measure=T(e["measure"])),
+                                   f'{T("sessions", e["sessions"])} · {T("days_since", e["days_since_last"])}'],
+                       button(T("edit"), "secondary small", href="#", attrs=f'aria-label="{T("edit_label", name=e["name"])}"'), href="exercise-progress.html")
+                   for e in sorted(EX.values(), key=lambda e: e["name"]))
+    top = header(T("title"), actions=button(T("new"), "primary small", href="exercise-form.html"))
+    body = f'<div class="checkbox-group__options">{checkbox("archived", T("show_archived"))}</div><ul class="row-list" aria-label="{T("title")}">{rows}</ul>'
+    return page(T("title"), columns(top + panel("", body, "joined")), active="exercises")
+
+
+def exercise_form() -> str:
+    """A new exercise whose name the server refused."""
+    T = lambda key, n=None, **params: t(f"exercise_form.{key}", n, **params)
+    taken = EX["pull-up"]["name"]
+    form = (field("name", T("name"), text_input("name", taken, attrs='aria-invalid="true" aria-describedby="name-error"', look="invalid"),
+                  error=T("name_taken", name=taken))
+            + segmented("laterality", T("laterality"), [T("bilateral"), T("unilateral")])
+            + segmented("measure", T("measure"), [T("reps"), T("time")])
+            + segmented("load", T("load_mode"), [T("bodyweight"), T("external")])
+            + stepper("sets", T("default_sets"), "5", T("sets_unit"), 5, f'5 {T("sets_unit")}', T("fewer_sets"), T("more_sets"), high=20)
+            + stepper("rest", T("rest"), "2:00", T("rest_unit"), 120, T("rest_value", time="2:00"), T("less_rest"), T("more_rest"), high=900)
+            + f'<div class="form__actions">{button(T("create"), "primary large")}{button(T("cancel"), "secondary large")}</div>')
+    return page(T("new_title"), columns(header(T("new_title")) + panel("", f'<form class="form">{form}</form>', "joined")), active="exercises")
+
+
+# ---------- settings ----------
+
+def password_form(submit: str) -> str:
+    keep = 'autocomplete="new-password"'
+    return ('<form class="form">'
+            + field("current", t("change_password.current"), text_input("current", kind="password", attrs='autocomplete="current-password"'))
+            + field("new", t("change_password.new"), text_input("new", kind="password", attrs=f'{keep} aria-describedby="new-hint"'), hint=t("setup.password_hint"))
+            + field("confirm", t("change_password.confirm"), text_input("confirm", kind="password", attrs=keep))
+            + button(submit, "primary large block") + "</form>")
+
+
+def units_choice() -> str:
+    return segmented("units", t("profile.units"), [t("setup.units_metric"), t("setup.units_imperial")])
+
+
+def settings() -> str:
+    links = "".join(f'<li><a class="link-list__link" href="{href}">{t(f"settings.{key}_link")}{icon("chevron-right", 24, "link-list__icon")}</a></li>'
+                    for key, href in (("security", "security.html"), ("data", "data.html")))
+    profile = ('<div class="form">' + field("zone", t("profile.time_zone"), zone_select("zone", ZONE.key, described="zone-hint"), hint=t("setup.time_zone_help"))
+               + units_choice() + segmented("theme", t("theme.legend"), [t("theme.system"), t("theme.light"), t("theme.dark")])
+               + field("language", t("settings.language"), select("language", [t("settings.language_en_us")]))
+               + message("success", t("settings.saved")) + "</div>")
+    return page(t("settings.title"), columns(
+        header(t("settings.title")) + panel("", f'<ul class="link-list">{links}</ul>', "joined") + panel(t("settings.profile_title"), profile)
+        + panel(t("settings.change_password"), password_form(t("settings.change_password")))), active="settings")
+
+
+def security() -> str:
+    """Browsers and tokens are samples; a token is shown whole only once, right after it was made."""
+    T = lambda key, **params: t(f"security.{key}", **params)
+    seen = lambda key, days, time: T(key, date=short_date(AS_OF - dt.timedelta(days)), time=time)
+    phone = "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.1 Mobile/15E148 Safari/604.1"
+    laptop = "Mozilla/5.0 (X11; Linux x86_64; rv:145.0) Gecko/20100101 Firefox/145.0"
+    out, revoke = button(T("log_out"), "secondary small"), button(T("revoke"), "secondary small")
+    here = f'<span class="badge">{T("this_device")}</span> '
+    sessions = row(phone, [here + seen("last_seen", 0, "11:52 AM")], out) + row(laptop, [seen("last_seen", 3, "9:12 AM")], out)
+    tokens = (row("Backup script", [T("token_prefix", prefix="k3v9"), T("scopes_list", scopes="admin"), seen("last_used", 1, "3:00 AM")], revoke)
+              + row("Old phone", [T("token_prefix", prefix="7qzd"), T("scopes_list", scopes="read, write"), T("never_used")], badge=T("revoked")))
+    scopes = "".join(checkbox(s, T(f"scope_{s}"), s == "read") for s in ("read", "write", "admin"))
+    form = ('<form class="form">' + field("token-name", T("token_name"), text_input("token-name", "Spreadsheet"))
+            + f'<fieldset class="checkbox-group"><legend class="checkbox-group__legend">{T("token_scopes")}</legend><div class="checkbox-group__options">{scopes}</div></fieldset>'
+            + f'<div class="form__actions">{button(T("create_token"), "primary large")}</div>'
+            + field("token", T("new_token"), text_input("token", "wtr_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx", attrs='readonly aria-describedby="token-hint"', action=T("copy")),
+                    hint=T("copy_warning")) + "</form>")
+    return page(T("title"), columns(header(T("title")) + panel(T("sessions_title"), f'<ul class="row-list" aria-label="{T("sessions_title")}">{sessions}</ul>', "joined")
+                                    + panel(T("tokens_title"), f'<div class="form">{form}<ul class="row-list" aria-label="{T("tokens_title")}">{tokens}</ul></div>')), active="settings")
+
+
+def data() -> str:
+    def downloads(*keys: str) -> str:
+        return '<ul class="row-list row-list--stacked">' + "".join(
+            f'<li class="row-list__item"><p class="row-list__text" id="{key}">{t(f"data.{key}_hint")}</p>{button(t(f"data.{key}"), href="#", attrs=f"""aria-describedby="{key}" """)}</li>'
+            for key in keys) + "</ul>"
+    return page(t("data.title"), columns(header(t("data.title")) + panel(t("data.exports_title"), downloads("sets_csv", "full_json"), "joined")
+                                         + panel(t("data.backup_title"), downloads("backup"))), active="settings")
+
+
+# ---------- signed out, set up, lost ----------
+
+def login(failed: bool = False) -> str:
+    error = message("error", t("errors.invalid_credentials")) if failed else ""
+    form = (field("username", t("login.username"), text_input("username", "owner" if failed else "", attrs='autocomplete="username"'))
+            + field("password", t("login.password"), text_input("password", kind="password", attrs='autocomplete="current-password"', action=t("login.show_password")))
+            + button(t("login.submit"), "primary large block"))
+    return page(t("login.title"), f'<div class="login"><div class="login__panel"><h1 class="login__title">{t("login.title")}</h1>'
+                                  f'<form class="form">{error}{form}</form></div></div>', focused=True)
+
+
+def setup(step: int) -> str:
+    title = t("setup.password_title" if step == 1 else "setup.profile_title")
+    zones = ("Europe/Isle_of_Man", "Europe/Istanbul")
+    form = password_form(t("setup.continue")) if step == 1 else (
+        '<form class="form">' + field("zone", t("profile.time_zone"), zone_select("zone", "Europe/Is", zones, "zone-hint"), hint=t("setup.time_zone_help"))
+        + units_choice() + button(t("setup.finish"), "primary large block") + "</form>")
+    return page(title, header(title, t("setup.step", step=step), compact=True) + panel("", form, "joined"), focused=True)
+
+
+def not_found() -> str:
+    title = t("not_found.title")
+    return page(title, columns(header(title) + panel("", empty_state(t("not_found.text"), button(t("not_found.go_today"), href="dashboard.html")), "joined")), active="")
+
+
+PAGES = {
+    "dashboard": dashboard,
+    "dashboard-active": lambda: dashboard(active=True),
+    "dashboard-picker": lambda: dashboard(picking=True),
+    "dashboard-loading": dashboard_loading,
+    "dashboard-error": dashboard_error,
+    "dashboard-first-run": first_run,
+    "log-session": log_session,
+    "log-session-offline": lambda: log_session("offline"),
+    "log-session-finish": lambda: log_session("finish"),
+    "workout": workout,
+    "workout-edit": lambda: workout("edit"),
+    "workout-delete": lambda: workout("delete"),
+    "history": history,
+    "history-empty": lambda: history(empty=True),
+    "exercises": exercises,
+    "exercise-form": exercise_form,
+    "exercise-progress": progress,
+    "exercise-progress-empty": progress_empty,
+    "settings": settings,
+    "security": security,
+    "data": data,
+    "login": login,
+    "login-error": lambda: login(failed=True),
+    "setup": lambda: setup(1),
+    "setup-profile": lambda: setup(2),
+    "not-found": not_found,
+}
 
 
 def main() -> None:
-    for name, fn in (("dashboard.html", dashboard), ("exercise-progress.html", progress), ("log-session.html", log_session),
-                     ("log-session-offline.html", lambda: log_session(offline=True))):
-        (HERE / name).write_text(fn())
-        print("wrote", name)
+    for name, draw in PAGES.items():
+        (HERE / f"{name}.html").write_text(draw(), encoding="utf-8", newline="\n")
+    print(f"wrote {len(PAGES)} pages")
 
 
 if __name__ == "__main__":
