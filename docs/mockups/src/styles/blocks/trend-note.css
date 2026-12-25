@@ -4,7 +4,7 @@
   }
 
   .trend-note__text {
-    @apply text-base font-bold text-ink;
+    @apply text-base font-medium text-ink;
   }
 
   .trend-note__meta {

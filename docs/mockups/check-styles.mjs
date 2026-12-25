@@ -48,7 +48,7 @@ for (const file of walk(blocksDir, [".css"])) {
   }
 }
 
-// 2. Every stylesheet except tokens.css: no arbitrary values, no !important, no pill shapes in @apply.
+// 2. Every stylesheet except tokens.css: no arbitrary values, no !important, no rounded-full in @apply.
 for (const file of walk(stylesDir, [".css"])) {
   if (basename(file) === "tokens.css") continue;
   stripComments(readFileSync(file, "utf8"))
@@ -57,7 +57,7 @@ for (const file of walk(stylesDir, [".css"])) {
       if (!/^\s*@apply\b/.test(line)) return;
       if (line.includes("[")) errors.push(`${file}:${i + 1}: arbitrary value in @apply; add a token instead`);
       if (/(^|\s)!|!(\s|;|$)/.test(line)) errors.push(`${file}:${i + 1}: !important in @apply`);
-      if (/\brounded-full\b/.test(line)) errors.push(`${file}:${i + 1}: rounded-full is not a token (no pill shapes)`);
+      if (/\brounded-full\b/.test(line)) errors.push(`${file}:${i + 1}: rounded-full is not a token; use rounded-pill`);
     });
 }
 

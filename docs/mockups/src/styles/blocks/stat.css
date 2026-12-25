@@ -1,6 +1,6 @@
 @layer components {
   .stat {
-    @apply flex flex-col gap-1;
+    @apply flex flex-col;
   }
 
   .stat__label {
@@ -8,26 +8,23 @@
   }
 
   .stat__value {
-    @apply text-3xl font-bold text-ink;
+    @apply text-2xl font-medium text-ink tabular-nums;
   }
 
   .stat__unit {
-    @apply ml-1 text-base font-regular text-muted;
+    @apply ml-2 text-base font-regular text-muted;
   }
 
   .stat__delta {
-    @apply text-sm font-bold text-muted;
+    @apply text-base text-ink;
   }
 
-  .stat__delta--positive {
-    @apply text-positive;
-  }
-
+  .stat__delta--positive,
   .stat__delta--negative {
-    @apply text-negative;
+    @apply text-ink;
   }
 
   .stat--hero .stat__value {
-    @apply text-hero;
+    @apply mt-1 mb-1 text-hero;
   }
 }

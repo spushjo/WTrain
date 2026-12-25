@@ -1,10 +1,18 @@
 @layer components {
   .week-bars {
-    @apply flex flex-col gap-2;
+    @apply flex flex-col gap-3;
   }
 
   .week-bars__svg {
-    @apply block h-auto w-full overflow-visible;
+    @apply block h-auto w-full max-w-90 overflow-visible;
+  }
+
+  .week-bars__svg--narrow {
+    @apply hidden lg:block;
+  }
+
+  .week-bars__svg--wide {
+    @apply lg:hidden;
   }
 
   .week-bars__grid {
@@ -18,21 +26,20 @@
   }
 
   .week-bars__bar--incomplete {
-    @apply fill-accent-wash stroke-accent;
+    @apply fill-transparent stroke-accent;
 
     stroke-width: 1.5;
-    stroke-dasharray: 3 2;
   }
 
   .week-bars__value {
-    @apply fill-ink text-xs font-bold;
+    @apply fill-ink text-xs font-medium;
   }
 
   .week-bars__axis {
-    @apply fill-muted text-xs;
+    @apply fill-muted text-xs tabular-nums;
   }
 
   .week-bars__note {
-    @apply text-sm text-muted;
+    @apply text-xs text-muted;
   }
 }

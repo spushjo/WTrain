@@ -1,33 +1,33 @@
 @layer components {
   .insight-list {
-    @apply m-0 flex list-none flex-col gap-0 p-0;
+    @apply m-0 flex list-none flex-col gap-3.5 p-0;
   }
 
   .insight-list__item {
-    @apply flex gap-3 border-b border-line py-3 first:pt-0 last:border-b-0 last:pb-0;
+    @apply flex gap-2.5;
   }
 
   .insight-list__icon {
-    @apply mt-0.5 size-5 shrink-0 text-muted;
+    @apply size-10 shrink-0 rounded-pill bg-fill p-2.5 text-ink;
   }
 
   .insight-list__item--pr .insight-list__icon {
-    @apply text-accent;
+    @apply bg-accent-wash text-accent;
   }
 
   .insight-list__item--trend-down .insight-list__icon {
-    @apply text-caution;
+    @apply text-ink;
   }
 
   .insight-list__text {
-    @apply flex flex-col gap-1;
+    @apply flex min-w-0 flex-col self-center;
   }
 
   .insight-list__headline {
-    @apply font-bold text-ink;
+    @apply text-sm font-medium text-ink no-underline;
   }
 
   .insight-list__detail {
-    @apply text-sm text-muted;
+    @apply text-xs text-muted;
   }
 }

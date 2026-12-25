@@ -1,17 +1,19 @@
 @layer components {
   .connection-banner {
-    @apply flex items-center gap-3 rounded-md border px-4 py-3 text-sm font-bold;
-  }
-
-  .connection-banner--offline {
-    @apply border-caution bg-surface text-ink;
-  }
-
-  .connection-banner--syncing {
-    @apply border-line bg-surface text-muted;
+    @apply mx-4 flex items-start gap-2.5 rounded-alert bg-popover p-2.5 text-sm text-ink shadow-floating max-sm:mt-2 sm:mx-0;
   }
 
   .connection-banner__icon {
-    @apply size-5 shrink-0 text-caution;
+    @apply size-6 shrink-0 text-muted;
+  }
+
+  .connection-banner--offline .connection-banner__icon,
+  .connection-banner--signed-out .connection-banner__icon,
+  .connection-banner--failed .connection-banner__icon {
+    @apply text-negative;
+  }
+
+  .connection-banner__link {
+    @apply ml-auto shrink-0 text-accent no-underline;
   }
 }

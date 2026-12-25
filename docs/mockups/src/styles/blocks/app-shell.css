@@ -3,42 +3,40 @@
     @apply flex min-h-dvh flex-col;
   }
 
+  .app-shell__header {
+    @apply sticky top-0 z-20 flex h-15 shrink-0 items-center justify-center bg-header shadow-header md:justify-start;
+  }
+
+  /* On a phone the focused layout's page header is the tinted bar itself. */
+  .app-shell__header--focused {
+    @apply max-sm:hidden;
+  }
+
+  .app-shell__brand {
+    @apply px-5 text-xl font-bold text-ink no-underline;
+  }
+
+  .app-shell__body {
+    @apply mx-auto flex w-full flex-1 md:max-w-221 lg:max-w-320;
+  }
+
   .app-shell__main {
-    @apply mx-auto flex w-full max-w-6xl flex-1 flex-col gap-6 px-4 pt-4 pb-28;
+    @apply mx-auto flex w-full min-w-0 flex-col gap-2 pb-20 sm:max-w-160 sm:pt-4 md:mr-0 md:pb-4 lg:max-w-none lg:pl-12.5;
   }
 
   .app-shell__main--focused {
-    @apply max-w-xl;
+    @apply md:mr-auto lg:max-w-160 lg:pl-0;
   }
 
   .app-shell__columns {
-    @apply grid gap-6;
+    @apply flex flex-col gap-2 lg:flex-row lg:items-start lg:justify-between;
   }
 
-  @media (width >= 64rem) {
-    .app-shell {
-      @apply flex-row;
-    }
-
-    .app-shell__main {
-      @apply px-10 pt-8 pb-10;
-    }
-
-    .app-shell__columns {
-      @apply grid-cols-12 items-start;
-    }
-
-    .app-shell__column--wide {
-      @apply col-span-7 flex flex-col gap-6;
-    }
-
-    .app-shell__column--narrow {
-      @apply col-span-5 flex flex-col gap-6;
-    }
+  .app-shell__column--wide {
+    @apply flex min-w-0 flex-col gap-2 lg:w-160;
   }
 
-  .app-shell__column--wide,
   .app-shell__column--narrow {
-    @apply flex flex-col gap-6;
+    @apply flex min-w-0 flex-col gap-2 lg:mr-2.5 lg:w-75;
   }
 }

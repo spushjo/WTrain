@@ -57,7 +57,7 @@
 
 
   .chart__label {
-    @apply fill-ink text-sm font-bold;
+    @apply fill-ink text-sm font-medium;
   }
 
   .chart__legend {
@@ -69,7 +69,7 @@
   }
 
   .chart__swatch {
-    @apply inline-block size-3 rounded-md border-2 border-accent bg-accent;
+    @apply inline-block size-3 rounded-pill border-2 border-accent bg-accent;
   }
 
   .chart__swatch--pr {
@@ -77,6 +77,6 @@
   }
 
   .chart__swatch--gap {
-    @apply rounded-sm border-0 bg-sunken;
+    @apply rounded-check border-0 bg-sunken;
   }
 }

@@ -25,6 +25,7 @@ SPEC = ROOT / "docs/spec"
 FEATURES = ROOT / ".claude/feature_list.json"
 SCHEMA = ROOT / ".claude/feature_list.schema.json"
 TOKENS_CSS = ROOT / "docs/mockups/src/styles/tokens.css"
+DESIGN = ROOT / "docs/design"
 MERMAID_CLI = "@mermaid-js/mermaid-cli@12.2.0"
 MILESTONES = ["M0", "M1", "M2", "M3", "M4", "M5", "M6"]
 
@@ -367,11 +368,15 @@ def check_reference() -> None:
         fail("reference", (r.stdout + r.stderr).strip())
 
 
+def theme_values() -> tuple[dict[str, str], dict[str, str]]:
+    """The --wt-* values of tokens.css in the light and the dark theme."""
+    light_part, _, rest = TOKENS_CSS.read_text().partition('\n[data-theme="dark"] {')
+    pattern = r"(--wt-[a-z-]+):\s*([^;]+);"
+    return dict(re.findall(pattern, light_part)), dict(re.findall(pattern, rest.split("@theme")[0]))
+
+
 def check_tokens() -> None:
-    css = TOKENS_CSS.read_text()
-    light_part, _, rest = css.partition('\n[data-theme="dark"] {')
-    light = dict(re.findall(r"(--wt-[a-z-]+):\s*([^;]+);", light_part))
-    dark = dict(re.findall(r"(--wt-[a-z-]+):\s*([^;]+);", rest.split("@theme")[0]))
+    light, dark = theme_values()
     if not light or not dark:
         fail("tokens", "could not find the light and dark blocks in tokens.css")
     lines = strip_fences((SPEC / "05-ux-and-design.md").read_text())
@@ -386,6 +391,81 @@ def check_tokens() -> None:
                 fail("tokens", f"{tok}: doc says {row[1]} / {row[2]}, tokens.css says {light.get(tok)} / {dark.get(tok)}")
     for tok in set(light) - seen:
         fail("tokens", f"{tok} is in tokens.css but not in the 05-ux-and-design.md colour table")
+
+
+def canonical(value: str) -> str:
+    """One spelling for a CSS colour or shadow, so `#fff`, `#FFFFFF` and `rgb(255, 255, 255)` are equal."""
+    def rgba(r, g, b, a=1.0):
+        return f"rgba({r},{g},{b},{round(a, 3):g})"
+
+    def from_hex(m):
+        h = m.group(1)
+        h = "".join(c * 2 for c in h) if len(h) in (3, 4) else h
+        return rgba(*(int(h[i:i + 2], 16) for i in (0, 2, 4)), int(h[6:8], 16) / 255 if len(h) == 8 else 1.0)
+
+    def from_function(m):
+        parts = [p for p in re.split(r"[\s,/]+", m.group(1)) if p]
+        alpha = parts[3] if len(parts) > 3 else "1"
+        return rgba(*parts[:3], float(alpha[:-1]) / 100 if alpha.endswith("%") else float(alpha))
+
+    value = re.sub(r"rgba?\(([^)]*)\)", from_function, value)
+    value = re.sub(r"#([0-9a-fA-F]{3,8})\b", from_hex, value)
+    return re.sub(r"\b0px\b", "0", re.sub(r"\s+", " ", value)).strip()
+
+
+def check_design_map() -> None:
+    """tokens.css and 05's blocks against the DTF design system, through docs/design/dtf-map.json."""
+    dtf, design, looks = (json.loads((DESIGN / f"dtf-{name}.json").read_text()) for name in ("tokens", "map", "measurements"))
+    if len({d["artifact_version"] for d in (dtf, design, looks)}) != 1:
+        fail("design-map", "the three files in docs/design name different artifact versions")
+    looks = looks["specimens"]
+    deviations = {d["id"]: d for d in design["deviations"]}
+    for d in deviations.values():
+        for key in ("what", "dtf", "wtrain", "reason"):
+            if not d.get(key):
+                fail("design-map", f"deviation {d['id']} has no {key!r}")
+
+    def source_value(source: str, theme: str) -> str | None:
+        if source.startswith("--"):
+            return dtf["tokens"].get(source, {}).get(theme)
+        look, _, prop = source.partition(" ")
+        measured = looks.get(look, {})
+        return {**measured.get("base", {}), **measured.get(f"1280-{theme}", {})}.get(prop)
+
+    for theme, values in zip(("light", "dark"), theme_values()):
+        for token in sorted(set(values) | set(design["tokens"])):
+            source, why = design["tokens"].get(token), ""
+            for d in deviations.values():
+                if theme in d.get("tokens", {}).get(token, {}):
+                    source, why = d["tokens"][token][theme], f" (deviation {d['id']})"
+            if source is None:
+                fail("design-map", f"{token} is in tokens.css but mapped to no DTF token")
+                continue
+            expected = source_value(source, theme)
+            if expected is None:
+                fail("design-map", f"{token} is mapped to {source}, which DTF does not have")
+            elif token not in values:
+                fail("design-map", f"{token} is mapped but missing from the {theme} theme of tokens.css")
+            elif canonical(values[token]) != canonical(expected):
+                fail("design-map", f"{token} ({theme}) is {values[token]}, but {source}{why} is {expected}")
+
+    lines = strip_fences((SPEC / "05-ux-and-design.md").read_text())
+    documented = {row[0].strip("`") for heading, header, rows in tables(lines)
+                  if heading == "Components and BEM blocks" and header[0] == "Block" for row in rows}
+    if len(documented) < 30:
+        fail("design-map", f"only {len(documented)} blocks parsed from 05-ux-and-design.md; the table format changed?")
+    for block in sorted(documented ^ set(design["blocks"])):
+        where = "in 05-ux-and-design.md but not in dtf-map.json" if block in documented else "in dtf-map.json but not in 05-ux-and-design.md"
+        fail("design-map", f"block {block} is {where}")
+    for block, entry in design["blocks"].items():
+        if bool(entry.get("follows")) == bool(entry.get("derived_from")):
+            fail("design-map", f"block {block} must name the component it follows or the parts it is derived from, not both")
+        for check in entry.get("checks", []):
+            if check["look"] not in looks:
+                fail("design-map", f"block {block} is compared with {check['look']}, which was not measured")
+            for prop, why in check.get("except", {}).items():
+                if why.split()[0] not in deviations and not why.startswith("content: "):
+                    fail("design-map", f"block {block}, {check['selector']}: {prop} is excepted without a listed deviation or a content reason")
 
 
 def check_mermaid() -> None:
@@ -437,6 +517,7 @@ def main() -> int:
     check_doc_headers()
     check_reference()
     check_tokens()
+    check_design_map()
     if args.mermaid:
         check_mermaid()
     for f in failures:

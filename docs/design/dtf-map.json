@@ -1,0 +1,280 @@
+{
+  "artifact_version": "1798130632-5d3d",
+  "tokens": {
+    "--wt-header": "--theme-color-brand-header",
+    "--wt-bg": "--theme-color-background",
+    "--wt-surface": "--theme-color-background-content",
+    "--wt-sunken": "--theme-color-background-secondary",
+    "--wt-selected": "--theme-color-popover-item-background-selected",
+    "--wt-popover": "--theme-color-popover-background",
+    "--wt-ink": "--theme-color-text-primary",
+    "--wt-muted": "--theme-color-text-secondary",
+    "--wt-line": "--theme-color-border",
+    "--wt-fill": "--theme-color-button-minimal",
+    "--wt-fill-hover": "--theme-color-button-minimal-hover",
+    "--wt-fill-pressed": "--theme-color-button-minimal-pressed",
+    "--wt-round": "--theme-color-round-button-background",
+    "--wt-accent": "--theme-color-accent",
+    "--wt-accent-strong": "--theme-color-accent-strong",
+    "--wt-accent-fill": "--theme-color-accent",
+    "--wt-accent-fill-hover": "--theme-color-accent-strong",
+    "--wt-accent-fill-pressed": "--theme-color-accent-strongest",
+    "--wt-accent-ink": "--theme-color-on-fill",
+    "--wt-accent-wash": "--theme-color-accent-tint",
+    "--wt-accent-subtle": "--theme-color-accent-subtle",
+    "--wt-check": "--theme-color-check-background",
+    "--wt-field": "--theme-color-field-background",
+    "--wt-field-hover": "--theme-color-field-background-hover",
+    "--wt-field-disabled": "--theme-color-field-background-disabled",
+    "--wt-field-line": "--theme-color-field-border",
+    "--wt-positive": "--theme-color-positive",
+    "--wt-negative": "--theme-color-negative",
+    "--wt-glass": "--theme-color-floating-glass",
+    "--wt-glass-ink": "--theme-color-floating-glass-content",
+    "--wt-glass-line": "--theme-color-floating-glass-border",
+    "--wt-focus": "--theme-color-accent",
+    "--wt-overlay": "Modal/default#overlay background",
+    "--wt-shadow-floating": "--theme-shadow-floating",
+    "--wt-shadow-field": "--theme-shadow-field"
+  },
+  "deviations": [
+    {
+      "id": "D1",
+      "what": "White labels on the dark theme's primary fill",
+      "dtf": "accent #418af4, 3.41:1",
+      "wtrain": "accent-strongest #3367b5 for the fill, its hover and its pressed state, 5.60:1",
+      "reason": "contrast",
+      "tokens": {
+        "--wt-accent-fill": {"dark": "--theme-color-accent-strongest"},
+        "--wt-accent-fill-hover": {"dark": "--theme-color-accent-strongest"},
+        "--wt-accent-fill-pressed": {"dark": "--theme-color-accent-strongest"}
+      }
+    },
+    {
+      "id": "D2",
+      "what": "Status words (saved, not saved, errors, changes)",
+      "dtf": "positive and negative as text, 3.29:1 to 4.04:1",
+      "wtrain": "the word in primary text; the colour is on its icon",
+      "reason": "contrast"
+    },
+    {
+      "id": "D3",
+      "what": "Tab bar items",
+      "dtf": "28 px icon alone; the open item differs only by colour (brand-primary-bright, 2.66:1) and its glow",
+      "wtrain": "24 px icon with its 13/18 label in the same 50 px bar; the open item has a filled icon in accent with DTF's glow and a medium label; the side bar follows DTF's outline icon and selected fill",
+      "reason": "status"
+    },
+    {
+      "id": "D4",
+      "what": "The number that matters on a screen",
+      "dtf": "no type above 28/40",
+      "wtrain": "48/52 at weight 500, once per screen",
+      "reason": "owner decision: it stays the largest element"
+    },
+    {
+      "id": "D5",
+      "what": "Tertiary text (placeholders, field icons)",
+      "dtf": "text-tertiary #808080, 3.95:1 in light",
+      "wtrain": "text-secondary",
+      "reason": "contrast"
+    },
+    {
+      "id": "D6",
+      "what": "Keyboard focus",
+      "dtf": "no visible ring on most controls",
+      "wtrain": "2 px accent outline, 2 px away, through :focus-visible only",
+      "reason": "owner decision: focus stays visible"
+    }
+  ],
+  "blocks": {
+    "app-shell": {
+      "follows": "Page and Header; --focused is Page with neither navigation nor right column, as 05 requires for Log session, Setup and Login",
+      "checks": [
+        {
+          "pages": ["dashboard"],
+          "selector": ".app-shell__header",
+          "look": "Header/default#bar",
+          "except": {"height": "content: DTF's phone header adds a promotion strip above the same 60 px bar"}
+        },
+        {
+          "pages": ["dashboard"],
+          "selector": ".app-shell__header",
+          "look": "Header/default#layout",
+          "except": {"background": "content: the tint sits on the bar, checked above", "shadow": "content: the tint sits on the bar, checked above"}
+        }
+      ]
+    },
+    "nav-bar": {
+      "follows": "SidebarNavigation from md, TabBar below",
+      "checks": [
+        {"pages": ["dashboard"], "selector": ".nav-bar__item--active", "look": "Sidebar/item-active#item", "width": 1280},
+        {"pages": ["dashboard"], "selector": ".nav-bar__item:not(.nav-bar__item--active)", "look": "Sidebar/item#item", "width": 1280},
+        {"pages": ["dashboard"], "selector": ".nav-bar__item--active .nav-bar__icon:not(.nav-bar__icon--filled)", "look": "Sidebar/item-active#icon", "width": 1280},
+        {"pages": ["dashboard"], "selector": ".nav-bar__item:not(.nav-bar__item--active) .nav-bar__icon", "look": "Sidebar/item#icon", "width": 1280},
+        {"pages": ["dashboard"], "selector": ".nav-bar__bar", "look": "TabBar/page#bar", "width": 390}
+      ]
+    },
+    "page-header": {
+      "derived_from": ["Navbar with a title: surface, line, joined to the island below", "PostCard title and time: the two lines", "Header tint: --compact on a phone"],
+      "checks": [
+        {
+          "pages": ["dashboard", "log-session"],
+          "selector": ".page-header",
+          "look": "Navbar/title",
+          "width": 1280,
+          "except": {"height": "content: two lines of text", "padding": "content: two lines of text", "gap": "content: DTF spaces the two sides with margins"}
+        },
+        {
+          "pages": ["dashboard"],
+          "selector": ".page-header",
+          "look": "Navbar/title",
+          "width": 390,
+          "except": {"height": "content: two lines of text", "padding": "content: two lines of text", "gap": "content: DTF spaces the two sides with margins"}
+        },
+        {
+          "pages": ["log-session"],
+          "selector": ".page-header",
+          "look": "Header/default#bar",
+          "width": 390,
+          "except": {"height": "content: two lines of text", "padding": "content: two lines of text", "gap": "content: DTF spaces the two sides with margins"}
+        },
+        {
+          "pages": ["dashboard", "log-session"],
+          "selector": ".page-header__title",
+          "look": "PostCard/single#title",
+          "except": {"height": "content: the bar holds the spacing", "padding": "content: the bar holds the spacing"}
+        }
+      ]
+    },
+    "panel": {
+      "follows": "an island (dtf-island) with its title; PopularComments in the right column",
+      "checks": [
+        {
+          "pages": ["dashboard", "log-session"],
+          "selector": ".panel:not(.panel--aside):not(.panel--joined)",
+          "look": "Island/title",
+          "except": {"height": "content: grows with its text"}
+        },
+        {
+          "pages": ["dashboard"],
+          "selector": ".panel--aside",
+          "look": "PopularComments/default",
+          "width": 1280,
+          "except": {"height": "content: grows with its text", "gap": "content: DTF spaces its items with padding"}
+        },
+        {
+          "pages": ["dashboard"],
+          "selector": ".panel--aside .panel__title",
+          "look": "PopularComments/default#title",
+          "width": 1280,
+          "except": {"gap": "content: a title without a badge"}
+        },
+        {
+          "pages": ["dashboard"],
+          "selector": ".panel:not(.panel--aside) .panel__title",
+          "look": "PostCard/single#title",
+          "except": {"height": "content: the island holds the spacing", "padding": "content: the island holds the spacing"}
+        },
+        {"pages": ["dashboard"], "selector": ".panel__link", "look": "LinkButton/small"}
+      ]
+    },
+    "button": {
+      "follows": "Button: primary, minimal (--secondary), transparent (--ghost); size l, xl for --large, m for --small",
+      "checks": [
+        {
+          "pages": ["dashboard", "log-session"],
+          "selector": ".button--primary.button--large",
+          "look": "Button/primary/xl",
+          "except": {"background": "D1 dark"}
+        },
+        {"pages": ["dashboard"], "selector": ".button--secondary.button--large", "look": "Button/minimal/xl"},
+        {"pages": ["log-session"], "selector": ".button--secondary.button--small", "look": "Button/minimal/m"}
+      ]
+    },
+    "badge": {"derived_from": ["Button minimal s: fill and pill shape", "PostCard time: 13/18 type"]},
+    "stat": {"derived_from": ["Island title and its text", "PostCard time"]},
+    "stat-grid": {"derived_from": ["Island"]},
+    "target-sets": {"derived_from": ["Field: pale fill and shape", "PostCard time: the index"]},
+    "since-list": {
+      "derived_from": ["NewsWidget: 17/26 rows without lines", "PostCard time: the second line"],
+      "checks": [
+        {
+          "pages": ["dashboard"],
+          "selector": ".since-list__name",
+          "look": "NewsWidget/default#title",
+          "except": {"height": "content: a link is measured by its text box"}
+        },
+        {"pages": ["dashboard"], "selector": ".since-list__last", "look": "PostCard/single#time", "except": {"height": "content: a block, not inline text"}}
+      ]
+    },
+    "insight-list": {
+      "derived_from": ["PopularComments: its place and rhythm", "Author in PostCard: 40 px circle, 15/22 medium name, 13/18 details"],
+      "checks": [
+        {"pages": ["dashboard"], "selector": ".insight-list__headline", "look": "PostCard/single#name", "except": {"height": "content: grows with its text"}},
+        {"pages": ["dashboard"], "selector": ".insight-list__detail", "look": "PostCard/single#time", "except": {"height": "content: grows with its text"}}
+      ]
+    },
+    "week-bars": {"derived_from": ["accent for the data", "PostCard time: axis text", "border: the grid"]},
+    "chart": {"derived_from": ["accent for the data", "PostCard time: axis text", "border: the grid"]},
+    "trend-note": {"derived_from": ["PostCard text and time"]},
+    "data-table": {"derived_from": ["PostCard time: heads", "Menu item: 15/22 rows", "border: the hairlines"]},
+    "set-list": {
+      "derived_from": ["NavItem: row, label and the selected fill", "Alert: the icon of a saved set", "Radio: the icons of the current set and of those to come"],
+      "checks": [
+        {"pages": ["log-session"], "selector": ".set-list__item--current", "look": "NavItem/active"},
+        {"pages": ["log-session"], "selector": ".set-list__index", "look": "NavItem/default#label", "except": {"height": "content: a fixed column, not a growing label"}},
+        {"pages": ["log-session"], "selector": ".set-list__item:not(.set-list__item--current)", "look": "NavItem/default"}
+      ]
+    },
+    "stepper": {
+      "derived_from": ["Button minimal xl circle: both buttons", "Island", "D4: the value"],
+      "checks": [{"pages": ["log-session"], "selector": ".stepper__button", "look": "Button/minimal/xl/circle"}]
+    },
+    "segmented": {
+      "derived_from": ["Button minimal xl: the options", "Reactions: the active pill's accent fill and white label", "Menu: the tick of a selected item, so colour is not the only sign"],
+      "checks": [
+        {
+          "pages": ["log-session"],
+          "selector": ".segmented__option:not(.segmented__option--selected)",
+          "look": "Button/minimal/xl",
+          "except": {"padding": "content: six options share a phone's width"}
+        },
+        {
+          "pages": ["log-session"],
+          "selector": ".segmented__option--selected",
+          "look": "Button/primary/xl",
+          "except": {"background": "D1 dark", "padding": "content: six options share a phone's width"}
+        }
+      ]
+    },
+    "rest-timer": {
+      "derived_from": ["Island", "Button minimal xl: both buttons"],
+      "checks": [
+        {"pages": ["log-session"], "selector": ".rest-timer", "look": "Island/title", "except": {"height": "content: one row", "gap": "content: a row, not a column"}},
+        {"pages": ["log-session"], "selector": ".rest-timer__button", "look": "Button/minimal/xl"}]
+    },
+    "action-bar": {"derived_from": ["Navbar, turned to the bottom of the phone", "Island from md", "Button xl"]},
+    "connection-banner": {
+      "follows": "Alert",
+      "checks": [{"pages": ["log-session-offline"], "selector": ".connection-banner", "look": "Alert/warning", "except": {"height": "content: grows with its text"}}]
+    },
+    "visually-hidden": {"derived_from": ["nothing: it is never seen"]},
+    "form-field": {"follows": "Field: the message line; the label above is WTrain's own text"},
+    "text-input": {"follows": "Field and Textarea"},
+    "select-input": {"follows": "Select; the open list is a Menu"},
+    "form-message": {"follows": "Alert"},
+    "login": {"derived_from": ["Island", "Field", "Button xl"]},
+    "skeleton": {"follows": "SkeletonContent and SkeletonBar"},
+    "error-state": {"derived_from": ["Alert error: icon and text", "Button minimal"]},
+    "empty-state": {"derived_from": ["Island text", "Button"]},
+    "dialog": {"follows": "Modal"},
+    "workout-sets": {"derived_from": ["NavItem: rows", "stepper in Edit"]},
+    "session-summary": {"derived_from": ["NewsWidget: rows", "badge"]},
+    "toast": {"follows": "Alert"},
+    "checklist": {"derived_from": ["NavItem: rows", "Alert: the done icon"]},
+    "exercise-picker": {"derived_from": ["Modal", "NavItem: rows"]},
+    "workout-list": {"follows": "PostCards joined in one feed; Navbar for the month"},
+    "checkbox-group": {"follows": "Checkbox"},
+    "token-list": {"derived_from": ["Author in PostCard: two-line rows", "Button minimal"]}
+  }
+}

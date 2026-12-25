@@ -1,21 +1,18 @@
 @layer components {
   .badge {
-    @apply inline-flex items-center gap-1 rounded-sm border px-2 py-0.5 text-xs font-bold whitespace-nowrap;
-  }
-
-  .badge--tentative {
-    @apply border-caution text-caution;
-  }
-
-  .badge--established {
-    @apply border-positive text-positive;
+    @apply inline-flex items-center gap-1 rounded-pill bg-fill px-2 text-xs whitespace-nowrap text-ink;
   }
 
   .badge--pr {
-    @apply border-accent bg-accent-wash text-accent-strong;
+    @apply bg-accent-wash;
+  }
+
+  .badge--established,
+  .badge--tentative {
+    @apply text-muted;
   }
 
   .badge--neutral {
-    @apply border-line text-muted;
+    @apply text-muted;
   }
 }

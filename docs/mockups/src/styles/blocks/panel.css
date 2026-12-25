@@ -1,6 +1,26 @@
 @layer components {
   .panel {
-    @apply flex flex-col gap-4 rounded-lg border border-line bg-surface p-5;
+    @apply flex flex-col gap-3 bg-surface px-4 py-5 sm:rounded-panel sm:px-5;
+
+    corner-shape: superellipse(1.3);
+  }
+
+  /* Right under the page header: one surface, so its top corners are square. */
+  .panel--joined {
+    @apply sm:rounded-t-none;
+  }
+
+  /* In the right column of a wide screen a panel is smaller and quieter. */
+  .panel--aside {
+    @apply lg:p-4;
+  }
+
+  .panel--hero {
+    @apply gap-4;
+  }
+
+  .panel--flush {
+    @apply bg-transparent p-0;
   }
 
   .panel__header {
@@ -8,15 +28,19 @@
   }
 
   .panel__title {
-    @apply text-xl text-ink;
+    @apply text-xl font-medium text-ink;
+  }
+
+  .panel--aside .panel__title {
+    @apply lg:text-sm;
   }
 
   .panel__link {
-    @apply text-sm font-bold text-accent underline-offset-4 hover:underline;
+    @apply relative shrink-0 text-sm text-accent no-underline after:absolute after:-inset-3 hover:opacity-72;
   }
 
   .panel__meta {
-    @apply text-sm text-muted;
+    @apply shrink-0 text-xs text-muted;
   }
 
   .panel__body {
@@ -24,14 +48,6 @@
   }
 
   .panel__footer {
-    @apply flex flex-wrap gap-3;
-  }
-
-  .panel--hero {
-    @apply gap-5;
-  }
-
-  .panel--flush {
-    @apply border-0 bg-transparent p-0;
+    @apply flex flex-wrap gap-2;
   }
 }

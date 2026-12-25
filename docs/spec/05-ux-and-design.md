@@ -322,56 +322,77 @@ Title "Page not found", text "There's nothing at this address.", link "Go to Tod
 
 ## Design tokens
 
-`frontend/src/shared/ui/tokens.css` is the only file that may contain raw colour values (ADR-0020). It starts as a verbatim copy of `docs/mockups/src/styles/tokens.css`. The tables below mirror it; `make spec-check` fails if a value here differs from the file.
+Every value here is a value of the DTF design system. `docs/design/dtf-tokens.json` holds DTF's own tokens and `docs/design/dtf-measurements.json` the computed styles of its rendered components; both are written by `tools/dtfmeasure/measure.mjs`. `docs/design/dtf-map.json`, kept by hand, names the DTF source of every `--wt-*` token and of every block, and lists the accepted deviations with their reasons. `make spec-check` fails when `docs/mockups/src/styles/tokens.css` differs from the tables below or from the DTF value it is mapped to, and `frontend/e2e/fidelity.spec.ts` compares the rendered mockups with the measurements.
+
+The mockups' `tokens.css` is the reference. The app still has the previous design: `frontend/src/shared/ui/tokens.css`, the only file in the app that may contain raw colour values (ADR-0020), becomes a verbatim copy of it in F-057.
 
 ### Colour
 
-Each colour token is defined as a raw variable `--wt-<name>` per theme and exposed to Tailwind as `--color-<name>` in `@theme inline`, which makes utilities such as `bg-surface` and `text-muted` available to `@apply`. Contrast ratios were computed for every text token against `surface` and `bg` in both themes and are at least 4.5:1, except that `accent` text on `sunken` in the light theme is 4.30:1 and is therefore not used; `control` meets 3:1 against `surface` and `bg` in both themes (WCAG 1.4.11, input borders), and `focus` meets it with margin (5.5:1 light, 8.2:1 dark). `line` is decorative only (hairlines between rows that are also separated by spacing) and is never the sole boundary of a control.
+Each colour token is defined as a raw variable `--wt-<name>` per theme and exposed to Tailwind as `--color-<name>` in `@theme inline`, which makes utilities such as `bg-surface` and `text-muted` available to `@apply`. Text is `ink`, `muted`, `accent` or `glass-ink`, or `accent-ink` on `accent-fill`; each has a contrast of at least 4.5:1 on the surfaces it is used on in both themes. `accent` is not used for text on `selected` or on the tab bar's glass (3.8:1 and 4.3:1 in the dark theme), and `positive` and `negative` colour icons only, with the word beside them in `ink`.
 
 | Token | Light | Dark | Use |
 | --- | --- | --- | --- |
-| `--wt-bg` | `#f2f3f5` | `#0d0f11` | Page background |
-| `--wt-surface` | `#fff` | `#16191c` | Panels, nav, action bar |
-| `--wt-sunken` | `#e8eaed` | `#1e2226` | Inactive segments, target cells, gap rows and bands |
-| `--wt-ink` | `#14171a` | `#eceef0` | Body text and numbers |
-| `--wt-muted` | `#555d66` | `#a1a9b2` | Secondary text, labels, axis text |
-| `--wt-line` | `#d5d9de` | `#2e343a` | Hairlines, panel borders, chart grid |
-| `--wt-control` | `#7b848d` | `#6b747d` | Borders of inputs and secondary buttons |
-| `--wt-accent` | `#c2410c` | `#f06a2e` | Primary button fill, data series, links, active nav icon |
-| `--wt-accent-strong` | `#9a3412` | `#ff9a68` | Primary hover, "Now" status, accent text on wash |
-| `--wt-accent-ink` | `#fff` | `#1a0b03` | Text on accent fills |
-| `--wt-accent-wash` | `#fbe9e1` | `#3a1d10` | Current set highlight, "next" badge |
-| `--wt-positive` | `#16794a` | `#3db27b` | Saved check, positive change |
-| `--wt-caution` | `#94580a` | `#e5a93d` | Waiting to sync, tentative badge, offline banner |
-| `--wt-negative` | `#b42318` | `#ff6b61` | Errors, negative change |
-| `--wt-focus` | `#1f5fbf` | `#7fb2ff` | Focus ring |
-| `--wt-overlay` | `rgb(20 23 26 / 48%)` | `rgb(0 0 0 / 64%)` | Dialog backdrop |
-| `--wt-shadow-color` | `rgb(20 23 26 / 16%)` | `rgb(0 0 0 / 50%)` | Overlay shadows only |
+| `--wt-header` | `#d9f0ff` | `#26282b` | Header bar; the focused layout's page header on phones |
+| `--wt-bg` | `#f2f2f2` | `#161617` | Page background, and the gaps between panels |
+| `--wt-surface` | `#fff` | `#232324` | Panels, the open item of the side bar, the action bar |
+| `--wt-sunken` | `#f5f5f5` | `#2c2c2d` | Bands inside a panel |
+| `--wt-selected` | `#f2f2f2` | `#313131` | The current row of a list |
+| `--wt-popover` | `#fff` | `#1f1f1f` | Menus, dialogs and alerts |
+| `--wt-ink` | `#000` | `#c9cccf` | Text and numbers |
+| `--wt-muted` | `#595959` | `#969c9d` | Secondary text, labels, axis text, placeholders, side bar icons |
+| `--wt-line` | `#e5e5e5` | `#353436` | Hairlines, chart grid; never the only boundary of a control |
+| `--wt-fill` | `#f2f2f2` | `#333` | Secondary buttons, segmented options, badges |
+| `--wt-fill-hover` | `#e5e5e5` | `#2c2c2d` | Their hover |
+| `--wt-fill-pressed` | `#dbdbdb` | `#2c2c2d` | Their pressed state |
+| `--wt-round` | `rgb(116 116 128 / 8%)` | `rgb(255 255 255 / 15%)` | Round icon buttons on any surface |
+| `--wt-accent` | `#0b5dd7` | `#418af4` | Links, data series, icons of the open or current item |
+| `--wt-accent-strong` | `#2664bf` | `#598fde` | Hover of accent icons and data points |
+| `--wt-accent-fill` | `#0b5dd7` | `#3367b5` | The primary button, the selected segmented option |
+| `--wt-accent-fill-hover` | `#2664bf` | `#3367b5` | Its hover |
+| `--wt-accent-fill-pressed` | `#2a6dd1` | `#3367b5` | Its pressed state |
+| `--wt-accent-ink` | `#fff` | `#fff` | Labels on `accent-fill`, signs cut out of status icons |
+| `--wt-accent-wash` | `rgb(11 93 215 / 10%)` | `rgb(65 138 244 / 10%)` | The disc behind a new best |
+| `--wt-accent-subtle` | `#b3d1ff` | `#334e64` | Border of a focused field |
+| `--wt-check` | `#f2f2f2` | `#1c1c1c` | An unticked checkbox, the icon of a set not done yet |
+| `--wt-field` | `#f5f5f5` | `#2c2c2d` | Fields, target cells |
+| `--wt-field-hover` | `#fff` | `#1c1c1c` | Fields under the pointer or in focus |
+| `--wt-field-disabled` | `#f5f5f5` | `#333` | Disabled fields |
+| `--wt-field-line` | `rgb(0 0 0 / 3%)` | `rgb(0 0 0 / 3%)` | The faint edge of a field |
+| `--wt-positive` | `#30b03d` | `#33a03e` | The saved icon; never text |
+| `--wt-negative` | `#f0303d` | `#d6333e` | The error icon and an invalid field's border; never text |
+| `--wt-glass` | `rgb(255 255 255 / 50%)` | `rgb(59 59 59 / 26%)` | The tab bar, over a blur |
+| `--wt-glass-ink` | `#000` | `#fff` | Its icons and labels |
+| `--wt-glass-line` | `rgb(218 218 218 / 31%)` | `rgb(255 255 255 / 1%)` | Its edge |
+| `--wt-focus` | `#0b5dd7` | `#418af4` | Keyboard focus ring |
+| `--wt-overlay` | `rgb(0 0 0 / 50%)` | `rgb(0 0 0 / 50%)` | Dialog backdrop |
+| `--wt-shadow-floating` | `0 4px 20px rgb(0 0 0 / 8%), 0 0 1px rgb(0 0 0 / 16%)` | `0 4px 20px rgb(103 103 103 / 32%), 0 0 0 1px #363636` | Menus, dialogs, toasts and banners only |
+| `--wt-shadow-field` | `0 0 0 3px #e6effd` | `0 0 0 3px rgb(255 255 255 / 6%)` | The halo of a focused field |
 
 ### Type, space, shape
 
 | Token | Value | Use |
 | --- | --- | --- |
-| `--font-display` | Barlow Condensed (600), fallback Arial Narrow | Page, panel and brand titles only |
-| `--font-body` | Atkinson Hyperlegible Next (400, 700), fallback Segoe UI, system-ui | Everything else, including numbers |
-| `--text-xs` | 0.8125rem / 1.25rem | Axis labels, captions |
-| `--text-sm` | 0.875rem / 1.25rem | Labels, meta lines, table cells |
-| `--text-base` | 1rem / 1.5rem | Body |
-| `--text-lg` | 1.125rem / 1.625rem | Emphasised body, list names |
-| `--text-xl` | 1.375rem / 1.75rem | Panel titles |
-| `--text-2xl` | 1.75rem / 2rem | Stat values, days in since-list |
-| `--text-3xl` | 2.5rem / 2.75rem | Page titles, stepper value |
-| `--text-hero` | 3.5rem / 3.75rem | The one hero number per screen |
-| `--font-weight-regular` / `semibold` / `bold` | 400 / 600 / 700 | |
-| `--tracking-label` | 0.02em | Uppercase-free small labels |
-| `--radius-sm` / `md` / `lg` | 4px / 6px / 10px | Badges and bars / controls / panels |
-| `--spacing` | 0.25rem | The spacing unit; `p-4` is 1rem |
-| `--breakpoint-md` | 48rem | Wide chart variant, two-up stat grid becomes four-up |
-| `--breakpoint-lg` | 64rem | Side navigation, two-column layout |
+| `--font-body` | Roboto (400, 500, 700), fallback system-ui | Everything: text, numbers and the wordmark. Numbers that line up use tabular figures |
+| `--text-xs` | 0.8125rem / 1.125rem | Captions, meta lines, axis labels, tab bar labels |
+| `--text-sm` | 0.9375rem / 1.375rem | Labels, links in panel headers, side column text |
+| `--text-md` | 1rem / 1.5rem | Labels of `l` buttons |
+| `--text-base` | 1.0625rem / 1.625rem | Body, list names, labels of `xl` buttons |
+| `--text-lg` | 1.125rem / 1.5rem | Titles inside a panel |
+| `--text-xl` | 1.25rem / 1.625rem | Page and panel titles, at weight 500 |
+| `--text-2xl` | 1.75rem / 2.5rem | Stat values, the rest timer |
+| `--text-hero` | 3rem / 3.25rem | The one number that matters most, once per screen (deviation D4) |
+| `--font-weight-regular` / `medium` / `bold` | 400 / 500 / 700 | Text / titles, buttons and values / the wordmark |
+| `--radius-check` / `item` / `field` / `alert` | 5px / 18px / 21px / 22px | Checkboxes / menu rows, the stepper's value / fields, target cells / banners and toasts |
+| `--radius-panel` | 24px, times 1.194 where the browser draws `corner-shape: superellipse(1.3)` | Panels and dialogs, from `sm` up; on phones panels are square and reach both edges |
+| `--radius-pill` | 999px | Buttons, segmented options, rows, badges, the tab bar |
+| `--spacing` | 0.25rem | The spacing unit; `p-4` is 1rem. Panels are 8 px apart |
+| `--breakpoint-sm` | 40rem (640 px) | Panels get their radius and 20 px side padding |
+| `--breakpoint-md` | 57.8125rem (925 px) | Side navigation replaces the tab bar |
+| `--breakpoint-lg` | 77.5rem (1240 px) | The right column appears beside the 640 px reading column |
+| `--blur-glass` / `--blur-overlay` | 17px / 15px | Behind the tab bar / behind a dialog |
 | `--ease-out` | cubic-bezier(0.2, 0, 0, 1) | All transitions (150 ms), disabled under `prefers-reduced-motion` |
-| `--shadow-raised` / `--shadow-overlay` | see tokens.css | Menus / dialogs only |
 
-Every namespace is reset with `initial` before the tokens are declared, so a utility that is not a token (`bg-red-500`, `shadow-xl`, `font-mono`, `rounded-full` excepted as noted) fails the build with "Cannot apply unknown utility class".
+Every namespace is reset with `initial` before the tokens are declared, so a utility that is not a token (`bg-red-500`, `shadow-xl`, `font-mono`, `rounded-full`) fails the build with "Cannot apply unknown utility class".
 
 ## Components and BEM blocks
 
@@ -381,24 +402,24 @@ The first table lists the blocks proven in the mockups. The feature that builds 
 
 | Block | Elements and modifiers | Component | Slice | Feature | Used on |
 | --- | --- | --- | --- | --- | --- |
-| `app-shell` | `__skip`, `__main`, `__main--focused`, `__columns`, `__column--wide`, `__column--narrow` | `AppShell.vue` | `widgets/app-shell` | F-011 | Every signed-in route |
-| `nav-bar` | `__brand`, `__item`, `__item--active`, `__icon` | `NavBar.vue` | `widgets/app-shell` | F-011 | Bottom bar under `lg`, side bar from `lg` |
+| `app-shell` | `__skip`, `__header`, `__header--focused`, `__brand`, `__body`, `__main`, `__main--focused`, `__columns`, `__column--wide`, `__column--narrow` | `AppShell.vue` | `widgets/app-shell` | F-011 | Every signed-in route |
+| `nav-bar` | `__bar`, `__item`, `__item--active`, `__icon`, `__icon--filled` (the open item's icon in the tab bar) | `NavBar.vue` | `widgets/app-shell` | F-011 | Tab bar under `md`, side bar from `md` |
 | `page-header` | `__eyebrow`, `__title`, `__meta`, `__actions`, `--compact` | `PageHeader.vue` | `shared/ui` | F-005 | Every screen |
-| `panel` | `__header`, `__title`, `__meta`, `__link`, `__body`, `__footer`, `--hero`, `--flush` | `AppPanel.vue` | `shared/ui` | F-005 | Every grouped section |
-| `button` | `--primary`, `--secondary`, `--ghost`, `--large`, `--block`, `--busy` | `AppButton.vue` | `shared/ui` | F-005 | Everywhere |
+| `panel` | `__header`, `__title`, `__meta`, `__link`, `__body`, `__footer`, `--hero`, `--flush`, `--joined` (right under the page header), `--aside` (in the right column) | `AppPanel.vue` | `shared/ui` | F-005 | Every grouped section |
+| `button` | `--primary`, `--secondary`, `--ghost`, `--small` (34 px high with a 48 px hit area), `--large`, `--block`, `--busy` | `AppButton.vue` | `shared/ui` | F-005 | Everywhere |
 | `badge` | `--neutral`, `--pr`, `--tentative`, `--established` | `AppBadge.vue` | `shared/ui` | F-005 | "next", "New best", trend reliability |
 | `stat` | `__label`, `__value`, `__unit`, `__delta`, `__delta--positive`, `__delta--negative`, `--hero` | `StatValue.vue` | `shared/ui` | F-005 | Hero target, exercise stats |
 | `stat-grid` | none | `StatGrid.vue` | `shared/ui` | F-005 | Exercise progress header |
 | `target-sets` | `__set`, `__index`, `__reps` | `TargetSets.vue` | `entities/analytics` | F-042 | Hero, Next time |
 | `since-list` | `__item`, `__name`, `__last`, `__days`, `__days-unit` | `SinceList.vue` | `pages/today` | F-042 | Today |
 | `insight-list` | `__item`, `__item--pr`, `__item--trend-down`, `__icon`, `__text`, `__headline` (the card's link), `__detail` | `InsightList.vue` | `entities/analytics` | F-042 | Today, Breaks |
-| `week-bars` | `__svg`, `__grid`, `__axis`, `__bar`, `__bar--incomplete`, `__value`, `__note` | `WeekBars.vue` | `pages/today` | F-042 | Today |
+| `week-bars` | `__svg`, `__svg--narrow`, `__svg--wide`, `__grid`, `__axis`, `__bar`, `__bar--incomplete`, `__value`, `__note` | `WeekBars.vue` | `pages/today` | F-042 | Today |
 | `chart` | `__legend`, `__key`, `__swatch`, `__swatch--pr`, `__swatch--gap`, `__plot`, `__plot--narrow`, `__plot--wide`, `__svg`, `__grid`, `__axis`, `__gap`, `__line`, `__dot`, `__dot--pr`, `__label`, `__tooltip`, `__tooltip--start`, `__tooltip--end`, `__note` | `ProgressChart.vue` | `pages/exercise-progress` | F-043 | Exercise progress |
 | `trend-note` | `__text`, `__meta` | `TrendNote.vue` | `pages/exercise-progress` | F-043 | Exercise progress |
 | `data-table` | `__head`, `__head--numeric`, `__row`, `__row--gap`, `__cell`, `__cell--numeric`, `__cell--date` | `DataTable.vue` | `shared/ui` | F-005 | Sessions, chart table views |
-| `set-list` | `__item`, `__item--current`, `__item--pending`, `__item--upcoming`, `__item--failed` (F-031, status in `negative`), `__row` (a button for a logged set), `__index`, `__value`, `__unit`, `__detail`, `__status`, `__icon`, `__action` (F-031, the Retry `AppButton`) | `SetList.vue` | `pages/log` | F-017 | Log session |
-| `stepper` | `__label`, `__target`, `__control`, `__button`, `__value`, `__unit`, `--compact` | `NumberStepper.vue` | `shared/ui` | F-005 | Log session, workout edit, exercise form |
-| `segmented` | `__legend`, `__options`, `__option`, `__option--selected` | `SegmentedControl.vue` | `shared/ui` | F-005 | RIR, side, the Log screen's exercise, units, theme, exercise form |
+| `set-list` | `__item`, `__item--current`, `__item--pending`, `__item--upcoming`, `__item--failed` (F-031, status in `negative`), `__row` (a button for a logged set), `__index`, `__value`, `__unit`, `__detail`, `__status`, `__icon`, `__icon--saved`, `__action` (F-031, the Retry `AppButton`) | `SetList.vue` | `pages/log` | F-017 | Log session |
+| `stepper` | `__label`, `__target`, `__control`, `__button`, `__icon`, `__value`, `__unit`, `--compact` | `NumberStepper.vue` | `shared/ui` | F-005 | Log session, workout edit, exercise form |
+| `segmented` | `__legend`, `__options`, `__option`, `__option--selected`, `__tick` | `SegmentedControl.vue` | `shared/ui` | F-005 | RIR, side, the Log screen's exercise, units, theme, exercise form |
 | `rest-timer` | `__label`, `__time`, `__actions`, `__button`, `--done` | `RestTimer.vue` | `pages/log` | F-018 | Log session |
 | `action-bar` | `__secondary` | `ActionBar.vue` | `shared/ui` | F-005 | Log session |
 | `connection-banner` | `__icon`, `__link`, `--offline`, `--syncing`, `--signed-out`, `--failed` | `ConnectionBanner.vue` | `widgets/app-shell` | F-031 | Every signed-in route |

@@ -1,24 +1,24 @@
-/* Self-hosted fonts (OFL). In the app, F-005 serves the same files from frontend/src/assets/fonts/. */
+/* Roboto from @fontsource/roboto 5.3.1 (OFL), latin subset; the app serves the same files. */
 @font-face {
-  font-family: "Atkinson Hyperlegible Next";
+  font-family: Roboto;
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url("../fonts/atkinson-hyperlegible-next-latin-400-normal.woff2") format("woff2");
+  src: url("../fonts/roboto-latin-400-normal.woff2") format("woff2");
 }
 
 @font-face {
-  font-family: "Atkinson Hyperlegible Next";
+  font-family: Roboto;
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../fonts/roboto-latin-500-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: Roboto;
   font-style: normal;
   font-weight: 700;
   font-display: swap;
-  src: url("../fonts/atkinson-hyperlegible-next-latin-700-normal.woff2") format("woff2");
-}
-
-@font-face {
-  font-family: "Barlow Condensed";
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-  src: url("../fonts/barlow-condensed-latin-600-normal.woff2") format("woff2");
+  src: url("../fonts/roboto-latin-700-normal.woff2") format("woff2");
 }
