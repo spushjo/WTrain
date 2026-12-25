@@ -13,6 +13,7 @@ import {
 } from "@/entities/workout";
 import { ExercisePicker } from "@/features/pick-exercise";
 import {
+  type ActiveWorkout,
   type Exercise,
   messageKeyOf,
   queryKeys,
@@ -403,6 +404,10 @@ async function finish(): Promise<void> {
     if (outbox.status.connection === "offline") void ended.catch(() => {});
     else await ended;
     timer.close();
+    // Today must not offer it again, even if its refetch gets no answer.
+    queryClient.setQueryData<ActiveWorkout>(queryKeys.activeWorkout, {
+      workout: null,
+    });
     void queryClient.invalidateQueries({ queryKey: queryKeys.workouts });
     // Finished, the workout is history that the next plan of its exercise starts from.
     void queryClient.invalidateQueries({ queryKey: queryKeys.prefills });
@@ -470,9 +475,9 @@ function keep(set: SetEntry): void {
     <AppPanel v-if="queries.some((q) => q.isPending.value)" joined>
       <AppSkeleton />
     </AppPanel>
-    <AppPanel v-else-if="queries.some((q) => q.isError.value)" joined>
+    <AppPanel v-else-if="queries.some((q) => q.isLoadingError.value)" joined>
       <ErrorState
-        :error="queries.find((q) => q.isError.value)?.error.value"
+        :error="queries.find((q) => q.isLoadingError.value)?.error.value"
         :busy="queries.some((q) => q.isFetching.value)"
         @retry="queries.forEach((q) => q.refetch())"
       />

@@ -66,7 +66,7 @@ const rows = computed<RowListItem[]>(() =>
       />
       <AppSkeleton v-if="exercises.isPending.value" />
       <ErrorState
-        v-else-if="exercises.isError.value"
+        v-else-if="exercises.isLoadingError.value"
         :error="exercises.error.value"
         :busy="exercises.isFetching.value"
         @retry="exercises.refetch()"

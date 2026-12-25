@@ -181,14 +181,17 @@ def zone_select(name: str, typed: str, zones: tuple[str, ...] = (), described: s
             f'{f"""aria-describedby="{described}" """ if described else ""}value="{typed}">{icon("chevron-down", 22, "select-input__icon")}{content}</div>')
 
 
-def segmented(name: str, legend: str, options: list[str], selected: int = 0, look: str = "") -> str:
+def segmented(name: str, legend: str, options: list[str], selected: int = 0, look: str = "", locked: str = "") -> str:
+    """`locked` says why the choice can't change."""
     tick = icon("tick", 16, "segmented__tick")
     items = "".join(
         f'<button class="segmented__option{" segmented__option--selected" if i == selected else ""}" type="button" role="radio" '
-        f'aria-checked="{"true" if i == selected else "false"}">{tick if i == selected else ""}<span class="segmented__label">{label}</span></button>'
+        f'aria-checked="{"true" if i == selected else "false"}"{" disabled" if locked else ""}>{tick if i == selected else ""}<span class="segmented__label">{label}</span></button>'
         for i, label in enumerate(options))
-    return (f'<div class="segmented{look}" role="radiogroup" aria-labelledby="{name}"><span class="segmented__legend" id="{name}">{legend}</span>'
-            f'<div class="segmented__options">{items}</div></div>')
+    hint = f'<p class="segmented__hint" id="{name}-hint">{locked}</p>' if locked else ""
+    described = f' aria-describedby="{name}-hint"' if locked else ""
+    return (f'<div class="segmented{look}" role="radiogroup" aria-labelledby="{name}"{described}><span class="segmented__legend" id="{name}">{legend}</span>'
+            f'<div class="segmented__options">{items}</div>{hint}</div>')
 
 
 def stepper(name: str, label: str, shown: str, unit: str, now: int, spoken: str, less: str, more: str, target: str = "",
@@ -626,19 +629,23 @@ def exercises() -> str:
     return page(T("title"), columns(top + panel("", body, "joined")), active="exercises")
 
 
-def exercise_form() -> str:
-    """A new exercise whose name the server refused."""
+def exercise_form(edit: bool = False) -> str:
+    """A new exercise whose name the server refused, or Pull-up, whose logged sets fix what it counts."""
     T = lambda key, n=None, **params: t(f"exercise_form.{key}", n, **params)
     taken = EX["pull-up"]["name"]
-    form = (field("name", T("name"), text_input("name", taken, attrs='aria-invalid="true" aria-describedby="name-error"', look="invalid"),
-                  error=T("name_taken", name=taken))
-            + segmented("laterality", T("laterality"), [T("bilateral"), T("unilateral")])
-            + segmented("measure", T("measure"), [T("reps"), T("time")])
+    title, locked = T("edit_title" if edit else "new_title"), T("locked") if edit else ""
+    name = (text_input("name", taken) if edit else
+            text_input("name", taken, attrs='aria-invalid="true" aria-describedby="name-error"', look="invalid"))
+    archive = f'<div class="form__apart">{button(T("archive"), "secondary large")}</div>' if edit else ""
+    actions = button(T("save" if edit else "create"), "primary large") + button(T("cancel"), "secondary large") + archive
+    form = (field("name", T("name"), name, error="" if edit else T("name_taken", name=taken))
+            + segmented("laterality", T("laterality"), [T("bilateral"), T("unilateral")], locked=locked)
+            + segmented("measure", T("measure"), [T("reps"), T("time")], locked=locked)
             + segmented("load", T("load_mode"), [T("bodyweight"), T("external")])
             + stepper("sets", T("default_sets"), "5", T("sets_unit"), 5, f'5 {T("sets_unit")}', T("fewer_sets"), T("more_sets"), high=20)
             + stepper("rest", T("rest"), "2:00", T("rest_unit"), 120, T("rest_value", time="2:00"), T("less_rest"), T("more_rest"), high=900)
-            + f'<div class="form__actions">{button(T("create"), "primary large")}{button(T("cancel"), "secondary large")}</div>')
-    return page(T("new_title"), columns(header(T("new_title")) + panel("", f'<form class="form">{form}</form>', "joined")), active="exercises")
+            + f'<div class="form__actions">{actions}</div>')
+    return page(title, columns(header(title) + panel("", f'<form class="form">{form}</form>', "joined")), active="exercises")
 
 
 # ---------- settings ----------
@@ -672,8 +679,7 @@ def security() -> str:
     """Browsers and tokens are samples; a token is shown whole only once, right after it was made."""
     T = lambda key, **params: t(f"security.{key}", **params)
     seen = lambda key, days, time: T(key, date=short_date(AS_OF - dt.timedelta(days)), time=time)
-    phone = "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.1 Mobile/15E148 Safari/604.1"
-    laptop = "Mozilla/5.0 (X11; Linux x86_64; rv:145.0) Gecko/20100101 Firefox/145.0"
+    phone, laptop = T("browser", browser="Safari", system="iPhone"), T("browser", browser="Firefox", system="Linux")
     out, revoke = button(T("log_out"), "secondary small"), button(T("revoke"), "secondary small")
     here = f'<span class="badge">{T("this_device")}</span> '
     sessions = row(phone, [here + seen("last_seen", 0, "11:52 AM")], out) + row(laptop, [seen("last_seen", 3, "9:12 AM")], out)
@@ -741,6 +747,7 @@ PAGES = {
     "history-empty": lambda: history(empty=True),
     "exercises": exercises,
     "exercise-form": exercise_form,
+    "exercise-form-edit": lambda: exercise_form(edit=True),
     "exercise-progress": progress,
     "exercise-progress-empty": progress_empty,
     "settings": settings,
