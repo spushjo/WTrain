@@ -24,6 +24,14 @@
     @apply bg-accent-fill text-accent-ink hover:bg-accent-fill-hover active:bg-accent-fill-pressed;
   }
 
+  .segmented__option[disabled] {
+    @apply pointer-events-none opacity-50;
+  }
+
+  .segmented__hint {
+    @apply mt-1 text-xs text-muted;
+  }
+
   /* Six options on one row of a phone. */
   .segmented--tight .segmented__options {
     @apply max-sm:justify-between max-sm:gap-x-0.5;

@@ -260,11 +260,11 @@
     "retry_set": "Retry set {n}"
   },
   "sync": {
-    "offline": "Offline — {n} set waiting to sync. Keep logging; nothing is lost. | Offline — {n} sets waiting to sync. Keep logging; nothing is lost.",
+    "offline": "Offline — this may not be up to date. You can keep logging; nothing is lost. | Offline — {n} set waiting to sync. Keep logging; nothing is lost. | Offline — {n} sets waiting to sync. Keep logging; nothing is lost.",
     "syncing": "Syncing {n} set… | Syncing {n} sets…",
     "failed": "{n} set couldn't be saved. | {n} sets couldn't be saved.",
     "review": "Review",
-    "reauth": "Signed out — log in again to sync {n} set. Nothing is lost. | Signed out — log in again to sync {n} sets. Nothing is lost."
+    "reauth": "Signed out — log in again. Nothing is lost. | Signed out — log in again to sync {n} set. Nothing is lost. | Signed out — log in again to sync {n} sets. Nothing is lost."
   },
   "workout": {
     "eyebrow": "Workout",
@@ -425,7 +425,8 @@
     "cancel": "Cancel",
     "archive": "Archive",
     "unarchive": "Unarchive",
-    "name_taken": "You already have an exercise called {name}."
+    "name_taken": "You already have an exercise called {name}.",
+    "locked": "Can't change once you have logged sets."
   },
   "not_found": {
     "title": "Page not found",

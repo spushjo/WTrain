@@ -1237,6 +1237,9 @@
     flex-wrap: wrap;
     gap: calc(var(--spacing) * 2);
   }
+  .form__apart {
+    margin-left: auto;
+  }
   .form-field {
     display: flex;
     min-width: 0px;
@@ -1929,6 +1932,16 @@
     &:active {
       background-color: var(--wt-accent-fill-pressed);
     }
+  }
+  .segmented__option[disabled] {
+    pointer-events: none;
+    opacity: 50%;
+  }
+  .segmented__hint {
+    margin-top: var(--spacing);
+    font-size: var(--text-xs);
+    line-height: var(--tw-leading, var(--text-xs--line-height));
+    color: var(--wt-muted);
   }
   @media (width < 40rem) {
     .segmented--tight .segmented__options {

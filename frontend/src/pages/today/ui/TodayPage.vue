@@ -42,10 +42,12 @@ const loading = computed(
     (!workout.value &&
       (exercises.isPending.value || dashboard.isPending.value)),
 );
+// A failed refresh keeps what is on screen; only a read that never loaded is an error.
 const failed = computed(
   () =>
-    active.error.value ??
-    (workout.value ? null : (dashboard.error.value ?? exercises.error.value)),
+    (workout.value ? [active] : [active, dashboard, exercises]).find(
+      (q) => q.isLoadingError.value,
+    )?.error.value,
 );
 const firstRun = computed(
   () => !workout.value && data.value?.first_run.has_workouts === false,

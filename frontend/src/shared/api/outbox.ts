@@ -43,6 +43,8 @@ export interface Outbox {
   ): Promise<unknown>;
   retry(seq: number): void;
   wake(): void;
+  // A read got no answer, or a 401: says so, and asks the server until it knows who is signed in.
+  lost(connection: "offline" | "signed_out"): void;
   subscribe(listener: (status: OutboxStatus) => void): () => void;
   getStatus(): OutboxStatus;
 }
@@ -85,6 +87,9 @@ export function createOutbox(options: OutboxOptions): Outbox {
   let timer: ReturnType<typeof setTimeout> | undefined;
   let running = false;
   let loaded = false;
+  let unsure = false;
+  let again = false;
+  let lostAt = 0;
   // The entry whose refusal already brought a fresh token: a second refusal means signed out.
   let reauthenticated: number | null = null;
 
@@ -132,12 +137,16 @@ export function createOutbox(options: OutboxOptions): Outbox {
 
   // A new write joins the queue without cutting short a wait the backoff started.
   function kick(): void {
-    if (timer === undefined) void pump();
+    if (timer === undefined && !running) void pump();
   }
 
   // Nothing is sent before the stored writes are read, as they are older.
   async function pump(): Promise<void> {
-    if (running || !loaded) return;
+    if (!loaded) return;
+    if (running) {
+      again = true;
+      return;
+    }
     running = true;
     clearTimeout(timer);
     timer = undefined;
@@ -147,9 +156,16 @@ export function createOutbox(options: OutboxOptions): Outbox {
         if (status.connection === "offline") update({ connection: "syncing" });
         if (!(await attemptSend(entry))) return;
       }
-      update({ connection: options.isOnline() ? "online" : "offline" });
+      if (!options.isOnline()) return update({ connection: "offline" });
+      if (unsure && !(await signedIn())) return;
+      unsure = false;
+      update({ connection: "online" });
     } finally {
       running = false;
+      if (again) {
+        again = false;
+        void pump();
+      }
     }
   }
 
@@ -193,25 +209,28 @@ export function createOutbox(options: OutboxOptions): Outbox {
     return true;
   }
 
-  async function reauthenticate(entry: OutboxEntry): Promise<boolean> {
-    let fresh = false;
-    if (reauthenticated !== entry.seq) {
-      try {
-        fresh = await options.reauthenticate();
-      } catch {
-        update({ connection: "offline" });
-        later();
-        return false;
-      }
+  // False when there is no session, or no answer; asked again after the backoff.
+  async function signedIn(): Promise<boolean> {
+    try {
+      if (await options.reauthenticate()) return true;
+      update({ connection: "signed_out" });
+    } catch {
+      update({ connection: "offline" });
     }
-    if (fresh) {
-      reauthenticated = entry.seq;
-      return true;
-    }
-    reauthenticated = null;
-    update({ connection: "signed_out" });
     later();
     return false;
+  }
+
+  async function reauthenticate(entry: OutboxEntry): Promise<boolean> {
+    if (reauthenticated === entry.seq) {
+      reauthenticated = null;
+      update({ connection: "signed_out" });
+      later();
+      return false;
+    }
+    if (!(await signedIn())) return false;
+    reauthenticated = entry.seq;
+    return true;
   }
 
   // Sent: gone from IndexedDB with any failed write to the same path, which this one supersedes.
@@ -225,6 +244,7 @@ export function createOutbox(options: OutboxOptions): Outbox {
     const tx = (await db).transaction("entries", "readwrite");
     await Promise.all([...gone.map((key) => tx.store.delete(key)), tx.done]);
     attempt = 0;
+    unsure = false;
     update({
       pending: status.pending.filter((e) => e.seq !== entry.seq),
       failed: status.failed.filter((f) => !superseded.includes(f)),
@@ -250,8 +270,11 @@ export function createOutbox(options: OutboxOptions): Outbox {
     const entry = { ...write, seq: ++lastSeq };
     if (waiter) waiters.set(entry.seq, waiter);
     keys.set(entry.seq, store({ ...write, failed: false }));
+    // With nothing queued before it, only a failed read can be waiting, and a write does not.
+    const first = status.pending.length === 0;
     update({ pending: [...status.pending, entry] });
-    kick();
+    if (first) void pump();
+    else kick();
   }
 
   return {
@@ -276,6 +299,16 @@ export function createOutbox(options: OutboxOptions): Outbox {
     },
     wake() {
       void pump();
+    },
+    lost(connection) {
+      unsure = true;
+      if (status.connection === "online")
+        update({ connection: options.isOnline() ? connection : "offline" });
+      if (running || timer !== undefined) return;
+      // A read that fails again and again, though the server answers, is tried ever less often.
+      if (Date.now() - lostAt > 60_000) attempt = 0;
+      lostAt = Date.now();
+      later();
     },
     subscribe(listener) {
       listeners.add(listener);
