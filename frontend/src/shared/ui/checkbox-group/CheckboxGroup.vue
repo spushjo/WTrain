@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { useId } from "vue";
+import AppIcon from "../icon/AppIcon.vue";
 
 export interface CheckboxOption {
   value: string;
@@ -39,7 +40,9 @@ const errorId = useId();
       </label>
     </div>
     <p v-if="error" :id="errorId" class="checkbox-group__error">
-      {{ error }}
+      <AppIcon class="checkbox-group__icon" name="circle-cross" :size="16" />{{
+        error
+      }}
     </p>
   </fieldset>
 </template>
@@ -68,7 +71,11 @@ const errorId = useId();
 }
 
 .checkbox-group__error {
-  @apply text-sm font-bold text-ink;
+  @apply flex gap-1 text-sm font-bold text-ink;
+}
+
+.checkbox-group__icon {
+  @apply mt-0.75 text-negative;
 }
 
 .checkbox-group:disabled .checkbox-group__option {

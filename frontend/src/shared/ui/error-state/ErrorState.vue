@@ -3,6 +3,7 @@ import { computed } from "vue";
 import { useI18n } from "vue-i18n";
 import { isNetworkError, messageKeyOf } from "@/shared/api";
 import AppButton from "../button/AppButton.vue";
+import AppIcon from "../icon/AppIcon.vue";
 
 // A read that failed: the envelope's message, or offline with nothing cached (05, "Screens").
 const props = defineProps<{ error: unknown; busy?: boolean }>();
@@ -17,7 +18,9 @@ const message = computed(() =>
 
 <template>
   <div class="error-state">
-    <p class="error-state__message">{{ message }}</p>
+    <p class="error-state__message">
+      <AppIcon class="error-state__icon" name="circle-cross" />{{ message }}
+    </p>
     <AppButton :busy="busy" @click="$emit('retry')">
       {{ t("common.retry") }}
     </AppButton>
@@ -32,6 +35,10 @@ const message = computed(() =>
 }
 
 .error-state__message {
-  @apply font-bold text-ink;
+  @apply flex gap-2.5 text-ink;
+}
+
+.error-state__icon {
+  @apply mt-px text-negative;
 }
 </style>

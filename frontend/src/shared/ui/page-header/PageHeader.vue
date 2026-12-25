@@ -24,7 +24,9 @@ defineProps<{
 @reference "@/shared/ui/tailwind.css";
 
 .page-header {
-  @apply flex items-start justify-between gap-4;
+  @apply -mx-4 flex items-center justify-between gap-4 bg-surface px-4 py-3 sm:mx-0 sm:rounded-panel sm:px-5;
+
+  corner-shape: superellipse(1.3);
 }
 
 .page-header__eyebrow {

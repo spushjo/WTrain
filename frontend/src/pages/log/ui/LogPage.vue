@@ -450,12 +450,13 @@ function keep(set: SetEntry): void {
 <template>
   <div class="log-page">
     <PageHeader
+      class="log-page__header"
       :eyebrow="eyebrow"
       :title="entry?.exercise_name ?? t('log.title')"
     >
       <template #actions>
         <AppButton
-          variant="ghost"
+          variant="secondary"
           :busy="busy"
           :disabled="!workout.data.value"
           @click="finish"
@@ -591,8 +592,12 @@ function keep(set: SetEntry): void {
 @reference "@/shared/ui/tailwind.css";
 
 .log-page {
-  @apply -mx-4 flex flex-col gap-6 bg-surface px-4 py-5 sm:mx-0 sm:rounded-panel sm:px-5;
+  @apply -mx-4 flex flex-col gap-6 bg-surface px-4 pb-5 sm:mx-0 sm:rounded-panel sm:px-5;
 
   corner-shape: superellipse(1.3);
+}
+
+.log-page__header {
+  @apply sm:-mx-5;
 }
 </style>

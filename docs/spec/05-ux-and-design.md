@@ -487,7 +487,7 @@ The table lists every block; each is on at least one mockup. A component's style
 | `form-field` | `__label`, `__hint`, `__error` (with `__icon`); the control sits in the default slot | `FormField.vue` | `shared/ui` | F-008 | Every labelled control |
 | `text-input` | `__input`, `__action` (a text button inside the field: "Show", "Copy"), `--invalid`, `--empty` (an empty date, muted like a placeholder), `--multiline` (a textarea, F-019). Text, password, search, `date` (F-046) and `datetime-local` | `TextInput.vue` | `shared/ui` | F-008 | Every form, History |
 | `select-input` | `__input`, `__icon`; the time-zone search (Reka UI `Combobox`) adds `__content`, `__option`, `__option--selected`, `__tick`, `__empty` | `SelectInput.vue`, `TimeZoneSelect.vue` | `shared/ui`; `TimeZoneSelect` in `features/edit-profile` | F-009 `TimeZoneSelect`, F-011 `SelectInput` (language) | Setup, Settings, History |
-| `checkbox-group` | Native checkboxes in a `fieldset`: `__legend`, `__options`, `__option`, `__input`, `__tick`, `__error` (described on the group), `--invalid` | `CheckboxGroup.vue` | `shared/ui` | F-010 | Security, Exercises |
+| `checkbox-group` | Native checkboxes in a `fieldset`: `__legend`, `__options`, `__option`, `__input`, `__tick`, `__error` (with `__icon`, described on the group) | `CheckboxGroup.vue` | `shared/ui` | F-010 | Security, Exercises |
 | `form-message` | `__icon`, `__text`, `--error`, `--success` | `FormMessage.vue` | `shared/ui` | F-008 | Login, Setup, Settings, Security |
 | `login` | `__panel` (at most 24 rem), `__title` | `LoginPage.vue` | `pages/login` | F-008 | Login |
 | `skeleton` | `__bar` | `AppSkeleton.vue` | `shared/ui` | F-011 | A panel that loads |

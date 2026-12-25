@@ -1,7 +1,12 @@
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
 import { formatDuration, formatMass } from "@/shared/lib";
-import { AppButton, AppIcon, VisuallyHidden } from "@/shared/ui";
+import {
+  AppButton,
+  AppIcon,
+  type IconName,
+  VisuallyHidden,
+} from "@/shared/ui";
 import type { SetRow } from "../model/prefill";
 
 const props = defineProps<{
@@ -29,6 +34,14 @@ function load(grams: number | null): string | null {
     ? t("log.load_metric", { value })
     : t("log.added_load_metric", { value });
 }
+
+const icons: Record<SetRow["status"], IconName> = {
+  saved: "circle-tick",
+  pending: "clock",
+  failed: "circle-cross",
+  current: "radio-on",
+  upcoming: "radio-off",
+};
 
 // A logged row opens the set for correction, whatever became of its write.
 function logged(row: SetRow): boolean {
@@ -60,6 +73,11 @@ function side(row: SetRow): string | null {
         :type="logged(row) ? 'button' : undefined"
         @click="emit('select', row.position)"
       >
+        <AppIcon
+          class="set-list__icon"
+          :class="{ 'set-list__icon--saved': row.status === 'saved' }"
+          :name="icons[row.status]"
+        />
         <span class="set-list__index">{{
           t("log.set_index", { n: row.position + 1 })
         }}</span>
@@ -79,7 +97,6 @@ function side(row: SetRow): string | null {
         }}</span>
         <span v-if="side(row)" class="set-list__detail">{{ side(row) }}</span>
         <span v-if="row.status === 'saved'" class="set-list__status">
-          <AppIcon class="set-list__icon" name="circle-tick" />
           <VisuallyHidden>{{ t("log.status_saved") }}</VisuallyHidden>
         </span>
         <span v-else-if="row.status === 'pending'" class="set-list__status">{{
@@ -116,7 +133,7 @@ function side(row: SetRow): string | null {
 }
 
 .set-list__row {
-  @apply flex min-h-14 w-full items-center gap-4 border-0 bg-transparent py-2 text-left font-body;
+  @apply flex min-h-14 w-full items-center gap-3 border-0 bg-transparent py-2 text-left font-body;
 }
 
 .set-list__row:enabled {
@@ -124,7 +141,7 @@ function side(row: SetRow): string | null {
 }
 
 .set-list__index {
-  @apply w-14 text-sm text-muted;
+  @apply w-14 text-sm text-ink;
 }
 
 .set-list__value {
@@ -144,7 +161,23 @@ function side(row: SetRow): string | null {
 }
 
 .set-list__icon {
+  @apply text-muted;
+}
+
+.set-list__icon--saved {
   @apply text-positive;
+}
+
+.set-list__item--current .set-list__icon {
+  @apply text-accent;
+}
+
+.set-list__item--upcoming .set-list__icon {
+  @apply text-check;
+}
+
+.set-list__item--failed .set-list__icon {
+  @apply text-negative;
 }
 
 .set-list__item--failed {

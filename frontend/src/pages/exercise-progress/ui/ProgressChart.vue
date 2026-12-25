@@ -333,7 +333,7 @@ const hide = () => (active.value = null);
 }
 
 .chart__gap {
-  @apply fill-sunken;
+  @apply fill-line;
 }
 
 .chart__label {
@@ -357,7 +357,7 @@ const hide = () => (active.value = null);
 }
 
 .chart__swatch--gap {
-  @apply rounded-none border-0 bg-sunken;
+  @apply rounded-none border-0 bg-line;
 }
 
 .chart__tooltip {

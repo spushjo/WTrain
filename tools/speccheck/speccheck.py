@@ -407,10 +407,10 @@ def check_tokens_copy() -> None:
         if not copy.exists():
             fail(check, f"{copy.relative_to(ROOT)} is missing; copy {reference.relative_to(ROOT)}")
             continue
-        for line in difflib.unified_diff(lines(reference), lines(copy), n=0, lineterm=""):
-            if line[0] in "+-" and line[:3] not in ("---", "+++"):
+        for line in difflib.ndiff(lines(reference), lines(copy)):
+            if line[0] in "+-":
                 where = "only in the mockups" if line[0] == "-" else "only in the app"
-                fail(check, f"{where}: {line[1:]}")
+                fail(check, f"{where}: {line[2:]}")
 
 
 def canonical(value: str) -> str:

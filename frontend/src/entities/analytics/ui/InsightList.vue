@@ -133,7 +133,7 @@ function words({ headline_key, params: p }: Insight): {
 }
 
 .insight-list__item {
-  @apply flex gap-3 border-b border-line py-3 first:pt-0 last:border-b-0 last:pb-0;
+  @apply flex gap-2.5 border-b border-line py-3 first:pt-0 last:border-b-0 last:pb-0;
 }
 
 .insight-list__icon {

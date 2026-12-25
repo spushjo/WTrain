@@ -51,7 +51,7 @@ watch(kind, (now) => {
     }"
   >
     <AppIcon
-      v-if="kind === 'offline'"
+      v-if="kind !== 'syncing'"
       class="connection-banner__icon"
       name="circle-attention"
     />
