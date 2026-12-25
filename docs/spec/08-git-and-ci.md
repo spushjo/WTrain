@@ -89,7 +89,7 @@ Hooks and checks are never skipped: `--no-verify`, `HUSKY=0`, `-n`, `git commit 
 
 ## Makefile targets
 
-The Makefile is the single entry point. Each CI job runs exactly one of these targets, with the same name.
+The Makefile is the single entry point. Each CI job runs exactly one of these targets, with the same name. "PR" means on a pull request that changes what the job reads ("CI workflow outline").
 
 | Target | What it runs | CI job | When |
 | --- | --- | --- | --- |
@@ -114,17 +114,17 @@ The Makefile is the single entry point. Each CI job runs exactly one of these ta
 | `test-fe` | `vitest run` (every story in headless Chromium with the a11y addon) | `test-fe` | PR |
 | `test` | `test-go test-fe` | none (aggregate) | local |
 | `build-fe` | `npm run build` into `internal/web/dist` | none (dependency) | local |
-| `build` | `build-fe`, then `go build` to `bin/wtrain` with `CGO_ENABLED=0` | `build` | PR |
+| `build` | `build-fe`, then `go build` to `bin/wtrain` with `CGO_ENABLED=0` | none (part of `e2e`) | local |
 | `build-storybook` | `storybook build` (compile-checks every story) | `build-storybook` | PR |
 | `e2e` | `build`, then Playwright against `bin/wtrain` on a temp data dir (chromium, desktop and Pixel 7 projects) | `e2e` | PR |
 | `migration-test` | Go migration upgrade tests from every `tests/testdata/migrations/v*.db` (also part of `test-go`; separate target for focused runs) | none | local |
 | `verify` | `gen-check reference-check spec-check lint typecheck test build build-storybook e2e` | `verify` (needs every job, runs even when one fails, and is red if any failed or was cancelled; the required check) | PR |
 | `vulncheck` | `govulncheck ./...` (pinned v1.11.0) | `vulncheck` | PR and nightly |
 | `audit-fe` | `npm audit --omit=dev --audit-level=high` | `audit-fe` | nightly (needs the network) |
-| `a11y` | `build`, then Playwright + axe-core over every page in both themes at 390 and 1280 px (`e2e/a11y.spec.ts`, the `a11y` Playwright project, which `e2e` leaves out) | `a11y` | nightly and PR when `frontend/` changed |
+| `a11y` | `build`, then Playwright + axe-core over every page in both themes at 390 and 1280 px (`e2e/a11y.spec.ts`, the `a11y` Playwright project, which `e2e` leaves out) | `a11y` | nightly and PR |
 | `release-artifacts` | cross-compile the release matrix, tar/zip (the Linux tarballs with `deploy/systemd/`'s units), write `SHA256SUMS` | `release` | tag |
-| `docker` | `docker build` for the current platform, then `deploy/docker-test.sh`: the image's `WTRAIN_DATA_DIR`, volume, port and health check; its files against `gcr.io/distroless/static-debian12:nonroot` (only `/wtrain` and `/data` added); a non-root user; under 30 MB gzip-compressed; then `docker compose up --wait` of a copy of `docker-compose.yml` in `bin/docker-test` (with an override for the image under test and a free port) must become healthy within 120 s, create `./data/wtrain.db` on the host, answer `/healthz` from the host, print the owner's password and run the server as non-root | `docker` | PR when `Dockerfile`, `.dockerignore`, `docker-compose.yml` or `deploy/docker-test.sh` changed, tag |
-| `install-test` | `release-artifacts` for linux/amd64, then `deploy/install-test.sh`: builds an older release, one schema behind, from the parent of the newest commit that added a migration (so it needs the full history); starts a `debian:13-slim` container with systemd; serves the releases and `SHA256SUMS` from a local HTTP server; runs `install.sh` with `WTRAIN_RELEASE_URL` pointed at a tampered copy (it must refuse and leave nothing behind), then at the older release (checks the env file, the data directory, the enabled units, and logs in with the printed credentials), then `install.sh --upgrade` at the release under test (checks the env file is unchanged, the binary replaced, a pre-migration backup exists, the login still works) and starts `wtrain-backup.service` once; fails if the first install takes more than 120 s to a working login | `install-test` | nightly and PR when `install.sh` or `deploy/` changed |
+| `docker` | `docker build` for the current platform, then `deploy/docker-test.sh`: the image's `WTRAIN_DATA_DIR`, volume, port and health check; its files against `gcr.io/distroless/static-debian12:nonroot` (only `/wtrain` and `/data` added); a non-root user; under 30 MB gzip-compressed; then `docker compose up --wait` of a copy of `docker-compose.yml` in `bin/docker-test` (with an override for the image under test and a free port) must become healthy within 120 s, create `./data/wtrain.db` on the host, answer `/healthz` from the host, print the owner's password and run the server as non-root | `docker` | PR, tag |
+| `install-test` | `release-artifacts` for linux/amd64, then `deploy/install-test.sh`: builds an older release, one schema behind, from the parent of the newest commit that added a migration (so it needs the full history); starts a `debian:13-slim` container with systemd; serves the releases and `SHA256SUMS` from a local HTTP server; runs `install.sh` with `WTRAIN_RELEASE_URL` pointed at a tampered copy (it must refuse and leave nothing behind), then at the older release (checks the env file, the data directory, the enabled units, and logs in with the printed credentials), then `install.sh --upgrade` at the release under test (checks the env file is unchanged, the binary replaced, a pre-migration backup exists, the login still works) and starts `wtrain-backup.service` once; fails if the first install takes more than 120 s to a working login | `install-test` | nightly and PR |
 | `fixture-db` | `VERSION=N`: write `tests/testdata/migrations/vN.db` from the current migrations, an owner and `tests/testdata/history/history.json` written through the services (`tools/fixturedb`); refuses a missing or non-numeric `N` and an existing file, since a released fixture is never rewritten | none | at release |
 | `clean` | removes `bin/`, `internal/web/dist/*` except `.gitkeep`, caches | none | local |
 
@@ -144,36 +144,56 @@ F-004 creates the CI jobs and the `verify` entries for the targets whose tooling
 
 ## CI workflow outline
 
-`.github/workflows/ci.yml`, on `pull_request` and on `push` to `main`. Permissions `contents: read`. Every job checks out, sets up Go from `go.mod` and Node from the workflow's `NODE_VERSION` with caches, runs `make deps` where it needs it, then runs its one target.
+`.github/workflows/ci.yml`, on `pull_request`. Permissions `contents: read`. Every job checks out, sets up Go from `go.mod` and Node from the workflow's `NODE_VERSION` with caches, runs `make deps` where it needs it, then runs its one target.
+
+A run does only the work that can have a new result:
+
+- The `changes` job lists the changed files, and a job runs only when a file it reads is among them. On a new push it looks only at the new commits if `verify` passed on the ones before, and at the whole pull request otherwise.
+- A new push cancels the run it replaces.
+- Nothing runs on a push to `main`. A branch must be up to date to merge, so the pull request's last run tested the same files.
 
 ```yaml
 name: ci
-on: { pull_request: {}, push: { branches: [main] } }
+on: { pull_request: {} }
 permissions: { contents: read }
+concurrency: { group: the pull request, cancel-in-progress: true }
 jobs:
-  gen-check:        { steps: [checkout, setup-go, setup-node, make deps, make gen-check] }
-  reference-check:  { steps: [checkout, setup-python 3.13, make reference-check] }
+  changes:          { steps: [checkout with full history, git diff per area] }
+  gen-check:        { if: generated, steps: [checkout, setup-go, setup-node, make deps, make gen-check] }
+  reference-check:  { if: reference, steps: [checkout, setup-python 3.13, make reference-check] }
   spec-check:       { steps: [checkout, setup-python 3.13, setup-node, make spec-check] }
-  lint-go:          { steps: [checkout, setup-go, make lint-go] }
-  lint-fe:          { steps: [checkout, setup-node, npm ci, make lint-fe] }
-  lint-css:         { steps: [checkout, setup-node, npm ci, make lint-css] }
-  lint-sh:          { steps: [checkout, setup-go, make lint-sh] }
-  typecheck:        { steps: [checkout, setup-node, npm ci, make typecheck] }
-  test-go:          { steps: [checkout, setup-go, make test-go] }
-  race:             { steps: [checkout, setup-go, make race] }
-  test-fe:          { steps: [checkout, setup-node, npm ci, playwright install chromium, make test-fe] }
-  build:            { steps: [checkout, setup-go, setup-node, make deps, make build] }
-  build-storybook:  { steps: [checkout, setup-node, npm ci, make build-storybook] }
-  e2e:              { steps: [checkout, setup-go, setup-node, make deps, playwright install chromium, make e2e, upload test-results on failure] }
-  vulncheck:        { steps: [checkout, setup-go, make vulncheck] }
-  changes:          { steps: [checkout, git diff against the base: did frontend/, the Dockerfile or docker-compose.yml, install.sh or deploy/ change?] }
-  a11y:             { needs: changes, if: frontend changed, steps: [..., make a11y] }
-  docker:           { needs: changes, if: Dockerfile or docker-compose.yml changed, steps: [checkout, make docker] }
-  install-test:     { needs: changes, if: install.sh or deploy/ changed, steps: [checkout with full history, setup-go, setup-node, make deps, make install-test] }
+  lint-go:          { if: go, steps: [checkout, setup-go, make lint-go] }
+  lint-fe:          { if: frontend, steps: [checkout, setup-node, npm ci, make lint-fe] }
+  lint-css:         { if: frontend, steps: [checkout, setup-node, npm ci, make lint-css] }
+  lint-sh:          { if: shell, steps: [checkout, setup-go, make lint-sh] }
+  typecheck:        { if: frontend, steps: [checkout, setup-node, npm ci, make typecheck] }
+  test-go:          { if: go_tests, steps: [checkout, setup-go, make test-go] }
+  race:             { if: go, steps: [checkout, setup-go, make race] }
+  test-fe:          { if: frontend, steps: [checkout, setup-node, npm ci, playwright install chromium, make test-fe] }
+  build-storybook:  { if: frontend, steps: [checkout, setup-node, npm ci, make build-storybook] }
+  e2e:              { if: app, steps: [checkout, setup-go, setup-node, make deps, playwright install chromium, make e2e, upload test-results on failure] }
+  vulncheck:        { if: go, steps: [checkout, setup-go, make vulncheck] }
+  a11y:             { if: frontend, steps: [..., make a11y] }
+  docker:           { if: docker, steps: [checkout, make docker] }
+  install-test:     { if: installer, steps: [checkout with full history, setup-go, setup-node, make deps, make install-test] }
   verify:           { needs: [all of the above], if: always(), steps: [fail if any result is failure or cancelled] }
 ```
 
-Jobs that need only Node install with `npm ci` in `frontend/`, because `make deps` also runs `go mod download`, which would fetch a Go toolchain the job never uses. `make e2e` depends on `build`, so the `e2e` job builds its own binary rather than downloading one. The `race` job uses the `gcc` of the `ubuntu-24.04` image. The `verify` job is the single required status check on `main`. It runs with `if: always()`, because GitHub counts a skipped required check as passed, and a job whose `needs` failed is skipped. A conditional job (`a11y`, `docker`, `install-test`) may be skipped, but blocks the merge when it ran and failed. Third-party actions are pinned by full commit SHA with the version in a comment; Dependabot updates them weekly. No workflow runs pull-request code with secrets.
+| Area | Files |
+| --- | --- |
+| `go` | Go files, `go.mod`, `go.sum`, `.golangci.yml`, `internal/` |
+| `go_tests` | `go`, `tests/`, `reference.json`, and the two documents the Go tests read: 04-api.md and `feature_list.json` |
+| `generated` | `go`, `frontend/src/shared/api/generated/` |
+| `frontend` | `frontend/`, `internal/i18n/`, `reference.json`, `history.json` |
+| `app` | `frontend`, `cmd/`, `internal/`, `go.mod`, `go.sum`, and `docs/mockups/` and `docs/design/` |
+| `reference` | `tools/reference/`, `history.json`, `docs/spec/` |
+| `shell` | shell scripts, hooks, `.github/workflows/` |
+| `docker` | `Dockerfile`, `.dockerignore`, `docker-compose.yml`, `deploy/docker-test.sh` |
+| `installer` | `install.sh`, `deploy/` |
+
+`spec-check` always runs, because it reads documents from all over the repository. A change to `ci.yml` or the Makefile runs every job. A job that starts to read a file outside its area needs that file added to the area in the same pull request, or a change to it goes untested.
+
+Jobs that need only Node install with `npm ci` in `frontend/`, because `make deps` also runs `go mod download`, which would fetch a Go toolchain the job never uses. `make e2e` depends on `build`, so the `e2e` job builds its own binary rather than downloading one. The `race` job uses the `gcc` of the `ubuntu-24.04` image. The `verify` job is the single required status check on `main`. It runs with `if: always()`, because GitHub counts a skipped required check as passed, and a job whose `needs` failed is skipped. A job whose area did not change is skipped, which passes, but blocks the merge when it ran and failed. Third-party actions are pinned by full commit SHA with the version in a comment; Dependabot updates them weekly. No workflow runs pull-request code with secrets.
 
 `nightly.yml`, on `schedule: cron "17 2 * * *"` and `workflow_dispatch`: `vulncheck`, `audit-fe`, `a11y`, `install-test`. A failing nightly opens or updates one issue labelled `nightly`.
 
