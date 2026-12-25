@@ -16,7 +16,7 @@ WTrain keeps its own name, wordmark and icons. Nothing of DTF's identity or code
 
 The following patterns are excluded, and REVIEW.md treats them as blocking: a second typeface or decorative monospace; a border, ring, underline or shadow the reference component does not have; a colour, size or radius that is not a token; cards nested inside cards; a coloured stripe down one side of a card; gradients, except the fades under the chart's line and behind the tab bar; numbered section labels such as "01 / 02".
 
-F-057 rebuilds the app from this document in six parts. The first gave it the tokens, Roboto, the icons and the base styles; each later part brings its components and screens to their mockups. Until then, a fix to an existing screen keeps the look it finds.
+F-057 rebuilt the app from this document. Every screen follows its mockup, and `fidelity.spec.ts` measures both.
 
 ## Information architecture
 
@@ -180,7 +180,7 @@ First run. When `first_run.has_workouts` is false the hero and the analytics pan
 
 ### Log session
 
-Mockups: `log-session.html`, `log-session-load.html` (one side at a time, with added weight), `log-session-offline.html` and `log-session-finish.html` (after the last planned set). This is the focused layout: one 640 px column without navigation. Under `md` the primary action sticks to the bottom of the viewport (`action-bar`); from `md` it sits in the flow. On phones the page header is the tinted bar itself and stays at the top, so the exercise and "Finish" are always in reach.
+Mockups: `log-session.html`, `log-session-load.html` (one side at a time, with added weight), `log-session-offline.html` and `log-session-finish.html` (after the last planned set). This is the focused layout: one 640 px column without navigation. Under `md` the primary action sticks to the bottom of the viewport (`action-bar`); from `md` it sits in the flow. On phones the page header is the tinted bar itself and stays at the top, so the exercise and "Finish" are always in reach. Where a phone's screen is at most 24 rem high, as with zoom or large text, both bars scroll with the page instead, or they would hide the sets.
 
 The page header has the eyebrow "Workout · target {total} reps", the exercise name as title and a small "Finish" button. When the workout has more than one exercise, a `segmented` "Exercise" row under the header lists them in position order and switches between them; the latest added is selected, and the choice is the query string's `exercise` (the workout exercise's id), so a reload keeps it. Switching shows that exercise's logged sets and continues at its next set; a correction left open stays behind (F-020, I20-2).
 
@@ -440,7 +440,7 @@ Motion answers a touch or shows where something came from, and it is short. The 
 | Buttons, links, menu rows | None: hover and press change the colour at once, as in DTF | none |
 | Segmented option, checkbox, text field | Background, border and halo change in 100 ms | `duration-100 ease-linear` |
 | Tab bar | The tapped icon dips to 0.86, grows to 1.18 and settles; the bar follows slightly. 300 ms | `--animate-tab`, `--animate-tab-bar` |
-| A set is logged | Its green tick pops in, once, in 300 ms. The row does not move | `--animate-pop` |
+| A set is logged | Its green tick pops in, once, in 300 ms (`set-list__icon--new`). The ticks the screen opens with stand still, and the row does not move | `--animate-pop` |
 | Dialog, exercise picker | The backdrop fades in over 200 ms. The window slides up from the bottom on phones and grows from 0.9 from `sm` up, in 150 ms. It closes at once | `--animate-fade`, `--animate-sheet`, `--animate-dialog` |
 | Banner, form message, field error | Fades in over 200 ms | `--animate-fade` |
 | Skeleton | Fades between full and half strength, 1 s each way | `--animate-skeleton` |
@@ -451,7 +451,7 @@ Motion answers a touch or shows where something came from, and it is short. The 
 - Only transform, opacity, colour and `clip-path` move, plus the chart's cursor. Nothing pushes other content around.
 - An animation never delays input or a save, and nothing waits for one to end.
 - Under `prefers-reduced-motion: reduce` every duration is 0 (`base.css`, with `!important`, or a component's own transition wins over the base layer): the end state shows at once, and the skeleton and the spinner stand still. A busy button also has `aria-busy`, so nothing depends on motion.
-- `mockup.js` and the mockups' styles show the chart, the tab bar, the segmented control, the dialog and the skeleton. The rest have no moving mockup; this table is their specification for F-057.
+- `mockup.js` and the mockups' styles show the chart, the tab bar, the segmented control, the dialog and the skeleton. The rest have no moving mockup; this table is their specification.
 
 ## Components and BEM blocks
 
@@ -536,7 +536,7 @@ Keyboard. Everything is reachable and operable with the keyboard in a logical or
 
 Target size. At least 24 by 24 CSS pixels everywhere (WCAG 2.5.8), and 48 by 48 for the stepper buttons, set rows, segmented options, the rest timer's buttons and every action on the log screen. A control that DTF draws smaller keeps its drawn size and gets a larger hit area around it (an `::after` box). A focused control is never hidden behind a sticky bar (WCAG 2.4.11): `base.css` sets the page's scroll padding to the header and the bar at the bottom: the tab bar, or the action bar at the height it has, and History's links add the height of the month above them.
 
-Colour and text. Text has a contrast of at least 4.5:1 ("Colour"). A field's edge does not reach the 3:1 of WCAG 1.4.11: like DTF's, it is a pale fill with an almost invisible border. This is an accepted exception, because every field has a visible label above it, and hover and focus draw a clear border. Status is never conveyed by colour alone: saved sets have an icon and text, "Waiting to sync" is a word, a new best on the chart is a hollow dot and the readout names it in words. Text resizes to 200 % without loss; the layout reflows at 320 px (WCAG 1.4.10). Motion is short and is removed under `prefers-reduced-motion` ("Motion").
+Colour and text. Text has a contrast of at least 4.5:1 ("Colour"). A field's edge does not reach the 3:1 of WCAG 1.4.11: like DTF's, it is a pale fill with an almost invisible border. This is an accepted exception, because every field has a visible label above it, and hover and focus draw a clear border. Status is never conveyed by colour alone: saved sets have an icon and text, "Waiting to sync" is a word, a new best on the chart is a hollow dot and the readout names it in words. Text resizes to 200 % without loss: a window under 15 rem wide is a phone whose browser text is enlarged to about 150 % or more, and there controls wrap, a stepper's value stands above its buttons, the stats stack and the "Sessions" table scrolls inside its panel (I57-3). The layout reflows at 320 px (WCAG 1.4.10). Motion is short and is removed under `prefers-reduced-motion` ("Motion").
 
 Charts. A chart is one stop for the keyboard with `role="slider"`: its name is the summary sentence, and its `aria-valuetext` is the readout ("Nov 30 · After 17-day break: 37 reps"). The arrow keys move point by point, Home and End go to the first and last, and Escape returns to the last. So every value a pointer can reach is reachable and announced without one, however many points there are. The drawing itself is `aria-hidden`.
 

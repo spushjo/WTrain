@@ -129,10 +129,6 @@ for (const width of [390, 1280] as const) {
   }
 }
 
-// What F-057 has not restyled yet. Its last part drops this filter.
-const later = "login link-list";
-const restyled = checks.filter(({ block }) => !later.split(" ").includes(block));
-
 test("screens match the DTF measurements", async ({
   page,
   context,
@@ -243,8 +239,8 @@ test("screens match the DTF measurements", async ({
   };
   expect(
     Object.keys(screens).sort(),
-    "every page with a check for a restyled block has its screen here",
-  ).toEqual([...new Set(restyled.flatMap(({ pages }) => pages))].sort());
+    "every page with a check has its screen here",
+  ).toEqual([...new Set(checks.flatMap(({ pages }) => pages))].sort());
 
   const differences: string[] = [];
   for (const [name, open] of Object.entries(screens)) {
@@ -261,7 +257,7 @@ test("screens match the DTF measurements", async ({
           reducedMotion: "reduce",
         });
         await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
-        for (const line of await compare(page, name, width, theme, restyled))
+        for (const line of await compare(page, name, width, theme))
           differences.push(`${width} px, ${theme}: ${line}`);
       }
     }

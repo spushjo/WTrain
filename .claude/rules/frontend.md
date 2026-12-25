@@ -5,7 +5,7 @@ paths:
 
 # Frontend agent guide
 
-Frontend agent guide: the short, must-follow version. Screens, copy, tokens and components are specified in `docs/spec/05-ux-and-design.md`. The folder layout and its import rules are in ADR-0019 and in 06-architecture.md, "Frontend slices", which lists every slice. The styling convention and its enforcement are in ADR-0020, and offline behaviour in ADR-0007. The look follows the DTF design system (ADR-0023); the mockups in `docs/mockups/` show it, and F-057 brings the app to it part by part. Their per-block CSS is the starting point for each component's `<style scoped>`.
+Frontend agent guide: the short, must-follow version. Screens, copy, tokens and components are specified in `docs/spec/05-ux-and-design.md`. The folder layout and its import rules are in ADR-0019 and in 06-architecture.md, "Frontend slices", which lists every slice. The styling convention and its enforcement are in ADR-0020, and offline behaviour in ADR-0007. The look follows the DTF design system (ADR-0023); the mockups in `docs/mockups/` show it, and `fidelity.spec.ts` holds the app to it. Their per-block CSS is the starting point for each component's `<style scoped>`.
 
 ## What this is
 

@@ -32,6 +32,10 @@
     @apply text-positive;
   }
 
+  .set-list__icon--new {
+    @apply animate-pop;
+  }
+
   .set-list__item--current .set-list__icon {
     @apply text-accent;
   }
@@ -71,5 +75,21 @@
 
   .set-list__item--failed .set-list__icon {
     @apply text-negative;
+  }
+
+  /* A phone with its text enlarged to about 150 % or more: "Now" goes below what does not fit beside it. */
+  @media (width < 15rem) {
+    .set-list__item,
+    .set-list__row {
+      @apply flex-wrap;
+    }
+
+    .set-list__icon {
+      @apply mr-2;
+    }
+
+    .set-list__status {
+      @apply mx-0;
+    }
   }
 }

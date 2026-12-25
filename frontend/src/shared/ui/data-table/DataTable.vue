@@ -60,6 +60,13 @@ defineProps<{ columns: DataTableColumn[]; rows: DataTableRow[] }>();
   @apply w-full border-collapse text-sm;
 }
 
+/* A phone with its text enlarged to about 150 % or more: the table scrolls, not the page. */
+@media (width < 15rem) {
+  .data-table {
+    @apply block overflow-x-auto;
+  }
+}
+
 .data-table__head {
   @apply border-b border-line py-2 pr-3 text-left text-xs font-regular text-muted;
 }

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { ref, watch } from "vue";
 import { useI18n } from "vue-i18n";
 import { formatDuration, formatMass } from "@/shared/lib";
 import {
@@ -20,6 +21,17 @@ const emit = defineEmits<{
   retry: [position: number];
 }>();
 const { t } = useI18n();
+
+// Only the tick of a set saved while the screen is open pops in, not those it opened with (05, "Motion").
+const savedHere = ref(new Set<number>());
+watch(
+  () => props.rows.map((r) => r.status),
+  (now, before) =>
+    now.forEach((status, i) => {
+      if (status === "saved" && before[i] !== undefined && before[i] !== status)
+        savedHere.value.add(props.rows[i]!.position);
+    }),
+);
 
 // An external load is the whole weight; a bodyweight one is added to the body, so it reads "+".
 function load(grams: number | null): string | null {
@@ -76,7 +88,11 @@ function side(row: SetRow): string | null {
       >
         <AppIcon
           class="set-list__icon"
-          :class="{ 'set-list__icon--saved': row.status === 'saved' }"
+          :class="{
+            'set-list__icon--saved': row.status === 'saved',
+            'set-list__icon--new':
+              row.status === 'saved' && savedHere.has(row.position),
+          }"
           :name="icons[row.status]"
         />
         <span class="set-list__index">{{
@@ -159,6 +175,10 @@ function side(row: SetRow): string | null {
   @apply text-positive;
 }
 
+.set-list__icon--new {
+  @apply animate-pop;
+}
+
 .set-list__item--current .set-list__icon {
   @apply text-accent;
 }
@@ -198,5 +218,21 @@ function side(row: SetRow): string | null {
 
 .set-list__item--failed .set-list__icon {
   @apply text-negative;
+}
+
+/* A phone with its text enlarged to about 150 % or more: "Now" goes below what does not fit beside it. */
+@media (width < 15rem) {
+  .set-list__item,
+  .set-list__row {
+    @apply flex-wrap;
+  }
+
+  .set-list__icon {
+    @apply mr-2;
+  }
+
+  .set-list__status {
+    @apply mx-0;
+  }
 }
 </style>

@@ -520,6 +520,7 @@ function keep(set: SetEntry): void {
       </AppPanel>
       <AppPanel :joined="entries.length <= 1">
         <SetList
+          :key="entry?.id"
           :rows="rows"
           :measure="measure"
           :load-mode="exercise.data.value?.load_mode ?? 'bodyweight'"

@@ -45,7 +45,25 @@ defineProps<{
   @apply flex shrink-0 items-center gap-2;
 }
 
+/* A phone with its text enlarged to about 150 % or more (05, "Accessibility"). */
+@media (width < 15rem) {
+  .page-header {
+    @apply flex-wrap;
+  }
+
+  .page-header__actions {
+    @apply shrink flex-wrap;
+  }
+}
+
 .page-header--compact {
   @apply max-sm:order-first max-sm:min-h-15 max-sm:sticky max-sm:top-0 max-sm:z-20 max-sm:bg-header max-sm:shadow-header;
+}
+
+/* As the action bar: where the screen is this short, neither stays. */
+@media (height <= 24rem) and (width < 40rem) {
+  .page-header--compact {
+    @apply max-sm:static;
+  }
 }
 </style>
