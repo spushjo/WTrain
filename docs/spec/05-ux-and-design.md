@@ -296,12 +296,13 @@ Empty: an exercise with no sessions shows the header, then "No sessions yet" and
 
 ### Exercise form
 
-Mockup: `exercise-form.html` (a new exercise; I56-5 for the edit form). Fields: Name (required, unique, 1–80 characters after trimming, 01-domain-model.md); "How is it done?" `segmented` Both sides together · One side at a time; "What do you count?" `segmented` Reps · Time; "Weight" `segmented` Bodyweight (added weight optional) · External weight; Default sets (stepper, 1–20, default 5); Rest between sets (stepper in 15-second steps, 0–15:00, default 2:00). The edit form adds "Archive" ("Unarchive" for an archived exercise); while the exercise has sets, "How is it done?" and "What do you count?" are disabled with the hint "Can't change once you have logged sets." (04-api.md, Exercises). A 409 on the name shows "You already have an exercise called {name}." under the field. Saving, Archive and Unarchive return to `exercises`.
+Mockups: `exercise-form.html` (a new exercise), `exercise-form-edit.html` (one with logged sets). Fields: Name (required, unique, 1–80 characters after trimming, 01-domain-model.md); "How is it done?" `segmented` Both sides together · One side at a time; "What do you count?" `segmented` Reps · Time; "Weight" `segmented` Bodyweight (added weight optional) · External weight; Default sets (stepper, 1–20, default 5); Rest between sets (stepper in 15-second steps, 0–15:00, default 2:00). The edit form adds "Archive" ("Unarchive" for an archived exercise); while the exercise has sets, "How is it done?" and "What do you count?" are disabled with the hint "Can't change once you have logged sets." (04-api.md, Exercises). A 409 on the name shows "You already have an exercise called {name}." under the field. Saving, Archive and Unarchive return to `exercises`.
 
 | Element | Copy | Key |
 | --- | --- | --- |
 | Titles | New exercise · Edit exercise | `exercise_form.new_title`, `exercise_form.edit_title` |
 | Name | Name · You already have an exercise called {name}. | `exercise_form.name`, `exercise_form.name_taken` |
+| Locked choice | Can't change once you have logged sets. | `exercise_form.locked` |
 | Choices | How is it done? · Both sides together · One side at a time; What do you count? · Reps · Time; Weight · Bodyweight (added weight optional) · External weight | `exercise_form.laterality`, `exercise_form.bilateral`, `exercise_form.unilateral`, `exercise_form.measure`, `exercise_form.reps`, `exercise_form.time`, `exercise_form.load_mode`, `exercise_form.bodyweight`, `exercise_form.external` |
 | Steppers | Default sets · sets · One set fewer · One set more; Rest between sets · min · {time} minutes · 15 seconds less · 15 seconds more | `exercise_form.default_sets`, `exercise_form.sets_unit`, `exercise_form.fewer_sets`, `exercise_form.more_sets`, `exercise_form.rest`, `exercise_form.rest_unit`, `exercise_form.rest_value`, `exercise_form.less_rest`, `exercise_form.more_rest` |
 | Actions | Create exercise · Save · Cancel · Archive · Unarchive | `exercise_form.create`, `exercise_form.save`, `exercise_form.cancel`, `exercise_form.archive`, `exercise_form.unarchive` |
@@ -478,7 +479,7 @@ The table lists every block; each is on at least one mockup. A component's style
 | `data-table` | `__head`, `__head--numeric`, `__row`, `__row--gap`, `__cell`, `__cell--numeric`, `__cell--date` | `DataTable.vue` | `shared/ui` | F-005 | Sessions |
 | `set-list` | `__item`, `__item--current`, `__item--upcoming`, `__item--failed` (F-031, its icon in `negative`), `__row` (a button for a logged set), `__index`, `__value`, `__unit`, `__detail`, `__status`, `__icon`, `__icon--saved`, `__action` (F-031, the Retry `AppButton`) | `SetList.vue` | `pages/log` | F-017 | Log session |
 | `stepper` | `__label`, `__target`, `__control`, `__button`, `__value`, `__unit`, `--compact` (one row; the visible label is short, "Set 1", and the accessible name full) | `NumberStepper.vue` | `shared/ui` | F-005 | Log session, workout edit, exercise form |
-| `segmented` | `__legend`, `__options`, `__option`, `__option--selected`, `__label`, `__tick`, `--tight` (RIR: six options on one row of a phone, from 360 px) | `SegmentedControl.vue` | `shared/ui` | F-005 | RIR, side, the Log screen's exercise, units, theme, exercise form |
+| `segmented` | `__legend`, `__options`, `__option`, `__option--selected`, `__label`, `__tick`, `__hint` (why the choice is locked; its options then take DTF's disabled button, half opacity), `--tight` (RIR: six options on one row of a phone, from 360 px) | `SegmentedControl.vue` | `shared/ui` | F-005 | RIR, side, the Log screen's exercise, units, theme, exercise form |
 | `rest-timer` | `__label`, `__time`, `__actions`, `__button` | `RestTimer.vue` | `pages/log` | F-018 | Log session |
 | `action-bar` | `__secondary` | `ActionBar.vue` | `shared/ui` | F-005 | Log session |
 | `connection-banner` | `__icon`, `__link`, `--offline`, `--syncing`, `--signed-out`, `--failed` | `ConnectionBanner.vue` | `widgets/app-shell` | F-031 | Every signed-in route |
@@ -553,7 +554,7 @@ Manual release checks, recorded in the release PR: VoiceOver on iOS Safari logs 
 | `log-session`, `-offline`, `-finish` | Log session: set 3 of 5, the same without a connection, and after the last set |
 | `workout`, `workout-edit`, `workout-delete` | Workout: reading, Edit, and the open dialog |
 | `history`, `history-empty` | History |
-| `exercises`, `exercise-form`, `exercise-progress`, `exercise-progress-empty` | Exercises, a new exercise, Pull-up's progress, and an exercise without sessions |
+| `exercises`, `exercise-form`, `exercise-form-edit`, `exercise-progress`, `exercise-progress-empty` | Exercises, a new exercise, the edit form of one with sets, Pull-up's progress, and an exercise without sessions |
 | `settings`, `security`, `data` | The settings screens |
 | `login`, `login-error`, `setup`, `setup-profile`, `not-found` | The rest |
 

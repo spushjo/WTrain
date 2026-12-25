@@ -177,6 +177,11 @@ test("screens match the DTF measurements", async ({
       await click("button", "Create exercise");
       await expect(page.getByLabel("Name")).toHaveAccessibleDescription(/./);
     },
+    "exercise-form-edit": async () => {
+      await page.goto("./exercises");
+      await page.getByRole("link", { name: "Edit Pull-up" }).click();
+      await expect(page.getByLabel("Name")).toHaveValue("Pull-up");
+    },
     settings: async () => {
       await page.goto("./settings");
       await click("radio", "Imperial (lb)");

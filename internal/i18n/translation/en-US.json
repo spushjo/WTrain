@@ -423,7 +423,8 @@
     "cancel": "Cancel",
     "archive": "Archive",
     "unarchive": "Unarchive",
-    "name_taken": "You already have an exercise called {name}."
+    "name_taken": "You already have an exercise called {name}.",
+    "locked": "Can't change once you have logged sets."
   },
   "not_found": {
     "title": "Page not found",
