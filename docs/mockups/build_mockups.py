@@ -486,7 +486,7 @@ def log_session(state: str = "") -> str:
         rows += (f'<li class="set-list__item{look}">{icon(symbol, 24, f"set-list__icon{saved}")}<span class="set-list__index">{t("log.set_index", n=i + 1)}</span>'
                  f'<span class="set-list__value">{reps}<span class="set-list__unit">{t("log.reps_unit")}</span></span>'
                  f'{f"""<span class="set-list__status">{status}</span>""" if status else ""}{retry}</li>')
-    alert = icon("circle-cross" if state == "finish" else "circle-attention", 24, "connection-banner__icon")
+    alert = icon("circle-attention", 24, "connection-banner__icon")
     banner = {"": "", "offline": f'<div class="connection-banner connection-banner--offline">{alert}<span>{t("sync.offline", 1)}</span></div>',
               "finish": f'<div class="connection-banner connection-banner--failed">{alert}<span>{t("sync.failed", 1)}</span>'
                         f'<a class="connection-banner__link" href="#">{t("sync.review")}</a></div>'}[state]
