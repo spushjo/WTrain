@@ -280,7 +280,7 @@
       "checks": [{"pages": ["log-session"], "selector": ".stepper__button", "look": "Button/minimal/xl/circle"}, {"pages": ["log-session"], "selector": ".stepper__button .icon", "look": "Button/minimal/xl/circle#icon"}]
     },
     "segmented": {
-      "derived_from": ["Button minimal xl: the options", "Reactions: the active pill's accent fill and white label", "Menu: the tick of a selected item, so colour is not the only sign"],
+      "derived_from": ["Button minimal xl: the options", "Reactions: the active pill's accent fill and white label", "Menu: the tick of a selected item, so colour is not the only sign", "Button disabled: half opacity for a locked choice", "Field hint: why it is locked"],
       "checks": [
         {"pages": ["exercise-form"], "selector": ".segmented__option:not(.segmented__option--selected)", "look": "Button/minimal/xl"},
         {
