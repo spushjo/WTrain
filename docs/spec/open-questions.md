@@ -666,4 +666,4 @@ The confirmation sweep found that every fix of the first sweep holds, and six mo
 
 | Item | Feature | Gap | Default to follow |
 | --- | --- | --- | --- |
-| I57-1 | F-010, F-057 | The approved `security` mockup cuts a session's browser name after two lines. On a phone, Chrome and Edge on one computer then read the same, because only the end of a user agent tells them apart. | The mockup, as approved. Recommended to the owner: show a short name such as "Edge on Windows" instead of the raw user agent, in part 6 or a `fix/` pull request of its own. |
+| I57-1 | F-010, F-057 | The approved `security` mockup cuts a session's browser name after two lines. On a phone, Chrome and Edge on one computer then read the same, because only the end of a user agent tells them apart. | The owner chose the short name on 2026-12-25: "Edge on Windows", read from the user agent in `pages/security/model/browserName.ts`. The API still sends the user agent as stored. Fixed in `fix/session-names`; `security.spec.ts` guards it. |

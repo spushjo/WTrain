@@ -23,6 +23,7 @@ import {
 } from "@/shared/ui";
 import { sessionsQuery, useLogout, useRevokeSession } from "../api/sessions";
 import { tokensQuery, useCreateToken, useRevokeToken } from "../api/tokens";
+import { clientOf } from "../model/browserName";
 
 interface Row extends RowListItem {
   // Absent when a token can no longer be revoked.
@@ -45,13 +46,23 @@ function when(at: string) {
   return { date: formatShortDate(at, zone), time: formatTime(at, zone) };
 }
 
+// An unknown client keeps its own words, which name it better than nothing.
+function browserName(userAgent: string): string {
+  const known = clientOf(userAgent);
+  if (!known) return userAgent || t("security.unknown_browser");
+  const { browser, system } = known;
+  return browser
+    ? t("security.browser", { browser, system })
+    : t("security.app", { system });
+}
+
 // This device first (05, "Settings, Security, Data"); the rest as the server orders them.
 const sessionItems = computed<Row[]>(() =>
   [...(sessions.data.value?.items ?? [])]
     .sort((a, b) => Number(b.current) - Number(a.current))
     .map((s) => ({
       id: s.id,
-      name: s.user_agent || t("security.unknown_browser"),
+      name: browserName(s.user_agent),
       details: [t("security.last_seen", when(s.last_seen_at))],
       detailBadge: s.current ? t("security.this_device") : undefined,
       action: t("security.log_out"),

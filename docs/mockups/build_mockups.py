@@ -665,8 +665,7 @@ def security() -> str:
     """Browsers and tokens are samples; a token is shown whole only once, right after it was made."""
     T = lambda key, **params: t(f"security.{key}", **params)
     seen = lambda key, days, time: T(key, date=short_date(AS_OF - dt.timedelta(days)), time=time)
-    phone = "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.1 Mobile/15E148 Safari/604.1"
-    laptop = "Mozilla/5.0 (X11; Linux x86_64; rv:145.0) Gecko/20100101 Firefox/145.0"
+    phone, laptop = T("browser", browser="Safari", system="iPhone"), T("browser", browser="Firefox", system="Linux")
     out, revoke = button(T("log_out"), "secondary small"), button(T("revoke"), "secondary small")
     here = f'<span class="badge">{T("this_device")}</span> '
     sessions = row(phone, [here + seen("last_seen", 0, "11:52 AM")], out) + row(laptop, [seen("last_seen", 3, "9:12 AM")], out)
