@@ -107,6 +107,25 @@ test("create an API token, use it, then revoke it", async ({
   await api.dispose();
 });
 
+// I57-1: what browsers send, and the name that tells their sessions apart.
+const webkit = "AppleWebKit/537.36 (KHTML, like Gecko)";
+const windows = "Mozilla/5.0 (Windows NT 10.0; Win64; x64)";
+const android = "Mozilla/5.0 (Linux; Android 10; K)";
+const iPhone =
+  "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko)";
+const browsers = {
+  "Edge on Windows": `${windows} ${webkit} Chrome/143.0.0.0 Safari/537.36 Edg/143.0.0.0`,
+  "Opera on Windows": `${windows} ${webkit} Chrome/142.0.0.0 Safari/537.36 OPR/126.0.0.0`,
+  "Chrome on Android": `${android} ${webkit} Chrome/143.0.0.0 Mobile Safari/537.36`,
+  "Samsung Internet on Android": `${android} ${webkit} SamsungBrowser/29.0 Chrome/136.0.0.0 Mobile Safari/537.36`,
+  "Chrome on iPhone": `${iPhone} CriOS/143.0.7499.92 Mobile/15E148 Safari/604.1`,
+  "Safari on macOS":
+    "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.1 Safari/605.1.15",
+  "Firefox on Linux":
+    "Mozilla/5.0 (X11; Linux x86_64; rv:145.0) Gecko/20100101 Firefox/145.0",
+  "training-script/1.0": "training-script/1.0",
+};
+
 test("log out another device, then this one", async ({
   page,
   request,
@@ -116,8 +135,15 @@ test("log out another device, then this one", async ({
   await logIn(page, owner);
   const phone = await browser.newContext({
     baseURL: wtrain().url,
-    userAgent: "Mozilla/5.0 (iPhone; e2e)",
+    userAgent: `${iPhone} Version/26.1 Mobile/15E148 Safari/604.1`,
   });
+  for (const agent of Object.values(browsers)) {
+    const login = await phone.request.post("api/v1/auth/login", {
+      data: owner,
+      headers: { "User-Agent": agent },
+    });
+    expect(login.status(), `login as ${agent}`).toBe(200);
+  }
   const phoneLogin = await phone.request.post("api/v1/auth/login", {
     data: owner,
   });
@@ -125,9 +151,15 @@ test("log out another device, then this one", async ({
 
   await openSecurity(page);
   const sessions = page.getByRole("list", { name: "Sessions" });
+  for (const name of Object.keys(browsers))
+    await expect(
+      sessions.getByText(name, { exact: true }),
+      `${name} is told apart from the others`,
+    ).toHaveCount(1);
   const rows = sessions.getByRole("listitem");
   await expect(rows.first(), "this device first").toContainText("This device");
-  const phoneRow = rows.filter({ hasText: "Mozilla/5.0 (iPhone; e2e)" });
+  await expect(rows.first()).toContainText("Chrome on Windows");
+  const phoneRow = rows.filter({ hasText: "Safari on iPhone" });
   await expect(phoneRow).toContainText(/Last seen /);
   await checkA11y(page);
 

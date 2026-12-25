@@ -87,6 +87,7 @@
     "title": "Security",
     "sessions_title": "Sessions",
     "this_device": "This device",
+    "browser": "{browser} on {system}",
     "unknown_browser": "Unknown browser",
     "last_seen": "Last seen {date}, {time}",
     "log_out": "Log out",
