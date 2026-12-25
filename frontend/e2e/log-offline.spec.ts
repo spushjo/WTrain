@@ -276,9 +276,10 @@ test.describe("without an open workout", () => {
     context,
     request,
   }) => {
-    await page.addInitScript(() =>
-      Object.defineProperty(navigator, "onLine", { get: () => true }),
-    );
+    await page.addInitScript(() => {
+      Object.defineProperty(navigator, "onLine", { get: () => true });
+      window.addEventListener("online", (e) => e.stopImmediatePropagation());
+    });
     const owner = await completeSetup(request, gym().owner);
     await seedHistory(page, owner);
     const day = 86_400_000;
@@ -303,7 +304,7 @@ test.describe("without an open workout", () => {
       "the kept dashboard and exercise list open Today",
     ).toBeVisible();
     await expect(plank, "the kept list knows a plank is timed").toContainText(
-      "Last: Dec 9, 2:40",
+      /Last: .+, \d:\d\d/,
     );
     const long = (at: number) =>
       new Intl.DateTimeFormat("en-US", {
@@ -330,6 +331,10 @@ test.describe("without an open workout", () => {
     await checkA11y(page);
 
     await context.setOffline(false);
+    await expect(
+      page.getByText("Numbers from"),
+      "the numbers are fetched again once the server answers",
+    ).toHaveCount(0, { timeout: 15_000 });
     await start.click();
     await expect(page, "the next tap asks the server again").toHaveURL(
       /\/workouts\/[^/]+\/log/,

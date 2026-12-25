@@ -1061,6 +1061,17 @@
   .data-table__row--gap .data-table__cell {
     background-color: var(--wt-sunken);
   }
+  @media (width < 22rem) {
+    .data-table__head, .data-table__cell {
+      padding-right: calc(var(--spacing) * 2);
+      &:last-child {
+        width: 100%;
+      }
+      &:last-child {
+        padding-right: 0px;
+      }
+    }
+  }
   .dialog__overlay {
     position: fixed;
     inset: 0px;

@@ -21,10 +21,8 @@ export function useStartWorkout() {
     const workoutId = uuidv7();
     try {
       // Without an answer the Log screen could not open (I32-9), so ask before a write is queued.
-      if (outbox.status.connection === "offline") {
-        await apiRequest("GET", "auth/me", { schema: MeSchema });
-        outbox.wake();
-      }
+      await apiRequest("GET", "auth/me", { schema: MeSchema });
+      outbox.wake();
       const timeZone =
         profile.data.value?.time_zone ??
         (await queryClient.fetchQuery(profileQuery)).time_zone;
