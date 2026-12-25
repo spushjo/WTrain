@@ -59,9 +59,18 @@ const point = computed(() => props.points[index.value]!);
 
 function pick(event: PointerEvent): void {
   const box = plot.value!.getBoundingClientRect();
-  const at = (100 * (event.clientX - box.left)) / box.width;
-  const distance = props.points.map((p) => Math.abs(p.x - at));
-  picked.value = distance.indexOf(Math.min(...distance));
+  const left = (100 * (event.clientX - box.left)) / box.width;
+  const top = (100 * (event.clientY - box.top)) / box.height;
+  // By x; of two sessions on one day, the one whose height is nearer.
+  const away = (p: ChartPoint) => [
+    Math.abs(p.x - left),
+    Math.abs(y(p.value) - top),
+  ] as const;
+  picked.value = props.points.reduce((nearest, p, i) => {
+    const [dx, dy] = away(p);
+    const [x0, y0] = away(props.points[nearest]!);
+    return dx < x0 || (dx === x0 && dy < y0) ? i : nearest;
+  }, 0);
 }
 function rest(): void {
   picked.value = null;

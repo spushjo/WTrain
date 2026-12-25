@@ -60,6 +60,25 @@ export const ByKeyboard: Story = {
   },
 };
 
+// Two sessions on one day share their x, so the height decides which one is meant.
+export const TwoOnOneDay: Story = {
+  args: {
+    points: [points[0]!, points[2]!, { ...points[1]!, x: points[2]!.x }],
+  },
+  play: async ({ canvasElement }) => {
+    const chart = chartOf(canvasElement);
+    const { left, width } = chart.getBoundingClientRect();
+    const plot = chart
+      .querySelector(".chart__plot")!
+      .getBoundingClientRect();
+    const mouse = { pointerType: "mouse", clientX: left + width * 0.8 };
+    await fireEvent.pointerMove(chart, { ...mouse, clientY: plot.top });
+    await reads(chart, "Oct 8 · New best: 34 reps", "the higher one");
+    await fireEvent.pointerMove(chart, { ...mouse, clientY: plot.bottom });
+    await reads(chart, "Oct 28: 32 reps", "the lower one");
+  },
+};
+
 export const ByFinger: Story = {
   play: async ({ canvasElement }) => {
     const chart = chartOf(canvasElement);

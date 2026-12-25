@@ -51,6 +51,11 @@ const loading = computed(
     (!workout.value &&
       (exercises.isPending.value || dashboard.isPending.value)),
 );
+// The panels under the first one need both answers, also beside a workout in progress.
+const waiting = computed(
+  () =>
+    loading.value || exercises.isPending.value || dashboard.isPending.value,
+);
 // A failed refresh keeps what is on screen; only a read that never loaded is an error.
 const failed = computed(
   () =>
@@ -92,22 +97,9 @@ function retry() {
       :title="t('today.title')"
       :eyebrow="date"
     />
-    <template v-if="loading">
-      <AppPanel joined>
-        <AppSkeleton :bars="4" />
-      </AppPanel>
-      <AppPanel :title="t('today.since_title')">
-        <AppSkeleton />
-      </AppPanel>
-      <Teleport defer to="#aside">
-        <AppPanel aside :title="t('today.changed_title')">
-          <AppSkeleton />
-        </AppPanel>
-        <AppPanel aside :title="t('today.weekly_title')">
-          <AppSkeleton />
-        </AppPanel>
-      </Teleport>
-    </template>
+    <AppPanel v-if="loading" joined>
+      <AppSkeleton :bars="4" />
+    </AppPanel>
     <AppPanel v-else-if="failed" joined>
       <ErrorState
         :error="failed"
@@ -196,6 +188,21 @@ function retry() {
           </AppButton>
         </EmptyState>
       </AppPanel>
+    </template>
+    <template v-if="waiting">
+      <AppPanel :title="t('today.since_title')">
+        <AppSkeleton />
+      </AppPanel>
+      <Teleport defer to="#aside">
+        <AppPanel aside :title="t('today.changed_title')">
+          <AppSkeleton />
+        </AppPanel>
+        <AppPanel aside :title="t('today.weekly_title')">
+          <AppSkeleton />
+        </AppPanel>
+      </Teleport>
+    </template>
+    <template v-else-if="!failed && !firstRun">
       <AppPanel v-if="dashboard.error.value && !data">
         <ErrorState
           :error="dashboard.error.value"
