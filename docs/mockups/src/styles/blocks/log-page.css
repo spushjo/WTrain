@@ -1,0 +1,6 @@
+@layer components {
+  /* As far from the next control as the large stepper is. */
+  .log-page__control {
+    @apply mb-2;
+  }
+}

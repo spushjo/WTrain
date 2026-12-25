@@ -131,7 +131,7 @@ for (const width of [390, 1280] as const) {
 
 // What F-057 has not restyled yet. Its last part drops this filter.
 const later =
-  "since-list insight-list set-list rest-timer login checklist workout-list link-list";
+  "since-list insight-list login checklist workout-list link-list";
 const restyled = checks.filter(({ block }) => !later.split(" ").includes(block));
 
 test("screens match the DTF measurements", async ({
@@ -209,9 +209,11 @@ test("screens match the DTF measurements", async ({
     "log-session": async () => {
       await page.goto("./");
       await click("button", "Start pull-up");
-      await expect(
-        page.getByRole("button", { name: /^Log set 1/ }),
-      ).toBeVisible();
+      for (const n of [1, 2])
+        await page
+          .getByRole("button", { name: new RegExp(`^Log set ${n} `) })
+          .click();
+      await expect(page.getByRole("timer")).toBeVisible();
     },
     "log-session-offline": async () => {
       await context.setOffline(true);

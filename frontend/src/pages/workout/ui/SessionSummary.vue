@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
 import { formatChange, formatValue } from "@/shared/lib";
-import { AppBadge } from "@/shared/ui";
+import { AppBadge, StatValue } from "@/shared/ui";
 
 // One exercise of the workout against its session before (M-10); delta is null for a first session.
 export interface SessionSummaryRow {
@@ -16,17 +16,9 @@ export interface SessionSummaryRow {
 defineProps<{ rows: SessionSummaryRow[] }>();
 const { t } = useI18n();
 
-function value(row: SessionSummaryRow): string {
-  return formatValue(row.value, row.measure, {
-    reps: () => t("workout.reps", row.value),
-    time: (s) => s,
-  });
-}
-
-function line(row: SessionSummaryRow): string {
-  if (row.delta === null) return value(row);
+function change(row: SessionSummaryRow): string | undefined {
+  if (row.delta === null) return undefined;
   return t("workout.summary_change", {
-    value: value(row),
     delta: formatChange(row.delta, row.measure),
   });
 }
@@ -35,8 +27,14 @@ function line(row: SessionSummaryRow): string {
 <template>
   <ul class="session-summary">
     <li v-for="row in rows" :key="row.id" class="session-summary__item">
-      <span class="session-summary__name">{{ row.name }}</span>
-      <span class="session-summary__change">{{ line(row) }}</span>
+      <StatValue
+        :label="row.name"
+        :value="
+          formatValue(row.value, row.measure, { reps: (n) => n, time: (s) => s })
+        "
+        :unit="row.measure === 'time' ? undefined : t('workout.reps_unit')"
+        :delta="change(row)"
+      />
       <AppBadge v-if="row.isPR" class="session-summary__badge" pr>{{
         t("workout.new_best")
       }}</AppBadge>
@@ -53,22 +51,14 @@ function line(row: SessionSummaryRow): string {
 @reference "@/shared/ui/tailwind.css";
 
 .session-summary {
-  @apply m-0 flex list-none flex-col p-0;
+  @apply m-0 grid list-none grid-cols-2 gap-x-4 gap-y-5 p-0;
 }
 
 .session-summary__item {
-  @apply flex flex-wrap items-baseline gap-x-3 gap-y-1 border-b border-line py-3 first:pt-0 last:border-b-0 last:pb-0;
-}
-
-.session-summary__name {
-  @apply w-full font-bold text-ink;
-}
-
-.session-summary__change {
-  @apply text-ink tabular-nums;
+  @apply flex min-w-0 flex-col;
 }
 
 .session-summary__badge {
-  @apply self-center;
+  @apply mt-2 self-start;
 }
 </style>

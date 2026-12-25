@@ -410,12 +410,16 @@ async function remove(): Promise<void> {
           </template>
         </AppForm>
         <dl v-else class="workout-page__details">
-          <dt class="workout-page__term">{{ t("workout.notes") }}</dt>
-          <dd class="workout-page__notes">
-            {{ workout.data.value.notes || t("workout.no_notes") }}
-          </dd>
-          <dt class="workout-page__term">{{ t("workout.bodyweight") }}</dt>
-          <dd class="workout-page__description">{{ bodyweight }}</dd>
+          <div>
+            <dt class="workout-page__term">{{ t("workout.notes") }}</dt>
+            <dd class="workout-page__notes">{{
+              workout.data.value.notes || t("workout.no_notes")
+            }}</dd>
+          </div>
+          <div>
+            <dt class="workout-page__term">{{ t("workout.bodyweight") }}</dt>
+            <dd class="workout-page__description">{{ bodyweight }}</dd>
+          </div>
         </dl>
       </AppPanel>
       <AppPanel v-if="!editing">
@@ -454,23 +458,18 @@ async function remove(): Promise<void> {
 }
 
 .workout-page__details {
-  @apply flex flex-col gap-1;
+  @apply m-0 flex flex-col gap-3;
 }
 
 .workout-page__term {
-  @apply text-sm font-bold text-ink;
-}
-
-.workout-page__term + .workout-page__description,
-.workout-page__term + .workout-page__notes {
-  @apply mb-3;
+  @apply text-sm text-muted;
 }
 
 .workout-page__description {
-  @apply text-ink;
+  @apply m-0 text-ink;
 }
 
 .workout-page__notes {
-  @apply whitespace-pre-line text-ink;
+  @apply m-0 wrap-anywhere whitespace-pre-line text-ink;
 }
 </style>

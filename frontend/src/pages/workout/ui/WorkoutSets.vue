@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
+import { TargetSets } from "@/entities/analytics";
 import { formatDuration } from "@/shared/lib";
 import { AppButton, NumberStepper } from "@/shared/ui";
 
@@ -13,6 +14,7 @@ export interface WorkoutSetRow {
 defineProps<{
   name: string;
   sets: WorkoutSetRow[];
+  // What Edit's steppers count; to read, the sets say it themselves.
   measure: string;
   // Steppers and "Add set"; load and side are kept as logged (I27-3).
   editable?: boolean;
@@ -21,9 +23,9 @@ defineProps<{
 const emit = defineEmits<{ change: [id: string, value: number]; add: [] }>();
 const { t } = useI18n();
 
-function value(set: WorkoutSetRow): string {
-  if (set.reps !== null) return t("workout.reps", set.reps);
-  return set.durationMs === null ? "" : formatDuration(set.durationMs / 1000);
+// Every set has the one its exercise counts (I-06, I-07).
+function value(set: WorkoutSetRow): number {
+  return set.reps ?? (set.durationMs ?? 0) / 1000;
 }
 </script>
 
@@ -70,18 +72,13 @@ function value(set: WorkoutSetRow): string {
       @click="emit('add')"
     >{{ t("workout.add_set") }}</AppButton
     >
-    <ol
+    <TargetSets
       v-else
-      class="workout-sets__list"
-      :aria-label="t('workout.sets', { name })"
-    >
-      <li v-for="set in sets" :key="set.id" class="workout-sets__item">
-        <span class="workout-sets__index">{{
-          t("workout.set_index", { n: set.position + 1 })
-        }}</span>
-        <span class="workout-sets__value">{{ value(set) }}</span>
-      </li>
-    </ol>
+      :targets="sets.map(value)"
+      :positions="sets.map((s) => s.position)"
+      :measure="sets.some((s) => s.durationMs !== null) ? 'time' : 'reps'"
+      :label="t('workout.sets', { name })"
+    />
   </div>
 </template>
 
@@ -89,23 +86,7 @@ function value(set: WorkoutSetRow): string {
 @reference "@/shared/ui/tailwind.css";
 
 .workout-sets {
-  @apply flex flex-col gap-4;
-}
-
-.workout-sets__list {
-  @apply flex flex-col divide-y divide-line;
-}
-
-.workout-sets__item {
-  @apply flex items-baseline justify-between gap-4 py-3;
-}
-
-.workout-sets__index {
-  @apply text-sm font-medium text-muted;
-}
-
-.workout-sets__value {
-  @apply text-xl font-medium text-ink tabular-nums;
+  @apply flex flex-col gap-3;
 }
 
 .workout-sets__add {

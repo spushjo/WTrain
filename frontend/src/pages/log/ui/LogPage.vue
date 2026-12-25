@@ -526,11 +526,13 @@ function keep(set: SetEntry): void {
         <SegmentedControl
           v-if="unilateral"
           v-model="side"
+          class="log-page__control"
           :legend="t('log.side_legend')"
           :options="sideOptions"
         />
         <NumberStepper
           v-model="load"
+          class="log-page__control"
           :label="external ? t('log.load_label') : t('log.added_load_label')"
           :unit="
             units === 'imperial' ? t('log.unit_imperial') : t('log.unit_metric')
@@ -609,6 +611,11 @@ function keep(set: SetEntry): void {
 /* The page header and the action bar stick inside main, next to the shell's banner. */
 .log-page {
   @apply contents;
+}
+
+/* As far from the next control as the large stepper is. */
+.log-page__control {
+  @apply mb-2;
 }
 
 .log-page__message {

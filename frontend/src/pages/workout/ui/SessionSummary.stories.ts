@@ -47,7 +47,7 @@ const items = (canvas: HTMLElement) =>
 export const NewBest: Story = {
   play: async ({ canvasElement }) => {
     await expect(items(canvasElement)[0]).toHaveTextContent(
-      "Pull-up40 reps, +1 vs last timeNew best",
+      "Pull-up40reps+1 vs last timeNew best",
     );
   },
 };
@@ -57,7 +57,7 @@ export const Timed: Story = {
   args: { rows: [lastSession("pistol-squat"), lastSession("plank")] },
   play: async ({ canvasElement }) => {
     await expect(items(canvasElement)[1]).toHaveTextContent(
-      "Plank2:40, +0:10 vs last timeNew best",
+      "Plank2:40+0:10 vs last timeNew best",
     );
   },
 };
@@ -67,7 +67,7 @@ export const Fall: Story = {
   args: { rows: [lastSession("bar-dip")] },
   play: async ({ canvasElement }) => {
     const [item] = items(canvasElement);
-    await expect(item).toHaveTextContent("Bar dip49 reps, −1 vs last time");
+    await expect(item).toHaveTextContent("Bar dip49reps−1 vs last time");
     await expect(item).not.toHaveTextContent("New best");
   },
 };
@@ -87,7 +87,7 @@ export const FirstSession: Story = {
   },
   play: async ({ canvasElement }) => {
     await expect(items(canvasElement)[0]).toHaveTextContent(
-      "Ring row29 repsFirst session",
+      "Ring row29repsFirst session",
     );
   },
 };

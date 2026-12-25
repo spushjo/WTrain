@@ -61,6 +61,7 @@ function side(row: SetRow): string | null {
       :key="row.position"
       class="set-list__item"
       :class="{
+        'set-list__item--logged': logged(row),
         'set-list__item--current': row.status === 'current',
         'set-list__item--upcoming': row.status === 'upcoming',
         'set-list__item--failed': row.status === 'failed',
@@ -81,21 +82,23 @@ function side(row: SetRow): string | null {
         <span class="set-list__index">{{
           t("log.set_index", { n: row.position + 1 })
         }}</span>
-        <span class="set-list__value"
-        ><template v-if="row.value !== null && measure === 'time'">{{
-          formatDuration(row.value)
-        }}</template
-        ><template v-else-if="row.value !== null"
-        >{{ row.value
-        }}<span class="set-list__unit">{{
-          t("log.reps_unit")
-        }}</span></template
-        ></span
-        >
-        <span v-if="load(row.loadG)" class="set-list__detail">{{
-          load(row.loadG)
-        }}</span>
-        <span v-if="side(row)" class="set-list__detail">{{ side(row) }}</span>
+        <span class="set-list__result">
+          <span class="set-list__value"
+          ><template v-if="row.value !== null && measure === 'time'">{{
+            formatDuration(row.value)
+          }}</template
+          ><template v-else-if="row.value !== null"
+          >{{ row.value
+          }}<span class="set-list__unit">{{
+            t("log.reps_unit")
+          }}</span></template
+          ></span
+          >
+          <span v-if="load(row.loadG)" class="set-list__detail">{{
+            load(row.loadG)
+          }}</span>
+          <span v-if="side(row)" class="set-list__detail">{{ side(row) }}</span>
+        </span>
         <span v-if="row.status === 'saved'" class="set-list__status">
           <VisuallyHidden>{{ t("log.status_saved") }}</VisuallyHidden>
         </span>
@@ -111,8 +114,7 @@ function side(row: SetRow): string | null {
       </component>
       <AppButton
         v-if="row.status === 'failed'"
-        class="set-list__action"
-        variant="secondary"
+        small
         :aria-label="t('log.retry_set', { n: row.position + 1 })"
         @click="emit('retry', row.position)"
       >{{ t("log.retry") }}</AppButton
@@ -129,23 +131,49 @@ function side(row: SetRow): string | null {
 }
 
 .set-list__item {
-  @apply border-b border-line;
+  @apply flex min-h-12 items-center rounded-pill px-2;
+}
+
+/* A tap opens a logged set for correction. */
+.set-list__item--logged {
+  @apply hover:bg-selected active:bg-selected;
 }
 
 .set-list__row {
-  @apply flex min-h-14 w-full items-center gap-3 border-0 bg-transparent py-2 text-left font-body;
+  @apply flex min-w-0 flex-1 items-center self-stretch rounded-pill border-0 bg-transparent p-0 text-left font-body text-base;
 }
 
-.set-list__row:enabled {
+.set-list__item--logged .set-list__row {
   @apply cursor-pointer;
 }
 
+.set-list__item--current {
+  @apply bg-selected;
+}
+
+.set-list__icon {
+  @apply mr-3 shrink-0 text-muted;
+}
+
+.set-list__icon--saved {
+  @apply text-positive;
+}
+
+.set-list__item--current .set-list__icon {
+  @apply text-accent;
+}
+
 .set-list__index {
-  @apply w-14 text-sm text-ink;
+  @apply w-16 min-w-12 text-ink;
+}
+
+/* A load and a side go below the value when the row is too narrow. */
+.set-list__result {
+  @apply flex min-w-min flex-1 flex-wrap items-baseline gap-x-3 whitespace-nowrap;
 }
 
 .set-list__value {
-  @apply flex-1 text-xl font-bold text-ink tabular-nums;
+  @apply font-medium text-ink tabular-nums;
 }
 
 .set-list__unit {
@@ -157,50 +185,18 @@ function side(row: SetRow): string | null {
 }
 
 .set-list__status {
-  @apply flex items-center text-sm text-ink;
-}
-
-.set-list__icon {
-  @apply text-muted;
-}
-
-.set-list__icon--saved {
-  @apply text-positive;
-}
-
-.set-list__item--current .set-list__icon {
-  @apply text-accent;
+  @apply mx-2 text-sm text-ink;
 }
 
 .set-list__item--upcoming .set-list__icon {
   @apply text-check;
 }
 
-.set-list__item--failed .set-list__icon {
-  @apply text-negative;
-}
-
-.set-list__item--failed {
-  @apply flex items-center gap-3;
-}
-
-.set-list__item--failed .set-list__status {
-  @apply font-bold text-ink;
-}
-
-.set-list__action {
-  @apply shrink-0;
-}
-
 .set-list__item--upcoming .set-list__value {
   @apply font-regular text-muted;
 }
 
-.set-list__item--current {
-  @apply -mx-3 rounded-pill border-b-0 bg-selected px-3;
-}
-
-.set-list__item--current .set-list__status {
-  @apply font-bold text-ink;
+.set-list__item--failed .set-list__icon {
+  @apply text-negative;
 }
 </style>
