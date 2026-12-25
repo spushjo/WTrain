@@ -95,6 +95,10 @@ test("create an API token, use it, then revoke it", async ({
 
   await tokens.getByRole("button", { name: "Revoke" }).click();
   await expect(tokens.getByText("Revoked")).toBeVisible();
+  await expect(
+    tokens.getByRole("button", { name: "Revoke" }),
+    "a revoked token cannot be revoked again",
+  ).toHaveCount(0);
   await checkA11y(page);
   expect(
     (await api.get("api/v1/openapi.json")).status(),
