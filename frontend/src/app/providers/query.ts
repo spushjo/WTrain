@@ -12,10 +12,11 @@ export const queryClient = new QueryClient({
   // A failed refresh leaves the loaded data on screen, so the connection banner says why (05, "Offline").
   queryCache: new QueryCache({
     onError: (error, query) => {
-      const status = error instanceof ApiError ? error.status : null;
-      if (isNetworkError(error) || status === 401) useOutbox().check();
-      // What the server no longer has must not stay on screen.
-      if (status === 404) query.setState({ data: undefined });
+      if (isNetworkError(error)) useOutbox().lost("offline");
+      if (!(error instanceof ApiError)) return;
+      if (error.status === 401) useOutbox().lost("signed_out");
+      // What the server no longer has must not stay on screen; a proxy's own 404 says nothing.
+      if (error.code === "not_found") query.setState({ data: undefined });
     },
   }),
 });

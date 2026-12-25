@@ -383,11 +383,25 @@ test.describe("when a refresh fails", () => {
       0,
     );
 
+    await page.goto("history");
+    await expect(screens[5][1]).toBeVisible();
+    await page.waitForLoadState("networkidle");
+    await refreshInVain();
+    const csrf = await page.request.get("api/v1/auth/me");
+    const headers = { "X-CSRF-Token": (await csrf.json()).csrf_token };
+    for (const { id } of history.workouts.slice(0, -1))
+      await page.request.delete(`api/v1/workouts/${id}`, { headers });
+    await page.unrouteAll();
+    await page.clock.runFor(30_000);
+    await expect(
+      main.getByRole("heading", { level: 2 }),
+      "the screen is fresh again by itself, not only without its banner",
+    ).toHaveCount(1);
+
     await page.goto(`workouts/${workout}`);
     await expect(screens[1][1]).toBeVisible();
-    const csrf = await page.request.get("api/v1/auth/me");
     const gone = await page.request.delete(`api/v1/workouts/${workout}`, {
-      headers: { "X-CSRF-Token": (await csrf.json()).csrf_token },
+      headers,
     });
     expect(gone.status()).toBe(204);
     await refresh();

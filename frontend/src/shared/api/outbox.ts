@@ -43,8 +43,8 @@ export interface Outbox {
   ): Promise<unknown>;
   retry(seq: number): void;
   wake(): void;
-  // A read got no answer, or a 401: asks the server until it knows who is signed in.
-  check(): void;
+  // A read got no answer, or a 401: says so, and asks the server until it knows who is signed in.
+  lost(connection: "offline" | "signed_out"): void;
   subscribe(listener: (status: OutboxStatus) => void): () => void;
   getStatus(): OutboxStatus;
 }
@@ -88,6 +88,7 @@ export function createOutbox(options: OutboxOptions): Outbox {
   let running = false;
   let loaded = false;
   let unsure = false;
+  let again = false;
   // The entry whose refusal already brought a fresh token: a second refusal means signed out.
   let reauthenticated: number | null = null;
 
@@ -135,12 +136,16 @@ export function createOutbox(options: OutboxOptions): Outbox {
 
   // A new write joins the queue without cutting short a wait the backoff started.
   function kick(): void {
-    if (timer === undefined) void pump();
+    if (timer === undefined && !running) void pump();
   }
 
   // Nothing is sent before the stored writes are read, as they are older.
   async function pump(): Promise<void> {
-    if (running || !loaded) return;
+    if (!loaded) return;
+    if (running) {
+      again = true;
+      return;
+    }
     running = true;
     clearTimeout(timer);
     timer = undefined;
@@ -157,6 +162,10 @@ export function createOutbox(options: OutboxOptions): Outbox {
       update({ connection: "online" });
     } finally {
       running = false;
+      if (again) {
+        again = false;
+        void pump();
+      }
     }
   }
 
@@ -235,6 +244,7 @@ export function createOutbox(options: OutboxOptions): Outbox {
     const tx = (await db).transaction("entries", "readwrite");
     await Promise.all([...gone.map((key) => tx.store.delete(key)), tx.done]);
     attempt = 0;
+    unsure = false;
     update({
       pending: status.pending.filter((e) => e.seq !== entry.seq),
       failed: status.failed.filter((f) => !superseded.includes(f)),
@@ -260,8 +270,11 @@ export function createOutbox(options: OutboxOptions): Outbox {
     const entry = { ...write, seq: ++lastSeq };
     if (waiter) waiters.set(entry.seq, waiter);
     keys.set(entry.seq, store({ ...write, failed: false }));
+    // With nothing queued before it, only a failed read can be waiting, and a write does not.
+    const first = status.pending.length === 0;
     update({ pending: [...status.pending, entry] });
-    kick();
+    if (first) void pump();
+    else kick();
   }
 
   return {
@@ -287,9 +300,11 @@ export function createOutbox(options: OutboxOptions): Outbox {
     wake() {
       void pump();
     },
-    check() {
+    lost(connection) {
       unsure = true;
-      kick();
+      if (running || timer !== undefined) return;
+      update({ connection: options.isOnline() ? connection : "offline" });
+      later();
     },
     subscribe(listener) {
       listeners.add(listener);

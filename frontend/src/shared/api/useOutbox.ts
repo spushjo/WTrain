@@ -36,8 +36,8 @@ export const useOutbox = defineStore("outbox", () => {
     status.value = next;
   });
   watch(online, () => outbox.wake());
-  const { enqueue, retry, wake, check } = outbox;
-  return { status, enqueue, retry, wake, check };
+  const { enqueue, retry, wake, lost } = outbox;
+  return { status, enqueue, retry, wake, lost };
 });
 
 // Training-data writes, in order, durable across reloads and offline periods (ADR-0007, ADR-0008).
