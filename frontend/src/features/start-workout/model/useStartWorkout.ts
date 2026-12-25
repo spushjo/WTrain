@@ -3,7 +3,7 @@ import { ref } from "vue";
 import { useRouter } from "vue-router";
 import { profileQuery } from "@/entities/owner";
 import { putWorkout, putWorkoutExercise } from "@/entities/workout";
-import { type Exercise, queryKeys } from "@/shared/api";
+import { type Exercise, queryKeys, useOutbox } from "@/shared/api";
 import { uuidv7 } from "@/shared/lib";
 
 // Starts a workout with its first exercise in the profile's zone, then opens the log (05, "Log a session").
@@ -11,10 +11,16 @@ export function useStartWorkout() {
   const router = useRouter();
   const queryClient = useQueryClient();
   const profile = useQuery(profileQuery);
+  const outbox = useOutbox();
   const busy = ref(false);
   const error = ref<unknown>(null);
 
   async function start(exercise: Exercise) {
+    // Queued now, it would open only once connected: the Log screen reads the workout first (I32-9).
+    if (outbox.status.connection === "offline") {
+      error.value = new TypeError("offline");
+      return;
+    }
     busy.value = true;
     error.value = null;
     const workoutId = uuidv7();

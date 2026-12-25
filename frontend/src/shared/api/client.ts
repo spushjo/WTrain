@@ -21,6 +21,7 @@ export class ApiError extends Error {
 
 // The translation key of what went wrong; anything but an envelope is the server's fault.
 export function messageKeyOf(error: unknown): string {
+  if (isNetworkError(error)) return "common.offline_write";
   return error instanceof ApiError ? error.messageKey : "api.error.internal";
 }
 

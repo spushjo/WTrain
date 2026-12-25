@@ -233,6 +233,7 @@ const breaks = computed(() => {
         />
         <StatValue
           v-else
+          text
           :label="t('exercise_progress.typical_change')"
           :value="t('exercise_progress.not_enough_data')"
           :delta="t('exercise_progress.needs_sessions')"

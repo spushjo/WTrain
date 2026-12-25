@@ -127,6 +127,30 @@ test.describe("after a reload", () => {
     await page.waitForFunction(
       () => navigator.serviceWorker.controller !== null,
     );
+    // Opened again at the gym without signal: Today still says what to train.
+    await page.goto("./");
+    const plank = page
+      .getByRole("region", { name: "Since last trained" })
+      .getByRole("listitem")
+      .filter({ hasText: "Plank" });
+    await expect(plank).toBeVisible();
+    await page.waitForLoadState("networkidle");
+    await context.setOffline(true);
+    await page.reload();
+    await expect(
+      page.getByRole("region", { name: /^Next: / }),
+      "the kept dashboard and exercise list open Today",
+    ).toBeVisible();
+    await expect(plank, "the kept list knows a plank is timed").toContainText(
+      "Last: Dec 9, 2:40",
+    );
+    await page.getByRole("button", { name: /^Start / }).click();
+    await expect(
+      page.getByRole("alert"),
+      "a start that cannot open its Log screen says so at once",
+    ).toHaveText("You're offline. Try again once you're connected.");
+    await context.setOffline(false);
+    await page.goto("./");
     // On real time the suggestion may move on from the fixture's, so pick Pull-up by name.
     await page.getByRole("button", { name: "Choose another" }).click();
     await page
@@ -237,8 +261,16 @@ test.describe("after a reload", () => {
       .getByRole("link", { name: "Exercises" })
       .click();
     await expect(
+      page.getByRole("link", { name: "Pull-up", exact: true }),
+      "the kept exercise list",
+    ).toBeVisible();
+    await page
+      .getByRole("navigation", { name: "Main" })
+      .getByRole("link", { name: "History" })
+      .click();
+    await expect(
       page.getByText("You're offline and this hasn't been loaded before."),
-      "the exercise list is not on ADR-0007's cached list",
+      "History is not on ADR-0007's cached list",
     ).toBeVisible();
 
     await context.setOffline(false);

@@ -36,6 +36,7 @@
   },
   "common": {
     "loading": "Loading…",
+    "offline_write": "You're offline. Try again once you're connected.",
     "offline_uncached": "You're offline and this hasn't been loaded before.",
     "retry": "Try again"
   },

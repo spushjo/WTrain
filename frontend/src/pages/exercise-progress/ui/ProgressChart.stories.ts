@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/vue3-vite";
-import { expect, within } from "storybook/test";
+import { expect, userEvent, within } from "storybook/test";
 import { fixtureAnalytics } from "./fixture";
 import ProgressChart from "./ProgressChart.vue";
 
@@ -9,6 +9,14 @@ const plank = fixtureAnalytics("plank");
 const meta = {
   title: "pages/exercise-progress/ProgressChart",
   component: ProgressChart,
+  // The fixture's as-of day, or its dates carry their year from January on.
+  beforeEach: () => {
+    const now = Date.now;
+    Date.now = () => Date.parse("2026-12-13T12:00:00Z");
+    return () => {
+      Date.now = now;
+    };
+  },
   args: {
     name: pullUp.exercise.name,
     measure: "reps",
@@ -90,7 +98,7 @@ export const OneSession: Story = {
   },
 };
 
-// Three years of training: the months thin out, so their names stay apart.
+// Three years of training: a month and a day alone would name three days.
 export const Years: Story = {
   args: {
     series: Array.from({ length: 36 }, (_, i) => ({
@@ -104,6 +112,18 @@ export const Years: Story = {
   },
   play: async ({ canvasElement }) => {
     const chart = light(canvasElement).getByRole("slider");
+    await expect(texts(chart, ".chart__label")).toEqual([
+      "Feb 2024",
+      "Nov 2024",
+      "Aug 2025",
+      "May 2026",
+    ]);
+    chart.focus();
+    await userEvent.keyboard("{Home}");
+    await expect(chart, "a day of another year says so").toHaveAttribute(
+      "aria-valuetext",
+      "Jan 15, 2024: 30 reps",
+    );
     const names = [...chart.querySelectorAll(".chart__label")].map((e) =>
       e.getBoundingClientRect(),
     );

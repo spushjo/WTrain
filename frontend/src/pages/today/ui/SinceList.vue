@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
 import type { DaysSince, ExerciseRef } from "@/shared/api";
-import { formatLocalShortDate, formatValue } from "@/shared/lib";
+import { formatLocalDay, formatValue } from "@/shared/lib";
 import { AppBadge } from "@/shared/ui";
 
 const props = defineProps<{
@@ -13,7 +13,7 @@ const props = defineProps<{
 const { t } = useI18n();
 
 function last(item: DaysSince): string {
-  const date = formatLocalShortDate(item.last_local_date);
+  const date = formatLocalDay(item.last_local_date);
   return formatValue(item.last_value, props.measureOf(item.exercise_id), {
     reps: (value) => t("today.since_last", { date, value }),
     time: (value) => t("today.since_last_time", { date, value }),
