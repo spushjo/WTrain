@@ -44,7 +44,7 @@ const isExcepted = (check: Check, prop: Prop, theme: Theme) => {
 
 /** Sizes may differ by 1 px, colours by nothing. */
 const matches = (prop: Prop, got: string, wanted: string) => {
-  if (["color", "background", "border", "shadow"].includes(prop))
+  if (!["height", "padding", "gap", "radius", "type", "opacity"].includes(prop))
     return got === wanted;
   const [a, b] = [got, wanted].map((text) => text.split(/[ /]/).map(Number));
   const tolerance = prop === "type" || prop === "opacity" ? 0.05 : 1;

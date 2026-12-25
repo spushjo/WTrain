@@ -37,6 +37,7 @@
   --wt-glass: rgb(255 255 255 / 50%);
   --wt-glass-ink: #000;
   --wt-glass-line: rgb(218 218 218 / 31%);
+  --wt-tab-active: #19a3ff;
   --wt-focus: #0b5dd7;
   --wt-overlay: rgb(0 0 0 / 50%);
   --wt-shadow-floating: 0 4px 20px rgb(0 0 0 / 8%), 0 0 1px rgb(0 0 0 / 16%);
@@ -77,6 +78,7 @@
   --wt-glass: rgb(59 59 59 / 26%);
   --wt-glass-ink: #fff;
   --wt-glass-line: rgb(255 255 255 / 1%);
+  --wt-tab-active: #19a3ff;
   --wt-focus: #418af4;
   --wt-overlay: rgb(0 0 0 / 50%);
   --wt-shadow-floating: 0 4px 20px rgb(103 103 103 / 32%), 0 0 0 1px #363636;
@@ -121,6 +123,7 @@
   --color-negative: var(--wt-negative);
   --color-glass: var(--wt-glass);
   --color-glass-ink: var(--wt-glass-ink);
+  --color-tab-active: var(--wt-tab-active);
   --color-focus: var(--wt-focus);
   --color-overlay: var(--wt-overlay);
   --color-transparent: transparent;

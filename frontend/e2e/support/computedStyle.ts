@@ -8,6 +8,9 @@ export interface ComputedLook {
   background: string;
   border: string;
   shadow: string;
+  filter: string;
+  image: string;
+  backdrop: string;
   type: string;
   opacity: string;
 }
@@ -56,6 +59,9 @@ export function computedLook(element: Element): ComputedLook {
         .split(/, (?=rgb)/)
         .filter((layer) => !layer.startsWith("rgba(0, 0, 0, 0)"))
         .join(", ") || "none",
+    filter: style.filter,
+    image: style.backgroundImage,
+    backdrop: style.backdropFilter,
     type: `${px(style.fontSize)}/${px(style.lineHeight)} ${style.fontWeight}`,
     opacity: style.opacity,
   };

@@ -328,7 +328,7 @@ The mockups' `tokens.css` is the reference. The app still has the previous desig
 
 ### Colour
 
-Each colour token is defined as a raw variable `--wt-<name>` per theme and exposed to Tailwind as `--color-<name>` in `@theme inline`, which makes utilities such as `bg-surface` and `text-muted` available to `@apply`. Text is `ink`, `muted`, `accent` or `glass-ink`, or `accent-ink` on `accent-fill`; each has a contrast of at least 4.5:1 on the surfaces it is used on in both themes. `accent` is not used for text on `selected` or on the tab bar's glass (3.8:1 and 4.3:1 in the dark theme), and `positive` and `negative` colour icons only, with the word beside them in `ink`.
+Each colour token is defined as a raw variable `--wt-<name>` per theme and exposed to Tailwind as `--color-<name>` in `@theme inline`, which makes utilities such as `bg-surface` and `text-muted` available to `@apply`. Text is `ink`, `muted` or `accent`, or `accent-ink` on `accent-fill`; each has a contrast of at least 4.5:1 on the surfaces it is used on in both themes. `accent` is not used for text on `selected` (3.8:1 in the dark theme), and `positive` and `negative` colour icons only, with the word beside them in `ink`. The tab bar follows DTF without a change, as the owner asked: icons only, and the open one marked by `tab-active` (2.7:1 on a light panel) and its glow. Its links keep their names for screen readers and `aria-current`, and the page title names the open page in words.
 
 | Token | Light | Dark | Use |
 | --- | --- | --- | --- |
@@ -361,8 +361,9 @@ Each colour token is defined as a raw variable `--wt-<name>` per theme and expos
 | `--wt-positive` | `#30b03d` | `#33a03e` | The saved icon; never text |
 | `--wt-negative` | `#f0303d` | `#d6333e` | The error icon and an invalid field's border; never text |
 | `--wt-glass` | `rgb(255 255 255 / 50%)` | `rgb(59 59 59 / 26%)` | The tab bar, over a blur |
-| `--wt-glass-ink` | `#000` | `#fff` | Its icons and labels |
+| `--wt-glass-ink` | `#000` | `#fff` | Its icons |
 | `--wt-glass-line` | `rgb(218 218 218 / 31%)` | `rgb(255 255 255 / 1%)` | Its edge |
+| `--wt-tab-active` | `#19a3ff` | `#19a3ff` | The open item's icon in the tab bar, with a glow |
 | `--wt-focus` | `#0b5dd7` | `#418af4` | Keyboard focus ring |
 | `--wt-overlay` | `rgb(0 0 0 / 50%)` | `rgb(0 0 0 / 50%)` | Dialog backdrop |
 | `--wt-shadow-floating` | `0 4px 20px rgb(0 0 0 / 8%), 0 0 1px rgb(0 0 0 / 16%)` | `0 4px 20px rgb(103 103 103 / 32%), 0 0 0 1px #363636` | Menus, dialogs, toasts and banners only |
@@ -373,7 +374,7 @@ Each colour token is defined as a raw variable `--wt-<name>` per theme and expos
 | Token | Value | Use |
 | --- | --- | --- |
 | `--font-body` | Roboto (400, 500, 700), fallback system-ui | Everything: text, numbers and the wordmark. Numbers that line up use tabular figures |
-| `--text-xs` | 0.8125rem / 1.125rem | Captions, meta lines, axis labels, tab bar labels |
+| `--text-xs` | 0.8125rem / 1.125rem | Captions, meta lines, axis labels |
 | `--text-sm` | 0.9375rem / 1.375rem | Labels, links in panel headers, side column text |
 | `--text-md` | 1rem / 1.5rem | Labels of `l` buttons |
 | `--text-base` | 1.0625rem / 1.625rem | Body, list names, labels of `xl` buttons |
@@ -403,7 +404,7 @@ The first table lists the blocks proven in the mockups. The feature that builds 
 | Block | Elements and modifiers | Component | Slice | Feature | Used on |
 | --- | --- | --- | --- | --- | --- |
 | `app-shell` | `__skip`, `__header`, `__header--focused`, `__brand`, `__body`, `__main`, `__main--focused`, `__columns`, `__column--wide`, `__column--narrow` | `AppShell.vue` | `widgets/app-shell` | F-011 | Every signed-in route |
-| `nav-bar` | `__bar`, `__item`, `__item--active`, `__icon`, `__icon--filled` (the open item's icon in the tab bar) | `NavBar.vue` | `widgets/app-shell` | F-011 | Tab bar under `md`, side bar from `md` |
+| `nav-bar` | `__bar`, `__item`, `__item--active`, `__icon`, `__icon--thin` (the tab bar's own icons), `__label` (for screen readers only under `md`) | `NavBar.vue` | `widgets/app-shell` | F-011 | Tab bar under `md`, side bar from `md` |
 | `page-header` | `__eyebrow`, `__title`, `__meta`, `__actions`, `--compact` | `PageHeader.vue` | `shared/ui` | F-005 | Every screen |
 | `panel` | `__header`, `__title`, `__meta`, `__link`, `__body`, `__footer`, `--hero`, `--flush`, `--joined` (right under the page header), `--aside` (in the right column) | `AppPanel.vue` | `shared/ui` | F-005 | Every grouped section |
 | `button` | `--primary`, `--secondary`, `--ghost`, `--small` (34 px high with a 48 px hit area), `--large`, `--block`, `--busy` | `AppButton.vue` | `shared/ui` | F-005 | Everywhere |

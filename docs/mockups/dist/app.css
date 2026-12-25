@@ -4,6 +4,8 @@
 @layer theme {
   :root, :host {
     --spacing: 0.25rem;
+    --color-surface: var(--wt-surface);
+    --color-transparent: transparent;
     --font-body: "Roboto", system-ui, sans-serif;
     --text-xs: 0.8125rem;
     --text-xs--line-height: 1.125rem;
@@ -210,6 +212,7 @@
   --wt-glass: rgb(255 255 255 / 50%);
   --wt-glass-ink: #000;
   --wt-glass-line: rgb(218 218 218 / 31%);
+  --wt-tab-active: #19a3ff;
   --wt-focus: #0b5dd7;
   --wt-overlay: rgb(0 0 0 / 50%);
   --wt-shadow-floating: 0 4px 20px rgb(0 0 0 / 8%), 0 0 1px rgb(0 0 0 / 16%);
@@ -248,6 +251,7 @@
   --wt-glass: rgb(59 59 59 / 26%);
   --wt-glass-ink: #fff;
   --wt-glass-line: rgb(255 255 255 / 1%);
+  --wt-tab-active: #19a3ff;
   --wt-focus: #418af4;
   --wt-overlay: rgb(0 0 0 / 50%);
   --wt-shadow-floating: 0 4px 20px rgb(103 103 103 / 32%), 0 0 0 1px #363636;
@@ -820,6 +824,9 @@
     @media (width >= 57.8125rem) {
       padding-left: calc(var(--spacing) * 2.5);
     }
+    @media (width < 57.8125rem) {
+      background-image: linear-gradient(to top, var(--color-surface), var(--color-transparent));
+    }
   }
   .nav-bar__bar {
     display: grid;
@@ -866,19 +873,17 @@
   }
   .nav-bar__item {
     display: flex;
-    flex-direction: column;
     align-items: center;
     justify-content: center;
     border-radius: var(--radius-pill);
-    font-size: var(--text-xs);
-    line-height: var(--tw-leading, var(--text-xs--line-height));
+    font-size: var(--text-base);
+    line-height: var(--tw-leading, var(--text-base--line-height));
+    --tw-font-weight: var(--font-weight-medium);
+    font-weight: var(--font-weight-medium);
     color: var(--wt-glass-ink);
     text-decoration-line: none;
     @media (width >= 57.8125rem) {
       height: calc(var(--spacing) * 12);
-    }
-    @media (width >= 57.8125rem) {
-      flex-direction: row;
     }
     @media (width >= 57.8125rem) {
       justify-content: flex-start;
@@ -890,8 +895,8 @@
       padding-left: calc(var(--spacing) * 3);
     }
     @media (width >= 57.8125rem) {
-      font-size: var(--text-base);
-      line-height: var(--tw-leading, var(--text-base--line-height));
+      --tw-font-weight: var(--font-weight-regular);
+      font-weight: var(--font-weight-regular);
     }
     @media (width >= 57.8125rem) {
       color: var(--wt-ink);
@@ -905,42 +910,61 @@
     }
   }
   .nav-bar__item--active {
-    --tw-font-weight: var(--font-weight-medium);
-    font-weight: var(--font-weight-medium);
+    color: var(--wt-tab-active);
     @media (width >= 57.8125rem) {
       background-color: var(--wt-surface);
     }
     @media (width >= 57.8125rem) {
-      --tw-font-weight: var(--font-weight-regular);
-      font-weight: var(--font-weight-regular);
+      color: var(--wt-ink);
+    }
+  }
+  .nav-bar__label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border-width: 0;
+    @media (width >= 57.8125rem) {
+      position: static;
+      width: auto;
+      height: auto;
+      padding: 0;
+      margin: 0;
+      overflow: visible;
+      clip-path: none;
+      white-space: normal;
     }
   }
   .nav-bar__icon {
+    margin-right: calc(var(--spacing) * 3);
+    display: none;
     width: calc(var(--spacing) * 6);
     height: calc(var(--spacing) * 6);
     flex-shrink: 0;
-    @media (width >= 57.8125rem) {
-      margin-right: calc(var(--spacing) * 3);
-    }
-    @media (width >= 57.8125rem) {
-      color: var(--wt-muted);
-    }
-  }
-  .nav-bar__item--active .nav-bar__icon {
-    display: none;
+    color: var(--wt-muted);
     @media (width >= 57.8125rem) {
       display: block;
     }
-    @media (width >= 57.8125rem) {
-      color: var(--wt-accent);
-    }
   }
-  .nav-bar__item--active .nav-bar__icon--filled {
-    display: block;
+  .nav-bar__item--active .nav-bar__icon {
     color: var(--wt-accent);
+  }
+  .nav-bar__icon--thin {
+    margin-right: 0px;
+    display: block;
+    width: calc(var(--spacing) * 7);
+    height: calc(var(--spacing) * 7);
+    color: var(--wt-glass-ink);
     @media (width >= 57.8125rem) {
       display: none;
     }
+  }
+  .nav-bar__item--active .nav-bar__icon--thin {
+    color: var(--wt-tab-active);
     filter: drop-shadow(0 0 10px currentcolor);
     @supports (color: color-mix(in lab, red, red)) {
       filter: drop-shadow(0 0 10px color-mix(in srgb, currentcolor 80%, transparent));

@@ -53,31 +53,35 @@ def signed(x: float, nd: int = 1) -> str:
     return (f"+{x:.{nd}f}" if x >= 0 else f"−{abs(x):.{nd}f}") if nd else (f"+{x}" if x >= 0 else f"−{abs(x)}")
 
 
-# Drawn for WTrain on DTF's grid: 24 px, 2 px strokes, round caps and joins.
+# Drawn for WTrain to DTF's metrics: 2 px strokes with round ends, ink from 2 or 3 to 21 or 22 on a 24 px grid.
+# The tab bar has its own set, as in DTF: names in -thin, the same stroke on a 28 px grid, ink from 3.7 to 24.3.
 ICONS = {
-    "today": '<path d="M4 10.6 12 4l8 6.6V18a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M9.5 20v-4a2.5 2.5 0 0 1 5 0v4"/>',
-    "history": '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
-    "exercises": '<path d="M7 7v10M4 9.5v5M17 7v10M20 9.5v5M7 12h10"/>',
-    "settings": '<path d="M10.1 5.3L10.4 2.8L13.6 2.8L13.9 5.3L15.5 5.9L17.4 4.4L19.6 6.6L18.1 8.5L18.7 10.1L21.2 10.4L21.2 13.6L18.7 13.9L18.1 15.5L19.6 17.4L17.4 19.6L15.5 18.1L13.9 18.7L13.6 21.2L10.4 21.2L10.1 18.7L8.5 18.1L6.6 19.6L4.4 17.4L5.9 15.5L5.3 13.9L2.8 13.6L2.8 10.4L5.3 10.1L5.9 8.5L4.4 6.6L6.6 4.4L8.5 5.9z"/><circle cx="12" cy="12" r="2.8"/>',
-    "trophy": '<path d="M8 4h8v5.5a4 4 0 0 1-8 0zM8 6H4.5a3.5 3.5 0 0 0 3.7 4M16 6h3.5a3.5 3.5 0 0 1-3.7 4M12 13.5V17M8.5 20h7"/>',
-    "trend-flat": '<path d="M4 12h15M14.5 7.5 19 12l-4.5 4.5"/>',
-    "trend-down": '<path d="m4 7 5.5 5.5 3.5-3.5L20 16M20 11v5h-5"/>',
-    "clock": '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+    "today": '<path d="M4 10.7a2.5 2.5 0 0 1 .9-1.9l5.5-4.4a2.5 2.5 0 0 1 3.2 0l5.5 4.4a2.5 2.5 0 0 1 .9 1.9v6.8a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 17.5z"/><path d="M9.4 20v-4.6a1.8 1.8 0 0 1 1.8-1.8h1.6a1.8 1.8 0 0 1 1.8 1.8V20"/>',
+    "history": '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 1.5"/>',
+    "exercises": '<path stroke-width="3" d="M7.5 6.5v11M16.5 6.5v11M3.5 10v4M20.5 10v4"/><path d="M8 12h8"/>',
+    "settings": '<path d="M10 4.4A2.2 2.2 0 0 1 14 4.4A3.3 3.3 0 0 0 17.6 6.4A2.2 2.2 0 0 1 19.6 10A3.3 3.3 0 0 0 19.6 14A2.2 2.2 0 0 1 17.6 17.6A3.3 3.3 0 0 0 14 19.6A2.2 2.2 0 0 1 10 19.6A3.3 3.3 0 0 0 6.4 17.6A2.2 2.2 0 0 1 4.4 14A3.3 3.3 0 0 0 4.4 10A2.2 2.2 0 0 1 6.4 6.4A3.3 3.3 0 0 0 10 4.4z"/><circle cx="12" cy="12" r="3"/>',
+    "clock": '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 1.5"/>',
+    "today-thin": '<path d="M4.7 12.3a3 3 0 0 1 1.1-2.3l6.3-5a3 3 0 0 1 3.8 0l6.3 5a3 3 0 0 1 1.1 2.3v8a3 3 0 0 1-3 3H7.7a3 3 0 0 1-3-3z"/><path d="M11 23.3V18a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v5.3"/>',
+    "history-thin": '<circle cx="14" cy="14" r="9.3"/><path d="M14 8.8V14l3.7 1.6"/>',
+    "exercises-thin": '<path d="M4.7 11v6M23.3 11v6M11.4 14h5.2"/><rect x="7.6" y="5.2" width="3.8" height="17.6" rx="1.9"/><rect x="16.6" y="5.2" width="3.8" height="17.6" rx="1.9"/>',
+    "settings-thin": '<path d="M11.8 6.2A2.3 2.3 0 0 1 16.2 6.2A3.2 3.2 0 0 0 19.7 8.2A2.3 2.3 0 0 1 21.8 12A3.2 3.2 0 0 0 21.8 16A2.3 2.3 0 0 1 19.7 19.8A3.2 3.2 0 0 0 16.2 21.8A2.3 2.3 0 0 1 11.8 21.8A3.2 3.2 0 0 0 8.3 19.8A2.3 2.3 0 0 1 6.2 16A3.2 3.2 0 0 0 6.2 12A2.3 2.3 0 0 1 8.3 8.2A3.2 3.2 0 0 0 11.8 6.2z"/><circle cx="14" cy="14" r="3"/>',
+    "trophy": '<path d="M7 3h10v7a5 5 0 0 1-10 0zM7 6H3v1.5A3.5 3.5 0 0 0 7 11M17 6h4v1.5A3.5 3.5 0 0 1 17 11M12 15v3M8 21a3 3 0 0 1 3-3h2a3 3 0 0 1 3 3z"/>',
+    "trend-flat": '<path d="M4 12h16M13 5l7 7-7 7"/>',
+    "trend-down": '<path d="m4 6 6 6 3.5-3.5L20 16.5M20 10.5v6h-6"/>',
     "now": '<circle cx="12" cy="12" r="9" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="4" fill="var(--wt-accent-ink)" stroke="none"/>',
     "upcoming": '<circle cx="12" cy="12" r="9" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="8.5" stroke="var(--wt-field-line)" stroke-width="1"/>',
     "minus": '<path d="M5 12h14"/>',
     "plus": '<path d="M5 12h14M12 5v14"/>',
-    "tick": '<path d="m5 12.5 4.5 4.5L19 7.5"/>',
+    "tick": '<path d="m4 12.5 5 5L20 7"/>',
     # Filled: a disc in the icon's colour with its sign cut out in the colour of a label on a fill.
     "saved": '<circle cx="12" cy="12" r="10" fill="currentColor" stroke="none"/><path d="m8 12.3 2.7 2.7L16 9.5" stroke="var(--wt-accent-ink)"/>',
     "attention": '<circle cx="12" cy="12" r="10" fill="currentColor" stroke="none"/><path d="M12 7v5.5M12 16.5v.01" stroke="var(--wt-accent-ink)"/>',
-    "today-filled": '<path fill="currentColor" d="M4 10.6 12 4l8 6.6V18a2 2 0 0 1-2 2h-3.5v-4a2.5 2.5 0 0 0-5 0v4H6a2 2 0 0 1-2-2z"/>',
-    "exercises-filled": '<path stroke-width="3.2" d="M7 7.5v9M17 7.5v9"/><path d="M3.5 10v4M20.5 10v4M7 12h10"/>',
 }
 
 
 def icon(name: str, cls: str) -> str:
-    return (f'<svg class="{cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" '
+    grid = 28 if name.endswith("-thin") else 24
+    return (f'<svg class="{cls}" viewBox="0 0 {grid} {grid}" fill="none" stroke="currentColor" stroke-width="2" '
             f'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ICONS[name]}</svg>')
 
 
@@ -85,7 +89,7 @@ def page(title: str, body: str, active: str = "today", focused: bool = False) ->
     """A page in the app's frame; the focused layout has no navigation."""
     links = "".join(
         f'<a class="nav-bar__item{" nav-bar__item--active" if k == active else ""}" href="#"'
-        f'{" aria-current=page" if k == active else ""}>{icon(k, "nav-bar__icon")}{icon(f"{k}-filled", "nav-bar__icon nav-bar__icon--filled") if k == active else ""}<span>{t(f"nav.{k}")}</span></a>'
+        f'{" aria-current=page" if k == active else ""}>{icon(f"{k}-thin", "nav-bar__icon nav-bar__icon--thin")}{icon(k, "nav-bar__icon")}<span class="nav-bar__label">{t(f"nav.{k}")}</span></a>'
         for k in ("today", "history", "exercises", "settings"))
     nav = "" if focused else f'<nav class="nav-bar" aria-label="{t("nav.label")}"><div class="nav-bar__bar">{links}</div></nav>'
     return f"""<!DOCTYPE html>

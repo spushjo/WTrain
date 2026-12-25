@@ -32,6 +32,7 @@
     "--wt-glass": "--theme-color-floating-glass",
     "--wt-glass-ink": "--theme-color-floating-glass-content",
     "--wt-glass-line": "--theme-color-floating-glass-border",
+    "--wt-tab-active": "--theme-color-brand-primary-bright",
     "--wt-focus": "--theme-color-accent",
     "--wt-overlay": "Modal/default#overlay background",
     "--wt-shadow-floating": "--theme-shadow-floating",
@@ -56,13 +57,6 @@
       "dtf": "positive and negative as text, 3.29:1 to 4.04:1",
       "wtrain": "the word in primary text; the colour is on its icon",
       "reason": "contrast"
-    },
-    {
-      "id": "D3",
-      "what": "Tab bar items",
-      "dtf": "28 px icon alone; the open item differs only by colour (brand-primary-bright, 2.66:1) and its glow",
-      "wtrain": "24 px icon with its 13/18 label in the same 50 px bar; the open item has a filled icon in accent with DTF's glow and a medium label; the side bar follows DTF's outline icon and selected fill",
-      "reason": "status"
     },
     {
       "id": "D4",
@@ -109,9 +103,12 @@
       "checks": [
         {"pages": ["dashboard"], "selector": ".nav-bar__item--active", "look": "Sidebar/item-active#item", "width": 1280},
         {"pages": ["dashboard"], "selector": ".nav-bar__item:not(.nav-bar__item--active)", "look": "Sidebar/item#item", "width": 1280},
-        {"pages": ["dashboard"], "selector": ".nav-bar__item--active .nav-bar__icon:not(.nav-bar__icon--filled)", "look": "Sidebar/item-active#icon", "width": 1280},
-        {"pages": ["dashboard"], "selector": ".nav-bar__item:not(.nav-bar__item--active) .nav-bar__icon", "look": "Sidebar/item#icon", "width": 1280},
-        {"pages": ["dashboard"], "selector": ".nav-bar__bar", "look": "TabBar/page#bar", "width": 390}
+        {"pages": ["dashboard"], "selector": ".nav-bar__item--active .nav-bar__icon:not(.nav-bar__icon--thin)", "look": "Sidebar/item-active#icon", "width": 1280},
+        {"pages": ["dashboard"], "selector": ".nav-bar__item:not(.nav-bar__item--active) .nav-bar__icon:not(.nav-bar__icon--thin)", "look": "Sidebar/item#icon", "width": 1280},
+        {"pages": ["dashboard"], "selector": ".nav-bar", "look": "TabBar/page#strip", "width": 390},
+        {"pages": ["dashboard"], "selector": ".nav-bar__bar", "look": "TabBar/page#bar", "width": 390},
+        {"pages": ["dashboard"], "selector": ".nav-bar__item--active .nav-bar__icon--thin", "look": "TabBar/page#active", "width": 390},
+        {"pages": ["dashboard"], "selector": ".nav-bar__item:not(.nav-bar__item--active) .nav-bar__icon--thin", "look": "TabBar/page#item", "width": 390}
       ]
     },
     "page-header": {
@@ -222,13 +219,14 @@
       "derived_from": ["NavItem: row, label and the selected fill", "Alert: the icon of a saved set", "Radio: the icons of the current set and of those to come"],
       "checks": [
         {"pages": ["log-session"], "selector": ".set-list__item--current", "look": "NavItem/active"},
+        {"pages": ["log-session"], "selector": ".set-list__icon", "look": "NavItem/default#icon", "except": {"color": "content: the icon shows the set's state"}},
         {"pages": ["log-session"], "selector": ".set-list__index", "look": "NavItem/default#label", "except": {"height": "content: a fixed column, not a growing label"}},
         {"pages": ["log-session"], "selector": ".set-list__item:not(.set-list__item--current)", "look": "NavItem/default"}
       ]
     },
     "stepper": {
       "derived_from": ["Button minimal xl circle: both buttons", "Island", "D4: the value"],
-      "checks": [{"pages": ["log-session"], "selector": ".stepper__button", "look": "Button/minimal/xl/circle"}]
+      "checks": [{"pages": ["log-session"], "selector": ".stepper__button", "look": "Button/minimal/xl/circle"}, {"pages": ["log-session"], "selector": ".stepper__icon", "look": "Button/minimal/xl/circle#icon"}]
     },
     "segmented": {
       "derived_from": ["Button minimal xl: the options", "Reactions: the active pill's accent fill and white label", "Menu: the tick of a selected item, so colour is not the only sign"],
@@ -256,7 +254,10 @@
     "action-bar": {"derived_from": ["Navbar, turned to the bottom of the phone", "Island from md", "Button xl"]},
     "connection-banner": {
       "follows": "Alert",
-      "checks": [{"pages": ["log-session-offline"], "selector": ".connection-banner", "look": "Alert/warning", "except": {"height": "content: grows with its text"}}]
+      "checks": [
+        {"pages": ["log-session-offline"], "selector": ".connection-banner", "look": "Alert/warning", "except": {"height": "content: grows with its text"}},
+        {"pages": ["log-session-offline"], "selector": ".connection-banner__icon", "look": "Alert/warning#icon", "except": {"color": "content: DTF fixes the disc's colour inside the icon"}}
+      ]
     },
     "visually-hidden": {"derived_from": ["nothing: it is never seen"]},
     "form-field": {"follows": "Field: the message line; the label above is WTrain's own text"},

@@ -1,31 +1,44 @@
 @layer components {
   .nav-bar {
     @apply fixed inset-x-0 bottom-0 z-20 px-4 py-2 md:sticky md:top-15 md:h-fit md:w-55 md:shrink-0 md:pt-4 md:pr-2 md:pb-4 md:pl-2.5;
+
+    /* What scrolls under the tab bar fades out towards the edge of the screen. */
+    @variant max-md {
+      background-image: linear-gradient(to top, var(--color-surface), var(--color-transparent));
+    }
   }
 
   .nav-bar__bar {
-    @apply grid h-12.5 grid-cols-4 rounded-pill bg-glass text-glass-ink shadow-glass backdrop-blur-glass md:flex md:h-auto md:flex-col md:gap-1 md:rounded-none md:text-ink md:bg-transparent md:shadow-none md:backdrop-blur-none;
+    @apply grid h-12.5 grid-cols-4 rounded-pill bg-glass text-glass-ink shadow-glass backdrop-blur-glass md:flex md:h-auto md:flex-col md:gap-1 md:rounded-none md:bg-transparent md:text-ink md:shadow-none md:backdrop-blur-none;
   }
 
   .nav-bar__item {
-    @apply flex flex-col items-center justify-center rounded-pill text-xs text-glass-ink no-underline md:h-12 md:flex-row md:justify-start md:pr-2.5 md:pl-3 md:text-base md:text-ink md:hover:bg-surface;
+    @apply flex items-center justify-center rounded-pill text-base font-medium text-glass-ink no-underline md:h-12 md:justify-start md:pr-2.5 md:pl-3 md:font-regular md:text-ink md:hover:bg-surface;
   }
 
   .nav-bar__item--active {
-    @apply font-medium md:bg-surface md:font-regular;
+    @apply text-tab-active md:bg-surface md:text-ink;
+  }
+
+  /* DTF's tab bar is icons only; the label stays for screen readers. */
+  .nav-bar__label {
+    @apply sr-only md:not-sr-only;
   }
 
   .nav-bar__icon {
-    @apply size-6 shrink-0 md:mr-3 md:text-muted;
+    @apply mr-3 hidden size-6 shrink-0 text-muted md:block;
   }
 
   .nav-bar__item--active .nav-bar__icon {
-    @apply hidden md:block md:text-accent;
+    @apply text-accent;
   }
 
-  /* The tab bar has no selected fill, so there the open item's icon is filled instead. */
-  .nav-bar__item--active .nav-bar__icon--filled {
-    @apply block text-accent md:hidden;
+  .nav-bar__icon--thin {
+    @apply mr-0 block size-7 text-glass-ink md:hidden;
+  }
+
+  .nav-bar__item--active .nav-bar__icon--thin {
+    @apply text-tab-active;
 
     filter: drop-shadow(0 0 10px color-mix(in srgb, currentcolor 80%, transparent));
   }

@@ -20,6 +20,7 @@ const tokensFile = join(design, "dtf-tokens.json");
 const version = process.argv[2] ?? JSON.parse(readFileSync(tokensFile, "utf8")).artifact_version;
 for (const file of ["gallery.html", "gallery.js"]) copyFileSync(join(here, file), join(ref, file));
 
+const TAB_ICONS = { active: ".dtf-tab-bar__item_active svg", item: ".dtf-tab-bar__item:not(.dtf-tab-bar__item_active) svg" };
 // The parts worth measuring inside a specimen; "root" is the component's own element.
 const PARTS = {
   Button: { icon: "svg" },
@@ -40,7 +41,7 @@ const PARTS = {
   },
   PopularComments: { title: ".dtf-popular__title", item: ".dtf-popular__item", text: ".dtf-popular__text" },
   SkeletonContent: { bar: ".dtf-skeleton-bar" },
-  TabBar: { bar: ".dtf-tab-bar", active: ".dtf-tab-bar__item_active svg", item: ".dtf-tab-bar__item:not(.dtf-tab-bar__item_active) svg" },
+  TabBar: { bar: ".dtf-tab-bar", ...TAB_ICONS },
   Header: { bar: ".dtf-header", layout: ".dtf-header__layout" },
   Menu: { surface: ".dtf-popover__surface", selected: ".dtf-menu-item_selected", item: ".dtf-menu-item:not(.dtf-menu-item_selected)", tick: ".dtf-menu-item__tick" },
 };
@@ -106,7 +107,10 @@ for (const [width, theme] of COMBOS) {
     record(`Modal/default#${part}`, combo, await page.locator(selector).first().evaluate(computedLook));
 
   await page.goto(url(theme, "page"));
-  if (width === "390") record("TabBar/page#bar", combo, await page.locator(".dtf-tab-bar").evaluate(computedLook));
+  if (width === "390") {
+    for (const [part, selector] of Object.entries({ strip: ".dtf-bar_bottom", bar: ".dtf-tab-bar", ...TAB_ICONS }))
+      record(`TabBar/page#${part}`, combo, await page.locator(selector).first().evaluate(computedLook));
+  }
   await page.close();
 }
 await browser.close();
