@@ -1,13 +1,26 @@
 # 07 Testing strategy
 
-Summary: test-driven development rules adopted from 3x-ui and adapted to Go and Vue, the tests that are forbidden, and every test layer with what it runs against, what it must catch, its time budget and when it runs; plus fixtures, the golden-data contract and the invariant tests.
+Summary: test-driven development with scratch tests that are deleted and a few guard tests that stay, the tests that are forbidden, and every test layer with what it runs against, what it must catch, its time budget and when it runs; plus fixtures, the golden-data contract and the invariant tests.
 Read this when: you write or change any test, add a fixture, or wonder which layer should catch a bug.
 
 ## Rules
 
-Red, green, refactor. Every change starts with a test that fails for the reason the change addresses. For a feature, write the test for the first acceptance criterion, watch it fail, write the code, watch it pass, refactor with the suite green, then the next criterion. For a bug, the first commit is a test that reproduces it and fails with the reported symptom.
+Red, green, refactor. Every change with behaviour starts with a test that fails for the reason the change addresses.
 
-If a test was written after the code, prove it anyway: revert the code (or comment out the line that matters), watch the test fail, restore. A test that passes either way certifies nothing and is deleted.
+### Two kinds of tests
+
+| | Guard test | Scratch test |
+| --- | --- | --- |
+| Purpose | stops a regression the owner would notice | drives the design while the code is written |
+| Level | from outside, in one of the layers below | any, internals included; the fastest that shows the behaviour |
+| Life | committed | deleted before the pull request |
+| Name | as the layers below | `*_scratch_test.go`, `*.scratch.test.ts`, `e2e/*.scratch.spec.ts`, all ignored by git |
+
+A feature begins with one failing guard test for its main path. For a bug, that is the test that reproduces the reported symptom. The edge cases are then built one at a time, each with a scratch test: watch it fail, write the least code that passes, refactor while green.
+
+When the feature works, the suite is pruned. A test is kept only if the owner would lose something real without it and no other kept test would fail for the same fault. Another assertion or table row in an existing test is preferred to a new test, and one to three new tests per feature are usual. Always guarded are stored data and migrations, numbers the owner sees, login and access, the invariants below, and every fixed bug.
+
+Pruning must not leave a hole unseen, so the guard is proven before the pull request: for each acceptance criterion, break the code that delivers it, watch a kept test fail, restore. A test that passes either way certifies nothing and is deleted. A criterion that nothing guards is named in the pull request with the reason that is acceptable. A guard test that already exists is removed only when another one catches the same failure.
 
 Every test names the failure it catches. Go subtest names and Playwright test titles state the behaviour (`TestPutSet/side_none_on_a_unilateral_exercise`, `test('logs the suggested session and sees the summary')`), and every assertion's failure message says what went wrong in domain words: `t.Fatalf("trend for %s = %.3f, reference %.3f", ex, got, want)`.
 
@@ -15,7 +28,7 @@ When no test can reach a change (workflow YAML, Makefile wiring, a CSS layout tw
 
 ## Forbidden tests
 
-Delete any of these you write or meet in code you touch:
+Delete any of these you write or meet in code you touch. All but the last hold for scratch tests too:
 
 1. Tests of getters, setters, constants, renames, pure map lookups or inputs the function can never receive.
 2. Tests that restate the implementation: recomputing the expected value with the code's own formula or helper, or asserting that a mock was called exactly the way the code calls it.
@@ -23,7 +36,7 @@ Delete any of these you write or meet in code you touch:
 4. Assertions too weak to fail: `err != nil` alone, `len(x) > 0`, `toBeDefined()`, `toBeTruthy()` on objects, `not.toThrow()` alone, "renders without crashing".
 5. Golden files or snapshots regenerated to make a red test green. Analytics golden values come only from `tools/reference/reference.py`.
 6. Extra cases that exercise no distinct branch, and tests written to raise coverage. There is no coverage threshold.
-7. Tests of a package's internals: an unexported function, a helper, a test helper, a configuration or a third-party library's behaviour. Test what the owner or a client sees.
+7. Committed tests of a package's internals: an unexported function, a helper, a test helper, a configuration or a third-party library's behaviour. A scratch test may look inside; a guard test shows what the owner or a client sees.
 
 ## Layers
 

@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/spushjo/wtrain/blob/main/.github/claude/feature_list.schema.json",
+  "$id": "https://github.com/spushjo/wtrain/blob/main/.claude/feature_list.schema.json",
   "title": "WTrain feature list",
-  "description": "The ordered backlog. Array order is priority: an agent takes the first feature whose passes is false and whose depends_on all pass. Agents change only the passes field (.github/claude/SESSION_PROMPT.md).",
+  "description": "The ordered backlog. Array order is priority: an agent takes the first feature whose passes is false and whose depends_on all pass. Agents change only the passes field (.claude/skills/feature/SKILL.md).",
   "type": "object",
   "additionalProperties": false,
   "required": ["$schema", "features"],
@@ -35,7 +35,7 @@
           "pattern": "^As (the owner|an API client), I want .+, so that .+\\.$"
         },
         "acceptance": {
-          "description": "Given/When/Then criteria. Each becomes at least one test, written first.",
+          "description": "Given/When/Then criteria. Each is seen failing before the code exists; which tests stay is decided by docs/spec/07-testing-strategy.md, Two kinds of tests.",
           "type": "array",
           "minItems": 1,
           "items": {
@@ -50,7 +50,7 @@
           }
         },
         "tests_first": {
-          "description": "The tests to write and see fail before any production code. More tests are expected; these are the minimum.",
+          "description": "The tests to start from, seen failing before any production code. A better guard test may replace one; the pull request says so.",
           "type": "array",
           "minItems": 1,
           "items": {

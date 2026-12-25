@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "deny": [
+      "Edit(/frontend/src/shared/api/generated/**)",
+      "Edit(/internal/web/openapi/openapi.json)",
+      "Edit(/tests/testdata/history/history.json)",
+      "Edit(/tools/reference/expected/reference.json)",
+      "Edit(/docs/design/dtf-measurements.json)",
+      "Bash(git commit *--no-verify*)",
+      "Bash(git commit -n *)",
+      "Bash(git push *--no-verify*)"
+    ],
+    "ask": ["Bash(gh pr merge *)", "Bash(git clean *)"]
+  }
+}

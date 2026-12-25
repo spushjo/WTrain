@@ -296,6 +296,17 @@ jobs:
       - build-storybook
       - e2e
       - vulncheck
+      - changes
+      - a11y
+      - docker
+      - install-test
+    # Without always(), a failed job skips this one, and GitHub counts a skipped required check as passed.
+    if: always()
     runs-on: ubuntu-24.04
     steps:
-      - run: echo ok
+      - env:
+          RESULTS: ${{ toJSON(needs) }}
+          BROKEN: ${{ contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled') }}
+        run: |
+          echo "$RESULTS"
+          test "$BROKEN" = false

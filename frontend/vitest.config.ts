@@ -4,7 +4,7 @@ import { playwright } from "@vitest/browser-playwright";
 import { defineConfig, mergeConfig } from "vitest/config";
 import viteConfig from "./vite.config";
 
-// Every story renders in headless Chromium and fails on an axe violation (.github/claude/frontend.md, "Tests").
+// Every story renders in headless Chromium and fails on an axe violation (.claude/rules/frontend.md, "Tests").
 export default mergeConfig(
   viteConfig,
   defineConfig({

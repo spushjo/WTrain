@@ -5,7 +5,7 @@ Read this when: you commit, open a pull request, change the Makefile, a hook or 
 
 ## Branching
 
-Trunk-based. `main` is protected: no direct pushes, no force pushes, linear history, every required check green, branch up to date before merge. Work happens on short-lived branches named `type/short-desc` (for example `feat/log-set-prefill`, `fix/history-dst-gap`), branched from the latest `main`, merged within days, deleted after merge. Branch types are the commit types below. There are no release or develop branches; releases are tags on `main`.
+Trunk-based. `main` is protected: no direct pushes, no force pushes, linear history, every required check green, branch up to date before merge, administrators included, because agents work with the owner's account. No approval is required, since GitHub does not let the owner approve a pull request opened from that account; merging is the approval. Work happens on short-lived branches named `type/short-desc` (for example `feat/log-set-prefill`, `fix/history-dst-gap`), branched from the latest `main`, merged within days, deleted after merge. Branch types are the commit types below. There are no release or develop branches; releases are tags on `main`.
 
 Agent sessions follow the same model; a session's branch is named by the harness and treated as a `type/short-desc` branch.
 
@@ -30,7 +30,7 @@ Every commit on `main` passes `make verify`, so `git bisect run make verify` alw
 
 ## Pull requests
 
-One vertical slice per pull request: one feature from `.github/claude/feature_list.json`, or one fix, or one refactor. A pull request that would exceed about 600 changed lines outside generated files and lockfiles is split.
+One vertical slice per pull request: one feature from `.claude/feature_list.json`, or one fix, or one refactor. A pull request that would exceed about 600 changed lines outside generated files and lockfiles is split.
 
 Template, `.github/pull_request_template.md`:
 
@@ -39,7 +39,7 @@ Template, `.github/pull_request_template.md`:
 <!-- One paragraph. Link the feature (F-NNN) or issue. -->
 
 ## Test evidence
-<!-- Required. Paste the failing run from before the change and the passing run after. -->
+<!-- Required. The guard test: its failing run from before the change and its passing run after. -->
 Before (red):
 ```
 <command and its failing output, trimmed to the relevant test lines>
@@ -48,22 +48,32 @@ After (green):
 ```
 <the same command, passing>
 ```
+Tests kept, and what each guards:
+<!-- One line per new or extended test. Then the criteria no test guards, and why that is acceptable. -->
+
 End-to-end check, as a user would do it:
 <!-- Playwright spec name and result, or the manual steps and a screenshot for UI changes. -->
 
 ## Checklist
 - [ ] `make verify` passes locally
-- [ ] Spec documents updated if behaviour or contract changed (and `.github/claude/progress.md` notes any scope change)
+- [ ] Spec documents updated if behaviour or contract changed (the Handover names any scope change)
 - [ ] Migration + upgrade test included if the schema changed
 - [ ] `make gen` output committed if API structs or routes changed
-- [ ] No test was weakened, skipped or deleted to get green
+- [ ] No existing test was weakened, skipped or deleted to get green; the scratch tests of this change are gone
+
+## Handover
+<!-- The next session starts from this section. -->
+- Status: DONE | PARTIAL | BLOCKED
+- Remaining: <PARTIAL only: exactly what is left>
+- Blocker: <BLOCKED only: the format in .claude/skills/feature/SKILL.md, step 5>
+- Notes: <what the next session cannot learn from the diff, or "none">
 ~~~
 
-For a change no test can reach (workflow YAML, pure wiring), the evidence section names the command that demonstrates it instead, as .github/claude/CLAUDE.md requires.
+For a change no test can reach (workflow YAML, pure wiring), the evidence section names the command that demonstrates it instead, as .claude/CLAUDE.md requires.
 
 ## Merge strategy
 
-Squash merge only, with the pull request title (a Conventional Commit header) as the commit header and the description's "What and why" as the body. Reasons: `main` gets one commit per slice, every one of which passed CI, which keeps `bisect` and the generated changelog clean; intermediate red commits made during TDD stay on the branch. Merge commits and rebase merges are disabled in the repository settings.
+Squash merge only, with the pull request title (a Conventional Commit header) as the commit header and the pull request description as the body (repository setting "Pull request title and description"), so the test evidence and the Handover stay in `git log`, which is the only progress record. Reasons: `main` gets one commit per slice, every one of which passed CI, which keeps `bisect` and the generated changelog clean; intermediate red commits made during TDD stay on the branch. Merge commits and rebase merges are disabled in the repository settings.
 
 ## Hooks
 
@@ -108,7 +118,7 @@ The Makefile is the single entry point. Each CI job runs exactly one of these ta
 | `build-storybook` | `storybook build` (compile-checks every story) | `build-storybook` | PR |
 | `e2e` | `build`, then Playwright against `bin/wtrain` on a temp data dir (chromium, desktop and Pixel 7 projects) | `e2e` | PR |
 | `migration-test` | Go migration upgrade tests from every `tests/testdata/migrations/v*.db` (also part of `test-go`; separate target for focused runs) | none | local |
-| `verify` | `gen-check reference-check spec-check lint typecheck test build build-storybook e2e` | `verify` (needs all PR jobs; the required check) | PR |
+| `verify` | `gen-check reference-check spec-check lint typecheck test build build-storybook e2e` | `verify` (needs every job, runs even when one fails, and is red if any failed or was cancelled; the required check) | PR |
 | `vulncheck` | `govulncheck ./...` (pinned v1.11.0) | `vulncheck` | PR and nightly |
 | `audit-fe` | `npm audit --omit=dev --audit-level=high` | `audit-fe` | nightly (needs the network) |
 | `a11y` | `build`, then Playwright + axe-core over every page in both themes at 390 and 1280 px (`e2e/a11y.spec.ts`, the `a11y` Playwright project, which `e2e` leaves out) | `a11y` | nightly and PR when `frontend/` changed |
@@ -160,10 +170,10 @@ jobs:
   a11y:             { needs: changes, if: frontend changed, steps: [..., make a11y] }
   docker:           { needs: changes, if: Dockerfile or docker-compose.yml changed, steps: [checkout, make docker] }
   install-test:     { needs: changes, if: install.sh or deploy/ changed, steps: [checkout with full history, setup-go, setup-node, make deps, make install-test] }
-  verify:           { needs: [all of the above except the conditional ones], steps: [echo ok] }
+  verify:           { needs: [all of the above], if: always(), steps: [fail if any result is failure or cancelled] }
 ```
 
-Jobs that need only Node install with `npm ci` in `frontend/`, because `make deps` also runs `go mod download`, which would fetch a Go toolchain the job never uses. `make e2e` depends on `build`, so the `e2e` job builds its own binary rather than downloading one. The `race` job uses the `gcc` of the `ubuntu-24.04` image. The `verify` job is the single required status check on `main`. Third-party actions are pinned by full commit SHA with the version in a comment; Dependabot updates them weekly. No workflow runs pull-request code with secrets.
+Jobs that need only Node install with `npm ci` in `frontend/`, because `make deps` also runs `go mod download`, which would fetch a Go toolchain the job never uses. `make e2e` depends on `build`, so the `e2e` job builds its own binary rather than downloading one. The `race` job uses the `gcc` of the `ubuntu-24.04` image. The `verify` job is the single required status check on `main`. It runs with `if: always()`, because GitHub counts a skipped required check as passed, and a job whose `needs` failed is skipped. A conditional job (`a11y`, `docker`, `install-test`) may be skipped, but blocks the merge when it ran and failed. Third-party actions are pinned by full commit SHA with the version in a comment; Dependabot updates them weekly. No workflow runs pull-request code with secrets.
 
 `nightly.yml`, on `schedule: cron "17 2 * * *"` and `workflow_dispatch`: `vulncheck`, `audit-fe`, `a11y`, `install-test`. A failing nightly opens or updates one issue labelled `nightly`.
 
@@ -179,9 +189,9 @@ A release that increases the schema version also commits `tests/testdata/migrati
 
 A pull request is done when all of these hold:
 
-1. The feature's acceptance criteria in `.github/claude/feature_list.json` are met, each by at least one test, and the tests were seen failing first (evidence in the pull request).
+1. The feature's acceptance criteria in `.claude/feature_list.json` are met. Each is guarded by a kept test that was seen failing, or the pull request names it as a gap with the reason, and no scratch test is left (07-testing-strategy.md, "Two kinds of tests").
 2. The user journey works end to end in a browser against the built binary (Playwright for every journey in 07-testing-strategy.md, or recorded manual steps for purely visual changes).
 3. `make verify` passes locally and the `verify` check is green.
 4. Spec documents, generated types, translations (every key used and present), migrations and their upgrade tests are updated in the same pull request.
 5. No test, lint rule or hook was weakened, skipped or bypassed.
-6. `.github/claude/feature_list.json` changes only the `passes` flag of the delivered feature, and `.github/claude/progress.md` has the session note.
+6. `.claude/feature_list.json` changes only the `passes` flag of the delivered feature, and the pull request ends with a filled-in Handover section.

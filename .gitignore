@@ -3,3 +3,8 @@ __pycache__/
 /data/
 /internal/web/dist/
 /.claude/settings.local.json
+
+# Scratch tests are deleted before the pull request (07-testing-strategy.md, "Two kinds of tests").
+*_scratch_test.go
+*.scratch.test.ts
+*.scratch.spec.ts
