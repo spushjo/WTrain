@@ -73,8 +73,12 @@ const legendId = useId();
   @apply bg-accent-fill text-accent-ink hover:bg-accent-fill-hover active:bg-accent-fill-pressed;
 }
 
+.segmented--tight .segmented__options {
+  @apply max-sm:justify-between max-sm:gap-x-0.5;
+}
+
 .segmented--tight .segmented__option {
-  @apply max-sm:min-w-12 max-sm:flex-auto max-sm:px-1;
+  @apply max-sm:min-w-12 max-sm:px-1;
 }
 
 .segmented--tight .segmented__option--selected {

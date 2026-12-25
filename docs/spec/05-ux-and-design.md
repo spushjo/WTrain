@@ -478,7 +478,7 @@ The table lists every block; each is on at least one mockup. A component's style
 | `data-table` | `__head`, `__head--numeric`, `__row`, `__row--gap`, `__cell`, `__cell--numeric`, `__cell--date` | `DataTable.vue` | `shared/ui` | F-005 | Sessions |
 | `set-list` | `__item`, `__item--current`, `__item--upcoming`, `__item--failed` (F-031, its icon in `negative`), `__row` (a button for a logged set), `__index`, `__value`, `__unit`, `__detail`, `__status`, `__icon`, `__icon--saved`, `__action` (F-031, the Retry `AppButton`) | `SetList.vue` | `pages/log` | F-017 | Log session |
 | `stepper` | `__label`, `__target`, `__control`, `__button`, `__value`, `__unit`, `--compact` (one row; the visible label is short, "Set 1", and the accessible name full) | `NumberStepper.vue` | `shared/ui` | F-005 | Log session, workout edit, exercise form |
-| `segmented` | `__legend`, `__options`, `__option`, `__option--selected`, `__label`, `__tick`, `--tight` (RIR: six options on one row of a phone) | `SegmentedControl.vue` | `shared/ui` | F-005 | RIR, side, the Log screen's exercise, units, theme, exercise form |
+| `segmented` | `__legend`, `__options`, `__option`, `__option--selected`, `__label`, `__tick`, `--tight` (RIR: six options on one row of a phone, from 360 px) | `SegmentedControl.vue` | `shared/ui` | F-005 | RIR, side, the Log screen's exercise, units, theme, exercise form |
 | `rest-timer` | `__label`, `__time`, `__actions`, `__button` | `RestTimer.vue` | `pages/log` | F-018 | Log session |
 | `action-bar` | `__secondary` | `ActionBar.vue` | `shared/ui` | F-005 | Log session |
 | `connection-banner` | `__icon`, `__link`, `--offline`, `--syncing`, `--signed-out`, `--failed` | `ConnectionBanner.vue` | `widgets/app-shell` | F-031 | Every signed-in route |

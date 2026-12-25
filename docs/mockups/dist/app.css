@@ -523,6 +523,7 @@
     color: var(--wt-ink);
   }
   .button {
+    position: relative;
     display: inline-flex;
     min-height: calc(var(--spacing) * 10.5);
     max-width: 100%;
@@ -544,6 +545,18 @@
     font-weight: var(--font-weight-medium);
     color: var(--wt-ink);
     text-decoration-line: none;
+    &::after {
+      content: var(--tw-content);
+      position: absolute;
+    }
+    &::after {
+      content: var(--tw-content);
+      inset-inline: 0px;
+    }
+    &::after {
+      content: var(--tw-content);
+      inset-block: calc(var(--spacing) * -0.75);
+    }
   }
   .button__label {
     min-width: 0px;
@@ -554,23 +567,18 @@
   .button--large {
     min-height: calc(var(--spacing) * 12);
     padding-inline: calc(var(--spacing) * 5);
+    &::after {
+      content: var(--tw-content);
+      inset-block: 0px;
+    }
   }
   .button--small {
-    position: relative;
     min-height: calc(var(--spacing) * 8.5);
     padding-inline: calc(var(--spacing) * 3.5);
     font-size: var(--text-sm);
     line-height: var(--tw-leading, var(--text-sm--line-height));
     --tw-leading: 1;
     line-height: 1;
-    &::after {
-      content: var(--tw-content);
-      position: absolute;
-    }
-    &::after {
-      content: var(--tw-content);
-      inset-inline: 0px;
-    }
     &::after {
       content: var(--tw-content);
       inset-block: calc(var(--spacing) * -1.75);
@@ -615,7 +623,6 @@
   }
   .button.button--busy {
     pointer-events: none;
-    position: relative;
     color: transparent;
     opacity: 100%;
   }
@@ -1924,9 +1931,12 @@
     }
   }
   @media (width < 40rem) {
+    .segmented--tight .segmented__options {
+      justify-content: space-between;
+      column-gap: calc(var(--spacing) * 0.5);
+    }
     .segmented--tight .segmented__option {
       min-width: calc(var(--spacing) * 12);
-      flex: auto;
       padding-inline: var(--spacing);
     }
     .segmented--tight .segmented__option--selected {
@@ -2467,8 +2477,8 @@
   .text-input--multiline .text-input__input {
     height: calc(var(--spacing) * 17);
     padding-block: calc(var(--spacing) * 2);
-    font-size: var(--text-base);
-    line-height: var(--tw-leading, var(--text-base--line-height));
+    --tw-leading: calc(var(--spacing) * 6.5);
+    line-height: calc(var(--spacing) * 6.5);
   }
   .text-input__action {
     position: relative;

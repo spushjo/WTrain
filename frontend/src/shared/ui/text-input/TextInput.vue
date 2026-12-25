@@ -104,7 +104,7 @@ defineExpose({
 }
 
 .text-input--multiline .text-input__input {
-  @apply h-17 py-2 text-base;
+  @apply h-17 py-2 leading-6.5;
 }
 
 /* 22 px to look at, 44 px to hit. */

@@ -83,22 +83,28 @@ const tokenItems = computed<Row[]>(() =>
   }),
 );
 
-async function act(run: () => Promise<unknown>) {
+// The row whose action runs: it alone shows the spinner, and the others wait.
+const acting = ref<string | null>(null);
+
+async function act(run: () => Promise<unknown>, id: string | null = null) {
   failure.value = null;
+  acting.value = id;
   try {
     await run();
   } catch (e) {
     failure.value = t(messageKeyOf(e));
+  } finally {
+    acting.value = null;
   }
 }
 
 function endSession(id: string) {
   const session = sessions.data.value?.items.find((s) => s.id === id);
-  if (!session?.current) return act(() => revokeSession.mutateAsync(id));
+  if (!session?.current) return act(() => revokeSession.mutateAsync(id), id);
   return act(async () => {
     await logout.mutateAsync();
     await router.push({ name: "login" });
-  });
+  }, id);
 }
 
 const scopeOptions = computed(() => [
@@ -166,7 +172,8 @@ async function copy() {
         <template #action="{ item, describedBy }">
           <AppButton
             small
-            :busy="revokeSession.isPending.value || logout.isPending.value"
+            :busy="acting === item.id"
+            :disabled="acting !== null"
             :aria-describedby="describedBy"
             @click="endSession(item.id)"
           >
@@ -237,9 +244,10 @@ async function copy() {
             <AppButton
               v-if="item.action"
               small
-              :busy="revokeToken.isPending.value"
+              :busy="acting === item.id"
+              :disabled="acting !== null"
               :aria-describedby="describedBy"
-              @click="act(() => revokeToken.mutateAsync(item.id))"
+              @click="act(() => revokeToken.mutateAsync(item.id), item.id)"
             >
               {{ item.action }}
             </AppButton>
