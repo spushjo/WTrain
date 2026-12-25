@@ -17,6 +17,7 @@ import {
   PageHeader,
   SelectInput,
 } from "@/shared/ui";
+import LinkList from "./LinkList.vue";
 
 const { t } = useI18n();
 const profile = useQuery(profileQuery);
@@ -73,14 +74,12 @@ function changeTheme(choice: string) {
   <div class="settings-page">
     <PageHeader :title="t('settings.title')" />
     <AppPanel joined>
-      <div class="settings-page__links">
-        <RouterLink class="settings-page__link" :to="{ name: 'security' }">
-          {{ t("settings.security_link") }}
-        </RouterLink>
-        <RouterLink class="settings-page__link" :to="{ name: 'data' }">
-          {{ t("settings.data_link") }}
-        </RouterLink>
-      </div>
+      <LinkList
+        :items="[
+          { to: { name: 'security' }, label: t('settings.security_link') },
+          { to: { name: 'data' }, label: t('settings.data_link') },
+        ]"
+      />
     </AppPanel>
     <AppPanel :title="t('settings.profile_title')">
       <AppSkeleton v-if="profile.isPending.value" />
@@ -130,13 +129,5 @@ function changeTheme(choice: string) {
 
 .settings-page {
   @apply flex flex-col gap-2;
-}
-
-.settings-page__links {
-  @apply flex flex-col items-start gap-3;
-}
-
-.settings-page__link {
-  @apply font-bold text-accent underline-offset-4 hover:underline;
 }
 </style>

@@ -71,7 +71,7 @@ watch(
 }
 
 .rest-timer__actions {
-  @apply flex gap-2;
+  @apply flex flex-wrap gap-2;
 }
 
 .rest-timer__button {

@@ -8,7 +8,6 @@ import { ApiError, queryKeys, useOutbox } from "@/shared/api";
 import {
   AppButton,
   AppForm,
-  AppPanel,
   FormField,
   FormMessage,
   TextInput,
@@ -61,7 +60,7 @@ function submit() {
 
 <template>
   <div class="login">
-    <AppPanel class="login__panel">
+    <section class="login__panel">
       <h1 class="login__title">{{ t("login.title") }}</h1>
       <AppForm @submit.prevent="submit">
         <FormMessage v-if="error" ref="message">{{ error }}</FormMessage>
@@ -94,7 +93,7 @@ function submit() {
           {{ t("login.submit") }}
         </AppButton>
       </AppForm>
-    </AppPanel>
+    </section>
   </div>
 </template>
 
@@ -106,10 +105,12 @@ function submit() {
 }
 
 .login__panel {
-  @apply sm:w-96;
+  @apply flex flex-col gap-5 bg-surface px-4 py-5 sm:w-96 sm:rounded-panel sm:px-5;
+
+  corner-shape: superellipse(1.3);
 }
 
 .login__title {
-  @apply text-2xl text-ink;
+  @apply text-xl font-medium text-ink;
 }
 </style>

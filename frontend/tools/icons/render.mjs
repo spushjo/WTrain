@@ -7,12 +7,12 @@ import { chromium } from "@playwright/test";
 const at = (path) => new URL(path, import.meta.url);
 const font = readFileSync(
   at(
-    "../../node_modules/@fontsource/barlow-condensed/files/barlow-condensed-latin-600-normal.woff2",
+    "../../node_modules/@fontsource/roboto/files/roboto-latin-500-normal.woff2",
   ),
 ).toString("base64");
 const page = `<!doctype html><style>
 ${readFileSync(at("../../src/shared/ui/tokens.css"), "utf8")}
-@font-face { font-family: "Barlow Condensed"; font-weight: 600; src: url(data:font/woff2;base64,${font}); }
+@font-face { font-family: "Roboto"; font-weight: 500; src: url(data:font/woff2;base64,${font}); }
 body { margin: 0; } svg { display: block; width: 100vw; height: 100vh; }
 </style>${readFileSync(at("icon.svg"), "utf8")}`;
 

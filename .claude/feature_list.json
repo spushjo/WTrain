@@ -2589,7 +2589,7 @@
         "docs/adr/0019-feature-sliced-design-frontend.md",
         "docs/adr/0020-component-scoped-styles.md"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "F-060",

@@ -66,8 +66,8 @@ onBeforeUnmount(() => {
   }
 }
 
-/* Zoomed in, a bar that stays would leave no room to read the sets. */
-@media (height <= 20rem) and (width < 40rem) {
+/* Zoomed in or with large text, a bar that stays would leave no room to read the sets. */
+@media (height <= 24rem) and (width < 40rem) {
   .action-bar {
     @apply static;
   }

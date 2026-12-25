@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
-  <!-- The app icon (R3-14): accent square, "W" in Barlow Condensed. render.mjs fills in the tokens. -->
+  <!-- The app icon (R3-14): accent square, "W" in Roboto. render.mjs fills in the tokens. -->
   <rect width="512" height="512" fill="var(--wt-accent)" />
-  <text x="256" y="240" text-anchor="middle" dominant-baseline="central"
-    font-family="Barlow Condensed" font-weight="600" font-size="360"
+  <text x="256" y="257" text-anchor="middle" dominant-baseline="central"
+    font-family="Roboto" font-weight="500" font-size="320"
     fill="var(--wt-accent-ink)">W</text>
 </svg>

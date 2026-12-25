@@ -62,6 +62,13 @@ const titleId = useId();
   @apply flex items-baseline justify-between gap-3;
 }
 
+/* A phone with its text enlarged to about 150 % or more (05, "Accessibility"). */
+@media (width < 15rem) {
+  .panel__header {
+    @apply flex-wrap;
+  }
+}
+
 .panel__title {
   @apply text-xl font-medium text-ink;
 }

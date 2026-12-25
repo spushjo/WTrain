@@ -3,6 +3,18 @@
     @apply w-full border-collapse text-sm;
   }
 
+  /* A phone with enlarged text: the table scrolls, not the page, and its dates stay. */
+  @media (width < 19rem) {
+    .data-table {
+      @apply block overflow-x-auto;
+    }
+
+    .data-table__head:first-child,
+    .data-table__cell:first-child {
+      @apply sticky left-0 bg-surface;
+    }
+  }
+
   .data-table__head {
     @apply border-b border-line py-2 pr-3 text-left text-xs font-regular text-muted;
   }

@@ -16,7 +16,7 @@ WTrain keeps its own name, wordmark and icons. Nothing of DTF's identity or code
 
 The following patterns are excluded, and REVIEW.md treats them as blocking: a second typeface or decorative monospace; a border, ring, underline or shadow the reference component does not have; a colour, size or radius that is not a token; cards nested inside cards; a coloured stripe down one side of a card; gradients, except the fades under the chart's line and behind the tab bar; numbered section labels such as "01 / 02".
 
-F-057 rebuilds the app from this document in six parts. The first gave it the tokens, Roboto, the icons and the base styles; each later part brings its components and screens to their mockups. Until then, a fix to an existing screen keeps the look it finds.
+F-057 rebuilt the app from this document. Every screen follows its mockup, and `fidelity.spec.ts` measures both.
 
 ## Information architecture
 
@@ -181,7 +181,7 @@ First run. When `first_run.has_workouts` is false the hero and the analytics pan
 
 ### Log session
 
-Mockups: `log-session.html`, `log-session-load.html` (one side at a time, with added weight), `log-session-offline.html` and `log-session-finish.html` (after the last planned set). This is the focused layout: one 640 px column without navigation. Under `md` the primary action sticks to the bottom of the viewport (`action-bar`); from `md` it sits in the flow. On phones the page header is the tinted bar itself and stays at the top, so the exercise and "Finish" are always in reach.
+Mockups: `log-session.html`, `log-session-load.html` (one side at a time, with added weight), `log-session-offline.html` and `log-session-finish.html` (after the last planned set). This is the focused layout: one 640 px column without navigation. Under `md` the primary action sticks to the bottom of the viewport (`action-bar`); from `md` it sits in the flow. On phones the page header is the tinted bar itself and stays at the top, so the exercise and "Finish" are always in reach. Where a phone's screen is at most 24 rem high, as with zoom or large text, both bars scroll with the page instead, or they would hide the sets.
 
 The page header has the eyebrow "Workout · target {total} reps", the exercise name as title and a small "Finish" button. When the workout has more than one exercise, a `segmented` "Exercise" row under the header lists them in position order and switches between them; the latest added is selected, and the choice is the query string's `exercise` (the workout exercise's id), so a reload keeps it. Switching shows that exercise's logged sets and continues at its next set; a correction left open stays behind (F-020, I20-2).
 
@@ -441,7 +441,7 @@ Motion answers a touch or shows where something came from, and it is short. The 
 | Buttons, links, menu rows | None: hover and press change the colour at once, as in DTF | none |
 | Segmented option, checkbox, text field | Background, border and halo change in 100 ms | `duration-100 ease-linear` |
 | Tab bar | The tapped icon dips to 0.86, grows to 1.18 and settles; the bar follows slightly. 300 ms | `--animate-tab`, `--animate-tab-bar` |
-| A set is logged | Its green tick pops in, once, in 300 ms. The row does not move | `--animate-pop` |
+| A set is logged | Its green tick pops in, once, in 300 ms (`set-list__icon--new`). The ticks the screen opens with stand still, and the row does not move | `--animate-pop` |
 | Dialog, exercise picker | The backdrop fades in over 200 ms. The window slides up from the bottom on phones and grows from 0.9 from `sm` up, in 150 ms. It closes at once | `--animate-fade`, `--animate-sheet`, `--animate-dialog` |
 | Banner, form message, field error | Fades in over 200 ms | `--animate-fade` |
 | Skeleton | Fades between full and half strength, 1 s each way | `--animate-skeleton` |
@@ -452,7 +452,7 @@ Motion answers a touch or shows where something came from, and it is short. The 
 - Only transform, opacity, colour and `clip-path` move, plus the chart's cursor. Nothing pushes other content around.
 - An animation never delays input or a save, and nothing waits for one to end.
 - Under `prefers-reduced-motion: reduce` every duration is 0 (`base.css`, with `!important`, or a component's own transition wins over the base layer): the end state shows at once, and the skeleton and the spinner stand still. A busy button also has `aria-busy`, so nothing depends on motion.
-- `mockup.js` and the mockups' styles show the chart, the tab bar, the segmented control, the dialog and the skeleton. The rest have no moving mockup; this table is their specification for F-057.
+- `mockup.js` and the mockups' styles show the chart, the tab bar, the segmented control, the dialog and the skeleton. The rest have no moving mockup; this table is their specification.
 
 ## Components and BEM blocks
 
@@ -517,7 +517,7 @@ The page frame is DTF's, with its three breakpoints:
 | From `md` (925 px) | The 220 px side bar replaces the tab bar; the action bar sits in the flow |
 | From `lg` (1240 px) | The right column, 300 px of panels, appears beside the reading column, which stays 640 px wide. The whole frame is at most 1280 px wide |
 
-The header is 60 px high and stays at the top at every width. Under `lg` the panels of the right column follow those of the reading column. Both columns belong to the shell: a page renders into the reading column and puts the panels of the right one there with `<Teleport defer to="#aside">`. The tab bar floats over the page, so `app-shell__main` has 80 px of bottom padding under `md`. The focused layout has no tab bar and no such padding: on the Log screen the action bar is the last part of the column and sticks to the bottom edge, so it never covers what is above it, however many buttons it holds. On a screen up to 480 px high and at least 640 px wide, such as a phone held sideways, it sticks as well, also from `md`. Under 640 px wide and up to 320 px high, as in a zoomed window, it sits in the flow, because a bar that stays would leave no room for the sets. `stat-grid` has two columns and four from `sm`.
+The header is 60 px high and stays at the top at every width, except the focused layout's on a screen too short for the action bar to stay (below). Under `lg` the panels of the right column follow those of the reading column. Both columns belong to the shell: a page renders into the reading column and puts the panels of the right one there with `<Teleport defer to="#aside">`. The tab bar floats over the page, so `app-shell__main` has 80 px of bottom padding under `md`. The focused layout has no tab bar and no such padding: on the Log screen the action bar is the last part of the column and sticks to the bottom edge, so it never covers what is above it, however many buttons it holds. On a screen up to 480 px high and at least 640 px wide, such as a phone held sideways, it sticks as well, also from `md`. Under 640 px wide and up to 24 rem high (384 px, more with enlarged text), as in a zoomed window, it sits in the flow and the tinted page header scrolls away, because bars that stay would leave no room for the sets. `stat-grid` has two columns, four from `sm`, and one under 15 rem.
 
 The focused layout (Log session, Setup, Login) is the reading column alone: no navigation and no right column at any width. A route opts in with `meta: { focused: true }`. On phones the page header of Log session and Setup is the tinted bar itself, and the shell's own header is hidden.
 
@@ -537,7 +537,7 @@ Keyboard. Everything is reachable and operable with the keyboard in a logical or
 
 Target size. At least 24 by 24 CSS pixels everywhere (WCAG 2.5.8), and 48 by 48 for the stepper buttons, set rows, segmented options, the rest timer's buttons and every action on the log screen. A control that DTF draws smaller keeps its drawn size and gets a larger hit area around it (an `::after` box). A focused control is never hidden behind a sticky bar (WCAG 2.4.11): `base.css` sets the page's scroll padding to the header and the bar at the bottom: the tab bar, or the action bar at the height it has, and History's links add the height of the month above them.
 
-Colour and text. Text has a contrast of at least 4.5:1 ("Colour"). A field's edge does not reach the 3:1 of WCAG 1.4.11: like DTF's, it is a pale fill with an almost invisible border. This is an accepted exception, because every field has a visible label above it, and hover and focus draw a clear border. Status is never conveyed by colour alone: saved sets have an icon and text, "Waiting to sync" is a word, a new best on the chart is a hollow dot and the readout names it in words. Text resizes to 200 % without loss; the layout reflows at 320 px (WCAG 1.4.10). Motion is short and is removed under `prefers-reduced-motion` ("Motion").
+Colour and text. Text has a contrast of at least 4.5:1 ("Colour"). A field's edge does not reach the 3:1 of WCAG 1.4.11: like DTF's, it is a pale fill with an almost invisible border. This is an accepted exception, because every field has a visible label above it, and hover and focus draw a clear border. Status is never conveyed by colour alone: saved sets have an icon and text, "Waiting to sync" is a word, a new best on the chart is a hollow dot and the readout names it in words. Text resizes to 200 % without loss: rem breakpoints follow the browser's text size, so a window under 19 rem wide is a phone with enlarged text. There a stepper's value gives way to its buttons and the "Sessions" table scrolls inside its panel. Under 15 rem (a 360 px phone past 150 %) the value stands above the buttons, the stats stack and headers wrap (I57-3). The layout reflows at 320 px (WCAG 1.4.10). Motion is short and is removed under `prefers-reduced-motion` ("Motion").
 
 Charts. A chart is one stop for the keyboard with `role="slider"`: its name is the summary sentence, and its `aria-valuetext` is the readout ("Nov 30 · After 17-day break: 37 reps"). The arrow keys move point by point, Home and End go to the first and last, and Escape returns to the last. So every value a pointer can reach is reachable and announced without one, however many points there are. The drawing itself is `aria-hidden`.
 

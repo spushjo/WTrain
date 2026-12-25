@@ -4,4 +4,11 @@
 
     corner-shape: superellipse(1.3);
   }
+
+  /* A phone with its text enlarged to about 150 % or more (05, "Accessibility"). */
+  @media (width < 15rem) {
+    .stat-grid {
+      @apply grid-cols-1;
+    }
+  }
 }

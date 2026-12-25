@@ -84,7 +84,7 @@ Fixing the second gap added a `speccheck` rule: a feature that uses an endpoint 
 | R3-11 | F-031 | Tests for the lost-response criterion and the 401 pause. | `log-offline.spec.ts` uses `route.fetch()` then `route.abort()` on the first attempt and asserts one set; `outbox.test.ts` gets a case for the 401 pause. |
 | R3-12 | F-031 | A correction queued while the first `PUT` of the same id is pending. | Keep both entries in order; no coalescing. |
 | R3-13 | F-032 | Manifest theme colour without a raw colour outside `tokens.css`. | `vite.config.ts` reads the light `--wt-accent` from `tokens.css` at build time. |
-| R3-14 | F-032 | App icons. | One SVG source (accent square, "W" in Barlow Condensed) and committed 192 and 512 px PNGs. |
+| R3-14 | F-032 | App icons. | One SVG source (accent square, "W" in Roboto since F-057) and committed 192 and 512 px PNGs. |
 | R3-15 | F-032 | Workbox packages. | Pin `workbox-precaching`, `workbox-routing`, `workbox-strategies`, `workbox-core` and `workbox-window` at one exact version and list them in 06, "Pinned versions". |
 | R3-16 | F-032 | Where `routes.test.ts` runs. | Route matching is a pure function in `src/app/sw/routes.ts`; `app/sw` is in the Vitest `unit` project (07-testing-strategy.md). |
 | R3-17 | F-032 | Cache keys. | The service worker matches by path pattern; the client omits `as_of` on cached reads; the navigation fallback excludes `api/` and `healthz`. |
@@ -487,7 +487,7 @@ The confirmation sweep found that every fix of the first sweep holds, and six mo
 | I32-8 | F-032, 05 | The guard on a start without signal and without a kept `Me`. | Only a request that got no answer falls back to `wtrain.me`; without a copy the guard goes to `login?next=`, which shows `login.offline` while the browser is offline. A server error still stops the navigation as before. |
 | I32-9 | F-032, I31-9 | I31-9 left starting a workout offline, and the Workout screen's Edit offline, to F-032. | Non-blocking, unchanged: the Log screen of a workout started offline has no cached reads, and Edit's Save still waits for its writes. Both need screens drawn from the outbox's writes, which no criterion asks for. |
 | I32-10 | F-032 | Finish does not refetch `GET /workouts/active`, so the cached answer still names the finished workout until Today is next opened online. | Non-blocking: only a relaunch offline right after finishing online shows that "Resume"; the Log screen then shows the finished workout. |
-| I32-11 | F-032, R3-14 | Icon purpose and how the PNGs are made. | `purpose: any` only. `tools/icons/render.mjs` draws `icon.svg` in Chromium with the light tokens and Barlow Condensed 600, so the SVG holds no raw colour; rerun it when the accent changes. |
+| I32-11 | F-032, R3-14 | Icon purpose and how the PNGs are made. | `purpose: any` only. `tools/icons/render.mjs` draws `icon.svg` in Chromium with the light tokens and Roboto 500 (Barlow Condensed before F-057), so the SVG holds no raw colour; rerun it when the accent changes. |
 | I32-12 | F-032, 05 | Every `ErrorState` shows a failed query, and the offline wording depends on the error. | `ErrorState` takes `error` instead of `message` and words it itself. |
 
 ### Implementation (F-041)
