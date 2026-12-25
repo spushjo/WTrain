@@ -14,6 +14,15 @@ export const Default: Story = {};
 export const WithoutUnit: Story = {
   args: { label: "Days since", value: 9, unit: undefined },
 };
+export const Words: Story = {
+  args: {
+    label: "Typical change",
+    value: "Not enough data",
+    unit: undefined,
+    delta: "Needs 6 sessions over 3 weeks",
+    text: true,
+  },
+};
 export const Aside: Story = {
   args: { label: "Target", value: 40, unit: "reps in 5 sets", aside: true },
 };

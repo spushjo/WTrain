@@ -2,7 +2,7 @@
 import { useId } from "vue";
 import { useI18n } from "vue-i18n";
 import type { Insight } from "@/shared/api";
-import { formatLocalShortDate, formatValue } from "@/shared/lib";
+import { formatLocalDay, formatLocalShortDate, formatValue } from "@/shared/lib";
 import { AppIcon, type IconName } from "@/shared/ui";
 
 // measureOf names each exercise's measure, so a timed best reads m:ss (05, "Measure").
@@ -63,7 +63,7 @@ function words({ headline_key, params: p }: Insight): {
             t("insight.new_pr.item", {
               exercise: item.exercise,
               value: value(item.value, item.exercise_id),
-              local_date: formatLocalShortDate(item.local_date),
+              local_date: formatLocalDay(item.local_date),
             }),
           )
           .join(", "),

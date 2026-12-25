@@ -11,6 +11,11 @@
     @apply text-2xl font-medium text-ink tabular-nums;
   }
 
+  /* Words where the number is missing, on the number's line. */
+  .stat--text .stat__value {
+    @apply text-base leading-10;
+  }
+
   .stat__unit {
     @apply ml-2 text-base font-regular text-muted;
   }

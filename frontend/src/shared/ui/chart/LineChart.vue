@@ -161,6 +161,7 @@ onBeforeUnmount(() => {
         v-for="label in labels"
         :key="label.x"
         class="chart__label"
+        :class="{ 'chart__label--wide': label.text.length > 6 }"
         :style="{ '--x': label.x }"
       >{{ label.text }}</span
       >
@@ -239,6 +240,11 @@ onBeforeUnmount(() => {
   @apply absolute top-full mt-1.5 -translate-x-1/2 text-xs whitespace-nowrap text-muted tabular-nums;
 
   left: max(1.25rem, var(--x) * 1%);
+}
+
+/* A label with a year is wider, and stays inside the plot too. */
+.chart__label--wide {
+  left: max(1.75rem, var(--x) * 1%);
 }
 
 .chart__drawing {

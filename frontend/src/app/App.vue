@@ -7,15 +7,12 @@ import { AppShell } from "@/widgets/app-shell";
 const queryClient = useQueryClient();
 const outbox = useOutbox();
 
-// The banner goes when the server answers again, so what failed meanwhile must be fresh too.
+// The banner goes when the server answers again, so what failed or came from the cache is read anew.
 watch(
   () => outbox.status.connection,
   (connection) => {
     if (connection !== "online") return;
-    void queryClient.refetchQueries(
-      { type: "active", predicate: (q) => q.state.status === "error" },
-      { cancelRefetch: false },
-    );
+    void queryClient.refetchQueries({ type: "active" }, { cancelRefetch: false });
   },
 );
 </script>

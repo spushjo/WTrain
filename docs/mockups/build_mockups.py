@@ -426,7 +426,7 @@ def progress() -> str:
     for i, (day, v) in enumerate(zip(e["dates"], e["values"])):
         notes = [T("note_first")] if i == 0 else [T("note_pr")] if day in prs else []
         notes += [T("note_gap", days=breaks[day])] if day in breaks else []
-        rows += (f'<tr class="data-table__row{" data-table__row--gap" if day in breaks else ""}"><td class="data-table__cell data-table__cell--date">{short(day)}</td>'
+        rows += (f'<tr class="data-table__row{" data-table__row--gap" if day in breaks else ""}"><td class="data-table__cell">{short(day).replace(" ", "&nbsp;")}</td>'
                  f'<td class="{numeric}">{e["work_sets"][i]}</td><td class="{numeric}">{v}</td><td class="{numeric}">{signed(v - e["values"][i - 1], 0) if i else ""}</td>'
                  f'<td class="data-table__cell">{" · ".join(notes)}</td></tr>')
     heads = "".join(f'<th class="data-table__head{" data-table__head--numeric" if key in ("sets", "total", "change") else ""}" scope="col">{T(f"col_{key}")}</th>'

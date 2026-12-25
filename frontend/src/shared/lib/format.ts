@@ -8,7 +8,21 @@ function inZone(
     );
 }
 
-export const formatShortDate = inZone({ month: "short", day: "numeric" });
+const formatDay = inZone({ month: "short", day: "numeric" });
+const formatDayOfYear = inZone({
+  month: "short",
+  day: "numeric",
+  year: "numeric",
+});
+const formatYear = inZone({ year: "numeric" });
+
+// "Dec 4", or "Dec 4, 2025" when that is not this year.
+export function formatShortDate(instant: string, timeZone: string): string {
+  const thisYear = new Date(Date.now()).getFullYear();
+  return formatYear(instant, timeZone) === String(thisYear)
+    ? formatDay(instant, timeZone)
+    : formatDayOfYear(instant, timeZone);
+}
 export const formatLongDate = inZone({
   weekday: "long",
   month: "long",
@@ -19,6 +33,11 @@ export const formatTime = inZone({ hour: "numeric", minute: "2-digit" });
 // A local date (YYYY-MM-DD) already names its day: Date parses it as UTC midnight, so read it in UTC.
 export const formatLocalShortDate = (localDate: string) =>
   formatShortDate(localDate, "UTC");
+// Never with its year, for a text that already says how long ago it was.
+export const formatLocalDay = (localDate: string) =>
+  formatDay(localDate, "UTC");
+export const formatLocalShortMonth = (localDate: string) =>
+  inZone({ month: "short", year: "numeric" })(localDate, "UTC");
 export const formatLocalLongDate = (localDate: string) =>
   formatLongDate(localDate, "UTC");
 export const formatLocalMonth = (localDate: string) =>

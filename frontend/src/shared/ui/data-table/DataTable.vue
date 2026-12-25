@@ -3,7 +3,6 @@ export interface DataTableColumn {
   key: string;
   label: string;
   numeric?: boolean;
-  date?: boolean;
 }
 
 export interface DataTableRow {
@@ -41,10 +40,7 @@ defineProps<{ columns: DataTableColumn[]; rows: DataTableRow[] }>();
           v-for="column in columns"
           :key="column.key"
           class="data-table__cell"
-          :class="{
-            'data-table__cell--numeric': column.numeric,
-            'data-table__cell--date': column.date,
-          }"
+          :class="{ 'data-table__cell--numeric': column.numeric }"
         >
           {{ row.cells[column.key] }}
         </td>
@@ -80,10 +76,6 @@ defineProps<{ columns: DataTableColumn[]; rows: DataTableRow[] }>();
   @apply border-b border-line py-2 pr-3 text-ink;
 }
 
-.data-table__cell--date {
-  @apply whitespace-nowrap;
-}
-
 .data-table__row {
   @apply align-baseline;
 }
@@ -95,5 +87,13 @@ defineProps<{ columns: DataTableColumn[]; rows: DataTableRow[] }>();
 
 .data-table__row--gap .data-table__cell {
   @apply bg-sunken;
+}
+
+/* Five columns on a 320 px screen leave the last one, the note, little room. */
+@media (width < 22rem) {
+  .data-table__head,
+  .data-table__cell {
+    @apply pr-2 last:w-full last:pr-0;
+  }
 }
 </style>

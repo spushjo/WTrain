@@ -3,6 +3,7 @@ export {
   apiRequest,
   isNetworkError,
   messageKeyOf,
+  onCachedAnswer,
   queryDefaults,
   setCsrfToken,
 } from "./client";

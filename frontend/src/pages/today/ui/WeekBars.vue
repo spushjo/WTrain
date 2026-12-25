@@ -2,7 +2,7 @@
 import { computed } from "vue";
 import { useI18n } from "vue-i18n";
 import type { WeekWorkouts } from "@/shared/api";
-import { formatLocalShortDate } from "@/shared/lib";
+import { formatLocalDay } from "@/shared/lib";
 import { type ChartPoint, LineChart } from "@/shared/ui";
 
 const props = defineProps<{ weeks: readonly WeekWorkouts[] }>();
@@ -16,7 +16,7 @@ const points = computed(() =>
       key: w.week,
       x: x(i),
       value: n,
-      date: t("today.week_of", { date: formatLocalShortDate(w.monday) }),
+      date: t("today.week_of", { date: formatLocalDay(w.monday) }),
       text: w.complete
         ? t("today.weekly_value", { n }, n)
         : t("today.weekly_value_so_far", { n }, n),
@@ -35,14 +35,14 @@ const ticks = computed(() => {
 });
 const labels = computed(() =>
   props.weeks.flatMap((w, i) =>
-    i % 4 === 0 ? [{ x: x(i), text: formatLocalShortDate(w.monday) }] : [],
+    i % 4 === 0 ? [{ x: x(i), text: formatLocalDay(w.monday) }] : [],
   ),
 );
 const summary = computed(() => {
   const [first, last] = [props.weeks[0]!, props.weeks.at(-1)!];
   return t("today.weekly_chart", {
-    from: formatLocalShortDate(first.monday),
-    to: formatLocalShortDate(last.monday),
+    from: formatLocalDay(first.monday),
+    to: formatLocalDay(last.monday),
     first: first.workouts,
     last: last.workouts,
   });

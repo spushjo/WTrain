@@ -237,8 +237,16 @@ test.describe("after a reload", () => {
       .getByRole("link", { name: "Exercises" })
       .click();
     await expect(
+      page.getByRole("link", { name: "Pull-up", exact: true }),
+      "the kept exercise list",
+    ).toBeVisible();
+    await page
+      .getByRole("navigation", { name: "Main" })
+      .getByRole("link", { name: "History" })
+      .click();
+    await expect(
       page.getByText("You're offline and this hasn't been loaded before."),
-      "the exercise list is not on ADR-0007's cached list",
+      "History is not on ADR-0007's cached list",
     ).toBeVisible();
 
     await context.setOffline(false);
@@ -256,6 +264,81 @@ test.describe("after a reload", () => {
       [0, first],
       [1, second],
     ]);
+  });
+});
+
+// I57-4: the phone says it is connected, but no answer comes back, as on a gym's Wi-Fi.
+test.describe("without an open workout", () => {
+  const gym = serveFreshBinary();
+
+  test("Today opens without signal and starts once it is back", async ({
+    page,
+    context,
+    request,
+  }) => {
+    await page.addInitScript(() => {
+      Object.defineProperty(navigator, "onLine", { get: () => true });
+      window.addEventListener("online", (e) => e.stopImmediatePropagation());
+    });
+    const owner = await completeSetup(request, gym().owner);
+    await seedHistory(page, owner);
+    const day = 86_400_000;
+    await page.clock.setSystemTime(Date.now() - 2 * day);
+    await page.goto("./");
+    await page.waitForFunction(
+      () => navigator.serviceWorker.controller !== null,
+    );
+    await page.reload();
+    const plank = page
+      .getByRole("region", { name: "Since last trained" })
+      .getByRole("listitem")
+      .filter({ hasText: "Plank" });
+    await expect(plank).toBeVisible();
+    await page.waitForLoadState("networkidle");
+
+    await context.setOffline(true);
+    await page.clock.setSystemTime(Date.now());
+    await page.reload();
+    await expect(
+      page.getByRole("region", { name: /^Next: / }),
+      "the kept dashboard and exercise list open Today",
+    ).toBeVisible();
+    await expect(plank, "the kept list knows a plank is timed").toContainText(
+      /Last: .+, \d:\d\d/,
+    );
+    const long = (at: number) =>
+      new Intl.DateTimeFormat("en-US", {
+        weekday: "long",
+        month: "long",
+        day: "numeric",
+        timeZone: "Europe/Istanbul",
+      }).format(at);
+    await expect(page.getByText(long(Date.now()), { exact: true })).toBeVisible();
+    await expect(
+      page.getByText(`Numbers from ${long(Date.now() - 2 * day)}`),
+      "kept numbers say how old they are",
+    ).toBeVisible();
+    await expect(
+      page.getByRole("main").getByText(/^Offline — this may not be up to date/),
+      "an answer from the cache shows the banner",
+    ).toBeVisible();
+    const start = page.getByRole("button", { name: /^Start / });
+    await start.click();
+    await expect(
+      page.getByRole("main").getByText("You're offline. Try again once you're connected."),
+      "a start that cannot open its Log screen says so at once",
+    ).toBeVisible();
+    await checkA11y(page);
+
+    await context.setOffline(false);
+    await expect(
+      page.getByText("Numbers from"),
+      "the numbers are fetched again once the server answers",
+    ).toHaveCount(0, { timeout: 15_000 });
+    await start.click();
+    await expect(page, "the next tap asks the server again").toHaveURL(
+      /\/workouts\/[^/]+\/log/,
+    );
   });
 });
 

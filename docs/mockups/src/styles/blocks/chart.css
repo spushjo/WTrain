@@ -43,6 +43,11 @@
     left: max(1.25rem, var(--x) * 1%);
   }
 
+  /* A label with a year is wider, and stays inside the plot too. */
+  .chart__label--wide {
+    left: max(1.75rem, var(--x) * 1%);
+  }
+
   .chart__drawing {
     @apply absolute inset-0 animate-draw;
   }

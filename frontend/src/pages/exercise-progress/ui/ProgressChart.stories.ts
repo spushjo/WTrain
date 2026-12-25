@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/vue3-vite";
-import { expect, within } from "storybook/test";
+import { expect, userEvent, within } from "storybook/test";
 import { fixtureAnalytics } from "./fixture";
 import ProgressChart from "./ProgressChart.vue";
 
@@ -87,10 +87,27 @@ export const OneSession: Story = {
       "aria-valuetext",
       "Sep 28 · First session: 30 reps",
     );
+    await expect(texts(chart, ".chart__label")).toEqual(["Sep 28"]);
   },
 };
 
-// Three years of training: the months thin out, so their names stay apart.
+// The first two weeks of an exercise hold no first of a month.
+export const FirstWeeks: Story = {
+  args: {
+    series: pullUp.series.slice(1, 5),
+    notes: ["", "", "", ""],
+    gaps: [],
+  },
+  play: async ({ canvasElement }) => {
+    const chart = light(canvasElement).getByRole("slider");
+    await expect(
+      texts(chart, ".chart__label"),
+      "the axis names the first and the last session",
+    ).toEqual(["Oct 2", "Oct 16"]);
+  },
+};
+
+// Three years of training: a month and a day alone would name three days.
 export const Years: Story = {
   args: {
     series: Array.from({ length: 36 }, (_, i) => ({
@@ -104,6 +121,17 @@ export const Years: Story = {
   },
   play: async ({ canvasElement }) => {
     const chart = light(canvasElement).getByRole("slider");
+    await expect(texts(chart, ".chart__label")).toEqual([
+      "Feb 2024",
+      "Feb 2025",
+      "Feb 2026",
+    ]);
+    chart.focus();
+    await userEvent.keyboard("{Home}");
+    await expect(chart, "a day of another year says so").toHaveAttribute(
+      "aria-valuetext",
+      "Jan 15, 2024: 30 reps",
+    );
     const names = [...chart.querySelectorAll(".chart__label")].map((e) =>
       e.getBoundingClientRect(),
     );
