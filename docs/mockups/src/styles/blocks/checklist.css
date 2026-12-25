@@ -1,0 +1,25 @@
+@layer components {
+  .checklist {
+    @apply m-0 flex list-none flex-col p-0;
+  }
+
+  .checklist__item {
+    @apply flex h-12 items-center;
+  }
+
+  .checklist__icon {
+    @apply mr-3 text-check;
+  }
+
+  .checklist__icon--done {
+    @apply text-positive;
+  }
+
+  .checklist__task {
+    @apply flex h-12 flex-1 cursor-pointer items-center border-0 bg-transparent p-0 font-body text-base text-ink no-underline;
+  }
+
+  .checklist__status {
+    @apply text-sm text-muted;
+  }
+}

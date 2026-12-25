@@ -1,0 +1,31 @@
+@layer components {
+  .select-input {
+    @apply relative;
+  }
+
+  .select-input__input {
+    @apply block h-11 w-full cursor-pointer appearance-none rounded-field border border-field-line bg-field pr-9 pl-4.25 font-body text-base text-ink outline-transparent transition-colors duration-100 ease-linear hover:border-accent-subtle hover:bg-field-hover hover:shadow-field focus:border-accent focus:bg-field-hover focus:shadow-field;
+  }
+
+  .select-input__icon {
+    @apply pointer-events-none absolute top-2.75 right-3 text-muted;
+  }
+
+  .select-input__content {
+    @apply absolute inset-x-0 top-full z-10 mt-2 flex flex-col gap-1 rounded-panel bg-popover p-1.5 shadow-floating;
+
+    corner-shape: superellipse(1.3);
+  }
+
+  .select-input__option {
+    @apply flex cursor-pointer items-center justify-between rounded-item px-2.5 py-1.5 text-sm text-ink hover:bg-selected;
+  }
+
+  .select-input__option--selected {
+    @apply bg-selected font-medium;
+  }
+
+  .select-input__tick {
+    @apply text-positive;
+  }
+}

@@ -14,6 +14,6 @@
   }
 
   .connection-banner__link {
-    @apply ml-auto shrink-0 text-accent no-underline;
+    @apply relative ml-auto shrink-0 text-accent no-underline after:absolute after:-inset-3.25;
   }
 }

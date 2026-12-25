@@ -1,0 +1,13 @@
+@layer components {
+  .empty-state {
+    @apply flex flex-col items-start gap-4;
+  }
+
+  .empty-state__message {
+    @apply text-base text-ink;
+  }
+
+  .empty-state__actions {
+    @apply flex flex-wrap gap-2;
+  }
+}

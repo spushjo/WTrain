@@ -14,6 +14,8 @@
     "--wt-fill-hover": "--theme-color-button-minimal-hover",
     "--wt-fill-pressed": "--theme-color-button-minimal-pressed",
     "--wt-round": "--theme-color-round-button-background",
+    "--wt-round-ink": "--theme-color-round-button",
+    "--wt-raised": "--theme-color-button-secondary",
     "--wt-accent": "--theme-color-accent",
     "--wt-accent-strong": "--theme-color-accent-strong",
     "--wt-accent-fill": "--theme-color-accent",
@@ -36,7 +38,8 @@
     "--wt-focus": "--theme-color-accent",
     "--wt-overlay": "Modal/default#overlay background",
     "--wt-shadow-floating": "--theme-shadow-floating",
-    "--wt-shadow-field": "--theme-shadow-field"
+    "--wt-shadow-field": "--theme-shadow-field",
+    "--wt-shadow-raised": "--theme-shadow-button-secondary"
   },
   "deviations": [
     {
@@ -78,6 +81,13 @@
       "dtf": "no visible ring on most controls",
       "wtrain": "2 px accent outline, 2 px away, through :focus-visible only",
       "reason": "owner decision: focus stays visible"
+    },
+    {
+      "id": "D7",
+      "what": "Close button of an alert",
+      "dtf": "every Alert ends in a cross that removes it, or in an action",
+      "wtrain": "no cross on connection-banner and form-message",
+      "reason": "they show a state, such as being offline or a refused login, and go when it ends (05); DTF's Alert reports something that has just happened"
     }
   ],
   "icons": {
@@ -91,6 +101,9 @@
     "settings-thin": {"derived_from": "home_thin"},
     "trophy": {"follows": "achievement"},
     "arrow-right": {"follows": "arrow_right"},
+    "chevron-down": {"follows": "chevron_down"},
+    "chevron-right": {"follows": "chevron_right"},
+    "cross": {"follows": "cross"},
     "trend-up": {"derived_from": "arrow_right"},
     "trend-down": {"derived_from": "arrow_right"},
     "minus": {"follows": "minus"},
@@ -98,6 +111,7 @@
     "tick": {"follows": "tick"},
     "circle-tick": {"follows": "circle_tick"},
     "circle-attention": {"follows": "circle_attention"},
+    "circle-cross": {"follows": "circle_cross"},
     "radio-on": {"derived_from": "Radio/on#control"},
     "radio-off": {"derived_from": "Radio/off#control"}
   },
@@ -136,6 +150,7 @@
     "page-header": {
       "derived_from": ["Navbar with a title: surface, line, joined to the island below", "PostCard title and time: the two lines", "Header tint: --compact on a phone"],
       "checks": [
+        {"pages": ["history", "settings"], "selector": ".page-header", "look": "Navbar/title", "except": {"gap": "content: DTF spaces the two sides with margins", "padding": "content: the title is centred in the bar"}},
         {
           "pages": ["dashboard", "log-session"],
           "selector": ".page-header",
@@ -198,7 +213,7 @@
       ]
     },
     "button": {
-      "follows": "Button: primary, minimal (--secondary), transparent (--ghost); size l, xl for --large, m for --small",
+      "follows": "Button: primary, minimal (--secondary), and DTF's own secondary on the tinted header (--on-header); size l, xl for --large, m for --small",
       "checks": [
         {
           "pages": ["dashboard", "log-session"],
@@ -207,7 +222,14 @@
           "except": {"background": "D1 dark"}
         },
         {"pages": ["dashboard"], "selector": ".button--secondary.button--large", "look": "Button/minimal/xl"},
-        {"pages": ["log-session"], "selector": ".button--secondary.button--small", "look": "Button/minimal/m"}
+        {"pages": ["log-session"], "selector": ".button--secondary.button--small", "look": "Button/minimal/m",
+          "width": 1280
+        },
+        {
+          "pages": ["log-session"],
+          "selector": ".button--on-header",
+          "look": "Button/secondary/m",
+          "width": 390}
       ]
     },
     "badge": {"derived_from": ["Button minimal s: fill and pill shape", "PostCard time: 13/18 type"]},
@@ -253,6 +275,7 @@
     "segmented": {
       "derived_from": ["Button minimal xl: the options", "Reactions: the active pill's accent fill and white label", "Menu: the tick of a selected item, so colour is not the only sign"],
       "checks": [
+        {"pages": ["exercise-form"], "selector": ".segmented__option:not(.segmented__option--selected)", "look": "Button/minimal/xl"},
         {
           "pages": ["log-session"],
           "selector": ".segmented__option:not(.segmented__option--selected)",
@@ -282,22 +305,98 @@
       ]
     },
     "visually-hidden": {"derived_from": ["nothing: it is never seen"]},
-    "form-field": {"follows": "Field: the message line; the label above is WTrain's own text"},
-    "text-input": {"follows": "Field and Textarea"},
-    "select-input": {"follows": "Select; the open list is a Menu"},
-    "form-message": {"follows": "Alert"},
-    "login": {"derived_from": ["Island", "Field", "Button xl"]},
-    "skeleton": {"follows": "SkeletonContent and SkeletonBar"},
-    "error-state": {"derived_from": ["Alert error: icon and text", "Button minimal"]},
-    "empty-state": {"derived_from": ["Island text", "Button"]},
-    "dialog": {"follows": "Modal"},
-    "workout-sets": {"derived_from": ["NavItem: rows", "stepper in Edit"]},
-    "session-summary": {"derived_from": ["NewsWidget: rows", "badge"]},
-    "toast": {"follows": "Alert"},
-    "checklist": {"derived_from": ["NavItem: rows", "Alert: the done icon"]},
-    "exercise-picker": {"derived_from": ["Modal", "NavItem: rows"]},
-    "workout-list": {"follows": "PostCards joined in one feed; Navbar for the month"},
-    "checkbox-group": {"follows": "Checkbox"},
-    "token-list": {"derived_from": ["Author in PostCard: two-line rows", "Button minimal"]}
+    "form": {"derived_from": ["Island: DTF's modal and newsletter forms", "Button xl"]},
+    "form-field": {
+      "follows": "Field: the message line; the label above is WTrain's own text",
+      "checks": [
+        {"pages": ["settings"], "selector": ".form-field__hint", "look": "Field/default/hint#message", "except": {"height": "content: grows with its text", "type": "content: DTF's 17.94 px line is 18 px here"}},
+        {"pages": ["exercise-form"], "selector": ".form-field__error", "look": "Field/default/invalid#message", "except": {"color": "D2", "gap": "D2", "height": "content: DTF's 17.94 px line is 18 px here", "type": "content: DTF's 17.94 px line is 18 px here"}}
+      ]
+    },
+    "text-input": {
+      "follows": "Field, and Textarea for --multiline",
+      "checks": [
+        {"pages": ["login", "workout-edit", "history", "security"], "selector": ".text-input:not(.text-input--multiline)", "look": "Field/default#frame"},
+        {"pages": ["login"], "selector": ".text-input__input", "look": "Field/default#input"},
+        {"pages": ["exercise-form"], "selector": ".text-input--invalid", "look": "Field/default/invalid#frame"},
+        {"pages": ["workout-edit"], "selector": ".text-input--multiline", "look": "Textarea/default#frame"}
+      ]
+    },
+    "select-input": {
+      "follows": "Select; the open list is a Menu",
+      "checks": [
+        {"pages": ["settings", "history"], "selector": ".select-input__input", "look": "Select/default#frame", "except": {"padding": "content: the chevron lies over the field, so its room is padding", "type": "content: one line of text in a control"}},
+        {"pages": ["settings"], "selector": ".select-input__icon", "look": "Select/default#icon", "except": {"color": "D5"}},
+        {"pages": ["setup-profile"], "selector": ".select-input__content", "look": "Menu/default#surface", "except": {"height": "content: grows with its options", "padding": "content: DTF pads the list inside the surface", "gap": "content: DTF spaces its items with margins"}},
+        {"pages": ["setup-profile"], "selector": ".select-input__option--selected", "look": "Menu/default#selected", "except": {"type": "content: DTF sets 15/22 medium on the label inside", "gap": "content: a grid in DTF"}},
+        {"pages": ["setup-profile"], "selector": ".select-input__option:not(.select-input__option--selected)", "look": "Menu/default#item", "except": {"type": "content: DTF sets 15/22 on the label inside", "gap": "content: a grid in DTF"}},
+        {"pages": ["setup-profile"], "selector": ".select-input__tick", "look": "Menu/default#tick", "except": {"type": "content: an icon"}}
+      ]
+    },
+    "form-message": {
+      "follows": "Alert",
+      "checks": [
+        {"pages": ["settings"], "selector": ".form-message--success", "look": "Alert/success"},
+        {"pages": ["login-error"], "selector": ".form-message--error", "look": "Alert/error"}
+      ]
+    },
+    "login": {
+      "derived_from": ["Island", "Field", "Button xl"],
+      "checks": [{"pages": ["login"], "selector": ".login__panel", "look": "Island/title", "except": {"height": "content: grows with its text", "gap": "content: the rhythm of a form"}}]
+    },
+    "skeleton": {
+      "follows": "SkeletonContent and SkeletonBar",
+      "checks": [{"pages": ["dashboard-loading"], "selector": ".skeleton__bar", "look": "SkeletonBar/default"}]
+    },
+    "error-state": {"derived_from": ["Alert error: the icon", "Island text", "Button minimal l"]},
+    "empty-state": {"derived_from": ["Island text", "Button minimal l and primary xl"]},
+    "dialog": {
+      "follows": "Modal",
+      "checks": [
+        {"pages": ["dashboard-picker", "workout-delete"], "selector": ".dialog__overlay", "look": "Modal/default#overlay", "except": {"height": "content: the height of the window", "padding": "content: DTF's phone header adds a promotion strip"}},
+        {"pages": ["dashboard-picker", "workout-delete"], "selector": ".dialog__content", "look": "Modal/default#window", "except": {"height": "content: grows with its text"}},
+        {"pages": ["dashboard-picker", "workout-delete"], "selector": ".dialog__header", "look": "Modal/default#header", "except": {"gap": "content: DTF spaces the title with a margin"}},
+        {"pages": ["dashboard-picker", "workout-delete"], "selector": ".dialog__title", "look": "Modal/default#title"},
+        {"pages": ["dashboard-picker", "workout-delete"], "selector": ".dialog__close", "look": "Modal/default#close", "except": {"backdrop": "content: nothing scrolls under it", "type": "content: an icon"}}
+      ]
+    },
+    "workout-sets": {"derived_from": ["target-sets while reading", "stepper --compact in Edit", "Button minimal l"]},
+    "session-summary": {"derived_from": ["stat: DTF's title type", "badge"]},
+    "checklist": {
+      "derived_from": ["NavItem: rows", "Alert: the done icon", "Radio: the icon of a task to do"],
+      "checks": [{"pages": ["dashboard-first-run"], "selector": ".checklist__task", "look": "NavItem/default", "except": {"padding": "content: the row starts at the panel's edge", "radius": "content: it has no fill"}}]
+    },
+    "exercise-picker": {
+      "derived_from": ["Modal", "NavItem: rows"],
+      "checks": [{"pages": ["dashboard-picker"], "selector": ".exercise-picker__option", "look": "NavItem/default"}]
+    },
+    "workout-list": {
+      "follows": "PostCards joined in one feed; Navbar for the month",
+      "checks": [
+        {"pages": ["history"], "selector": ".workout-list__heading", "look": "Navbar/title", "except": {"type": "content: DTF sets 17/26 medium on the title inside"}},
+        {"pages": ["history"], "selector": ".workout-list__items", "look": "PostCard/feed", "except": {"height": "content: grows with its rows"}},
+        {"pages": ["history"], "selector": ".workout-list__link", "look": "PostCard/feed#title", "except": {"height": "content: the row holds the spacing", "padding": "content: the row holds the spacing"}},
+        {"pages": ["history"], "selector": ".workout-list__exercise", "look": "PostCard/feed#text", "except": {"padding": "content: the row holds the spacing"}}
+      ]
+    },
+    "checkbox-group": {
+      "follows": "Checkbox",
+      "checks": [
+        {"pages": ["security", "exercises"], "selector": ".checkbox-group__option", "look": "Checkbox/off#caption"},
+        {"pages": ["security", "exercises"], "selector": ".checkbox-group__input:not(:checked)", "look": "Checkbox/off#control", "except": {"type": "content: no text", "color": "content: no text"}},
+        {"pages": ["security"], "selector": ".checkbox-group__input:checked", "look": "Checkbox/on#control", "except": {"type": "content: no text", "color": "content: no text"}}
+      ]
+    },
+    "row-list": {
+      "derived_from": ["NewsWidget: 17/26 rows without lines", "PostCard time: the lines under a name", "PostCard header: a small minimal button at the right", "newsletter Island: text above its button, for --stacked"],
+      "checks": [
+        {"pages": ["exercises", "security"], "selector": ".row-list__name", "look": "NewsWidget/default#title", "except": {"height": "content: grows with its text"}},
+        {"pages": ["exercises", "security"], "selector": ".row-list__detail", "look": "PostCard/single#time", "except": {"height": "content: a block, not inline text"}}
+      ]
+    },
+    "link-list": {
+      "follows": "NavItem without its icon, with a chevron",
+      "checks": [{"pages": ["settings"], "selector": ".link-list__link", "look": "NavItem/default"}]
+    }
   }
 }

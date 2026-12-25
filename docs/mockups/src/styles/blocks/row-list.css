@@ -1,0 +1,34 @@
+@layer components {
+  .row-list {
+    @apply m-0 flex list-none flex-col gap-5 p-0;
+  }
+
+  .row-list__item {
+    @apply flex flex-wrap items-center gap-x-4 gap-y-3;
+  }
+
+  /* A long text above its button. */
+  .row-list--stacked .row-list__item {
+    @apply flex-col items-start;
+  }
+
+  .row-list--stacked .row-list__text {
+    @apply basis-auto;
+  }
+
+  .row-list__text {
+    @apply min-w-0 flex-1 basis-48;
+  }
+
+  .row-list__title {
+    @apply flex flex-wrap items-center gap-x-2;
+  }
+
+  .row-list__name {
+    @apply line-clamp-2 min-w-0 text-base wrap-anywhere text-ink no-underline;
+  }
+
+  .row-list__detail {
+    @apply text-xs text-muted;
+  }
+}

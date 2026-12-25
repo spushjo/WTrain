@@ -1,0 +1,13 @@
+@layer components {
+  .link-list {
+    @apply -mx-2 my-0 flex list-none flex-col p-0;
+  }
+
+  .link-list__link {
+    @apply flex h-12 items-center justify-between rounded-pill px-2 text-base text-ink no-underline hover:bg-selected;
+  }
+
+  .link-list__icon {
+    @apply text-muted;
+  }
+}

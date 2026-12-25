@@ -19,6 +19,8 @@
   --wt-fill-hover: #e5e5e5;
   --wt-fill-pressed: #dbdbdb;
   --wt-round: rgb(116 116 128 / 8%);
+  --wt-round-ink: #000;
+  --wt-raised: #fff;
   --wt-accent: #0b5dd7;
   --wt-accent-strong: #2664bf;
   --wt-accent-fill: #0b5dd7;
@@ -42,6 +44,7 @@
   --wt-overlay: rgb(0 0 0 / 50%);
   --wt-shadow-floating: 0 4px 20px rgb(0 0 0 / 8%), 0 0 1px rgb(0 0 0 / 16%);
   --wt-shadow-field: 0 0 0 3px #e6effd;
+  --wt-shadow-raised: 0 0 2px rgb(0 0 0 / 4%), 0 1px 2px rgb(0 0 0 / 10%), inset 0 -1px 0 rgb(0 0 0 / 6%);
 
   color-scheme: light;
 }
@@ -60,6 +63,8 @@
   --wt-fill-hover: #2c2c2d;
   --wt-fill-pressed: #2c2c2d;
   --wt-round: rgb(255 255 255 / 15%);
+  --wt-round-ink: #a6a6a6;
+  --wt-raised: #2c2c2d;
   --wt-accent: #418af4;
   --wt-accent-strong: #598fde;
   --wt-accent-fill: #3367b5;
@@ -83,6 +88,7 @@
   --wt-overlay: rgb(0 0 0 / 50%);
   --wt-shadow-floating: 0 4px 20px rgb(103 103 103 / 32%), 0 0 0 1px #363636;
   --wt-shadow-field: 0 0 0 3px rgb(255 255 255 / 6%);
+  --wt-shadow-raised: inset 0 0 0 1px rgb(255 255 255 / 2%), 0 1px 3px rgb(0 0 0 / 14%);
 
   color-scheme: dark;
 }
@@ -106,6 +112,8 @@
   --color-fill-hover: var(--wt-fill-hover);
   --color-fill-pressed: var(--wt-fill-pressed);
   --color-round: var(--wt-round);
+  --color-round-ink: var(--wt-round-ink);
+  --color-raised: var(--wt-raised);
   --color-accent: var(--wt-accent);
   --color-accent-strong: var(--wt-accent-strong);
   --color-accent-fill: var(--wt-accent-fill);
@@ -131,6 +139,7 @@
   --shadow-*: initial;
   --shadow-floating: var(--wt-shadow-floating);
   --shadow-field: var(--wt-shadow-field);
+  --shadow-raised: var(--wt-shadow-raised);
   --shadow-header: 0 -1px var(--wt-header);
   --shadow-field-line: inset 0 0 0 1px var(--wt-field-line);
   --shadow-line: inset 0 -1px var(--wt-line);

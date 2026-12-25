@@ -4,11 +4,11 @@
   }
 
   .data-table__head {
-    @apply border-b border-line py-2 pr-4 text-left font-medium text-muted;
+    @apply border-b border-line py-2 pr-3 text-left text-xs font-regular text-muted;
   }
 
   .data-table__cell {
-    @apply border-b border-line py-2 pr-4 text-ink;
+    @apply border-b border-line py-2 pr-3 text-ink;
   }
 
   .data-table__cell--date {

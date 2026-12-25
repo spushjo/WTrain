@@ -4,10 +4,10 @@
   }
 
   .trend-note__text {
-    @apply text-base font-medium text-ink;
+    @apply text-base text-ink;
   }
 
   .trend-note__meta {
-    @apply flex flex-wrap items-center gap-2 text-sm text-muted;
+    @apply text-xs text-muted;
   }
 }

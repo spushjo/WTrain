@@ -24,7 +24,7 @@
   }
 
   .insight-list__headline {
-    @apply text-sm font-medium text-ink no-underline;
+    @apply relative text-sm font-medium text-ink no-underline after:absolute after:-inset-1.75;
   }
 
   .insight-list__detail {

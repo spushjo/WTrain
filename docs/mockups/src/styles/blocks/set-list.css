@@ -39,15 +39,15 @@
     @apply mr-2 text-sm text-ink;
   }
 
-  .set-list__item--pending .set-list__status {
-    @apply text-muted;
-  }
-
   .set-list__item--upcoming .set-list__icon {
     @apply text-check;
   }
 
   .set-list__item--upcoming .set-list__value {
     @apply font-regular text-muted;
+  }
+
+  .set-list__item--failed .set-list__icon {
+    @apply text-negative;
   }
 }

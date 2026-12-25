@@ -20,8 +20,9 @@
     @apply bg-fill hover:bg-fill-hover active:bg-fill-pressed;
   }
 
-  .button--ghost {
-    @apply bg-transparent;
+  /* On the tinted header of a phone, where a grey pill would look dirty. */
+  .button--on-header {
+    @apply max-sm:bg-raised max-sm:shadow-raised;
   }
 
   .button--block {

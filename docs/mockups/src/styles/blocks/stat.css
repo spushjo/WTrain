@@ -19,9 +19,9 @@
     @apply text-base text-ink;
   }
 
-  .stat__delta--positive,
-  .stat__delta--negative {
-    @apply text-ink;
+  /* In the right column of a wide screen, like the panel around it. */
+  .stat--aside .stat__delta {
+    @apply lg:text-sm;
   }
 
   .stat--hero .stat__value {

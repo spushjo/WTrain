@@ -27,7 +27,20 @@
     @apply ml-2 text-base font-regular text-muted;
   }
 
+  /* One row: the label beside the control, which moves below it when there is no room. */
+  .stepper--compact {
+    @apply flex-row flex-wrap items-center justify-between pb-0;
+  }
+
+  .stepper--compact .stepper__label {
+    @apply flex-1 basis-24 text-base font-regular;
+  }
+
   .stepper--compact .stepper__value {
-    @apply w-24 text-2xl;
+    @apply min-w-24 text-2xl;
+  }
+
+  .stepper--compact .stepper__unit {
+    @apply ml-1;
   }
 }

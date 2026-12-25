@@ -15,10 +15,6 @@
     @apply lg:p-4;
   }
 
-  .panel--hero {
-    @apply gap-4;
-  }
-
   .panel--flush {
     @apply bg-transparent p-0;
   }

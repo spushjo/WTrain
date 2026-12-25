@@ -63,6 +63,7 @@ for (const width of [390, 1280] as const) {
       page,
     }) => {
       await page.setViewportSize({ width, height: 900 });
+      await page.emulateMedia({ reducedMotion: "reduce" }); // dialogs at rest
       const differences: string[] = [];
       for (const name of new Set(checks.flatMap(({ pages }) => pages))) {
         const file = pathToFileURL(resolve(docs, `mockups/${name}.html`));

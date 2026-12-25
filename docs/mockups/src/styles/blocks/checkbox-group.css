@@ -1,0 +1,33 @@
+@layer components {
+  .checkbox-group {
+    @apply m-0 min-w-0 border-0 p-0;
+  }
+
+  .checkbox-group__legend {
+    @apply mb-1 p-0 text-sm text-muted;
+  }
+
+  .checkbox-group__options {
+    @apply flex flex-col;
+  }
+
+  .checkbox-group__option {
+    @apply relative min-h-8 cursor-pointer self-start py-1 pl-6.5 text-md text-ink;
+  }
+
+  .checkbox-group__input {
+    @apply absolute top-1.75 left-0 m-0 size-4.5 cursor-pointer appearance-none rounded-check border border-field-line bg-check transition-colors duration-100 ease-linear checked:border-accent checked:bg-accent;
+  }
+
+  .checkbox-group__option:hover .checkbox-group__input {
+    @apply border-accent-subtle bg-field-hover shadow-field checked:border-accent-strong checked:bg-accent-strong;
+  }
+
+  .checkbox-group__tick {
+    @apply pointer-events-none absolute top-2 left-px hidden text-accent-ink;
+  }
+
+  .checkbox-group__input:checked + .checkbox-group__tick {
+    @apply block;
+  }
+}
