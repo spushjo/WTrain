@@ -1,24 +1,18 @@
 @layer components {
   .chart {
-    @apply flex flex-col gap-3;
+    @apply m-0 flex flex-col gap-3;
+  }
+
+  .chart__wide {
+    @apply hidden md:flex;
+  }
+
+  .chart__narrow {
+    @apply md:hidden;
   }
 
   .chart__svg {
     @apply block h-auto w-full overflow-visible;
-  }
-
-  .chart__svg--wide {
-    @apply hidden;
-  }
-
-  @media (width >= 48rem) {
-    .chart__svg--narrow {
-      @apply hidden;
-    }
-
-    .chart__svg--wide {
-      @apply block;
-    }
   }
 
   .chart__grid {
@@ -31,6 +25,15 @@
     @apply fill-muted text-xs tabular-nums;
   }
 
+  .chart__fade {
+    stop-color: var(--color-accent);
+    stop-opacity: 0.1;
+  }
+
+  .chart__fade--end {
+    stop-opacity: 0;
+  }
+
   .chart__line {
     @apply fill-none stroke-accent;
 
@@ -39,29 +42,18 @@
     stroke-linecap: round;
   }
 
-  .chart__dot {
-    @apply fill-accent stroke-surface;
+  .chart__line--break {
+    stroke-dasharray: 2 6;
+  }
+
+  .chart__best {
+    @apply fill-surface stroke-accent;
 
     stroke-width: 2;
   }
 
-  .chart__dot--pr {
-    @apply fill-surface stroke-accent;
-
-    stroke-width: 2.5;
-  }
-
-  .chart__gap {
-    @apply fill-sunken;
-  }
-
-
-  .chart__label {
-    @apply fill-ink text-sm font-medium;
-  }
-
   .chart__legend {
-    @apply flex flex-wrap items-center gap-4 text-sm text-muted;
+    @apply flex flex-wrap items-center gap-4 text-xs text-muted;
   }
 
   .chart__key {
@@ -69,14 +61,10 @@
   }
 
   .chart__swatch {
-    @apply inline-block size-3 rounded-pill border-2 border-accent bg-accent;
+    @apply inline-block size-2.5 rounded-pill border-2 border-accent bg-surface;
   }
 
-  .chart__swatch--pr {
-    @apply bg-surface;
-  }
-
-  .chart__swatch--gap {
-    @apply rounded-check border-0 bg-sunken;
+  .chart__swatch--break {
+    @apply h-0 w-4 rounded-none border-0 border-t-2 border-dotted;
   }
 }

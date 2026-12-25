@@ -1,18 +1,19 @@
 @layer components {
   .week-bars {
-    @apply flex flex-col gap-3;
+    @apply w-full max-w-90;
+  }
+
+  /* The right column is narrower than a phone, so it has its own drawing. */
+  .week-bars__narrow {
+    @apply hidden lg:flex;
+  }
+
+  .week-bars__wide {
+    @apply lg:hidden;
   }
 
   .week-bars__svg {
-    @apply block h-auto w-full max-w-90 overflow-visible;
-  }
-
-  .week-bars__svg--narrow {
-    @apply hidden lg:block;
-  }
-
-  .week-bars__svg--wide {
-    @apply lg:hidden;
+    @apply block h-auto w-full overflow-visible;
   }
 
   .week-bars__grid {
@@ -21,25 +22,25 @@
     stroke-width: 1;
   }
 
-  .week-bars__bar {
-    @apply fill-accent;
-  }
-
-  .week-bars__bar--incomplete {
-    @apply fill-transparent stroke-accent;
-
-    stroke-width: 1.5;
-  }
-
-  .week-bars__value {
-    @apply fill-ink text-xs font-medium;
-  }
-
   .week-bars__axis {
     @apply fill-muted text-xs tabular-nums;
   }
 
-  .week-bars__note {
-    @apply text-xs text-muted;
+  .week-bars__bar {
+    @apply fill-accent transition-opacity;
+  }
+
+  .week-bars__bar--incomplete {
+    @apply fill-surface stroke-accent;
+
+    stroke-width: 1.5;
+  }
+
+  .week-bars__bar--none {
+    @apply fill-muted;
+  }
+
+  .week-bars__bar--dimmed {
+    @apply opacity-40;
   }
 }

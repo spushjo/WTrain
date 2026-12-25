@@ -1,0 +1,40 @@
+@layer components {
+  .chart-frame {
+    @apply relative flex cursor-crosshair touch-pan-y flex-col gap-1 select-none;
+  }
+
+  .chart-frame__readout {
+    @apply flex w-max flex-col text-center;
+
+    margin-left: var(--readout);
+  }
+
+  .chart-frame__date {
+    @apply text-xs text-muted;
+  }
+
+  .chart-frame__value {
+    @apply text-sm font-bold text-accent;
+  }
+
+  .chart-frame__plot {
+    @apply relative;
+  }
+
+  .chart-frame__cursor {
+    @apply invisible absolute top-0 bottom-6 -ml-px w-0.5 bg-accent opacity-72;
+
+    left: calc(var(--x) * 1%);
+  }
+
+  .chart-frame--active .chart-frame__cursor {
+    @apply visible;
+  }
+
+  .chart-frame__dot {
+    @apply absolute -mt-1.5 -ml-1.5 size-3 rounded-pill border-2 border-surface bg-accent;
+
+    left: calc(var(--x) * 1%);
+    top: calc(var(--y) * 1%);
+  }
+}
