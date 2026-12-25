@@ -89,27 +89,31 @@ async function loadMore() {
 <template>
   <div class="history-page">
     <PageHeader :title="t('history.title')" />
-    <form
-      class="history-page__filters"
-      role="search"
-      :aria-label="t('history.filters')"
-      @submit.prevent
-    >
-      <FormField
-        v-slot="{ id }"
-        class="history-page__exercise"
-        :label="t('history.exercise')"
+    <AppPanel joined>
+      <form
+        class="history-page__filters"
+        role="search"
+        :aria-label="t('history.filters')"
+        @submit.prevent
       >
-        <SelectInput :id="id" v-model="exerciseId" :options="exerciseOptions" />
-      </FormField>
-      <FormField v-slot="{ id }" :label="t('history.from')">
-        <TextInput :id="id" v-model="from" type="date" />
-      </FormField>
-      <FormField v-slot="{ id }" :label="t('history.to')">
-        <TextInput :id="id" v-model="to" type="date" />
-      </FormField>
-    </form>
-    <AppSkeleton v-if="list.isPending.value || exercises.isPending.value" />
+        <FormField
+          v-slot="{ id }"
+          class="history-page__exercise"
+          :label="t('history.exercise')"
+        >
+          <SelectInput :id="id" v-model="exerciseId" :options="exerciseOptions" />
+        </FormField>
+        <FormField v-slot="{ id }" :label="t('history.from')">
+          <TextInput :id="id" v-model="from" type="date" />
+        </FormField>
+        <FormField v-slot="{ id }" :label="t('history.to')">
+          <TextInput :id="id" v-model="to" type="date" />
+        </FormField>
+      </form>
+    </AppPanel>
+    <AppPanel v-if="list.isPending.value || exercises.isPending.value">
+      <AppSkeleton />
+    </AppPanel>
     <AppPanel v-else-if="failed">
       <ErrorState
         :error="failed.error.value"
@@ -158,13 +162,11 @@ async function loadMore() {
 @reference "@/shared/ui/tailwind.css";
 
 .history-page {
-  @apply flex flex-col gap-6;
+  @apply flex flex-col gap-2;
 }
 
 .history-page__filters {
-  @apply grid grid-cols-2 gap-3 rounded-panel bg-surface px-4 py-5 sm:grid-cols-3;
-
-  corner-shape: superellipse(1.3);
+  @apply grid grid-cols-2 gap-3 sm:grid-cols-3;
 }
 
 .history-page__exercise {

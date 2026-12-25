@@ -140,8 +140,8 @@ async function copy() {
 <template>
   <div class="security-page">
     <PageHeader :title="t('security.title')" />
-    <FormMessage v-if="failure">{{ failure }}</FormMessage>
-    <AppPanel :title="t('security.sessions_title')">
+    <FormMessage v-if="failure" class="security-page__message">{{ failure }}</FormMessage>
+    <AppPanel :joined="!failure" :title="t('security.sessions_title')">
       <AppSkeleton v-if="sessions.isPending.value" />
       <ErrorState
         v-else-if="sessions.isError.value"
@@ -230,7 +230,11 @@ async function copy() {
 @reference "@/shared/ui/tailwind.css";
 
 .security-page {
-  @apply flex flex-col gap-6;
+  @apply flex flex-col gap-2;
+}
+
+.security-page__message {
+  @apply mx-4 sm:mx-0;
 }
 
 .security-page__form {

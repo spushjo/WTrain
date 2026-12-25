@@ -1,7 +1,8 @@
 /* Element defaults. No classes here: each component styles its own block (ADR-0020). */
 @layer base {
   html {
-    @apply bg-bg antialiased;
+    /* A focused control scrolls clear of the header, and of what floats at the bottom of a phone. */
+    @apply scroll-pt-15 scroll-pb-20 bg-bg antialiased md:scroll-pb-0;
   }
 
   body {

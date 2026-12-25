@@ -54,7 +54,7 @@ watch(
 @reference "@/shared/ui/tailwind.css";
 
 .rest-timer {
-  @apply flex items-center justify-between gap-3 rounded-panel bg-ink px-4 py-3 text-bg;
+  @apply flex items-center justify-between gap-3 bg-ink px-4 py-3 text-bg sm:rounded-panel;
 }
 
 .rest-timer__label {

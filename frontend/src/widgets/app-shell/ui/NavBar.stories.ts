@@ -46,7 +46,7 @@ export const Phone: Story = {
     const nav = light(canvasElement).getByRole("navigation", { name: "Main" });
     await expect(
       getComputedStyle(nav).position,
-      "under lg the bar is fixed to the bottom",
+      "under md the bar is fixed to the bottom",
     ).toBe("fixed");
   },
 };
@@ -56,7 +56,7 @@ export const Desktop: Story = {
     const nav = light(canvasElement).getByRole("navigation", { name: "Main" });
     await expect(
       getComputedStyle(nav).position,
-      "from lg the bar is a side bar",
+      "from md the bar is a side bar",
     ).toBe("sticky");
   },
 };

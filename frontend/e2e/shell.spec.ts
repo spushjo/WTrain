@@ -1,10 +1,12 @@
 import {
   type APIRequestContext,
   expect,
+  type Locator,
   type Page,
   test,
 } from "@playwright/test";
 import { checkA11y } from "./support/axe";
+import { seedHistory } from "./support/seed";
 import { type Owner, serveFreshBinary } from "./support/server";
 import { completeSetup } from "./support/setup";
 
@@ -44,9 +46,9 @@ test("the navigation is a bottom bar on a phone and a side bar on a desktop", as
   );
   expect(await nav.boundingBox(), "a bar along the bottom edge").toEqual({
     x: 0,
-    y: 844 - 64 - 1,
+    y: 844 - 66,
     width: 390,
-    height: 64 + 1,
+    height: 66,
   });
 
   await page.goto("./settings/security");
@@ -57,13 +59,139 @@ test("the navigation is a bottom bar on a phone and a side bar on a desktop", as
   await expect(nav.locator('[aria-current="page"]')).toHaveCount(1);
 
   await page.setViewportSize({ width: 1280, height: 800 });
-  expect(await nav.boundingBox(), "a 240 px bar along the left edge").toEqual({
-    x: 0,
-    y: 0,
-    width: 240,
-    height: 800,
-  });
+  expect(await nav.boundingBox(), "a 220 px bar under the header").toMatchObject(
+    { x: 0, y: 60, width: 220 },
+  );
   await checkA11y(page);
+});
+
+// 05, "Responsive rules": the last width of each layout and the first of the next.
+const phone = { rounded: false, padding: "16px" };
+const island = { rounded: true, padding: "20px" };
+const layouts = [
+  { width: 320, nav: [0, 320], reading: [0, 320], panel: phone },
+  { width: 639, nav: [0, 639], reading: [0, 639], panel: phone },
+  { width: 640, nav: [0, 640], reading: [0, 640], panel: island },
+  { width: 924, nav: [0, 924], reading: [142, 640], panel: island },
+  { width: 925, nav: [20.5, 220], reading: [264.5, 640], panel: island },
+  { width: 1239, nav: [177.5, 220], reading: [421.5, 640], panel: island },
+  {
+    width: 1240,
+    nav: [0, 220],
+    reading: [270, 640],
+    right: [930, 300],
+    panel: island,
+  },
+  {
+    width: 1600,
+    nav: [160, 220],
+    reading: [430, 640],
+    right: [1130, 300],
+    panel: island,
+  },
+];
+
+test("layout changes at the three breakpoints", async ({ page, request }) => {
+  await logIn(page, request);
+  await seedHistory(page, await ready!);
+  await page.goto("./");
+  const nav = page.getByRole("navigation", { name: "Main" });
+  const since = page.getByRole("region", { name: "Since last trained" });
+  const changed = page.getByRole("region", { name: "What changed" });
+  await expect(changed).toBeVisible();
+  const box = async (part: Locator) => (await part.boundingBox())!;
+  const sideways = () =>
+    page.evaluate(
+      () =>
+        document.documentElement.scrollWidth -
+        document.documentElement.clientWidth,
+    );
+
+  for (const { width, right, ...wanted } of layouts) {
+    await page.setViewportSize({ width, height: 600 });
+    const [bar, reading, other] = [
+      await box(nav),
+      await box(since),
+      await box(changed),
+    ];
+    const panel = await since.evaluate((element) => {
+      const style = getComputedStyle(element);
+      return { rounded: style.borderTopLeftRadius !== "0px", padding: style.paddingLeft };
+    });
+    expect(
+      {
+        nav: [bar.x, bar.width],
+        reading: [reading.x, reading.width],
+        right: [other.x, other.width],
+        panel,
+      },
+      `columns and surfaces at ${width} px`,
+    ).toEqual({ ...wanted, right: right ?? wanted.reading });
+    expect(
+      bar.y === 60,
+      `at ${width} px the navigation is ${width < 925 ? "the tab bar" : "the side bar"}`,
+    ).toBe(width >= 925);
+    expect(
+      other.y > reading.y,
+      `at ${width} px the right column ${right ? "stands beside" : "follows"} the reading column`,
+    ).toBe(!right);
+    expect(await sideways(), `Today scrolls sideways at ${width} px`).toBe(0);
+  }
+
+  await page
+    .getByRole("region", { name: "Next: Pull-up" })
+    .getByRole("button", { name: "Start pull-up" })
+    .click();
+  const log = page.getByRole("button", { name: /^Log set 1/ });
+  await expect(log).toBeVisible();
+  for (const [width, sticks] of [
+    [320, true],
+    [924, true],
+    [925, false],
+  ] as const) {
+    await page.setViewportSize({ width, height: 400 });
+    const { y, height } = await box(log);
+    expect(
+      y + height <= 400,
+      `at ${width} px the action bar ${sticks ? "sticks to the bottom edge" : "sits in the flow"}`,
+    ).toBe(sticks);
+  }
+
+  await page.setViewportSize({ width: 320, height: 400 });
+  await page.evaluate(() => scrollTo(0, document.body.scrollHeight));
+  await expect(
+    page.getByRole("button", { name: "Finish" }),
+    "on a phone the Log screen's page header stays at the top",
+  ).toBeInViewport({ ratio: 1 });
+  const session = page.url();
+  const exercise = await page.request.get("api/v1/exercises");
+  const [{ id }] = (await exercise.json()).items;
+  for (const path of [
+    session,
+    "./history",
+    "./exercises",
+    "./exercises/new",
+    `./exercises/${id}`,
+    "./settings",
+    "./settings/security",
+    "./settings/data",
+    "./no/such/page",
+  ]) {
+    await page.goto(path);
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+    await page.waitForLoadState("networkidle");
+    expect(await sideways(), `${path} scrolls sideways at 320 px`).toBe(0);
+  }
+
+  await page.goto(session);
+  await expect(log).toBeVisible();
+  await page.context().clearCookies();
+  await log.click();
+  await expect(page.getByRole("link", { name: /^Signed out/ })).toBeVisible();
+  expect(
+    await sideways(),
+    "the signed-out banner must wrap on a phone, not push the page sideways",
+  ).toBe(0);
 });
 
 test("a system theme is dark before the app runs and follows the OS live", async ({

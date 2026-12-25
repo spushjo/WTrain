@@ -24,6 +24,8 @@ export const Primary: Story = { args: { variant: "primary" } };
 export const Secondary: Story = { args: { variant: "secondary" } };
 export const Ghost: Story = { args: { variant: "ghost" } };
 export const Large: Story = { args: { variant: "primary", large: true } };
+export const Small: Story = { args: { small: true } };
+export const OnHeader: Story = { args: { small: true, onHeader: true } };
 export const Block: Story = {
   args: { variant: "primary", large: true, block: true },
 };

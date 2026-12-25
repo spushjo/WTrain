@@ -42,20 +42,20 @@ function history(e: Exercise): string {
   <div class="exercises-page">
     <PageHeader :title="t('exercises.title')">
       <template #actions>
-        <AppButton variant="primary" :to="{ name: 'exercise-new' }">
+        <AppButton variant="primary" small :to="{ name: 'exercise-new' }">
           {{ t("exercises.new") }}
         </AppButton>
       </template>
     </PageHeader>
-    <label class="exercises-page__toggle">
-      <input
-        v-model="showArchived"
-        class="exercises-page__checkbox"
-        type="checkbox"
-      />
-      {{ t("exercises.show_archived") }}
-    </label>
-    <AppPanel>
+    <AppPanel joined>
+      <label class="exercises-page__toggle">
+        <input
+          v-model="showArchived"
+          class="exercises-page__checkbox"
+          type="checkbox"
+        />
+        {{ t("exercises.show_archived") }}
+      </label>
       <AppSkeleton v-if="exercises.isPending.value" />
       <ErrorState
         v-else-if="exercises.isError.value"
@@ -112,7 +112,7 @@ function history(e: Exercise): string {
 @reference "@/shared/ui/tailwind.css";
 
 .exercises-page {
-  @apply flex flex-col gap-6;
+  @apply flex flex-col gap-2;
 }
 
 .exercises-page__toggle {

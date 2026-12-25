@@ -80,7 +80,7 @@ defineExpose({
 @reference "@/shared/ui/tailwind.css";
 
 .workout-list {
-  @apply flex flex-col gap-6;
+  @apply flex flex-col gap-2;
 }
 
 .workout-list__month {
@@ -88,28 +88,31 @@ defineExpose({
 }
 
 .workout-list__heading {
-  @apply sticky top-0 z-10 bg-bg py-2 text-xl text-ink;
-}
-
-.workout-list__items {
-  @apply m-0 flex list-none flex-col rounded-panel bg-surface px-5 py-0;
+  @apply sticky top-15 z-10 flex h-14 items-center bg-surface px-4 text-base font-medium text-ink shadow-line sm:rounded-t-panel sm:px-5;
 
   corner-shape: superellipse(1.3);
 }
 
-.workout-list__item {
-  @apply flex flex-col gap-1 border-b border-line py-3 last:border-b-0;
+.workout-list__items {
+  @apply m-0 flex list-none flex-col gap-px p-0;
 }
 
+.workout-list__item {
+  @apply flex flex-col gap-3 bg-surface p-4 sm:p-5 sm:last:rounded-b-panel;
+
+  corner-shape: superellipse(1.3);
+}
+
+/* A focused link scrolls clear of the month above it, which sticks under the header. */
 .workout-list__link {
-  @apply inline-flex min-h-6 items-center self-start font-bold text-ink underline-offset-4 hover:underline;
+  @apply scroll-mt-16 self-start text-xl font-medium text-ink no-underline;
 }
 
 .workout-list__exercises {
-  @apply m-0 flex list-none flex-col gap-0.5 p-0;
+  @apply m-0 flex list-none flex-col p-0;
 }
 
 .workout-list__exercise {
-  @apply text-sm text-muted tabular-nums;
+  @apply text-base text-ink tabular-nums;
 }
 </style>

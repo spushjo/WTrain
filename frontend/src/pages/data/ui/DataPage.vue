@@ -13,7 +13,7 @@ const backupUrl = `${basePath()}api/v1/backup`;
 <template>
   <div class="data-page">
     <PageHeader :title="t('data.title')" />
-    <AppPanel :title="t('data.exports_title')">
+    <AppPanel joined :title="t('data.exports_title')">
       <ul class="data-page__downloads">
         <li class="data-page__download">
           <p id="data-sets-csv-hint" class="data-page__hint">
@@ -65,7 +65,7 @@ const backupUrl = `${basePath()}api/v1/backup`;
 @reference "@/shared/ui/tailwind.css";
 
 .data-page {
-  @apply flex flex-col gap-6;
+  @apply flex flex-col gap-2;
 }
 
 .data-page__downloads {

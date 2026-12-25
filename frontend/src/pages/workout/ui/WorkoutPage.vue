@@ -307,13 +307,15 @@ async function remove(): Promise<void> {
   <div class="workout-page">
     <PageHeader :eyebrow="t('workout.eyebrow')" :title="title" :meta="meta">
       <template v-if="workout.data.value && !editing" #actions>
-        <AppButton variant="secondary" @click="edit">{{
+        <AppButton variant="secondary" small @click="edit">{{
           t("workout.edit")
         }}</AppButton>
       </template>
     </PageHeader>
-    <AppSkeleton v-if="queries.some((q) => q.isPending.value)" />
-    <AppPanel v-else-if="queries.some((q) => q.isError.value)">
+    <AppPanel v-if="queries.some((q) => q.isPending.value)" joined>
+      <AppSkeleton />
+    </AppPanel>
+    <AppPanel v-else-if="queries.some((q) => q.isError.value)" joined>
       <ErrorState
         :error="queries.find((q) => q.isError.value)?.error.value"
         :busy="queries.some((q) => q.isFetching.value)"
@@ -321,11 +323,12 @@ async function remove(): Promise<void> {
       />
     </AppPanel>
     <template v-else-if="workout.data.value">
-      <FormMessage v-if="failed" variant="error">{{
+      <FormMessage v-if="failed" class="workout-page__message" variant="error">{{
         t(messageKeyOf(failed))
       }}</FormMessage>
       <AppPanel
         v-if="!summary.isSuccess.value || summaryRows.length > 0"
+        :joined="!failed"
         :title="t('workout.summary')"
       >
         <AppSkeleton v-if="summary.isPending.value" />
@@ -414,13 +417,14 @@ async function remove(): Promise<void> {
           <dd class="workout-page__description">{{ bodyweight }}</dd>
         </dl>
       </AppPanel>
-      <AppButton
-        v-if="!editing"
-        class="workout-page__delete"
-        variant="ghost"
-        @click="confirming = true"
-      >{{ t("workout.delete") }}</AppButton
-      >
+      <AppPanel v-if="!editing">
+        <AppButton
+          class="workout-page__delete"
+          variant="ghost"
+          @click="confirming = true"
+        >{{ t("workout.delete") }}</AppButton
+        >
+      </AppPanel>
     </template>
     <AppDialog v-model:open="confirming" :title="t('workout.delete')">
       <p>{{ t("workout.delete_confirm") }}</p>
@@ -440,7 +444,11 @@ async function remove(): Promise<void> {
 @reference "@/shared/ui/tailwind.css";
 
 .workout-page {
-  @apply flex flex-col gap-6;
+  @apply flex flex-col gap-2;
+}
+
+.workout-page__message {
+  @apply mx-4 sm:mx-0;
 }
 
 .workout-page__details {

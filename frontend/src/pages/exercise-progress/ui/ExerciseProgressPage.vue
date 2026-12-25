@@ -172,6 +172,7 @@ async function toggleTable() {
       <template v-if="data" #actions>
         <AppButton
           variant="secondary"
+          small
           :to="{ name: 'exercise-edit', params: { id: data.exercise.id } }"
           :aria-label="t('exercises.edit_label', { name: data.exercise.name })"
         >
@@ -179,17 +180,17 @@ async function toggleTable() {
         </AppButton>
       </template>
     </PageHeader>
-    <AppPanel v-if="analytics.isPending.value">
+    <AppPanel v-if="analytics.isPending.value" joined>
       <AppSkeleton />
     </AppPanel>
-    <AppPanel v-else-if="!data">
+    <AppPanel v-else-if="!data" joined>
       <ErrorState
         :error="analytics.error.value"
         :busy="analytics.isFetching.value"
         @retry="analytics.refetch()"
       />
     </AppPanel>
-    <AppPanel v-else-if="series.length === 0">
+    <AppPanel v-else-if="series.length === 0" joined>
       <EmptyState :message="t('exercise_progress.no_sessions')">
         <AppButton variant="primary" :busy="busy" @click="start(data.exercise)">
           {{ t("exercise_progress.log_now") }}
@@ -231,72 +232,67 @@ async function toggleTable() {
           :delta="t('exercise_progress.needs_sessions')"
         />
       </StatGrid>
-      <div class="exercise-progress-page__columns">
-        <div class="exercise-progress-page__column">
-          <AppPanel :title="t('exercise_progress.chart_title')">
-            <template #link>
-              <button
-                type="button"
-                class="exercise-progress-page__link"
-                @click="toggleTable"
-              >
-                {{
-                  chartHidden
-                    ? t("exercise_progress.show_chart")
-                    : t("exercise_progress.show_table")
-                }}
-              </button>
-            </template>
-            <ProgressChart
-              v-if="!chartHidden"
-              :name="data.exercise.name"
-              :measure="measure"
-              :series="series"
-              :gaps="data.gaps.events"
-              :skipped="data.skipped_sessions"
-            />
-            <TrendNote
-              :trend="data.trend"
-              :measure="measure"
-              :sessions="series.length"
-            />
-          </AppPanel>
-          <AppPanel :title="t('exercise_progress.sessions_title')">
-            <DataTable
-              ref="sessionsTable"
-              tabindex="-1"
-              :aria-label="t('exercise_progress.sessions_title')"
-              :columns="columns"
-              :rows="rows"
-            />
-          </AppPanel>
-        </div>
-        <div
-          class="exercise-progress-page__column exercise-progress-page__column--narrow"
-        >
-          <AppPanel
-            v-if="data.next_target"
-            :title="t('exercise_progress.next_title')"
+      <AppPanel :title="t('exercise_progress.chart_title')">
+        <template #link>
+          <button
+            type="button"
+            class="exercise-progress-page__link"
+            @click="toggleTable"
           >
-            <NextTarget
-              :next="data.next_target"
-              :measure="measure"
-              :label="t('exercise_progress.target_label')"
-            />
-          </AppPanel>
-          <AppPanel :title="t('exercise_progress.breaks_title')">
-            <ul class="exercise-progress-page__breaks">
-              <li
-                v-for="line in breaks"
-                :key="line"
-                class="exercise-progress-page__break"
-              >
-                {{ line }}
-              </li>
-            </ul>
-          </AppPanel>
-        </div>
-      </div>
+            {{
+              chartHidden
+                ? t("exercise_progress.show_chart")
+                : t("exercise_progress.show_table")
+            }}
+          </button>
+        </template>
+        <ProgressChart
+          v-if="!chartHidden"
+          :name="data.exercise.name"
+          :measure="measure"
+          :series="series"
+          :gaps="data.gaps.events"
+          :skipped="data.skipped_sessions"
+        />
+        <TrendNote
+          :trend="data.trend"
+          :measure="measure"
+          :sessions="series.length"
+        />
+      </AppPanel>
+      <AppPanel :title="t('exercise_progress.sessions_title')">
+        <DataTable
+          ref="sessionsTable"
+          tabindex="-1"
+          :aria-label="t('exercise_progress.sessions_title')"
+          :columns="columns"
+          :rows="rows"
+        />
+      </AppPanel>
+      <Teleport defer to="#aside">
+        <AppPanel
+          v-if="data.next_target"
+          aside
+          :title="t('exercise_progress.next_title')"
+        >
+          <NextTarget
+            :next="data.next_target"
+            :measure="measure"
+            :label="t('exercise_progress.target_label')"
+          />
+        </AppPanel>
+        <AppPanel aside :title="t('exercise_progress.breaks_title')">
+          <ul class="exercise-progress-page__breaks">
+            <li
+              v-for="line in breaks"
+              :key="line"
+              class="exercise-progress-page__break"
+            >
+              {{ line }}
+            </li>
+          </ul>
+        </AppPanel>
+      </Teleport>
     </template>
   </div>
 </template>
@@ -305,29 +301,7 @@ async function toggleTable() {
 @reference "@/shared/ui/tailwind.css";
 
 .exercise-progress-page {
-  @apply flex flex-col gap-6;
-}
-
-.exercise-progress-page__columns {
-  @apply grid items-start gap-6;
-}
-
-.exercise-progress-page__column {
-  @apply flex min-w-0 flex-col gap-6;
-}
-
-@media (width >= 64rem) {
-  .exercise-progress-page__columns {
-    @apply grid-cols-12;
-  }
-
-  .exercise-progress-page__column {
-    @apply col-span-7;
-  }
-
-  .exercise-progress-page__column--narrow {
-    @apply col-span-5;
-  }
+  @apply flex flex-col gap-2;
 }
 
 .exercise-progress-page__link {

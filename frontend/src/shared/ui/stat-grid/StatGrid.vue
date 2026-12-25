@@ -6,12 +6,8 @@
 @reference "@/shared/ui/tailwind.css";
 
 .stat-grid {
-  @apply grid grid-cols-2 gap-x-4 gap-y-5;
-}
+  @apply grid grid-cols-2 gap-x-4 gap-y-5 bg-surface px-4 py-5 sm:grid-cols-4 sm:rounded-b-panel sm:px-5;
 
-@media (width >= 48rem) {
-  .stat-grid {
-    @apply grid-cols-4;
-  }
+  corner-shape: superellipse(1.3);
 }
 </style>

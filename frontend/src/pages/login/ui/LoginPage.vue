@@ -59,7 +59,6 @@ function submit() {
 <template>
   <div class="login">
     <AppPanel class="login__panel">
-      <p class="login__brand">{{ t("app.name") }}</p>
       <h1 class="login__title">{{ t("login.title") }}</h1>
       <form class="login__form" @submit.prevent="submit">
         <FormMessage v-if="error" ref="message">{{ error }}</FormMessage>
@@ -105,15 +104,11 @@ function submit() {
 @reference "@/shared/ui/tailwind.css";
 
 .login {
-  @apply flex flex-1 items-center justify-center;
+  @apply flex flex-1 flex-col sm:items-center sm:justify-center sm:pb-15;
 }
 
 .login__panel {
-  @apply w-full max-w-96;
-}
-
-.login__brand {
-  @apply text-xl font-bold text-ink;
+  @apply sm:w-96;
 }
 
 .login__title {
