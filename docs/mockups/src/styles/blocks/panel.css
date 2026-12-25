@@ -32,7 +32,7 @@
   }
 
   .panel__link {
-    @apply relative shrink-0 text-sm text-accent no-underline after:absolute after:-inset-3 hover:opacity-72;
+    @apply relative shrink-0 text-sm text-accent no-underline after:absolute after:-inset-3 hover:text-accent-strong;
   }
 
   .panel__meta {

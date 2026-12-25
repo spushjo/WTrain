@@ -336,7 +336,7 @@ The mockups' `tokens.css` is the reference. `frontend/src/shared/ui/tokens.css`,
 
 ### Colour
 
-Each colour token is defined as a raw variable `--wt-<name>` per theme and exposed to Tailwind as `--color-<name>` in `@theme inline`, which makes utilities such as `bg-surface` and `text-muted` available to `@apply`. Text is `ink`, `muted` or `accent`, or `accent-ink` on `accent-fill`; each has a contrast of at least 4.5:1 on the surfaces it is used on in both themes. `accent` is not used for text on `selected` (3.8:1 in the dark theme), and `positive` and `negative` colour icons only, with the word beside them in `ink`. The tab bar follows DTF without a change, as the owner asked: icons only, and the open one marked by `tab-active` (2.7:1 on a light panel) and its glow. Its links keep their names for screen readers and `aria-current`, and the page title names the open page in words.
+Each colour token is defined as a raw variable `--wt-<name>` per theme and exposed to Tailwind as `--color-<name>` in `@theme inline`, which makes utilities such as `bg-surface` and `text-muted` available to `@apply`. Text is `ink`, `muted` or `accent` (`accent-strong` under the pointer), or `accent-ink` on `accent-fill`; each has a contrast of at least 4.5:1 on the surfaces it is used on in both themes. `accent` is not used for text on `selected` (3.8:1 in the dark theme), and `positive` and `negative` colour icons only, with the word beside them in `ink`. The tab bar follows DTF without a change, as the owner asked: icons only, and the open one marked by `tab-active` (2.7:1 on a light panel) and its glow. Its links keep their names for screen readers and `aria-current`, and the page title names the open page in words.
 
 | Token | Light | Dark | Use |
 | --- | --- | --- | --- |
@@ -356,7 +356,7 @@ Each colour token is defined as a raw variable `--wt-<name>` per theme and expos
 | `--wt-round-ink` | `#000` | `#a6a6a6` | Their icon |
 | `--wt-raised` | `#fff` | `#2c2c2d` | A button on the tinted header |
 | `--wt-accent` | `#0b5dd7` | `#418af4` | Links, data series, icons of the open or current item |
-| `--wt-accent-strong` | `#2664bf` | `#598fde` | Hover of accent icons and data points |
+| `--wt-accent-strong` | `#2664bf` | `#598fde` | Hover of links in panel headers (deviation D8), ticked checkboxes and data points |
 | `--wt-accent-fill` | `#0b5dd7` | `#3367b5` | The primary button, the selected segmented option |
 | `--wt-accent-fill-hover` | `#2664bf` | `#3367b5` | Its hover |
 | `--wt-accent-fill-pressed` | `#2a6dd1` | `#3367b5` | Its pressed state |
@@ -465,7 +465,7 @@ The table lists every block; each is on at least one mockup. A component's style
 | `nav-bar` | `__bar`, `__item`, `__item--active`, `__icon`, `__icon--thin` (the tab bar's own icons), `__label` (for screen readers only under `md`) | `NavBar.vue` | `widgets/app-shell` | F-011 | Tab bar under `md`, side bar from `md` |
 | `page-header` | `__eyebrow`, `__title`, `__meta`, `__actions`, `--compact` | `PageHeader.vue` | `shared/ui` | F-005 | Every screen |
 | `panel` | `__header`, `__title`, `__meta`, `__link`, `__body`, `__footer`, `--flush`, `--joined` (right under the page header), `--aside` (in the right column) | `AppPanel.vue` | `shared/ui` | F-005 | Every grouped section |
-| `button` | `--primary`, `--secondary`, `--small` (34 px high with a 48 px hit area), `--on-header` (white and raised where a phone's page header is tinted), `--large`, `--block`, `--busy` | `AppButton.vue` | `shared/ui` | F-005 | Everywhere |
+| `button` | `__label` (keeps a long name that wraps off the edges), `--primary`, `--secondary`, `--small` (34 px high with a 48 px hit area), `--on-header` (white and raised where a phone's page header is tinted), `--large`, `--block`, `--busy` (a spinner in place of the label, same size and colour) | `AppButton.vue` | `shared/ui` | F-005 | Everywhere |
 | `badge` | muted; `--pr` in ink | `AppBadge.vue` | `shared/ui` | F-005 | "next", "New best", trend reliability |
 | `stat` | `__label`, `__value`, `__unit`, `__delta`, `--hero`, `--aside` (smaller text in the right column) | `StatValue.vue` | `shared/ui` | F-005 | Hero target, exercise stats |
 | `stat-grid` | none | `StatGrid.vue` | `shared/ui` | F-005 | Exercise progress header |
@@ -478,7 +478,7 @@ The table lists every block; each is on at least one mockup. A component's style
 | `data-table` | `__head`, `__head--numeric`, `__row`, `__row--gap`, `__cell`, `__cell--numeric`, `__cell--date` | `DataTable.vue` | `shared/ui` | F-005 | Sessions |
 | `set-list` | `__item`, `__item--current`, `__item--upcoming`, `__item--failed` (F-031, its icon in `negative`), `__row` (a button for a logged set), `__index`, `__value`, `__unit`, `__detail`, `__status`, `__icon`, `__icon--saved`, `__action` (F-031, the Retry `AppButton`) | `SetList.vue` | `pages/log` | F-017 | Log session |
 | `stepper` | `__label`, `__target`, `__control`, `__button`, `__value`, `__unit`, `--compact` (one row; the visible label is short, "Set 1", and the accessible name full) | `NumberStepper.vue` | `shared/ui` | F-005 | Log session, workout edit, exercise form |
-| `segmented` | `__legend`, `__options`, `__option`, `__option--selected`, `__tick`, `--tight` (RIR: six options on one row of a phone) | `SegmentedControl.vue` | `shared/ui` | F-005 | RIR, side, the Log screen's exercise, units, theme, exercise form |
+| `segmented` | `__legend`, `__options`, `__option`, `__option--selected`, `__label`, `__tick`, `--tight` (RIR: six options on one row of a phone, from 360 px) | `SegmentedControl.vue` | `shared/ui` | F-005 | RIR, side, the Log screen's exercise, units, theme, exercise form |
 | `rest-timer` | `__label`, `__time`, `__actions`, `__button` | `RestTimer.vue` | `pages/log` | F-018 | Log session |
 | `action-bar` | `__secondary` | `ActionBar.vue` | `shared/ui` | F-005 | Log session |
 | `connection-banner` | `__icon`, `__link`, `--offline`, `--syncing`, `--signed-out`, `--failed` | `ConnectionBanner.vue` | `widgets/app-shell` | F-031 | Every signed-in route |
@@ -487,19 +487,19 @@ The table lists every block; each is on at least one mockup. A component's style
 | `form-field` | `__label`, `__hint`, `__error` (with `__icon`); the control sits in the default slot | `FormField.vue` | `shared/ui` | F-008 | Every labelled control |
 | `text-input` | `__input`, `__action` (a text button inside the field: "Show", "Copy"), `--invalid`, `--empty` (an empty date, muted like a placeholder), `--multiline` (a textarea, F-019). Text, password, search, `date` (F-046) and `datetime-local` | `TextInput.vue` | `shared/ui` | F-008 | Every form, History |
 | `select-input` | `__input`, `__icon`; the time-zone search (Reka UI `Combobox`) adds `__content`, `__option`, `__option--selected`, `__tick`, `__empty` | `SelectInput.vue`, `TimeZoneSelect.vue` | `shared/ui`; `TimeZoneSelect` in `features/edit-profile` | F-009 `TimeZoneSelect`, F-011 `SelectInput` (language) | Setup, Settings, History |
-| `checkbox-group` | Native checkboxes in a `fieldset`: `__legend`, `__options`, `__option`, `__input`, `__tick`, `__error` (with `__icon`, described on the group) | `CheckboxGroup.vue` | `shared/ui` | F-010 | Security, Exercises |
+| `checkbox-group` | Native checkboxes in a `fieldset`, or one without it ("Show archived"): `__legend`, `__options`, `__option`, `__input`, `__tick`, `__error` (with `__icon`, described on the group) | `CheckboxGroup.vue` | `shared/ui` | F-010 | Security, Exercises |
 | `form-message` | `__icon`, `__text`, `--error`, `--success` | `FormMessage.vue` | `shared/ui` | F-008 | Login, Setup, Settings, Security |
 | `login` | `__panel` (at most 24 rem), `__title` | `LoginPage.vue` | `pages/login` | F-008 | Login |
 | `skeleton` | `__bar` | `AppSkeleton.vue` | `shared/ui` | F-011 | A panel that loads |
 | `error-state` | `__message` (the envelope's message, or `common.offline_uncached` without an answer, F-032), `__icon`; the "Try again" `AppButton` follows | `ErrorState.vue` | `shared/ui` | F-011 | A panel that failed |
 | `empty-state` | `__message`, `__actions` (the default slot) | `EmptyState.vue` | `shared/ui` | F-012 | History, Exercises, Exercise progress, Not found |
 | `dialog` | Reka UI `Dialog`: `__overlay`, `__content`, `__header`, `__title`, `__close` (a round button named "Cancel"), `__body`, `__actions` | `AppDialog.vue` | `shared/ui` | F-015, its first user (I12-1) | Exercise picker, Delete workout |
-| `exercise-picker` | `__option`, in a dialog without `__actions`: exercises sorted by days since; on the Log screen, those not in the workout (F-020) | `ExercisePicker.vue` | `features/pick-exercise` | F-015 | Today, Log session |
+| `exercise-picker` | `__option`, `__name`, in a dialog without `__actions`: exercises sorted by days since; on the Log screen, those not in the workout (F-020) | `ExercisePicker.vue` | `features/pick-exercise` | F-015 | Today, Log session |
 | `checklist` | `__item`, `__icon`, `__icon--done`, `__task` (the row's link or button), `__status` | `FirstRunChecklist.vue` | `pages/today` | F-042 | Today, first run |
 | `workout-sets` | One exercise's sets: `target-sets` to read; in Edit, compact steppers and `__add` | `WorkoutSets.vue` | `pages/workout` | F-019 | Workout |
 | `session-summary` | The comparison with last time (M-10), one `stat` per exercise; `__badge` places its "New best" or "First session" `AppBadge` | `SessionSummary.vue` | `pages/workout` | F-045 | Workout |
 | `workout-list` | `__month` (a month's section), `__heading` (its sticky `h2`), `__items`, `__item`, `__link` (the date), `__exercises`, `__exercise` | `WorkoutList.vue` | `pages/history` | F-046 | History |
-| `row-list` | `__item`, `__text`, `__title`, `__name`, `__detail`, `__action`, `--stacked` (the button under a long text, Data); each row's action is described by its name. Replaces `token-list` (`TokenList.vue`) and the Exercises list's own styles | `RowList.vue` | `shared/ui` | F-057 | Exercises, Security, Data |
+| `row-list` | `__item`, `__text`, `__title`, `__name`, `__detail`, `--stacked` (the button under a long text, Data); each row's action, the `action` slot, is described by its name. Replaces `token-list` (`TokenList.vue`) and the Exercises list's own styles | `RowList.vue` | `shared/ui` | F-057 | Exercises, Security, Data |
 | `link-list` | `__link`, `__icon` | `LinkList.vue` | `pages/settings` | F-057 | Settings |
 
 Every component has a Storybook story per state (default, loading, empty, error, and each modifier), run as browser tests with the a11y addon (07-testing-strategy.md).

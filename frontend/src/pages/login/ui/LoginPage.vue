@@ -7,6 +7,7 @@ import { rememberMe } from "@/entities/owner";
 import { ApiError, queryKeys } from "@/shared/api";
 import {
   AppButton,
+  AppForm,
   AppPanel,
   FormField,
   FormMessage,
@@ -60,7 +61,7 @@ function submit() {
   <div class="login">
     <AppPanel class="login__panel">
       <h1 class="login__title">{{ t("login.title") }}</h1>
-      <form class="login__form" @submit.prevent="submit">
+      <AppForm @submit.prevent="submit">
         <FormMessage v-if="error" ref="message">{{ error }}</FormMessage>
         <FormField v-slot="{ id }" :label="t('login.username')">
           <TextInput
@@ -74,28 +75,23 @@ function submit() {
           />
         </FormField>
         <FormField v-slot="{ id }" :label="t('login.password')">
-          <div class="login__password">
-            <TextInput
-              :id="id"
-              v-model="password"
-              :type="passwordShown ? 'text' : 'password'"
-              autocomplete="current-password"
-              required
-              :disabled="busy"
-            />
-            <AppButton variant="ghost" @click="passwordShown = !passwordShown">
-              {{
-                passwordShown
-                  ? t("login.hide_password")
-                  : t("login.show_password")
-              }}
-            </AppButton>
-          </div>
+          <TextInput
+            :id="id"
+            v-model="password"
+            :type="passwordShown ? 'text' : 'password'"
+            autocomplete="current-password"
+            required
+            :disabled="busy"
+            :action="
+              passwordShown ? t('login.hide_password') : t('login.show_password')
+            "
+            @action="passwordShown = !passwordShown"
+          />
         </FormField>
-        <AppButton type="submit" variant="primary" block :busy="busy">
+        <AppButton type="submit" variant="primary" large block :busy="busy">
           {{ t("login.submit") }}
         </AppButton>
-      </form>
+      </AppForm>
     </AppPanel>
   </div>
 </template>
@@ -113,13 +109,5 @@ function submit() {
 
 .login__title {
   @apply text-2xl text-ink;
-}
-
-.login__form {
-  @apply flex flex-col gap-4;
-}
-
-.login__password {
-  @apply flex gap-2;
 }
 </style>

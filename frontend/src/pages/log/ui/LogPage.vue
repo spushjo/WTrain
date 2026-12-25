@@ -541,6 +541,7 @@ function keep(set: SetEntry): void {
         <SegmentedControl
           v-model="rir"
           :legend="t('log.rir_legend')"
+          tight
           :options="rirOptions"
         />
       </AppPanel>

@@ -34,22 +34,27 @@ const describedBy = computed(
 @reference "@/shared/ui/tailwind.css";
 
 .form-field {
-  @apply flex flex-col gap-2;
+  @apply flex min-w-0 flex-col;
 }
 
 .form-field__label {
-  @apply text-sm font-bold text-ink;
+  @apply mb-2 text-sm text-muted;
 }
 
 .form-field__hint {
-  @apply text-sm text-muted;
+  @apply mt-1 text-xs text-muted;
+}
+
+/* An open list lies over the hint and would cut it in half. */
+.form-field:has([aria-expanded="true"]) .form-field__hint {
+  @apply invisible;
 }
 
 .form-field__error {
-  @apply flex gap-1 text-sm font-bold text-ink;
+  @apply mt-1 flex animate-fade gap-1 text-xs text-ink;
 }
 
 .form-field__icon {
-  @apply mt-0.75 text-negative;
+  @apply mt-px text-negative;
 }
 </style>

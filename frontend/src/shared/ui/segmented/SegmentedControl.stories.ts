@@ -9,6 +9,7 @@ const meta = {
   args: {
     legend: "Reps left in the tank (optional)",
     modelValue: "skip",
+    tight: true,
     options: [
       { value: "skip", label: "Skip" },
       { value: "0", label: "0" },
@@ -28,7 +29,7 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Default: Story = {
+export const Tight: Story = {
   play: async ({ canvasElement }) => {
     const frame = within(
       canvasElement.querySelector<HTMLElement>('[data-theme="light"]') ??
@@ -48,10 +49,23 @@ export const Default: Story = {
 export const TwoOptions: Story = {
   args: {
     legend: "Units",
+    tight: false,
     modelValue: "kg",
     options: [
       { value: "kg", label: "Kilograms" },
       { value: "lb", label: "Pounds" },
+    ],
+  },
+};
+
+export const LongNames: Story = {
+  args: {
+    legend: "Exercise",
+    tight: false,
+    modelValue: "a",
+    options: [
+      { value: "a", label: "Bulgarian split squat with the rear foot on a bench" },
+      { value: "b", label: "Pull-up" },
     ],
   },
 };

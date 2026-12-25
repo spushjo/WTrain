@@ -45,7 +45,7 @@ export const Hero: Story = {
       </template>
     </AppPanel>`,
   }),
-  args: { title: "Next: Pull-up", meta: "9 days since last time", hero: true },
+  args: { title: "Next: Pull-up", meta: "9 days since last time" },
 };
 
 export const Flush: Story = { args: { title: "Breaks", flush: true } };

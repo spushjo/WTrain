@@ -34,6 +34,6 @@ const units = computed(() => [
 @reference "@/shared/ui/tailwind.css";
 
 .profile-fields {
-  @apply flex flex-col gap-6;
+  @apply flex flex-col gap-5;
 }
 </style>

@@ -15,11 +15,11 @@ defineProps<{ message: string }>();
 @reference "@/shared/ui/tailwind.css";
 
 .empty-state {
-  @apply flex flex-col items-start gap-3;
+  @apply flex flex-col items-start gap-4;
 }
 
 .empty-state__message {
-  @apply text-muted;
+  @apply text-base text-ink;
 }
 
 .empty-state__actions {

@@ -35,6 +35,6 @@ export const Compact: Story = {
   render: (args) => ({
     components: { PageHeader, AppButton },
     setup: () => ({ args }),
-    template: `<PageHeader v-bind="args"><template #actions><AppButton variant="ghost">Finish</AppButton></template></PageHeader>`,
+    template: `<PageHeader v-bind="args"><template #actions><AppButton small on-header>Finish</AppButton></template></PageHeader>`,
   }),
 };

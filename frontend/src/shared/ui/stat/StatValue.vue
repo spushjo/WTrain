@@ -5,11 +5,13 @@ defineProps<{
   unit?: string;
   delta?: string;
   hero?: boolean;
+  // In a panel of the right column.
+  aside?: boolean;
 }>();
 </script>
 
 <template>
-  <div class="stat" :class="{ 'stat--hero': hero }">
+  <div class="stat" :class="{ 'stat--hero': hero, 'stat--aside': aside }">
     <span class="stat__label">{{ label }}</span>
     <span class="stat__value"
     >{{ value }}<span v-if="unit" class="stat__unit">{{ unit }}</span></span
@@ -22,7 +24,7 @@ defineProps<{
 @reference "@/shared/ui/tailwind.css";
 
 .stat {
-  @apply flex flex-col gap-1;
+  @apply flex flex-col;
 }
 
 .stat__label {
@@ -30,18 +32,23 @@ defineProps<{
 }
 
 .stat__value {
-  @apply text-2xl font-bold text-ink;
+  @apply text-2xl font-medium text-ink tabular-nums;
 }
 
 .stat__unit {
-  @apply ml-1 text-base font-regular text-muted;
+  @apply ml-2 text-base font-regular text-muted;
 }
 
 .stat__delta {
-  @apply text-sm font-bold text-ink;
+  @apply text-base text-ink;
+}
+
+/* In the right column of a wide screen, like the panel around it. */
+.stat--aside .stat__delta {
+  @apply lg:text-sm;
 }
 
 .stat--hero .stat__value {
-  @apply text-hero;
+  @apply mt-1 mb-1 text-hero;
 }
 </style>

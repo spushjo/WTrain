@@ -7,6 +7,7 @@ import { exercisesQuery } from "@/entities/exercise";
 import { type WorkoutFilters, workoutListQuery } from "@/entities/workout";
 import {
   AppButton,
+  AppForm,
   AppPanel,
   AppSkeleton,
   EmptyState,
@@ -90,26 +91,29 @@ async function loadMore() {
   <div class="history-page">
     <PageHeader :title="t('history.title')" />
     <AppPanel joined>
-      <form
-        class="history-page__filters"
+      <AppForm
         role="search"
         :aria-label="t('history.filters')"
         @submit.prevent
       >
-        <FormField
-          v-slot="{ id }"
-          class="history-page__exercise"
-          :label="t('history.exercise')"
-        >
-          <SelectInput :id="id" v-model="exerciseId" :options="exerciseOptions" />
-        </FormField>
-        <FormField v-slot="{ id }" :label="t('history.from')">
-          <TextInput :id="id" v-model="from" type="date" />
-        </FormField>
-        <FormField v-slot="{ id }" :label="t('history.to')">
-          <TextInput :id="id" v-model="to" type="date" />
-        </FormField>
-      </form>
+        <template #wide>
+          <FormField v-slot="{ id }" :label="t('history.exercise')">
+            <SelectInput
+              :id="id"
+              v-model="exerciseId"
+              :options="exerciseOptions"
+            />
+          </FormField>
+        </template>
+        <template #row>
+          <FormField v-slot="{ id }" :label="t('history.from')">
+            <TextInput :id="id" v-model="from" type="date" />
+          </FormField>
+          <FormField v-slot="{ id }" :label="t('history.to')">
+            <TextInput :id="id" v-model="to" type="date" />
+          </FormField>
+        </template>
+      </AppForm>
     </AppPanel>
     <AppPanel v-if="list.isPending.value || exercises.isPending.value">
       <AppSkeleton />
@@ -147,7 +151,8 @@ async function loadMore() {
         />
         <AppButton
           v-else
-          class="history-page__more"
+          large
+          block
           :busy="list.isFetchingNextPage.value"
           @click="loadMore"
         >
@@ -163,17 +168,5 @@ async function loadMore() {
 
 .history-page {
   @apply flex flex-col gap-2;
-}
-
-.history-page__filters {
-  @apply grid grid-cols-2 gap-3 sm:grid-cols-3;
-}
-
-.history-page__exercise {
-  @apply col-span-2 sm:col-span-1;
-}
-
-.history-page__more {
-  @apply self-start;
 }
 </style>

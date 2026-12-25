@@ -7,7 +7,13 @@ import { useProfileMutation } from "@/entities/owner";
 import { ChangePasswordForm } from "@/features/change-password";
 import { ProfileFields } from "@/features/edit-profile";
 import { type Me, messageKeyOf, queryKeys } from "@/shared/api";
-import { AppButton, AppPanel, FormMessage, PageHeader } from "@/shared/ui";
+import {
+  AppButton,
+  AppForm,
+  AppPanel,
+  FormMessage,
+  PageHeader,
+} from "@/shared/ui";
 
 const { t } = useI18n();
 const router = useRouter();
@@ -65,7 +71,7 @@ async function finish() {
         :submit-label="t('setup.continue')"
         @changed="passwordChanged"
       />
-      <form v-else class="setup__form" @submit.prevent="finish">
+      <AppForm v-else @submit.prevent="finish">
         <FormMessage v-if="failure" ref="message">{{ failure }}</FormMessage>
         <ProfileFields
           v-model:time-zone="timeZone"
@@ -74,12 +80,13 @@ async function finish() {
         <AppButton
           type="submit"
           variant="primary"
+          large
           block
           :busy="profile.isPending.value"
         >
           {{ t("setup.finish") }}
         </AppButton>
-      </form>
+      </AppForm>
     </AppPanel>
   </div>
 </template>
@@ -90,9 +97,5 @@ async function finish() {
 /* The page header sticks inside main, next to the shell's banner. */
 .setup {
   @apply contents;
-}
-
-.setup__form {
-  @apply flex flex-col gap-6;
 }
 </style>

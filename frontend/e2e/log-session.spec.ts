@@ -52,6 +52,23 @@ test("logs the suggested session and sees the summary", async ({
   ).toBeVisible();
   await checkA11y(page);
 
+  const phone = page.viewportSize()!;
+  await page.setViewportSize({ width: 360, height: 740 });
+  const options = page
+    .getByRole("radiogroup", { name: "Reps left in the tank (optional)" })
+    .getByRole("radio");
+  expect(
+    await options.evaluateAll((all) =>
+      all.map((option) => {
+        const { top, width, height } = option.getBoundingClientRect();
+        const row = top - all[0].getBoundingClientRect().top;
+        return { row, target: Math.min(width, height) >= 48 };
+      }),
+    ),
+    "on a small phone all six options are on one row, each large enough to hit",
+  ).toEqual(Array.from({ length: 6 }, () => ({ row: 0, target: true })));
+  await page.setViewportSize(phone);
+
   // One tap logs the prefilled set.
   await page.getByRole("button", { name: `Log set 1 · ${first} reps` }).click();
   await expect(sets.getByRole("listitem").nth(0)).toHaveText(

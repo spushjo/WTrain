@@ -64,3 +64,11 @@ export const Disabled: Story = {
     ).toBeDisabled();
   },
 };
+
+export const OneCheckbox: Story = {
+  args: {
+    legend: undefined,
+    modelValue: [],
+    options: [{ value: "archived", label: "Show archived" }],
+  },
+};

@@ -153,7 +153,7 @@ The frontend follows Feature-Sliced Design (ADR-0019). This table is the slice m
 | `pages/exercise-form` | `ui/ExerciseFormPage.vue` (new and edit) | F-012 | router |
 | `pages/exercise-progress` | `ui/ExerciseProgressPage.vue`, `ProgressChart`, `TrendNote`, `fixture.ts` (F-041's answer for a fixture exercise from `reference.json`, for its tests and stories only) | F-042 placeholder, F-043 | router |
 | `pages/settings` | `ui/SettingsPage.vue` | F-009 (profile fields, password), F-011 (theme, language) | router |
-| `pages/security` | `ui/SecurityPage.vue`, `TokenList`; `api/` sessions and tokens queries and mutations, and the logout of this device | F-010 | router |
+| `pages/security` | `ui/SecurityPage.vue`; `api/` sessions and tokens queries and mutations, and the logout of this device | F-010 | router |
 | `pages/data` | `ui/DataPage.vue` | F-026 (F-050 backup download) | router |
 | `pages/not-found` | `ui/NotFoundPage.vue` | F-011 | router |
 | `widgets/app-shell` | `ui/AppShell.vue`, `NavBar`, `ConnectionBanner`; `model/sections.ts` (which destination each route belongs to) | F-011 (F-031 banner states) | `app` |

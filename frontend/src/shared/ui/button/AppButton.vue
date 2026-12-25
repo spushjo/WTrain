@@ -3,7 +3,7 @@ import { RouterLink, type RouteLocationRaw } from "vue-router";
 
 withDefaults(
   defineProps<{
-    variant?: "primary" | "secondary" | "ghost";
+    variant?: "primary" | "secondary";
     type?: "button" | "submit";
     // A destination makes the button a link that looks the same.
     to?: RouteLocationRaw;
@@ -28,7 +28,6 @@ withDefaults(
     :class="{
       'button--primary': variant === 'primary',
       'button--secondary': variant === 'secondary',
-      'button--ghost': variant === 'ghost',
       'button--large': large,
       'button--small': small,
       'button--on-header': onHeader,
@@ -41,15 +40,30 @@ withDefaults(
     :disabled="to || href ? undefined : disabled || busy"
     :aria-busy="busy || undefined"
   >
-    <slot />
+    <span class="button__label"><slot /></span>
   </component>
 </template>
 
 <style scoped>
 @reference "@/shared/ui/tailwind.css";
 
+/* 42 px to look at, 48 px to hit. */
 .button {
-  @apply inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-pill border-0 px-5 font-body text-base font-medium no-underline transition-colors duration-150 ease-out;
+  @apply relative inline-flex min-h-10.5 max-w-full shrink-0 cursor-pointer items-center justify-center rounded-pill border-0 px-4 font-body text-base leading-none font-medium text-center text-ink no-underline after:absolute after:inset-x-0 after:-inset-y-0.75;
+}
+
+/* Room above and below a long name that wraps; one line keeps the height of the button. */
+.button__label {
+  @apply min-w-0 py-1.75 leading-5;
+}
+
+.button--large {
+  @apply min-h-12 px-5 after:inset-y-0;
+}
+
+/* 34 px to look at, 48 px to hit. */
+.button--small {
+  @apply min-h-8.5 px-3.5 text-sm leading-none after:-inset-y-1.75;
 }
 
 .button--primary {
@@ -57,20 +71,7 @@ withDefaults(
 }
 
 .button--secondary {
-  @apply bg-fill text-ink hover:bg-fill-hover active:bg-fill-pressed;
-}
-
-.button--ghost {
-  @apply bg-transparent text-ink hover:bg-fill-hover active:bg-fill-pressed;
-}
-
-.button--large {
-  @apply min-h-16 px-6 text-lg;
-}
-
-/* 34 px to look at, 48 px to hit. */
-.button--small {
-  @apply relative min-h-8.5 px-3.5 text-sm leading-none after:absolute after:inset-x-0 after:-inset-y-1.75;
+  @apply bg-fill hover:bg-fill-hover active:bg-fill-pressed;
 }
 
 /* On the tinted header of a phone, where a grey pill would look dirty. */
@@ -82,8 +83,22 @@ withDefaults(
   @apply w-full;
 }
 
-.button[disabled],
-.button--busy {
-  @apply cursor-not-allowed opacity-60;
+.button[disabled] {
+  @apply pointer-events-none opacity-50;
+}
+
+/* The label gives its place to a spinner; the button keeps its size and colour. */
+.button.button--busy {
+  @apply pointer-events-none text-transparent opacity-100;
+}
+
+.button--busy::before {
+  @apply absolute inset-0 m-auto size-5 animate-spin rounded-pill border-2 border-ink border-t-transparent;
+
+  content: "";
+}
+
+.button--busy.button--primary::before {
+  @apply border-accent-ink border-t-transparent;
 }
 </style>

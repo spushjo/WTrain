@@ -8,6 +8,7 @@ import { ProfileFields } from "@/features/edit-profile";
 import { applyTheme, isTheme, ThemeSwitch } from "@/features/switch-theme";
 import { messageKeyOf, type ProfilePatch } from "@/shared/api";
 import {
+  AppForm,
   AppPanel,
   AppSkeleton,
   ErrorState,
@@ -89,7 +90,7 @@ function changeTheme(choice: string) {
         :busy="profile.isFetching.value"
         @retry="profile.refetch()"
       />
-      <div v-else class="settings-page__section">
+      <AppForm v-else @submit.prevent>
         <ProfileFields
           v-model:time-zone="timeZone"
           v-model:unit-system="unitSystem"
@@ -110,18 +111,16 @@ function changeTheme(choice: string) {
         >
           {{ status.text }}
         </FormMessage>
-      </div>
+      </AppForm>
     </AppPanel>
     <AppPanel :title="t('settings.change_password')">
-      <div class="settings-page__section">
-        <FormMessage v-if="passwordChanged" variant="success">
-          {{ t("settings.password_changed") }}
-        </FormMessage>
-        <ChangePasswordForm
-          :submit-label="t('settings.change_password')"
-          @changed="passwordChanged = true"
-        />
-      </div>
+      <FormMessage v-if="passwordChanged" variant="success">
+        {{ t("settings.password_changed") }}
+      </FormMessage>
+      <ChangePasswordForm
+        :submit-label="t('settings.change_password')"
+        @changed="passwordChanged = true"
+      />
     </AppPanel>
   </div>
 </template>
@@ -139,9 +138,5 @@ function changeTheme(choice: string) {
 
 .settings-page__link {
   @apply font-bold text-accent underline-offset-4 hover:underline;
-}
-
-.settings-page__section {
-  @apply flex flex-col gap-4;
 }
 </style>

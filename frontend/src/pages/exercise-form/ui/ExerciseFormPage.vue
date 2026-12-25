@@ -12,6 +12,7 @@ import { ApiError, ExerciseCreateSchema, messageKeyOf } from "@/shared/api";
 import { formatDuration, useForm } from "@/shared/lib";
 import {
   AppButton,
+  AppForm,
   AppPanel,
   AppSkeleton,
   ErrorState,
@@ -144,12 +145,7 @@ async function setArchived(archived: boolean) {
         :busy="existing.isFetching.value"
         @retry="existing.refetch()"
       />
-      <form
-        v-else
-        class="exercise-form-page__form"
-        novalidate
-        @submit.prevent="save"
-      >
+      <AppForm v-else novalidate @submit.prevent="save">
         <FormMessage v-if="failure">{{ failure }}</FormMessage>
         <FormField
           v-slot="{ id: fieldId, describedBy, invalid }"
@@ -180,45 +176,44 @@ async function setArchived(archived: boolean) {
           :legend="t('exercise_form.load_mode')"
           :options="loadModeOptions"
         />
-        <div class="exercise-form-page__steppers">
-          <NumberStepper
-            v-model="sets"
-            compact
-            :label="t('exercise_form.default_sets')"
-            :unit="t('exercise_form.sets_unit')"
-            :min="1"
-            :max="20"
-            :decrement-label="t('exercise_form.fewer_sets')"
-            :increment-label="t('exercise_form.more_sets')"
-          />
-          <NumberStepper
-            v-model="rest"
-            compact
-            :label="t('exercise_form.rest')"
-            :unit="t('exercise_form.rest_unit')"
-            :display="formatDuration(rest)"
-            :value-text="
-              t('exercise_form.rest_value', { time: formatDuration(rest) })
-            "
-            :min="0"
-            :max="900"
-            :step="15"
-            :decrement-label="t('exercise_form.less_rest')"
-            :increment-label="t('exercise_form.more_rest')"
-          />
-        </div>
-        <div class="exercise-form-page__actions">
-          <AppButton type="submit" variant="primary" :busy="busy">
+        <NumberStepper
+          v-model="sets"
+          compact
+          :label="t('exercise_form.default_sets')"
+          :unit="t('exercise_form.sets_unit')"
+          :min="1"
+          :max="20"
+          :decrement-label="t('exercise_form.fewer_sets')"
+          :increment-label="t('exercise_form.more_sets')"
+        />
+        <NumberStepper
+          v-model="rest"
+          compact
+          :label="t('exercise_form.rest')"
+          :unit="t('exercise_form.rest_unit')"
+          :display="formatDuration(rest)"
+          :value-text="
+            t('exercise_form.rest_value', { time: formatDuration(rest) })
+          "
+          :min="0"
+          :max="900"
+          :step="15"
+          :decrement-label="t('exercise_form.less_rest')"
+          :increment-label="t('exercise_form.more_rest')"
+        />
+        <template #actions>
+          <AppButton type="submit" variant="primary" large :busy="busy">
             {{
               id === null ? t("exercise_form.create") : t("exercise_form.save")
             }}
           </AppButton>
-          <AppButton variant="ghost" :to="{ name: 'exercises' }">
+          <AppButton large :to="{ name: 'exercises' }">
             {{ t("exercise_form.cancel") }}
           </AppButton>
           <AppButton
             v-if="existing.data.value"
             class="exercise-form-page__archive"
+            large
             :busy="patchExercise.isPending.value && !busy"
             @click="setArchived(!existing.data.value.archived)"
           >
@@ -228,8 +223,8 @@ async function setArchived(archived: boolean) {
                 : t("exercise_form.archive")
             }}
           </AppButton>
-        </div>
-      </form>
+        </template>
+      </AppForm>
     </AppPanel>
   </div>
 </template>
@@ -239,18 +234,6 @@ async function setArchived(archived: boolean) {
 
 .exercise-form-page {
   @apply flex flex-col gap-2;
-}
-
-.exercise-form-page__form {
-  @apply flex flex-col gap-5;
-}
-
-.exercise-form-page__steppers {
-  @apply grid gap-4 sm:grid-cols-2;
-}
-
-.exercise-form-page__actions {
-  @apply flex flex-wrap gap-2;
 }
 
 .exercise-form-page__archive {

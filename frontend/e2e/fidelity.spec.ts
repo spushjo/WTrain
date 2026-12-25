@@ -4,11 +4,13 @@ import { pathToFileURL } from "node:url";
 import { expect, type Page, test } from "@playwright/test";
 import { type ComputedLook, computedLook } from "./support/computedStyle";
 import { type IconMetrics, iconMetrics } from "./support/iconMetrics";
-import { seedHistory } from "./support/seed";
+import { history, seedHistory } from "./support/seed";
 import { serveFreshBinary } from "./support/server";
 import { completeSetup } from "./support/setup";
 
 const wtrain = serveFreshBinary();
+// Setup preselects the browser's zone, which its mockup shows as the chosen one.
+test.use({ timezoneId: "Europe/Istanbul" });
 
 type Width = 390 | 1280;
 type Theme = "light" | "dark";
@@ -82,7 +84,10 @@ async function compare(
     const wanted = { ...specimen.base, ...specimen[`${width}-${theme}`] };
     for (const element of found) {
       if (/:(hover|focus)$/.test(check.look)) await element.hover();
-      if (check.look.endsWith(":focus")) await element.click();
+      if (check.look.endsWith(":focus")) {
+        await element.click();
+        await page.mouse.move(0, 0); // its hover would hide a focus without a look
+      }
       const got = await element.evaluate(computedLook);
       for (const prop of Object.keys(wanted) as Prop[]) {
         const [mine, theirs] = [String(got[prop]), String(wanted[prop])];
@@ -92,6 +97,11 @@ async function compare(
             `${at}: ${prop} is ${mine}, ${check.look} has ${theirs}`,
           );
       }
+      // Out of the field again, but not where the page itself put the focus, such as an open list.
+      if (check.look.endsWith(":focus"))
+        await element.evaluate(() =>
+          (document.activeElement as HTMLElement).blur(),
+        );
     }
     await page.mouse.move(0, 0);
   }
@@ -119,50 +129,118 @@ for (const width of [390, 1280] as const) {
   }
 }
 
-// What F-057 has restyled so far. Its last part drops this filter.
-const restyled = checks.filter(({ block }) =>
-  ["app-shell", "nav-bar", "page-header", "connection-banner"].includes(block),
-);
+// What F-057 has not restyled yet. Its last part drops this filter.
+const later =
+  "since-list insight-list set-list rest-timer login checklist workout-list link-list";
+const restyled = checks.filter(({ block }) => !later.split(" ").includes(block));
 
 test("screens match the DTF measurements", async ({
   page,
   context,
   request,
 }) => {
+  test.setTimeout(120_000);
   await seedHistory(page, await completeSetup(request, wtrain().owner));
-  await page.goto("./");
-  await page.getByRole("button", { name: "Start pull-up" }).click();
-  await expect(page.getByRole("button", { name: /^Log set 1/ })).toBeVisible();
-  const log = page.url();
-  // The app's screen for a mockup page. Each part of F-057 adds the screens it restyles.
-  const screens: Record<string, string> = {
-    dashboard: "./",
-    history: "./history",
-    settings: "./settings",
-    "log-session": log,
-    "log-session-offline": log,
+  const click = (role: "button" | "radio" | "checkbox", name: string) =>
+    page.getByRole(role, { name, exact: true }).click();
+  const newest = `./workouts/${history.workouts.at(-1)!.id}`;
+
+  // How to reach the app's screen for each mockup page, in an order that leaves the next one alone.
+  const screens: Record<string, () => Promise<unknown>> = {
+    // First, while no service worker or kept query answers for the server.
+    "dashboard-loading": async () => {
+      await page.route("**/api/v1/analytics/dashboard*", () => {});
+      await page.goto("./");
+      await expect(page.getByText("Loading…").first()).toBeAttached();
+    },
+    dashboard: async () => {
+      await page.unrouteAll();
+      await page.goto("./");
+    },
+    "dashboard-picker": async () => {
+      await page.goto("./");
+      await click("button", "Choose another");
+    },
+    history: () => page.goto("./history"),
+    "workout-edit": async () => {
+      await page.goto(newest);
+      await click("button", "Edit");
+    },
+    "workout-delete": async () => {
+      await page.goto(newest);
+      await click("button", "Delete workout");
+    },
+    exercises: () => page.goto("./exercises"),
+    "exercise-form": async () => {
+      await page.goto("./exercises/new");
+      await page.getByLabel("Name").fill("Pull-up");
+      await click("button", "Create exercise");
+      await expect(page.getByLabel("Name")).toHaveAccessibleDescription(/./);
+    },
+    settings: async () => {
+      await page.goto("./settings");
+      await click("radio", "Imperial (lb)");
+      await click("radio", "Metric (kg)");
+      await expect(page.getByRole("status")).toHaveText("Saved.");
+    },
+    security: async () => {
+      await page.goto("./settings/security");
+      await page.getByRole("checkbox", { name: /^Read/ }).check();
+    },
+    "setup-profile": async () => {
+      await page.goto("./setup");
+      await page.getByLabel("Time zone").fill("Europe/Is");
+      await expect(page.getByRole("option")).toHaveCount(2);
+      await page.keyboard.press("ArrowDown"); // from the first match to the chosen zone
+    },
+    login: () => page.goto("./login"),
+    "login-error": async () => {
+      await page.goto("./login");
+      await page.getByLabel("Username").fill("owner");
+      await page.getByLabel("Password").fill("not-the-password");
+      await click("button", "Log in");
+      await expect(page.getByRole("alert")).toBeVisible();
+    },
+    "log-session": async () => {
+      await page.goto("./");
+      await click("button", "Start pull-up");
+      await expect(
+        page.getByRole("button", { name: /^Log set 1/ }),
+      ).toBeVisible();
+    },
+    "log-session-offline": async () => {
+      await context.setOffline(true);
+      await expect(
+        page.getByRole("main").getByText(/^Offline/),
+      ).toBeVisible();
+    },
   };
+  expect(
+    Object.keys(screens).sort(),
+    "every page with a check for a restyled block has its screen here",
+  ).toEqual([...new Set(restyled.flatMap(({ pages }) => pages))].sort());
 
   const differences: string[] = [];
-  for (const width of [390, 1280] as const) {
-    for (const theme of ["light", "dark"] as const) {
-      await page.setViewportSize({ width, height: 900 });
-      await page.emulateMedia({ colorScheme: theme, reducedMotion: "reduce" });
-      for (const [name, path] of Object.entries(screens)) {
-        await page.goto(path);
-        await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
-        const offline = name.endsWith("-offline");
-        await context.setOffline(offline);
-        if (offline)
-          await expect(
-            page.getByRole("main").getByText(/^Offline/),
-          ).toBeVisible();
+  for (const [name, open] of Object.entries(screens)) {
+    await open();
+    await expect(
+      page.locator("h1"),
+      `${name} has opened`,
+    ).toBeVisible();
+    for (const width of [390, 1280] as const) {
+      for (const theme of ["light", "dark"] as const) {
+        await page.setViewportSize({ width, height: 900 });
+        await page.emulateMedia({
+          colorScheme: theme,
+          reducedMotion: "reduce",
+        });
+        await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
         for (const line of await compare(page, name, width, theme, restyled))
           differences.push(`${width} px, ${theme}: ${line}`);
-        await context.setOffline(false);
       }
     }
   }
+  await context.setOffline(false);
   expect(
     differences,
     "a screen differs from the DTF component its mockup follows",

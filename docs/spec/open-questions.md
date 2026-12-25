@@ -661,3 +661,9 @@ The confirmation sweep found that every fix of the first sweep holds, and six mo
 | I56-4 | F-005, F-057 | The app ignores `prefers-reduced-motion`: the rule in `app/styles/base.css` is in the base layer, so a component's own transition wins. In the built app a button still changes in 150 ms. | Fixed in F-057's first part with the mockups' `base.css`; `smoke.spec.ts` guards it. |
 | I56-5 | F-012, F-057 | 05, "Exercise form", locks "How is it done?" and "What do you count?" once an exercise has sets, with the hint "Can't change once you have logged sets." The app does neither: the string is not in `en-US.json`, and the refusal comes only from the server on save. | Non-blocking, and older than this feature. There is no mockup of the edit form, because its words do not exist yet. A `fix/` pull request of its own adds the key and the disabled state; a disabled `segmented` takes DTF's disabled button (half opacity). |
 | I56-6 | F-011, I11-1 | No feature shows a `toast`; confirmations use `form-message`. | Removed from 05 and `dtf-map.json`. A feature that needs one adds it again after DTF's Alert. |
+
+### Implementation (F-057)
+
+| Item | Feature | Gap | Default to follow |
+| --- | --- | --- | --- |
+| I57-1 | F-010, F-057 | The approved `security` mockup cuts a session's browser name after two lines. On a phone, Chrome and Edge on one computer then read the same, because only the end of a user agent tells them apart. | The mockup, as approved. Recommended to the owner: show a short name such as "Edge on Windows" instead of the raw user agent, in part 6 or a `fix/` pull request of its own. |

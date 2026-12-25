@@ -1,20 +1,10 @@
 <script setup lang="ts">
-withDefaults(
-  defineProps<{ variant?: "neutral" | "pr" | "tentative" | "established" }>(),
-  { variant: "neutral" },
-);
+// pr marks a new best; every other badge is quiet.
+defineProps<{ pr?: boolean }>();
 </script>
 
 <template>
-  <span
-    class="badge"
-    :class="{
-      'badge--neutral': variant === 'neutral',
-      'badge--pr': variant === 'pr',
-      'badge--tentative': variant === 'tentative',
-      'badge--established': variant === 'established',
-    }"
-  >
+  <span class="badge" :class="{ 'badge--pr': pr }">
     <slot />
   </span>
 </template>
@@ -23,22 +13,10 @@ withDefaults(
 @reference "@/shared/ui/tailwind.css";
 
 .badge {
-  @apply inline-flex items-center gap-1 rounded-pill border px-2 py-0.5 text-xs font-bold whitespace-nowrap;
-}
-
-.badge--tentative {
-  @apply border-line text-muted;
-}
-
-.badge--established {
-  @apply border-line text-ink;
+  @apply inline-flex items-center gap-1 rounded-pill bg-fill px-2 text-xs whitespace-nowrap text-muted;
 }
 
 .badge--pr {
-  @apply border-accent bg-accent-wash text-ink;
-}
-
-.badge--neutral {
-  @apply border-line text-muted;
+  @apply text-ink;
 }
 </style>

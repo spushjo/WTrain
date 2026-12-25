@@ -37,13 +37,12 @@ function line(row: SessionSummaryRow): string {
     <li v-for="row in rows" :key="row.id" class="session-summary__item">
       <span class="session-summary__name">{{ row.name }}</span>
       <span class="session-summary__change">{{ line(row) }}</span>
-      <AppBadge v-if="row.isPR" class="session-summary__badge" variant="pr">{{
+      <AppBadge v-if="row.isPR" class="session-summary__badge" pr>{{
         t("workout.new_best")
       }}</AppBadge>
       <AppBadge
         v-else-if="row.delta === null"
         class="session-summary__badge"
-        variant="neutral"
       >{{ t("workout.first_session") }}</AppBadge
       >
     </li>

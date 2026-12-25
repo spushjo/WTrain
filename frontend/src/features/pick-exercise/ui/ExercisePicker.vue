@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
 import type { Exercise } from "@/shared/api";
-import { AppButton, AppDialog } from "@/shared/ui";
+import { AppDialog } from "@/shared/ui";
 import { byDaysSince } from "../model/order";
 
 const props = defineProps<{ exercises: readonly Exercise[] }>();
@@ -17,27 +17,22 @@ function pick(exercise: Exercise) {
 
 <template>
   <div class="exercise-picker">
-    <AppDialog v-model:open="open" :title="t('pick_exercise.title')">
+    <AppDialog
+      v-model:open="open"
+      :title="t('pick_exercise.title')"
+      :close-label="t('pick_exercise.cancel')"
+    >
       <ul class="exercise-picker__list">
-        <li
-          v-for="exercise in byDaysSince(props.exercises)"
-          :key="exercise.id"
-          class="exercise-picker__item"
-        >
+        <li v-for="exercise in byDaysSince(props.exercises)" :key="exercise.id">
           <button
             type="button"
             class="exercise-picker__option"
             @click="pick(exercise)"
           >
-            {{ exercise.name }}
+            <span class="exercise-picker__name">{{ exercise.name }}</span>
           </button>
         </li>
       </ul>
-      <template #actions>
-        <AppButton variant="ghost" @click="open = false">
-          {{ t("pick_exercise.cancel") }}
-        </AppButton>
-      </template>
     </AppDialog>
   </div>
 </template>
@@ -50,18 +45,15 @@ function pick(exercise: Exercise) {
 }
 
 .exercise-picker__list {
-  @apply flex flex-col divide-y divide-line;
-}
-
-.exercise-picker__item {
-  @apply list-none;
+  @apply -mx-2 my-0 flex list-none flex-col p-0;
 }
 
 .exercise-picker__option {
-  @apply flex min-h-12 w-full items-center rounded-pill px-3 text-left text-base text-ink;
+  @apply flex min-h-12 w-full cursor-pointer items-center rounded-pill border-0 bg-transparent px-2 text-left font-body text-base text-ink hover:bg-selected;
 }
 
-.exercise-picker__option:hover {
-  @apply bg-selected;
+/* Room above and below a long name that wraps; one line keeps the height of the row. */
+.exercise-picker__name {
+  @apply py-1.75;
 }
 </style>
