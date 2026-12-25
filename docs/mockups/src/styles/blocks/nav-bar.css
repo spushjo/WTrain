@@ -37,6 +37,14 @@
     @apply mr-0 block text-glass-ink md:hidden;
   }
 
+  .nav-bar__bar--tapped {
+    @apply max-md:animate-tab-bar;
+  }
+
+  .nav-bar__item--tapped .nav-bar__icon--thin {
+    @apply animate-tab;
+  }
+
   .nav-bar__item--active .nav-bar__icon--thin {
     @apply text-tab-active;
 

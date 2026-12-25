@@ -142,7 +142,7 @@ The reason line comes from `next_session.reason_key`:
 
 "What changed" renders `insights` (cards 2 to 5; card 1 is the hero) in the order returned, as `insight-list` items with an icon, a headline and a detail line. The headline is a link built from `link.route` and `link.params`, and the detail line is its accessible description (`aria-describedby`), so the link's name stays the headline. `{value}` and `{last_value}` read `m:ss` for a timed exercise, whose measure Today takes from the exercise list. Keys, parameters and copy per `kind` are in 03-analytics.md, "Insight cards". When no card qualifies, the panel is not rendered.
 
-"Workouts per week" is a bar chart of `weekly` (12 ISO weeks, oldest first) in a `chart-frame` ("Charts"): one bar per week with a round top, the current incomplete week drawn as an outline, a week without workouts as a 3 px stub, hairlines for whole workouts (at most four steps) and x labels on every fourth week. The readout shows the week (`Week of Dec 7`) over the count ("3 workouts", "3 workouts so far" for the current week). While a bar is picked, the others fade to 40 %. The chart's name reads "Workouts per week from the week of {from} to the week of {to}: {first} in the first week, {last} so far in this one."
+"Workouts per week" is a `chart` ("Charts") of `weekly` (12 ISO weeks, oldest first), drawn like the session totals of an exercise: one point per week, the stretch to the current, unfinished week dashed, hairlines for whole workouts from 0 (at most four steps) and a date label on every fourth week. The readout shows the week (`Week of Dec 7`) over the count ("3 workouts", "3 workouts so far" for the current week). It has no legend: at rest the readout says "so far" next to the dashes. The chart's name reads "Workouts per week from the week of {from} to the week of {to}: {first} in the first week, {last} so far in this one."
 
 First run. When `first_run.has_workouts` is false the hero and the analytics panels are replaced by a checklist panel titled "Get started" with two rows: "Add an exercise" (to `exercise-new`; ticked when `has_exercises`), "Log your first workout" (a button that opens the exercise picker; disabled until an exercise exists). Each row is a link or button with a status word ("Done" or "To do"), not a coloured dot; the word is the control's accessible description. Until the first workout, the checklist is the only way to start one from Today.
 
@@ -266,7 +266,7 @@ Mockup: `docs/mockups/exercise-progress.html`. Data: `GET /api/v1/analytics/exer
 
 The header shows the breadcrumb eyebrow "Exercises", the name, a meta line ("Both sides · counted in reps · {n} sessions since {first date}"; unilateral reads "Per side", timed "counted in time"; without sessions the count is left out, I43-3) and "Edit" (named "Edit {name}"). Under it, `stat-grid` with four stats: Best session (`prs.current`: value and date), Last session (value and "+{d} vs previous" in positive colour, "−{d} vs previous" in negative colour when below, "Same as previous" when equal; nothing with one session), Days since (number and last date), Typical change (`trend.slope_per_week` with sign and one decimal, unit "a week", and the reliability word; when `trend.shown` is false the stat reads "Not enough data" with the detail "Needs 6 sessions over 3 weeks", 03-analytics.md's `MinSessionsTrend` and `MinSpanDaysTrend`). Signs are `+` or the minus sign U+2212, as 03-analytics.md writes them (`formatSigned` in `format.ts`); a timed value is `m:ss` and has no unit word.
 
-The "Session totals" panel holds the chart and the trend note. The chart is a single line of `series` values by local date in a `chart-frame` ("Charts"): a smoothed 2 px accent line over a fading wash, a hollow dot on each PR (`is_pr`), a dashed stretch for each long gap (≥ 14 days) of `gaps.events`, month labels on the x axis, and no mark on the other sessions. The grid steps by 5; a range needing more than six steps takes the first of 10, 15, 30, 60, 120, 300 or 600 that fits, so timed exercises read in quarter minutes (I43-5). A one-line legend under the chart explains the dot and the dashes. The readout shows the date with the session's notes ("Nov 30 · After 17-day break", the same notes as in "Sessions") over the value ("37 reps", or `m:ss`). The chart's name summarises the range ("{name} session totals from {first date} to {last date}: {first} to {last} reps over {n} sessions"). Phone and desktop use two drawings (358 by 190 and 600 by 260) in `chart__narrow` and `chart__wide`, switched by CSS at the `md` breakpoint, so that axis text renders at its token size. Sessions without a value (03-analytics.md, M-01) are left out and the chart says how many under it. The trend note below reads the generated copy of 03-analytics.md, "Trend", as one sentence in which the reliability word is drawn as its badge, then the badge's explanation; a constant series reads "No change over {n} sessions." and a trend not shown yet "Trend appears after 6 sessions over 3 weeks (you have {n})." (I43-4).
+The "Session totals" panel holds the chart and the trend note. The chart is a tall `chart` ("Charts") of `series` values by local date, with a hollow dot on each PR (`is_pr`), a dashed stretch for each long gap (≥ 14 days) of `gaps.events`, a label on the first of each month, and no mark on the other sessions. The grid steps by 5; a range needing more than six steps takes the first of 10, 15, 30, 60, 120, 300 or 600 that fits, so timed exercises read in quarter minutes (I43-5). A one-line `chart-legend` under the chart explains the dot and the dashes. The readout shows the date with the session's notes ("Nov 30 · After 17-day break", the same notes as in "Sessions") over the value ("37 reps", or `m:ss`). The chart's name summarises the range ("{name} session totals from {first date} to {last date}: {first} to {last} reps over {n} sessions"). Sessions without a value (03-analytics.md, M-01) are left out and the chart says how many under it. The trend note below reads the generated copy of 03-analytics.md, "Trend", as one sentence in which the reliability word is drawn as its badge, then the badge's explanation; a constant series reads "No change over {n} sessions." and a trend not shown yet "Trend appears after 6 sessions over 3 weeks (you have {n})." (I43-4).
 
 "Sessions" is a `data-table` of every session with a value, newest last: Date, Sets (`work_sets`), Total reps, Change (signed, empty on the first row), Note ("First session", "New best", "After {n}-day break", joined with " · "); a row after a long gap has the sunken background. The table is labelled "Sessions". The narrow column holds "Next time" (the target labelled "Target", the reason line and the per-set targets, `NextTarget` from `entities/analytics`) and "Breaks" (the gap-effect lines of 03-analytics.md, "Gap effect": this exercise's long gaps, then the pooled aggregate or the count of long breaks so far).
 
@@ -389,7 +389,8 @@ Each colour token is defined as a raw variable `--wt-<name>` per theme and expos
 | `--breakpoint-md` | 57.8125rem (925 px) | Side navigation replaces the tab bar |
 | `--breakpoint-lg` | 77.5rem (1240 px) | The right column appears beside the 640 px reading column |
 | `--blur-glass` / `--blur-overlay` | 17px / 15px | Behind the tab bar / behind a dialog |
-| `--ease-out` | cubic-bezier(0.2, 0, 0, 1) | All transitions (150 ms), disabled under `prefers-reduced-motion` |
+| `--ease-out` | cubic-bezier(0.22, 1, 0.36, 1) | Things that travel ("Motion") |
+| `--animate-tab` / `tab-bar` / `pop` / `fade` / `sheet` / `dialog` / `skeleton` / `spin` / `draw` | 300 / 300 / 300 / 200 / 150 / 150 / 1000 / 500 / 400 ms | The animations of "Motion", with their keyframes |
 
 Every namespace is reset with `initial` before the tokens are declared, so a utility that is not a token (`bg-red-500`, `shadow-xl`, `font-mono`, `rounded-full`) fails the build with "Cannot apply unknown utility class".
 
@@ -406,14 +407,36 @@ Icons work as on dtf.ru. One sprite file, `icons.svg`, holds a `<symbol id="icon
 
 ### Charts
 
-Both charts follow the one dtf.ru draws for its post statistics: one colour, hairlines with their labels at the right edge, no frame, and a readout above the plot in place of a floating tooltip. There is no table view; the owner decided that.
+There is one chart, `chart`, and both screens use it. It follows the one dtf.ru draws for its post statistics: one colour, hairlines with their labels at the right edge, no frame, and a readout above the plot in place of a floating tooltip. There is no table view; the owner decided that.
 
-- `chart-frame` is what the charts share: the readout, the plot, the cursor and the input. The readout is a muted date (`text-xs`) over the value (`text-sm`, bold, `accent`). It has its own room above the plot, so it never covers the data. It is centred on its point and stops at the edges of the chart.
-- At rest it shows the last point. Moving a mouse over the chart, or a finger along it, picks the nearest point by its x, so nobody has to hit a dot. A tap keeps its value until the next tap elsewhere. A mouse that leaves, and Escape, bring back the last point. Dragging up or down still scrolls the page (`touch-action: pan-y`).
-- On the line chart a 2 px vertical line and a filled dot mark the picked point. On the bars, the others fade.
-- The line is a monotone curve: it passes through every value and never rises above or falls below its neighbours, so it shows no number that was not logged. The wash under it goes from 10 % accent to nothing.
-- WTrain adds what DTF has no need for: the hollow dots of new bests, the dashed breaks and the outlined current week. The line is 2 px, not 1, to be read at arm's length.
-- `docs/mockups/chart-frame.js` makes the mockups behave this way, so the interaction can be tried there. F-057 builds it as `ChartFrame` in `shared/ui`. Until then the app keeps its old charts with "Show as table".
+- The readout is a muted date (`text-xs`) over the value (`text-sm`, bold, `accent`). It has its own room above the plot, so it never covers the data. It is centred on its point and stops at the edges of the chart.
+- At rest it shows the last point. Moving a mouse over the chart, or a finger along it, picks the nearest point by its x, so nobody has to hit a dot. A tap keeps its value until the next tap elsewhere. A mouse that leaves, and Escape, bring back the last point. Dragging up or down still scrolls the page (`touch-action: pan-y`). A 2 px vertical line and a filled dot mark the picked point.
+- The line is a monotone curve: it passes through every value and never rises above or falls below its neighbours. Only the points carry values; the curve between two weeks or two sessions only joins them, and the cursor stops at points alone. The wash under it goes from 10 % accent to nothing.
+- WTrain adds what DTF has no need for: a hollow dot on a new best and dashes where nothing final was measured, which are a long break and the current week. The line is 2 px, not 1, to be read at arm's length.
+- Everything is placed in percent of the plot: the paths in an SVG that stretches (`preserveAspectRatio="none"`, `non-scaling-stroke`), dots and labels as HTML over it. So one drawing fits every width and text keeps its token size.
+- `docs/mockups/mockup.js` makes the mockups behave this way. F-057 builds it as `LineChart`; `WeekBars` and `ProgressChart` then only map their data to points. Until then the app keeps its old charts with "Show as table".
+
+### Motion
+
+Motion answers a touch or shows where something came from, and it is short. The values are those of dtf.ru's stylesheet, except the chart, which DTF does not animate. A number that changes, a row that appears and a new screen do not move: the owner is mid-set and should not wait for the page.
+
+| Where | Motion | Token or value |
+| --- | --- | --- |
+| Buttons, links, menu rows | None: hover and press change the colour at once, as in DTF | none |
+| Segmented option, checkbox, text field | Background, border and halo change in 100 ms | `duration-100 ease-linear` |
+| Tab bar | The tapped icon dips to 0.86, grows to 1.18 and settles; the bar follows slightly. 300 ms | `--animate-tab`, `--animate-tab-bar` |
+| A set is logged | Its green tick pops in, once, in 300 ms. The row does not move | `--animate-pop` |
+| Dialog, exercise picker | The backdrop fades in over 200 ms. The window slides up from the bottom on phones and grows from 0.9 from `sm` up, in 150 ms. It closes at once | `--animate-fade`, `--animate-sheet`, `--animate-dialog` |
+| Banner, toast, field message | Fades in over 200 ms | `--animate-fade` |
+| Skeleton | Fades between full and half strength, 1 s each way | `--animate-skeleton` |
+| Busy button | The spinner turns twice a second | `--animate-spin` |
+| Chart, first shown | The line, wash and dots are uncovered from left to right in 400 ms, once; new data does not replay it | `--animate-draw` |
+| Chart, point picked | The vertical line and the dot glide to the next point in 100 ms; the readout changes at once | `--ease-out` |
+
+- Only transform, opacity, colour and `clip-path` move, plus the chart's cursor. Nothing pushes other content around.
+- An animation never delays input or a save, and nothing waits for one to end.
+- Under `prefers-reduced-motion: reduce` every duration is 0 (`base.css`, with `!important`, or a component's own transition wins over the base layer): the end state shows at once, and the skeleton and the spinner stand still. A busy button also has `aria-busy`, so nothing depends on motion.
+- `mockup.js` and the mockups' styles show the chart, the tab bar and the segmented control. The rest have no moving mockup; this table is their specification for F-057.
 
 ## Components and BEM blocks
 
@@ -435,9 +458,8 @@ The first table lists the blocks proven in the mockups. The feature that builds 
 | `target-sets` | `__set`, `__index`, `__reps` | `TargetSets.vue` | `entities/analytics` | F-042 | Hero, Next time |
 | `since-list` | `__item`, `__name`, `__last`, `__days`, `__days-unit` | `SinceList.vue` | `pages/today` | F-042 | Today |
 | `insight-list` | `__item`, `__item--pr`, `__item--trend-down`, `__icon`, `__text`, `__headline` (the card's link), `__detail` | `InsightList.vue` | `entities/analytics` | F-042 | Today, Breaks |
-| `chart-frame` | `__readout`, `__date`, `__value`, `__plot`, `__cursor`, `__dot`, `--active` | `ChartFrame.vue` | `shared/ui` | F-057 | Both charts |
-| `week-bars` | `__wide`, `__narrow` (the right column), `__svg`, `__grid`, `__axis`, `__bar`, `__bar--incomplete`, `__bar--none`, `__bar--dimmed` | `WeekBars.vue` | `pages/today` | F-042 | Today |
-| `chart` | `__narrow`, `__wide`, `__svg`, `__grid`, `__axis`, `__fade`, `__fade--end`, `__line`, `__line--break`, `__best`, `__legend`, `__key`, `__swatch`, `__swatch--break`, `__note` (sessions left out) | `ProgressChart.vue` | `pages/exercise-progress` | F-043 | Exercise progress |
+| `chart` | `__readout`, `__date`, `__value`, `__plot`, `__grid`, `__tick`, `__label`, `__drawing`, `__svg`, `__fade`, `__fade--end`, `__line`, `__line--dashed`, `__best`, `__cursor`, `__dot`, `--tall`, `--active` | `LineChart.vue` | `shared/ui` | F-057 | Today, Exercise progress |
+| `chart-legend` | `__key`, `__best`, `__break` | `ProgressChart.vue`, with the note on sessions left out | `pages/exercise-progress` | F-057 | Exercise progress |
 | `trend-note` | `__text`, `__meta` | `TrendNote.vue` | `pages/exercise-progress` | F-043 | Exercise progress |
 | `data-table` | `__head`, `__head--numeric`, `__row`, `__row--gap`, `__cell`, `__cell--numeric`, `__cell--date` | `DataTable.vue` | `shared/ui` | F-005 | Sessions |
 | `set-list` | `__item`, `__item--current`, `__item--pending`, `__item--upcoming`, `__item--failed` (F-031, status in `negative`), `__row` (a button for a logged set), `__index`, `__value`, `__unit`, `__detail`, `__status`, `__icon`, `__icon--saved`, `__action` (F-031, the Retry `AppButton`) | `SetList.vue` | `pages/log` | F-017 | Log session |
@@ -488,7 +510,7 @@ Keyboard. Everything is reachable and operable with the keyboard in a logical or
 
 Target size. At least 24 by 24 CSS pixels everywhere (WCAG 2.5.8), and 48 by 48 for the stepper buttons, set rows, segmented options and primary actions on the log screen.
 
-Colour and text. Status is never conveyed by colour alone: saved sets have an icon and text, "Waiting to sync" is a word, a new best on the chart is a hollow dot and the readout names it in words. Text resizes to 200 % without loss; the layout reflows at 320 px (WCAG 1.4.10). Motion is limited to 150 ms transitions and is removed under `prefers-reduced-motion`.
+Colour and text. Status is never conveyed by colour alone: saved sets have an icon and text, "Waiting to sync" is a word, a new best on the chart is a hollow dot and the readout names it in words. Text resizes to 200 % without loss; the layout reflows at 320 px (WCAG 1.4.10). Motion is short and is removed under `prefers-reduced-motion` ("Motion").
 
 Charts. A chart is one stop for the keyboard with `role="slider"`: its name is the summary sentence, and its `aria-valuetext` is the readout ("Nov 30 · After 17-day break: 37 reps"). The arrow keys move point by point, Home and End go to the first and last, and Escape returns to the last. So every value a pointer can reach is reachable and announced without one, however many points there are. The drawing itself is `aria-hidden`.
 

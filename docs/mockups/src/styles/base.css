@@ -22,12 +22,15 @@
     @apply outline-2 outline-offset-2 outline-focus;
   }
 
+  /* Important, because every component's own transition would win over this layer. */
   @media (prefers-reduced-motion: reduce) {
     *,
     *::before,
     *::after {
-      transition-duration: 0s;
-      animation-duration: 0s;
+      /* stylelint-disable declaration-no-important -- the one rule that must beat every component */
+      transition-duration: 0s !important;
+      animation-duration: 0s !important;
+      /* stylelint-enable declaration-no-important */
     }
   }
 }

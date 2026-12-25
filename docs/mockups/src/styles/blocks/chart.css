@@ -1,28 +1,54 @@
+/* Everything is placed by --x and --y, percentages of the plot, so one drawing fits any width. */
 @layer components {
   .chart {
-    @apply m-0 flex flex-col gap-3;
+    @apply flex cursor-crosshair touch-pan-y flex-col gap-6 select-none;
   }
 
-  .chart__wide {
-    @apply hidden md:flex;
+  .chart__readout {
+    @apply flex w-max flex-col text-center;
+
+    margin-left: var(--readout);
   }
 
-  .chart__narrow {
-    @apply md:hidden;
+  .chart__date {
+    @apply text-xs text-muted;
   }
 
-  .chart__svg {
-    @apply block h-auto w-full overflow-visible;
+  .chart__value {
+    @apply text-sm font-bold text-accent;
+  }
+
+  /* Room for the tick labels on the right and the date labels below. */
+  .chart__plot {
+    @apply relative mr-8 mb-6 h-26;
+  }
+
+  .chart--tall .chart__plot {
+    @apply h-36 md:h-54;
   }
 
   .chart__grid {
-    @apply stroke-line;
+    @apply absolute left-0 -right-8 border-t border-line;
 
-    stroke-width: 1;
+    top: calc(var(--y) * 1%);
   }
 
-  .chart__axis {
-    @apply fill-muted text-xs tabular-nums;
+  .chart__tick {
+    @apply absolute right-0 bottom-0.5 text-xs text-muted tabular-nums;
+  }
+
+  .chart__label {
+    @apply absolute top-full mt-1.5 -translate-x-1/2 text-xs whitespace-nowrap text-muted tabular-nums;
+
+    left: max(1.25rem, var(--x) * 1%);
+  }
+
+  .chart__drawing {
+    @apply absolute inset-0 animate-draw;
+  }
+
+  .chart__svg {
+    @apply absolute inset-0 block size-full overflow-visible;
   }
 
   .chart__fade {
@@ -40,31 +66,36 @@
     stroke-width: 2;
     stroke-linejoin: round;
     stroke-linecap: round;
+    vector-effect: non-scaling-stroke;
   }
 
-  .chart__line--break {
+  .chart__line--dashed {
     stroke-dasharray: 2 6;
   }
 
   .chart__best {
-    @apply fill-surface stroke-accent;
+    @apply absolute size-2.5 -translate-1/2 rounded-pill border-2 border-accent bg-surface;
 
-    stroke-width: 2;
+    left: calc(var(--x) * 1%);
+    top: calc(var(--y) * 1%);
   }
 
-  .chart__legend {
-    @apply flex flex-wrap items-center gap-4 text-xs text-muted;
+  .chart__cursor {
+    @apply absolute -top-4 bottom-0 w-0.5 -translate-x-1/2 bg-accent opacity-0;
+
+    left: calc(var(--x) * 1%);
+    transition: left 100ms var(--ease-out), opacity 150ms ease;
   }
 
-  .chart__key {
-    @apply inline-flex items-center gap-2;
+  .chart--active .chart__cursor {
+    @apply opacity-72;
   }
 
-  .chart__swatch {
-    @apply inline-block size-2.5 rounded-pill border-2 border-accent bg-surface;
-  }
+  .chart__dot {
+    @apply absolute size-3 -translate-1/2 rounded-pill border-2 border-surface bg-accent;
 
-  .chart__swatch--break {
-    @apply h-0 w-4 rounded-none border-0 border-t-2 border-dotted;
+    left: calc(var(--x) * 1%);
+    top: calc(var(--y) * 1%);
+    transition: left 100ms var(--ease-out), top 100ms var(--ease-out);
   }
 }

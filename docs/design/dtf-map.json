@@ -233,9 +233,8 @@
         {"pages": ["dashboard"], "selector": ".insight-list__detail", "look": "PostCard/single#time", "except": {"height": "content: grows with its text"}}
       ]
     },
-    "chart-frame": {"derived_from": ["Graph on dtf.ru (not in the kit): the readout above the plot and the cursor line", "PostCard time: the date"]},
-    "week-bars": {"derived_from": ["Graph on dtf.ru: hairlines, labels at the right edge", "Quiz on dtf.ru: round bar ends, a stub for zero", "PostCard time: axis text"]},
-    "chart": {"derived_from": ["Graph on dtf.ru: smoothed line, fading wash, hairlines, labels at the right edge", "PostCard time: axis text"]},
+    "chart": {"derived_from": ["Graph on dtf.ru (not in the kit): readout, cursor line, smoothed line, fading wash, hairlines, labels at the right edge", "PostCard time: the date and the axis"]},
+    "chart-legend": {"derived_from": ["PostCard time: the text", "accent for the marks"]},
     "trend-note": {"derived_from": ["PostCard text and time"]},
     "data-table": {"derived_from": ["PostCard time: heads", "Menu item: 15/22 rows", "border: the hairlines"]},
     "set-list": {

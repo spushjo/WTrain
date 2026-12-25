@@ -7,8 +7,8 @@
 @import "./blocks/app-shell.css";
 @import "./blocks/badge.css";
 @import "./blocks/button.css";
-@import "./blocks/chart-frame.css";
 @import "./blocks/chart.css";
+@import "./blocks/chart-legend.css";
 @import "./blocks/connection-banner.css";
 @import "./blocks/data-table.css";
 @import "./blocks/icon.css";
@@ -26,4 +26,3 @@
 @import "./blocks/target-sets.css";
 @import "./blocks/trend-note.css";
 @import "./blocks/visually-hidden.css";
-@import "./blocks/week-bars.css";

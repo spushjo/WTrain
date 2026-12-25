@@ -95,7 +95,7 @@ def page(title: str, body: str, active: str = "today", focused: bool = False) ->
 </main>
 </div>
 </div>
-<script src="chart-frame.js"></script>
+<script src="mockup.js"></script>
 </body>
 </html>
 """
@@ -103,110 +103,79 @@ def page(title: str, body: str, active: str = "today", focused: bool = False) ->
 
 # ---------- charts ----------
 
-def chart_frame(block: str, svg: str, summary: str, points: list[dict], cursor: bool = False) -> str:
-    """A chart with its readout, which shows the last point until the pointer, a finger or the arrow keys pick another."""
-    last = points[-1]
-    marks = '<span class="chart-frame__cursor"></span><span class="chart-frame__dot"></span>' if cursor else ""
-    at = f'--x: {last["x"]:.2f}; --y: {last.get("y", 0):.2f}'
-    return (f'<div class="chart-frame {block}" role="slider" tabindex="0" aria-label="{html.escape(summary)}" aria-valuemin="1" '
-            f'aria-valuemax="{len(points)}" aria-valuenow="{len(points)}" aria-valuetext="{last["date"]}: {last["value"]}" '
-            f'style="{at}" data-points="{html.escape(json.dumps(points, ensure_ascii=False))}">'
-            f'<p class="chart-frame__readout"><span class="chart-frame__date">{last["date"]}</span>'
-            f'<span class="chart-frame__value">{last["value"]}</span></p>'
-            f'<div class="chart-frame__plot">{svg}{marks}</div></div>')
-
-
-def smooth(points: list[tuple[float, float]]) -> str:
-    """A path through every point that never rises above or falls below its neighbours (monotone cubic)."""
+def smooth(points: list[tuple[float, float]]) -> list[str]:
+    """Curve segments through every point that never rise above or fall below their neighbours (monotone cubic)."""
     slope = [(y1 - y0) / (x1 - x0) for (x0, y0), (x1, y1) in zip(points, points[1:])]
     tangent = [slope[0], *(0 if m * n <= 0 else 2 * m * n / (m + n) for m, n in zip(slope, slope[1:])), slope[-1]]
-    path = f"M{points[0][0]:.1f},{points[0][1]:.1f}"
+    out = []
     for (x0, y0), (x1, y1), t0, t1 in zip(points, points[1:], tangent, tangent[1:]):
         third = (x1 - x0) / 3
-        path += f" C{x0 + third:.1f},{y0 + third * t0:.1f} {x1 - third:.1f},{y1 - third * t1:.1f} {x1:.1f},{y1:.1f}"
-    return path
+        out.append(f"C{x0 + third:.2f},{y0 + third * t0:.2f} {x1 - third:.2f},{y1 - third * t1:.2f} {x1:.2f},{y1:.2f}")
+    return out
 
 
-def progress_chart(key: str, width: int, height: int, variant: str) -> str:
+def line_chart(summary: str, points: list[dict], ticks: list[int], labels: list[tuple[float, str]], tall: bool = False) -> str:
+    """The one chart (05, "Charts"). A point has x in percent, v, date and value; `dashed` marks the stretch that ends there."""
+    lo, hi = ticks[0], ticks[-1]
+    Y = lambda v: 100 * (hi - v) / (hi - lo)
+    at = [(p["x"], Y(p["v"])) for p in points]
+    curve = smooth(at)
+    start = f"M{at[0][0]:.2f},{at[0][1]:.2f}"
+    solid, dashed = start, ""
+    for (x, y), p, segment in zip(at, points[1:], curve):
+        dashed += f" M{x:.2f},{y:.2f} {segment}" if p.get("dashed") else ""
+        solid += f" M{p['x']:.2f},{Y(p['v']):.2f}" if p.get("dashed") else f" {segment}"
+    grid = "".join(f'<span class="chart__grid" style="--y: {Y(v):.2f}"><span class="chart__tick">{v}</span></span>' for v in ticks)
+    axis = "".join(f'<span class="chart__label" style="--x: {x:.2f}">{text}</span>' for x, text in labels)
+    bests = "".join(f'<span class="chart__best" style="--x: {x:.2f}; --y: {y:.2f}"></span>' for (x, y), p in zip(at, points) if p.get("best"))
+    last = points[-1]
+    data = [{"x": round(x, 2), "y": round(y, 2), "date": p["date"], "value": p["value"]} for (x, y), p in zip(at, points)]
+    fade = f"fade-{len(points)}"
+    return (f'<div class="chart{" chart--tall" if tall else ""}" role="slider" tabindex="0" aria-label="{html.escape(summary)}" aria-valuemin="1" '
+            f'aria-valuemax="{len(points)}" aria-valuenow="{len(points)}" aria-valuetext="{last["date"]}: {last["value"]}" '
+            f'style="--x: {at[-1][0]:.2f}; --y: {at[-1][1]:.2f}" data-points="{html.escape(json.dumps(data, ensure_ascii=False))}">'
+            f'<p class="chart__readout"><span class="chart__date">{last["date"]}</span><span class="chart__value">{last["value"]}</span></p>'
+            f'<div class="chart__plot">{grid}{axis}<div class="chart__drawing">'
+            f'<svg class="chart__svg" viewBox="0 0 100 100" preserveAspectRatio="none"><defs><linearGradient id="{fade}" x2="0" y2="1">'
+            f'<stop class="chart__fade" offset="0"/><stop class="chart__fade chart__fade--end" offset="1"/></linearGradient></defs>'
+            f'<path fill="url(#{fade})" d="{start} {" ".join(curve)} V100 H{at[0][0]:.2f} Z"/><path class="chart__line" d="{solid}"/>'
+            f'{f"""<path class="chart__line chart__line--dashed" d="{dashed.strip()}"/>""" if dashed else ""}</svg>{bests}'
+            f'<span class="chart__cursor"></span><span class="chart__dot"></span></div></div></div>')
+
+
+def progress_chart(key: str) -> str:
     e = EX[key]
-    dates = [d(x) for x in e["dates"]]
-    vals = e["values"]
+    first, span = d(e["dates"][0]), (d(e["dates"][-1]) - d(e["dates"][0])).days
+    X = lambda day: 100 * (day - first).days / span
     prs = {p["date"] for p in e["pr_events"] if not p["first_session"]}
     breaks = {g["to"]: g["days"] for g in e["long_gaps"]}
-    left, right, top, bottom = 4, 32, 20, height - 26  # the labels of the grid sit in the gutter on the right
-    lo, hi = 5 * (min(vals) // 5), 5 * (-(-max(vals) // 5))
-    first, span = dates[0], (dates[-1] - dates[0]).days
-    X = lambda day: left + (width - left - right) * (day - first).days / span
-    Y = lambda v: top + (bottom - top) * (hi - v) / (hi - lo)
-    out = [f'<svg class="chart__svg" viewBox="0 0 {width} {height}" aria-hidden="true">'
-           f'<defs><linearGradient id="fade-{variant}" x2="0" y2="1"><stop class="chart__fade" offset="0"/>'
-           f'<stop class="chart__fade chart__fade--end" offset="1"/></linearGradient></defs>']
-    for v in range(lo, hi + 1, 5):
-        out.append(f'<line class="chart__grid" x2="{width}" y1="{Y(v):.1f}" y2="{Y(v):.1f}"/>'
-                   f'<text class="chart__axis" x="{width}" y="{Y(v) - 6:.1f}" text-anchor="end">{v}</text>')
-    month = first
-    while (month := dt.date(month.year + (month.month == 12), month.month % 12 + 1, 1)) <= dates[-1]:
-        x = X(month)
-        anchor = "start" if x < 24 else "middle"
-        out.append(f'<text class="chart__axis" x="{0 if x < 24 else x:.1f}" y="{height - 4}" text-anchor="{anchor}">{short_date(month)}</text>')
-    line = [(X(day), Y(v)) for day, v in zip(dates, vals)]
-    curve = smooth(line)
-    out.append(f'<path fill="url(#fade-{variant})" d="{curve} V{bottom} H{left} Z"/>')
-    # A long break is dashed: nothing was measured there.
-    segments = curve.split(" C")
-    solid, pen = segments[0], segments[0][1:]
-    for (day, _), seg in zip(zip(dates[1:], vals[1:]), segments[1:]):
-        end = seg.split(" ")[-1]
-        if day.isoformat() in breaks:
-            out.append(f'<path class="chart__line chart__line--break" d="M{pen} C{seg}"/>')
-            solid += f" M{end}"
-        else:
-            solid += f" C{seg}"
-        pen = end
-    out.append(f'<path class="chart__line" d="{solid}"/>')
     points = []
-    for i, (day, v, (x, y)) in enumerate(zip(dates, vals, line)):
-        iso = day.isoformat()
+    for i, (iso, v) in enumerate(zip(e["dates"], e["values"])):
         notes = [t("exercise_progress.note_first")] if i == 0 else [t("exercise_progress.note_pr")] if iso in prs else []
         if iso in breaks:
             notes.append(t("exercise_progress.note_gap", days=breaks[iso]))
-        if iso in prs:
-            out.append(f'<circle class="chart__best" cx="{x:.1f}" cy="{y:.1f}" r="4"/>')
-        points.append({"x": round(100 * x / width, 2), "y": round(100 * y / height, 2),
-                       "date": " · ".join([short_date(day), *notes]), "value": value(v, e["measure"])})
+        points.append({"x": X(d(iso)), "v": v, "date": " · ".join([short(iso), *notes]), "value": value(v, e["measure"]),
+                       "best": iso in prs, "dashed": iso in breaks})
+    labels, month = [], first
+    while (month := dt.date(month.year + (month.month == 12), month.month % 12 + 1, 1)) <= d(e["dates"][-1]):
+        labels.append((X(month), short_date(month)))
     summary = t("exercise_progress.chart_summary", e["sessions"], name=e["name"], **{"from": short(e["dates"][0])}, to=short(e["dates"][-1]),
-                first=vals[0], last=vals[-1])
-    return chart_frame(f"chart__{variant}", "".join(out) + "</svg>", summary, points, cursor=True)
+                first=e["values"][0], last=e["values"][-1])
+    ticks = list(range(5 * (min(e["values"]) // 5), 5 * (-(-max(e["values"]) // 5)) + 1, 5))
+    return line_chart(summary, points, ticks, labels, tall=True)
 
 
-def week_bars(width: int, variant: str) -> str:
+def week_chart() -> str:
     weeks = ANA["dashboard_weekly"]  # Dashboard.weekly: 12 ISO weeks
-    height, top = 150, 20
-    right, bottom = 32, height - 26
-    hi = max(w["workouts"] for w in weeks)
-    slot, bar = (width - right) / len(weeks), 12
-    Y = lambda v: top + (bottom - top) * (hi - v) / hi
-    out = [f'<svg class="week-bars__svg" viewBox="0 0 {width} {height}" aria-hidden="true">']
-    for v in range(hi + 1):
-        out.append(f'<line class="week-bars__grid" x2="{width}" y1="{Y(v):.1f}" y2="{Y(v):.1f}"/>'
-                   f'<text class="week-bars__axis" x="{width}" y="{Y(v) - 6:.1f}" text-anchor="end">{v}</text>')
     points = []
     for i, w in enumerate(weeks):
-        x, y = slot * i + (slot - bar) / 2, Y(w["workouts"])
-        state = "" if w["complete"] else " week-bars__bar--incomplete"
-        if w["workouts"] == 0:
-            state, y = " week-bars__bar--none", bottom - 3
-        r = min(bar / 2, bottom - y)
-        out.append(f'<path class="week-bars__bar{state}" data-mark="{i}" d="M{x:.1f},{bottom} V{y + r:.1f} a{bar / 2},{r} 0 0 1 {bar},0 V{bottom} Z"/>')
-        if i % 4 == len(weeks) % 4 or i == 0:
-            out.append(f'<text class="week-bars__axis" x="{x if i == 0 else x + bar / 2:.1f}" y="{height - 4}" '
-                       f'text-anchor="{"start" if i == 0 else "middle"}">{short(w["monday"])}</text>')
-        bar_title = t("today.weekly_bar" if w["complete"] else "today.weekly_bar_so_far", w["workouts"], week=short(w["monday"]))
-        date, count = bar_title.split(": ")  # F-057 adds a key for each half (05, "Charts")
-        points.append({"x": round(100 * (x + bar / 2) / width, 2), "date": date, "value": count})
+        title = t("today.weekly_bar" if w["complete"] else "today.weekly_bar_so_far", w["workouts"], week=short(w["monday"]))
+        date, count = title.split(": ")  # F-057 adds a key for each half (05, "Today")
+        points.append({"x": 100 * i / (len(weeks) - 1), "v": w["workouts"], "date": date, "value": count, "dashed": not w["complete"]})
     summary = t("today.weekly_chart", **{"from": short(weeks[0]["monday"])}, to=short(weeks[-1]["monday"]),
                 first=weeks[0]["workouts"], last=weeks[-1]["workouts"])
-    return chart_frame(f"week-bars__{variant}", "".join(out) + "</svg>", summary, points)
+    labels = [(p["x"], short(w["monday"])) for p, w in list(zip(points, weeks))[::4]]
+    return line_chart(summary, points, list(range(max(w["workouts"] for w in weeks) + 1)), labels)
 
 
 # ---------- screens ----------
@@ -299,10 +268,7 @@ def dashboard() -> str:
     </section>
     <section class="panel panel--aside" aria-labelledby="weeks-title">
       <div class="panel__header"><h2 class="panel__title" id="weeks-title">{t("today.weekly_title")}</h2></div>
-      <div class="week-bars">
-        {week_bars(358, "wide")}
-        {week_bars(268, "narrow")}
-      </div>
+      {week_chart()}
     </section>
   </div>
 </div>"""
@@ -356,14 +322,11 @@ def progress() -> str:
   <div class="app-shell__column--wide">
     <section class="panel" aria-labelledby="chart-title">
       <div class="panel__header"><h2 class="panel__title" id="chart-title">{t("exercise_progress.chart_title")}</h2></div>
-      <figure class="chart">
-        {progress_chart(key, 358, 190, "narrow")}
-        {progress_chart(key, 600, 260, "wide")}
-        <div class="chart__legend" aria-hidden="true">
-          <span class="chart__key"><span class="chart__swatch"></span>{t("exercise_progress.legend_pr")}</span>
-          <span class="chart__key"><span class="chart__swatch chart__swatch--break"></span>{t("exercise_progress.legend_gap")}</span>
-        </div>
-      </figure>
+      {progress_chart(key)}
+      <div class="chart-legend" aria-hidden="true">
+        <span class="chart-legend__key"><span class="chart-legend__best"></span>{t("exercise_progress.legend_pr")}</span>
+        <span class="chart-legend__key"><span class="chart-legend__break"></span>{t("exercise_progress.legend_gap")}</span>
+      </div>
       <div class="trend-note">
         <p class="trend-note__text">About {signed(trend["slope_per_week"])} reps a week (typically {signed(trend["slope_per_week_p25"])} to {signed(trend["slope_per_week_p75"])}).</p>
         <p class="trend-note__meta"><span class="badge badge--{trend["reliability"]}">{trend["reliability"].capitalize()}</span>Based on {e["sessions"]} sessions.{"" if trend["reliability"] == "established" else f' Trends stay tentative until {ANA["thresholds"]["established_sessions"]} sessions.'}</p>
