@@ -75,6 +75,7 @@ function value(set: WorkoutSetRow): number {
     <TargetSets
       v-else
       :targets="sets.map(value)"
+      :positions="sets.map((s) => s.position)"
       :measure="sets.some((s) => s.durationMs !== null) ? 'time' : 'reps'"
       :label="t('workout.sets', { name })"
     />

@@ -7,6 +7,8 @@ defineProps<{
   measure: string;
   // Names the list when its sets are not targets but logged.
   label?: string;
+  // Where each set stands in its exercise, when some may be missing.
+  positions?: readonly number[];
 }>();
 const { t } = useI18n();
 
@@ -18,7 +20,7 @@ const value = (n: number, measure: string) =>
   <ol class="target-sets" :aria-label="label ?? t('target_sets.label')">
     <li v-for="(target, i) in targets" :key="i" class="target-sets__set">
       <span class="target-sets__index">{{
-        t("target_sets.set", { n: i + 1 })
+        t("target_sets.set", { n: (positions?.[i] ?? i) + 1 })
       }}</span>
       <span class="target-sets__reps">{{ value(target, measure) }}</span>
     </li>

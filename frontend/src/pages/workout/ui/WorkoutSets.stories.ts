@@ -25,15 +25,19 @@ type Story = StoryObj<typeof meta>;
 const light = (canvas: HTMLElement) =>
   within(canvas.querySelector<HTMLElement>('[data-theme="light"]') ?? canvas);
 
-// A finished Pull-up session as the Workout screen lists it.
+// A finished Pull-up session whose set 2 was never stored: the others keep the numbers Edit shows.
 export const View: Story = {
+  args: { sets: meta.args.sets.filter((s) => s.position !== 1) },
   play: async ({ canvasElement }) => {
     const list = light(canvasElement).getByRole("list", {
       name: "Pull-up sets",
     });
-    await expect(within(list).getAllByRole("listitem")[0]).toHaveTextContent(
-      "Set 18",
-    );
+    await expect(
+      within(list)
+        .getAllByRole("listitem")
+        .map((li) => li.textContent),
+      "a tile names the set by its own number",
+    ).toEqual(["Set 18", "Set 37", "Set 47", "Set 57"]);
   },
 };
 
