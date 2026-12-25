@@ -552,18 +552,18 @@ function keep(set: SetEntry): void {
           :options="rirOptions"
         />
       </AppPanel>
-      <RestTimer
-        v-if="timer.visible"
-        :after-set="timer.afterSet"
-        :remaining="timer.remaining"
-        :done="timer.done"
-        @add="timer.add(30)"
-        @skip="timer.close()"
-      />
       <FormMessage v-if="failed" class="log-page__message" variant="error">{{
         t(messageKeyOf(failed))
       }}</FormMessage>
       <ActionBar>
+        <RestTimer
+          v-if="timer.visible"
+          :after-set="timer.afterSet"
+          :remaining="timer.remaining"
+          :done="timer.done"
+          @add="timer.add(30)"
+          @skip="timer.close()"
+        />
         <AppButton
           v-if="finishing"
           variant="primary"

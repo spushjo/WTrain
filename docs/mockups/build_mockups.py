@@ -525,7 +525,7 @@ def log_session(state: str = "") -> str:
   <div><p class="rest-timer__label">{t("log.rest_label", n=current)}</p><p class="rest-timer__time">{resting}</p></div>
   <div class="rest-timer__actions"><button class="rest-timer__button" type="button">{t("log.rest_add")}</button><button class="rest-timer__button" type="button">{t("log.rest_skip")}</button></div>
 </div>"""
-    return page(name, f'{banner}{top}{switch}{sets}{work}{timer}<div class="action-bar">{actions}</div>', focused=True)
+    return page(name, f'{banner}{top}{switch}{sets}{work}<div class="action-bar">{timer}{actions}</div>', focused=True)
 
 
 # ---------- workouts ----------

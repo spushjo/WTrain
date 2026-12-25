@@ -54,9 +54,7 @@ watch(
 @reference "@/shared/ui/tailwind.css";
 
 .rest-timer {
-  @apply flex items-center justify-between gap-3 bg-surface px-4 py-5 sm:rounded-panel sm:px-5;
-
-  corner-shape: superellipse(1.3);
+  @apply flex items-center justify-between gap-3;
 }
 
 .rest-timer__label {
@@ -64,7 +62,7 @@ watch(
 }
 
 .rest-timer__time {
-  @apply text-2xl font-medium text-ink tabular-nums;
+  @apply text-2xl leading-none font-medium whitespace-nowrap text-ink tabular-nums;
 }
 
 .rest-timer__actions {
@@ -72,6 +70,6 @@ watch(
 }
 
 .rest-timer__button {
-  @apply flex h-12 cursor-pointer items-center justify-center rounded-pill border-0 bg-fill px-5 font-body text-base leading-none font-medium whitespace-nowrap text-ink hover:bg-fill-hover active:bg-fill-pressed;
+  @apply flex h-12 cursor-pointer items-center justify-center rounded-pill border-0 bg-fill px-4 font-body text-base leading-none font-medium whitespace-nowrap text-ink hover:bg-fill-hover active:bg-fill-pressed;
 }
 </style>
