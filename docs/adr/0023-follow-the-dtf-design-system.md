@@ -42,7 +42,7 @@ Keeping ADR-0018 and borrowing parts of DTF was rejected: mixing two directions 
 
 ## Consequences
 
-A change to a visual value starts in `dtf-map.json` and the mockups, not in a component. A new block needs a DTF source or a list of parts. If the deviations grow past about a dozen, the design is drifting and is revisited. DTF can change without WTrain following: the measurements stay at the recorded version until someone runs the script again on purpose. The app shows the old look until F-057.
+A change to a visual value starts in `dtf-map.json` and the mockups, not in a component. A new block needs a DTF source or a list of parts. If the deviations grow past about a dozen, the design is drifting and is revisited. DTF can change without WTrain following: the measurements stay at the recorded version until someone runs the script again on purpose.
 
 ## Sources checked
 

@@ -1,26 +1,32 @@
 import { expect, test } from "@playwright/test";
-import { seedHistory } from "./support/seed";
+import { history, seedHistory } from "./support/seed";
 import { serveFreshBinary } from "./support/server";
 import { completeSetup } from "./support/setup";
 
-// The reader's own text size, 200 % of the usual 16 px, which rem breakpoints follow too.
-test.use({
-  launchOptions: { args: ["--blink-settings=defaultFontSize=32"] },
-});
 const wtrain = serveFreshBinary();
 
-// 05, "Accessibility": text resizes to 200 % without loss, also on a phone (I57-3).
-test("nothing leaves the screen at 200 % text", async ({ page, request }) => {
-  await page.setViewportSize({ width: 375, height: 667 });
-  await page.goto("./login");
-  await expect(page.locator("html")).toHaveCSS("font-size", "32px");
-  const owner = await completeSetup(request, wtrain().owner);
-  const ids = await seedHistory(page, owner);
+// The browser's text size and the phone's width. A rem breakpoint follows both.
+const phones = [
+  { text: 200, width: 375 },
+  { text: 200, width: 320 },
+  { text: 150, width: 390 },
+  { text: 150, width: 360 },
+  { text: 125, width: 320 },
+];
 
+// 05, "Accessibility": text resizes to 200 % without loss, also on a phone (I57-3).
+test("nothing leaves the screen when the text is enlarged", async ({
+  page,
+  request,
+}) => {
+  test.setTimeout(90_000);
+  const browser = await page.context().newCDPSession(page);
   const outside = () =>
-    page.locator("main").evaluate((main) => {
+    page.evaluate(() => {
       const width = document.documentElement.clientWidth;
-      return [...main.querySelectorAll("a, button, h1, h2, p, input, output")]
+      return [
+        ...document.querySelectorAll("a, button, h1, h2, p, input, output"),
+      ]
         // The sessions table scrolls inside its panel.
         .filter((e) => !e.closest("table") && e.getClientRects().length > 0)
         .filter((e) => {
@@ -36,32 +42,48 @@ test("nothing leaves the screen at 200 % text", async ({ page, request }) => {
         document.documentElement.clientWidth,
     );
   const soft = expect.configure({ soft: true });
-  const screens = {
+  const check = async (screen: string) => {
+    await expect(page.locator("h1")).toBeVisible();
+    await page.waitForLoadState("networkidle");
+    for (const { text, width } of phones) {
+      const standard = (16 * text) / 100;
+      await browser.send("Page.setFontSizes", { fontSizes: { standard } });
+      await page.setViewportSize({ width, height: 667 });
+      await expect(page.locator("html")).toHaveCSS("font-size", `${standard}px`);
+      const at = `${screen}, ${width} px, text at ${text} %`;
+      // Polled, as the chart places its readout one frame after a resize.
+      await soft.poll(outside, `${at}: outside the screen`).toEqual([]);
+      await soft.poll(sideways, `${at}: scrolls sideways`).toBe(0);
+    }
+  };
+
+  await page.goto("./login");
+  await check("Login");
+  const owner = await completeSetup(request, wtrain().owner);
+  const ids = await seedHistory(page, owner);
+  const newest = history.workouts.at(-1)!.id;
+  for (const [screen, path] of Object.entries({
+    Setup: "./setup",
     Today: "./",
     History: "./history",
+    Workout: `./workouts/${newest}`,
     Exercises: "./exercises",
-    "New exercise": "./exercises/new",
+    "Exercise form": `./exercises/${ids["pull-up"]}/edit`,
     "Exercise progress": `./exercises/${ids["pull-up"]}`,
     Settings: "./settings",
     Security: "./settings/security",
     Data: "./settings/data",
-  };
-  const check = async (name: string) => {
-    for (const width of [375, 320]) {
-      await page.setViewportSize({ width, height: 667 });
-      // Polled, as the chart places its readout one frame after a resize.
-      await soft.poll(outside, `${name}, ${width} px`).toEqual([]);
-      await soft
-        .poll(sideways, `${name} scrolls sideways at ${width} px`)
-        .toBe(0);
-    }
-  };
-  for (const [name, path] of Object.entries(screens)) {
+    "Not found": "./nothing-here",
+  })) {
     await page.goto(path);
-    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
-    await page.waitForLoadState("networkidle");
-    await check(name);
+    await check(screen);
   }
+  await page.goto(`./workouts/${newest}`);
+  await page.getByRole("button", { name: "Edit" }).click();
+  await check("Workout, edit");
+  await page.goto("./");
+  await page.getByRole("button", { name: "Choose another" }).click();
+  await check("Exercise picker");
   await page.goto("./");
   await page.getByRole("button", { name: "Start pull-up" }).click();
   await page.getByRole("button", { name: /^Log set 1 / }).click();

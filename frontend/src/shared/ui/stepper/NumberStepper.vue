@@ -160,14 +160,21 @@ function onKey(event: KeyboardEvent): void {
   @apply ml-1;
 }
 
-/* A phone with its text enlarged to about 150 % or more: the value above its buttons (05, "Accessibility"). */
+/* A phone with enlarged text (05, "Accessibility"): the value gives way to its buttons. */
+@media (width < 19rem) {
+  .stepper .stepper__value {
+    @apply min-w-0 flex-wrap;
+  }
+}
+
+/* With text larger still, it stands above them. */
 @media (width < 15rem) {
   .stepper__control {
     @apply flex-1 flex-wrap;
   }
 
   .stepper .stepper__value {
-    @apply -order-1 min-w-0 basis-full flex-wrap;
+    @apply -order-1 basis-full;
   }
 }
 </style>

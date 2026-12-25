@@ -28,8 +28,10 @@ watch(
   () => props.rows.map((r) => r.status),
   (now, before) =>
     now.forEach((status, i) => {
-      if (status === "saved" && before[i] !== undefined && before[i] !== status)
-        savedHere.value.add(props.rows[i]!.position);
+      const { position } = props.rows[i]!;
+      if (status !== "saved") savedHere.value.delete(position);
+      else if (before[i] === "pending" || before[i] === "failed")
+        savedHere.value.add(position);
     }),
 );
 

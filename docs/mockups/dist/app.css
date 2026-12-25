@@ -1027,10 +1027,15 @@
     font-size: var(--text-sm);
     line-height: var(--tw-leading, var(--text-sm--line-height));
   }
-  @media (width < 15rem) {
+  @media (width < 19rem) {
     .data-table {
       display: block;
       overflow-x: auto;
+    }
+    .data-table__head:first-child, .data-table__cell:first-child {
+      position: sticky;
+      left: 0px;
+      background-color: var(--wt-surface);
     }
   }
   .data-table__head {
@@ -2500,6 +2505,12 @@
   .stepper--compact .stepper__unit {
     margin-left: var(--spacing);
   }
+  @media (width < 19rem) {
+    .stepper .stepper__value {
+      min-width: 0px;
+      flex-wrap: wrap;
+    }
+  }
   @media (width < 15rem) {
     .stepper__control {
       flex: 1;
@@ -2507,9 +2518,7 @@
     }
     .stepper .stepper__value {
       order: calc(1 * -1);
-      min-width: 0px;
       flex-basis: 100%;
-      flex-wrap: wrap;
     }
   }
   .target-sets {

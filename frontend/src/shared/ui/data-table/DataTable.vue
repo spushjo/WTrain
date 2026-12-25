@@ -60,10 +60,15 @@ defineProps<{ columns: DataTableColumn[]; rows: DataTableRow[] }>();
   @apply w-full border-collapse text-sm;
 }
 
-/* A phone with its text enlarged to about 150 % or more: the table scrolls, not the page. */
-@media (width < 15rem) {
+/* A phone with enlarged text: the table scrolls, not the page, and its dates stay. */
+@media (width < 19rem) {
   .data-table {
     @apply block overflow-x-auto;
+  }
+
+  .data-table__head:first-child,
+  .data-table__cell:first-child {
+    @apply sticky left-0 bg-surface;
   }
 }
 
