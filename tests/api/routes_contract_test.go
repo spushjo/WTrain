@@ -113,7 +113,7 @@ func TestRouteRegistryContract(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	features, err := os.ReadFile("../../.github/claude/feature_list.json")
+	features, err := os.ReadFile("../../.claude/feature_list.json")
 	if err != nil {
 		t.Fatal(err)
 	}

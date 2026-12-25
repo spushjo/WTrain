@@ -16,7 +16,14 @@ End-to-end check, as a user would do it:
 
 ## Checklist
 - [ ] `make verify` passes locally
-- [ ] Spec documents updated if behaviour or contract changed (and `.github/claude/progress.md` notes any scope change)
+- [ ] Spec documents updated if behaviour or contract changed (the Handover names any scope change)
 - [ ] Migration + upgrade test included if the schema changed
 - [ ] `make gen` output committed if API structs or routes changed
 - [ ] No test was weakened, skipped or deleted to get green
+
+## Handover
+<!-- The next session starts from this section. -->
+- Status: DONE | PARTIAL | BLOCKED
+- Remaining: <PARTIAL only: exactly what is left>
+- Blocker: <BLOCKED only: the format in SESSION_PROMPT.md, step 5>
+- Notes: <what the next session cannot learn from the diff, or "none">

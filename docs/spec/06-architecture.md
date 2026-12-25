@@ -66,7 +66,7 @@ flowchart LR
 │   ├── api/  cli/  migrations/  analytics/   one package per surface
 │   ├── support/                 webtest (the real server, settable clock), dbtest (migrated temp DB), servicetest (SeedHistory)
 │   └── testdata/                history/history.json (the fixture), migrations/v<N>.db per released schema
-├── frontend/                    Vue app (.github/claude/frontend.md); .nvmrc holds 26
+├── frontend/                    Vue app (.claude/rules/frontend.md); .nvmrc holds 26
 │   ├── src/{app,pages,widgets,features,entities,shared}   Feature-Sliced Design layers ("Frontend slices", ADR-0019)
 │   ├── e2e/                     Playwright specs, run against the built binary
 │   ├── .storybook/              Storybook config; every story renders in both themes
@@ -74,8 +74,9 @@ flowchart LR
 │   ├── tsconfig.sw.json         the service worker's WebWorker types (src/app/sw/sw.ts)
 │   ├── tools/check-styles.mjs   component-style enforcement (ADR-0020)
 │   └── tools/icons/             icon.svg and render.mjs, which draws it with the tokens and Barlow Condensed
-├── .github/claude/              agent files: CLAUDE.md (operational guide), SESSION_PROMPT.md, the backlog
-│                                (feature_list.json and its schema), progress.md, REVIEW.md, frontend.md
+├── .claude/                     agent files: CLAUDE.md (operational guide), SESSION_PROMPT.md, REVIEW.md, the backlog
+│                                (feature_list.json and its schema), rules/frontend.md, agents/design-reviewer.md,
+│                                settings.json (permissions)
 └── docs/                        spec/, adr/, mockups/
 ```
 
@@ -123,7 +124,7 @@ Serving the SPA under the base path. Vite builds with `base: './'`, so every ass
 
 ## Layering rules
 
-These rules are enforced where a tool can enforce them (golangci-lint `depguard` and `forbidigo`) and by review (.github/claude/REVIEW.md) where it cannot.
+These rules are enforced where a tool can enforce them (golangci-lint `depguard` and `forbidigo`) and by review (REVIEW.md) where it cannot.
 
 1. Controllers bind, validate, call one service method and shape the response. No GORM, no SQL, no business rules in `internal/web/controller`. (depguard: controller may not import `gorm.io/gorm` or `internal/database`.)
 2. Services own transactions and every invariant of 01-domain-model.md. Every service method takes `userID` as an explicit parameter and every query filters by it (I-01).

@@ -1,3 +1,8 @@
+---
+paths:
+  - "frontend/**"
+---
+
 # Frontend agent guide
 
 Frontend agent guide: the short, must-follow version. Screens, copy, tokens and components are specified in `docs/spec/05-ux-and-design.md`. The folder layout and its import rules are in ADR-0019 and in 06-architecture.md, "Frontend slices", which lists every slice. The styling convention and its enforcement are in ADR-0020, and offline behaviour in ADR-0007. The mockups in `docs/mockups/` show the target look. Their per-block CSS is the starting point for each component's `<style scoped>`.
@@ -48,6 +53,8 @@ Vue 3.5 + TypeScript 6.0 (strict) + Vite 8, one single-page app built into `../i
 - Copy that depends on data (trend sentences, insight cards, next-session targets) is asserted against `tools/reference/expected/reference.json`, never against literals you computed yourself.
 - Every new component gets stories for each state (default, loading, empty, error, each modifier) in both themes.
 - e2e specs use `page.getByRole`, run on the `desktop` (1280×800) and `mobile` (Pixel 7) projects, and call `checkA11y` from `e2e/support/axe.ts` after each screen.
+- Wait 400 ms after switching the theme before a screenshot, or it catches the 150 ms colour transition.
+- A change to how something looks is compared with its mockup by the `design-reviewer` agent (`.claude/agents/`) before the pull request.
 
 ## Commands
 

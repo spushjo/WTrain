@@ -2465,6 +2465,133 @@
       "passes": true
     },
     {
+      "id": "F-056",
+      "title": "Design spec, tokens and mockups rewritten after the DTF design system",
+      "milestone": "M5",
+      "depends_on": [
+        "F-055"
+      ],
+      "user_story": "As the owner, I want the design spec, tokens and mockups rewritten after the DTF design system, so that I can approve the new look before any screen changes.",
+      "acceptance": [
+        {
+          "given": "the DTF token values in `docs/design/dtf-tokens.json` and the mapping in `docs/design/dtf-map.json`",
+          "when": "`make spec-check` runs",
+          "then": "every `--wt-*` token in both themes equals the DTF token it is mapped to or is listed as a deviation with a reason, and a token changed by one digit fails the check by name"
+        },
+        {
+          "given": "the block tables of 05-ux-and-design.md, \"Components and BEM blocks\"",
+          "when": "`make spec-check` runs",
+          "then": "every block has an entry in `docs/design/dtf-map.json` that names the DTF component it follows, or says it is derived and from which DTF parts"
+        },
+        {
+          "given": "the rendered DTF components measured into `docs/design/dtf-measurements.json`",
+          "when": "`fidelity.spec.ts` opens the mockups at 390 and 1280 px in both themes",
+          "then": "every mapped block has the measured height, padding, radius, colours, border, shadow and type, except the deviations listed in the map"
+        },
+        {
+          "given": "the built mockups",
+          "when": "the owner opens them at 390 and 1280 px in light and dark",
+          "then": "every block of the tables appears on at least one page, every string comes from en-US.json, and screenshots of each page are committed"
+        },
+        {
+          "given": "05, REVIEW.md, frontend.md and the ADR index",
+          "when": "an agent reads them",
+          "then": "they describe one visual direction, a new ADR supersedes ADR-0018, and routes, flows, states and copy are unchanged"
+        }
+      ],
+      "tests_first": [
+        {
+          "layer": "script",
+          "file": "tools/speccheck/speccheck.py",
+          "name": "check_design_map"
+        },
+        {
+          "layer": "e2e",
+          "file": "frontend/e2e/fidelity.spec.ts",
+          "name": "mockups match the DTF measurements"
+        }
+      ],
+      "spec_refs": [
+        "docs/spec/05-ux-and-design.md#design-direction",
+        "docs/spec/05-ux-and-design.md#design-tokens",
+        "docs/spec/05-ux-and-design.md#components-and-bem-blocks",
+        "docs/spec/05-ux-and-design.md#responsive-rules",
+        "docs/spec/05-ux-and-design.md#accessibility",
+        "docs/spec/05-ux-and-design.md#the-mockups",
+        "docs/adr/0018-visual-direction.md",
+        "docs/adr/0020-component-scoped-styles.md"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F-057",
+      "title": "Frontend restyled to the approved DTF-based design spec",
+      "milestone": "M5",
+      "depends_on": [
+        "F-056"
+      ],
+      "user_story": "As the owner, I want every screen of the app to match the approved design spec, so that WTrain looks and feels like one product built on the DTF design system.",
+      "acceptance": [
+        {
+          "given": "`docs/mockups/src/styles/tokens.css` and `frontend/src/shared/ui/tokens.css`",
+          "when": "`make spec-check` runs",
+          "then": "it passes only if the theme and token declarations of both files are the same"
+        },
+        {
+          "given": "the app with the history fixture seeded, at 390 and 1280 px in both themes",
+          "when": "`fidelity.spec.ts` measures the controls, surfaces, navigation and text styles on the real screens",
+          "then": "they match `docs/design/dtf-measurements.json`, except the deviations listed in `docs/design/dtf-map.json`"
+        },
+        {
+          "given": "a signed-in owner on any route",
+          "when": "the window is 320, 639, 640, 924, 925, 1239 and 1240 px wide",
+          "then": "the navigation, columns and surfaces change exactly where 05, \"Responsive rules\", says, and nothing scrolls sideways"
+        },
+        {
+          "given": "every route in both themes at 390 and 1280 px",
+          "when": "`make a11y` runs",
+          "then": "axe reports no violation, and on the Log screen every control used during a workout is at least 48 by 48 px"
+        },
+        {
+          "given": "the journeys in `frontend/e2e/` as they were before this feature",
+          "when": "`make e2e` runs",
+          "then": "they pass with the same behaviour and copy; a selector changes only where the markup moved"
+        }
+      ],
+      "tests_first": [
+        {
+          "layer": "script",
+          "file": "tools/speccheck/speccheck.py",
+          "name": "check_tokens_copy"
+        },
+        {
+          "layer": "e2e",
+          "file": "frontend/e2e/fidelity.spec.ts",
+          "name": "screens match the DTF measurements"
+        },
+        {
+          "layer": "e2e",
+          "file": "frontend/e2e/shell.spec.ts",
+          "name": "layout changes at the three breakpoints"
+        },
+        {
+          "layer": "a11y",
+          "file": "frontend/e2e/a11y.spec.ts",
+          "name": "workout controls are at least 48 px"
+        }
+      ],
+      "spec_refs": [
+        "docs/spec/05-ux-and-design.md#design-tokens",
+        "docs/spec/05-ux-and-design.md#components-and-bem-blocks",
+        "docs/spec/05-ux-and-design.md#responsive-rules",
+        "docs/spec/05-ux-and-design.md#themes",
+        "docs/spec/05-ux-and-design.md#accessibility",
+        "docs/adr/0019-feature-sliced-design-frontend.md",
+        "docs/adr/0020-component-scoped-styles.md"
+      ],
+      "passes": false
+    },
+    {
       "id": "F-060",
       "title": "PostgreSQL as an alternative store",
       "milestone": "M6",
