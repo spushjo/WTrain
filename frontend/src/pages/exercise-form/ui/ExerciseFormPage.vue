@@ -65,6 +65,10 @@ watch(
   { immediate: true },
 );
 
+// The server refuses a change that would rewrite the history of logged sets (04, "Exercises").
+const locked = computed(() =>
+  existing.data.value?.session_count ? t("exercise_form.locked") : undefined,
+);
 const lateralityOptions = computed(() => [
   { value: "bilateral", label: t("exercise_form.bilateral") },
   { value: "unilateral", label: t("exercise_form.unilateral") },
@@ -165,11 +169,13 @@ async function setArchived(archived: boolean) {
           v-model="values.laterality"
           :legend="t('exercise_form.laterality')"
           :options="lateralityOptions"
+          :locked="locked"
         />
         <SegmentedControl
           v-model="values.measure"
           :legend="t('exercise_form.measure')"
           :options="measureOptions"
+          :locked="locked"
         />
         <SegmentedControl
           v-model="values.load_mode"

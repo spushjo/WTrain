@@ -13,9 +13,12 @@ defineProps<{
   options: SegmentedOption[];
   // Six short options on one row of a phone.
   tight?: boolean;
+  // Why the choice can't change; it locks the options.
+  locked?: string;
 }>();
 const model = defineModel<string>({ required: true });
 const legendId = useId();
+const hintId = useId();
 </script>
 
 <template>
@@ -26,6 +29,8 @@ const legendId = useId();
       class="segmented__options"
       orientation="horizontal"
       :aria-labelledby="legendId"
+      :aria-describedby="locked && hintId"
+      :disabled="!!locked"
     >
       <RadioGroupItem
         v-for="option in options"
@@ -42,6 +47,7 @@ const legendId = useId();
         /><span class="segmented__label">{{ option.label }}</span>
       </RadioGroupItem>
     </RadioGroupRoot>
+    <p v-if="locked" :id="hintId" class="segmented__hint">{{ locked }}</p>
   </fieldset>
 </template>
 
@@ -71,6 +77,14 @@ const legendId = useId();
 
 .segmented__option--selected {
   @apply bg-accent-fill text-accent-ink hover:bg-accent-fill-hover active:bg-accent-fill-pressed;
+}
+
+.segmented__option[disabled] {
+  @apply pointer-events-none opacity-50;
+}
+
+.segmented__hint {
+  @apply mt-1 text-xs text-muted;
 }
 
 .segmented--tight .segmented__options {

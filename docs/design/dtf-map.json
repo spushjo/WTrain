@@ -284,6 +284,12 @@
       "checks": [
         {"pages": ["exercise-form"], "selector": ".segmented__option:not(.segmented__option--selected)", "look": "Button/minimal/xl"},
         {
+          "pages": ["exercise-form-edit"],
+          "selector": ".segmented__option--selected[disabled]",
+          "look": "Button/primary/xl/disabled",
+          "except": {"background": "D1 dark"}
+        },
+        {
           "pages": ["log-session"],
           "selector": ".segmented__option:not(.segmented__option--selected)",
           "look": "Button/minimal/xl",

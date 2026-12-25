@@ -58,6 +58,19 @@ export const TwoOptions: Story = {
   },
 };
 
+export const Locked: Story = {
+  args: {
+    legend: "What do you count?",
+    tight: false,
+    modelValue: "reps",
+    locked: "Can't change once you have logged sets.",
+    options: [
+      { value: "reps", label: "Reps" },
+      { value: "time", label: "Time" },
+    ],
+  },
+};
+
 export const LongNames: Story = {
   args: {
     legend: "Exercise",
