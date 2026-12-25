@@ -89,6 +89,7 @@ export function createOutbox(options: OutboxOptions): Outbox {
   let loaded = false;
   let unsure = false;
   let again = false;
+  let lostAt = 0;
   // The entry whose refusal already brought a fresh token: a second refusal means signed out.
   let reauthenticated: number | null = null;
 
@@ -158,7 +159,6 @@ export function createOutbox(options: OutboxOptions): Outbox {
       if (!options.isOnline()) return update({ connection: "offline" });
       if (unsure && !(await signedIn())) return;
       unsure = false;
-      attempt = 0;
       update({ connection: "online" });
     } finally {
       running = false;
@@ -302,8 +302,12 @@ export function createOutbox(options: OutboxOptions): Outbox {
     },
     lost(connection) {
       unsure = true;
+      if (status.connection === "online")
+        update({ connection: options.isOnline() ? connection : "offline" });
       if (running || timer !== undefined) return;
-      update({ connection: options.isOnline() ? connection : "offline" });
+      // A read that fails again and again, though the server answers, is tried ever less often.
+      if (Date.now() - lostAt > 60_000) attempt = 0;
+      lostAt = Date.now();
       later();
     },
     subscribe(listener) {
