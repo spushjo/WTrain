@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { useQuery, useQueryClient } from "@tanstack/vue-query";
-import { computed, ref, watch } from "vue";
+import { type ComponentPublicInstance, computed, nextTick, ref, watch } from "vue";
 import { useI18n } from "vue-i18n";
 import { useRoute, useRouter } from "vue-router";
 import { exerciseQuery, exercisesQuery } from "@/entities/exercise";
@@ -175,6 +175,34 @@ const finishing = computed(
     !adding.value &&
     prefill.data.value !== undefined &&
     next.value >= prefill.data.value.sets.length,
+);
+const stepper = ref<ComponentPublicInstance>();
+const bar = ref<ComponentPublicInstance>();
+// On a small phone the bar, taller while the owner rests, would cover the stepper of the open set.
+function covered(): number {
+  if (!stepper.value || !bar.value) return 0;
+  return (
+    stepper.value.$el.getBoundingClientRect().bottom -
+    bar.value.$el.getBoundingClientRect().top
+  );
+}
+function uncover(): void {
+  if (covered() > 0) scrollBy({ top: covered() + 8 });
+}
+watch(
+  [stepper, bar, current, () => entry.value?.id, () => timer.visible],
+  uncover,
+  { flush: "post" },
+);
+// The banner moves the page down in a browser without scroll anchoring; one scrolled away stays so.
+watch(
+  () => outbox.status.connection,
+  async () => {
+    if (covered() > 0) return;
+    await nextTick();
+    uncover();
+  },
+  { flush: "sync" },
 );
 const busy = ref(false);
 // value is reps, or seconds when timed; load is in the profile's kg or lb, startLoad in grams.
@@ -503,6 +531,7 @@ function keep(set: SetEntry): void {
       <AppPanel v-if="!finishing">
         <NumberStepper
           v-if="timed"
+          ref="stepper"
           v-model="value"
           :label="t('log.stepper_label_time', { n: current + 1 })"
           :target="hint"
@@ -515,6 +544,7 @@ function keep(set: SetEntry): void {
         />
         <NumberStepper
           v-else
+          ref="stepper"
           v-model="value"
           :label="t('log.stepper_label', { n: current + 1 })"
           :target="hint"
@@ -552,18 +582,18 @@ function keep(set: SetEntry): void {
           :options="rirOptions"
         />
       </AppPanel>
-      <RestTimer
-        v-if="timer.visible"
-        :after-set="timer.afterSet"
-        :remaining="timer.remaining"
-        :done="timer.done"
-        @add="timer.add(30)"
-        @skip="timer.close()"
-      />
       <FormMessage v-if="failed" class="log-page__message" variant="error">{{
         t(messageKeyOf(failed))
       }}</FormMessage>
-      <ActionBar>
+      <ActionBar ref="bar">
+        <RestTimer
+          v-if="timer.visible"
+          :after-set="timer.afterSet"
+          :remaining="timer.remaining"
+          :done="timer.done"
+          @add="timer.add(30)"
+          @skip="timer.close()"
+        />
         <AppButton
           v-if="finishing"
           variant="primary"

@@ -505,9 +505,9 @@ def log_session(state: str = "") -> str:
     top = header(name, t("log.eyebrow", total=ns["total"]), actions=button(t("log.finish"), "secondary small on-header"), compact=True)
     sets = panel("", f'<ol class="set-list" aria-label="{t("log.sets")}">{rows}</ol>', "" if switch else "joined")
     if state == "finish":
-        work, resting = "", t("log.rest_done")
-        actions = (button(t("log.finish_workout"), "primary large block")
-                   + f'<div class="action-bar__secondary">{button(t("log.add_set"), "secondary large")}{button(t("log.add_exercise"), "secondary large")}</div>')
+        work, resting, over, leave = "", t("log.rest_done"), " rest-timer__time--over", t("log.rest_close")
+        primary = button(t("log.finish_workout"), "primary large block")
+        secondary = (f'<div class="action-bar__secondary">{button(t("log.add_set"), "secondary large")}{button(t("log.add_exercise"), "secondary large")}</div>')
     else:
         n, reps = current + 1, per_set[current]
         sides = [t(f"log.side_{side}") for side in ("each", "left", "right")]
@@ -519,13 +519,13 @@ def log_session(state: str = "") -> str:
         work = panel("", stepper("reps-label", t("log.stepper_label", n=n), str(reps), t("log.reps_unit"), reps, t("log.reps_value", reps), t("log.decrement"),
                                  t("log.increment"), target=t("log.stepper_hint", total=ns["last_value"]))
                      + kinds + segmented("rir-label", t("log.rir_legend"), [t("log.rir_skip"), "0", "1", "2", "3", t("log.rir_most")], look=" segmented--tight"))
-        resting = "1:12"
-        actions = button(t("log.log_set", n=n, value=reps), "primary large block")
+        resting, over, leave = "1:12", "", t("log.rest_skip")
+        primary, secondary = button(t("log.log_set", n=n, value=reps), "primary large block"), ""
     timer = f"""<div class="rest-timer" role="timer" aria-live="off">
-  <div><p class="rest-timer__label">{t("log.rest_label", n=current)}</p><p class="rest-timer__time">{resting}</p></div>
-  <div class="rest-timer__actions"><button class="rest-timer__button" type="button">{t("log.rest_add")}</button><button class="rest-timer__button" type="button">{t("log.rest_skip")}</button></div>
+  <div><p class="rest-timer__label">{t("log.rest_label", n=current)}</p><p class="rest-timer__time{over}">{resting}</p></div>
+  <div class="rest-timer__actions"><button class="rest-timer__button" type="button">{t("log.rest_add")}</button><button class="rest-timer__button" type="button">{leave}</button></div>
 </div>"""
-    return page(name, f'{banner}{top}{switch}{sets}{work}{timer}<div class="action-bar">{actions}</div>', focused=True)
+    return page(name, f'{banner}{top}{switch}{sets}{work}<div class="action-bar"><div class="action-bar__primary">{timer}{primary}</div>{secondary}</div>', focused=True)
 
 
 # ---------- workouts ----------

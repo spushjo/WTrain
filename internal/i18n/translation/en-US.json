@@ -255,6 +255,7 @@
     "rest_label": "Rest after set {n}",
     "rest_add": "+30 s",
     "rest_skip": "Skip",
+    "rest_close": "Close",
     "rest_done": "Rest over",
     "retry": "Retry",
     "retry_set": "Retry set {n}"
