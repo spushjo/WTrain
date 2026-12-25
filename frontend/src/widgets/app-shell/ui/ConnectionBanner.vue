@@ -95,4 +95,9 @@ watch(kind, (now) => {
 .connection-banner__link {
   @apply relative ml-auto shrink-0 text-accent no-underline after:absolute after:-inset-3.25;
 }
+
+/* The whole sentence is the link, so it wraps like the other messages. */
+.connection-banner--signed-out .connection-banner__link {
+  @apply ml-0 shrink;
+}
 </style>

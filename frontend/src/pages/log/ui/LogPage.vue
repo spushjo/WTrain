@@ -556,21 +556,25 @@ function keep(set: SetEntry): void {
         t(messageKeyOf(failed))
       }}</FormMessage>
       <ActionBar>
-        <template v-if="finishing">
-          <AppButton
-            variant="primary"
-            large
-            block
-            :busy="busy"
-            @click="finish"
-          >{{
-            entries.length > 1
-              ? t("log.finish_workout")
-              : t("log.finish_exercise", {
-                name: entry?.exercise_name.toLocaleLowerCase(),
-              })
-          }}</AppButton
-          >
+        <AppButton
+          v-if="finishing"
+          variant="primary"
+          large
+          block
+          :busy="busy"
+          @click="finish"
+        >{{
+          entries.length > 1
+            ? t("log.finish_workout")
+            : t("log.finish_exercise", {
+              name: entry?.exercise_name.toLocaleLowerCase(),
+            })
+        }}</AppButton
+        >
+        <AppButton v-else variant="primary" large block @click="logSet">{{
+          logLabel
+        }}</AppButton>
+        <template v-if="finishing" #secondary>
           <AppButton variant="secondary" large block @click="addSet">{{
             t("log.add_set")
           }}</AppButton>
@@ -583,9 +587,6 @@ function keep(set: SetEntry): void {
           >{{ t("log.add_exercise") }}</AppButton
           >
         </template>
-        <AppButton v-else variant="primary" large block @click="logSet">{{
-          logLabel
-        }}</AppButton>
       </ActionBar>
       <ExercisePicker
         v-model:open="picking"

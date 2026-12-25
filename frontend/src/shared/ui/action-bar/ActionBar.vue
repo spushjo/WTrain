@@ -17,6 +17,6 @@
 }
 
 .action-bar__secondary {
-  @apply grid grid-cols-2 gap-2;
+  @apply grid auto-cols-fr grid-flow-col gap-2;
 }
 </style>

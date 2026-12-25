@@ -49,7 +49,7 @@ withDefaults(
 @reference "@/shared/ui/tailwind.css";
 
 .button {
-  @apply inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-pill border-0 px-5 font-body text-base font-bold no-underline transition-colors duration-150 ease-out;
+  @apply inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-pill border-0 px-5 font-body text-base font-medium no-underline transition-colors duration-150 ease-out;
 }
 
 .button--primary {

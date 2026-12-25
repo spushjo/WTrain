@@ -103,4 +103,19 @@ test("start a workout from Today, reload it, and resume it", async ({
   await expect(
     page.getByRole("heading", { level: 1, name: "Bar dip" }),
   ).toBeVisible();
+
+  // In again from further down: the Log screen is cached, so it has its full height at once.
+  await page.setViewportSize({ width: 390, height: 300 });
+  await page.goBack();
+  await active.getByRole("link", { name: "Resume" }).evaluate((link) => {
+    scrollTo(0, document.body.scrollHeight);
+    (link as HTMLElement).click();
+  });
+  await expect(
+    page.getByRole("heading", { level: 1, name: "Bar dip" }),
+  ).toBeFocused();
+  expect(
+    await page.evaluate(() => scrollY),
+    "a new screen opens at its top",
+  ).toBe(0);
 });

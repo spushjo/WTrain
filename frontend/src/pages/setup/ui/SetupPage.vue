@@ -28,6 +28,7 @@ async function passwordChanged() {
   step.value = 2;
   await queryClient.invalidateQueries({ queryKey: queryKeys.me });
   await nextTick();
+  scrollTo(0, 0);
   const title = root.value?.querySelector("h1");
   title?.setAttribute("tabindex", "-1");
   title?.focus();

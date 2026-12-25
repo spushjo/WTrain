@@ -163,10 +163,11 @@ test("layout changes at the three breakpoints", async ({ page, request }) => {
     page.getByRole("button", { name: "Finish" }),
     "on a phone the Log screen's page header stays at the top",
   ).toBeInViewport({ ratio: 1 });
+  const session = page.url();
   const exercise = await page.request.get("api/v1/exercises");
   const [{ id }] = (await exercise.json()).items;
   for (const path of [
-    page.url(),
+    session,
     "./history",
     "./exercises",
     "./exercises/new",
@@ -181,6 +182,16 @@ test("layout changes at the three breakpoints", async ({ page, request }) => {
     await page.waitForLoadState("networkidle");
     expect(await sideways(), `${path} scrolls sideways at 320 px`).toBe(0);
   }
+
+  await page.goto(session);
+  await expect(log).toBeVisible();
+  await page.context().clearCookies();
+  await log.click();
+  await expect(page.getByRole("link", { name: /^Signed out/ })).toBeVisible();
+  expect(
+    await sideways(),
+    "the signed-out banner must wrap on a phone, not push the page sideways",
+  ).toBe(0);
 });
 
 test("a system theme is dark before the app runs and follows the OS live", async ({
