@@ -4,7 +4,7 @@ import { computed, nextTick, ref, useTemplateRef } from "vue";
 import { useI18n } from "vue-i18n";
 import { useRoute, useRouter } from "vue-router";
 import { rememberMe } from "@/entities/owner";
-import { ApiError, queryKeys } from "@/shared/api";
+import { ApiError, queryKeys, useOutbox } from "@/shared/api";
 import {
   AppButton,
   AppForm,
@@ -20,6 +20,7 @@ const { t } = useI18n();
 const route = useRoute();
 const router = useRouter();
 const queryClient = useQueryClient();
+const outbox = useOutbox();
 
 const username = ref("");
 const password = ref("");
@@ -32,6 +33,7 @@ const login = useMutation({
   mutationFn: logIn,
   onSuccess: async (me) => {
     queryClient.setQueryData(queryKeys.me, rememberMe(me));
+    outbox.wake();
     await router.replace(safeNext(route.query.next) ?? { name: "today" });
   },
   onError: async (e) => {

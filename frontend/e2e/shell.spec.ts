@@ -315,56 +315,95 @@ test("is installable: a web manifest and a service worker at the base path", asy
   ).toBe(wtrain().url);
 });
 
-// I56-1: the gym's network drops while a screen is open, and coming back to the app refreshes it.
-test.describe("when a refresh gets no answer", () => {
+// I56-1: the network drops while a screen is open, and coming back to the app refreshes it.
+test.describe("when a refresh fails", () => {
   const fresh = serveFreshBinary();
   // Without the worker's cache every read really fails, as on the first visit.
   test.use({ serviceWorkers: "block" });
 
-  test("a screen keeps what it has loaded", async ({ page, request }) => {
+  test("a screen keeps what it has loaded and says why it is old", async ({
+    page,
+    request,
+  }) => {
     const owner = await completeSetup(request, fresh().owner);
     const ids = await seedHistory(page, owner);
     const workout = history.workouts.at(-1)!.id;
     const main = page.getByRole("main");
+    const again = main.getByRole("button", { name: "Try again" });
+    const offline = main.getByText(/^Offline — this may not be up to date/);
     const screens = [
       [`workouts/${workout}/log`, main.getByRole("list", { name: "Sets" })],
-      [`workouts/${workout}`, main.getByRole("region", { name: "Compared with last time" })],
+      [
+        `workouts/${workout}`,
+        main.getByRole("region", { name: "Compared with last time" }),
+      ],
       ["exercises", main.getByRole("list", { name: "Exercises" })],
       ["settings", main.getByRole("group", { name: "Units" })],
       ["settings/security", main.getByRole("list", { name: "Sessions" })],
       ["history", main.getByRole("heading", { level: 2 }).first()],
       ["./", main.getByRole("region", { name: "Next: Pull-up" })],
     ] as const;
-    const refresh = async () => {
+    const refresh = () =>
+      page.evaluate(() => dispatchEvent(new Event("visibilitychange")));
+    const refreshInVain = async () => {
       let refused = 0;
+      let failed = 0;
+      page.on("requestfailed", () => failed++);
       await page.route("**/api/v1/**", (route) => {
         refused++;
         return route.abort("internetdisconnected");
       });
-      await page.evaluate(() => dispatchEvent(new Event("visibilitychange")));
-      await expect.poll(() => refused, "the refresh ran").toBeGreaterThan(0);
-      await page.waitForLoadState("networkidle");
+      await refresh();
+      await expect(offline, "the banner says the refresh failed").toBeVisible();
+      await expect.poll(() => failed, "every read failed").toBe(refused);
     };
 
     for (const [path, content] of screens) {
       await page.goto(path);
       await expect(content, `${path} loads`).toBeVisible();
       await page.waitForLoadState("networkidle");
-      await refresh();
-      await expect(
-        main.getByRole("button", { name: "Try again" }),
-        `${path} must not turn into an error`,
-      ).toHaveCount(0);
+      await refreshInVain();
+      await expect(again, `${path} must not turn into an error`).toHaveCount(0);
       await expect(content, `${path} keeps its content`).toBeVisible();
+      page.removeAllListeners("requestfailed");
       await page.unrouteAll();
     }
 
     await page.goto(`exercises/${ids["pull-up"]}/edit`);
-    await page.getByLabel("Name").fill("Weighted pull-up");
+    const name = page.getByLabel("Name");
+    await name.fill("Weighted pull-up");
+    await refreshInVain();
+    await expect(name, "a form keeps what was typed").toHaveValue(
+      "Weighted pull-up",
+    );
+    await page.unrouteAll();
+    // Longer than the longest wait before the next try (ADR-0007).
+    await page.clock.runFor(30_000);
+    await expect(offline, "the banner goes once the server answers").toHaveCount(
+      0,
+    );
+
+    await page.goto(`workouts/${workout}`);
+    await expect(screens[1][1]).toBeVisible();
+    const csrf = await page.request.get("api/v1/auth/me");
+    const gone = await page.request.delete(`api/v1/workouts/${workout}`, {
+      headers: { "X-CSRF-Token": (await csrf.json()).csrf_token },
+    });
+    expect(gone.status()).toBe(204);
     await refresh();
     await expect(
-      page.getByLabel("Name"),
-      "a form keeps what was typed",
-    ).toHaveValue("Weighted pull-up");
+      again,
+      "a workout deleted on another device does not stay on screen",
+    ).toBeVisible();
+
+    await page.goto("exercises");
+    await expect(screens[2][1]).toBeVisible();
+    await page.context().clearCookies();
+    await refresh();
+    await expect(
+      main.getByRole("link", { name: "Signed out — log in again. Nothing is lost." }),
+      "an ended session asks to log in",
+    ).toBeVisible();
+    await expect(screens[2][1]).toBeVisible();
   });
 });

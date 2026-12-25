@@ -43,6 +43,8 @@ export interface Outbox {
   ): Promise<unknown>;
   retry(seq: number): void;
   wake(): void;
+  // A read got no answer, or a 401: asks the server until it knows who is signed in.
+  check(): void;
   subscribe(listener: (status: OutboxStatus) => void): () => void;
   getStatus(): OutboxStatus;
 }
@@ -85,6 +87,7 @@ export function createOutbox(options: OutboxOptions): Outbox {
   let timer: ReturnType<typeof setTimeout> | undefined;
   let running = false;
   let loaded = false;
+  let unsure = false;
   // The entry whose refusal already brought a fresh token: a second refusal means signed out.
   let reauthenticated: number | null = null;
 
@@ -147,7 +150,11 @@ export function createOutbox(options: OutboxOptions): Outbox {
         if (status.connection === "offline") update({ connection: "syncing" });
         if (!(await attemptSend(entry))) return;
       }
-      update({ connection: options.isOnline() ? "online" : "offline" });
+      if (!options.isOnline()) return update({ connection: "offline" });
+      if (unsure && !(await signedIn())) return;
+      unsure = false;
+      attempt = 0;
+      update({ connection: "online" });
     } finally {
       running = false;
     }
@@ -193,25 +200,28 @@ export function createOutbox(options: OutboxOptions): Outbox {
     return true;
   }
 
-  async function reauthenticate(entry: OutboxEntry): Promise<boolean> {
-    let fresh = false;
-    if (reauthenticated !== entry.seq) {
-      try {
-        fresh = await options.reauthenticate();
-      } catch {
-        update({ connection: "offline" });
-        later();
-        return false;
-      }
+  // False when there is no session, or no answer; asked again after the backoff.
+  async function signedIn(): Promise<boolean> {
+    try {
+      if (await options.reauthenticate()) return true;
+      update({ connection: "signed_out" });
+    } catch {
+      update({ connection: "offline" });
     }
-    if (fresh) {
-      reauthenticated = entry.seq;
-      return true;
-    }
-    reauthenticated = null;
-    update({ connection: "signed_out" });
     later();
     return false;
+  }
+
+  async function reauthenticate(entry: OutboxEntry): Promise<boolean> {
+    if (reauthenticated === entry.seq) {
+      reauthenticated = null;
+      update({ connection: "signed_out" });
+      later();
+      return false;
+    }
+    if (!(await signedIn())) return false;
+    reauthenticated = entry.seq;
+    return true;
   }
 
   // Sent: gone from IndexedDB with any failed write to the same path, which this one supersedes.
@@ -276,6 +286,10 @@ export function createOutbox(options: OutboxOptions): Outbox {
     },
     wake() {
       void pump();
+    },
+    check() {
+      unsure = true;
+      kick();
     },
     subscribe(listener) {
       listeners.add(listener);

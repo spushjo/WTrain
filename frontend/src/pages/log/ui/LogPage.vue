@@ -13,6 +13,7 @@ import {
 } from "@/entities/workout";
 import { ExercisePicker } from "@/features/pick-exercise";
 import {
+  type ActiveWorkout,
   type Exercise,
   messageKeyOf,
   queryKeys,
@@ -403,6 +404,10 @@ async function finish(): Promise<void> {
     if (outbox.status.connection === "offline") void ended.catch(() => {});
     else await ended;
     timer.close();
+    // Today must not offer it again, even if its refetch gets no answer.
+    queryClient.setQueryData<ActiveWorkout>(queryKeys.activeWorkout, {
+      workout: null,
+    });
     void queryClient.invalidateQueries({ queryKey: queryKeys.workouts });
     // Finished, the workout is history that the next plan of its exercise starts from.
     void queryClient.invalidateQueries({ queryKey: queryKeys.prefills });

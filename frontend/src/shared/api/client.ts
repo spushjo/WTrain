@@ -29,12 +29,12 @@ export function isNetworkError(error: unknown): boolean {
   return error instanceof TypeError;
 }
 
-// Reads run even offline, so the service worker can answer from its cache (R4-27); a read that
-// gets no answer fails at once with the offline state instead of waiting for the network.
+// Reads run even offline, so the service worker can answer from its cache (R4-27). Only a server
+// error is worth another try: no answer is the offline state, and a 4xx stays a 4xx.
 export const queryDefaults = {
   networkMode: "offlineFirst",
   retry: (failures: number, error: unknown) =>
-    !isNetworkError(error) && failures < 3,
+    error instanceof ApiError && error.status >= 500 && failures < 3,
 } as const;
 
 let csrfToken: string | null = null;
