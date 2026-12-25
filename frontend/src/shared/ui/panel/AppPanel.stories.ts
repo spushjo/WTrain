@@ -49,4 +49,6 @@ export const Hero: Story = {
 };
 
 export const Flush: Story = { args: { title: "Breaks", flush: true } };
+export const Joined: Story = { args: { joined: true } };
+export const Aside: Story = { args: { title: "What changed", aside: true } };
 export const Untitled: Story = { args: { title: undefined } };

@@ -35,6 +35,7 @@ import {
 import {
   ActionBar,
   AppButton,
+  AppPanel,
   AppSkeleton,
   ErrorState,
   FormMessage,
@@ -450,13 +451,15 @@ function keep(set: SetEntry): void {
 <template>
   <div class="log-page">
     <PageHeader
-      class="log-page__header"
+      compact
       :eyebrow="eyebrow"
       :title="entry?.exercise_name ?? t('log.title')"
     >
       <template #actions>
         <AppButton
           variant="secondary"
+          small
+          on-header
           :busy="busy"
           :disabled="!workout.data.value"
           @click="finish"
@@ -464,29 +467,35 @@ function keep(set: SetEntry): void {
         >
       </template>
     </PageHeader>
-    <AppSkeleton v-if="queries.some((q) => q.isPending.value)" />
-    <ErrorState
-      v-else-if="queries.some((q) => q.isError.value)"
-      :error="queries.find((q) => q.isError.value)?.error.value"
-      :busy="queries.some((q) => q.isFetching.value)"
-      @retry="queries.forEach((q) => q.refetch())"
-    />
+    <AppPanel v-if="queries.some((q) => q.isPending.value)" joined>
+      <AppSkeleton />
+    </AppPanel>
+    <AppPanel v-else-if="queries.some((q) => q.isError.value)" joined>
+      <ErrorState
+        :error="queries.find((q) => q.isError.value)?.error.value"
+        :busy="queries.some((q) => q.isFetching.value)"
+        @retry="queries.forEach((q) => q.refetch())"
+      />
+    </AppPanel>
     <template v-else>
-      <SegmentedControl
-        v-if="entries.length > 1"
-        v-model="chosen"
-        :legend="t('log.exercise_legend')"
-        :options="entryOptions"
-      />
-      <SetList
-        :rows="rows"
-        :measure="measure"
-        :load-mode="exercise.data.value?.load_mode ?? 'bodyweight'"
-        :unit-system="units"
-        @select="select"
-        @retry="retry"
-      />
-      <template v-if="!finishing">
+      <AppPanel v-if="entries.length > 1" joined>
+        <SegmentedControl
+          v-model="chosen"
+          :legend="t('log.exercise_legend')"
+          :options="entryOptions"
+        />
+      </AppPanel>
+      <AppPanel :joined="entries.length <= 1">
+        <SetList
+          :rows="rows"
+          :measure="measure"
+          :load-mode="exercise.data.value?.load_mode ?? 'bodyweight'"
+          :unit-system="units"
+          @select="select"
+          @retry="retry"
+        />
+      </AppPanel>
+      <AppPanel v-if="!finishing">
         <NumberStepper
           v-if="timed"
           v-model="value"
@@ -529,13 +538,12 @@ function keep(set: SetEntry): void {
           :increment-label="t('log.load_increment')"
           compact
         />
-      </template>
-      <SegmentedControl
-        v-if="!finishing"
-        v-model="rir"
-        :legend="t('log.rir_legend')"
-        :options="rirOptions"
-      />
+        <SegmentedControl
+          v-model="rir"
+          :legend="t('log.rir_legend')"
+          :options="rirOptions"
+        />
+      </AppPanel>
       <RestTimer
         v-if="timer.visible"
         :after-set="timer.afterSet"
@@ -544,7 +552,7 @@ function keep(set: SetEntry): void {
         @add="timer.add(30)"
         @skip="timer.close()"
       />
-      <FormMessage v-if="failed" variant="error">{{
+      <FormMessage v-if="failed" class="log-page__message" variant="error">{{
         t(messageKeyOf(failed))
       }}</FormMessage>
       <ActionBar>
@@ -591,13 +599,12 @@ function keep(set: SetEntry): void {
 <style scoped>
 @reference "@/shared/ui/tailwind.css";
 
+/* The page header and the action bar stick inside main, next to the shell's banner. */
 .log-page {
-  @apply -mx-4 flex flex-col gap-6 bg-surface px-4 pb-5 sm:mx-0 sm:rounded-panel sm:px-5;
-
-  corner-shape: superellipse(1.3);
+  @apply contents;
 }
 
-.log-page__header {
-  @apply sm:-mx-5;
+.log-page__message {
+  @apply mx-4 sm:mx-0;
 }
 </style>

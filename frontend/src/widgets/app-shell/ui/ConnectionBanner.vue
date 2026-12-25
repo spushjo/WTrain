@@ -75,27 +75,24 @@ watch(kind, (now) => {
 @reference "@/shared/ui/tailwind.css";
 
 .connection-banner {
-  @apply flex items-center gap-3 rounded-alert border px-4 py-3 text-sm font-bold;
-}
-
-.connection-banner--offline,
-.connection-banner--signed-out {
-  @apply border-line bg-popover text-ink;
-}
-
-.connection-banner--syncing {
-  @apply border-line bg-popover text-muted;
-}
-
-.connection-banner--failed {
-  @apply border-negative bg-popover text-ink;
+  @apply mx-4 flex items-start gap-2.5 rounded-alert bg-popover p-2.5 text-sm text-ink shadow-floating max-sm:mt-2 sm:mx-0;
 }
 
 .connection-banner__icon {
+  @apply text-muted;
+}
+
+.connection-banner--offline .connection-banner__icon,
+.connection-banner--signed-out .connection-banner__icon,
+.connection-banner--failed .connection-banner__icon {
   @apply text-negative;
 }
 
+.connection-banner--syncing {
+  @apply text-muted;
+}
+
 .connection-banner__link {
-  @apply text-accent underline;
+  @apply relative ml-auto shrink-0 text-accent no-underline after:absolute after:-inset-3.25;
 }
 </style>

@@ -38,17 +38,38 @@ onUnmounted(stopFollowing);
 <template>
   <div class="app-shell">
     <a class="app-shell__skip" href="#main">{{ t("nav.skip") }}</a>
-    <NavBar v-if="!route.meta.focused" :active="section" />
-    <main
-      id="main"
-      ref="main"
-      class="app-shell__main"
-      :class="{ 'app-shell__main--focused': route.meta.focused }"
+    <!-- Login has no page header, which on a phone is the tinted bar of the focused layout. -->
+    <header
+      class="app-shell__header"
+      :class="{
+        'app-shell__header--focused':
+          route.meta.focused && route.name !== 'login',
+      }"
     >
-      <!-- Signed-in screens only: login says offline itself (05, "Log session"). -->
-      <ConnectionBanner v-if="route.name !== 'login'" :status="outbox.status" />
-      <RouterView />
-    </main>
+      <span class="app-shell__brand">{{ t("app.name") }}</span>
+    </header>
+    <div class="app-shell__body">
+      <NavBar v-if="!route.meta.focused" :active="section" />
+      <main
+        id="main"
+        ref="main"
+        class="app-shell__main"
+        :class="{ 'app-shell__main--focused': route.meta.focused }"
+      >
+        <div class="app-shell__columns">
+          <div class="app-shell__column--wide">
+            <!-- Signed-in screens only: login says offline itself (05, "Log session"). -->
+            <ConnectionBanner
+              v-if="route.name !== 'login'"
+              :status="outbox.status"
+            />
+            <RouterView />
+          </div>
+          <!-- A page with a right column teleports its panels here (05, "Responsive rules"). -->
+          <div id="aside" class="app-shell__column--narrow" />
+        </div>
+      </main>
+    </div>
     <VisuallyHidden aria-live="polite">{{ message }}</VisuallyHidden>
   </div>
 </template>
@@ -68,21 +89,50 @@ onUnmounted(stopFollowing);
   @apply not-sr-only absolute top-2 left-2 z-30 rounded-pill bg-surface p-3 font-bold text-accent;
 }
 
+.app-shell__header {
+  @apply sticky top-0 z-20 flex h-15 shrink-0 items-center justify-center bg-header shadow-header md:justify-start;
+}
+
+/* On a phone the focused layout's page header is the tinted bar itself. */
+.app-shell__header--focused {
+  @apply max-sm:hidden;
+}
+
+.app-shell__brand {
+  @apply px-5 text-xl font-bold text-ink no-underline;
+}
+
+.app-shell__body {
+  @apply mx-auto flex w-full flex-1 md:max-w-221 lg:max-w-320;
+}
+
 .app-shell__main {
-  @apply mx-auto flex w-full max-w-6xl flex-1 flex-col gap-6 px-4 pt-4 pb-28;
+  @apply mx-auto flex w-full min-w-0 flex-col gap-2 pb-20 sm:max-w-160 sm:pt-4 md:mr-0 md:pb-4 lg:max-w-none lg:pl-12.5;
 }
 
 .app-shell__main--focused {
-  @apply max-w-xl;
+  @apply max-md:pb-0 md:mr-auto lg:max-w-160 lg:pl-0;
 }
 
-@media (width >= 64rem) {
-  .app-shell {
-    @apply flex-row;
-  }
+.app-shell__columns {
+  @apply flex flex-col gap-2 lg:flex-row lg:items-start lg:justify-between;
+}
 
-  .app-shell__main {
-    @apply px-10 pt-8 pb-10;
-  }
+.app-shell__column--wide {
+  @apply flex min-w-0 flex-col gap-2 lg:w-160;
+}
+
+.app-shell__column--narrow {
+  @apply flex min-w-0 flex-col gap-2 lg:mr-2.5 lg:w-75;
+}
+
+/* The focused layout is one column, whose page header and action bar stick inside main. */
+.app-shell__main--focused .app-shell__columns,
+.app-shell__main--focused .app-shell__column--wide {
+  @apply contents;
+}
+
+.app-shell__column--narrow:empty {
+  @apply hidden;
 }
 </style>

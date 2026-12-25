@@ -119,13 +119,30 @@ for (const width of [390, 1280] as const) {
   }
 }
 
-// The app's screen for a mockup page. Each part of F-057 adds the screens it restyles.
-const screens: Record<string, string> = { dashboard: "./" };
-// What F-057 has restyled so far: the icons of the navigation. Its last part drops this filter.
-const restyled = checks.filter(({ selector }) => /nav-bar__icon/.test(selector));
+// What F-057 has restyled so far. Its last part drops this filter.
+const restyled = checks.filter(({ block }) =>
+  ["app-shell", "nav-bar", "page-header", "connection-banner"].includes(block),
+);
 
-test("screens match the DTF measurements", async ({ page, request }) => {
+test("screens match the DTF measurements", async ({
+  page,
+  context,
+  request,
+}) => {
   await seedHistory(page, await completeSetup(request, wtrain().owner));
+  await page.goto("./");
+  await page.getByRole("button", { name: "Start pull-up" }).click();
+  await expect(page.getByRole("button", { name: /^Log set 1/ })).toBeVisible();
+  const log = page.url();
+  // The app's screen for a mockup page. Each part of F-057 adds the screens it restyles.
+  const screens: Record<string, string> = {
+    dashboard: "./",
+    history: "./history",
+    settings: "./settings",
+    "log-session": log,
+    "log-session-offline": log,
+  };
+
   const differences: string[] = [];
   for (const width of [390, 1280] as const) {
     for (const theme of ["light", "dark"] as const) {
@@ -134,8 +151,15 @@ test("screens match the DTF measurements", async ({ page, request }) => {
       for (const [name, path] of Object.entries(screens)) {
         await page.goto(path);
         await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+        const offline = name.endsWith("-offline");
+        await context.setOffline(offline);
+        if (offline)
+          await expect(
+            page.getByRole("main").getByText(/^Offline/),
+          ).toBeVisible();
         for (const line of await compare(page, name, width, theme, restyled))
           differences.push(`${width} px, ${theme}: ${line}`);
+        await context.setOffline(false);
       }
     }
   }

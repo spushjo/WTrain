@@ -81,10 +81,10 @@ function retry() {
       :title="t('today.title')"
       :eyebrow="data ? formatLocalLongDate(data.local_date) : undefined"
     />
-    <AppPanel v-if="loading" hero>
+    <AppPanel v-if="loading" joined hero>
       <AppSkeleton />
     </AppPanel>
-    <AppPanel v-else-if="failed" hero>
+    <AppPanel v-else-if="failed" joined hero>
       <ErrorState
         :error="failed"
         :busy="
@@ -95,116 +95,121 @@ function retry() {
         @retry="retry"
       />
     </AppPanel>
-    <AppPanel v-else-if="firstRun && data" :title="t('today.checklist_title')">
+    <AppPanel
+      v-else-if="firstRun && data"
+      joined
+      :title="t('today.checklist_title')"
+    >
       <FirstRunChecklist
         :has-exercises="data.first_run.has_exercises"
         @start="picking = true"
       />
       <FormMessage v-if="error">{{ t(messageKeyOf(error)) }}</FormMessage>
     </AppPanel>
-    <div v-else class="today-page__columns">
-      <div class="today-page__column today-page__column--wide">
-        <AppPanel v-if="workout" hero :title="t('today.active_title')">
-          <p class="today-page__meta">{{ activeMeta }}</p>
+    <template v-else>
+      <AppPanel v-if="workout" joined hero :title="t('today.active_title')">
+        <p class="today-page__meta">{{ activeMeta }}</p>
+        <AppButton
+          class="today-page__action"
+          variant="primary"
+          large
+          :to="{ name: 'log', params: { id: workout.id } }"
+        >
+          {{ t("today.resume") }}
+        </AppButton>
+      </AppPanel>
+      <AppPanel
+        v-else-if="next && nextExercise"
+        joined
+        hero
+        :title="t('today.next_title', { name: next.name })"
+        :meta="
+          t(
+            'today.days_since_meta',
+            { days: next.days_since_last },
+            next.days_since_last,
+          )
+        "
+      >
+        <NextTarget
+          hero
+          :next="next"
+          :measure="measureOf(next.exercise_id)"
+        />
+        <FormMessage v-if="error">{{ t(messageKeyOf(error)) }}</FormMessage>
+        <template #footer>
           <AppButton
-            class="today-page__action"
             variant="primary"
             large
-            :to="{ name: 'log', params: { id: workout.id } }"
+            :busy="busy"
+            @click="start(nextExercise)"
           >
-            {{ t("today.resume") }}
+            {{ t("today.start", { name: next.name.toLocaleLowerCase() }) }}
           </AppButton>
-        </AppPanel>
-        <AppPanel
-          v-else-if="next && nextExercise"
-          hero
-          :title="t('today.next_title', { name: next.name })"
-          :meta="
-            t(
-              'today.days_since_meta',
-              { days: next.days_since_last },
-              next.days_since_last,
-            )
-          "
-        >
-          <NextTarget
-            hero
-            :next="next"
-            :measure="measureOf(next.exercise_id)"
-          />
-          <FormMessage v-if="error">{{ t(messageKeyOf(error)) }}</FormMessage>
-          <template #footer>
-            <AppButton
-              variant="primary"
-              large
-              :busy="busy"
-              @click="start(nextExercise)"
-            >
-              {{ t("today.start", { name: next.name.toLocaleLowerCase() }) }}
-            </AppButton>
-            <AppButton variant="secondary" large @click="picking = true">
-              {{ t("today.choose_another") }}
-            </AppButton>
-          </template>
-        </AppPanel>
-        <AppPanel
-          v-else-if="items.length > 0"
-          hero
-          :title="t('today.pick_title')"
-        >
-          <FormMessage v-if="error">{{ t(messageKeyOf(error)) }}</FormMessage>
-          <AppButton
-            class="today-page__action"
-            variant="secondary"
-            large
-            @click="picking = true"
-          >
+          <AppButton variant="secondary" large @click="picking = true">
             {{ t("today.choose_another") }}
           </AppButton>
-        </AppPanel>
-        <AppPanel v-else hero>
-          <EmptyState :message="t('today.no_exercises')">
-            <AppButton variant="primary" :to="{ name: 'exercise-new' }">
-              {{ t("exercises.new") }}
-            </AppButton>
-          </EmptyState>
-        </AppPanel>
-        <AppPanel v-if="dashboard.error.value && !data">
-          <ErrorState
-            :error="dashboard.error.value"
-            :busy="dashboard.isFetching.value"
-            @retry="dashboard.refetch()"
-          />
-        </AppPanel>
-        <AppPanel
-          v-if="
-            data &&
-              (data.days_since.length > 0 ||
-                (next?.not_trained_yet.length ?? 0) > 0)
-          "
-          :title="t('today.since_title')"
+        </template>
+      </AppPanel>
+      <AppPanel
+        v-else-if="items.length > 0"
+        joined
+        hero
+        :title="t('today.pick_title')"
+      >
+        <FormMessage v-if="error">{{ t(messageKeyOf(error)) }}</FormMessage>
+        <AppButton
+          class="today-page__action"
+          variant="secondary"
+          large
+          @click="picking = true"
         >
-          <template #link>
-            <RouterLink class="today-page__link" :to="{ name: 'exercises' }">
-              {{ t("today.all_exercises") }}
-            </RouterLink>
-          </template>
-          <SinceList
-            :items="data.days_since"
-            :not-trained="next?.not_trained_yet ?? []"
-            :next-id="next?.exercise_id ?? null"
-            :measure-of="measureOf"
-          />
-        </AppPanel>
-      </div>
-      <div v-if="data" class="today-page__column today-page__column--narrow">
+          {{ t("today.choose_another") }}
+        </AppButton>
+      </AppPanel>
+      <AppPanel v-else joined hero>
+        <EmptyState :message="t('today.no_exercises')">
+          <AppButton variant="primary" :to="{ name: 'exercise-new' }">
+            {{ t("exercises.new") }}
+          </AppButton>
+        </EmptyState>
+      </AppPanel>
+      <AppPanel v-if="dashboard.error.value && !data">
+        <ErrorState
+          :error="dashboard.error.value"
+          :busy="dashboard.isFetching.value"
+          @retry="dashboard.refetch()"
+        />
+      </AppPanel>
+      <AppPanel
+        v-if="
+          data &&
+            (data.days_since.length > 0 ||
+              (next?.not_trained_yet.length ?? 0) > 0)
+        "
+        :title="t('today.since_title')"
+      >
+        <template #link>
+          <RouterLink class="today-page__link" :to="{ name: 'exercises' }">
+            {{ t("today.all_exercises") }}
+          </RouterLink>
+        </template>
+        <SinceList
+          :items="data.days_since"
+          :not-trained="next?.not_trained_yet ?? []"
+          :next-id="next?.exercise_id ?? null"
+          :measure-of="measureOf"
+        />
+      </AppPanel>
+      <Teleport v-if="data" defer to="#aside">
         <AppPanel
           v-if="data.insights.length > 0"
+          aside
           :title="t('today.changed_title')"
         >
           <InsightList :insights="data.insights" :measure-of="measureOf" />
         </AppPanel>
-        <AppPanel :title="t('today.weekly_title')">
+        <AppPanel aside :title="t('today.weekly_title')">
           <template #link>
             <button
               type="button"
@@ -216,8 +221,8 @@ function retry() {
           </template>
           <WeekBars :weeks="data.weekly" :table="weeklyTable" />
         </AppPanel>
-      </div>
-    </div>
+      </Teleport>
+    </template>
     <ExercisePicker v-model:open="picking" :exercises="items" @pick="start" />
   </div>
 </template>
@@ -226,29 +231,7 @@ function retry() {
 @reference "@/shared/ui/tailwind.css";
 
 .today-page {
-  @apply flex flex-col gap-6;
-}
-
-.today-page__columns {
-  @apply grid items-start gap-6;
-}
-
-.today-page__column {
-  @apply flex min-w-0 flex-col gap-6;
-}
-
-@media (width >= 64rem) {
-  .today-page__columns {
-    @apply grid-cols-12;
-  }
-
-  .today-page__column--wide {
-    @apply col-span-7;
-  }
-
-  .today-page__column--narrow {
-    @apply col-span-5;
-  }
+  @apply flex flex-col gap-2;
 }
 
 .today-page__meta {

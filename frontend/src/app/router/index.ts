@@ -19,7 +19,7 @@ import { queryClient } from "../providers/query";
 
 declare module "vue-router" {
   interface RouteMeta {
-    // The focused layout: no navigation, at most 36 rem wide (05, "Responsive rules").
+    // The focused layout: the reading column alone (05, "Responsive rules").
     focused?: boolean;
   }
 }

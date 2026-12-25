@@ -6,6 +6,10 @@ defineProps<{
   meta?: string;
   hero?: boolean;
   flush?: boolean;
+  // Right under the page header, which it continues.
+  joined?: boolean;
+  // In the right column of a wide screen.
+  aside?: boolean;
 }>();
 const titleId = useId();
 </script>
@@ -13,7 +17,12 @@ const titleId = useId();
 <template>
   <section
     class="panel"
-    :class="{ 'panel--hero': hero, 'panel--flush': flush }"
+    :class="{
+      'panel--hero': hero,
+      'panel--flush': flush,
+      'panel--joined': joined,
+      'panel--aside': aside,
+    }"
     :aria-labelledby="title ? titleId : undefined"
   >
     <div v-if="title" class="panel__header">
@@ -32,9 +41,17 @@ const titleId = useId();
 @reference "@/shared/ui/tailwind.css";
 
 .panel {
-  @apply flex flex-col gap-4 rounded-panel bg-surface p-5;
+  @apply flex flex-col gap-3 bg-surface px-4 py-5 sm:rounded-panel sm:px-5;
 
   corner-shape: superellipse(1.3);
+}
+
+.panel--joined {
+  @apply sm:rounded-t-none;
+}
+
+.panel--aside {
+  @apply lg:p-4;
 }
 
 .panel__header {
@@ -43,6 +60,10 @@ const titleId = useId();
 
 .panel__title {
   @apply text-xl text-ink;
+}
+
+.panel--aside .panel__title {
+  @apply lg:text-sm;
 }
 
 .panel__link {

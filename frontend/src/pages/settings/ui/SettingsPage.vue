@@ -70,18 +70,17 @@ function changeTheme(choice: string) {
 
 <template>
   <div class="settings-page">
-    <PageHeader :title="t('settings.title')">
-      <template #actions>
-        <div class="settings-page__links">
-          <RouterLink class="settings-page__link" :to="{ name: 'security' }">
-            {{ t("settings.security_link") }}
-          </RouterLink>
-          <RouterLink class="settings-page__link" :to="{ name: 'data' }">
-            {{ t("settings.data_link") }}
-          </RouterLink>
-        </div>
-      </template>
-    </PageHeader>
+    <PageHeader :title="t('settings.title')" />
+    <AppPanel joined>
+      <div class="settings-page__links">
+        <RouterLink class="settings-page__link" :to="{ name: 'security' }">
+          {{ t("settings.security_link") }}
+        </RouterLink>
+        <RouterLink class="settings-page__link" :to="{ name: 'data' }">
+          {{ t("settings.data_link") }}
+        </RouterLink>
+      </div>
+    </AppPanel>
     <AppPanel :title="t('settings.profile_title')">
       <AppSkeleton v-if="profile.isPending.value" />
       <ErrorState
@@ -131,11 +130,11 @@ function changeTheme(choice: string) {
 @reference "@/shared/ui/tailwind.css";
 
 .settings-page {
-  @apply flex flex-col gap-6;
+  @apply flex flex-col gap-2;
 }
 
 .settings-page__links {
-  @apply flex flex-col items-end gap-1;
+  @apply flex flex-col items-start gap-3;
 }
 
 .settings-page__link {
