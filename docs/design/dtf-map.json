@@ -304,10 +304,9 @@
       ]
     },
     "rest-timer": {
-      "derived_from": ["Island", "Button minimal xl: both buttons"],
+      "derived_from": ["a row of the action bar", "Button minimal xl: both buttons", "accent text: Rest over, so the end of the rest is seen where a phone cannot vibrate"],
       "checks": [
-        {"pages": ["log-session"], "selector": ".rest-timer", "look": "Island/title", "except": {"height": "content: one row", "gap": "content: a row, not a column"}},
-        {"pages": ["log-session"], "selector": ".rest-timer__button", "look": "Button/minimal/xl"}]
+        {"pages": ["log-session"], "selector": ".rest-timer__button", "look": "Button/minimal/xl", "except": {"padding": "content: \"Rest over\" beside both buttons on a 320 px phone"}}]
     },
     "action-bar": {"derived_from": ["Navbar, turned to the bottom of the phone", "Island from md", "Button xl"]},
     "connection-banner": {

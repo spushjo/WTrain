@@ -31,6 +31,8 @@ export const useRestTimer = defineStore("rest-timer", () => {
   }
 
   function start(seconds: number, set: number): void {
+    close();
+    if (seconds === 0) return;
     afterSet.value = set;
     runUntil(Date.now() + seconds * 1000);
   }
