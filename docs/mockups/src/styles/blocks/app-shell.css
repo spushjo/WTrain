@@ -25,7 +25,7 @@
   }
 
   .app-shell__main--focused {
-    @apply md:mr-auto lg:max-w-160 lg:pl-0;
+    @apply max-md:pb-0 md:mr-auto lg:max-w-160 lg:pl-0;
   }
 
   .app-shell__columns {

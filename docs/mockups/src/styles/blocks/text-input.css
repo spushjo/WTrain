@@ -1,10 +1,15 @@
 @layer components {
   .text-input {
-    @apply flex w-full items-center rounded-field border border-field-line bg-field pr-2.75 pl-4.25 text-base transition-colors duration-100 ease-linear focus-within:border-accent focus-within:bg-field-hover focus-within:shadow-field hover:border-accent-subtle hover:bg-field-hover hover:shadow-field;
+    @apply flex w-full items-center rounded-field border border-field-line bg-field pr-2.75 pl-4.25 text-base transition-colors duration-100 ease-linear focus-within:bg-field-hover focus-within:shadow-field hover:border-accent-subtle hover:bg-field-hover hover:shadow-field;
+  }
+
+  /* After the hover rules, so the pointer resting on a field does not hide these borders. */
+  .text-input:focus-within {
+    @apply border-accent;
   }
 
   .text-input--invalid {
-    @apply border-negative bg-field-hover;
+    @apply border-negative bg-field-hover hover:border-negative;
   }
 
   .text-input__input {

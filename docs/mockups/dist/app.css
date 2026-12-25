@@ -345,10 +345,10 @@
 }
 @layer components {
   .action-bar {
-    position: fixed;
-    inset-inline: 0px;
+    position: sticky;
     bottom: 0px;
     z-index: 20;
+    margin-top: auto;
     display: flex;
     flex-direction: column;
     gap: calc(var(--spacing) * 2);
@@ -359,6 +359,9 @@
     box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
     @media (width >= 57.8125rem) {
       position: static;
+    }
+    @media (width >= 57.8125rem) {
+      margin-top: 0px;
     }
     @media (width >= 57.8125rem) {
       border-radius: var(--radius-panel);
@@ -451,6 +454,11 @@
       padding-left: calc(var(--spacing) * 12.5);
     }
   }
+  @media (width < 57.8125rem) {
+    .app-shell__main--focused {
+      padding-bottom: 0px;
+    }
+  }
   @media (width >= 57.8125rem) {
     .app-shell__main--focused {
       margin-right: auto;
@@ -514,7 +522,8 @@
   }
   .button {
     display: inline-flex;
-    height: calc(var(--spacing) * 10.5);
+    min-height: calc(var(--spacing) * 10.5);
+    max-width: 100%;
     flex-shrink: 0;
     cursor: pointer;
     align-items: center;
@@ -523,6 +532,7 @@
     border-style: var(--tw-border-style);
     border-width: 0px;
     padding-inline: calc(var(--spacing) * 4);
+    text-align: center;
     font-family: var(--font-body);
     font-size: var(--text-base);
     line-height: var(--tw-leading, var(--text-base--line-height));
@@ -530,17 +540,16 @@
     line-height: 1;
     --tw-font-weight: var(--font-weight-medium);
     font-weight: var(--font-weight-medium);
-    white-space: nowrap;
     color: var(--wt-ink);
     text-decoration-line: none;
   }
   .button--large {
-    height: calc(var(--spacing) * 12);
+    min-height: calc(var(--spacing) * 12);
     padding-inline: calc(var(--spacing) * 5);
   }
   .button--small {
     position: relative;
-    height: calc(var(--spacing) * 8.5);
+    min-height: calc(var(--spacing) * 8.5);
     padding-inline: calc(var(--spacing) * 3.5);
     font-size: var(--text-sm);
     line-height: var(--tw-leading, var(--text-sm--line-height));
@@ -1136,7 +1145,7 @@
   }
   .exercise-picker__option {
     display: flex;
-    height: calc(var(--spacing) * 12);
+    min-height: calc(var(--spacing) * 12);
     width: 100%;
     cursor: pointer;
     align-items: center;
@@ -1145,6 +1154,7 @@
     border-width: 0px;
     background-color: transparent;
     padding-inline: calc(var(--spacing) * 2);
+    text-align: left;
     font-family: var(--font-body);
     font-size: var(--text-base);
     line-height: var(--tw-leading, var(--text-base--line-height));
@@ -1742,6 +1752,7 @@
     line-height: 1;
     --tw-font-weight: var(--font-weight-medium);
     font-weight: var(--font-weight-medium);
+    white-space: nowrap;
     color: var(--wt-ink);
     &:hover {
       @media (hover: hover) {
@@ -1825,7 +1836,7 @@
   }
   .segmented__option {
     display: flex;
-    height: calc(var(--spacing) * 12);
+    min-height: calc(var(--spacing) * 12);
     min-width: calc(var(--spacing) * 14);
     cursor: pointer;
     align-items: center;
@@ -1842,7 +1853,6 @@
     line-height: 1;
     --tw-font-weight: var(--font-weight-medium);
     font-weight: var(--font-weight-medium);
-    white-space: nowrap;
     color: var(--wt-ink);
     transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to;
     transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
@@ -2049,7 +2059,7 @@
     color: var(--wt-muted);
   }
   .set-list__status {
-    margin-right: calc(var(--spacing) * 2);
+    margin-inline: calc(var(--spacing) * 2);
     font-size: var(--text-sm);
     line-height: var(--tw-leading, var(--text-sm--line-height));
     color: var(--wt-ink);
@@ -2350,9 +2360,6 @@
     --tw-ease: linear;
     transition-timing-function: linear;
     &:focus-within {
-      border-color: var(--wt-accent);
-    }
-    &:focus-within {
       background-color: var(--wt-field-hover);
     }
     &:focus-within {
@@ -2376,9 +2383,17 @@
       }
     }
   }
+  .text-input:focus-within {
+    border-color: var(--wt-accent);
+  }
   .text-input--invalid {
     border-color: var(--wt-negative);
     background-color: var(--wt-field-hover);
+    &:hover {
+      @media (hover: hover) {
+        border-color: var(--wt-negative);
+      }
+    }
   }
   .text-input__input {
     margin: 0px;

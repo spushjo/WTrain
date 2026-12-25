@@ -12,6 +12,7 @@ type Prop = keyof ComputedLook;
 interface Check {
   pages: string[];
   selector: string;
+  /** A measured look; one that ends in ":hover" or ":focus" is compared in that state. */
   look: string;
   width?: Width;
   /** Property to the deviation that explains it ("D1", "D1 dark") or to a "content: …" reason. */
@@ -77,6 +78,8 @@ for (const width of [390, 1280] as const) {
           const specimen = specimens[check.look];
           const wanted = { ...specimen.base, ...specimen[`${width}-${theme}`] };
           for (const element of found) {
+            if (/:(hover|focus)$/.test(check.look)) await element.hover();
+            if (check.look.endsWith(":focus")) await element.click();
             const got = await element.evaluate(computedLook);
             for (const prop of Object.keys(wanted) as Prop[]) {
               const [mine, theirs] = [String(got[prop]), String(wanted[prop])];
@@ -87,6 +90,7 @@ for (const width of [390, 1280] as const) {
                 );
             }
           }
+          await page.mouse.move(0, 0);
         }
       }
       expect(

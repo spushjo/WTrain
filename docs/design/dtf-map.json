@@ -319,7 +319,9 @@
         {"pages": ["login", "workout-edit", "history", "security"], "selector": ".text-input:not(.text-input--multiline)", "look": "Field/default#frame"},
         {"pages": ["login"], "selector": ".text-input__input", "look": "Field/default#input"},
         {"pages": ["exercise-form"], "selector": ".text-input--invalid", "look": "Field/default/invalid#frame"},
-        {"pages": ["workout-edit"], "selector": ".text-input--multiline", "look": "Textarea/default#frame"}
+        {"pages": ["workout-edit"], "selector": ".text-input--multiline", "look": "Textarea/default#frame"},
+        {"pages": ["login"], "selector": ".text-input", "look": "Field/default#frame:hover"},
+        {"pages": ["login"], "selector": ".text-input", "look": "Field/default#frame:focus"}
       ]
     },
     "select-input": {

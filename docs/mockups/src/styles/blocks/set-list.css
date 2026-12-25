@@ -36,7 +36,7 @@
   }
 
   .set-list__status {
-    @apply mr-2 text-sm text-ink;
+    @apply mx-2 text-sm text-ink;
   }
 
   .set-list__item--upcoming .set-list__icon {
