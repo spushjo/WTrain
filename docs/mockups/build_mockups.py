@@ -53,45 +53,24 @@ def signed(x: float, nd: int = 1) -> str:
     return (f"+{x:.{nd}f}" if x >= 0 else f"−{abs(x):.{nd}f}") if nd else (f"+{x}" if x >= 0 else f"−{abs(x)}")
 
 
-# Drawn for WTrain to DTF's metrics: 2 px strokes with round ends, ink from 2 or 3 to 21 or 22 on a 24 px grid.
-# The tab bar has its own set, as in DTF: names in -thin, the same stroke on a 28 px grid, ink from 3.7 to 24.3.
-ICONS = {
-    "today": '<path d="M4 10.7a2.5 2.5 0 0 1 .9-1.9l5.5-4.4a2.5 2.5 0 0 1 3.2 0l5.5 4.4a2.5 2.5 0 0 1 .9 1.9v6.8a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 17.5z"/><path d="M9.4 20v-4.6a1.8 1.8 0 0 1 1.8-1.8h1.6a1.8 1.8 0 0 1 1.8 1.8V20"/>',
-    "history": '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 1.5"/>',
-    "exercises": '<path stroke-width="3" d="M7.5 6.5v11M16.5 6.5v11M3.5 10v4M20.5 10v4"/><path d="M8 12h8"/>',
-    "settings": '<path d="M10 4.4A2.2 2.2 0 0 1 14 4.4A3.3 3.3 0 0 0 17.6 6.4A2.2 2.2 0 0 1 19.6 10A3.3 3.3 0 0 0 19.6 14A2.2 2.2 0 0 1 17.6 17.6A3.3 3.3 0 0 0 14 19.6A2.2 2.2 0 0 1 10 19.6A3.3 3.3 0 0 0 6.4 17.6A2.2 2.2 0 0 1 4.4 14A3.3 3.3 0 0 0 4.4 10A2.2 2.2 0 0 1 6.4 6.4A3.3 3.3 0 0 0 10 4.4z"/><circle cx="12" cy="12" r="3"/>',
-    "clock": '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 1.5"/>',
-    "today-thin": '<path d="M4.7 12.3a3 3 0 0 1 1.1-2.3l6.3-5a3 3 0 0 1 3.8 0l6.3 5a3 3 0 0 1 1.1 2.3v8a3 3 0 0 1-3 3H7.7a3 3 0 0 1-3-3z"/><path d="M11 23.3V18a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v5.3"/>',
-    "history-thin": '<circle cx="14" cy="14" r="9.3"/><path d="M14 8.8V14l3.7 1.6"/>',
-    "exercises-thin": '<path d="M4.7 11v6M23.3 11v6M11.4 14h5.2"/><rect x="7.6" y="5.2" width="3.8" height="17.6" rx="1.9"/><rect x="16.6" y="5.2" width="3.8" height="17.6" rx="1.9"/>',
-    "settings-thin": '<path d="M11.8 6.2A2.3 2.3 0 0 1 16.2 6.2A3.2 3.2 0 0 0 19.7 8.2A2.3 2.3 0 0 1 21.8 12A3.2 3.2 0 0 0 21.8 16A2.3 2.3 0 0 1 19.7 19.8A3.2 3.2 0 0 0 16.2 21.8A2.3 2.3 0 0 1 11.8 21.8A3.2 3.2 0 0 0 8.3 19.8A2.3 2.3 0 0 1 6.2 16A3.2 3.2 0 0 0 6.2 12A2.3 2.3 0 0 1 8.3 8.2A3.2 3.2 0 0 0 11.8 6.2z"/><circle cx="14" cy="14" r="3"/>',
-    "trophy": '<path d="M7 3h10v7a5 5 0 0 1-10 0zM7 6H3v1.5A3.5 3.5 0 0 0 7 11M17 6h4v1.5A3.5 3.5 0 0 1 17 11M12 15v3M8 21a3 3 0 0 1 3-3h2a3 3 0 0 1 3 3z"/>',
-    "trend-flat": '<path d="M4 12h16M13 5l7 7-7 7"/>',
-    "trend-down": '<path d="m4 6 6 6 3.5-3.5L20 16.5M20 10.5v6h-6"/>',
-    "now": '<circle cx="12" cy="12" r="9" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="4" fill="var(--wt-accent-ink)" stroke="none"/>',
-    "upcoming": '<circle cx="12" cy="12" r="9" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="8.5" stroke="var(--wt-field-line)" stroke-width="1"/>',
-    "minus": '<path d="M5 12h14"/>',
-    "plus": '<path d="M5 12h14M12 5v14"/>',
-    "tick": '<path d="m4 12.5 5 5L20 7"/>',
-    # Filled: a disc in the icon's colour with its sign cut out in the colour of a label on a fill.
-    "saved": '<circle cx="12" cy="12" r="10" fill="currentColor" stroke="none"/><path d="m8 12.3 2.7 2.7L16 9.5" stroke="var(--wt-accent-ink)"/>',
-    "attention": '<circle cx="12" cy="12" r="10" fill="currentColor" stroke="none"/><path d="M12 7v5.5M12 16.5v.01" stroke="var(--wt-accent-ink)"/>',
-}
+SPRITE = (Path(__file__).parent / "icons.svg").read_text(encoding="utf-8")
 
 
-def icon(name: str, cls: str) -> str:
-    grid = 28 if name.endswith("-thin") else 24
-    return (f'<svg class="{cls}" viewBox="0 0 {grid} {grid}" fill="none" stroke="currentColor" stroke-width="2" '
-            f'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ICONS[name]}</svg>')
+def icon(name: str, size: int, cls: str = "") -> str:
+    if f'id="icon-{name}"' not in SPRITE:
+        raise KeyError(f"icons.svg has no icon {name!r}")
+    return f'<svg class="{f'icon {cls}'.strip()}" width="{size}" height="{size}" aria-hidden="true"><use href="#icon-{name}"/></svg>'
 
 
 def page(title: str, body: str, active: str = "today", focused: bool = False) -> str:
     """A page in the app's frame; the focused layout has no navigation."""
     links = "".join(
         f'<a class="nav-bar__item{" nav-bar__item--active" if k == active else ""}" href="#"'
-        f'{" aria-current=page" if k == active else ""}>{icon(f"{k}-thin", "nav-bar__icon nav-bar__icon--thin")}{icon(k, "nav-bar__icon")}<span class="nav-bar__label">{t(f"nav.{k}")}</span></a>'
-        for k in ("today", "history", "exercises", "settings"))
+        f'{" aria-current=page" if k == active else ""}>{icon(f"{name}-thin", 28, "nav-bar__icon nav-bar__icon--thin")}{icon(name, 24, "nav-bar__icon")}<span class="nav-bar__label">{t(f"nav.{k}")}</span></a>'
+        for k, name in (("today", "home"), ("history", "clock"), ("exercises", "dumbbell"), ("settings", "settings")))
     nav = "" if focused else f'<nav class="nav-bar" aria-label="{t("nav.label")}"><div class="nav-bar__bar">{links}</div></nav>'
+    # The app loads icons.svg as a file. Browsers refuse that over file://, so each mockup carries it.
+    sprite = SPRITE.strip().replace("<svg ", "<svg hidden ", 1)
     return f"""<!DOCTYPE html>
 <html lang="en" data-theme="light">
 <head>
@@ -105,6 +84,7 @@ def page(title: str, body: str, active: str = "today", focused: bool = False) ->
 </script>
 </head>
 <body>
+{sprite}
 <!-- Generated by docs/mockups/build_mockups.py from tools/reference/expected/reference.json. Do not edit. -->
 <div class="app-shell">
 <header class="app-shell__header{" app-shell__header--focused" if focused else ""}"><span class="app-shell__brand">{t("app.name")}</span></header>
@@ -219,7 +199,7 @@ def target_sets(per_set: list[int]) -> str:
 
 def insight(kind: str, name: str, headline: str, detail: str = "") -> str:
     line = f'<span class="insight-list__detail">{detail}</span>' if detail else ""
-    return (f'<li class="insight-list__item{kind}">{icon(name, "insight-list__icon")}<span class="insight-list__text">'
+    return (f'<li class="insight-list__item{kind}">{icon(name, 20, "insight-list__icon")}<span class="insight-list__text">'
             f'<a class="insight-list__headline" href="#">{headline}</a>{line}</span></li>')
 
 
@@ -242,11 +222,11 @@ def dashboard() -> str:
                              value=value(i["value"], EX[i["exercise_id"]]["measure"]).removesuffix(" reps")) for i in items)
         insights += insight(" insight-list__item--pr", "trophy", t("insight.new_pr.headline", len(items), count=len(items)), detail)
     if "plateau" in cards:
-        insights += insight("", "trend-flat", t("insight.plateau.headline", exercise=cards["plateau"]["exercise"]))
+        insights += insight("", "arrow-right", t("insight.plateau.headline", exercise=cards["plateau"]["exercise"]))
     c = ANA["consistency"]
     gap = c["longest_gap_between_workouts"]
     down = c["last4_per_week"] < c["prev4_per_week"]
-    insights += insight(" insight-list__item--trend-down" if down else "", "trend-down" if down else "trend-flat",
+    insights += insight(" insight-list__item--trend-down" if down else "", "trend-down" if down else "trend-up",
                         t(f"insight.consistency.headline_{'down' if down else 'up'}", last4_per_week=f'{c["last4_per_week"]:.1f}',
                           prev4_per_week=f'{c["prev4_per_week"]:.1f}'),
                         t("insight.consistency.detail", longest_gap_days=gap["days"], longest_gap_from=short(gap["from"]),
@@ -396,22 +376,22 @@ def log_session(offline: bool = False) -> str:
     current = 2
     rows = ""
     for i, reps in enumerate(per_set):
-        state, symbol, unit, status = " set-list__item--upcoming", "upcoming", t("log.reps_unit"), ""
+        state, symbol, unit, status = " set-list__item--upcoming", "radio-off", t("log.reps_unit"), ""
         if i < current:
-            state, symbol = "", "saved"
+            state, symbol = "", "circle-tick"
             status = f'<span class="set-list__status"><span class="visually-hidden">{t("log.status_saved")}</span></span>'
             if offline and i == current - 1:
                 state, symbol = " set-list__item--pending", "clock"
                 status = f'<span class="set-list__status">{t("log.status_pending")}</span>'
         elif i == current:
-            state, symbol = ' set-list__item--current" aria-current="step', "now"
+            state, symbol = ' set-list__item--current" aria-current="step', "radio-on"
             status = f'<span class="set-list__status">{t("log.status_now")}</span>'
-        saved = " set-list__icon--saved" if symbol == "saved" else ""
-        rows += (f'<li class="set-list__item{state}">{icon(symbol, f"set-list__icon{saved}")}<span class="set-list__index">{t("log.set_index", n=i + 1)}</span>'
+        saved = " set-list__icon--saved" if symbol == "circle-tick" else ""
+        rows += (f'<li class="set-list__item{state}">{icon(symbol, 24, f"set-list__icon{saved}")}<span class="set-list__index">{t("log.set_index", n=i + 1)}</span>'
                  f'<span class="set-list__value">{reps}<span class="set-list__unit">{unit}</span></span>{status}</li>')
-    banner = (f'<div class="connection-banner connection-banner--offline">{icon("attention", "connection-banner__icon")}<span>{t("sync.offline", 1)}</span></div>'
+    banner = (f'<div class="connection-banner connection-banner--offline">{icon("circle-attention", 24, "connection-banner__icon")}<span>{t("sync.offline", 1)}</span></div>'
               if offline else "")
-    tick = icon("tick", "segmented__tick")
+    tick = icon("tick", 16, "segmented__tick")
     options = "".join(
         f'<button class="segmented__option{" segmented__option--selected" if i == 0 else ""}" type="button" role="radio" '
         f'aria-checked="{"true" if i == 0 else "false"}">{tick if i == 0 else ""}{label}</button>'
@@ -430,9 +410,9 @@ def log_session(offline: bool = False) -> str:
   <div class="stepper">
     <div class="stepper__label"><span id="reps-label">{t("log.stepper_label", n=n)}</span><span class="stepper__target">{t("log.stepper_hint", total=ns["last_value"])}</span></div>
     <div class="stepper__control">
-      <button class="stepper__button" type="button" aria-label="{t("log.decrement")}">{icon("minus", "stepper__icon")}</button>
+      <button class="stepper__button" type="button" aria-label="{t("log.decrement")}">{icon("minus", 24)}</button>
       <div class="stepper__value" role="spinbutton" aria-labelledby="reps-label" aria-valuenow="{reps}" aria-valuemin="0" aria-valuemax="1000" aria-valuetext="{t("log.reps_value", reps)}" tabindex="0">{reps}<span class="stepper__unit">{t("log.reps_unit")}</span></div>
-      <button class="stepper__button" type="button" aria-label="{t("log.increment")}">{icon("plus", "stepper__icon")}</button>
+      <button class="stepper__button" type="button" aria-label="{t("log.increment")}">{icon("plus", 24)}</button>
     </div>
   </div>
   <div class="segmented" role="radiogroup" aria-labelledby="rir-label">

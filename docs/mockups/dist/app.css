@@ -690,9 +690,6 @@
     }
   }
   .connection-banner__icon {
-    width: calc(var(--spacing) * 6);
-    height: calc(var(--spacing) * 6);
-    flex-shrink: 0;
     color: var(--wt-muted);
   }
   .connection-banner--offline .connection-banner__icon, .connection-banner--signed-out .connection-banner__icon, .connection-banner--failed .connection-banner__icon {
@@ -743,6 +740,9 @@
   .data-table__row--gap .data-table__cell {
     background-color: var(--wt-sunken);
   }
+  .icon {
+    flex-shrink: 0;
+  }
   .insight-list {
     margin: 0px;
     display: flex;
@@ -756,9 +756,7 @@
     gap: calc(var(--spacing) * 2.5);
   }
   .insight-list__icon {
-    width: calc(var(--spacing) * 10);
-    height: calc(var(--spacing) * 10);
-    flex-shrink: 0;
+    box-sizing: content-box;
     border-radius: var(--radius-pill);
     background-color: var(--wt-fill);
     padding: calc(var(--spacing) * 2.5);
@@ -942,9 +940,6 @@
   .nav-bar__icon {
     margin-right: calc(var(--spacing) * 3);
     display: none;
-    width: calc(var(--spacing) * 6);
-    height: calc(var(--spacing) * 6);
-    flex-shrink: 0;
     color: var(--wt-muted);
     @media (width >= 57.8125rem) {
       display: block;
@@ -956,8 +951,6 @@
   .nav-bar__icon--thin {
     margin-right: 0px;
     display: block;
-    width: calc(var(--spacing) * 7);
-    height: calc(var(--spacing) * 7);
     color: var(--wt-glass-ink);
     @media (width >= 57.8125rem) {
       display: none;
@@ -1262,9 +1255,6 @@
   }
   .segmented__tick {
     margin-right: var(--spacing);
-    width: calc(var(--spacing) * 4);
-    height: calc(var(--spacing) * 4);
-    flex-shrink: 0;
   }
   .set-list {
     margin: 0px;
@@ -1285,9 +1275,6 @@
   }
   .set-list__icon {
     margin-right: calc(var(--spacing) * 3);
-    width: calc(var(--spacing) * 6);
-    height: calc(var(--spacing) * 6);
-    flex-shrink: 0;
     color: var(--wt-muted);
   }
   .set-list__icon--saved {
@@ -1493,10 +1480,6 @@
     &:active {
       background-color: var(--wt-fill-pressed);
     }
-  }
-  .stepper__icon {
-    width: calc(var(--spacing) * 6);
-    height: calc(var(--spacing) * 6);
   }
   .stepper__value {
     display: flex;

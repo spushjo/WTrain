@@ -5,6 +5,7 @@ import { createRequire } from "node:module";
 import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { computedLook } from "../../frontend/e2e/support/computedStyle.ts";
+import { iconMetrics } from "../../frontend/e2e/support/iconMetrics.ts";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = join(here, "../..");
@@ -56,6 +57,21 @@ const names = [...new Set(readFileSync(join(ref, "project/components/bundle.css"
 const tokens = Object.fromEntries(names.map((name) => [name, {}]));
 
 const browser = await chromium.launch();
+
+// The DTF icons that WTrain's own icons are drawn after, named in dtf-map.json.
+const icons = {};
+{
+  const page = await browser.newPage();
+  await page.goto(url("light"));
+  const wanted = Object.values(JSON.parse(readFileSync(join(design, "dtf-map.json"), "utf8")).icons)
+    .map((entry) => entry.follows ?? entry.derived_from)
+    .filter((name) => !name.includes("/"));
+  for (const name of [...new Set(wanted)].sort()) {
+    const symbol = await page.locator(`#sprite-${name}`).evaluate((element) => new XMLSerializer().serializeToString(element));
+    icons[name] = await page.evaluate(iconMetrics, symbol);
+  }
+  await page.close();
+}
 for (const [width, theme] of COMBOS) {
   const combo = `${width}-${theme}`;
   const page = await browser.newPage({ viewport: { width: Number(width), height: 900 } });
@@ -128,10 +144,13 @@ for (const [id, combos] of Object.entries(collected)) {
   specimens[id] = entry;
 }
 // One entry per line, so that a diff names the look or token that moved.
-const write = (file, key, entries) => {
-  const lines = Object.entries(entries).map(([name, value]) => `  ${JSON.stringify(name)}: ${JSON.stringify(value)}`);
-  writeFileSync(file, `{\n "artifact_version": ${JSON.stringify(version)},\n "${key}": {\n${lines.join(",\n")}\n }\n}\n`);
+const write = (file, groups) => {
+  const parts = Object.entries(groups).map(([key, entries]) => {
+    const lines = Object.entries(entries).map(([name, value]) => `  ${JSON.stringify(name)}: ${JSON.stringify(value)}`);
+    return ` "${key}": {\n${lines.join(",\n")}\n }`;
+  });
+  writeFileSync(file, `{\n "artifact_version": ${JSON.stringify(version)},\n${parts.join(",\n")}\n}\n`);
 };
-write(tokensFile, "tokens", tokens);
-write(join(design, "dtf-measurements.json"), "specimens", specimens);
+write(tokensFile, { tokens });
+write(join(design, "dtf-measurements.json"), { icons, specimens });
 console.log(`measured ${Object.keys(specimens).length} looks and ${names.length} tokens`);

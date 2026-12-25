@@ -20,6 +20,6 @@
   }
 
   .segmented__tick {
-    @apply mr-1 size-4 shrink-0;
+    @apply mr-1;
   }
 }

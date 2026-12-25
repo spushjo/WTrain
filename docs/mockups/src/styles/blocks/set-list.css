@@ -12,7 +12,7 @@
   }
 
   .set-list__icon {
-    @apply mr-3 size-6 shrink-0 text-muted;
+    @apply mr-3 text-muted;
   }
 
   .set-list__icon--saved {

@@ -449,6 +449,14 @@ def check_design_map() -> None:
             elif canonical(values[token]) != canonical(expected):
                 fail("design-map", f"{token} ({theme}) is {values[token]}, but {source}{why} is {expected}")
 
+    drawn = set(re.findall(r'<symbol id="icon-([^"]+)"', (ROOT / "docs/mockups/icons.svg").read_text()))
+    for icon in sorted(drawn ^ set(design["icons"])):
+        where = "in icons.svg but not in dtf-map.json" if icon in drawn else "in dtf-map.json but not in icons.svg"
+        fail("design-map", f"icon {icon} is {where}")
+    for icon, entry in design["icons"].items():
+        if bool(entry.get("follows")) == bool(entry.get("derived_from")):
+            fail("design-map", f"icon {icon} must name the DTF icon it follows or the one it is derived from, not both")
+
     lines = strip_fences((SPEC / "05-ux-and-design.md").read_text())
     documented = {row[0].strip("`") for heading, header, rows in tables(lines)
                   if heading == "Components and BEM blocks" and header[0] == "Block" for row in rows}

@@ -4,7 +4,7 @@
   }
 
   .connection-banner__icon {
-    @apply size-6 shrink-0 text-muted;
+    @apply text-muted;
   }
 
   .connection-banner--offline .connection-banner__icon,

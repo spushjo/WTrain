@@ -67,7 +67,7 @@ Round 2 found blocking gaps, now fixed: the outbox's failure rule (ADR-0007 now 
 | R2-19 | F-042 | The eyebrow date. | `Dashboard.as_of` through `formatLongDate` in the profile time zone. |
 | R2-20 | F-042 | A since-list row whose `last_value` is null. | "Last: {date}" with a new key `today.since_last_date`. |
 | R2-21 | F-042 | F-015's Today hero. | F-042 switches it to `Dashboard.next_session` and keeps F-015's "shows Resume" test green. |
-| R2-22 | F-042 | Insight icons. | Inline SVG copied from `docs/mockups/dashboard.html`, `aria-hidden`. |
+| R2-22 | F-042 | Insight icons. | Inline SVG copied from `docs/mockups/dashboard.html`, `aria-hidden`. Replaced by the icon sprite (05, "Icons") when F-057 builds it. |
 
 ### Round 3 (features F-031, F-032, F-041, F-042)
 
@@ -650,3 +650,9 @@ The confirmation sweep found that every fix of the first sweep holds, and six mo
 | I55-3 | F-055, 07, 09 | 07 and 09 build each intermediate schema in the upgrade test only "until v1.0.0" commits a fixture. | The four `from_v<N>_with_an_owner` cases are gone: no owner's database is at schema 1 to 4. `v1.db` (schema 5) guards every later migration. |
 | I55-4 | F-055 | The mutation part of the first criterion has no job to run (IRC-6). | Skipped, as IRC-6 says. The rest of the criterion, `make verify` and the nightly jobs (`vulncheck`, `audit-fe`, `a11y`, `install-test`), ran locally; results in the pull request. |
 | I55-5 | F-055 | `seed` replays history through the services with `time.Now`, so `v1.db`'s `created_at_ms` and `updated_at_ms` and the owner's password hash differ between runs. | Kept: the fixture is made once and never rewritten (`fixture-db` refuses an existing file), and nothing reads those values. |
+
+### Implementation (F-056)
+
+| Item | Feature | Gap | Default to follow |
+| --- | --- | --- | --- |
+| I56-1 | F-031, F-017 | The Log screen can vanish when the connection drops. `LogPage.vue` shows `ErrorState` when any of its four queries `isError`, even with cached data, and a `GET /profile` refetch that fails as the network goes sets that. `log-offline.spec.ts` fails on it now and then (1 of 12 repeats). | Non-blocking for F-056. A `fix/` pull request of its own: show the error only when a query has no data. |

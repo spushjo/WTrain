@@ -8,7 +8,7 @@
   }
 
   .insight-list__icon {
-    @apply size-10 shrink-0 rounded-pill bg-fill p-2.5 text-ink;
+    @apply box-content rounded-pill bg-fill p-2.5 text-ink;
   }
 
   .insight-list__item--pr .insight-list__icon {

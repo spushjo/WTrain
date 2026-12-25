@@ -1,5 +1,19 @@
 {
  "artifact_version": "1798130632-5d3d",
+ "icons": {
+  "achievement": {"ink":[8.3,8.3,91.7,91.7],"stroke":8.5},
+  "arrow_right": {"ink":[12.5,16.7,87.5,83.3],"stroke":8.3},
+  "chart": {"ink":[12.5,16.7,87.5,87.5],"stroke":12.5},
+  "circle_attention": {"ink":[8.3,8.3,91.7,91.7],"stroke":60.4},
+  "circle_tick": {"ink":[8.3,8.3,91.7,91.7],"stroke":60.4},
+  "clock": {"ink":[8.3,8.3,91.7,91.7],"stroke":8.5},
+  "home": {"ink":[12.5,12.5,87.5,87.5],"stroke":8.3},
+  "home_thin": {"ink":[13.1,13.1,86.9,86.9],"stroke":7.1},
+  "minus": {"ink":[16.7,45.8,83.3,54.2],"stroke":8.3},
+  "plus": {"ink":[16.7,16.7,83.3,83.3],"stroke":8.3},
+  "settings": {"ink":[11.5,8.3,88.5,91.7],"stroke":8.5},
+  "tick": {"ink":[12.5,25,87.5,77.1],"stroke":8.2}
+ },
  "specimens": {
   "Button/primary/s": {"base":{"height":28,"padding":"0 10 1 10","gap":"0 0","radius":"14 14 14 14","color":"rgb(255, 255, 255)","background":"rgb(11, 93, 215)","border":"none, none, none, none","shadow":"none","filter":"none","image":"none","backdrop":"none","type":"13/13 500","opacity":"1"},"1280-dark":{"background":"rgb(65, 138, 244)"},"390-dark":{"background":"rgb(65, 138, 244)"}},
   "Button/primary/m": {"base":{"height":34,"padding":"0 14 0 14","gap":"0 0","radius":"17 17 17 17","color":"rgb(255, 255, 255)","background":"rgb(11, 93, 215)","border":"none, none, none, none","shadow":"none","filter":"none","image":"none","backdrop":"none","type":"15/15 500","opacity":"1"},"1280-dark":{"background":"rgb(65, 138, 244)"},"390-dark":{"background":"rgb(65, 138, 244)"}},

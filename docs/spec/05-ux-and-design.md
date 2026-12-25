@@ -395,6 +395,17 @@ Each colour token is defined as a raw variable `--wt-<name>` per theme and expos
 
 Every namespace is reset with `initial` before the tokens are declared, so a utility that is not a token (`bg-red-500`, `shadow-xl`, `font-mono`, `rounded-full`) fails the build with "Cannot apply unknown utility class".
 
+### Icons
+
+Icons work as on dtf.ru. One sprite file, `icons.svg`, holds a `<symbol id="icon-<name>">` per icon, and a page draws one with `<svg class="icon" width="24" height="24" aria-hidden="true"><use href="…/icons.svg#icon-<name>" /></svg>`. No template holds an icon's paths. Charts are not icons and keep their own SVG.
+
+- Drawing: a 24 by 24 grid, a stroke of 2 with round caps and joins, and ink that ends 2 to 4 units from the edge. The tab bar has its own set, `<name>-thin`: a 28 by 28 grid, a stroke of 2, so lighter, and at most 18.6 units of ink. Status icons are filled discs with the sign cut out in `accent-ink`.
+- WTrain draws its own paths. `docs/design/dtf-map.json` ("icons") names the DTF icon each one follows, or, where DTF has no such icon, the one it takes its weight and size from. `fidelity.spec.ts` measures the ink and the stroke of each against that icon.
+- Sizes: 28 in the tab bar, 24 in the side bar, the set list, the stepper and the banner, 20 in insight cards, 16 beside a label in a control.
+- Colour is `currentColor`, taken from the text around the icon. The class a parent puts on an icon may set `color` too.
+- In the app (F-057): `AppIcon` in `shared/ui` with the props `name` (typed by the sprite's names) and `size`. The sprite is a copy of `docs/mockups/icons.svg` in `frontend/src/shared/ui/icon/`, imported with `?no-inline`: Vite would turn so small a file into a `data:` URI, and browsers refuse `<use>` from one. The build gives it a hashed name under `assets/`, so it is cached like every asset, and the service worker precaches it for offline use. Until F-057 the app still has its old paths inside four components.
+- The mockups put the sprite inside each page, because browsers also refuse an external `<use>` over `file://`.
+
 ## Components and BEM blocks
 
 A Vue component holds its own markup, logic and styles (ADR-0020). Its root element's class is its BEM block. Its template uses only that block's classes, elements and modifiers. Its rules live in its own `<style scoped>` block, which begins with `@reference "@/shared/ui/tailwind.css";` and composes token utilities with `@apply`. It uses other blocks only through their components, and places a child component only by putting one of its own element classes, limited to placement, on the child's tag. Modifiers are toggled with object syntax in `:class` (`{ 'button--busy': busy }`), never by concatenating strings, so `check-styles.mjs` can see every class.
@@ -404,6 +415,7 @@ The first table lists the blocks proven in the mockups. The feature that builds 
 | Block | Elements and modifiers | Component | Slice | Feature | Used on |
 | --- | --- | --- | --- | --- | --- |
 | `app-shell` | `__skip`, `__header`, `__header--focused`, `__brand`, `__body`, `__main`, `__main--focused`, `__columns`, `__column--wide`, `__column--narrow` | `AppShell.vue` | `widgets/app-shell` | F-011 | Every signed-in route |
+| `icon` | none; the props `name` and `size` choose the drawing and the size ("Icons") | `AppIcon.vue` | `shared/ui` | F-057 | Every icon |
 | `nav-bar` | `__bar`, `__item`, `__item--active`, `__icon`, `__icon--thin` (the tab bar's own icons), `__label` (for screen readers only under `md`) | `NavBar.vue` | `widgets/app-shell` | F-011 | Tab bar under `md`, side bar from `md` |
 | `page-header` | `__eyebrow`, `__title`, `__meta`, `__actions`, `--compact` | `PageHeader.vue` | `shared/ui` | F-005 | Every screen |
 | `panel` | `__header`, `__title`, `__meta`, `__link`, `__body`, `__footer`, `--hero`, `--flush`, `--joined` (right under the page header), `--aside` (in the right column) | `AppPanel.vue` | `shared/ui` | F-005 | Every grouped section |
@@ -419,7 +431,7 @@ The first table lists the blocks proven in the mockups. The feature that builds 
 | `trend-note` | `__text`, `__meta` | `TrendNote.vue` | `pages/exercise-progress` | F-043 | Exercise progress |
 | `data-table` | `__head`, `__head--numeric`, `__row`, `__row--gap`, `__cell`, `__cell--numeric`, `__cell--date` | `DataTable.vue` | `shared/ui` | F-005 | Sessions, chart table views |
 | `set-list` | `__item`, `__item--current`, `__item--pending`, `__item--upcoming`, `__item--failed` (F-031, status in `negative`), `__row` (a button for a logged set), `__index`, `__value`, `__unit`, `__detail`, `__status`, `__icon`, `__icon--saved`, `__action` (F-031, the Retry `AppButton`) | `SetList.vue` | `pages/log` | F-017 | Log session |
-| `stepper` | `__label`, `__target`, `__control`, `__button`, `__icon`, `__value`, `__unit`, `--compact` | `NumberStepper.vue` | `shared/ui` | F-005 | Log session, workout edit, exercise form |
+| `stepper` | `__label`, `__target`, `__control`, `__button`, `__value`, `__unit`, `--compact` | `NumberStepper.vue` | `shared/ui` | F-005 | Log session, workout edit, exercise form |
 | `segmented` | `__legend`, `__options`, `__option`, `__option--selected`, `__tick` | `SegmentedControl.vue` | `shared/ui` | F-005 | RIR, side, the Log screen's exercise, units, theme, exercise form |
 | `rest-timer` | `__label`, `__time`, `__actions`, `__button`, `--done` | `RestTimer.vue` | `pages/log` | F-018 | Log session |
 | `action-bar` | `__secondary` | `ActionBar.vue` | `shared/ui` | F-005 | Log session |

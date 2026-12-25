@@ -80,7 +80,29 @@
       "reason": "owner decision: focus stays visible"
     }
   ],
+  "icons": {
+    "home": {"follows": "home"},
+    "home-thin": {"follows": "home_thin"},
+    "clock": {"follows": "clock"},
+    "clock-thin": {"derived_from": "home_thin"},
+    "dumbbell": {"derived_from": "chart"},
+    "dumbbell-thin": {"derived_from": "home_thin"},
+    "settings": {"follows": "settings"},
+    "settings-thin": {"derived_from": "home_thin"},
+    "trophy": {"follows": "achievement"},
+    "arrow-right": {"follows": "arrow_right"},
+    "trend-up": {"derived_from": "arrow_right"},
+    "trend-down": {"derived_from": "arrow_right"},
+    "minus": {"follows": "minus"},
+    "plus": {"follows": "plus"},
+    "tick": {"follows": "tick"},
+    "circle-tick": {"follows": "circle_tick"},
+    "circle-attention": {"follows": "circle_attention"},
+    "radio-on": {"derived_from": "Radio/on#control"},
+    "radio-off": {"derived_from": "Radio/off#control"}
+  },
   "blocks": {
+    "icon": {"follows": "Icon: a <use> of one sprite, sized by its width and height"},
     "app-shell": {
       "follows": "Page and Header; --focused is Page with neither navigation nor right column, as 05 requires for Log session, Setup and Login",
       "checks": [
@@ -226,7 +248,7 @@
     },
     "stepper": {
       "derived_from": ["Button minimal xl circle: both buttons", "Island", "D4: the value"],
-      "checks": [{"pages": ["log-session"], "selector": ".stepper__button", "look": "Button/minimal/xl/circle"}, {"pages": ["log-session"], "selector": ".stepper__icon", "look": "Button/minimal/xl/circle#icon"}]
+      "checks": [{"pages": ["log-session"], "selector": ".stepper__button", "look": "Button/minimal/xl/circle"}, {"pages": ["log-session"], "selector": ".stepper__button .icon", "look": "Button/minimal/xl/circle#icon"}]
     },
     "segmented": {
       "derived_from": ["Button minimal xl: the options", "Reactions: the active pill's accent fill and white label", "Menu: the tick of a selected item, so colour is not the only sign"],
