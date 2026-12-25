@@ -22,9 +22,10 @@ useTheme();
 // The first load leaves focus at the top, where "Skip to content" is (05, "Accessibility").
 const stopFollowing = router.afterEach(async (to, from, failure) => {
   if (failure) return;
-  await nextTick();
   // Another path starts at its top; a new query, such as Log's exercise, keeps the place.
+  // Before it renders, because Log then scrolls to the open set.
   if (to.path !== from.path) scrollTo(0, 0);
+  await nextTick();
   const title = main.value?.querySelector("h1");
   if (!title) return;
   const text = title.textContent?.trim() ?? "";
