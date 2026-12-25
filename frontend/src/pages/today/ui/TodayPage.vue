@@ -51,11 +51,8 @@ const loading = computed(
     (!workout.value &&
       (exercises.isPending.value || dashboard.isPending.value)),
 );
-// The panels under the first one need both answers, also beside a workout in progress.
-const waiting = computed(
-  () =>
-    loading.value || exercises.isPending.value || dashboard.isPending.value,
-);
+// The panels under the first one wait for the dashboard, also beside a workout in progress.
+const waiting = computed(() => loading.value || dashboard.isPending.value);
 // A failed refresh keeps what is on screen; only a read that never loaded is an error.
 const failed = computed(
   () =>
