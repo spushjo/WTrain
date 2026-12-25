@@ -4,7 +4,20 @@
   }
 
   .set-list__item {
-    @apply flex h-12 items-center rounded-pill px-2;
+    @apply flex min-h-12 items-center rounded-pill px-2;
+  }
+
+  /* A tap opens a logged set for correction. */
+  .set-list__item--logged {
+    @apply hover:bg-selected active:bg-selected;
+  }
+
+  .set-list__row {
+    @apply flex min-w-0 flex-1 items-center self-stretch rounded-pill border-0 bg-transparent p-0 text-left font-body text-base;
+  }
+
+  .set-list__item--logged .set-list__row {
+    @apply cursor-pointer;
   }
 
   .set-list__item--current {
@@ -12,7 +25,7 @@
   }
 
   .set-list__icon {
-    @apply mr-3 text-muted;
+    @apply mr-3 shrink-0 text-muted;
   }
 
   .set-list__icon--saved {
@@ -24,15 +37,24 @@
   }
 
   .set-list__index {
-    @apply w-16 text-ink;
+    @apply w-16 min-w-12 text-ink;
+  }
+
+  /* A load and a side go below the value when the row is too narrow. */
+  .set-list__result {
+    @apply flex min-w-min flex-1 flex-wrap items-baseline gap-x-3 whitespace-nowrap;
   }
 
   .set-list__value {
-    @apply flex-1 font-medium text-ink tabular-nums;
+    @apply font-medium text-ink tabular-nums;
   }
 
   .set-list__unit {
     @apply ml-1 text-sm font-regular text-muted;
+  }
+
+  .set-list__detail {
+    @apply text-sm text-muted tabular-nums;
   }
 
   .set-list__status {

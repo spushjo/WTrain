@@ -467,27 +467,35 @@ def progress_empty() -> str:
 
 
 def log_session(state: str = "") -> str:
-    """The third of five sets; "offline" has one set waiting, "finish" has them all, the last of them refused by the server."""
-    ns = ANA["next_session"]
+    """The third of five sets; "offline" has one set waiting, "finish" has them all, the last of them refused by the server.
+    "load" is a one-sided exercise with added weight, whose load is a sample."""
+    ns, details = ANA["next_session"], [""] * 9
+    if state == "load":
+        e = EX["pistol-squat"]
+        ns = {"name": e["name"], "last_value": e["last_vs_previous"]["last"], **e["next_target"]}
+        details = [f'<span class="set-list__detail">{t("log.added_load_metric", value="5.0")}</span><span class="set-list__detail">{t(f"log.side_{side}")}</span>'
+                   for side in ("left", "right")] + details
     per_set, name = ns["per_set"], ns["name"]
     current = len(per_set) if state == "finish" else 2
     rows = ""
     for i, reps in enumerate(per_set):
         look, symbol, status, retry = " set-list__item--upcoming", "radio-off", "", ""
+        row = "button" if i < current else "div"
         if i < current:
-            look, symbol, status = "", "circle-tick", f'<span class="visually-hidden">{t("log.status_saved")}</span>'
-            if state and i == current - 1:
-                look, symbol, status = (("", "clock", t("log.status_pending")) if state == "offline" else
-                                        (" set-list__item--failed", "circle-cross", t("log.status_failed")))
+            look, symbol, status = " set-list__item--logged", "circle-tick", f'<span class="visually-hidden">{t("log.status_saved")}</span>'
+            if state in ("offline", "finish") and i == current - 1:
+                look, symbol, status = ((" set-list__item--logged", "clock", t("log.status_pending")) if state == "offline" else
+                                        (" set-list__item--logged set-list__item--failed", "circle-cross", t("log.status_failed")))
                 retry = "" if state == "offline" else button(t("log.retry"), "secondary small", attrs=f'aria-label="{t("log.retry_set", n=i + 1)}"')
         elif i == current:
             look, symbol, status = ' set-list__item--current" aria-current="step', "radio-on", t("log.status_now")
         saved = " set-list__icon--saved" if symbol == "circle-tick" else ""
-        rows += (f'<li class="set-list__item{look}">{icon(symbol, 24, f"set-list__icon{saved}")}<span class="set-list__index">{t("log.set_index", n=i + 1)}</span>'
-                 f'<span class="set-list__value">{reps}<span class="set-list__unit">{t("log.reps_unit")}</span></span>'
-                 f'{f"""<span class="set-list__status">{status}</span>""" if status else ""}{retry}</li>')
+        rows += (f'<li class="set-list__item{look}"><{row} class="set-list__row">{icon(symbol, 24, f"set-list__icon{saved}")}'
+                 f'<span class="set-list__index">{t("log.set_index", n=i + 1)}</span>'
+                 f'<span class="set-list__result"><span class="set-list__value">{reps}<span class="set-list__unit">{t("log.reps_unit")}</span></span>{details[i]}</span>'
+                 f'{f"""<span class="set-list__status">{status}</span>""" if status else ""}</{row}>{retry}</li>')
     alert = icon("circle-attention", 24, "connection-banner__icon")
-    banner = {"": "", "offline": f'<div class="connection-banner connection-banner--offline">{alert}<span>{t("sync.offline", 1)}</span></div>',
+    banner = {"": "", "load": "", "offline": f'<div class="connection-banner connection-banner--offline">{alert}<span>{t("sync.offline", 1)}</span></div>',
               "finish": f'<div class="connection-banner connection-banner--failed">{alert}<span>{t("sync.failed", 1)}</span>'
                         f'<a class="connection-banner__link" href="#">{t("sync.review")}</a></div>'}[state]
     switch = panel("", segmented("exercise-label", t("log.exercise_legend"), [name, EX["plank"]["name"]]), "joined") if state == "finish" else ""
@@ -499,9 +507,15 @@ def log_session(state: str = "") -> str:
                    + f'<div class="action-bar__secondary">{button(t("log.add_set"), "secondary large")}{button(t("log.add_exercise"), "secondary large")}</div>')
     else:
         n, reps = current + 1, per_set[current]
+        sides = [t(f"log.side_{side}") for side in ("each", "left", "right")]
+        load = "5.0" if state == "load" else "0.0"
+        kinds = ((f'<div class="log-page__control">{segmented("side-label", t("log.side_legend"), sides, 1)}</div>' if state == "load" else "")
+                 + '<div class="log-page__control">'
+                 + stepper("load-label", t("log.added_load_label"), load, t("log.unit_metric"), int(float(load)), t("log.load_metric", value=load),
+                           t("log.load_decrement"), t("log.load_increment")) + "</div>")
         work = panel("", stepper("reps-label", t("log.stepper_label", n=n), str(reps), t("log.reps_unit"), reps, t("log.reps_value", reps), t("log.decrement"),
                                  t("log.increment"), target=t("log.stepper_hint", total=ns["last_value"]))
-                     + segmented("rir-label", t("log.rir_legend"), [t("log.rir_skip"), "0", "1", "2", "3", t("log.rir_most")], look=" segmented--tight"))
+                     + kinds + segmented("rir-label", t("log.rir_legend"), [t("log.rir_skip"), "0", "1", "2", "3", t("log.rir_most")], look=" segmented--tight"))
         resting = "1:12"
         actions = button(t("log.log_set", n=n, value=reps), "primary large block")
     timer = f"""<div class="rest-timer" role="timer" aria-live="off">
@@ -560,7 +574,7 @@ def workout(state: str = "") -> str:
     summary = ""
     for e in w["exercises"]:
         shown, unit = (value(e["value"], e["measure"]).split(" ") + [""])[:2]
-        change = T("summary_change", value="", delta=("−" if e["delta"] < 0 else "+") + bare(abs(e["delta"]), e["measure"])).removeprefix(", ")  # F-057 splits this key
+        change = T("summary_change", delta=("−" if e["delta"] < 0 else "+") + bare(abs(e["delta"]), e["measure"]))
         badge = f'<span class="badge badge--pr session-summary__badge">{T("new_best")}</span>' if e["best"] else ""
         summary += f'<li>{stat(e["name"], shown, unit, change).removesuffix("</div>")}{badge}</div></li>'
     body = top + panel(T("summary"), f'<ul class="session-summary">{summary}</ul>', "joined")
@@ -717,6 +731,7 @@ PAGES = {
     "dashboard-error": dashboard_error,
     "dashboard-first-run": first_run,
     "log-session": log_session,
+    "log-session-load": lambda: log_session("load"),
     "log-session-offline": lambda: log_session("offline"),
     "log-session-finish": lambda: log_session("finish"),
     "workout": workout,

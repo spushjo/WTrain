@@ -1376,6 +1376,9 @@
   .link-list__icon {
     color: var(--wt-muted);
   }
+  .log-page__control {
+    margin-bottom: calc(var(--spacing) * 2);
+  }
   .login {
     display: flex;
     flex: 1;
@@ -2071,16 +2074,44 @@
   }
   .set-list__item {
     display: flex;
-    height: calc(var(--spacing) * 12);
+    min-height: calc(var(--spacing) * 12);
     align-items: center;
     border-radius: var(--radius-pill);
     padding-inline: calc(var(--spacing) * 2);
+  }
+  @media (hover: hover) {
+    .set-list__item--logged:hover {
+      background-color: var(--wt-selected);
+    }
+  }
+  .set-list__item--logged:active {
+    background-color: var(--wt-selected);
+  }
+  .set-list__row {
+    display: flex;
+    min-width: 0px;
+    flex: 1;
+    align-items: center;
+    align-self: stretch;
+    border-radius: var(--radius-pill);
+    border-style: var(--tw-border-style);
+    border-width: 0px;
+    background-color: transparent;
+    padding: 0px;
+    text-align: left;
+    font-family: var(--font-body);
+    font-size: var(--text-base);
+    line-height: var(--tw-leading, var(--text-base--line-height));
+  }
+  .set-list__item--logged .set-list__row {
+    cursor: pointer;
   }
   .set-list__item--current {
     background-color: var(--wt-selected);
   }
   .set-list__icon {
     margin-right: calc(var(--spacing) * 3);
+    flex-shrink: 0;
     color: var(--wt-muted);
   }
   .set-list__icon--saved {
@@ -2091,10 +2122,19 @@
   }
   .set-list__index {
     width: calc(var(--spacing) * 16);
+    min-width: calc(var(--spacing) * 12);
     color: var(--wt-ink);
   }
-  .set-list__value {
+  .set-list__result {
+    display: flex;
+    min-width: min-content;
     flex: 1;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: calc(var(--spacing) * 3);
+    white-space: nowrap;
+  }
+  .set-list__value {
     --tw-font-weight: var(--font-weight-medium);
     font-weight: var(--font-weight-medium);
     color: var(--wt-ink);
@@ -2108,6 +2148,13 @@
     --tw-font-weight: var(--font-weight-regular);
     font-weight: var(--font-weight-regular);
     color: var(--wt-muted);
+  }
+  .set-list__detail {
+    font-size: var(--text-sm);
+    line-height: var(--tw-leading, var(--text-sm--line-height));
+    color: var(--wt-muted);
+    --tw-numeric-spacing: tabular-nums;
+    font-variant-numeric: var(--tw-ordinal, ) var(--tw-slashed-zero, ) var(--tw-numeric-figure, ) var(--tw-numeric-spacing, ) var(--tw-numeric-fraction, );
   }
   .set-list__status {
     margin-inline: calc(var(--spacing) * 2);

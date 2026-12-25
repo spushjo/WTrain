@@ -180,7 +180,7 @@ First run. When `first_run.has_workouts` is false the hero and the analytics pan
 
 ### Log session
 
-Mockups: `log-session.html`, `log-session-offline.html` and `log-session-finish.html` (after the last planned set). This is the focused layout: one 640 px column without navigation. Under `md` the primary action sticks to the bottom of the viewport (`action-bar`); from `md` it sits in the flow. On phones the page header is the tinted bar itself and stays at the top, so the exercise and "Finish" are always in reach.
+Mockups: `log-session.html`, `log-session-load.html` (one side at a time, with added weight), `log-session-offline.html` and `log-session-finish.html` (after the last planned set). This is the focused layout: one 640 px column without navigation. Under `md` the primary action sticks to the bottom of the viewport (`action-bar`); from `md` it sits in the flow. On phones the page header is the tinted bar itself and stays at the top, so the exercise and "Finish" are always in reach.
 
 The page header has the eyebrow "Workout · target {total} reps", the exercise name as title and a small "Finish" button. When the workout has more than one exercise, a `segmented` "Exercise" row under the header lists them in position order and switches between them; the latest added is selected, and the choice is the query string's `exercise` (the workout exercise's id), so a reload keeps it. Switching shows that exercise's logged sets and continues at its next set; a correction left open stays behind (F-020, I20-2).
 
@@ -227,7 +227,7 @@ Plural forms ("1 set", "{n} sets") use vue-i18n pluralization in every key that 
 
 ### Workout
 
-Mockups: `workout.html`, `workout-edit.html`, `workout-delete.html`. Shows one workout: the date and time in the workout's own time zone (with the zone name when it differs from the profile's), each exercise with its sets, the notes and the bodyweight. After finishing, it opens with the summary panel on top: for each exercise "{value} reps, {delta} vs last time" and a "New best" badge when `is_pr` (`WorkoutSummaryReport`). A first session reads "{value} reps" with a neutral "First session" badge instead. A timed exercise reads its value and change as `m:ss` ("2:40, +0:10 vs last time"), a fall takes a true minus, and an exercise without a value is left out. The panel shows on every visit to the screen, not only after Finish, has its own loading and error states so the sets show whatever the summary does, and is left out when no exercise has a value (I45-1, I45-3). "Edit" switches the sets to steppers and exposes notes, bodyweight and the start time (the time zone of a workout is fixed when it is created); "Delete workout" asks for confirmation in a dialog ("Delete this workout? Its sets are deleted too. This can't be undone.").
+Mockups: `workout.html`, `workout-edit.html`, `workout-delete.html`. Shows one workout: the date and time in the workout's own time zone (with the zone name when it differs from the profile's), each exercise with its sets, the notes and the bodyweight. After finishing, it opens with the summary panel on top: for each exercise its value ("40 reps"), "{delta} vs last time" and a "New best" badge when `is_pr` (`WorkoutSummaryReport`). A first session reads "{value} reps" with a neutral "First session" badge instead. A timed exercise reads its value and change as `m:ss` ("2:40", "+0:10 vs last time"), a fall takes a true minus, and an exercise without a value is left out. The panel shows on every visit to the screen, not only after Finish, has its own loading and error states so the sets show whatever the summary does, and is left out when no exercise has a value (I45-1, I45-3). "Edit" switches the sets to steppers and exposes notes, bodyweight and the start time (the time zone of a workout is fixed when it is created); "Delete workout" asks for confirmation in a dialog ("Delete this workout? Its sets are deleted too. This can't be undone.").
 
 The summary panel shows each exercise as a `stat`: its name, the value, the change under it and the badge. Sets are read on the tiles of `target-sets`, one per set.
 
@@ -236,13 +236,13 @@ Layout, top to bottom: the page header (eyebrow "Workout", the long date as titl
 | Element | Copy | Key |
 | --- | --- | --- |
 | Eyebrow, meta with the zone | Workout · {time} · {zone} | `workout.eyebrow`, `workout.time_in_zone` |
-| Sets (accessible name), row | {name} sets · Set {n} · 0 reps, 1 rep, {n} reps | `workout.sets`, `workout.set_index`, `workout.reps` |
+| Sets (accessible name), Edit's row and its spoken value | {name} sets · Set {n} · 0 reps, 1 rep, {n} reps | `workout.sets`, `workout.set_index`, `workout.reps` |
 | Details panel | Notes and bodyweight · Notes · No notes · Bodyweight · Not recorded · {value} kg · {value} lb | `workout.details`, `workout.notes`, `workout.no_notes`, `workout.bodyweight`, `workout.no_bodyweight`, `workout.mass_metric`, `workout.mass_imperial` |
 | Edit | Edit · Save · Cancel · Start time · Bodyweight (kg) · Bodyweight (lb) | `workout.edit`, `workout.save`, `workout.cancel`, `workout.start_time`, `workout.bodyweight_metric`, `workout.bodyweight_imperial` |
 | Edit steppers | {name} set {n} reps · reps · One rep fewer · One rep more · Add set | `workout.stepper_label`, `workout.reps_unit`, `workout.decrement`, `workout.increment`, `workout.add_set` |
 | Edit steppers, timed (F-027) | {name} set {n} time · Five seconds less · Five seconds more | `workout.stepper_label_time`, `workout.decrement_time`, `workout.increment_time` |
 | Delete | Delete workout · Delete this workout? Its sets are deleted too. This can't be undone. | `workout.delete`, `workout.delete_confirm` |
-| Summary (F-045) | Compared with last time · {value}, {delta} vs last time · New best · First session | `workout.summary`, `workout.summary_change`, `workout.new_best`, `workout.first_session` |
+| Summary (F-045) | Compared with last time · {delta} vs last time · New best · First session | `workout.summary`, `workout.summary_change`, `workout.new_best`, `workout.first_session` |
 
 ### History
 
@@ -469,14 +469,14 @@ The table lists every block; each is on at least one mockup. A component's style
 | `badge` | muted; `--pr` in ink | `AppBadge.vue` | `shared/ui` | F-005 | "next", "New best", trend reliability |
 | `stat` | `__label`, `__value`, `__unit`, `__delta`, `--hero`, `--aside` (smaller text in the right column) | `StatValue.vue` | `shared/ui` | F-005 | Hero target, exercise stats |
 | `stat-grid` | none | `StatGrid.vue` | `shared/ui` | F-005 | Exercise progress header |
-| `target-sets` | `__set`, `__index`, `__reps` | `TargetSets.vue` | `entities/analytics` | F-042 | Hero, Next time |
+| `target-sets` | `__set`, `__index`, `__reps` | `TargetSets.vue` | `entities/analytics` | F-042 | Hero, Next time, the sets of a workout |
 | `since-list` | `__item`, `__name`, `__last`, `__days`, `__days-unit` | `SinceList.vue` | `pages/today` | F-042 | Today |
 | `insight-list` | `__item`, `__item--pr`, `__item--trend-down`, `__icon`, `__text`, `__headline` (the card's link), `__detail` | `InsightList.vue` | `entities/analytics` | F-042 | Today, Breaks |
 | `chart` | `__readout`, `__date`, `__value`, `__plot`, `__grid`, `__tick`, `__label`, `__drawing`, `__svg`, `__fade`, `__fade--end`, `__line`, `__line--dashed`, `__best`, `__cursor`, `__dot`, `--tall`, `--active` | `LineChart.vue` | `shared/ui` | F-057 | Today, Exercise progress |
 | `chart-legend` | `__key`, `__best`, `__break` | `ProgressChart.vue`, with the note on sessions left out | `pages/exercise-progress` | F-057 | Exercise progress |
 | `trend-note` | `__text`, `__meta` | `TrendNote.vue` | `pages/exercise-progress` | F-043 | Exercise progress |
 | `data-table` | `__head`, `__head--numeric`, `__row`, `__row--gap`, `__cell`, `__cell--numeric`, `__cell--date` | `DataTable.vue` | `shared/ui` | F-005 | Sessions |
-| `set-list` | `__item`, `__item--current`, `__item--upcoming`, `__item--failed` (F-031, its icon in `negative`), `__row` (a button for a logged set), `__index`, `__value`, `__unit`, `__detail`, `__status`, `__icon`, `__icon--saved`, `__action` (F-031, the Retry `AppButton`) | `SetList.vue` | `pages/log` | F-017 | Log session |
+| `set-list` | `__item`, `__item--current`, `__item--upcoming`, `__item--failed` (F-031, its icon in `negative`), `__item--logged` (takes the fill under the pointer), `__row` (a button for a logged set), `__index`, `__result` (the value, load and side, which wrap in a narrow row), `__value`, `__unit`, `__detail`, `__status`, `__icon`, `__icon--saved`; a small Retry `AppButton` follows a refused set (F-031) | `SetList.vue` | `pages/log` | F-017 | Log session |
 | `stepper` | `__label`, `__target`, `__control`, `__button`, `__value`, `__unit`, `--compact` (one row; the visible label is short, "Set 1", and the accessible name full) | `NumberStepper.vue` | `shared/ui` | F-005 | Log session, workout edit, exercise form |
 | `segmented` | `__legend`, `__options`, `__option`, `__option--selected`, `__label`, `__tick`, `--tight` (RIR: six options on one row of a phone, from 360 px) | `SegmentedControl.vue` | `shared/ui` | F-005 | RIR, side, the Log screen's exercise, units, theme, exercise form |
 | `rest-timer` | `__label`, `__time`, `__actions`, `__button` | `RestTimer.vue` | `pages/log` | F-018 | Log session |
@@ -550,7 +550,7 @@ Manual release checks, recorded in the release PR: VoiceOver on iOS Safari logs 
 | Pages | Screen |
 | --- | --- |
 | `dashboard`, `-active`, `-first-run`, `-picker`, `-loading`, `-error` | Today and its states; `-picker` has the exercise picker open |
-| `log-session`, `-offline`, `-finish` | Log session: set 3 of 5, the same without a connection, and after the last set |
+| `log-session`, `-load`, `-offline`, `-finish` | Log session: set 3 of 5, a one-sided exercise with added weight, set 3 without a connection, and after the last set |
 | `workout`, `workout-edit`, `workout-delete` | Workout: reading, Edit, and the open dialog |
 | `history`, `history-empty` | History |
 | `exercises`, `exercise-form`, `exercise-progress`, `exercise-progress-empty` | Exercises, a new exercise, Pull-up's progress, and an exercise without sessions |

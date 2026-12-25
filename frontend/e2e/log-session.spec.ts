@@ -163,11 +163,11 @@ test("logs the suggested session and sees the summary", async ({
     page.getByRole("list", { name: "Pull-up sets" }).getByRole("listitem"),
     "the Workout screen opens with the sets just logged",
   ).toHaveText([
-    new RegExp(`^Set 1\\s*${first! + 2} reps$`),
-    new RegExp(`^Set 2\\s*${second! - 2} reps$`),
+    new RegExp(`^Set 1\\s*${first! + 2}$`),
+    new RegExp(`^Set 2\\s*${second! - 2}$`),
     ...nextSession.per_set
       .slice(2)
-      .map((n, i) => new RegExp(`^Set ${i + 3}\\s*${n} reps$`)),
+      .map((n, i) => new RegExp(`^Set ${i + 3}\\s*${n}$`)),
   ]);
   expect(patches, "Finish sends one PATCH").toHaveLength(1);
   expect(Object.keys(patches[0]!.postDataJSON())).toEqual(["ended_at"]);
@@ -176,7 +176,7 @@ test("logs the suggested session and sees the summary", async ({
   await expect(
     summary.getByRole("listitem"),
     "the summary: 40 reps after 39, and 40 beats the best",
-  ).toHaveText([/^Pull-up\s*40 reps, \+1 vs last time\s*New best$/]);
+  ).toHaveText([/^Pull-up\s*40\s*reps\s*\+1 vs last time\s*New best$/]);
   await checkA11y(page);
 });
 
@@ -294,9 +294,9 @@ test.describe("several exercises", () => {
         .getByRole("listitem"),
     ).toHaveText([
       new RegExp(
-        `^Pull-up\\s*${nextSession.total} reps, \\+1 vs last time\\s*New best$`,
+        `^Pull-up\\s*${nextSession.total}\\s*reps\\s*\\+1 vs last time\\s*New best$`,
       ),
-      new RegExp(`^Bar dip\\s*${dip.total} reps, \\+1 vs last time$`),
+      new RegExp(`^Bar dip\\s*${dip.total}\\s*reps\\s*\\+1 vs last time$`),
     ]);
     await checkA11y(page);
 

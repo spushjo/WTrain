@@ -32,7 +32,7 @@ export const View: Story = {
       name: "Pull-up sets",
     });
     await expect(within(list).getAllByRole("listitem")[0]).toHaveTextContent(
-      "Set 18 reps",
+      "Set 18",
     );
   },
 };

@@ -30,7 +30,7 @@ test("view a workout in its own zone, edit it, add a set and delete it", async (
   await expect(page.getByText("10:30 PM · Europe/Lisbon")).toBeVisible();
   const sets = page.getByRole("list", { name: "Pull-up sets" });
   await expect(sets.getByRole("listitem")).toHaveText(
-    pullUp.sets.map((s, i) => new RegExp(`^Set ${i + 1}\\s*${s.reps} reps$`)),
+    pullUp.sets.map((s, i) => new RegExp(`^Set ${i + 1}\\s*${s.reps}$`)),
   );
   await checkA11y(page);
 
