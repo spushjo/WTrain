@@ -23,7 +23,7 @@ import {
 } from "@/shared/ui";
 import { sessionsQuery, useLogout, useRevokeSession } from "../api/sessions";
 import { tokensQuery, useCreateToken, useRevokeToken } from "../api/tokens";
-import { browserOf } from "../model/browserName";
+import { clientOf } from "../model/browserName";
 
 interface Row extends RowListItem {
   // Absent when a token can no longer be revoked.
@@ -48,10 +48,12 @@ function when(at: string) {
 
 // An unknown client keeps its own words, which name it better than nothing.
 function browserName(userAgent: string): string {
-  const known = browserOf(userAgent);
-  return known
-    ? t("security.browser", known)
-    : userAgent || t("security.unknown_browser");
+  const known = clientOf(userAgent);
+  if (!known) return userAgent || t("security.unknown_browser");
+  const { browser, system } = known;
+  return browser
+    ? t("security.browser", { browser, system })
+    : t("security.app", { system });
 }
 
 // This device first (05, "Settings, Security, Data"); the rest as the server orders them.

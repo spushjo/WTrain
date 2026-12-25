@@ -119,6 +119,9 @@ const browsers = {
   "Chrome on Android": `${android} ${webkit} Chrome/143.0.0.0 Mobile Safari/537.36`,
   "Samsung Internet on Android": `${android} ${webkit} SamsungBrowser/29.0 Chrome/136.0.0.0 Mobile Safari/537.36`,
   "Chrome on iPhone": `${iPhone} CriOS/143.0.7499.92 Mobile/15E148 Safari/604.1`,
+  "Opera on iPhone": `${iPhone} Version/18.7 Mobile/15E148 Safari/604.1 OPT/6.0.0`,
+  // WTrain opened from the home screen.
+  "App on iPhone": `${iPhone} Mobile/15E148`,
   "Safari on macOS":
     "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.1 Safari/605.1.15",
   "Firefox on Linux":
