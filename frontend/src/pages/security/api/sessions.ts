@@ -1,6 +1,11 @@
 import { useMutation, useQueryClient } from "@tanstack/vue-query";
 import { forgetMe } from "@/entities/owner";
-import { apiRequest, AuthSessionListSchema, queryKeys } from "@/shared/api";
+import {
+  apiRequest,
+  type AuthSessionList,
+  AuthSessionListSchema,
+  queryKeys,
+} from "@/shared/api";
 
 export const sessionsQuery = {
   queryKey: queryKeys.sessions,
@@ -13,6 +18,12 @@ export function useRevokeSession() {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: (id: string) => apiRequest("DELETE", `auth/sessions/${id}`),
+    // Shown even if the refetch gets no answer.
+    onSuccess: (_, id) =>
+      queryClient.setQueryData<AuthSessionList>(
+        queryKeys.sessions,
+        (list) => list && { items: list.items.filter((s) => s.id !== id) },
+      ),
     onSettled: () =>
       queryClient.invalidateQueries({ queryKey: queryKeys.sessions }),
   });
