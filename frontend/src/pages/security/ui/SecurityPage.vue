@@ -242,7 +242,7 @@ async function copy() {
 }
 
 .security-page__created {
-  @apply flex flex-col gap-2 rounded-md border border-caution p-4;
+  @apply flex flex-col gap-2 rounded-field border border-line p-4;
 }
 
 .security-page__plaintext {
@@ -250,6 +250,6 @@ async function copy() {
 }
 
 .security-page__warning {
-  @apply text-sm font-bold text-caution;
+  @apply text-sm font-bold text-ink;
 }
 </style>

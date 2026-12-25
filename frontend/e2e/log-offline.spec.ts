@@ -206,10 +206,22 @@ test.describe("after a reload", () => {
       }),
       "the fonts come from the precache",
     ).toEqual([
-      "Atkinson Hyperlegible Next 400",
-      "Atkinson Hyperlegible Next 700",
-      "Barlow Condensed 600",
+      "Roboto 400",
+      "Roboto 500",
+      "Roboto 700",
     ]);
+    expect(
+      await page
+        .locator("svg use")
+        .first()
+        .evaluate(async (use: SVGUseElement) =>
+          fetch(use.href.baseVal).then(
+            ({ ok }) => ok,
+            () => false,
+          ),
+        ),
+      "the icon sprite comes from the precache",
+    ).toBe(true);
     await checkA11y(page);
 
     await page.goto("./");

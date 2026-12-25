@@ -17,7 +17,7 @@ const describedBy = computed(
 </script>
 
 <template>
-  <div class="form-field" :class="{ 'form-field--invalid': !!error }">
+  <div class="form-field">
     <label class="form-field__label" :for="id">{{ label }}</label>
     <slot :id="id" :described-by="describedBy" :invalid="!!error" />
     <p v-if="hint" :id="hintId" class="form-field__hint">{{ hint }}</p>
@@ -41,10 +41,6 @@ const describedBy = computed(
 }
 
 .form-field__error {
-  @apply text-sm font-bold text-negative;
-}
-
-.form-field--invalid .form-field__label {
-  @apply text-negative;
+  @apply text-sm font-bold text-ink;
 }
 </style>

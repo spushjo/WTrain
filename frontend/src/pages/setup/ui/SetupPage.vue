@@ -84,7 +84,9 @@ async function finish() {
 @reference "@/shared/ui/tailwind.css";
 
 .setup {
-  @apply flex flex-col gap-6;
+  @apply flex flex-col gap-6 rounded-panel bg-surface p-5;
+
+  corner-shape: superellipse(1.3);
 }
 
 .setup__form {

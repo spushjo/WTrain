@@ -19,7 +19,6 @@ const errorId = useId();
 <template>
   <fieldset
     class="checkbox-group"
-    :class="{ 'checkbox-group--invalid': !!error }"
     :aria-describedby="error ? errorId : undefined"
     :disabled="disabled"
   >
@@ -61,7 +60,7 @@ const errorId = useId();
 }
 
 .checkbox-group__option {
-  @apply flex min-h-12 cursor-pointer items-center gap-3 rounded-md px-2 text-base text-ink hover:bg-sunken;
+  @apply flex min-h-12 cursor-pointer items-center gap-3 rounded-item px-2 text-base text-ink hover:bg-sunken;
 }
 
 .checkbox-group__input {
@@ -69,11 +68,7 @@ const errorId = useId();
 }
 
 .checkbox-group__error {
-  @apply text-sm font-bold text-negative;
-}
-
-.checkbox-group--invalid .checkbox-group__legend {
-  @apply text-negative;
+  @apply text-sm font-bold text-ink;
 }
 
 .checkbox-group:disabled .checkbox-group__option {

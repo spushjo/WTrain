@@ -39,11 +39,13 @@ const open = defineModel<boolean>("open", { required: true });
 }
 
 .dialog__content {
-  @apply relative flex w-full max-w-md flex-col gap-4 rounded-lg border border-line bg-surface p-5 text-ink shadow-overlay;
+  @apply relative flex w-full max-w-md flex-col gap-4 rounded-panel bg-surface p-5 text-ink;
+
+  corner-shape: superellipse(1.3);
 }
 
 .dialog__title {
-  @apply font-display text-2xl font-semibold;
+  @apply text-lg font-medium;
 }
 
 .dialog__body {

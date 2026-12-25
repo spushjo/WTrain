@@ -239,11 +239,13 @@ async function setArchived(archived: boolean) {
 }
 
 .exercise-form-page__form {
-  @apply flex max-w-xl flex-col gap-5;
+  @apply flex max-w-xl flex-col gap-5 rounded-panel bg-surface px-4 py-5;
+
+  corner-shape: superellipse(1.3);
 }
 
 .exercise-form-page__steppers {
-  @apply grid gap-4 md:grid-cols-2;
+  @apply grid gap-4 sm:grid-cols-2;
 }
 
 .exercise-form-page__actions {

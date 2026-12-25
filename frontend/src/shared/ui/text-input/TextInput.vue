@@ -36,7 +36,7 @@ const model = defineModel<string>({ required: true });
 @reference "@/shared/ui/tailwind.css";
 
 .text-input {
-  @apply min-h-12 w-full min-w-0 rounded-md border border-control bg-surface px-4 font-body text-base text-ink;
+  @apply min-h-12 w-full min-w-0 rounded-field border border-field-line bg-field pr-2.75 pl-4.25 font-body text-base text-ink;
 }
 
 .text-input:disabled {

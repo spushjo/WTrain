@@ -119,11 +119,11 @@ function onKey(event: KeyboardEvent): void {
 }
 
 .stepper__control {
-  @apply grid grid-cols-3 items-stretch overflow-hidden rounded-lg border border-control bg-surface;
+  @apply grid grid-cols-3 items-stretch overflow-hidden rounded-field border border-line bg-surface;
 }
 
 .stepper__button {
-  @apply flex min-h-20 cursor-pointer items-center justify-center border-0 bg-sunken font-body text-3xl font-bold text-ink hover:bg-line active:bg-line;
+  @apply flex min-h-20 cursor-pointer items-center justify-center border-0 bg-fill font-body text-2xl font-bold text-ink hover:bg-fill-hover active:bg-fill-pressed;
 }
 
 .stepper__value {

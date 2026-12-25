@@ -32,6 +32,6 @@ const message = computed(() =>
 }
 
 .error-state__message {
-  @apply font-bold text-negative;
+  @apply font-bold text-ink;
 }
 </style>

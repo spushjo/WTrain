@@ -28,7 +28,7 @@ const value = (n: number, measure: string) =>
 }
 
 .target-sets__set {
-  @apply flex min-w-12 flex-col items-center rounded-md border border-line bg-bg px-3 py-1.5;
+  @apply flex min-w-12 flex-col items-center rounded-field border border-field-line bg-field px-3 py-1.5;
 }
 
 .target-sets__index {

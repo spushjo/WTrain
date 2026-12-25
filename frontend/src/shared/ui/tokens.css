@@ -1,127 +1,261 @@
 /*
  * WTrain design tokens. The only file in the project allowed to contain raw colors (ADR-0020).
- * Copied verbatim to frontend/src/shared/ui/tokens.css (a test keeps them identical); the table in 05-ux-and-design.md mirrors it.
+ * Every --wt-* value is a DTF value: docs/design/dtf-map.json names its source, and spec-check compares them.
  */
 
 /* Raw theme values. Light is the default; [data-theme="dark"] is set on <html> by the theme composable. */
 :root,
 [data-theme="light"] {
-  --wt-bg: #f2f3f5;
+  --wt-header: #d9f0ff;
+  --wt-bg: #f2f2f2;
   --wt-surface: #fff;
-  --wt-sunken: #e8eaed;
-  --wt-ink: #14171a;
-  --wt-muted: #555d66;
-  --wt-line: #d5d9de;
-  --wt-control: #7b848d;
-  --wt-accent: #c2410c;
-  --wt-accent-strong: #9a3412;
+  --wt-sunken: #f5f5f5;
+  --wt-selected: #f2f2f2;
+  --wt-popover: #fff;
+  --wt-ink: #000;
+  --wt-muted: #595959;
+  --wt-line: #e5e5e5;
+  --wt-fill: #f2f2f2;
+  --wt-fill-hover: #e5e5e5;
+  --wt-fill-pressed: #dbdbdb;
+  --wt-round: rgb(116 116 128 / 8%);
+  --wt-round-ink: #000;
+  --wt-raised: #fff;
+  --wt-accent: #0b5dd7;
+  --wt-accent-strong: #2664bf;
+  --wt-accent-fill: #0b5dd7;
+  --wt-accent-fill-hover: #2664bf;
+  --wt-accent-fill-pressed: #2a6dd1;
   --wt-accent-ink: #fff;
-  --wt-accent-wash: #fbe9e1;
-  --wt-positive: #16794a;
-  --wt-caution: #94580a;
-  --wt-negative: #b42318;
-  --wt-focus: #1f5fbf;
-  --wt-overlay: rgb(20 23 26 / 48%);
-  --wt-shadow-color: rgb(20 23 26 / 16%);
+  --wt-accent-wash: rgb(11 93 215 / 10%);
+  --wt-accent-subtle: #b3d1ff;
+  --wt-check: #f2f2f2;
+  --wt-field: #f5f5f5;
+  --wt-field-hover: #fff;
+  --wt-field-disabled: #f5f5f5;
+  --wt-field-line: rgb(0 0 0 / 3%);
+  --wt-positive: #30b03d;
+  --wt-negative: #f0303d;
+  --wt-glass: rgb(255 255 255 / 50%);
+  --wt-glass-ink: #000;
+  --wt-glass-line: rgb(218 218 218 / 31%);
+  --wt-tab-active: #19a3ff;
+  --wt-focus: #0b5dd7;
+  --wt-overlay: rgb(0 0 0 / 50%);
+  --wt-shadow-floating: 0 4px 20px rgb(0 0 0 / 8%), 0 0 1px rgb(0 0 0 / 16%);
+  --wt-shadow-field: 0 0 0 3px #e6effd;
+  --wt-shadow-raised: 0 0 2px rgb(0 0 0 / 4%), 0 1px 2px rgb(0 0 0 / 10%), inset 0 -1px 0 rgb(0 0 0 / 6%);
 
   color-scheme: light;
 }
 
 [data-theme="dark"] {
-  --wt-bg: #0d0f11;
-  --wt-surface: #16191c;
-  --wt-sunken: #1e2226;
-  --wt-ink: #eceef0;
-  --wt-muted: #a1a9b2;
-  --wt-line: #2e343a;
-  --wt-control: #6b747d;
-  --wt-accent: #f06a2e;
-  --wt-accent-strong: #ff9a68;
-  --wt-accent-ink: #1a0b03;
-  --wt-accent-wash: #3a1d10;
-  --wt-positive: #3db27b;
-  --wt-caution: #e5a93d;
-  --wt-negative: #ff6b61;
-  --wt-focus: #7fb2ff;
-  --wt-overlay: rgb(0 0 0 / 64%);
-  --wt-shadow-color: rgb(0 0 0 / 50%);
+  --wt-header: #26282b;
+  --wt-bg: #161617;
+  --wt-surface: #232324;
+  --wt-sunken: #2c2c2d;
+  --wt-selected: #313131;
+  --wt-popover: #1f1f1f;
+  --wt-ink: #c9cccf;
+  --wt-muted: #969c9d;
+  --wt-line: #353436;
+  --wt-fill: #333;
+  --wt-fill-hover: #2c2c2d;
+  --wt-fill-pressed: #2c2c2d;
+  --wt-round: rgb(255 255 255 / 15%);
+  --wt-round-ink: #a6a6a6;
+  --wt-raised: #2c2c2d;
+  --wt-accent: #418af4;
+  --wt-accent-strong: #598fde;
+  --wt-accent-fill: #3367b5;
+  --wt-accent-fill-hover: #3367b5;
+  --wt-accent-fill-pressed: #3367b5;
+  --wt-accent-ink: #fff;
+  --wt-accent-wash: rgb(65 138 244 / 10%);
+  --wt-accent-subtle: #334e64;
+  --wt-check: #1c1c1c;
+  --wt-field: #2c2c2d;
+  --wt-field-hover: #1c1c1c;
+  --wt-field-disabled: #333;
+  --wt-field-line: rgb(0 0 0 / 3%);
+  --wt-positive: #33a03e;
+  --wt-negative: #d6333e;
+  --wt-glass: rgb(59 59 59 / 26%);
+  --wt-glass-ink: #fff;
+  --wt-glass-line: rgb(255 255 255 / 1%);
+  --wt-tab-active: #19a3ff;
+  --wt-focus: #418af4;
+  --wt-overlay: rgb(0 0 0 / 50%);
+  --wt-shadow-floating: 0 4px 20px rgb(103 103 103 / 32%), 0 0 0 1px #363636;
+  --wt-shadow-field: 0 0 0 3px rgb(255 255 255 / 6%);
+  --wt-shadow-raised: inset 0 0 0 1px rgb(255 255 255 / 2%), 0 1px 3px rgb(0 0 0 / 14%);
 
   color-scheme: dark;
 }
 
 /*
  * Tailwind theme. Every namespace is reset first, so a utility that is not a token
- * (bg-red-500, rounded-full, shadow-xl, font-mono) does not exist and @apply fails the build.
+ * (bg-red-500, shadow-xl, font-mono) does not exist and @apply fails the build.
  */
 @theme inline {
   --color-*: initial;
+  --color-header: var(--wt-header);
   --color-bg: var(--wt-bg);
   --color-surface: var(--wt-surface);
   --color-sunken: var(--wt-sunken);
+  --color-selected: var(--wt-selected);
+  --color-popover: var(--wt-popover);
   --color-ink: var(--wt-ink);
   --color-muted: var(--wt-muted);
   --color-line: var(--wt-line);
-  --color-control: var(--wt-control);
+  --color-fill: var(--wt-fill);
+  --color-fill-hover: var(--wt-fill-hover);
+  --color-fill-pressed: var(--wt-fill-pressed);
+  --color-round: var(--wt-round);
+  --color-round-ink: var(--wt-round-ink);
+  --color-raised: var(--wt-raised);
   --color-accent: var(--wt-accent);
   --color-accent-strong: var(--wt-accent-strong);
+  --color-accent-fill: var(--wt-accent-fill);
+  --color-accent-fill-hover: var(--wt-accent-fill-hover);
+  --color-accent-fill-pressed: var(--wt-accent-fill-pressed);
   --color-accent-ink: var(--wt-accent-ink);
   --color-accent-wash: var(--wt-accent-wash);
+  --color-accent-subtle: var(--wt-accent-subtle);
+  --color-check: var(--wt-check);
+  --color-field: var(--wt-field);
+  --color-field-hover: var(--wt-field-hover);
+  --color-field-disabled: var(--wt-field-disabled);
+  --color-field-line: var(--wt-field-line);
   --color-positive: var(--wt-positive);
-  --color-caution: var(--wt-caution);
   --color-negative: var(--wt-negative);
+  --color-glass: var(--wt-glass);
+  --color-glass-ink: var(--wt-glass-ink);
+  --color-tab-active: var(--wt-tab-active);
   --color-focus: var(--wt-focus);
   --color-overlay: var(--wt-overlay);
   --color-transparent: transparent;
 
   --shadow-*: initial;
-  --shadow-overlay: 0 12px 32px -8px var(--wt-shadow-color);
-  --shadow-raised: 0 2px 6px -2px var(--wt-shadow-color);
+  --shadow-floating: var(--wt-shadow-floating);
+  --shadow-field: var(--wt-shadow-field);
+  --shadow-raised: var(--wt-shadow-raised);
+  --shadow-header: 0 -1px var(--wt-header);
+  --shadow-field-line: inset 0 0 0 1px var(--wt-field-line);
+  --shadow-line: inset 0 -1px var(--wt-line);
+  --shadow-line-top: inset 0 1px var(--wt-line);
+  --shadow-glass:
+    inset 0 0 0 1px var(--wt-glass-line), inset 1px 1px rgb(255 255 255 / 10%),
+    inset -1px -1px rgb(255 255 255 / 10%);
 }
 
 @theme {
   --font-*: initial;
-  --font-display: "Barlow Condensed", "Arial Narrow", sans-serif;
-  --font-body: "Atkinson Hyperlegible Next", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Roboto", system-ui, sans-serif;
 
   --text-*: initial;
   --text-xs: 0.8125rem;
-  --text-xs--line-height: 1.25rem;
-  --text-sm: 0.875rem;
-  --text-sm--line-height: 1.25rem;
-  --text-base: 1rem;
-  --text-base--line-height: 1.5rem;
+  --text-xs--line-height: 1.125rem;
+  --text-sm: 0.9375rem;
+  --text-sm--line-height: 1.375rem;
+  --text-md: 1rem;
+  --text-md--line-height: 1.5rem;
+  --text-base: 1.0625rem;
+  --text-base--line-height: 1.625rem;
   --text-lg: 1.125rem;
-  --text-lg--line-height: 1.625rem;
-  --text-xl: 1.375rem;
-  --text-xl--line-height: 1.75rem;
+  --text-lg--line-height: 1.5rem;
+  --text-xl: 1.25rem;
+  --text-xl--line-height: 1.625rem;
   --text-2xl: 1.75rem;
-  --text-2xl--line-height: 2rem;
-  --text-3xl: 2.5rem;
-  --text-3xl--line-height: 2.75rem;
-  --text-hero: 3.5rem;
-  --text-hero--line-height: 3.75rem;
+  --text-2xl--line-height: 2.5rem;
+  --text-hero: 3rem;
+  --text-hero--line-height: 3.25rem;
 
   --font-weight-*: initial;
   --font-weight-regular: 400;
-  --font-weight-semibold: 600;
+  --font-weight-medium: 500;
   --font-weight-bold: 700;
 
   --tracking-*: initial;
-  --tracking-label: 0.02em;
 
   --radius-*: initial;
-  --radius-sm: 4px;
-  --radius-md: 6px;
-  --radius-lg: 10px;
+  --radius-check: 5px;
+  --radius-item: 18px;
+  --radius-field: 21px;
+  --radius-alert: 22px;
+  --radius-panel: calc(24px * var(--corner-scale, 1));
+  --radius-pill: 999px;
+
+  --blur-*: initial;
+  --blur-glass: 17px;
+  --blur-overlay: 15px;
 
   --spacing: 0.25rem;
 
   --breakpoint-*: initial;
-  --breakpoint-md: 48rem;
-  --breakpoint-lg: 64rem;
+  --breakpoint-sm: 40rem;
+  --breakpoint-md: 57.8125rem;
+  --breakpoint-lg: 77.5rem;
 
   --ease-*: initial;
-  --ease-out: cubic-bezier(0.2, 0, 0, 1);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 
   --animate-*: initial;
+  --animate-tab: tab 300ms cubic-bezier(0.72, -0.22, 0.23, 0.78);
+  --animate-tab-bar: tab-bar 300ms cubic-bezier(0.48, -0.27, 0.43, 1.15);
+  --animate-pop: pop 300ms ease;
+  --animate-fade: fade 200ms ease;
+  --animate-sheet: sheet 150ms ease;
+  --animate-dialog: dialog 150ms ease;
+  --animate-skeleton: skeleton 1s linear infinite alternate;
+  --animate-spin: spin 500ms linear infinite;
+  --animate-draw: draw 400ms var(--ease-out);
+
+  @keyframes tab {
+    0% { scale: 0.86; }
+    50% { scale: 1.18; }
+  }
+
+  @keyframes tab-bar {
+    0% { scale: 0.98; }
+    50% { scale: 1.034; }
+  }
+
+  @keyframes pop {
+    0% { scale: 0.9; opacity: 0; }
+    50% { scale: 1.15; opacity: 1; }
+  }
+
+  @keyframes fade {
+    0% { opacity: 0; }
+  }
+
+  @keyframes sheet {
+    0% { translate: 0 100%; opacity: 0; }
+  }
+
+  @keyframes dialog {
+    0% { scale: 0.9; opacity: 0; }
+  }
+
+  @keyframes skeleton {
+    100% { opacity: 0.5; }
+  }
+
+  @keyframes spin {
+    100% { rotate: 360deg; }
+  }
+
+  /* The inset is negative on the open sides so the dots at the edges are not cut. */
+  @keyframes draw {
+    0% { clip-path: inset(-1rem 100% -1rem -1rem); }
+    100% { clip-path: inset(-1rem); }
+  }
+}
+
+/* Where the browser can draw a panel's corner as a superellipse, its radius grows to look as round. */
+@supports (corner-shape: superellipse(1.3)) {
+  :root {
+    --corner-scale: 1.194;
+  }
 }

@@ -73,14 +73,11 @@ const meta = computed(() => {
 // 05, "Exercise progress": the four stats of the header.
 const lastVsPrevious = computed(() => {
   const [previous, last] = series.value.slice(-2);
-  if (!previous || !last) return null;
+  if (!previous || !last) return undefined;
   const delta = last.value - previous.value;
-  if (delta === 0)
-    return { text: t("exercise_progress.same_as_previous"), trend: undefined };
-  return {
-    text: t("exercise_progress.vs_previous", { delta: signed(delta) }),
-    trend: delta > 0 ? ("positive" as const) : ("negative" as const),
-  };
+  return delta === 0
+    ? t("exercise_progress.same_as_previous")
+    : t("exercise_progress.vs_previous", { delta: signed(delta) });
 });
 
 const reliabilityWord = (a: ExerciseAnalytics) =>
@@ -213,8 +210,7 @@ async function toggleTable() {
           :label="t('exercise_progress.last_session')"
           :value="reps(series.at(-1)!.value).value"
           :unit="reps(series.at(-1)!.value).unit"
-          :delta="lastVsPrevious?.text"
-          :trend="lastVsPrevious?.trend"
+          :delta="lastVsPrevious"
         />
         <StatValue
           :label="t('exercise_progress.days_since')"

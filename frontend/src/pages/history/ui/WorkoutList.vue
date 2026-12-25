@@ -92,7 +92,9 @@ defineExpose({
 }
 
 .workout-list__items {
-  @apply m-0 flex list-none flex-col rounded-lg border border-line bg-surface px-5 py-0;
+  @apply m-0 flex list-none flex-col rounded-panel bg-surface px-5 py-0;
+
+  corner-shape: superellipse(1.3);
 }
 
 .workout-list__item {

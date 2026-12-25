@@ -155,11 +155,13 @@ async function loadMore() {
 }
 
 .history-page__filters {
-  @apply grid grid-cols-2 gap-4 md:grid-cols-3;
+  @apply grid grid-cols-2 gap-3 rounded-panel bg-surface px-4 py-5 sm:grid-cols-3;
+
+  corner-shape: superellipse(1.3);
 }
 
 .history-page__exercise {
-  @apply col-span-2 md:col-span-1;
+  @apply col-span-2 sm:col-span-1;
 }
 
 .history-page__more {

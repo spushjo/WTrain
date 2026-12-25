@@ -101,7 +101,7 @@ The Makefile is the single entry point. Each CI job runs exactly one of these ta
 | `gen-check` | `gen`, then `git diff --exit-code` on generated files | `gen-check` | PR |
 | `reference` | `python3 tools/reference/make_history.py` then `python3 tools/reference/reference.py` (regenerates the fixture, the JSON and the doc blocks) | none | local |
 | `reference-check` | `python3 tools/reference/make_history.py --check` and `python3 tools/reference/reference.py --check` | `reference-check` | PR |
-| `spec-check` | `python3 tools/speccheck/speccheck.py --mermaid` (feature list against its schema, anchors and links, endpoint and field coverage, the dependency graph, `reference.py --check`, token table, Mermaid rendering with mermaid-cli 12.2.0) | `spec-check` | PR |
+| `spec-check` | `python3 tools/speccheck/speccheck.py --mermaid` (feature list against its schema, anchors and links, endpoint and field coverage, the dependency graph, `reference.py --check`, token table, the design map, the app's copies of the tokens and icons, Mermaid rendering with mermaid-cli 12.2.0) | `spec-check` | PR |
 | `lint-go` | `golangci-lint run` (pinned v2.16.0; its gofumpt and goimports formatters fail it on unformatted code) | `lint-go` | PR |
 | `lint-fe` | `eslint .` in `frontend/` (TS, Vue templates, a11y, no `.only`, and the layout through ESLint Stylistic, ADR-0021), and only through a slice's `index.ts` (ADR-0019) | `lint-fe` | PR |
 | `lint-css` | `stylelint "src/**/*.{css,vue}"` and `node tools/check-styles.mjs` (component styles, ADR-0020) | `lint-css` | PR |

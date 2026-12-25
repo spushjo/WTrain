@@ -65,7 +65,7 @@ onUnmounted(stopFollowing);
 }
 
 .app-shell__skip:focus {
-  @apply not-sr-only absolute top-2 left-2 z-30 rounded-md bg-surface p-3 font-bold text-accent;
+  @apply not-sr-only absolute top-2 left-2 z-30 rounded-pill bg-surface p-3 font-bold text-accent;
 }
 
 .app-shell__main {

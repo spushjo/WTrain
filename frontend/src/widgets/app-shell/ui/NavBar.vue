@@ -1,41 +1,40 @@
 <script setup lang="ts">
 import { computed } from "vue";
 import { useI18n } from "vue-i18n";
+import { AppIcon, type IconName } from "@/shared/ui";
 import type { Section } from "../model/sections";
 
 defineProps<{ active?: Section }>();
 const { t } = useI18n();
 
-// Icon paths from the mockups' nav-bar (docs/mockups/dashboard.html).
-const items = computed<{ name: Section; label: string; paths: string[] }[]>(
-  () => [
-    {
-      name: "today",
-      label: t("nav.today"),
-      paths: [
-        "M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z",
-      ],
-    },
-    {
-      name: "history",
-      label: t("nav.history"),
-      paths: ["M12 7v5l3 2", "M3.5 12a8.5 8.5 0 1 0 2.5-6", "M3 4v4h4"],
-    },
-    {
-      name: "exercises",
-      label: t("nav.exercises"),
-      paths: ["M6 8v8M3.5 10v4M18 8v8M20.5 10v4M6 12h12"],
-    },
-    {
-      name: "settings",
-      label: t("nav.settings"),
-      paths: [
-        "M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z",
-        "M12 2.5v3M12 18.5v3M4.2 6.2l2.1 2.1M17.7 15.7l2.1 2.1M2.5 12h3M18.5 12h3M4.2 17.8l2.1-2.1M17.7 8.3l2.1-2.1",
-      ],
-    },
-  ],
-);
+const items = computed<
+  { name: Section; label: string; icon: IconName; thin: IconName }[]
+>(() => [
+  {
+    name: "today",
+    label: t("nav.today"),
+    icon: "home",
+    thin: "home-thin",
+  },
+  {
+    name: "history",
+    label: t("nav.history"),
+    icon: "clock",
+    thin: "clock-thin",
+  },
+  {
+    name: "exercises",
+    label: t("nav.exercises"),
+    icon: "dumbbell",
+    thin: "dumbbell-thin",
+  },
+  {
+    name: "settings",
+    label: t("nav.settings"),
+    icon: "settings",
+    thin: "settings-thin",
+  },
+]);
 </script>
 
 <template>
@@ -55,19 +54,13 @@ const items = computed<{ name: Section; label: string; paths: string[] }[]>(
         :aria-current="item.name === active ? 'page' : undefined"
         @click="navigate"
       >
-        <svg
-          class="nav-bar__icon"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.8"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          aria-hidden="true"
-        >
-          <path v-for="d in item.paths" :key="d" :d="d" />
-        </svg>
-        <span>{{ item.label }}</span>
+        <AppIcon
+          class="nav-bar__icon nav-bar__icon--thin"
+          :name="item.thin"
+          :size="28"
+        />
+        <AppIcon class="nav-bar__icon" :name="item.icon" />
+        <span class="nav-bar__label">{{ item.label }}</span>
       </a>
     </RouterLink>
   </nav>
@@ -85,19 +78,35 @@ const items = computed<{ name: Section; label: string; paths: string[] }[]>(
 }
 
 .nav-bar__item {
-  @apply flex min-h-16 flex-col items-center justify-center gap-1 text-xs font-semibold text-muted no-underline;
+  @apply flex min-h-16 flex-col items-center justify-center gap-1 text-base font-medium text-muted no-underline;
 }
 
 .nav-bar__item--active {
   @apply text-ink;
 }
 
+.nav-bar__label {
+  @apply text-xs;
+}
+
 .nav-bar__icon {
-  @apply size-6;
+  @apply hidden text-muted;
 }
 
 .nav-bar__item--active .nav-bar__icon {
   @apply text-accent;
+}
+
+.nav-bar__icon--thin {
+  @apply block text-glass-ink;
+}
+
+.nav-bar__item--active .nav-bar__icon--thin {
+  @apply text-tab-active;
+
+  filter: drop-shadow(
+    0 0 10px color-mix(in srgb, currentcolor 80%, transparent)
+  );
 }
 
 @media (width >= 64rem) {
@@ -106,15 +115,27 @@ const items = computed<{ name: Section; label: string; paths: string[] }[]>(
   }
 
   .nav-bar__brand {
-    @apply mb-6 block px-3 font-display text-2xl font-semibold text-ink;
+    @apply mb-6 block px-3 text-xl font-bold text-ink;
   }
 
   .nav-bar__item {
-    @apply min-h-12 flex-row justify-start gap-3 rounded-md px-3 text-base;
+    @apply min-h-12 flex-row justify-start gap-3 rounded-pill px-3 font-regular text-ink;
   }
 
   .nav-bar__item--active {
-    @apply bg-sunken;
+    @apply bg-selected;
+  }
+
+  .nav-bar__label {
+    @apply text-base;
+  }
+
+  .nav-bar__icon {
+    @apply block;
+  }
+
+  .nav-bar__icon--thin {
+    @apply hidden;
   }
 }
 </style>

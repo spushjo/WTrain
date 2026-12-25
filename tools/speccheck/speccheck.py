@@ -11,6 +11,7 @@ Exit status 0 when every check passes, 1 otherwise. Each failure is printed as `
 from __future__ import annotations
 
 import argparse
+import difflib
 import json
 import os
 import re
@@ -25,7 +26,9 @@ SPEC = ROOT / "docs/spec"
 FEATURES = ROOT / ".claude/feature_list.json"
 SCHEMA = ROOT / ".claude/feature_list.schema.json"
 TOKENS_CSS = ROOT / "docs/mockups/src/styles/tokens.css"
+ICONS_SVG = ROOT / "docs/mockups/icons.svg"
 DESIGN = ROOT / "docs/design"
+SHARED_UI = ROOT / "frontend/src/shared/ui"
 MERMAID_CLI = "@mermaid-js/mermaid-cli@12.2.0"
 MILESTONES = ["M0", "M1", "M2", "M3", "M4", "M5", "M6"]
 
@@ -393,6 +396,23 @@ def check_tokens() -> None:
         fail("tokens", f"{tok} is in tokens.css but not in the 05-ux-and-design.md colour table")
 
 
+def check_tokens_copy() -> None:
+    """The app's tokens and icons are the mockups' own: the same declarations and the same drawings."""
+    def lines(path: Path) -> list[str]:
+        text = re.sub(r"/\*.*?\*/|<!--.*?-->", "", path.read_text(encoding="utf-8"), flags=re.S)
+        return [line.strip() for line in text.splitlines() if line.strip()]
+
+    for check, reference, copy in (("tokens-copy", TOKENS_CSS, SHARED_UI / "tokens.css"),
+                                   ("icons-copy", ICONS_SVG, SHARED_UI / "icon/icons.svg")):
+        if not copy.exists():
+            fail(check, f"{copy.relative_to(ROOT)} is missing; copy {reference.relative_to(ROOT)}")
+            continue
+        for line in difflib.unified_diff(lines(reference), lines(copy), n=0, lineterm=""):
+            if line[0] in "+-" and line[:3] not in ("---", "+++"):
+                where = "only in the mockups" if line[0] == "-" else "only in the app"
+                fail(check, f"{where}: {line[1:]}")
+
+
 def canonical(value: str) -> str:
     """One spelling for a CSS colour or shadow, so `#fff`, `#FFFFFF` and `rgb(255, 255, 255)` are equal."""
     def rgba(r, g, b, a=1.0):
@@ -449,7 +469,7 @@ def check_design_map() -> None:
             elif canonical(values[token]) != canonical(expected):
                 fail("design-map", f"{token} ({theme}) is {values[token]}, but {source}{why} is {expected}")
 
-    drawn = set(re.findall(r'<symbol id="icon-([^"]+)"', (ROOT / "docs/mockups/icons.svg").read_text()))
+    drawn = set(re.findall(r'<symbol id="icon-([^"]+)"', ICONS_SVG.read_text()))
     for icon in sorted(drawn ^ set(design["icons"])):
         where = "in icons.svg but not in dtf-map.json" if icon in drawn else "in dtf-map.json but not in icons.svg"
         fail("design-map", f"icon {icon} is {where}")
@@ -525,6 +545,7 @@ def main() -> int:
     check_doc_headers()
     check_reference()
     check_tokens()
+    check_tokens_copy()
     check_design_map()
     if args.mermaid:
         check_mermaid()

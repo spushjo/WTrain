@@ -113,11 +113,11 @@ function submit() {
 }
 
 .login__brand {
-  @apply font-display text-2xl font-semibold text-accent;
+  @apply text-xl font-bold text-ink;
 }
 
 .login__title {
-  @apply text-3xl text-ink;
+  @apply text-2xl text-ink;
 }
 
 .login__form {

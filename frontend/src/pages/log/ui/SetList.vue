@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
 import { formatDuration, formatMass } from "@/shared/lib";
-import { AppButton, VisuallyHidden } from "@/shared/ui";
+import { AppButton, AppIcon, VisuallyHidden } from "@/shared/ui";
 import type { SetRow } from "../model/prefill";
 
 const props = defineProps<{
@@ -49,7 +49,6 @@ function side(row: SetRow): string | null {
       class="set-list__item"
       :class="{
         'set-list__item--current': row.status === 'current',
-        'set-list__item--pending': row.status === 'pending',
         'set-list__item--upcoming': row.status === 'upcoming',
         'set-list__item--failed': row.status === 'failed',
       }"
@@ -80,18 +79,7 @@ function side(row: SetRow): string | null {
         }}</span>
         <span v-if="side(row)" class="set-list__detail">{{ side(row) }}</span>
         <span v-if="row.status === 'saved'" class="set-list__status">
-          <svg
-            class="set-list__icon"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.8"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-          >
-            <path d="M5 12.5 10 17l9-10" />
-          </svg>
+          <AppIcon class="set-list__icon" name="circle-tick" />
           <VisuallyHidden>{{ t("log.status_saved") }}</VisuallyHidden>
         </span>
         <span v-else-if="row.status === 'pending'" class="set-list__status">{{
@@ -152,15 +140,11 @@ function side(row: SetRow): string | null {
 }
 
 .set-list__status {
-  @apply flex items-center text-sm text-positive;
+  @apply flex items-center text-sm text-ink;
 }
 
 .set-list__icon {
-  @apply size-5;
-}
-
-.set-list__item--pending .set-list__status {
-  @apply text-caution;
+  @apply text-positive;
 }
 
 .set-list__item--failed {
@@ -168,7 +152,7 @@ function side(row: SetRow): string | null {
 }
 
 .set-list__item--failed .set-list__status {
-  @apply font-bold text-negative;
+  @apply font-bold text-ink;
 }
 
 .set-list__action {
@@ -180,10 +164,10 @@ function side(row: SetRow): string | null {
 }
 
 .set-list__item--current {
-  @apply -mx-3 rounded-md border-b-0 bg-accent-wash px-3;
+  @apply -mx-3 rounded-pill border-b-0 bg-selected px-3;
 }
 
 .set-list__item--current .set-list__status {
-  @apply font-bold text-accent-strong;
+  @apply font-bold text-ink;
 }
 </style>

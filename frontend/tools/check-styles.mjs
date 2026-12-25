@@ -73,7 +73,7 @@ function checkApply(applies, report) {
       report("@apply uses an arbitrary value; add a token instead");
     if (/(^|\s)!|!(\s|$)/.test(args)) report("@apply uses !important");
     if (/\brounded-full\b/.test(args)) {
-      report("@apply uses rounded-full; the radius scale has no pill shape");
+      report("@apply uses rounded-full, which is not a token; use rounded-pill");
     }
   }
 }

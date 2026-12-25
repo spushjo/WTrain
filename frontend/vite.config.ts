@@ -30,7 +30,7 @@ export default defineConfig({
       srcDir: "src/app/sw",
       filename: "sw.ts",
       injectRegister: null,
-      injectManifest: { globPatterns: ["**/*.{js,css,html,woff2}"] },
+      injectManifest: { globPatterns: ["**/*.{js,css,html,svg,woff2}"] },
       manifest: {
         name: "WTrain",
         short_name: "WTrain",

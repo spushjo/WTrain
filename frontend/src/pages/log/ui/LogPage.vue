@@ -591,6 +591,8 @@ function keep(set: SetEntry): void {
 @reference "@/shared/ui/tailwind.css";
 
 .log-page {
-  @apply flex flex-col gap-6;
+  @apply -mx-4 flex flex-col gap-6 bg-surface px-4 py-5 sm:mx-0 sm:rounded-panel sm:px-5;
+
+  corner-shape: superellipse(1.3);
 }
 </style>

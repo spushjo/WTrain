@@ -23,19 +23,19 @@ withDefaults(
 @reference "@/shared/ui/tailwind.css";
 
 .badge {
-  @apply inline-flex items-center gap-1 rounded-sm border px-2 py-0.5 text-xs font-bold whitespace-nowrap;
+  @apply inline-flex items-center gap-1 rounded-pill border px-2 py-0.5 text-xs font-bold whitespace-nowrap;
 }
 
 .badge--tentative {
-  @apply border-caution text-caution;
+  @apply border-line text-muted;
 }
 
 .badge--established {
-  @apply border-positive text-positive;
+  @apply border-line text-ink;
 }
 
 .badge--pr {
-  @apply border-accent bg-accent-wash text-accent-strong;
+  @apply border-accent bg-accent-wash text-ink;
 }
 
 .badge--neutral {

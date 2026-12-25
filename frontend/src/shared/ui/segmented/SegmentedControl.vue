@@ -46,11 +46,11 @@ const legendId = useId();
 }
 
 .segmented__options {
-  @apply grid auto-cols-fr grid-flow-col gap-1 rounded-md bg-sunken p-1;
+  @apply grid auto-cols-fr grid-flow-col gap-1 rounded-pill bg-fill p-1;
 }
 
 .segmented__option {
-  @apply flex min-h-12 cursor-pointer items-center justify-center rounded-sm border-0 bg-transparent font-body text-base font-bold text-muted;
+  @apply flex min-h-12 cursor-pointer items-center justify-center rounded-pill border-0 bg-transparent font-body text-base font-medium text-muted;
 }
 
 .segmented__option--selected {

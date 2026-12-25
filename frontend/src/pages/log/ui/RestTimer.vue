@@ -27,7 +27,6 @@ watch(
 <template>
   <div
     class="rest-timer"
-    :class="{ 'rest-timer--done': done }"
     role="timer"
     aria-live="off"
     :aria-labelledby="labelId"
@@ -55,7 +54,7 @@ watch(
 @reference "@/shared/ui/tailwind.css";
 
 .rest-timer {
-  @apply flex items-center justify-between gap-3 rounded-lg bg-ink px-4 py-3 text-bg;
+  @apply flex items-center justify-between gap-3 rounded-panel bg-ink px-4 py-3 text-bg;
 }
 
 .rest-timer__label {
@@ -71,10 +70,6 @@ watch(
 }
 
 .rest-timer__button {
-  @apply min-h-11 cursor-pointer rounded-md border border-muted bg-transparent px-3 font-body text-sm font-bold text-bg;
-}
-
-.rest-timer--done {
-  @apply bg-positive text-surface;
+  @apply min-h-11 cursor-pointer rounded-pill border border-muted bg-transparent px-3 font-body text-sm font-bold text-bg;
 }
 </style>

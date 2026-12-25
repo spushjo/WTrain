@@ -28,11 +28,11 @@ defineProps<{
 }
 
 .page-header__eyebrow {
-  @apply text-sm font-semibold text-muted;
+  @apply text-sm font-medium text-muted;
 }
 
 .page-header__title {
-  @apply text-3xl text-ink;
+  @apply text-2xl text-ink;
 }
 
 .page-header__meta {
@@ -44,6 +44,6 @@ defineProps<{
 }
 
 .page-header--compact .page-header__title {
-  @apply text-2xl;
+  @apply text-xl;
 }
 </style>
