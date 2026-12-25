@@ -23,8 +23,15 @@
   @apply grid grid-cols-2 gap-x-3 gap-y-5 sm:grid-flow-col sm:auto-cols-fr sm:grid-cols-none;
 }
 
+/* A date and its calendar button need more than half of a 320 px screen. */
+@media (width < 22rem) {
+  .form__row:has([type="date"]) {
+    @apply grid-cols-1;
+  }
+}
+
 .form__wide {
-  @apply max-sm:col-span-2;
+  @apply max-sm:col-span-full;
 }
 
 .form__actions {
