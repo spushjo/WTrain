@@ -214,12 +214,11 @@ test.describe("after a reload", () => {
       await page
         .locator("svg use")
         .first()
-        .evaluate(async (use: SVGUseElement) =>
-          fetch(use.href.baseVal).then(
-            ({ ok }) => ok,
-            () => false,
-          ),
-        ),
+        .evaluate(async (use: SVGUseElement) => {
+          // Not a fetch: the browser's own cache would answer it too, until it is cleared.
+          const sprite = use.href.baseVal.split("#")[0]!;
+          return (await caches.match(sprite, { ignoreSearch: true }))?.ok;
+        }),
       "the icon sprite comes from the precache",
     ).toBe(true);
     await checkA11y(page);
