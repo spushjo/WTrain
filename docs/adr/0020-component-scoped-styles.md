@@ -1,6 +1,6 @@
 # ADR-0020: Keep each component's styles in its own `<style scoped>` block
 
-Status: Accepted. Date: 2026-12-14. Supersedes ADR-0006.
+Status: Accepted. Date: 2026-12-14. Supersedes ADR-0006. Amended 2026-12-25 for ADR-0023: pills through the token `rounded-pill`, two more kinds of plain declaration, and one `!important` in `base.css`.
 
 Summary: A Vue single-file component holds its own markup, logic and styles. Its styles go in one `<style scoped>` block that starts with `@reference "@/shared/ui/tailwind.css";` and composes token-only Tailwind utilities with `@apply` under BEM class names. The block's name is the component root's class. The only stylesheets outside components are the tokens in `shared/ui` and the global entry, fonts and base styles in `app/styles`. Stylelint (over `.vue` and `.css`) and `check-styles.mjs` enforce the rules.
 Read this when: you write or change a component's markup or styles, add a token, or see a lint error that cites ADR-0020.
@@ -30,9 +30,9 @@ Each component that renders styled markup has exactly one `<style scoped>` block
 </style>
 ```
 
-`@reference` makes the tokens and utilities available to `@apply` without emitting CSS, so the theme is output once, by the global entry. Every rule uses `@apply` with token utilities. Plain declarations are allowed only for properties Tailwind lacks (SVG `stroke-*`, `vector-effect`) and for `var(--wt-*)` values in such properties.
+`@reference` makes the tokens and utilities available to `@apply` without emitting CSS, so the theme is output once, by the global entry. Every rule uses `@apply` with token utilities. Plain declarations are allowed only for properties Tailwind lacks (SVG `stroke-*`, `vector-effect`, `corner-shape`), for `var(--wt-*)` values in such properties, and for a layout or paint no token utility can express (a grid template, a fade built from tokens, a position taken from a custom property).
 
-BEM stays as the naming inside a component. The root element's class is the block (`stepper`). Elements and modifiers are `stepper__button` and `stepper--compact`. Every selector in the style block starts with `.<block>`. Every class in the template is either this block's or one of its elements or modifiers, and it is defined in this file's style block. Modifiers are toggled with object syntax in `:class` (`{ 'stepper--compact': compact }`), never by building strings. Templates carry no utility classes. `style=` attributes are allowed only for CSS custom properties that carry data, such as a bar's height.
+BEM stays as the naming inside a component. The root element's class is the block (`stepper`). Elements and modifiers are `stepper__button` and `stepper--compact`. Every selector in the style block starts with `.<block>`. Every class in the template is either this block's or one of its elements or modifiers, and it is defined in this file's style block. Modifiers are toggled with object syntax in `:class` (`{ 'stepper--compact': compact }`), never by building strings. Templates carry no utility classes. `style=` attributes are allowed only for CSS custom properties that carry data, such as a chart point's position.
 
 Styles do not reach into another component. `:deep()`, `:global()` and unscoped `<style>` blocks are not used. A parent positions a child component by putting one of its own element classes on the child's tag (`<NumberStepper class="log-page__stepper" />`). Scoped styles apply that class to the child's root. Such a class sets only placement: margin, grid or flex placement, width, alignment. Everything else about the child is the child's business, changed through its props.
 
@@ -44,7 +44,7 @@ The global stylesheets are few and fixed:
 | `src/shared/ui/tailwind.css` | `@import "tailwindcss" source(none);` then `@import "./tokens.css";`. This is what every component's `@reference` names. `source(none)` means no utility is generated from markup. |
 | `src/app/styles/index.css` | The single CSS entry, imported by `src/app/main.ts`. It imports `@/shared/ui/tailwind.css`, then `fonts.css` and `base.css`. |
 | `src/app/styles/fonts.css` | `@font-face` from the pinned `@fontsource` packages. |
-| `src/app/styles/base.css` | Element defaults inside `@layer base` (`html`, `body`, headings, focus ring). |
+| `src/app/styles/base.css` | Element defaults inside `@layer base` (`html`, `body`, headings, focus ring), and the reduced-motion rule, whose two declarations are the only `!important` allowed: without it a component's own transition wins over the base layer. |
 
 Text for screen readers only is a component, `VisuallyHidden.vue` in `shared/ui`, not a global class.
 
@@ -63,7 +63,7 @@ Enforcement, all in `make lint-css`, runs two tools. Stylelint runs over `src/**
 - Every selector starts with the root element's class.
 - Every class in the template is defined in the same file.
 - No `:deep(` or `:global(`.
-- No arbitrary values (`[`), no `!important` and no `rounded-full` inside `@apply`.
+- No arbitrary values (`[`), no `!important` and no `rounded-full` inside `@apply`; a pill is the token `rounded-pill`, for the blocks that 05 draws as pills.
 - No string concatenation in `:class`.
 - No `.css` file other than the five above.
 
